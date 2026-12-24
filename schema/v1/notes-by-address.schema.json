@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/notes-by-address",
+  "title": "notes/<region>/comments",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Address → comment on that line.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+  },
+  "propertyNames": {
+    "$ref": "gaia-games:v1/common#/$defs/address"
+  }
+}

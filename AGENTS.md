@@ -1,0 +1,13 @@
+# Working in gaia-games
+
+Rules for AI agents, and for people. Read [README.md](README.md) first for the layout and commands, then `node_modules/@gaialabs/analysis/AGENTS.md` for the mapping tools and their spec formats. If `local/<game>/plans/` exists, it holds the plan and the state of the work.
+
+- **Game folders hold data only.** No ROM content, extracted text, screenshots, audio, plans, reports or scripts. All of that goes to `local/<game>/`. Run `npm run check` before you say you are done.
+- **Names, notes and blocks change only through `names`, `merge` and `blocks`**, with `--dry-run` first. Always pass `--game=<id> --region=<region>`. These commands also record renames in `aliases.json`. If a command cannot do what is needed, stop and describe what is missing.
+- **After each step run the gate:** `npm test <game> <region>` (must pass), `npm run rebuild <game> <region>` (must build), then `merge --check` and `names --check`. Never set `pinnedLayout` to make the test pass.
+- **Edit `regions/<region>/` where the fact belongs.** A fact that holds for every region goes in the region that the others extend. One that belongs to a single ROM goes in that region.
+- **Never invent game facts** (places, people, items, songs). Use the ROM's own text or a cited source, otherwise a neutral name and an open question in `local/<game>/plans/`.
+- **Guides and wikis are copyrighted.** Saved copies and tables made from them stay in `local/`. In the repository write facts in your own words, with a link.
+- **Compare the original ROM with a rebuilt one only through `npm test`.** A normal build may place data elsewhere; `layout.json` next to it says where.
+- `game.json` and `package.json` carry the same version. Raise it only for a release.
+- Agents do not commit, push or publish unless User asks.

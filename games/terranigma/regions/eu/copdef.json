@@ -1,0 +1,1633 @@
+{
+  "Cop00": {
+    "id": 0,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "Cop01": {
+    "id": 1,
+    "parts": [],
+    "halt": true
+  },
+  "Cop02": {
+    "id": 2,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop03": {
+    "id": 3,
+    "parts": []
+  },
+  "Cop04": {
+    "id": 4,
+    "parts": []
+  },
+  "Cop05": {
+    "id": 5,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop06": {
+    "id": 6,
+    "parts": [
+      "@Code"
+    ],
+    "halt": true
+  },
+  "Cop07": {
+    "id": 7,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop08": {
+    "id": 8,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop09": {
+    "id": 9,
+    "parts": [
+      {
+        "repeat": [
+          "Word"
+        ],
+        "until": [
+          {
+            "mask": 32768,
+            "value": 32768
+          },
+          {
+            "mask": 61440,
+            "value": 0
+          }
+        ]
+      },
+      "&Code"
+    ]
+  },
+  "Cop0A": {
+    "id": 10,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop0B": {
+    "id": 11,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop0C": {
+    "id": 12,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop0D": {
+    "id": 13,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop0E": {
+    "id": 14,
+    "parts": [
+      "Byte",
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop0F": {
+    "id": 15,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop10": {
+    "id": 16,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop11": {
+    "id": 17,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop12": {
+    "id": 18,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop13": {
+    "id": 19,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop14": {
+    "id": 20,
+    "parts": [
+      "Word",
+      "Byte",
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop15": {
+    "id": 21,
+    "parts": []
+  },
+  "Cop16": {
+    "id": 22,
+    "parts": [
+      "Word",
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop17": {
+    "id": 23,
+    "parts": [
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop18": {
+    "id": 24,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop19": {
+    "id": 25,
+    "parts": [
+      "Word",
+      "Byte",
+      "Word",
+      "Word",
+      "Word",
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop1A": {
+    "id": 26,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "Cop1B": {
+    "id": 27,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop1C": {
+    "id": 28,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop1D": {
+    "id": 29,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop1E": {
+    "id": 30,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop1F": {
+    "id": 31,
+    "parts": []
+  },
+  "Cop20": {
+    "id": 32,
+    "parts": []
+  },
+  "Cop21": {
+    "id": 33,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop22": {
+    "id": 34,
+    "parts": [
+      "Byte",
+      "Byte",
+      {
+        "repeat": [
+          "&Code"
+        ],
+        "count": "@1-@0+1"
+      }
+    ]
+  },
+  "Cop23": {
+    "id": 35,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "Cop24": {
+    "id": 36,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop25": {
+    "id": 37,
+    "parts": []
+  },
+  "Cop26": {
+    "id": 38,
+    "parts": [
+      "Byte",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop27": {
+    "id": 39,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop28": {
+    "id": 40,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop29": {
+    "id": 41,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop2A": {
+    "id": 42,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop2B": {
+    "id": 43,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop2C": {
+    "id": 44,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop2D": {
+    "id": 45,
+    "parts": [
+      "Word",
+      "&Code",
+      "@Code"
+    ]
+  },
+  "Cop2E": {
+    "id": 46,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop2F": {
+    "id": 47,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop30": {
+    "id": 48,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop31": {
+    "id": 49,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop32": {
+    "id": 50,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop33": {
+    "id": 51,
+    "parts": []
+  },
+  "Cop34": {
+    "id": 52,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop35": {
+    "id": 53,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop36": {
+    "id": 54,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop37": {
+    "id": 55,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop38": {
+    "id": 56,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop39": {
+    "id": 57,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop3A": {
+    "id": 58,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop3B": {
+    "id": 59,
+    "parts": []
+  },
+  "Cop3C": {
+    "id": 60,
+    "parts": []
+  },
+  "Cop3D": {
+    "id": 61,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop3E": {
+    "id": 62,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop3F": {
+    "id": 63,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop40": {
+    "id": 64,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop41": {
+    "id": 65,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop42": {
+    "id": 66,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop43": {
+    "id": 67,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop44": {
+    "id": 68,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop45": {
+    "id": 69,
+    "parts": []
+  },
+  "Cop46": {
+    "id": 70,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Word",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop47": {
+    "id": 71,
+    "parts": [
+      {
+        "repeat": [
+          "Word"
+        ],
+        "until": [
+          {
+            "mask": 32768,
+            "value": 32768
+          },
+          {
+            "mask": 61440,
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  "Cop48": {
+    "id": 72,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop49": {
+    "id": 73,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop4A": {
+    "id": 74,
+    "parts": [
+      "Byte",
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop4B": {
+    "id": 75,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop4C": {
+    "id": 76,
+    "parts": [
+      "Byte",
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop4D": {
+    "id": 77,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop4E": {
+    "id": 78,
+    "parts": [
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop4F": {
+    "id": 79,
+    "parts": [
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop50": {
+    "id": 80,
+    "parts": [
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop51": {
+    "id": 81,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop52": {
+    "id": 82,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop53": {
+    "id": 83,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop54": {
+    "id": 84,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop55": {
+    "id": 85,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop56": {
+    "id": 86,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop57": {
+    "id": 87,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop58": {
+    "id": 88,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop59": {
+    "id": 89,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop5A": {
+    "id": 90,
+    "parts": [
+      "Byte",
+      "Word",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop5B": {
+    "id": 91,
+    "parts": [
+      "Word",
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop5C": {
+    "id": 92,
+    "parts": [
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop5D": {
+    "id": 93,
+    "parts": [
+      "Word",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop5E": {
+    "id": 94,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "Cop5F": {
+    "id": 95,
+    "parts": [
+      "&Code",
+      "&Code",
+      "&Code",
+      "&Code"
+    ]
+  },
+  "Cop60": {
+    "id": 96,
+    "parts": [
+      "Byte",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop61": {
+    "id": 97,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop62": {
+    "id": 98,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop63": {
+    "id": 99,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop64": {
+    "id": 100,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop65": {
+    "id": 101,
+    "parts": [
+      "Word",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop66": {
+    "id": 102,
+    "parts": [],
+    "halt": true
+  },
+  "Cop67": {
+    "id": 103,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop68": {
+    "id": 104,
+    "parts": []
+  },
+  "Cop69": {
+    "id": 105,
+    "parts": []
+  },
+  "Cop6A": {
+    "id": 106,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop6B": {
+    "id": 107,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop6C": {
+    "id": 108,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop6D": {
+    "id": 109,
+    "parts": []
+  },
+  "Cop6E": {
+    "id": 110,
+    "parts": []
+  },
+  "Cop6F": {
+    "id": 111,
+    "parts": []
+  },
+  "Cop70": {
+    "id": 112,
+    "parts": [
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop71": {
+    "id": 113,
+    "parts": [
+      "Word",
+      "Word",
+      "&Code"
+    ]
+  },
+  "Cop72": {
+    "id": 114,
+    "parts": [
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop73": {
+    "id": 115,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop74": {
+    "id": 116,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "Cop75": {
+    "id": 117,
+    "parts": [
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop76": {
+    "id": 118,
+    "parts": [
+      "Word"
+    ]
+  },
+  "Cop77": {
+    "id": 119,
+    "parts": []
+  },
+  "Cop78": {
+    "id": 120,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop80": {
+    "id": 128,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop81": {
+    "id": 129,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop82": {
+    "id": 130,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop83": {
+    "id": 131,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop84": {
+    "id": 132,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop85": {
+    "id": 133,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop86": {
+    "id": 134,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop87": {
+    "id": 135,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop88": {
+    "id": 136,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop89": {
+    "id": 137,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop8A": {
+    "id": 138,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop8B": {
+    "id": 139,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop8C": {
+    "id": 140,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "Cop8D": {
+    "id": 141,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "Cop8E": {
+    "id": 142,
+    "parts": []
+  },
+  "Cop8F": {
+    "id": 143,
+    "parts": []
+  },
+  "Cop90": {
+    "id": 144,
+    "parts": []
+  },
+  "Cop91": {
+    "id": 145,
+    "parts": []
+  },
+  "Cop92": {
+    "id": 146,
+    "parts": []
+  },
+  "Cop93": {
+    "id": 147,
+    "parts": []
+  },
+  "Cop94": {
+    "id": 148,
+    "parts": []
+  },
+  "Cop95": {
+    "id": 149,
+    "parts": []
+  },
+  "Cop96": {
+    "id": 150,
+    "parts": []
+  },
+  "Cop97": {
+    "id": 151,
+    "parts": [
+      "Word",
+      "Byte",
+      "Word",
+      "Word",
+      "Byte"
+    ]
+  },
+  "Cop98": {
+    "id": 152,
+    "parts": [
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop99": {
+    "id": 153,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "Cop9A": {
+    "id": 154,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "Cop9B": {
+    "id": 155,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "Cop9C": {
+    "id": 156,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop9D": {
+    "id": 157,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop9E": {
+    "id": 158,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word"
+    ]
+  },
+  "Cop9F": {
+    "id": 159,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopA0": {
+    "id": 160,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "CopA1": {
+    "id": 161,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopA2": {
+    "id": 162,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "CopA3": {
+    "id": 163,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopA4": {
+    "id": 164,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopA5": {
+    "id": 165,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopA6": {
+    "id": 166,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopA7": {
+    "id": 167,
+    "parts": []
+  },
+  "CopA8": {
+    "id": 168,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopA9": {
+    "id": 169,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopAA": {
+    "id": 170,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopAB": {
+    "id": 171,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "CopAC": {
+    "id": 172,
+    "parts": [
+      "Byte",
+      "@Code"
+    ]
+  },
+  "CopAD": {
+    "id": 173,
+    "parts": [
+      "Byte",
+      "@Code",
+      "Word"
+    ]
+  },
+  "CopAE": {
+    "id": 174,
+    "parts": []
+  },
+  "CopAF": {
+    "id": 175,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopB0": {
+    "id": 176,
+    "parts": [
+      "Byte"
+    ],
+    "conditions": [
+      {
+        "offset": 0,
+        "value": 255,
+        "parts": [
+          "Byte",
+          "Address"
+        ]
+      }
+    ]
+  },
+  "CopB1": {
+    "id": 177,
+    "parts": [
+      "Word"
+    ]
+  },
+  "CopB2": {
+    "id": 178,
+    "parts": [
+      "Word"
+    ]
+  },
+  "CopB3": {
+    "id": 179,
+    "parts": [
+      "Word",
+      "Word"
+    ]
+  },
+  "CopB4": {
+    "id": 180,
+    "parts": []
+  },
+  "CopB5": {
+    "id": 181,
+    "parts": []
+  },
+  "CopB6": {
+    "id": 182,
+    "parts": []
+  },
+  "CopB7": {
+    "id": 183,
+    "parts": []
+  },
+  "CopB8": {
+    "id": 184,
+    "parts": []
+  },
+  "CopB9": {
+    "id": 185,
+    "parts": []
+  },
+  "CopBA": {
+    "id": 186,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopBB": {
+    "id": 187,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopBC": {
+    "id": 188,
+    "parts": []
+  },
+  "CopBD": {
+    "id": 189,
+    "parts": []
+  },
+  "CopBE": {
+    "id": 190,
+    "parts": [
+      "@Code",
+      "Word"
+    ],
+    "halt": true
+  },
+  "CopBF": {
+    "id": 191,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopC0": {
+    "id": 192,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopC1": {
+    "id": 193,
+    "parts": [
+      "Word"
+    ]
+  },
+  "CopC2": {
+    "id": 194,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC3": {
+    "id": 195,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC4": {
+    "id": 196,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC5": {
+    "id": 197,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC6": {
+    "id": 198,
+    "parts": []
+  },
+  "CopC7": {
+    "id": 199,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC8": {
+    "id": 200,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopC9": {
+    "id": 201,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopCA": {
+    "id": 202,
+    "parts": [
+      "&Code"
+    ]
+  },
+  "CopCB": {
+    "id": 203,
+    "parts": [
+      "Byte",
+      "Word",
+      "Byte"
+    ]
+  },
+  "CopCC": {
+    "id": 204,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CopCD": {
+    "id": 205,
+    "parts": []
+  },
+  "CopCE": {
+    "id": 206,
+    "parts": [
+      "Word",
+      "Word",
+      "Word",
+      "Byte",
+      "Word"
+    ]
+  },
+  "CopCF": {
+    "id": 207,
+    "parts": []
+  },
+  "CopD0": {
+    "id": 208,
+    "parts": [
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "Byte",
+      "Byte",
+      "Word"
+    ]
+  },
+  "CopD1": {
+    "id": 209,
+    "parts": []
+  },
+  "CopD2": {
+    "id": 210,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "CopD3": {
+    "id": 211,
+    "parts": [
+      "Word",
+      "&Code",
+      "&Code",
+      "&Code"
+    ],
+    "halt": true
+  },
+  "CopD4": {
+    "id": 212,
+    "parts": [
+      "Word",
+      "&Code",
+      "&Code",
+      "&Code"
+    ],
+    "halt": true
+  },
+  "CopD5": {
+    "id": 213,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CopD6": {
+    "id": 214,
+    "parts": [
+      "Byte",
+      "&Code"
+    ]
+  },
+  "CopD7": {
+    "id": 215,
+    "parts": [
+      "&Code",
+      "&Code"
+    ],
+    "halt": true
+  },
+  "CopD8": {
+    "id": 216,
+    "parts": [
+      "Word",
+      "Byte"
+    ]
+  },
+  "CopD9": {
+    "id": 217,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopDA": {
+    "id": 218,
+    "parts": [
+      "Word"
+    ]
+  },
+  "CopDB": {
+    "id": 219,
+    "parts": [
+      "&Code",
+      "Byte",
+      "Word",
+      "&Code"
+    ]
+  },
+  "CopDC": {
+    "id": 220,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CopDD": {
+    "id": 221,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ],
+    "conditions": [
+      {
+        "offset": 0,
+        "value": 0,
+        "parts": [
+          "Byte",
+          "Byte",
+          "Byte",
+          "Byte",
+          "Byte"
+        ]
+      }
+    ]
+  },
+  "CopDE": {
+    "id": 222,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopDF": {
+    "id": 223,
+    "parts": [
+      "Word",
+      "Byte"
+    ]
+  },
+  "CopE0": {
+    "id": 224,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopE1": {
+    "id": 225,
+    "parts": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CopE2": {
+    "id": 226,
+    "parts": []
+  },
+  "CopE3": {
+    "id": 227,
+    "parts": []
+  },
+  "CopE4": {
+    "id": 228,
+    "parts": []
+  },
+  "CopE5": {
+    "id": 229,
+    "parts": []
+  },
+  "CopE6": {
+    "id": 230,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopE7": {
+    "id": 231,
+    "parts": [
+      "@Code",
+      "Word"
+    ]
+  },
+  "CopE8": {
+    "id": 232,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopE9": {
+    "id": 233,
+    "parts": [
+      "@Code",
+      "Word",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopEA": {
+    "id": 234,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "CopEB": {
+    "id": 235,
+    "parts": []
+  },
+  "CopEC": {
+    "id": 236,
+    "parts": [
+      "Word",
+      "Byte",
+      "Word",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CopED": {
+    "id": 237,
+    "parts": [
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "CopEE": {
+    "id": 238,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "CopEF": {
+    "id": 239,
+    "parts": [
+      "Byte"
+    ]
+  }
+}

@@ -1,0 +1,3854 @@
+{
+    "system": {
+        "prefix": "sy",
+        "description": "Boot, intro, file screen, chapter cards, dream and title scenes",
+        "scenes": {
+            "scene_001": {
+                "id": 1,
+                "description": "No banner"
+            },
+            "scene_002": {
+                "id": 2,
+                "description": "No banner"
+            },
+            "scene_003": {
+                "id": 3,
+                "description": "No banner"
+            },
+            "scene_004": {
+                "id": 4,
+                "description": "No banner"
+            },
+            "scene_005": {
+                "id": 5,
+                "description": "No banner"
+            },
+            "scene_006": {
+                "id": 6,
+                "description": "No banner"
+            },
+            "scene_007": {
+                "id": 7,
+                "description": "No banner"
+            },
+            "scene_020": {
+                "id": 32,
+                "description": "No banner"
+            },
+            "scene_021": {
+                "id": 33,
+                "description": "No banner"
+            },
+            "scene_022": {
+                "id": 34,
+                "description": "No banner"
+            },
+            "scene_023": {
+                "id": 35,
+                "description": "No banner"
+            },
+            "scene_024": {
+                "id": 36,
+                "description": "No banner"
+            },
+            "scene_026": {
+                "id": 38,
+                "description": "No banner"
+            },
+            "scene_123": {
+                "id": 291,
+                "description": "No banner"
+            },
+            "scene_129": {
+                "id": 297,
+                "description": "No banner"
+            },
+            "scene_140": {
+                "id": 320,
+                "description": "No banner"
+            },
+            "scene_1f8": {
+                "id": 504,
+                "description": "No banner"
+            },
+            "scene_201": {
+                "id": 513,
+                "description": "No banner"
+            },
+            "scene_202": {
+                "id": 514,
+                "description": "No banner"
+            },
+            "scene_203": {
+                "id": 515,
+                "description": "No banner"
+            }
+        }
+    },
+    "crysta": {
+        "prefix": "cr",
+        "description": "Crysta, the Underworld town (banner $00A), its houses and shops, and the inside of Pandora's Box ($041-$044: Center, Weapons, Armor, Items)",
+        "scenes": {
+            "scene_000": {
+                "id": 0,
+                "description": "No banner"
+            },
+            "crysta_00a": {
+                "id": 10,
+                "description": "Banner \"Crysta\""
+            },
+            "scene_00b": {
+                "id": 11,
+                "description": "No banner"
+            },
+            "scene_00c": {
+                "id": 12,
+                "description": "No banner"
+            },
+            "elder_s_00d": {
+                "id": 13,
+                "description": "Banner \"Elder's\""
+            },
+            "scene_00e": {
+                "id": 14,
+                "description": "No banner"
+            },
+            "scene_00f": {
+                "id": 15,
+                "description": "No banner"
+            },
+            "scene_010": {
+                "id": 16,
+                "description": "No banner"
+            },
+            "scene_011": {
+                "id": 17,
+                "description": "No banner"
+            },
+            "scene_012": {
+                "id": 18,
+                "description": "No banner"
+            },
+            "weaver_s_013": {
+                "id": 19,
+                "description": "Banner \"Weaver's\""
+            },
+            "scene_014": {
+                "id": 20,
+                "description": "No banner"
+            },
+            "scene_015": {
+                "id": 21,
+                "description": "No banner"
+            },
+            "scene_016": {
+                "id": 22,
+                "description": "No banner"
+            },
+            "mill_017": {
+                "id": 23,
+                "description": "Banner \"Mill\""
+            },
+            "scene_018": {
+                "id": 24,
+                "description": "No banner"
+            },
+            "scene_019": {
+                "id": 25,
+                "description": "No banner"
+            },
+            "scene_01a": {
+                "id": 26,
+                "description": "No banner"
+            },
+            "domicile_01b": {
+                "id": 27,
+                "description": "Banner \"Domicile\""
+            },
+            "scene_01c": {
+                "id": 28,
+                "description": "No banner"
+            },
+            "magishop_01d": {
+                "id": 29,
+                "description": "Banner \"Magishop\""
+            },
+            "merchant_01e": {
+                "id": 30,
+                "description": "Banner \"Merchant\""
+            },
+            "fortunes_01f": {
+                "id": 31,
+                "description": "Banner \"Fortunes\""
+            },
+            "scene_025": {
+                "id": 37,
+                "description": "No banner"
+            },
+            "scene_03c": {
+                "id": 60,
+                "description": "No banner"
+            },
+            "scene_03d": {
+                "id": 61,
+                "description": "No banner"
+            },
+            "scene_03e": {
+                "id": 62,
+                "description": "No banner"
+            },
+            "scene_03f": {
+                "id": 63,
+                "description": "No banner"
+            },
+            "scene_040": {
+                "id": 64,
+                "description": "No banner"
+            },
+            "center_041": {
+                "id": 65,
+                "description": "Banner \"Center\""
+            },
+            "weapons_042": {
+                "id": 66,
+                "description": "Banner \"Weapons\""
+            },
+            "armor_043": {
+                "id": 67,
+                "description": "Banner \"Armor\""
+            },
+            "items_044": {
+                "id": 68,
+                "description": "Banner \"Items\""
+            },
+            "scene_05d": {
+                "id": 93,
+                "description": "No banner"
+            },
+            "scene_05e": {
+                "id": 94,
+                "description": "No banner"
+            },
+            "scene_1fc": {
+                "id": 508,
+                "description": "No banner"
+            },
+            "scene_1fd": {
+                "id": 509,
+                "description": "No banner"
+            },
+            "scene_1fe": {
+                "id": 510,
+                "description": "No banner"
+            },
+            "scene_1ff": {
+                "id": 511,
+                "description": "No banner"
+            },
+            "scene_200": {
+                "id": 512,
+                "description": "No banner"
+            },
+            "scene_2c0": {
+                "id": 704,
+                "description": "No banner"
+            },
+            "scene_2c1": {
+                "id": 705,
+                "description": "No banner"
+            },
+            "scene_2c2": {
+                "id": 706,
+                "description": "No banner"
+            },
+            "scene_2c6": {
+                "id": 710,
+                "description": "No banner"
+            }
+        }
+    },
+    "underworld": {
+        "prefix": "uw",
+        "description": "Underworld: Towers 1-5 (banners $100, $107, $10E, $115, $11C) with their floors and guardian rooms, Astarica, the Hole, the Portal",
+        "scenes": {
+            "tower_1_100": {
+                "id": 256,
+                "description": "Banner \"Tower 1\""
+            },
+            "scene_101": {
+                "id": 257,
+                "description": "No banner"
+            },
+            "scene_102": {
+                "id": 258,
+                "description": "No banner"
+            },
+            "scene_103": {
+                "id": 259,
+                "description": "No banner"
+            },
+            "scene_104": {
+                "id": 260,
+                "description": "No banner"
+            },
+            "scene_105": {
+                "id": 261,
+                "description": "No banner"
+            },
+            "scene_106": {
+                "id": 262,
+                "description": "No banner"
+            },
+            "tower_2_107": {
+                "id": 263,
+                "description": "Banner \"Tower 2\""
+            },
+            "scene_108": {
+                "id": 264,
+                "description": "No banner"
+            },
+            "scene_109": {
+                "id": 265,
+                "description": "No banner"
+            },
+            "scene_10a": {
+                "id": 266,
+                "description": "No banner"
+            },
+            "scene_10b": {
+                "id": 267,
+                "description": "No banner"
+            },
+            "scene_10c": {
+                "id": 268,
+                "description": "No banner"
+            },
+            "scene_10d": {
+                "id": 269,
+                "description": "No banner"
+            },
+            "tower_3_10e": {
+                "id": 270,
+                "description": "Banner \"Tower 3\""
+            },
+            "scene_10f": {
+                "id": 271,
+                "description": "No banner"
+            },
+            "scene_110": {
+                "id": 272,
+                "description": "No banner"
+            },
+            "scene_111": {
+                "id": 273,
+                "description": "No banner"
+            },
+            "scene_112": {
+                "id": 274,
+                "description": "No banner"
+            },
+            "scene_113": {
+                "id": 275,
+                "description": "No banner"
+            },
+            "scene_114": {
+                "id": 276,
+                "description": "No banner"
+            },
+            "tower_4_115": {
+                "id": 277,
+                "description": "Banner \"Tower 4\""
+            },
+            "scene_116": {
+                "id": 278,
+                "description": "No banner"
+            },
+            "scene_117": {
+                "id": 279,
+                "description": "No banner"
+            },
+            "scene_118": {
+                "id": 280,
+                "description": "No banner"
+            },
+            "scene_119": {
+                "id": 281,
+                "description": "No banner"
+            },
+            "scene_11a": {
+                "id": 282,
+                "description": "No banner"
+            },
+            "scene_11b": {
+                "id": 283,
+                "description": "No banner"
+            },
+            "tower_5_11c": {
+                "id": 284,
+                "description": "Banner \"Tower 5\""
+            },
+            "scene_11d": {
+                "id": 285,
+                "description": "No banner"
+            },
+            "scene_11e": {
+                "id": 286,
+                "description": "No banner"
+            },
+            "scene_11f": {
+                "id": 287,
+                "description": "No banner"
+            },
+            "scene_120": {
+                "id": 288,
+                "description": "No banner"
+            },
+            "scene_121": {
+                "id": 289,
+                "description": "No banner"
+            },
+            "scene_122": {
+                "id": 290,
+                "description": "No banner"
+            },
+            "astarica_125": {
+                "id": 293,
+                "description": "Banner \"Astarica\""
+            },
+            "hole_127": {
+                "id": 295,
+                "description": "Banner \"Hole\""
+            },
+            "portal_128": {
+                "id": 296,
+                "description": "Banner \"Portal\""
+            },
+            "scene_12a": {
+                "id": 298,
+                "description": "No banner"
+            },
+            "scene_12b": {
+                "id": 299,
+                "description": "No banner"
+            }
+        }
+    },
+    "cavern_12c": {
+        "prefix": "cv",
+        "description": "Cavern (banner $12C), the cave after the Portal",
+        "scenes": {
+            "cavern_12c": {
+                "id": 300,
+                "description": "Banner \"Cavern\""
+            },
+            "scene_12d": {
+                "id": 301,
+                "description": "No banner"
+            },
+            "scene_12e": {
+                "id": 302,
+                "description": "No banner"
+            },
+            "scene_12f": {
+                "id": 303,
+                "description": "No banner"
+            },
+            "scene_130": {
+                "id": 304,
+                "description": "No banner"
+            },
+            "scene_131": {
+                "id": 305,
+                "description": "No banner"
+            },
+            "scene_132": {
+                "id": 306,
+                "description": "No banner"
+            },
+            "scene_133": {
+                "id": 307,
+                "description": "No banner"
+            },
+            "scene_134": {
+                "id": 308,
+                "description": "No banner"
+            },
+            "scene_135": {
+                "id": 309,
+                "description": "No banner"
+            },
+            "scene_136": {
+                "id": 310,
+                "description": "No banner"
+            },
+            "scene_137": {
+                "id": 311,
+                "description": "No banner"
+            },
+            "scene_138": {
+                "id": 312,
+                "description": "No banner"
+            },
+            "scene_139": {
+                "id": 313,
+                "description": "No banner"
+            },
+            "scene_13a": {
+                "id": 314,
+                "description": "No banner"
+            },
+            "scene_13b": {
+                "id": 315,
+                "description": "No banner"
+            },
+            "scene_13c": {
+                "id": 316,
+                "description": "No banner"
+            },
+            "scene_13d": {
+                "id": 317,
+                "description": "No banner"
+            },
+            "scene_13e": {
+                "id": 318,
+                "description": "No banner"
+            },
+            "scene_13f": {
+                "id": 319,
+                "description": "No banner"
+            }
+        }
+    },
+    "evegreen": {
+        "prefix": "ev",
+        "description": "Evegreen (banners $046-$048) and the Ra Tree area",
+        "scenes": {
+            "evegreen_046": {
+                "id": 70,
+                "description": "Banner \"Evegreen\""
+            },
+            "evegreen_047": {
+                "id": 71,
+                "description": "Banner \"Evegreen\""
+            },
+            "evegreen_048": {
+                "id": 72,
+                "description": "Banner \"Evegreen\""
+            },
+            "scene_049": {
+                "id": 73,
+                "description": "No banner"
+            }
+        }
+    },
+    "sanctuar": {
+        "prefix": "sa",
+        "description": "Sanctuar (banners $04C, $04E), Kingnest ($04D), Windvale ($050-$051)",
+        "scenes": {
+            "sanctuar_04c": {
+                "id": 76,
+                "description": "Banner \"Sanctuar\""
+            },
+            "kingnest_04d": {
+                "id": 77,
+                "description": "Banner \"Kingnest\""
+            },
+            "sanctuar_04e": {
+                "id": 78,
+                "description": "Banner \"Sanctuar\""
+            },
+            "windvale_050": {
+                "id": 80,
+                "description": "Banner \"Windvale\""
+            },
+            "scene_051": {
+                "id": 81,
+                "description": "No banner"
+            }
+        }
+    },
+    "safarium": {
+        "prefix": "sf",
+        "description": "Lab ($052), Safarium ($053), Lion Den ($054) and the caves after it",
+        "scenes": {
+            "lab_052": {
+                "id": 82,
+                "description": "Banner \"Lab\""
+            },
+            "safarium_053": {
+                "id": 83,
+                "description": "Banner \"Safarium\""
+            },
+            "lion_den_054": {
+                "id": 84,
+                "description": "Banner \"Lion Den\""
+            },
+            "scene_055": {
+                "id": 85,
+                "description": "No banner"
+            },
+            "scene_056": {
+                "id": 86,
+                "description": "No banner"
+            },
+            "scene_057": {
+                "id": 87,
+                "description": "No banner"
+            }
+        }
+    },
+    "louran": {
+        "prefix": "lo",
+        "description": "Louran (banner $061): the town scenes $060-$070 and the later Louran ($1A4: W Side, Square, E Side, N Side, Cemetery, houses, Ruins $1BD/$1C6)",
+        "scenes": {
+            "scene_060": {
+                "id": 96,
+                "description": "No banner"
+            },
+            "louran_061": {
+                "id": 97,
+                "description": "Banner \"Louran\""
+            },
+            "scene_062": {
+                "id": 98,
+                "description": "No banner"
+            },
+            "front_063": {
+                "id": 99,
+                "description": "Banner \"Front\""
+            },
+            "dining_064": {
+                "id": 100,
+                "description": "Banner \"Dining\""
+            },
+            "scene_065": {
+                "id": 101,
+                "description": "No banner"
+            },
+            "scene_066": {
+                "id": 102,
+                "description": "No banner"
+            },
+            "scene_067": {
+                "id": 103,
+                "description": "No banner"
+            },
+            "temjin_s_068": {
+                "id": 104,
+                "description": "Banner \"Temjin's\""
+            },
+            "scene_069": {
+                "id": 105,
+                "description": "No banner"
+            },
+            "scene_06a": {
+                "id": 106,
+                "description": "No banner"
+            },
+            "meilin_s_06b": {
+                "id": 107,
+                "description": "Banner \"Meilin's\""
+            },
+            "scene_06c": {
+                "id": 108,
+                "description": "No banner"
+            },
+            "meilin_s_06d": {
+                "id": 109,
+                "description": "Banner \"Meilin's\""
+            },
+            "shop_06e": {
+                "id": 110,
+                "description": "Banner \"Shop\""
+            },
+            "storage_06f": {
+                "id": 111,
+                "description": "Banner \"Storage\""
+            },
+            "scene_070": {
+                "id": 112,
+                "description": "No banner"
+            },
+            "louran_1a4": {
+                "id": 420,
+                "description": "Banner \"Louran\""
+            },
+            "w_side_1a5": {
+                "id": 421,
+                "description": "Banner \"W Side\""
+            },
+            "square_1a6": {
+                "id": 422,
+                "description": "Banner \"Square\""
+            },
+            "e_side_1a7": {
+                "id": 423,
+                "description": "Banner \"E Side\""
+            },
+            "n_side_1a8": {
+                "id": 424,
+                "description": "Banner \"N Side\""
+            },
+            "cemetery_1a9": {
+                "id": 425,
+                "description": "Banner \"Cemetery\""
+            },
+            "guests_1aa": {
+                "id": 426,
+                "description": "Banner \"Guests\""
+            },
+            "front_1ab": {
+                "id": 427,
+                "description": "Banner \"Front\""
+            },
+            "dining_1ac": {
+                "id": 428,
+                "description": "Banner \"Dining\""
+            },
+            "scene_1ad": {
+                "id": 429,
+                "description": "No banner"
+            },
+            "scene_1ae": {
+                "id": 430,
+                "description": "No banner"
+            },
+            "scene_1af": {
+                "id": 431,
+                "description": "No banner"
+            },
+            "temjin_s_1b0": {
+                "id": 432,
+                "description": "Banner \"Temjin's\""
+            },
+            "scene_1b1": {
+                "id": 433,
+                "description": "No banner"
+            },
+            "scene_1b2": {
+                "id": 434,
+                "description": "No banner"
+            },
+            "meilin_s_1b3": {
+                "id": 435,
+                "description": "Banner \"Meilin's\""
+            },
+            "scene_1b4": {
+                "id": 436,
+                "description": "No banner"
+            },
+            "meilin_s_1b5": {
+                "id": 437,
+                "description": "Banner \"Meilin's\""
+            },
+            "scene_1b6": {
+                "id": 438,
+                "description": "No banner"
+            },
+            "scene_1b7": {
+                "id": 439,
+                "description": "No banner"
+            },
+            "scene_1b8": {
+                "id": 440,
+                "description": "No banner"
+            },
+            "scene_1b9": {
+                "id": 441,
+                "description": "No banner"
+            },
+            "scene_1ba": {
+                "id": 442,
+                "description": "No banner"
+            },
+            "scene_1bb": {
+                "id": 443,
+                "description": "No banner"
+            },
+            "scene_1bc": {
+                "id": 444,
+                "description": "No banner"
+            },
+            "ruins_1bd": {
+                "id": 445,
+                "description": "Banner \"Ruins\""
+            },
+            "storage_1be": {
+                "id": 446,
+                "description": "Banner \"Storage\""
+            },
+            "scene_1bf": {
+                "id": 447,
+                "description": "No banner"
+            },
+            "scene_1c0": {
+                "id": 448,
+                "description": "No banner"
+            },
+            "scene_1c1": {
+                "id": 449,
+                "description": "No banner"
+            },
+            "mage_s_1c2": {
+                "id": 450,
+                "description": "Banner \"Mage's\""
+            },
+            "scene_1c3": {
+                "id": 451,
+                "description": "No banner"
+            },
+            "scene_1c4": {
+                "id": 452,
+                "description": "No banner"
+            },
+            "scene_1c5": {
+                "id": 453,
+                "description": "No banner"
+            },
+            "ruins_1c6": {
+                "id": 454,
+                "description": "Banner \"Ruins\""
+            },
+            "scene_1c7": {
+                "id": 455,
+                "description": "No banner"
+            },
+            "scene_1c8": {
+                "id": 456,
+                "description": "No banner"
+            },
+            "scene_1c9": {
+                "id": 457,
+                "description": "No banner"
+            },
+            "scene_1ca": {
+                "id": 458,
+                "description": "No banner"
+            },
+            "scene_1cb": {
+                "id": 459,
+                "description": "No banner"
+            },
+            "scene_1cc": {
+                "id": 460,
+                "description": "No banner"
+            },
+            "scene_1cd": {
+                "id": 461,
+                "description": "No banner"
+            },
+            "scene_1ce": {
+                "id": 462,
+                "description": "No banner"
+            },
+            "scene_1cf": {
+                "id": 463,
+                "description": "No banner"
+            },
+            "scene_1d0": {
+                "id": 464,
+                "description": "No banner"
+            },
+            "scene_1d1": {
+                "id": 465,
+                "description": "No banner"
+            },
+            "scene_1d2": {
+                "id": 466,
+                "description": "No banner"
+            },
+            "scene_1d3": {
+                "id": 467,
+                "description": "No banner"
+            },
+            "scene_1d4": {
+                "id": 468,
+                "description": "No banner"
+            },
+            "scene_1d5": {
+                "id": 469,
+                "description": "No banner"
+            }
+        }
+    },
+    "tollgate": {
+        "prefix": "tg",
+        "description": "Tollgate ($071), Molly's, Crashpad, Poultry, Colo. R ($078)",
+        "scenes": {
+            "tollgate_071": {
+                "id": 113,
+                "description": "Banner \"Tollgate\""
+            },
+            "scene_072": {
+                "id": 114,
+                "description": "No banner"
+            },
+            "molly_s_073": {
+                "id": 115,
+                "description": "Banner \"Molly's\""
+            },
+            "scene_074": {
+                "id": 116,
+                "description": "No banner"
+            },
+            "crashpad_075": {
+                "id": 117,
+                "description": "Banner \"Crashpad\""
+            },
+            "poultry_076": {
+                "id": 118,
+                "description": "Banner \"Poultry\""
+            },
+            "scene_077": {
+                "id": 119,
+                "description": "No banner"
+            },
+            "colo_r_078": {
+                "id": 120,
+                "description": "Banner \"Colo. R\""
+            }
+        }
+    },
+    "lhasa": {
+        "prefix": "lh",
+        "description": "Lhasa (banner $079) and its houses",
+        "scenes": {
+            "lhasa_079": {
+                "id": 121,
+                "description": "Banner \"Lhasa\""
+            },
+            "scene_07a": {
+                "id": 122,
+                "description": "No banner"
+            },
+            "scene_07b": {
+                "id": 123,
+                "description": "No banner"
+            },
+            "scene_07c": {
+                "id": 124,
+                "description": "No banner"
+            },
+            "scene_07d": {
+                "id": 125,
+                "description": "No banner"
+            },
+            "scene_07e": {
+                "id": 126,
+                "description": "No banner"
+            },
+            "scene_07f": {
+                "id": 127,
+                "description": "No banner"
+            },
+            "scene_080": {
+                "id": 128,
+                "description": "No banner"
+            },
+            "scene_081": {
+                "id": 129,
+                "description": "No banner"
+            },
+            "scene_082": {
+                "id": 130,
+                "description": "No banner"
+            },
+            "scene_083": {
+                "id": 131,
+                "description": "No banner"
+            },
+            "scene_084": {
+                "id": 132,
+                "description": "No banner"
+            },
+            "scene_085": {
+                "id": 133,
+                "description": "No banner"
+            },
+            "scene_086": {
+                "id": 134,
+                "description": "No banner"
+            },
+            "shop_087": {
+                "id": 135,
+                "description": "Banner \"Shop\""
+            }
+        }
+    },
+    "nomads": {
+        "prefix": "nm",
+        "description": "Nomads' ($088), Quatro's ($08C), Caravan ($090) tents",
+        "scenes": {
+            "nomads_088": {
+                "id": 136,
+                "description": "Banner \"Nomads'\""
+            },
+            "scene_089": {
+                "id": 137,
+                "description": "No banner"
+            },
+            "scene_08a": {
+                "id": 138,
+                "description": "No banner"
+            },
+            "scene_08b": {
+                "id": 139,
+                "description": "No banner"
+            },
+            "quatro_s_08c": {
+                "id": 140,
+                "description": "Banner \"Quatro's\""
+            },
+            "scene_08d": {
+                "id": 141,
+                "description": "No banner"
+            },
+            "scene_08e": {
+                "id": 142,
+                "description": "No banner"
+            },
+            "scene_08f": {
+                "id": 143,
+                "description": "No banner"
+            },
+            "caravan_090": {
+                "id": 144,
+                "description": "Banner \"Caravan\""
+            },
+            "scene_091": {
+                "id": 145,
+                "description": "No banner"
+            },
+            "scene_092": {
+                "id": 146,
+                "description": "No banner"
+            },
+            "scene_093": {
+                "id": 147,
+                "description": "No banner"
+            },
+            "scene_094": {
+                "id": 148,
+                "description": "No banner"
+            }
+        }
+    },
+    "penginea": {
+        "prefix": "pe",
+        "description": "Penginea (banner $095), the igloos",
+        "scenes": {
+            "penginea_095": {
+                "id": 149,
+                "description": "Banner \"Penginea\""
+            },
+            "scene_096": {
+                "id": 150,
+                "description": "No banner"
+            },
+            "scene_097": {
+                "id": 151,
+                "description": "No banner"
+            },
+            "scene_098": {
+                "id": 152,
+                "description": "No banner"
+            },
+            "scene_099": {
+                "id": 153,
+                "description": "No banner"
+            },
+            "scene_09a": {
+                "id": 154,
+                "description": "No banner"
+            },
+            "scene_09b": {
+                "id": 155,
+                "description": "No banner"
+            }
+        }
+    },
+    "loire_castle": {
+        "prefix": "lc",
+        "description": "The castle with Quarters, Dining, Library, Chamber, Lounge, Jail, Pantry, Princess, King and two Tower parts ($09C-$0BD)",
+        "scenes": {
+            "scene_09c": {
+                "id": 156,
+                "description": "No banner"
+            },
+            "scene_09d": {
+                "id": 157,
+                "description": "No banner"
+            },
+            "scene_09e": {
+                "id": 158,
+                "description": "No banner"
+            },
+            "scene_09f": {
+                "id": 159,
+                "description": "No banner"
+            },
+            "scene_0a0": {
+                "id": 160,
+                "description": "No banner"
+            },
+            "scene_0a1": {
+                "id": 161,
+                "description": "No banner"
+            },
+            "scene_0a2": {
+                "id": 162,
+                "description": "No banner"
+            },
+            "quarters_0a3": {
+                "id": 163,
+                "description": "Banner \"Quarters\""
+            },
+            "dining_0a4": {
+                "id": 164,
+                "description": "Banner \"Dining\""
+            },
+            "library_0a5": {
+                "id": 165,
+                "description": "Banner \"Library\""
+            },
+            "scene_0a6": {
+                "id": 166,
+                "description": "No banner"
+            },
+            "scene_0a7": {
+                "id": 167,
+                "description": "No banner"
+            },
+            "chamber_0a8": {
+                "id": 168,
+                "description": "Banner \"Chamber\""
+            },
+            "lounge_0a9": {
+                "id": 169,
+                "description": "Banner \"Lounge\""
+            },
+            "lounge_0aa": {
+                "id": 170,
+                "description": "Banner \"Lounge\""
+            },
+            "scene_0ab": {
+                "id": 171,
+                "description": "No banner"
+            },
+            "scene_0ac": {
+                "id": 172,
+                "description": "No banner"
+            },
+            "jail_0ad": {
+                "id": 173,
+                "description": "Banner \"Jail\""
+            },
+            "pantry_0ae": {
+                "id": 174,
+                "description": "Banner \"Pantry\""
+            },
+            "scene_0af": {
+                "id": 175,
+                "description": "No banner"
+            },
+            "scene_0b0": {
+                "id": 176,
+                "description": "No banner"
+            },
+            "scene_0b1": {
+                "id": 177,
+                "description": "No banner"
+            },
+            "princess_0b2": {
+                "id": 178,
+                "description": "Banner \"Princess\""
+            },
+            "king_0b3": {
+                "id": 179,
+                "description": "Banner \"King\""
+            },
+            "scene_0b4": {
+                "id": 180,
+                "description": "No banner"
+            },
+            "scene_0b5": {
+                "id": 181,
+                "description": "No banner"
+            },
+            "scene_0b6": {
+                "id": 182,
+                "description": "No banner"
+            },
+            "tower_0b7": {
+                "id": 183,
+                "description": "Banner \"Tower\""
+            },
+            "scene_0b8": {
+                "id": 184,
+                "description": "No banner"
+            },
+            "scene_0b9": {
+                "id": 185,
+                "description": "No banner"
+            },
+            "scene_0ba": {
+                "id": 186,
+                "description": "No banner"
+            },
+            "tower_0bb": {
+                "id": 187,
+                "description": "Banner \"Tower\""
+            },
+            "scene_0bc": {
+                "id": 188,
+                "description": "No banner"
+            },
+            "scene_0bd": {
+                "id": 189,
+                "description": "No banner"
+            }
+        }
+    },
+    "loire": {
+        "prefix": "lr",
+        "description": "Loire (banners $0BE, $0F0), 1st Ave., 2nd Ave., its houses, shops, Tourist, Police, Jail, Lobby, Bar, Cafe, in its stages; later Loire scenes with Jean's, Winery and the Quintet office easter egg ($328-$32E), Races ($32F)",
+        "scenes": {
+            "loire_0be": {
+                "id": 190,
+                "description": "Banner \"Loire\""
+            },
+            "winery_0bf": {
+                "id": 191,
+                "description": "Banner \"Winery\""
+            },
+            "scene_0c0": {
+                "id": 192,
+                "description": "No banner"
+            },
+            "papilo_s_0c1": {
+                "id": 193,
+                "description": "Banner \"Papilo's\""
+            },
+            "scene_0c2": {
+                "id": 194,
+                "description": "No banner"
+            },
+            "bounty_s_0c3": {
+                "id": 195,
+                "description": "Banner \"Bounty's\""
+            },
+            "scene_0c4": {
+                "id": 196,
+                "description": "No banner"
+            },
+            "scene_0c5": {
+                "id": 197,
+                "description": "No banner"
+            },
+            "scene_0c6": {
+                "id": 198,
+                "description": "No banner"
+            },
+            "merchant_0c7": {
+                "id": 199,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_0c8": {
+                "id": 200,
+                "description": "No banner"
+            },
+            "scene_0c9": {
+                "id": 201,
+                "description": "No banner"
+            },
+            "jean_s_0ca": {
+                "id": 202,
+                "description": "Banner \"Jean's\""
+            },
+            "scene_0cb": {
+                "id": 203,
+                "description": "No banner"
+            },
+            "matis_s_0cc": {
+                "id": 204,
+                "description": "Banner \"Matis's\""
+            },
+            "louis_s_0cd": {
+                "id": 205,
+                "description": "Banner \"Louis's\""
+            },
+            "scene_0ce": {
+                "id": 206,
+                "description": "No banner"
+            },
+            "simone_s_0cf": {
+                "id": 207,
+                "description": "Banner \"Simone's\""
+            },
+            "magishop_0d0": {
+                "id": 208,
+                "description": "Banner \"Magishop\""
+            },
+            "fortunes_0d1": {
+                "id": 209,
+                "description": "Banner \"Fortunes\""
+            },
+            "1st_ave_0d3": {
+                "id": 211,
+                "description": "Banner \"1st Ave.\""
+            },
+            "2nd_ave_0d4": {
+                "id": 212,
+                "description": "Banner \"2nd Ave.\""
+            },
+            "matis_s_0d5": {
+                "id": 213,
+                "description": "Banner \"Matis's\""
+            },
+            "pierre_s_0d6": {
+                "id": 214,
+                "description": "Banner \"Pierre's\""
+            },
+            "merchant_0d7": {
+                "id": 215,
+                "description": "Banner \"Merchant\""
+            },
+            "magishop_0d8": {
+                "id": 216,
+                "description": "Banner \"Magishop\""
+            },
+            "bounty_s_0d9": {
+                "id": 217,
+                "description": "Banner \"Bounty's\""
+            },
+            "scene_0da": {
+                "id": 218,
+                "description": "No banner"
+            },
+            "scene_0db": {
+                "id": 219,
+                "description": "No banner"
+            },
+            "scene_0dc": {
+                "id": 220,
+                "description": "No banner"
+            },
+            "scene_0dd": {
+                "id": 221,
+                "description": "No banner"
+            },
+            "scene_0de": {
+                "id": 222,
+                "description": "No banner"
+            },
+            "jean_s_0df": {
+                "id": 223,
+                "description": "Banner \"Jean's\""
+            },
+            "scene_0e0": {
+                "id": 224,
+                "description": "No banner"
+            },
+            "scene_0e1": {
+                "id": 225,
+                "description": "No banner"
+            },
+            "winery_0e2": {
+                "id": 226,
+                "description": "Banner \"Winery\""
+            },
+            "scene_0e3": {
+                "id": 227,
+                "description": "No banner"
+            },
+            "papilo_s_0e4": {
+                "id": 228,
+                "description": "Banner \"Papilo's\""
+            },
+            "scene_0e5": {
+                "id": 229,
+                "description": "No banner"
+            },
+            "scene_0e6": {
+                "id": 230,
+                "description": "No banner"
+            },
+            "scene_0e7": {
+                "id": 231,
+                "description": "No banner"
+            },
+            "scene_0e8": {
+                "id": 232,
+                "description": "No banner"
+            },
+            "scene_0e9": {
+                "id": 233,
+                "description": "No banner"
+            },
+            "scene_0ea": {
+                "id": 234,
+                "description": "No banner"
+            },
+            "marily_s_0eb": {
+                "id": 235,
+                "description": "Banner \"Marily's\""
+            },
+            "scene_0ec": {
+                "id": 236,
+                "description": "No banner"
+            },
+            "tourist_0ed": {
+                "id": 237,
+                "description": "Banner \"Tourist\""
+            },
+            "police_0ee": {
+                "id": 238,
+                "description": "Banner \"Police\""
+            },
+            "jail_0ef": {
+                "id": 239,
+                "description": "Banner \"Jail\""
+            },
+            "loire_0f0": {
+                "id": 240,
+                "description": "Banner \"Loire\""
+            },
+            "scene_0f1": {
+                "id": 241,
+                "description": "No banner"
+            },
+            "matis_s_0f2": {
+                "id": 242,
+                "description": "Banner \"Matis's\""
+            },
+            "scene_0f3": {
+                "id": 243,
+                "description": "No banner"
+            },
+            "pierre_s_0f4": {
+                "id": 244,
+                "description": "Banner \"Pierre's\""
+            },
+            "scene_0f5": {
+                "id": 245,
+                "description": "No banner"
+            },
+            "merchant_0f6": {
+                "id": 246,
+                "description": "Banner \"Merchant\""
+            },
+            "magishop_0f7": {
+                "id": 247,
+                "description": "Banner \"Magishop\""
+            },
+            "lobby_0f8": {
+                "id": 248,
+                "description": "Banner \"Lobby\""
+            },
+            "bar_0f9": {
+                "id": 249,
+                "description": "Banner \"Bar\""
+            },
+            "cafe_0fa": {
+                "id": 250,
+                "description": "Banner \"Cafe\""
+            },
+            "scene_0fb": {
+                "id": 251,
+                "description": "No banner"
+            },
+            "scene_0fc": {
+                "id": 252,
+                "description": "No banner"
+            },
+            "scene_0fd": {
+                "id": 253,
+                "description": "No banner"
+            },
+            "scene_0fe": {
+                "id": 254,
+                "description": "No banner"
+            },
+            "scene_0ff": {
+                "id": 255,
+                "description": "No banner"
+            },
+            "scene_320": {
+                "id": 800,
+                "description": "No banner"
+            },
+            "scene_321": {
+                "id": 801,
+                "description": "No banner"
+            },
+            "scene_322": {
+                "id": 802,
+                "description": "No banner"
+            },
+            "jean_s_323": {
+                "id": 803,
+                "description": "Banner \"Jean's\""
+            },
+            "scene_324": {
+                "id": 804,
+                "description": "No banner"
+            },
+            "scene_325": {
+                "id": 805,
+                "description": "No banner"
+            },
+            "winery_326": {
+                "id": 806,
+                "description": "Banner \"Winery\""
+            },
+            "scene_327": {
+                "id": 807,
+                "description": "No banner"
+            },
+            "dev_dept_328": {
+                "id": 808,
+                "description": "Banner \"Dev. Dept\""
+            },
+            "sound_329": {
+                "id": 809,
+                "description": "Banner \"Sound\""
+            },
+            "general_32a": {
+                "id": 810,
+                "description": "Banner \"General\""
+            },
+            "quintet_32b": {
+                "id": 811,
+                "description": "Banner \"Quintet\""
+            },
+            "pres_32c": {
+                "id": 812,
+                "description": "Banner \"Pres.\""
+            },
+            "planning_32d": {
+                "id": 813,
+                "description": "Banner \"Planning\""
+            },
+            "graphic_32e": {
+                "id": 814,
+                "description": "Banner \"Graphic\""
+            },
+            "races_32f": {
+                "id": 815,
+                "description": "Banner \"Races\""
+            },
+            "scene_330": {
+                "id": 816,
+                "description": "No banner"
+            },
+            "papilo_s_331": {
+                "id": 817,
+                "description": "Banner \"Papilo's\""
+            },
+            "scene_332": {
+                "id": 818,
+                "description": "No banner"
+            },
+            "scene_333": {
+                "id": 819,
+                "description": "No banner"
+            },
+            "scene_334": {
+                "id": 820,
+                "description": "No banner"
+            }
+        }
+    },
+    "grecliff": {
+        "prefix": "gc",
+        "description": "Grecliff (banner $147): cliffs and caves",
+        "scenes": {
+            "scene_145": {
+                "id": 325,
+                "description": "No banner"
+            },
+            "scene_146": {
+                "id": 326,
+                "description": "No banner"
+            },
+            "grecliff_147": {
+                "id": 327,
+                "description": "Banner \"Grecliff\""
+            },
+            "scene_148": {
+                "id": 328,
+                "description": "No banner"
+            },
+            "scene_149": {
+                "id": 329,
+                "description": "No banner"
+            },
+            "scene_14a": {
+                "id": 330,
+                "description": "No banner"
+            },
+            "scene_14b": {
+                "id": 331,
+                "description": "No banner"
+            },
+            "scene_14c": {
+                "id": 332,
+                "description": "No banner"
+            },
+            "scene_14d": {
+                "id": 333,
+                "description": "No banner"
+            },
+            "scene_14e": {
+                "id": 334,
+                "description": "No banner"
+            },
+            "scene_14f": {
+                "id": 335,
+                "description": "No banner"
+            },
+            "scene_150": {
+                "id": 336,
+                "description": "No banner"
+            },
+            "scene_151": {
+                "id": 337,
+                "description": "No banner"
+            },
+            "scene_152": {
+                "id": 338,
+                "description": "No banner"
+            },
+            "scene_153": {
+                "id": 339,
+                "description": "No banner"
+            },
+            "scene_154": {
+                "id": 340,
+                "description": "No banner"
+            },
+            "scene_155": {
+                "id": 341,
+                "description": "No banner"
+            },
+            "scene_156": {
+                "id": 342,
+                "description": "No banner"
+            },
+            "scene_157": {
+                "id": 343,
+                "description": "No banner"
+            },
+            "scene_158": {
+                "id": 344,
+                "description": "No banner"
+            },
+            "scene_159": {
+                "id": 345,
+                "description": "No banner"
+            },
+            "scene_15a": {
+                "id": 346,
+                "description": "No banner"
+            },
+            "scene_15b": {
+                "id": 347,
+                "description": "No banner"
+            }
+        }
+    },
+    "zue": {
+        "prefix": "zu",
+        "description": "Zue (banner $15E), Altars 1-3 ($16C-$16E), boss room ($170)",
+        "scenes": {
+            "zue_15e": {
+                "id": 350,
+                "description": "Banner \"Zue\""
+            },
+            "scene_15f": {
+                "id": 351,
+                "description": "No banner"
+            },
+            "scene_160": {
+                "id": 352,
+                "description": "No banner"
+            },
+            "scene_161": {
+                "id": 353,
+                "description": "No banner"
+            },
+            "scene_162": {
+                "id": 354,
+                "description": "No banner"
+            },
+            "scene_163": {
+                "id": 355,
+                "description": "No banner"
+            },
+            "scene_164": {
+                "id": 356,
+                "description": "No banner"
+            },
+            "scene_165": {
+                "id": 357,
+                "description": "No banner"
+            },
+            "scene_166": {
+                "id": 358,
+                "description": "No banner"
+            },
+            "scene_167": {
+                "id": 359,
+                "description": "No banner"
+            },
+            "scene_168": {
+                "id": 360,
+                "description": "No banner"
+            },
+            "scene_169": {
+                "id": 361,
+                "description": "No banner"
+            },
+            "scene_16a": {
+                "id": 362,
+                "description": "No banner"
+            },
+            "scene_16b": {
+                "id": 363,
+                "description": "No banner"
+            },
+            "altar_1_16c": {
+                "id": 364,
+                "description": "Banner \"Altar 1\""
+            },
+            "altar_2_16d": {
+                "id": 365,
+                "description": "Banner \"Altar 2\""
+            },
+            "altar_3_16e": {
+                "id": 366,
+                "description": "Banner \"Altar 3\""
+            },
+            "scene_16f": {
+                "id": 367,
+                "description": "No banner"
+            },
+            "scene_170": {
+                "id": 368,
+                "description": "No banner"
+            },
+            "scene_171": {
+                "id": 369,
+                "description": "No banner"
+            }
+        }
+    },
+    "eklemata": {
+        "prefix": "ek",
+        "description": "Eklemata (banner $172): snow fields and ice caves",
+        "scenes": {
+            "eklemata_172": {
+                "id": 370,
+                "description": "Banner \"Eklemata\""
+            },
+            "scene_173": {
+                "id": 371,
+                "description": "No banner"
+            },
+            "scene_174": {
+                "id": 372,
+                "description": "No banner"
+            },
+            "scene_175": {
+                "id": 373,
+                "description": "No banner"
+            },
+            "scene_176": {
+                "id": 374,
+                "description": "No banner"
+            },
+            "scene_177": {
+                "id": 375,
+                "description": "No banner"
+            },
+            "scene_178": {
+                "id": 376,
+                "description": "No banner"
+            },
+            "scene_179": {
+                "id": 377,
+                "description": "No banner"
+            },
+            "scene_17a": {
+                "id": 378,
+                "description": "No banner"
+            },
+            "scene_17b": {
+                "id": 379,
+                "description": "No banner"
+            },
+            "scene_17c": {
+                "id": 380,
+                "description": "No banner"
+            },
+            "scene_17d": {
+                "id": 381,
+                "description": "No banner"
+            },
+            "scene_17e": {
+                "id": 382,
+                "description": "No banner"
+            },
+            "scene_17f": {
+                "id": 383,
+                "description": "No banner"
+            },
+            "scene_180": {
+                "id": 384,
+                "description": "No banner"
+            },
+            "scene_181": {
+                "id": 385,
+                "description": "No banner"
+            },
+            "scene_182": {
+                "id": 386,
+                "description": "No banner"
+            },
+            "scene_183": {
+                "id": 387,
+                "description": "No banner"
+            },
+            "scene_184": {
+                "id": 388,
+                "description": "No banner"
+            },
+            "scene_185": {
+                "id": 389,
+                "description": "No banner"
+            },
+            "scene_186": {
+                "id": 390,
+                "description": "No banner"
+            },
+            "scene_187": {
+                "id": 391,
+                "description": "No banner"
+            },
+            "scene_188": {
+                "id": 392,
+                "description": "No banner"
+            },
+            "scene_189": {
+                "id": 393,
+                "description": "No banner"
+            },
+            "scene_18a": {
+                "id": 394,
+                "description": "No banner"
+            },
+            "scene_18b": {
+                "id": 395,
+                "description": "No banner"
+            }
+        }
+    },
+    "norfest": {
+        "prefix": "nf",
+        "description": "Norfest forest (banner $1A2), Bridge ($195)",
+        "scenes": {
+            "scene_190": {
+                "id": 400,
+                "description": "No banner"
+            },
+            "scene_191": {
+                "id": 401,
+                "description": "No banner"
+            },
+            "scene_192": {
+                "id": 402,
+                "description": "No banner"
+            },
+            "scene_193": {
+                "id": 403,
+                "description": "No banner"
+            },
+            "scene_194": {
+                "id": 404,
+                "description": "No banner"
+            },
+            "bridge_195": {
+                "id": 405,
+                "description": "Banner \"Bridge\""
+            },
+            "scene_196": {
+                "id": 406,
+                "description": "No banner"
+            },
+            "scene_197": {
+                "id": 407,
+                "description": "No banner"
+            },
+            "scene_198": {
+                "id": 408,
+                "description": "No banner"
+            },
+            "scene_199": {
+                "id": 409,
+                "description": "No banner"
+            },
+            "scene_19a": {
+                "id": 410,
+                "description": "No banner"
+            },
+            "scene_19b": {
+                "id": 411,
+                "description": "No banner"
+            },
+            "scene_19c": {
+                "id": 412,
+                "description": "No banner"
+            },
+            "scene_19d": {
+                "id": 413,
+                "description": "No banner"
+            },
+            "scene_19e": {
+                "id": 414,
+                "description": "No banner"
+            },
+            "scene_19f": {
+                "id": 415,
+                "description": "No banner"
+            },
+            "scene_1a0": {
+                "id": 416,
+                "description": "No banner"
+            },
+            "norfest_1a2": {
+                "id": 418,
+                "description": "Banner \"Norfest\""
+            }
+        }
+    },
+    "castle_1d6": {
+        "prefix": "ca",
+        "description": "Castle (banner $1D6) with Hall, Library, Storage, Guards, Dining, Kitchen, Royalty, Chapel, Chamber",
+        "scenes": {
+            "castle_1d6": {
+                "id": 470,
+                "description": "Banner \"Castle\""
+            },
+            "scene_1d7": {
+                "id": 471,
+                "description": "No banner"
+            },
+            "hall_1d8": {
+                "id": 472,
+                "description": "Banner \"Hall\""
+            },
+            "scene_1d9": {
+                "id": 473,
+                "description": "No banner"
+            },
+            "scene_1da": {
+                "id": 474,
+                "description": "No banner"
+            },
+            "scene_1db": {
+                "id": 475,
+                "description": "No banner"
+            },
+            "library_1dc": {
+                "id": 476,
+                "description": "Banner \"Library\""
+            },
+            "storage_1dd": {
+                "id": 477,
+                "description": "Banner \"Storage\""
+            },
+            "guards_1de": {
+                "id": 478,
+                "description": "Banner \"Guards\""
+            },
+            "scene_1df": {
+                "id": 479,
+                "description": "No banner"
+            },
+            "dining_1e0": {
+                "id": 480,
+                "description": "Banner \"Dining\""
+            },
+            "kitchen_1e1": {
+                "id": 481,
+                "description": "Banner \"Kitchen\""
+            },
+            "scene_1e2": {
+                "id": 482,
+                "description": "No banner"
+            },
+            "royalty_1e3": {
+                "id": 483,
+                "description": "Banner \"Royalty\""
+            },
+            "chapel_1e4": {
+                "id": 484,
+                "description": "Banner \"Chapel\""
+            },
+            "scene_1e5": {
+                "id": 485,
+                "description": "No banner"
+            },
+            "chamber_1e6": {
+                "id": 486,
+                "description": "Banner \"Chamber\""
+            },
+            "scene_1e7": {
+                "id": 487,
+                "description": "No banner"
+            },
+            "scene_1e8": {
+                "id": 488,
+                "description": "No banner"
+            },
+            "scene_1e9": {
+                "id": 489,
+                "description": "No banner"
+            },
+            "chapel_1ea": {
+                "id": 490,
+                "description": "Banner \"Chapel\""
+            },
+            "scene_1eb": {
+                "id": 491,
+                "description": "No banner"
+            },
+            "scene_1ec": {
+                "id": 492,
+                "description": "No banner"
+            },
+            "scene_1ed": {
+                "id": 493,
+                "description": "No banner"
+            },
+            "scene_1ee": {
+                "id": 494,
+                "description": "No banner"
+            },
+            "scene_1ef": {
+                "id": 495,
+                "description": "No banner"
+            },
+            "scene_1f0": {
+                "id": 496,
+                "description": "No banner"
+            },
+            "scene_1f1": {
+                "id": 497,
+                "description": "No banner"
+            },
+            "scene_1f2": {
+                "id": 498,
+                "description": "No banner"
+            },
+            "scene_1f3": {
+                "id": 499,
+                "description": "No banner"
+            }
+        }
+    },
+    "storkolm": {
+        "prefix": "st",
+        "description": "Storkolm (banner $1F4) and Elle's house ($1F7)",
+        "scenes": {
+            "storkolm_1f4": {
+                "id": 500,
+                "description": "Banner \"Storkolm\""
+            },
+            "scene_1f5": {
+                "id": 501,
+                "description": "No banner"
+            },
+            "scene_1f6": {
+                "id": 502,
+                "description": "No banner"
+            },
+            "elle_s_1f7": {
+                "id": 503,
+                "description": "Banner \"Elle's\""
+            },
+            "scene_1f9": {
+                "id": 505,
+                "description": "No banner"
+            },
+            "scene_1fa": {
+                "id": 506,
+                "description": "No banner"
+            },
+            "scene_1fb": {
+                "id": 507,
+                "description": "No banner"
+            }
+        }
+    },
+    "field_areas": {
+        "prefix": "fa",
+        "description": "Small overworld sub-areas: Dryvale ($205), Taklama ($206), Gobi ($207), Guiana ($208), Airsrock ($209), Sahara ($27A), Polynese ($2BC), Mush ($2CA), Gumin ($2D2) and the forest, cave and ruin areas between them",
+        "scenes": {
+            "scene_204": {
+                "id": 516,
+                "description": "No banner"
+            },
+            "dryvale_205": {
+                "id": 517,
+                "description": "Banner \"Dryvale\""
+            },
+            "taklama_206": {
+                "id": 518,
+                "description": "Banner \"Taklama\""
+            },
+            "gobi_207": {
+                "id": 519,
+                "description": "Banner \"Gobi\""
+            },
+            "guiana_208": {
+                "id": 520,
+                "description": "Banner \"Guiana\""
+            },
+            "airsrock_209": {
+                "id": 521,
+                "description": "Banner \"Airsrock\""
+            },
+            "sahara_27a": {
+                "id": 634,
+                "description": "Banner \"Sahara\""
+            },
+            "polynese_2bc": {
+                "id": 700,
+                "description": "Banner \"Polynese\""
+            },
+            "scene_2bd": {
+                "id": 701,
+                "description": "No banner"
+            },
+            "scene_2be": {
+                "id": 702,
+                "description": "No banner"
+            },
+            "scene_2bf": {
+                "id": 703,
+                "description": "No banner"
+            },
+            "scene_2c3": {
+                "id": 707,
+                "description": "No banner"
+            },
+            "scene_2c4": {
+                "id": 708,
+                "description": "No banner"
+            },
+            "scene_2c5": {
+                "id": 709,
+                "description": "No banner"
+            },
+            "scene_2c7": {
+                "id": 711,
+                "description": "No banner"
+            },
+            "scene_2c9": {
+                "id": 713,
+                "description": "No banner"
+            },
+            "mush_2ca": {
+                "id": 714,
+                "description": "Banner \"Mush\""
+            },
+            "scene_2cc": {
+                "id": 716,
+                "description": "No banner"
+            },
+            "scene_2cd": {
+                "id": 717,
+                "description": "No banner"
+            },
+            "scene_2cf": {
+                "id": 719,
+                "description": "No banner"
+            },
+            "scene_2d0": {
+                "id": 720,
+                "description": "No banner"
+            },
+            "gumin_2d2": {
+                "id": 722,
+                "description": "Banner \"Gumin\""
+            },
+            "scene_2d3": {
+                "id": 723,
+                "description": "No banner"
+            },
+            "scene_2d5": {
+                "id": 725,
+                "description": "No banner"
+            },
+            "scene_2d6": {
+                "id": 726,
+                "description": "No banner"
+            },
+            "scene_2d7": {
+                "id": 727,
+                "description": "No banner"
+            },
+            "scene_2da": {
+                "id": 730,
+                "description": "No banner"
+            },
+            "scene_2db": {
+                "id": 731,
+                "description": "No banner"
+            },
+            "scene_2dc": {
+                "id": 732,
+                "description": "No banner"
+            },
+            "scene_2e0": {
+                "id": 736,
+                "description": "No banner"
+            }
+        }
+    },
+    "canyon": {
+        "prefix": "cn",
+        "description": "Canyon (banner $212) caves and the Cavern ($21B)",
+        "scenes": {
+            "canyon_212": {
+                "id": 530,
+                "description": "Banner \"Canyon\""
+            },
+            "scene_213": {
+                "id": 531,
+                "description": "No banner"
+            },
+            "scene_214": {
+                "id": 532,
+                "description": "No banner"
+            },
+            "scene_215": {
+                "id": 533,
+                "description": "No banner"
+            },
+            "scene_216": {
+                "id": 534,
+                "description": "No banner"
+            },
+            "scene_217": {
+                "id": 535,
+                "description": "No banner"
+            },
+            "scene_218": {
+                "id": 536,
+                "description": "No banner"
+            },
+            "scene_219": {
+                "id": 537,
+                "description": "No banner"
+            },
+            "scene_21a": {
+                "id": 538,
+                "description": "No banner"
+            },
+            "cavern_21b": {
+                "id": 539,
+                "description": "Banner \"Cavern\""
+            }
+        }
+    },
+    "tower_21c": {
+        "prefix": "tw",
+        "description": "Tower (banner $21C)",
+        "scenes": {
+            "tower_21c": {
+                "id": 540,
+                "description": "Banner \"Tower\""
+            },
+            "scene_21d": {
+                "id": 541,
+                "description": "No banner"
+            },
+            "scene_21e": {
+                "id": 542,
+                "description": "No banner"
+            },
+            "scene_21f": {
+                "id": 543,
+                "description": "No banner"
+            },
+            "scene_220": {
+                "id": 544,
+                "description": "No banner"
+            }
+        }
+    },
+    "beruga_lab": {
+        "prefix": "bl",
+        "description": "Elevator ($226), Lab 1F ($227) and the lab rooms",
+        "scenes": {
+            "elevator_226": {
+                "id": 550,
+                "description": "Banner \"Elevator\""
+            },
+            "lab_1f_227": {
+                "id": 551,
+                "description": "Banner \"Lab 1F\""
+            },
+            "scene_228": {
+                "id": 552,
+                "description": "No banner"
+            },
+            "scene_229": {
+                "id": 553,
+                "description": "No banner"
+            },
+            "scene_22a": {
+                "id": 554,
+                "description": "No banner"
+            },
+            "scene_22b": {
+                "id": 555,
+                "description": "No banner"
+            },
+            "scene_22c": {
+                "id": 556,
+                "description": "No banner"
+            },
+            "scene_22d": {
+                "id": 557,
+                "description": "No banner"
+            },
+            "scene_22e": {
+                "id": 558,
+                "description": "No banner"
+            },
+            "scene_22f": {
+                "id": 559,
+                "description": "No banner"
+            },
+            "scene_230": {
+                "id": 560,
+                "description": "No banner"
+            },
+            "scene_231": {
+                "id": 561,
+                "description": "No banner"
+            }
+        }
+    },
+    "great_lake_caverns": {
+        "prefix": "gl",
+        "description": "Waterfall caverns ending in the Hiterodon boss room ($24C)",
+        "scenes": {
+            "scene_23a": {
+                "id": 570,
+                "description": "No banner"
+            },
+            "scene_23b": {
+                "id": 571,
+                "description": "No banner"
+            },
+            "scene_23c": {
+                "id": 572,
+                "description": "No banner"
+            },
+            "scene_23d": {
+                "id": 573,
+                "description": "No banner"
+            },
+            "scene_23e": {
+                "id": 574,
+                "description": "No banner"
+            },
+            "scene_23f": {
+                "id": 575,
+                "description": "No banner"
+            },
+            "scene_240": {
+                "id": 576,
+                "description": "No banner"
+            },
+            "scene_241": {
+                "id": 577,
+                "description": "No banner"
+            },
+            "scene_242": {
+                "id": 578,
+                "description": "No banner"
+            },
+            "scene_243": {
+                "id": 579,
+                "description": "No banner"
+            },
+            "scene_244": {
+                "id": 580,
+                "description": "No banner"
+            },
+            "scene_245": {
+                "id": 581,
+                "description": "No banner"
+            },
+            "scene_246": {
+                "id": 582,
+                "description": "No banner"
+            },
+            "scene_247": {
+                "id": 583,
+                "description": "No banner"
+            },
+            "scene_248": {
+                "id": 584,
+                "description": "No banner"
+            },
+            "scene_249": {
+                "id": 585,
+                "description": "No banner"
+            },
+            "scene_24a": {
+                "id": 586,
+                "description": "No banner"
+            },
+            "scene_24b": {
+                "id": 587,
+                "description": "No banner"
+            },
+            "scene_24c": {
+                "id": 588,
+                "description": "No banner"
+            }
+        }
+    },
+    "sewer": {
+        "prefix": "sw",
+        "description": "Sewer (banner $24E), Control ($252), Pond ($254)",
+        "scenes": {
+            "sewer_24e": {
+                "id": 590,
+                "description": "Banner \"Sewer\""
+            },
+            "scene_24f": {
+                "id": 591,
+                "description": "No banner"
+            },
+            "scene_250": {
+                "id": 592,
+                "description": "No banner"
+            },
+            "scene_251": {
+                "id": 593,
+                "description": "No banner"
+            },
+            "control_252": {
+                "id": 594,
+                "description": "Banner \"Control\""
+            },
+            "scene_253": {
+                "id": 595,
+                "description": "No banner"
+            },
+            "pond_254": {
+                "id": 596,
+                "description": "Banner \"Pond\""
+            },
+            "scene_255": {
+                "id": 597,
+                "description": "No banner"
+            },
+            "scene_256": {
+                "id": 598,
+                "description": "No banner"
+            }
+        }
+    },
+    "labtower": {
+        "prefix": "lt",
+        "description": "Labtower (banner $258)",
+        "scenes": {
+            "labtower_258": {
+                "id": 600,
+                "description": "Banner \"Labtower\""
+            },
+            "scene_259": {
+                "id": 601,
+                "description": "No banner"
+            },
+            "scene_25a": {
+                "id": 602,
+                "description": "No banner"
+            },
+            "scene_25b": {
+                "id": 603,
+                "description": "No banner"
+            },
+            "scene_25c": {
+                "id": 604,
+                "description": "No banner"
+            },
+            "scene_25d": {
+                "id": 605,
+                "description": "No banner"
+            },
+            "scene_25e": {
+                "id": 606,
+                "description": "No banner"
+            },
+            "scene_25f": {
+                "id": 607,
+                "description": "No banner"
+            },
+            "scene_260": {
+                "id": 608,
+                "description": "No banner"
+            },
+            "scene_261": {
+                "id": 609,
+                "description": "No banner"
+            },
+            "scene_262": {
+                "id": 610,
+                "description": "No banner"
+            },
+            "scene_263": {
+                "id": 611,
+                "description": "No banner"
+            },
+            "scene_264": {
+                "id": 612,
+                "description": "No banner"
+            },
+            "scene_265": {
+                "id": 613,
+                "description": "No banner"
+            },
+            "scene_266": {
+                "id": 614,
+                "description": "No banner"
+            },
+            "scene_267": {
+                "id": 615,
+                "description": "No banner"
+            },
+            "scene_268": {
+                "id": 616,
+                "description": "No banner"
+            },
+            "scene_269": {
+                "id": 617,
+                "description": "No banner"
+            },
+            "scene_26a": {
+                "id": 618,
+                "description": "No banner"
+            },
+            "scene_26b": {
+                "id": 619,
+                "description": "No banner"
+            },
+            "scene_26c": {
+                "id": 620,
+                "description": "No banner"
+            },
+            "scene_26d": {
+                "id": 621,
+                "description": "No banner"
+            },
+            "scene_26e": {
+                "id": 622,
+                "description": "No banner"
+            },
+            "scene_26f": {
+                "id": 623,
+                "description": "No banner"
+            },
+            "scene_270": {
+                "id": 624,
+                "description": "No banner"
+            }
+        }
+    },
+    "airship": {
+        "prefix": "as",
+        "description": "Airship outside ($28A-$28C) and the red interior with the security system ($28D-$296)",
+        "scenes": {
+            "scene_28a": {
+                "id": 650,
+                "description": "No banner"
+            },
+            "scene_28b": {
+                "id": 651,
+                "description": "No banner"
+            },
+            "scene_28c": {
+                "id": 652,
+                "description": "No banner"
+            },
+            "scene_28d": {
+                "id": 653,
+                "description": "No banner"
+            },
+            "scene_28e": {
+                "id": 654,
+                "description": "No banner"
+            },
+            "scene_28f": {
+                "id": 655,
+                "description": "No banner"
+            },
+            "scene_290": {
+                "id": 656,
+                "description": "No banner"
+            },
+            "scene_291": {
+                "id": 657,
+                "description": "No banner"
+            },
+            "scene_292": {
+                "id": 658,
+                "description": "No banner"
+            },
+            "scene_293": {
+                "id": 659,
+                "description": "No banner"
+            },
+            "scene_294": {
+                "id": 660,
+                "description": "No banner"
+            },
+            "scene_295": {
+                "id": 661,
+                "description": "No banner"
+            },
+            "scene_296": {
+                "id": 662,
+                "description": "No banner"
+            }
+        }
+    },
+    "freedom": {
+        "prefix": "fr",
+        "description": "Freedom (banners $34B, $356, $36F, $3AA) in its stages: houses, Eddy's, Bell's, Kidsgart, Pub, Inn, shops, Police, Jail, Tourist, Furn., Realtor, Blk Mkt, Stoma's, 3 girls', harbour",
+        "scenes": {
+            "scene_335": {
+                "id": 821,
+                "description": "No banner"
+            },
+            "scene_336": {
+                "id": 822,
+                "description": "No banner"
+            },
+            "scene_337": {
+                "id": 823,
+                "description": "No banner"
+            },
+            "scene_338": {
+                "id": 824,
+                "description": "No banner"
+            },
+            "scene_339": {
+                "id": 825,
+                "description": "No banner"
+            },
+            "scene_33a": {
+                "id": 826,
+                "description": "No banner"
+            },
+            "scene_33b": {
+                "id": 827,
+                "description": "No banner"
+            },
+            "scene_33c": {
+                "id": 828,
+                "description": "No banner"
+            },
+            "scene_33d": {
+                "id": 829,
+                "description": "No banner"
+            },
+            "scene_33e": {
+                "id": 830,
+                "description": "No banner"
+            },
+            "home_33f": {
+                "id": 831,
+                "description": "Banner \"Home\""
+            },
+            "scene_340": {
+                "id": 832,
+                "description": "No banner"
+            },
+            "scene_341": {
+                "id": 833,
+                "description": "No banner"
+            },
+            "scene_342": {
+                "id": 834,
+                "description": "No banner"
+            },
+            "marily_s_343": {
+                "id": 835,
+                "description": "Banner \"Marily's\""
+            },
+            "tourist_344": {
+                "id": 836,
+                "description": "Banner \"Tourist\""
+            },
+            "scene_345": {
+                "id": 837,
+                "description": "No banner"
+            },
+            "police_346": {
+                "id": 838,
+                "description": "Banner \"Police\""
+            },
+            "scene_347": {
+                "id": 839,
+                "description": "No banner"
+            },
+            "jail_348": {
+                "id": 840,
+                "description": "Banner \"Jail\""
+            },
+            "furn_349": {
+                "id": 841,
+                "description": "Banner \"Furn.\""
+            },
+            "realtor_34a": {
+                "id": 842,
+                "description": "Banner \"Realtor\""
+            },
+            "freedom_34b": {
+                "id": 843,
+                "description": "Banner \"Freedom\""
+            },
+            "eddy_s_34c": {
+                "id": 844,
+                "description": "Banner \"Eddy's\""
+            },
+            "bell_s_34d": {
+                "id": 845,
+                "description": "Banner \"Bell's\""
+            },
+            "kidsgart_34e": {
+                "id": 846,
+                "description": "Banner \"Kidsgart\""
+            },
+            "pub_34f": {
+                "id": 847,
+                "description": "Banner \"Pub\""
+            },
+            "inn_350": {
+                "id": 848,
+                "description": "Banner \"Inn\""
+            },
+            "scene_351": {
+                "id": 849,
+                "description": "No banner"
+            },
+            "merchant_352": {
+                "id": 850,
+                "description": "Banner \"Merchant\""
+            },
+            "magishop_353": {
+                "id": 851,
+                "description": "Banner \"Magishop\""
+            },
+            "stoma_s_354": {
+                "id": 852,
+                "description": "Banner \"Stoma's\""
+            },
+            "3_girls_355": {
+                "id": 853,
+                "description": "Banner \"3 girls'\""
+            },
+            "freedom_356": {
+                "id": 854,
+                "description": "Banner \"Freedom\""
+            },
+            "eddy_s_357": {
+                "id": 855,
+                "description": "Banner \"Eddy's\""
+            },
+            "scene_358": {
+                "id": 856,
+                "description": "No banner"
+            },
+            "bell_s_359": {
+                "id": 857,
+                "description": "Banner \"Bell's\""
+            },
+            "scene_35a": {
+                "id": 858,
+                "description": "No banner"
+            },
+            "kidsgart_35b": {
+                "id": 859,
+                "description": "Banner \"Kidsgart\""
+            },
+            "scene_35c": {
+                "id": 860,
+                "description": "No banner"
+            },
+            "stoma_s_35d": {
+                "id": 861,
+                "description": "Banner \"Stoma's\""
+            },
+            "scene_35e": {
+                "id": 862,
+                "description": "No banner"
+            },
+            "3_girls_35f": {
+                "id": 863,
+                "description": "Banner \"3 girls'\""
+            },
+            "scene_360": {
+                "id": 864,
+                "description": "No banner"
+            },
+            "inn_361": {
+                "id": 865,
+                "description": "Banner \"Inn\""
+            },
+            "scene_362": {
+                "id": 866,
+                "description": "No banner"
+            },
+            "scene_363": {
+                "id": 867,
+                "description": "No banner"
+            },
+            "scene_364": {
+                "id": 868,
+                "description": "No banner"
+            },
+            "scene_365": {
+                "id": 869,
+                "description": "No banner"
+            },
+            "pub_366": {
+                "id": 870,
+                "description": "Banner \"Pub\""
+            },
+            "store_367": {
+                "id": 871,
+                "description": "Banner \"Store\""
+            },
+            "magishop_368": {
+                "id": 872,
+                "description": "Banner \"Magishop\""
+            },
+            "weapons_369": {
+                "id": 873,
+                "description": "Banner \"Weapons\""
+            },
+            "armor_36a": {
+                "id": 874,
+                "description": "Banner \"Armor\""
+            },
+            "blk_mkt_36b": {
+                "id": 875,
+                "description": "Banner \"Blk Mkt\""
+            },
+            "police_36c": {
+                "id": 876,
+                "description": "Banner \"Police\""
+            },
+            "jail_36d": {
+                "id": 877,
+                "description": "Banner \"Jail\""
+            },
+            "tourist_36e": {
+                "id": 878,
+                "description": "Banner \"Tourist\""
+            },
+            "freedom_36f": {
+                "id": 879,
+                "description": "Banner \"Freedom\""
+            },
+            "eddy_s_370": {
+                "id": 880,
+                "description": "Banner \"Eddy's\""
+            },
+            "scene_371": {
+                "id": 881,
+                "description": "No banner"
+            },
+            "bell_s_372": {
+                "id": 882,
+                "description": "Banner \"Bell's\""
+            },
+            "scene_373": {
+                "id": 883,
+                "description": "No banner"
+            },
+            "kidsgart_374": {
+                "id": 884,
+                "description": "Banner \"Kidsgart\""
+            },
+            "scene_375": {
+                "id": 885,
+                "description": "No banner"
+            },
+            "lobby_376": {
+                "id": 886,
+                "description": "Banner \"Lobby\""
+            },
+            "scene_377": {
+                "id": 887,
+                "description": "No banner"
+            },
+            "scene_378": {
+                "id": 888,
+                "description": "No banner"
+            },
+            "scene_379": {
+                "id": 889,
+                "description": "No banner"
+            },
+            "scene_37a": {
+                "id": 890,
+                "description": "No banner"
+            },
+            "scene_37b": {
+                "id": 891,
+                "description": "No banner"
+            },
+            "pub_37c": {
+                "id": 892,
+                "description": "Banner \"Pub\""
+            },
+            "entrance_37d": {
+                "id": 893,
+                "description": "Banner \"Entrance\""
+            },
+            "store_37e": {
+                "id": 894,
+                "description": "Banner \"Store\""
+            },
+            "magishop_37f": {
+                "id": 895,
+                "description": "Banner \"Magishop\""
+            },
+            "weapons_380": {
+                "id": 896,
+                "description": "Banner \"Weapons\""
+            },
+            "armor_381": {
+                "id": 897,
+                "description": "Banner \"Armor\""
+            },
+            "blk_mkt_382": {
+                "id": 898,
+                "description": "Banner \"Blk Mkt\""
+            },
+            "police_383": {
+                "id": 899,
+                "description": "Banner \"Police\""
+            },
+            "jail_384": {
+                "id": 900,
+                "description": "Banner \"Jail\""
+            },
+            "tourist_385": {
+                "id": 901,
+                "description": "Banner \"Tourist\""
+            },
+            "scene_386": {
+                "id": 902,
+                "description": "No banner"
+            },
+            "stoma_s_387": {
+                "id": 903,
+                "description": "Banner \"Stoma's\""
+            },
+            "scene_388": {
+                "id": 904,
+                "description": "No banner"
+            },
+            "scene_389": {
+                "id": 905,
+                "description": "No banner"
+            },
+            "3_girls_38a": {
+                "id": 906,
+                "description": "Banner \"3 girls'\""
+            },
+            "scene_38b": {
+                "id": 907,
+                "description": "No banner"
+            },
+            "litz_3a9": {
+                "id": 937,
+                "description": "Banner \"Litz\""
+            },
+            "freedom_3aa": {
+                "id": 938,
+                "description": "Banner \"Freedom\""
+            },
+            "liotto_3ab": {
+                "id": 939,
+                "description": "Banner \"Liotto\""
+            },
+            "scene_3ac": {
+                "id": 940,
+                "description": "No banner"
+            },
+            "scene_3ad": {
+                "id": 941,
+                "description": "No banner"
+            }
+        }
+    },
+    "indus_river": {
+        "prefix": "ir",
+        "description": "Indus R (banners $38C, $38D)",
+        "scenes": {
+            "indus_r_38c": {
+                "id": 908,
+                "description": "Banner \"Indus R\""
+            },
+            "indus_r_38d": {
+                "id": 909,
+                "description": "Banner \"Indus R\""
+            }
+        }
+    },
+    "litz": {
+        "prefix": "lz",
+        "description": "Litz (banners $38E, $399, $3A9 area) in its stages: Church, Merchant, Inn, Hospital, Crafts, Cannery",
+        "scenes": {
+            "litz_38e": {
+                "id": 910,
+                "description": "Banner \"Litz\""
+            },
+            "church_38f": {
+                "id": 911,
+                "description": "Banner \"Church\""
+            },
+            "merchant_390": {
+                "id": 912,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_391": {
+                "id": 913,
+                "description": "No banner"
+            },
+            "inn_392": {
+                "id": 914,
+                "description": "Banner \"Inn\""
+            },
+            "scene_393": {
+                "id": 915,
+                "description": "No banner"
+            },
+            "scene_394": {
+                "id": 916,
+                "description": "No banner"
+            },
+            "hospital_395": {
+                "id": 917,
+                "description": "Banner \"Hospital\""
+            },
+            "scene_396": {
+                "id": 918,
+                "description": "No banner"
+            },
+            "scene_397": {
+                "id": 919,
+                "description": "No banner"
+            },
+            "crafts_398": {
+                "id": 920,
+                "description": "Banner \"Crafts\""
+            },
+            "litz_399": {
+                "id": 921,
+                "description": "Banner \"Litz\""
+            },
+            "scene_39a": {
+                "id": 922,
+                "description": "No banner"
+            },
+            "scene_39b": {
+                "id": 923,
+                "description": "No banner"
+            },
+            "merchant_39c": {
+                "id": 924,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_39d": {
+                "id": 925,
+                "description": "No banner"
+            },
+            "inn_39e": {
+                "id": 926,
+                "description": "Banner \"Inn\""
+            },
+            "scene_39f": {
+                "id": 927,
+                "description": "No banner"
+            },
+            "scene_3a0": {
+                "id": 928,
+                "description": "No banner"
+            },
+            "crafts_3a1": {
+                "id": 929,
+                "description": "Banner \"Crafts\""
+            },
+            "cannery_3a2": {
+                "id": 930,
+                "description": "Banner \"Cannery\""
+            },
+            "scene_3a3": {
+                "id": 931,
+                "description": "No banner"
+            },
+            "scene_3a4": {
+                "id": 932,
+                "description": "No banner"
+            },
+            "scene_3a5": {
+                "id": 933,
+                "description": "No banner"
+            },
+            "hospital_3a6": {
+                "id": 934,
+                "description": "Banner \"Hospital\""
+            },
+            "scene_3a7": {
+                "id": 935,
+                "description": "No banner"
+            },
+            "scene_3a8": {
+                "id": 936,
+                "description": "No banner"
+            }
+        }
+    },
+    "nirlake": {
+        "prefix": "nl",
+        "description": "Nirlake (banners $3AE, $3BA) and its houses",
+        "scenes": {
+            "nirlake_3ae": {
+                "id": 942,
+                "description": "Banner \"Nirlake\""
+            },
+            "scene_3af": {
+                "id": 943,
+                "description": "No banner"
+            },
+            "scene_3b0": {
+                "id": 944,
+                "description": "No banner"
+            },
+            "scene_3b1": {
+                "id": 945,
+                "description": "No banner"
+            },
+            "scene_3b2": {
+                "id": 946,
+                "description": "No banner"
+            },
+            "scene_3b3": {
+                "id": 947,
+                "description": "No banner"
+            },
+            "scene_3b4": {
+                "id": 948,
+                "description": "No banner"
+            },
+            "scene_3b5": {
+                "id": 949,
+                "description": "No banner"
+            },
+            "scene_3b6": {
+                "id": 950,
+                "description": "No banner"
+            },
+            "scene_3b7": {
+                "id": 951,
+                "description": "No banner"
+            },
+            "scene_3b8": {
+                "id": 952,
+                "description": "No banner"
+            },
+            "scene_3b9": {
+                "id": 953,
+                "description": "No banner"
+            },
+            "nirlake_3ba": {
+                "id": 954,
+                "description": "Banner \"Nirlake\""
+            }
+        }
+    },
+    "liotto": {
+        "prefix": "li",
+        "description": "Liotto (banners $3AB, $3BC): Fortunes, Store, Inn and houses",
+        "scenes": {
+            "fortunes_3bb": {
+                "id": 955,
+                "description": "Banner \"Fortunes\""
+            },
+            "liotto_3bc": {
+                "id": 956,
+                "description": "Banner \"Liotto\""
+            },
+            "scene_3bd": {
+                "id": 957,
+                "description": "No banner"
+            },
+            "scene_3be": {
+                "id": 958,
+                "description": "No banner"
+            },
+            "scene_3bf": {
+                "id": 959,
+                "description": "No banner"
+            },
+            "store_3c0": {
+                "id": 960,
+                "description": "Banner \"Store\""
+            },
+            "inn_3c1": {
+                "id": 961,
+                "description": "Banner \"Inn\""
+            },
+            "scene_3c2": {
+                "id": 962,
+                "description": "No banner"
+            },
+            "scene_3c3": {
+                "id": 963,
+                "description": "No banner"
+            },
+            "scene_3c4": {
+                "id": 964,
+                "description": "No banner"
+            },
+            "scene_3c5": {
+                "id": 965,
+                "description": "No banner"
+            },
+            "scene_3c6": {
+                "id": 966,
+                "description": "No banner"
+            }
+        }
+    },
+    "yunkou": {
+        "prefix": "yu",
+        "description": "Yunkou (banners $3C8, $3CE): Medicine, Lon's, shops",
+        "scenes": {
+            "scene_3c7": {
+                "id": 967,
+                "description": "No banner"
+            },
+            "yunkou_3c8": {
+                "id": 968,
+                "description": "Banner \"Yunkou\""
+            },
+            "medicine_3c9": {
+                "id": 969,
+                "description": "Banner \"Medicine\""
+            },
+            "scene_3ca": {
+                "id": 970,
+                "description": "No banner"
+            },
+            "lon_s_3cb": {
+                "id": 971,
+                "description": "Banner \"Lon's\""
+            },
+            "scene_3cc": {
+                "id": 972,
+                "description": "No banner"
+            },
+            "scene_3cd": {
+                "id": 973,
+                "description": "No banner"
+            },
+            "yunkou_3ce": {
+                "id": 974,
+                "description": "Banner \"Yunkou\""
+            },
+            "scene_3cf": {
+                "id": 975,
+                "description": "No banner"
+            },
+            "scene_3d0": {
+                "id": 976,
+                "description": "No banner"
+            },
+            "scene_3d1": {
+                "id": 977,
+                "description": "No banner"
+            },
+            "scene_3d2": {
+                "id": 978,
+                "description": "No banner"
+            },
+            "scene_3d3": {
+                "id": 979,
+                "description": "No banner"
+            },
+            "scene_3d4": {
+                "id": 980,
+                "description": "No banner"
+            },
+            "magishop_3d5": {
+                "id": 981,
+                "description": "Banner \"Magishop\""
+            },
+            "store_3d6": {
+                "id": 982,
+                "description": "Banner \"Store\""
+            },
+            "fortunes_3d7": {
+                "id": 983,
+                "description": "Banner \"Fortunes\""
+            }
+        }
+    },
+    "neotokio": {
+        "prefix": "nt",
+        "description": "Neotokio (banner $3D8): Police, News, Hotel, Cabaret, Noodles, Pub, Antiques",
+        "scenes": {
+            "neotokio_3d8": {
+                "id": 984,
+                "description": "Banner \"Neotokio\""
+            },
+            "police_3d9": {
+                "id": 985,
+                "description": "Banner \"Police\""
+            },
+            "scene_3da": {
+                "id": 986,
+                "description": "No banner"
+            },
+            "news_3db": {
+                "id": 987,
+                "description": "Banner \"News\""
+            },
+            "scene_3dc": {
+                "id": 988,
+                "description": "No banner"
+            },
+            "hotel_3dd": {
+                "id": 989,
+                "description": "Banner \"Hotel\""
+            },
+            "scene_3de": {
+                "id": 990,
+                "description": "No banner"
+            },
+            "cabaret_3df": {
+                "id": 991,
+                "description": "Banner \"Cabaret\""
+            },
+            "scene_3e0": {
+                "id": 992,
+                "description": "No banner"
+            },
+            "noodles_3e1": {
+                "id": 993,
+                "description": "Banner \"Noodles\""
+            },
+            "pub_3e2": {
+                "id": 994,
+                "description": "Banner \"Pub\""
+            },
+            "scene_3e3": {
+                "id": 995,
+                "description": "No banner"
+            },
+            "scene_3e4": {
+                "id": 996,
+                "description": "No banner"
+            },
+            "scene_3e5": {
+                "id": 997,
+                "description": "No banner"
+            },
+            "scene_3e6": {
+                "id": 998,
+                "description": "No banner"
+            },
+            "scene_3e7": {
+                "id": 999,
+                "description": "No banner"
+            },
+            "scene_3e8": {
+                "id": 1000,
+                "description": "No banner"
+            },
+            "scene_3e9": {
+                "id": 1001,
+                "description": "No banner"
+            },
+            "antiques_3ea": {
+                "id": 1002,
+                "description": "Banner \"Antiques\""
+            }
+        }
+    },
+    "suncoast": {
+        "prefix": "sc",
+        "description": "Suncoast (banners $3EC, $3FA) in its stages: Merchant, Tourist, Square, Zoo, Magishop",
+        "scenes": {
+            "suncoast_3ec": {
+                "id": 1004,
+                "description": "Banner \"Suncoast\""
+            },
+            "scene_3ed": {
+                "id": 1005,
+                "description": "No banner"
+            },
+            "merchant_3ee": {
+                "id": 1006,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_3ef": {
+                "id": 1007,
+                "description": "No banner"
+            },
+            "tourist_3f0": {
+                "id": 1008,
+                "description": "Banner \"Tourist\""
+            },
+            "scene_3f1": {
+                "id": 1009,
+                "description": "No banner"
+            },
+            "scene_3f2": {
+                "id": 1010,
+                "description": "No banner"
+            },
+            "scene_3f3": {
+                "id": 1011,
+                "description": "No banner"
+            },
+            "scene_3f4": {
+                "id": 1012,
+                "description": "No banner"
+            },
+            "scene_3f5": {
+                "id": 1013,
+                "description": "No banner"
+            },
+            "scene_3f6": {
+                "id": 1014,
+                "description": "No banner"
+            },
+            "scene_3f7": {
+                "id": 1015,
+                "description": "No banner"
+            },
+            "square_3f8": {
+                "id": 1016,
+                "description": "Banner \"Square\""
+            },
+            "scene_3f9": {
+                "id": 1017,
+                "description": "No banner"
+            },
+            "suncoast_3fa": {
+                "id": 1018,
+                "description": "Banner \"Suncoast\""
+            },
+            "zoo_3fb": {
+                "id": 1019,
+                "description": "Banner \"Zoo\""
+            },
+            "magishop_3fc": {
+                "id": 1020,
+                "description": "Banner \"Magishop\""
+            },
+            "scene_3fd": {
+                "id": 1021,
+                "description": "No banner"
+            },
+            "tourist_3fe": {
+                "id": 1022,
+                "description": "Banner \"Tourist\""
+            },
+            "scene_3ff": {
+                "id": 1023,
+                "description": "No banner"
+            },
+            "scene_400": {
+                "id": 1024,
+                "description": "No banner"
+            },
+            "scene_401": {
+                "id": 1025,
+                "description": "No banner"
+            },
+            "merchant_402": {
+                "id": 1026,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_403": {
+                "id": 1027,
+                "description": "No banner"
+            },
+            "scene_404": {
+                "id": 1028,
+                "description": "No banner"
+            },
+            "scene_405": {
+                "id": 1029,
+                "description": "No banner"
+            },
+            "scene_406": {
+                "id": 1030,
+                "description": "No banner"
+            },
+            "scene_407": {
+                "id": 1031,
+                "description": "No banner"
+            },
+            "scene_408": {
+                "id": 1032,
+                "description": "No banner"
+            }
+        }
+    },
+    "mosque": {
+        "prefix": "mq",
+        "description": "Mosque (banner $40C), Domicile ($410) and houses",
+        "scenes": {
+            "mosque_40c": {
+                "id": 1036,
+                "description": "Banner \"Mosque\""
+            },
+            "scene_40d": {
+                "id": 1037,
+                "description": "No banner"
+            },
+            "scene_40e": {
+                "id": 1038,
+                "description": "No banner"
+            },
+            "scene_40f": {
+                "id": 1039,
+                "description": "No banner"
+            },
+            "domicile_410": {
+                "id": 1040,
+                "description": "Banner \"Domicile\""
+            },
+            "scene_411": {
+                "id": 1041,
+                "description": "No banner"
+            },
+            "scene_412": {
+                "id": 1042,
+                "description": "No banner"
+            },
+            "scene_413": {
+                "id": 1043,
+                "description": "No banner"
+            },
+            "scene_414": {
+                "id": 1044,
+                "description": "No banner"
+            }
+        }
+    },
+    "stopovers": {
+        "prefix": "so",
+        "description": "Stopovers (banners $415-$419)",
+        "scenes": {
+            "stopover_415": {
+                "id": 1045,
+                "description": "Banner \"Stopover\""
+            },
+            "stopover_416": {
+                "id": 1046,
+                "description": "Banner \"Stopover\""
+            },
+            "stopover_417": {
+                "id": 1047,
+                "description": "Banner \"Stopover\""
+            },
+            "stopover_418": {
+                "id": 1048,
+                "description": "Banner \"Stopover\""
+            },
+            "scene_419": {
+                "id": 1049,
+                "description": "No banner"
+            }
+        }
+    },
+    "dark_castle_41e": {
+        "prefix": "dc",
+        "description": "Dark stone castle rooms ($41E-$434), no banner",
+        "scenes": {
+            "scene_41e": {
+                "id": 1054,
+                "description": "No banner"
+            },
+            "scene_41f": {
+                "id": 1055,
+                "description": "No banner"
+            },
+            "scene_420": {
+                "id": 1056,
+                "description": "No banner"
+            },
+            "scene_421": {
+                "id": 1057,
+                "description": "No banner"
+            },
+            "scene_422": {
+                "id": 1058,
+                "description": "No banner"
+            },
+            "scene_423": {
+                "id": 1059,
+                "description": "No banner"
+            },
+            "scene_424": {
+                "id": 1060,
+                "description": "No banner"
+            },
+            "scene_425": {
+                "id": 1061,
+                "description": "No banner"
+            },
+            "scene_426": {
+                "id": 1062,
+                "description": "No banner"
+            },
+            "scene_427": {
+                "id": 1063,
+                "description": "No banner"
+            },
+            "scene_428": {
+                "id": 1064,
+                "description": "No banner"
+            },
+            "scene_429": {
+                "id": 1065,
+                "description": "No banner"
+            },
+            "scene_42a": {
+                "id": 1066,
+                "description": "No banner"
+            },
+            "scene_42b": {
+                "id": 1067,
+                "description": "No banner"
+            },
+            "scene_42c": {
+                "id": 1068,
+                "description": "No banner"
+            },
+            "scene_42d": {
+                "id": 1069,
+                "description": "No banner"
+            },
+            "scene_42e": {
+                "id": 1070,
+                "description": "No banner"
+            },
+            "scene_42f": {
+                "id": 1071,
+                "description": "No banner"
+            },
+            "scene_430": {
+                "id": 1072,
+                "description": "No banner"
+            },
+            "scene_431": {
+                "id": 1073,
+                "description": "No banner"
+            },
+            "scene_432": {
+                "id": 1074,
+                "description": "No banner"
+            },
+            "scene_433": {
+                "id": 1075,
+                "description": "No banner"
+            },
+            "scene_434": {
+                "id": 1076,
+                "description": "No banner"
+            }
+        }
+    },
+    "unsorted": {
+        "prefix": "us",
+        "description": "Scene ids with a map metadata entry that are not assigned to a place yet",
+        "scenes": {
+            "scene_276": {
+                "id": 630,
+                "description": "No banner"
+            },
+            "scene_277": {
+                "id": 631,
+                "description": "No banner"
+            },
+            "scene_27b": {
+                "id": 635,
+                "description": "No banner"
+            },
+            "scene_27c": {
+                "id": 636,
+                "description": "No banner"
+            },
+            "scene_27d": {
+                "id": 637,
+                "description": "No banner"
+            },
+            "scene_280": {
+                "id": 640,
+                "description": "No banner"
+            },
+            "scene_281": {
+                "id": 641,
+                "description": "No banner"
+            },
+            "scene_282": {
+                "id": 642,
+                "description": "No banner"
+            },
+            "scene_41a": {
+                "id": 1050,
+                "description": "No banner"
+            },
+            "scene_41b": {
+                "id": 1051,
+                "description": "No banner"
+            },
+            "scene_41c": {
+                "id": 1052,
+                "description": "No banner"
+            },
+            "scene_41d": {
+                "id": 1053,
+                "description": "No banner"
+            },
+            "scene_435": {
+                "id": 1077,
+                "description": "No banner"
+            },
+            "scene_436": {
+                "id": 1078,
+                "description": "No banner"
+            },
+            "scene_437": {
+                "id": 1079,
+                "description": "No banner"
+            },
+            "scene_438": {
+                "id": 1080,
+                "description": "No banner"
+            },
+            "scene_439": {
+                "id": 1081,
+                "description": "No banner"
+            },
+            "scene_43a": {
+                "id": 1082,
+                "description": "No banner"
+            },
+            "scene_43b": {
+                "id": 1083,
+                "description": "No banner"
+            },
+            "scene_43c": {
+                "id": 1084,
+                "description": "No banner"
+            },
+            "merchant_43d": {
+                "id": 1085,
+                "description": "Banner \"Merchant\""
+            },
+            "scene_43e": {
+                "id": 1086,
+                "description": "No banner"
+            },
+            "scene_43f": {
+                "id": 1087,
+                "description": "No banner"
+            },
+            "scene_440": {
+                "id": 1088,
+                "description": "No banner"
+            },
+            "scene_441": {
+                "id": 1089,
+                "description": "No banner"
+            },
+            "scene_442": {
+                "id": 1090,
+                "description": "No banner"
+            },
+            "scene_443": {
+                "id": 1091,
+                "description": "No banner"
+            },
+            "scene_444": {
+                "id": 1092,
+                "description": "No banner"
+            },
+            "scene_445": {
+                "id": 1093,
+                "description": "No banner"
+            },
+            "scene_446": {
+                "id": 1094,
+                "description": "No banner"
+            },
+            "scene_447": {
+                "id": 1095,
+                "description": "No banner"
+            },
+            "scene_448": {
+                "id": 1096,
+                "description": "No banner"
+            },
+            "scene_449": {
+                "id": 1097,
+                "description": "No banner"
+            },
+            "rich_s_44a": {
+                "id": 1098,
+                "description": "Banner \"Rich's\""
+            },
+            "scene_44b": {
+                "id": 1099,
+                "description": "No banner"
+            },
+            "scene_44c": {
+                "id": 1100,
+                "description": "No banner"
+            },
+            "scene_44d": {
+                "id": 1101,
+                "description": "No banner"
+            },
+            "scene_44e": {
+                "id": 1102,
+                "description": "No banner"
+            },
+            "scene_44f": {
+                "id": 1103,
+                "description": "No banner"
+            }
+        }
+    }
+}

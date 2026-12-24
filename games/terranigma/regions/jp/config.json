@@ -1,0 +1,20 @@
+{
+  "countryCode": 0,
+  "makerCode": "B4",
+  "gameCode": "AQTJ",
+  "gameTitle": "TENCHI-JPN",
+  "nativeCop": "native_cop_00800F",
+  "nativeBrk": "native_brk_008013",
+  "nativeNmi": "native_nmi_008007",
+  "nativeIrq": "native_irq_00800B",
+  "emulationReset": "emulation_reset_008000",
+  "vectorFFE0": 65503,
+  "vectorFFE2": 65535,
+  "vectorFFF0": 65406,
+  "vectorFFF2": 65278,
+  "emulationCop": 49143,
+  "vectorFFF6": 45055,
+  "emulationAbort": 63995,
+  "emulationNmi": 65533,
+  "emulationBrk": 62975
+}

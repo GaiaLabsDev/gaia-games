@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/common",
+  "title": "Common definitions",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Shared by the other schemas.",
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$",
+      "description": "ROM file offset, decimal"
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "description": "A label, block or file name"
+    },
+    "typeName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A built-in type, a struct, string type or file type, or a member type of the game; may have reference marks such as & and @"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    },
+    "range": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "First byte, decimal file offset"
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Offset after the last byte"
+        }
+      }
+    }
+  }
+}

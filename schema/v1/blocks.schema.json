@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/blocks",
+  "title": "blocks.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "group → block. A block is one .asm file: a range of its own, or named parts.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "$ref": "gaia-games:v1/common#/$defs/typeName"
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "$ref": "gaia-games:v1/common#/$defs/typeName"
+              },
+              "order": {
+                "type": "integer"
+              },
+              "direct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535,
+                "description": "D register"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Base of the slot in X"
+              },
+              "indexY": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Base of the slot in Y"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "propertyNames": {
+            "$ref": "gaia-games:v1/common#/$defs/name"
+          }
+        },
+        "scene": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer"
+        },
+        "movable": {
+          "type": "boolean"
+        },
+        "crossPage": {
+          "type": "boolean"
+        },
+        "upper": {
+          "type": "boolean"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "postProcess": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "D register"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Base of the slot in X"
+        },
+        "indexY": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Base of the slot in Y"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "parts"
+          ]
+        },
+        {
+          "required": [
+            "start",
+            "end"
+          ]
+        }
+      ]
+    },
+    "propertyNames": {
+      "$ref": "gaia-games:v1/common#/$defs/name"
+    }
+  }
+}

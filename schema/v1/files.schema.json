@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/files",
+  "title": "files.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "group → scene → file: the assets of the ROM.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "type": {
+            "$ref": "gaia-games:v1/common#/$defs/typeName"
+          },
+          "compressed": {
+            "type": "boolean"
+          },
+          "compression": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upper": {
+            "type": "boolean"
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "struct": {
+            "type": "string",
+            "minLength": 1
+          },
+          "crossPage": {
+            "type": "boolean"
+          },
+          "split": {
+            "type": "boolean"
+          },
+          "chain": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "propertyNames": {
+        "$ref": "gaia-games:v1/common#/$defs/name"
+      }
+    }
+  }
+}

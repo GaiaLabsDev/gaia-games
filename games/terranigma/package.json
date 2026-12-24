@@ -1,0 +1,9 @@
+{
+  "name": "@gaialabs/terranigma-baserom",
+  "version": "0.2.0",
+  "description": "Map of Terranigma and Tenchi Souzou for GaiaLabs, as data. Contains no ROM.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
+  "publishConfig": { "access": "public" },
+  "keywords": ["rom-hacking", "snes", "terranigma"]
+}

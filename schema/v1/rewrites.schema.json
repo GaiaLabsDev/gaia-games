@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/rewrites",
+  "title": "rewrites.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Address a pointer leads to → address of the label it is written from.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+  },
+  "propertyNames": {
+    "$ref": "gaia-games:v1/common#/$defs/address"
+  }
+}

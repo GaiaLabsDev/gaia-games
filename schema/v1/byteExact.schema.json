@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/byteExact",
+  "title": "byteExact.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "What the byte-exact test needs to know when the readable asm cannot give the original bytes. An empty object is allowed and has a meaning: the asm is read from the ROM again.",
+  "type": "object",
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "compression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncompress": {
+          "type": "boolean"
+        },
+        "keepPacked": {
+          "type": "boolean"
+        },
+        "memoryMode": {
+          "enum": [
+            "Lo",
+            "Hi"
+          ]
+        },
+        "cpuMode": {
+          "enum": [
+            "Slow",
+            "Fast"
+          ]
+        },
+        "chipset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "ramSize": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "countryCode": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "developerId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "makerCode": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "gameCode": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "gameTitle": {
+          "type": "string",
+          "maxLength": 21
+        },
+        "gameVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "defaultBank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "directPage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "bankMirror": {
+          "enum": [
+            "00",
+            "40",
+            "80",
+            "C0"
+          ]
+        },
+        "pinnedLayout": {
+          "type": "boolean"
+        },
+        "allowCrossBank": {
+          "type": "array",
+          "items": {
+            "$ref": "gaia-games:v1/common#/$defs/name"
+          }
+        },
+        "entryPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "$ref": "gaia-games:v1/common#/$defs/name"
+              }
+            },
+            "required": [
+              "location",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nativeCop": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "nativeBrk": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "nativeAbort": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "nativeNmi": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "nativeIrq": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "emulationCop": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "emulationAbort": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "emulationNmi": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "emulationReset": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "emulationBrk": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFE0": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFE2": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFEC": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFF0": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFF2": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        },
+        "vectorFFF6": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/name"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          ],
+          "description": "Label or 16-bit value"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "rawRanges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        }
+      },
+      "propertyNames": {
+        "$ref": "gaia-games:v1/common#/$defs/name"
+      }
+    },
+    "dropRewrites": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/copdef",
+  "title": "copdef.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Operands of the COP commands.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "parts": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "gaia-games:v1/common#/$defs/typeName"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "repeat": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "count": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "until": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mask": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "value": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "required": [
+                      "mask",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "repeat"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": [
+                    "count"
+                  ]
+                },
+                {
+                  "required": [
+                    "until"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "halt": {
+        "type": "boolean"
+      },
+      "conditions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "gaia-games:v1/common#/$defs/typeName"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "repeat": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1
+                      },
+                      "count": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "until": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "mask": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "value": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 65535
+                            }
+                          },
+                          "required": [
+                            "mask",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "repeat"
+                    ],
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": [
+                          "count"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "until"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "logic": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "offset",
+            "value",
+            "parts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  }
+}

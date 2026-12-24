@@ -1,0 +1,180 @@
+// Blocks what must not be in this repository: ROMs, extracted files, string tables, screenshots, converted audio,
+// archives, local settings. Also validates every game folder against schema/v1.
+//
+//   npm run check                 every file Git has or would add, and everything npm would pack
+//   npm run check -- --staged     the content that the next commit would hold (used by .githooks/pre-commit)
+//
+// Only file kinds that belong here pass (`allowed`), and their content is looked at too: a renamed ROM still fails.
+import { createHash } from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import Ajv from 'ajv/dist/2020.js';
+
+const MAX_SIZE = 2 * 1024 * 1024;
+const GAME = 'games/[a-z0-9][a-z0-9-]*';
+const REGION = '[a-z0-9][a-z0-9-]*';
+
+/** Every path that may be in the repository */
+const allowed = [
+    /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package(-lock)?\.json$/,
+    /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
+    /^\.github\/workflows\/[\w-]+\.yml$/, /^\.githooks\/[\w-]+$/,
+    new RegExp(`^${GAME}/(game\\.json|package\\.json|LICENSE|(README|NOTICE|AGENTS|CHANGELOG)\\.md)$`),
+    new RegExp(`^${GAME}/regions/${REGION}/([A-Za-z]+|names/bank[0-9A-F]{2})\\.json$`),
+    new RegExp(`^${GAME}/notes/${REGION}/(blockNotes|partNotes|comments)/bank[0-9A-F]{2}\\.json$`),
+    new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*\\.asm)$`),
+    new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
+    new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
+];
+
+/** Names with a better message than "does not belong here" */
+const forbidden = [
+    [/(^|\/)\.env(\.|$)/i, 'local settings'],
+    [/(^|\/)local\//i, 'local work (local/ is never part of the repository)'],
+    [/\.(sfc|smc|fig|swc|rom|srm|mss|cdl)(\.|$)/i, 'a ROM, save or trace'],
+    [/(^|\/)(extracted|rebuilt)(-[\w-]+)?\//i, 'an extracted or rebuilt folder'],
+    [/(^|\/)payload\.zip$/i, 'a payload'],
+    [/\.(zip|7z|rar|gz|tgz|tar|xz|bz2)$/i, 'an archive'],
+    [/\.(png|jpe?g|gif|bmp|webp|tiff?|ico|mp4|webm|mkv|avi)$/i, 'a screenshot or video'],
+    [/\.(wav|mp3|ogg|flac|m4a|opus|spc|brr|midi?|it|xm|sf2)$/i, 'converted audio'],
+    [/\.(tbl|table)$/i, 'a string table'],
+    [/\.(ips|bps|ups|xdelta)$/i, 'a binary patch'],
+];
+
+const MAGIC = [
+    ['89504e47', 'a PNG image'], ['ffd8ff', 'a JPEG image'], ['47494638', 'a GIF image'], ['424d', 'a BMP image'],
+    ['504b0304', 'a ZIP archive'], ['1f8b', 'a gzip archive'], ['377abcaf', 'a 7z archive'], ['52617221', 'a RAR archive'],
+    ['52494646', 'a RIFF file (WAV, WebP or AVI)'], ['4f676753', 'an Ogg file'], ['494433', 'an MP3 file'], ['664c6143', 'a FLAC file'],
+    ['534e45532d535043', 'an SPC file'], ['4d546864', 'a MIDI file'],
+];
+
+/** The internal header of a SNES ROM: a checksum and its complement, with or without a 512-byte copier header */
+function hasSnesHeader(data) {
+    return [0, 512].some(skip => [0x7fdc, 0xffdc, 0x40ffdc].some(at =>
+        data.length >= skip + at + 4 && (data.readUInt16LE(skip + at) ^ data.readUInt16LE(skip + at + 2)) === 0xffff));
+}
+
+const count = (text, pattern) => (text.match(pattern) ?? []).length;
+
+/** What is wrong with the content of a file, or null */
+export function contentProblem(path, data, romHashes = new Set()) {
+    if (romHashes.has(createHash('sha1').update(data).digest('hex'))) return 'is a ROM named in a game.json';
+    if (data.length >= 0x8000 && data.includes(0) && hasSnesHeader(data)) return 'looks like a SNES ROM';
+    const hex = data.subarray(0, 8).toString('hex');
+    const magic = MAGIC.find(([m]) => hex.startsWith(m) && (m.length > 4 || data.includes(0)));
+    if (magic) return `is ${magic[1]}`;
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(data); } catch { return 'is a binary file'; }
+    if (/[\0-\x08\x0e-\x1f]/.test(text)) return 'is a binary file';
+    if (data.length > MAX_SIZE) return `has ${data.length} bytes (at most ${MAX_SIZE})`;
+    if (path === 'package-lock.json') return null;
+    if (/[A-Za-z0-9+/]{1000}|(?:[0-9A-Fa-f]{2}[\s,]+){400}/.test(text)) return 'holds a long run of encoded data';
+    if (count(text, /^\s*(?:\/|\*|\$)?[0-9A-Fa-f]{2,6}\s*=.{0,40}$/gm) >= 24) return 'looks like a string table';
+    // Text the extractor writes: address tags, or a whole file with its bank and labels by address
+    if (count(text, /;\s*\{\d+\}/g) >= 3) return 'looks like extracted assembly (address tags)';
+    if (!path.startsWith('scripts/') && /^\?BANK\s/m.test(text) && count(text, /^\w+_[0-9A-F]{6}\s*[:{[]/gm) >= 8) return 'looks like extracted assembly';
+    return null;
+}
+
+export function pathProblem(path) {
+    const known = forbidden.find(([pattern]) => pattern.test(path));
+    if (known) return `is ${known[1]}`;
+    return allowed.some(pattern => pattern.test(path)) ? null : 'does not belong here (see `allowed` in scripts/check.mjs)';
+}
+
+const compile = root => {
+    const ajv = new Ajv({ allErrors: true, strict: true, strictTypes: false, strictRequired: false });
+    const dir = join(root, 'schema/v1');
+    for (const file of readdirSync(dir)) ajv.addSchema(JSON.parse(readFileSync(join(dir, file), 'utf-8')));
+    return name => ajv.getSchema(`gaia-games:v1/${name}`);
+};
+
+function schemaOf(path) {
+    const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
+    if (file === undefined || file === 'package') return null;
+    if (file === 'game') return 'game';
+    if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
+    if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
+    return file.split('/').at(-1);
+}
+
+/** Rules between the files of one game */
+function gameProblems(game, read, paths) {
+    const problems = [], bad = (file, message) => problems.push(`${game}/${file}: ${message}`);
+    for (const file of ['game.json', 'package.json', 'NOTICE.md', 'LICENSE', 'README.md']) if (!paths.has(`${game}/${file}`)) bad(file, 'is missing');
+    if (problems.length) return problems;
+    let manifest, pkg;
+    try { manifest = JSON.parse(read(`${game}/game.json`)); pkg = JSON.parse(read(`${game}/package.json`)); } catch { return problems; }   // reported as invalid JSON
+    if (game !== `games/${manifest.id}`) bad('game.json', `id is '${manifest.id}', which is not the folder name`);
+    if (pkg.version !== manifest.version) bad('package.json', `version ${pkg.version} differs from ${manifest.version} in game.json`);
+    for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies', 'scripts', 'main', 'bin']) if (pkg[key]) bad('package.json', `must not have ${key}: the package is data`);
+    if (!Array.isArray(pkg.files)) bad('package.json', "needs 'files'");
+    const regions = Object.keys(manifest.regions ?? {});
+    for (const region of regions) if (!paths.has(`${game}/regions/${region}/config.json`)) bad(`regions/${region}`, 'has no config.json');
+    for (const path of paths) {
+        const region = path.match(new RegExp(`^${game}/(?:regions|notes|patches)/([^/]+)/`))?.[1];
+        if (region && !regions.includes(region)) problems.push(`${path}: '${region}' is not a region of game.json`);
+        if (path.startsWith(`${game}/types/`) && !manifest.code) problems.push(`${path}: code is only allowed when game.json declares it`);
+    }
+    if ([...paths].some(p => p.startsWith(`${game}/patches/`)) && !paths.has(`${game}/patches/LICENSE`)) bad('patches', 'needs its own LICENSE (MIT-0)');
+    if (manifest.code && !paths.has(`${game}/${manifest.code}`)) bad('game.json', `code: ${manifest.code} does not exist`);
+    return problems;
+}
+
+/** What npm would publish. Its `files` list can bring in files that Git ignores. */
+function packedFiles(root, game) {
+    const run = spawnSync('npm pack --dry-run --json --ignore-scripts', { cwd: join(root, game), encoding: 'utf-8', shell: true });
+    if (run.status !== 0) throw new Error(`npm pack failed in ${game}: ${run.stderr}`);
+    const result = JSON.parse(run.stdout);
+    return (Array.isArray(result) ? result : Object.values(result)).flatMap(p => p.files.map(f => `${game}/${f.path}`));
+}
+
+export function checkRepository(root, { staged = false } = {}) {
+    const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
+    const listed = git('ls-files', '-z', ...(staged ? ['--cached'] : ['--cached', '--others', '--exclude-standard'])).toString('utf-8').split('\0').filter(Boolean);
+    const tracked = new Set(git('ls-files', '-z', '--cached').toString('utf-8').split('\0').filter(Boolean));
+    const cache = new Map();
+    const bytes = path => {
+        if (!cache.has(path)) cache.set(path, staged || !existsSync(join(root, path)) ? git('show', `:${path}`) : readFileSync(join(root, path)));
+        return cache.get(path);
+    };
+    const text = path => bytes(path).toString('utf-8').replace(/^\uFEFF/, '');
+
+    // A file that is gone from the disk but still in the index is about to be removed: only --staged looks at it
+    const paths = new Set(listed.filter(p => staged || existsSync(join(root, p))));
+    const games = [...new Set([...paths].map(p => p.match(/^games\/[^/]+(?=\/)/)?.[0]).filter(Boolean))].sort();
+    if (!staged) for (const game of games) if (paths.has(`${game}/package.json`)) for (const p of packedFiles(root, game)) paths.add(p);
+
+    const problems = [], hashes = new Set();
+    for (const game of games) {
+        try { for (const r of Object.values(JSON.parse(text(`${game}/game.json`)).regions)) hashes.add(r.sha1); } catch { /* reported below */ }
+    }
+    const schema = compile(root);
+    for (const path of [...paths].sort()) {
+        if (!staged && lstatSync(join(root, path)).isSymbolicLink()) { problems.push(`${path}: is a link`); continue; }
+        const data = bytes(path);
+        const problem = pathProblem(path) ?? contentProblem(path, data, hashes);
+        const content = contentProblem(path, data, hashes);
+        if (problem) { problems.push(`${path}: ${problem}${content && content !== problem ? `; it also ${content}` : ''}`); continue; }
+        if (!path.endsWith('.json')) continue;
+        let value;
+        try { value = JSON.parse(text(path)); } catch (error) { problems.push(`${path}: is not valid JSON (${error.message})`); continue; }
+        const name = schemaOf(path);
+        if (name === null) continue;
+        const validate = schema(name);
+        if (!validate) { problems.push(`${path}: is not a file of the format`); continue; }
+        if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
+    }
+    for (const game of games) problems.push(...gameProblems(game, text, paths));
+    return { problems, files: paths.size, games, tracked: tracked.size };
+}
+
+if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
+    const staged = process.argv.includes('--staged');
+    const { problems, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged });
+    for (const p of problems) console.error(`  X ${p}`);
+    console.log(problems.length ? `Check: ${problems.length} problem(s)` : `Check: OK (${files} files, ${games.length} game(s)${staged ? ', staged content' : ''})`);
+    if (problems.length) process.exitCode = 1;
+}

@@ -1,0 +1,12 @@
+node_modules/
+# Work on a game: extracts, builds, sources, plans, scripts, reports. Never committed.
+/local/
+.env
+.env.*
+*.sfc
+*.smc
+*.srm
+*.mss
+*.cdl
+*.tgz
+payload.zip

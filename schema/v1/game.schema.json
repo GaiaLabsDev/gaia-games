@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/game",
+  "title": "game.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "What the folder is and which ROMs it describes.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "$ref": "gaia-games:v1/common#/$defs/version",
+      "description": "Version of the mapping; the same as in package.json"
+    },
+    "minCore": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Oldest gaia-core that reads this folder"
+    },
+    "regions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha1": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$",
+            "description": "SHA-1 of the original ROM, without a copier header"
+          },
+          "extends": {
+            "$ref": "gaia-games:v1/common#/$defs/region",
+            "description": "Region whose shared files (see own) this one builds on, entry by entry"
+          },
+          "own": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "config",
+                "structs",
+                "stringTypes",
+                "fileTypes",
+                "groups",
+                "mnemonics",
+                "copdef"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "description": "Shared files not taken from the region in extends"
+          },
+          "unfinished": {
+            "type": "boolean",
+            "description": "The byte-exact test is not expected to pass yet"
+          }
+        },
+        "required": [
+          "sha1"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "own": [
+            "extends"
+          ]
+        }
+      },
+      "propertyNames": {
+        "$ref": "gaia-games:v1/common#/$defs/region"
+      }
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^types/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*\\.mjs$",
+      "description": "Module with the value types only this game uses. The folder contains code when this is set"
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "title",
+    "version",
+    "regions",
+    "credits"
+  ],
+  "additionalProperties": false
+}

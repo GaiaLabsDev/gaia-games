@@ -1,0 +1,2 @@
+# Read by ripgrep and the search tools built on it: local/ is ignored by Git, but should be searchable.
+!/local/

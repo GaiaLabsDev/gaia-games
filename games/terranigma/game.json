@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "terranigma",
+  "title": "Terranigma",
+  "version": "0.2.0",
+  "regions": {
+    "eu": {
+      "title": "Terranigma (Europe)",
+      "sha1": "911239b4b21106ae4a284454d345c55554985525"
+    },
+    "jp": {
+      "title": "Tenchi Souzou (Japan)",
+      "sha1": "f787672e766a43a73d9bd310fcb3c2cac024b227",
+      "extends": "eu",
+      "own": ["copdef"]
+    }
+  },
+  "credits": [
+    {
+      "name": "Data Crystal contributors",
+      "role": "ROM, RAM and text table notes, used as a reference",
+      "url": "https://datacrystal.tcrf.net/wiki/Terranigma"
+    }
+  ]
+}

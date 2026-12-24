@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/stringTypes",
+  "title": "stringTypes.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Text encodings.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "delimiter": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1
+      },
+      "terminator": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "greedyTerminator": {
+        "type": "boolean"
+      },
+      "dictionaryOrder": {
+        "enum": [
+          "longest",
+          "leftToRight"
+        ]
+      },
+      "dictionaryWordStart": {
+        "type": "boolean"
+      },
+      "layers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "on": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shiftBit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "map": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "required": [
+            "map"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "commands": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "subTypes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "propertyNames": {
+                "$ref": "gaia-games:v1/common#/$defs/address"
+              }
+            },
+            "subNames": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "gaia-games:v1/common#/$defs/name"
+              },
+              "propertyNames": {
+                "$ref": "gaia-games:v1/common#/$defs/address"
+              }
+            },
+            "halt": {
+              "type": "boolean"
+            },
+            "delimiter": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "newline": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "dictionaries": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "command": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "commandName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "entries"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "base"
+              ]
+            },
+            {
+              "required": [
+                "command"
+              ]
+            }
+          ]
+        }
+      },
+      "modifiers": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required": [
+      "delimiter",
+      "layers"
+    ],
+    "additionalProperties": false
+  }
+}

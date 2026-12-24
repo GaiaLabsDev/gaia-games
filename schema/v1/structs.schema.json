@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/structs",
+  "title": "structs.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Record layouts.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "types": {
+        "type": "array",
+        "items": {
+          "$ref": "gaia-games:v1/common#/$defs/typeName"
+        }
+      },
+      "parent": {
+        "type": "string",
+        "minLength": 1
+      },
+      "delimiter": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "discriminator": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "discriminatorLogic": {
+        "type": "string",
+        "minLength": 1
+      },
+      "discriminatorSize": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "null": {
+        "type": "integer"
+      },
+      "tail": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  }
+}

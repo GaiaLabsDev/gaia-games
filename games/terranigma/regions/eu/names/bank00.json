@@ -1,0 +1,10 @@
+{
+    "32791": "Reset",
+    "32835": "MainLoop",
+    "33656": "CopDispatch",
+    "33680": "CopReturn2",
+    "33687": "CopReturn4",
+    "33696": "CopReturn5",
+    "33705": "CopReturn8",
+    "33714": "CopHandlerTable"
+}
