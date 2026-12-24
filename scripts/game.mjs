@@ -125,21 +125,25 @@ async function compare(game) {
     const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
     if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
     await produce(game, dir);
-    const { files, labels } = differences(dir), { passed, unfinished } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
-    console.log(`\n${name} against the accepted extract:\n`);
-    for (const f of asm.slice(0, 40)) {
+    const { files, lists, sections } = differences(dir), { passed, unfinished } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
+    const report = join(game.localDir, 'truth', `${game.region}.changes.txt`), patch = join(game.localDir, 'truth', `${game.region}.diff`);
+    const lines = asm.map(f => {
         const path = f.to.slice('extracted/'.length);
-        console.log(`  ${f.status}  ${f.from === f.to ? path : `${f.from.slice('extracted/'.length)} -> ${path}`}  ${f.added === null ? '(binary)' : `+${f.added} -${f.removed}`}`);
-    }
-    if (asm.length > 40) console.log(`  ... and ${asm.length - 40} more`);
+        return `${f.status}  ${f.from === f.to ? path : `${f.from.slice('extracted/'.length)} -> ${path}`}  ${f.added === null ? '(binary)' : `+${f.added} -${f.removed}`}`;
+    });
+    const all = [...(asm.length ? [[`Extracted files: ${asm.length}, +${asm.reduce((n, f) => n + f.added, 0)} -${asm.reduce((n, f) => n + f.removed, 0)} lines`, lines]] : []), ...sections];
+    const text = limit => all.map(([title, list]) => [title, ...list.slice(0, limit).map(l => `  ${l}`), ...(list.length > limit ? [`  ... and ${list.length - limit} more`] : []), ''].join('\n')).join('\n');
+    console.log(`\n${name} against the accepted extract:\n`);
+    // Also without a difference, or the files of an older compare would stay
+    writeFileSync(report, all.length ? text(Infinity) : 'no difference\n');
+    writeDiff(dir, patch);
     if (!files.length) console.log('  no difference');
     else {
-        const patch = join(game.localDir, 'truth', `${game.region}.diff`);
-        writeDiff(dir, patch);
-        console.log(`\n${asm.length} file(s), +${asm.reduce((n, f) => n + f.added, 0)} -${asm.reduce((n, f) => n + f.removed, 0)} lines`);
-        console.log(`Labels: ${labels.added} new, ${labels.removed} gone, ${labels.moved} moved in the normal build`);
-        if (files.some(f => f.to === 'artifacts/build.json')) console.log('The ROM of the normal build changed');
-        console.log(`\nLines:  ${patch}\nIn an editor with Git, open ${dir}`);
+        console.log(text(20));
+        if (!asm.length) console.log('The extracted files are the same');
+        if (!lists.labels) console.log('No lists of files and labels to compare: the region does not build, or did not when it was accepted');
+        console.log(`The ROM of the normal build ${files.some(f => f.to === 'artifacts/build.json') ? 'changed' : 'is the same'}`);
+        console.log(`\nAll changes:  ${report}\nAll lines:    ${patch}\nIn an editor with Git, open ${dir}`);
         if (passed || unfinished) console.log(`To take it over: npm run accept ${name}`);
     }
     console.log(`Byte-exact test: ${passed ? 'PASS' : 'FAIL'}`);

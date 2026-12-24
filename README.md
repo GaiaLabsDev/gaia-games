@@ -90,7 +90,13 @@ The asm is not in this repository, so a pull request shows changes to the map, n
 
 1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless `game.json` calls the region unfinished.
 2. Change the map with `names`, `merge` or `blocks`, or build another gaia-core.
-3. `npm run compare iog us` does all of that again (it reads the ROM twice: once for the asm you see, once in memory for the exact asm that the byte-exact test needs) and lists the changed, renamed, new and removed files, how many labels are new, gone or moved, whether the built ROM changed, and the test result. All lines are in `local/iog/truth/us.diff`.
+3. `npm run compare iog us` does all of that again (it reads the ROM twice: once for the asm you see, once in memory for the exact asm that the byte-exact test needs) and shows what changed:
+   - the extracted files: changed, renamed, new and removed, with line counts;
+   - the list of files in the normal build (`layout.json`): renamed, new, gone, moved or with another size;
+   - the list of labels (`master-lookup.json`): renamed, new, gone or moved, with the file they are in;
+   - whether the built ROM changed, and the result of the byte-exact test.
+
+   The screen shows the first 20 of each. `local/iog/truth/us.changes.txt` has all of them, and `us.diff` next to it has every changed line, of the asm and of both lists.
 4. `npm run accept iog us` makes it the new truth. It refuses if something changed since you compared.
 
 Changed the map before accepting anything? `npm run accept iog us -- --from=origin/dev` builds the truth from the map at that commit, with the gaia-core you have now. For a change to gaia-core, accept with the old build first.

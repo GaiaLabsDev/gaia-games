@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { artifactSections, compareArtifacts } from './artifacts.mjs';
 
 const STATE = '.git/gaia-compare.json';   // of the last compare; not part of the truth
 
@@ -38,6 +39,7 @@ export const hasTruth = dir => existsSync(join(dir, '.git')) && (() => { try { g
 export function putResult(dir, extractedDir, artifacts, state) {
     mkdirSync(dir, { recursive: true });
     if (!existsSync(join(dir, '.git'))) git(dir, 'init', '-q', '-b', 'truth');
+    git(dir, 'config', 'core.autocrlf', 'false');   // for the user's own Git tools, which would warn about every file
     // .packed is a second form of the file next to it, .extract-state.json only has times
     mirror(extractedDir, join(dir, 'extracted'), file => file.endsWith('.packed') || file === '.extract-state.json');
     const folder = join(dir, 'artifacts');
@@ -50,7 +52,7 @@ export function putResult(dir, extractedDir, artifacts, state) {
 
 export const lastState = dir => existsSync(join(dir, STATE)) ? JSON.parse(readFileSync(join(dir, STATE), 'utf-8')) : null;
 
-/** What differs from the truth: changed files with their added and removed lines, and what happened to the labels */
+/** What differs from the truth: changed files with their added and removed lines, and the lists of files and labels */
 export function differences(dir) {
     const fields = git(dir, 'diff', '-M', '--numstat', '-z', 'HEAD', '--').split('\0'), files = [];
     for (let i = 0; i < fields.length - 1; i++) {
@@ -63,16 +65,15 @@ export function differences(dir) {
     const status = new Map(git(dir, 'diff', '-M', '--name-status', '-z', 'HEAD', '--').match(/[AMDT]\0[^\0]+|R\d+\0[^\0]+\0[^\0]+/g)?.map(e => [e.split('\0').at(-1), e[0]]) ?? []);
     for (const file of files) file.status = status.get(file.to) ?? 'M';
 
-    const read = text => { try { return JSON.parse(text()); } catch { return {}; } };
-    const old = read(() => git(dir, 'show', 'HEAD:artifacts/master-lookup.json')), now = read(() => readFileSync(join(dir, 'artifacts/master-lookup.json'), 'utf-8'));
-    const count = (a, b, test) => Object.keys(a).filter(key => test(a[key], b[key])).length;
-    return {
-        files,
-        labels: { added: count(now, old, (_, b) => b === undefined), removed: count(old, now, (_, b) => b === undefined), moved: count(now, old, (a, b) => b !== undefined && a !== b) },
-    };
+    const read = text => { try { return JSON.parse(text()); } catch { return undefined; } };
+    const artifacts = load => ({ layout: read(() => load('artifacts/layout.json')), labels: read(() => load('artifacts/master-lookup.json')) });
+    const old = artifacts(file => git(dir, 'show', `HEAD:${file}`)), now = artifacts(file => readFileSync(join(dir, file), 'utf-8'));
+    const lists = compareArtifacts(old, now);
+    return { files, lists, sections: artifactSections(lists, old, now) };
 }
 
-export const writeDiff = (dir, file) => writeFileSync(file, git(dir, 'diff', '-M', 'HEAD', '--', 'extracted', 'artifacts/build.json'));
+/** Every changed line: the asm first, then the lists of files and labels */
+export const writeDiff = (dir, file) => writeFileSync(file, git(dir, 'diff', '-M', 'HEAD', '--', 'extracted') + git(dir, 'diff', 'HEAD', '--', 'artifacts'));
 
 /** Makes the working copy the truth. Returns false when it already is. */
 export function commitTruth(dir, message) {

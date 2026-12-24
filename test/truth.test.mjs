@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { artifactSections, compareArtifacts } from '../scripts/artifacts.mjs';
 import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from '../scripts/truth.mjs';
 
 const code = Array.from({ length: 30 }, (_, i) => `    LDA #${i} ; {${i}}`).join('\n') + '\n';
@@ -27,7 +28,7 @@ test('compare shows changed, renamed, new, removed and binary files; accept make
     assert.equal(hasTruth(dir), false);
     assert.equal(commitTruth(dir, 'first'), true);
     assert.equal(hasTruth(dir), true);
-    assert.deepEqual(differences(dir), { files: [], labels: { added: 0, removed: 0, moved: 0 } });
+    assert.deepEqual([differences(dir).files, differences(dir).sections], [[], []]);
     assert.equal(commitTruth(dir, 'again'), false);
     assert.equal(existsSync(join(dir, 'extracted/a.bin.packed')) || existsSync(join(dir, 'extracted/.extract-state.json')), false);
 
@@ -39,19 +40,35 @@ test('compare shows changed, renamed, new, removed and binary files; accept make
     rmSync(join(extracted, 'boot/old.asm'));
     rmSync(join(extracted, 'gone.asm'));
     putResult(dir, extracted, lookup({ MAIN: '008002', NEW: '008100', SAME: '008200' }), { input: 'y', passed: true });
-    const { files, labels } = differences(dir);
+    const { files, sections } = differences(dir);
     const of = path => files.find(f => f.to === `extracted/${path}`);
     assert.deepEqual(of('boot/main.asm'), { from: 'extracted/boot/main.asm', to: 'extracted/boot/main.asm', added: 1, removed: 1, status: 'M' });
     assert.deepEqual([of('menu/new name.asm').from, of('menu/new name.asm').status], ['extracted/boot/old.asm', 'R']);
     assert.deepEqual([of('added.asm').status, of('gone.asm').status, of('a.bin').added], ['A', 'D', null]);
-    assert.deepEqual(labels, { added: 1, removed: 1, moved: 1 });
+    assert.deepEqual(sections, [['Labels renamed: 1', ['OLD -> NEW  $008100']], ['Labels moved: 1', ['MAIN  $008000 -> $008002 (+$2)']]]);
     writeDiff(dir, join(root, 'us.diff'));
-    assert.match(readFileSync(join(root, 'us.diff'), 'utf-8'), /-    LDA #3 ; \{3\}\n\+    LDX #3 ; \{3\}/);
+    assert.match(readFileSync(join(root, 'us.diff'), 'utf-8'), /-    LDA #3 ; \{3\}\n\+    LDX #3 ; \{3\}[\s\S]*master-lookup\.json[\s\S]*008002/);
     assert.equal(lastState(dir).input, 'y');
 
     assert.equal(commitTruth(dir, 'second'), true);
     assert.deepEqual(differences(dir).files, []);
     assert.equal(execFileSync('git', ['log', '--format=%s'], { cwd: dir, encoding: 'utf-8' }), 'second\nfirst\n');
+});
+
+test('the lists of files and labels: renames are found even when what follows moved', () => {
+    const file = (name, location, size, type = 'Assembly') => ({ name, type, location, size });
+    const old = { layout: [file('a', 0x100, 16), file('b', 0x110, 16), file('c', 0x120, 16), file('gone', 0x200, 4), file('note', 0, 0, 'Patch')], labels: { A: '000100', B: '000110', B_LOOP: '000114', C: '000120', X: '000200' } };
+    const now = { layout: [file('a', 0x100, 20), file('better', 0x114, 16), file('c', 0x124, 16), file('fresh', 0x300, 8), file('memo', 0, 0, 'Patch')], labels: { A: '000100', A_END: '000110', B: '000114', B_AGAIN: '000118', C: '000124' } };
+    const sections = Object.fromEntries(artifactSections(compareArtifacts(old, now), old, now));
+    assert.deepEqual(sections['Labels renamed: 1'], ['B_LOOP -> B_AGAIN  $000118  in better']);
+    assert.deepEqual(sections['Labels new: 1'], ['A_END  $000110  in a']);
+    assert.deepEqual(sections['Labels gone: 1'], ['X  was at $000200  in gone']);
+    assert.deepEqual(sections['Labels moved: 2'], ['B  $000110 -> $000114 (+$4)  in better', 'C  $000120 -> $000124 (+$4)  in c']);
+    assert.deepEqual(sections['Files with another size: 1'], ['a (Assembly)  16 -> 20 bytes']);
+    assert.deepEqual(sections['Files moved: 1'], ['c (Assembly)  $000120 -> $000124 (+$4)']);
+    assert.deepEqual(sections['Files renamed: 1'], ['b (Assembly) -> better (Assembly)  $000114, 16 bytes']);
+    assert.deepEqual([sections['Files gone: 2'].length, sections['Files new: 2'].length], [2, 2]);
+    assert.deepEqual(compareArtifacts({}, now), { files: null, labels: null });
 });
 
 test('the files of a commit, and what counts as a change', t => {
