@@ -18,7 +18,7 @@ const REGION = '[a-z0-9][a-z0-9-]*';
 
 /** Every path that may be in the repository */
 const allowed = [
-    /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package(-lock)?\.json$/,
+    /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package\.json$/,
     /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^releases\/[a-z0-9-]+\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
     /^\.github\/workflows\/[\w-]+\.yml$/, /^\.githooks\/[\w-]+$/,
     new RegExp(`^${GAME}/(game\\.json|package\\.json|LICENSE|(README|NOTICE|AGENTS|CHANGELOG)\\.md)$`),
@@ -72,7 +72,6 @@ export function contentProblem(path, data, romHashes = new Set()) {
     try { text = new TextDecoder('utf-8', { fatal: true }).decode(data); } catch { return 'is a binary file'; }
     if (/[\0-\x08\x0e-\x1f]/.test(text)) return 'is a binary file';
     if (data.length > MAX_SIZE) return `has ${data.length} bytes (at most ${MAX_SIZE})`;
-    if (path === 'package-lock.json') return null;
     if (/[A-Za-z0-9+/]{1000}/.test(text) && !isAssetDelta(path)) return 'holds a long run of encoded data';
     if (/(?:[0-9A-Fa-f]{2}[\s,]+){400}/.test(text)) return 'holds a long run of encoded data';
     if (count(text, /^\s*(?:\/|\*|\$)?[0-9A-Fa-f]{2,6}\s*=.{0,40}$/gm) >= 24) return 'looks like a string table';

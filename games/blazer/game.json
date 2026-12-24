@@ -3,6 +3,7 @@
   "id": "blazer",
   "title": "Soul Blazer",
   "version": "1.0.0",
+  "minCore": "1.0.16",
   "regions": {
     "us": {
       "title": "Soul Blazer (USA)",

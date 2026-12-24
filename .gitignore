@@ -1,3 +1,4 @@
+package-lock.json
 node_modules/
 # Work on a game: extracts, builds, sources, plans, scripts, reports. Never committed.
 /local/

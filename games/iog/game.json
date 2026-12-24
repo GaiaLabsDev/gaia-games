@@ -3,6 +3,7 @@
   "id": "iog",
   "title": "Illusion of Gaia",
   "version": "1.0.0",
+  "minCore": "1.0.16",
   "regions": {
     "us": {
       "title": "Illusion of Gaia (USA)",

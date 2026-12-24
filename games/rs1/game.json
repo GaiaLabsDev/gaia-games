@@ -3,6 +3,7 @@
   "id": "rs1",
   "title": "Romancing SaGa",
   "version": "0.2.0",
+  "minCore": "1.0.16",
   "regions": {
     "jp": {
       "title": "Romancing Sa-Ga (Japan) (Rev 1)",

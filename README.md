@@ -50,7 +50,7 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 Needs Node 22.18 or later.
 
 1. `npm install`
-2. Link the tools. Game folders need a newer `@gaialabs/core` than 1.0.15; until it is on npm, clone and build [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository and link them (Windows; elsewhere use `ln -s`). Repeat this after each `npm install`, which removes the links.
+2. Link the tools. Game folders need `@gaialabs/core` 1.0.16 or later; until it is on npm, clone and build [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository and link them (Windows; elsewhere use `ln -s`). Repeat this after each `npm install`, which removes the links.
 
    ```powershell
    New-Item -ItemType Directory -Force node_modules\@gaialabs
