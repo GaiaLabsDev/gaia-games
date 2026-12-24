@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "game": "blazer",
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "folder": "50015e84a68e98c1c9fb3f4f1d493d086b8ad7e7",
+  "core": {
+    "version": "1.0.16",
+    "build": "90c75482a10902f1af22c95e5ee731c4dacce313"
+  },
+  "regions": {
+    "us": {
+      "rom": "f2832eb02547c39cae3bdaab5c2a53e4f8b31810",
+      "result": "pass"
+    },
+    "jp": {
+      "rom": "9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e",
+      "result": "unfinished"
+    }
+  }
+}
