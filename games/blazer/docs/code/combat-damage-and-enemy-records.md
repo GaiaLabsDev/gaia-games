@@ -143,7 +143,7 @@ So `$0100` means "inert": the actor is neither a source nor a contact hazard. `$
 
 `DetectHitSourceCollisions` runs only in the main loop (`RunReturnLoop` has no hit tests) and not while the hero is dying (`$16` bit `$0400`). It takes each actor of the draw list that passes the source mask, loads its box (`LoadHitSourceBox`: the actor's position plus its extent fields `$0A` top, `$0E` bottom, `$08` left and `$0C` right), and walks the draw list again for targets (`NextHitTarget`) with the same box test against the target's extents. `TestSpriteOverlap` then compares the two spritemaps rectangle by rectangle (8 or 16 pixels by each entry's size bit, flips from `$1C`), so a hit lands where the pictures touch, not where the boxes do. A source keeps scanning after a hit, so one swing can hit several monsters in one frame. The player sees the blade connect with whatever it touches, one monster after another, and nothing through hidden, off-screen or already-stunned targets.
 
-`ApplySwordHit` ignores the hit when the hero's animation `$1E` is `$24` or more. Those are the armed walk poses ([player.md](player.md), OQ-I048-4): the sword drawn but neither swung nor thrust. A thrust (L or R) and a swing (B) both count; only the swing adds `level_power` (`PublishPlayerAnim` sets `attack_current`), which is why the walkthrough calls the thrust "primarily useful for boss battles and to also use swords above your power level".
+`ApplySwordHit` ignores the hit when the hero's animation `$1E` is `$24` or more. Those are the armed walk poses ([player.md](player.md), OQ-I048-4): the sword drawn but neither swung nor thrust. A thrust (L or R) and a swing (B) both count; only the swing adds `level_power` (`PublishPlayerAnim` sets `attack_current`), which is why the walkthrough calls the thrust useful mainly against bosses, and for swords above the hero's level.
 
 ### What each weapon does
 
@@ -198,7 +198,7 @@ A spell is a projectile actor with `$16` bit `$0020` that carries its damage wit
 
 ### The rules
 
-The order in `ApplyProjectileHit` is the rule: a target with `$0002` deflects (`DeflectProjectile`); then `$30` = `$FF` goes straight to damage, so the Lightning Pyramid kills metal monsters too (the walkthrough: "even if they are metal enemies"); then, with `equipped_magic` = `$18` (Phoenix), `ApplyPhoenixDamage` takes over for *every* target, bosses and all three immunity classes included; only after that does the boss (`boss_actor`) deflect everything, `$0A00` (spirit, special) ignore the hit silently, and `$0400` (metal) deflect. So the seven spells never hurt a boss, a metal monster, a spirit or a special enemy; the Phoenix hurts all of them, and that is how the walkthrough's Phoenix kills Wall Tiles (4,000 EXP each) and wears Deathtoll down.
+The order in `ApplyProjectileHit` is the rule: a target with `$0002` deflects (`DeflectProjectile`); then `$30` = `$FF` goes straight to damage, so the Lightning Pyramid kills metal monsters too (the walkthrough: it works on metal enemies as well); then, with `equipped_magic` = `$18` (Phoenix), `ApplyPhoenixDamage` takes over for *every* target, bosses and all three immunity classes included; only after that does the boss (`boss_actor`) deflect everything, `$0A00` (spirit, special) ignore the hit silently, and `$0400` (metal) deflect. So the seven spells never hurt a boss, a metal monster, a spirit or a special enemy; the Phoenix hurts all of them, and that is how the walkthrough's Phoenix kills Wall Tiles (4,000 EXP each) and wears Deathtoll down.
 
 `ApplyProjectileDamage` subtracts `$30` from `$25`; `ApplyPhoenixDamage` uses max(1, `gear_power` + `level_power` minus defence). Neither is doubled by a bracelet. A lethal hit goes to `KillOrSpareProjectileTarget` (the same kill as `KillTarget` without the Recovery Sword, with `$1A` bit `$0100` sparing 1 HP); a surviving hit goes to `StunProjectileTarget` (`$26` = `$FFF8`, `$1A` bit `$0040` cleared, so a spell never freezes) and `SetEnemyGaugeProjectile`.
 
@@ -226,10 +226,10 @@ Because `$38` is copied when an actor spawns another (`InitSpawnedActor` copies 
 | Item | Id | Effect in the ROM | Walkthrough |
 |------|----|-------------------|-------------|
 | Mystic Armor | `$0D` | stun −64 instead of −32 | "Increases invulnerability period" |
-| Light Armor | `$0E` | blocks when attack × 1.5 < defence | "Weaker monsters won't ever hurt you" |
-| Power Bracelet | `$35` | sword damage × 2 | "Doubles offensive power and damage dealt" (OQ-I049-2) |
-| Shield Bracelet | `$36` | contact damage ÷ 2 | "Doubles your defense, halving damage taken" |
-| Super Bracelet | `$37` | both | "Adds two points to both Strength and Defense" (OQ-I005-1) |
+| Light Armor | `$0E` | blocks when attack × 1.5 < defence | weaker monsters do no damage |
+| Power Bracelet | `$35` | sword damage × 2 | doubles the damage dealt (OQ-I049-2) |
+| Shield Bracelet | `$36` | contact damage ÷ 2 | halves the damage taken |
+| Super Bracelet | `$37` | both | 2 points more Strength and Defense (OQ-I005-1) |
 
 The other armors act only through `GearStatTable` and through the hazard scripts below.
 
@@ -291,7 +291,7 @@ The bosses are rows like the rest, with their script doing the phases. `boss_act
 
 ### The enemy gauge
 
-A hit on a monster without `$16` bit `$0001` stores the monster's HP in `enemy_gauge_hp`, the row's HP in `enemy_gauge_max` and `$80` in `enemy_gauge_timer` (`SetEnemyGauge`, `SetEnemyGaugeProjectile`). `UpdateHud` draws `EnemyGaugeText` once on the next frame (the label and a bar through the text code `[04:336,338]`), counts the timer down by 2 per frame (about a second) and draws `EnemyGaugeClearText` at 0. Locations `$0F`-`$12` have no HUD, so no gauge. The player sees a short bar under the HUD each time he hits something. Deathtoll's final form has `$0001`, which fits the walkthrough: "He does have 100 HP - although you need an emulator ... to view it".
+A hit on a monster without `$16` bit `$0001` stores the monster's HP in `enemy_gauge_hp`, the row's HP in `enemy_gauge_max` and `$80` in `enemy_gauge_timer` (`SetEnemyGauge`, `SetEnemyGaugeProjectile`). `UpdateHud` draws `EnemyGaugeText` once on the next frame (the label and a bar through the text code `[04:336,338]`), counts the timer down by 2 per frame (about a second) and draws `EnemyGaugeClearText` at 0. Locations `$0F`-`$12` have no HUD, so no gauge. The player sees a short bar under the HUD each time he hits something. Deathtoll's final form has `$0001`, which fits the walkthrough: 100 HP, which only an emulator shows.
 
 ---
 
@@ -313,7 +313,7 @@ The drop is chosen by the world and the weapon. With w = `world_index` (world 6 
 | 5 Magridd's Castle | 11% | 13% | 76% | 22 / 26 / 52 |
 | 6 World of Evil | 51% | 49% | 0% | 100 / 0 / 0 |
 
-This is the walkthrough's "Earn more Gems than usual" (the Lucky Blade) and the reason the last world pays in big Gems. The pickups play a short animation, blink and vanish if left; `RunFixedGemPickup` (a fixed reward in GreenWood) never expires. `ApplyGemPickup` reads the pickup's *current animation id* to size the pay-out (`$04`/`$09` = 1, `$05`/`$0A` = 5, `$06`/`$0B` = 10, anything else 10), adds it with `AddGems` (cap 999,999), sets HUD bit `$0010`, plays sound `$4D`, hides the pickup and ends it.
+This is the walkthrough's extra Gems (the Lucky Blade) and the reason the last world pays in big Gems. The pickups play a short animation, blink and vanish if left; `RunFixedGemPickup` (a fixed reward in GreenWood) never expires. `ApplyGemPickup` reads the pickup's *current animation id* to size the pay-out (`$04`/`$09` = 1, `$05`/`$0A` = 5, `$06`/`$0B` = 10, anything else 10), adds it with `AddGems` (cap 999,999), sets HUD bit `$0010`, plays sound `$4D`, hides the pickup and ends it.
 
 The EXP number is written into the actor's sprite map: the row's BCD word picks one to four digit sprites (`$1000` or more four, `$0100` three, `$0010` two, else one), `WriteHighNibbleDigit` and `WriteLowNibbleDigit` store the tiles from `ExpDigitTiles`, and the x position shifts by +5, +3, +1 or −1 to keep it centred. The sprite-map layout behind `$7EF000` (64 per-slot lists and 42-byte frames) is decoded in [sprites-oam-animation.md](sprites-oam-animation.md) (answering OQ-I049-6); what keeps the map in WRAM is OQ-I050-2. After `$10` frames `FinishEnemyDeath` runs: a lair monster (`$32` ≠ 0) reports through `NotifyLairOfDeath` (the lair's count `$2E`, see [actor-system.md](actor-system.md)); any other goes to `RespawnOrKillActor`, which kills it. Since `RunEnemyDeath` has just zeroed `$1A`, the `$1000` respawn branch cannot be taken for an ordinary enemy even if a script had set it (OQ-I049-7).
 
@@ -331,23 +331,23 @@ The EXP number is written into the actor's sprite map: the row's BCD word picks 
 
 | Walkthrough | ROM reading | Result |
 |-------------|-------------|--------|
-| `items.md`: Zantetsu Sword "hurts metal monsters", Spirit Sword "hurts spirit monsters", Soul Blade "hurts special enemies and Deathtoll" | `CheckImmunityClass`, the Soul Blade skip; the Deathtoll rows carry `$0200` | Agrees. |
-| `items.md`: Lucky Blade "earn more Gems than usual" | `RunEnemyDeath` doubles both thresholds | Agrees. |
+| `items.md`: Zantetsu Sword "hurts metal monsters", Spirit Sword "hurts spirit monsters", Soul Blade works on special enemies and Deathtoll | `CheckImmunityClass`, the Soul Blade skip; the Deathtoll rows carry `$0200` | Agrees. |
+| `items.md`: Lucky Blade gives more Gems | `RunEnemyDeath` doubles both thresholds | Agrees. |
 | `items.md`: Critical Sword "higher critical-hit rate" | kill on `frame_counter` and `$0F` = 0 | **DISCREPANCY** (OQ-I005-2). |
 | `items.md`: Psycho Sword effect N/A | freeze of classes `$0E00` for 180 frames | **DISCREPANCY** (OQ-I005-3). |
-| `items.md`: Recovery Sword "heal some HP in battles" | +1 HP per sword kill | **DISCREPANCY** (OQ-I005-4). |
-| `items.md`: Super Bracelet "adds two points to both Strength and Defense" | damage × 2 dealt and ÷ 2 taken | **DISCREPANCY** (OQ-I005-1). |
-| `items.md`: Power Bracelet "doubles offensive power"; `level-up.md`: Strength "50 with the Power Bracelet" | sword damage doubled after the defence is subtracted; spells not doubled | **DISCREPANCY** (OQ-I049-2). |
-| `items.md`: Shield Bracelet "doubles your defense, halving damage taken" | contact damage halved after the defence is subtracted | Agrees (halving); "doubles defence" is not literal (OQ-I049-2). |
-| `items.md`: Light Armor "weaker monsters won't ever hurt you"; Mystic Armor "increases invulnerability period" | block when attack × 1.5 < defence; stun −64 | Agrees. |
-| `items.md`: Ice, Bubble, Elemental, Soul armors | the five hazards of the table above | Agrees; the Ice Armor also stops the Laboratory fire (chapter 6: "equip the Ice Armor to deal with the painful fire"). |
-| `enemy-bestiary.md`: Wall Tile 10 HP, 4,000 EXP, "need Soul Blade"; chapter 8: "or the Phoenix spell" | HP 10, EXP `$4000`, class `$0200`; `ApplyPhoenixDamage` runs before every class test | Agrees. |
+| `items.md`: Recovery Sword restores some HP in battle | +1 HP per sword kill | **DISCREPANCY** (OQ-I005-4). |
+| `items.md`: Super Bracelet 2 points more Strength and Defense | damage × 2 dealt and ÷ 2 taken | **DISCREPANCY** (OQ-I005-1). |
+| `items.md`: Power Bracelet "doubles offensive power"; `level-up.md`: Strength is 50 with the Power Bracelet | sword damage doubled after the defence is subtracted; spells not doubled | **DISCREPANCY** (OQ-I049-2). |
+| `items.md`: Shield Bracelet halves the damage taken | contact damage halved after the defence is subtracted | Agrees (halving); "doubles defence" is not literal (OQ-I049-2). |
+| `items.md`: Light Armor weaker monsters do no damage; Mystic Armor "increases invulnerability period" | block when attack × 1.5 < defence; stun −64 | Agrees. |
+| `items.md`: Ice, Bubble, Elemental, Soul armors | the five hazards of the table above | Agrees; the Ice Armor also stops the Laboratory fire (chapter 6: the Ice Armor helps against the fire). |
+| `enemy-bestiary.md`: Wall Tile 10 HP, 4,000 EXP, "need Soul Blade"; chapter 8: or Phoenix | HP 10, EXP `$4000`, class `$0200`; `ApplyPhoenixDamage` runs before every class test | Agrees. |
 | `enemy-bestiary.md` and chapters: Lightning Pyramid kills "even if they are metal enemies" | `$30` = `$FF` skips every test | Agrees. |
-| Chapter 8: Deathtoll has 100 HP, "you need an emulator to view it"; each Phoenix "1 ~ 2 points" | final form HP 100, no gauge (`$0001`); Phoenix damage is 1 against defence `$FF` | Agrees for HP and gauge; "1 ~ 2" is OQ-I049-3. |
-| `04-st-elles.md`: the Soul of Shield "protects you from the magma on Durean", "if you have the Soul of Shield, you should be fine" against the lava bombs | `DestroyHazardsNearOrb` bursts the `$0301` bombs before they land | Agrees. |
+| Chapter 8: Deathtoll has 100 HP, visible only in an emulator; each Phoenix 1 to 2 points | final form HP 100, no gauge (`$0001`); Phoenix damage is 1 against defence `$FF` | Agrees for HP and gauge; "1 ~ 2" is OQ-I049-3. |
+| `04-st-elles.md`: the Soul of Shield protects from the magma on Durean, and is enough against the lava bombs | `DestroyHazardsNearOrb` bursts the `$0301` bombs before they land | Agrees. |
 | `enemy-bestiary.md`: Monster Blocks 4 HP, 2 EXP | HP 4, EXP `$0003` (`MetaGrassValley` `$2E`) | **DISCREPANCY** (OQ-I049-1). |
 | `enemy-bestiary.md`: Tin Doll "Metal: No" | `ll_boss_tin_doll_004659` sets `$0400` | **DISCREPANCY** (OQ-I038-2). |
-| `enemy-bestiary.md`: Ice Crystal "? HP, 0 EXP" | HP 24, EXP `$4000`; the crystal `$0100` and its script ends it with `COP 86` | **DISCREPANCY**, explained (OQ-I033-3, OQ-I049-5). |
+| `enemy-bestiary.md`: Ice Crystal HP unknown, 0 EXP | HP 24, EXP `$4000`; the crystal `$0100` and its script ends it with `COP 86` | **DISCREPANCY**, explained (OQ-I033-3, OQ-I049-5). |
 | `enemy-bestiary.md`: Floating Skull 70 HP, Poseidon 70, Tin Doll 80, Demon Falcon 90; Purple Bull 23; Toy Calvary 29 | rows: 69, 79, 89, 99; 45; 24 | **DISCREPANCY** (OQ-I033-1, -2, -4). |
 
 Every other enemy of worlds 0-5 that the bestiary lists matches in HP and EXP (the earlier notes of the seven lists did the matching).

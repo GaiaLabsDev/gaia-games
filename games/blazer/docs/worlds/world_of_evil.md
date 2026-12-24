@@ -99,7 +99,7 @@ Record layout: [combat-damage-and-enemy-records.md](../code/combat-damage-and-en
 
 **Deathtoll the Demon** (`we_boss_deathtoll_demon_005043`, A15/02, meta `$11`): walkthrough 100 HP (RAM note `0x7E08A5` = slot `$02` HP byte); ROM 100 HP, defence `$FF`, flags `$0201`. Fire pillars, crossing scepter lasers, and mouth fireballs are scripted in the same file; pillars drop 5-Gem pickups. Phoenix damage is floored at 1 per hit ([combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)).
 
-**Set pieces in this group:** Dazzling Space environmental damage (`we_obj_dazzling_space_hazard_01EECA`); BG2 scroll FX in outdoor areas and battle bands (`we_fx_bg2_hofs_wave_01EEF3`, `we_fx_bg2_vofs_wobble_01F063`, `we_fx_battle_bg2_hofs_bands_01F14F`); Phoenix-call camera pan (`we_obj_phoenix_call_scene_01EE6D`); ending curtain (`we_fx_ending_tm_curtain_0055C6`, text “The World of Evil began to disappear”) before `RunEnding` and the staff roll library.
+**Set pieces in this group:** Dazzling Space environmental damage (`we_obj_dazzling_space_hazard_01EECA`); BG2 scroll FX in outdoor areas and battle bands (`we_fx_bg2_hofs_wave_01EEF3`, `we_fx_bg2_vofs_wobble_01F063`, `we_fx_battle_bg2_hofs_bands_01F14F`); Phoenix-call camera pan (`we_obj_phoenix_call_scene_01EE6D`); ending curtain (`we_fx_ending_tm_curtain_0055C6`, text which tells that the World of Evil disappears) before `RunEnding` and the staff roll library.
 
 ## Sidequest and progression hooks
 
@@ -122,7 +122,7 @@ Flags this group sets or reads: `$1F02` (ending ran), `$1F03` (gate speech), `$1
 | Purple Bull HP | 23 HP | meta `$0A` HP 45 | mismatch, see OQ-I004-2 |
 | Shrine banner spelling | Deathtoll's Shrine (prose) | `Deathtoll s Shrine` / dictionary `Deathtole` | mismatch (encoding vs dictionary), see OQ-I004-5 |
 | Pop-up hazards | fire-wall alcoves (prose) | meta `$0D`–`$0F`, unnamed in bestiary | unmatched, see OQ-I004-8 |
-| Phoenix 1–2 damage | “1 ~ 2 points” vs Demon | defence `$FF`, floor 1 in combat doc | consistent with 1; “2” unsettled (OQ-I049-3) |
+| Phoenix 1–2 damage | 1 to 2 points vs Demon | defence `$FF`, floor 1 in combat doc | consistent with 1; “2” unsettled (OQ-I049-3) |
 
 ## Open questions
 

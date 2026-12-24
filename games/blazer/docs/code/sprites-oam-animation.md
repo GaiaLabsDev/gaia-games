@@ -319,10 +319,10 @@ The hero's streamed tiles and the strip slots are disjoint: the hero never needs
 
 | Game term in this document | Walkthrough | Result |
 |---|---|---|
-| Experience points earned from enemies, shown as a number | `level-up.md`: "Experience Points: EXP., it is earned from beating enemies" | Consistent with `RunEnemyDeath` writing the BCD EXP of the meta row. The walkthrough does not describe the floating number, so that part is not checkable. |
-| Gems dropped by enemies | `magic.md`: "There are a number of Gems found in the game, almost all dropped by enemies" | Consistent with the pickup spawned in `RunEnemyDeath` (rates in [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md)). |
-| Monsters appear from a Monster Lair | `06-dr-leos-lab.md`: the Toy Soldiers "from the nearby monster lair will all pop out in a single group" | Consistent with `RunMonsterAppearPuff`; the walkthrough does not mention the cloud. |
-| The orb of light around the hero | `magic.md`: "a fireball will shoot out of the orb of light surrounding you" | Consistent: the orb is its own actor (`soul_orb_actor`, [player.md](player.md)) drawn by the same routines. |
+| Experience points earned from enemies, shown as a number | `level-up.md`: EXP come from beaten enemies | Consistent with `RunEnemyDeath` writing the BCD EXP of the meta row. The walkthrough does not describe the floating number, so that part is not checkable. |
+| Gems dropped by enemies | `magic.md`: nearly all Gems come from enemies | Consistent with the pickup spawned in `RunEnemyDeath` (rates in [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md)). |
+| Monsters appear from a Monster Lair | `06-dr-leos-lab.md`: the Toy Soldiers come out of their lair together | Consistent with `RunMonsterAppearPuff`; the walkthrough does not mention the cloud. |
+| The orb of light around the hero | `magic.md`: a fireball comes from the orb of light around the hero | Consistent: the orb is its own actor (`soul_orb_actor`, [player.md](player.md)) drawn by the same routines. |
 | Eight spells (Flame Ball, Light Arrow, Magic Flair, Rotator, Spark Bomb, Flame Pillar, Tornado, Phoenix) | `magic.md` | Consistent in count: eight scripts select `MagicAnims` (seven in `player_spells_level_up`, the Phoenix shots in `player_core`). Which script is which spell was not matched here. |
 
 No DISCREPANCY between the walkthrough and the ROM was found. Three notes of earlier iterations were corrected in I050 (`plans/extracted-audit/edits/I050.json`): the `DmaDynamicSpriteTiles` part note (candidates "bosses and large monsters": only the hero is dynamic), the `w2_effect_player_overlay` block note ("dynamic tile source `$7E3800`": that is its animation table) and the `$0372` comments of `InitActorFromPlacement`, `SpawnLairActor`, `RunMonsterAppearPuff` (the value is the word stored at `$0372`, not the constant).

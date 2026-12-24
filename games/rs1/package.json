@@ -5,6 +5,7 @@
   "license": "SEE LICENSE IN NOTICE.md",
   "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
   "repository": { "type": "git", "url": "git+https://github.com/GaiaLabsDev/gaia-games.git", "directory": "games/rs1" },
+  "funding": ["https://github.com/sponsors/GaiaLabsDev", "https://www.patreon.com/GaiaLabs", "https://ko-fi.com/gaialabs"],
   "publishConfig": { "access": "public" },
   "keywords": ["rom-hacking", "snes", "romancing-saga"]
 }

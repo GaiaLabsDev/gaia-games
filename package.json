@@ -8,6 +8,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "test:check": "node --test \"test/*.test.mjs\"",
+    "new": "node scripts/new.mjs",
     "extract": "node scripts/game.mjs extract",
     "test": "node scripts/game.mjs test",
     "rebuild": "node scripts/game.mjs rebuild",
@@ -22,7 +23,7 @@
     "blocks": "node node_modules/@gaialabs/analysis/dist/cli.mjs blocks"
   },
   "devDependencies": {
-    "@gaialabs/core": "1.0.16",
+    "@gaialabs/core": "1.0.17",
     "ajv": "8.20.0"
   }
 }

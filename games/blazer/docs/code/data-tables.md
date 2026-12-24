@@ -256,7 +256,7 @@ Plus 15 `RunLairRespawn` fillers. The row counts per world agree with the ranges
 
 **+A is the world index.** In 403 of the 420 rows `+A` equals the world of the lair location; the 17 exceptions have `+A` = 0: the 15 fillers and the dream rows `$74` and `$75`. `ReleaseLairAtSwitch` stores `+A` or `$80` (path) or `+A` or `$C0` (NPC) into `lair_state`. Every reader found tests `lair_state` for sign (`ApplyLairStatesToScene`: `BMI`, `BEQ`), for bits 7 and 6 (`SetHeldLairTileType`) or for bit 6 (`Cop3B_JumpIfSwitchSetElseHold`, `HoldActorUntilReleased`, `PlayLairReleaseScene`); none tests the low bits, so the world number rides along unused (OQ-I057-1).
 
-**Dream rooms.** Five rows have a monster count of 0: `$32` (Lisa's dream, location `$0E`), `$74` (Bird's, `$23`), `$75` (Stump's, `$24`), `$79` (a dolphin's, `$2D`) and `$E7` (a mushroom's, `$43`). The first three have no script (`$000000`); `$79` and `$E7` carry `RunLairRespawn` with interval 1, but a state of 0 paints the green switch and never spawns the lair actor (`ApplyLairStatesToScene`), so the script never runs (OQ-I057-3). The walkthrough describes exactly these switches: the Stump's dream has "the monster lair switch" with no monster, the dolphin's "the switch that was beneath him", the mushroom's "a switch to make a path to an island".
+**Dream rooms.** Five rows have a monster count of 0: `$32` (Lisa's dream, location `$0E`), `$74` (Bird's, `$23`), `$75` (Stump's, `$24`), `$79` (a dolphin's, `$2D`) and `$E7` (a mushroom's, `$43`). The first three have no script (`$000000`); `$79` and `$E7` carry `RunLairRespawn` with interval 1, but a state of 0 paints the green switch and never spawns the lair actor (`ApplyLairStatesToScene`), so the script never runs (OQ-I057-3). The walkthrough describes exactly these switches: the Stump's dream has a lair switch with no monster, the dolphin's a switch where the lair was, the mushroom's a switch that makes a path to an island.
 
 **The six boss rows** (all `RunLairFormation`, `+15` is the boss type of the lair location's world):
 
@@ -400,10 +400,10 @@ The walkthrough is the source of truth for game names and facts; the ROM text fo
 | Walkthrough | ROM | Result |
 |-------------|-----|--------|
 | `level-up.md`: EXP table of levels 2-50 (100, 280, 580, 1,000, … 99,999,999) | `LevelExpThresholds` rows 1-49 | All 49 values agree. |
-| `level-up.md`: Max HP bar of 50 units, "each color adds ten more HP" up to white at 100 | `GaugeColorLadder`: dark blue below 50, five colours for 50-99, white at 100 | Agrees. |
+| `level-up.md`: Max HP bar of 50 units, 10 HP more for each colour up to white at 100 | `GaugeColorLadder`: dark blue below 50, five colours for 50-99, white at 100 | Agrees. |
 | `enemy-bestiary.md`: Metal Mantis 50 HP, 50 EXP; Elemental Statues 50 HP each, 90 EXP total | rows `$09` and `$50` of `LairRecords`; types `$1F` of `MetaGrassValley` and `$3D` of `MetaGreenwood` | Agrees (three statues at 30 EXP each). |
 | `enemy-bestiary.md`: Floating Skull 70, Poseidon 70, Tin Doll 80, Demon Falcon 90 HP | `MetaGreenwood` `$41` = 69, `MetaMountainOfSouls` `$38` = 79, `MetaLeosLab` `$1E` = 89, `MetaMagriddsCastle` `$09` = 99 | DISCREPANCY, already OQ-I033-1; EXP agrees (200, 400, 800, 5,000). |
-| `02-grass-valley.md`: "the switch beneath the lair will release the tool shop's owner"; the village Chief freed after the Metal Mantis | row `$09`: home location `$04` (the Chief's room), `RunLairFormation`, type `$1F` | Agrees. |
+| `02-grass-valley.md`: the switch under the lair frees the owner of the tool shop; the village Chief freed after the Metal Mantis | row `$09`: home location `$04` (the Chief's room), `RunLairFormation`, type `$1F` | Agrees. |
 | `02-grass-valley.md`, `03-greenwood.md`, `04-st-elles.md`, `05-mountain-of-souls.md`: Lisa's, the bird's, the tree stump's, the dolphin's and the mushroom's dreams each hold a switch and no monster | rows `$32`, `$74`, `$75`, `$79`, `$E7` (count 0) | Agrees. |
 | `Dictionary` entries `$06` "Deathtole" and `$0C` "Liesa" against the walkthrough's "Deathtoll" and "Lisa" | `Dictionary` strings | DISCREPANCY, already OQ-I010-2 and OQ-I033-7; the ROM spelling is quoted. |
 

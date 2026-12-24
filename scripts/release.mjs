@@ -122,6 +122,13 @@ export async function releaseStates(root, { versionsOf = npmVersions, coreProble
     return states;
 }
 
+/** npm's own reason, for people who cannot see the log, and what to do about the usual one */
+export function refusal(output, name) {
+    const reason = output.split('\n').filter(l => /^npm (error|ERR!)/.test(l) && !/complete log|^npm (error|ERR!)\s*$/.test(l)).slice(0, 4).map(l => l.replace(/^npm (error|ERR!) /, '').trim()).join(' ');
+    const login = /ENEEDAUTH|E401|E403|E404|OIDC|trusted/i.test(output) ? `. If npm does not trust this repository yet: npm trust github ${name} --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish` : '';
+    return `npm refused it: ${reason || 'see the log'}${login}`;
+}
+
 async function check(root, stage) {
     const cache = new Map();
     let failed = false;
@@ -132,7 +139,7 @@ async function check(root, stage) {
                 const run = npm(['stage', 'publish', '--access', 'public', '--ignore-scripts'], { cwd: join(root, 'games', state.id) });
                 console.log(run.stdout + run.stderr);
                 if (run.status === 0) state.state = 'staged';
-                else { state.state = 'failed'; state.notes.push('npm refused it, see the log. If this version is staged already, approve or reject it on npmjs.com'); }
+                else { state.state = 'failed'; state.notes.push(refusal(run.stdout + run.stderr, state.name)); console.log(`::error title=${state.name}::${state.notes.at(-1)}`); }
             }
             if (['blocked', 'failed'].includes(state.state)) failed = true;
         }

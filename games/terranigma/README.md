@@ -1,6 +1,6 @@
 # Terranigma
 
-Map of **Terranigma** (Europe, English) and **Tenchi Souzou** (Japan) for [GaiaLabs](https://github.com/sponsors/Azarem): what every known address of the ROM holds. Published on npm as `@gaialabs/terranigma-baserom`.
+Map of **Terranigma** (Europe, English) and **Tenchi Souzou** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/terranigma-baserom`.
 
 You need your own ROM, without a 512-byte copier header.
 
@@ -18,3 +18,7 @@ You need your own ROM, without a 512-byte copier header.
 - [NOTICE.md](NOTICE.md): licenses, and what belongs to the rights holders
 
 How to extract, test and work on the map: [README of this repository](../../README.md).
+
+## Support
+
+GaiaLabs is free. If you would like to help it along: [GitHub Sponsors](https://github.com/sponsors/GaiaLabsDev), [Patreon](https://www.patreon.com/GaiaLabs) or [Ko-fi](https://ko-fi.com/gaialabs).

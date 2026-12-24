@@ -319,11 +319,11 @@ The script is `gv_obj_leos_painting_019475` (meta type `$17`) and its labels in 
 
 | Game term or fact | Walkthrough | ROM (label) | Result |
 |-------------------|-------------|-------------|--------|
-| Enter the painting with Leo's Brush | `02-grass-valley.md`: "equip Leo's Brush, then approach the painting" | `code_0194CE`: `Cop19_JumpUnlessItemEquipped` with item `$1D`, then `Cop10_SetNextScene` | Consistent |
-| Switch under a cleared lair | `02-grass-valley.md`: "go onto the northwestern switch that was once underneath the monster lair" | `Cop14_JumpIfSwitchSet`, switch = lair record index | Consistent |
-| Magic Bell: no Gems for magic | `items.md`: "Prevents magic from using Gems" | `Cop26_PayGemsOrJump`: `equipped_bracelet` = `$40` makes the cost 0 | Consistent |
-| Magic Armor halves Gem use | `items.md`: "Halves Gem consumption when using spells"; `magic.md`: 4 Gems, 2 with Magic Armor | `Cop26_PayGemsOrJump`: `equipped_armor` = `$0C` halves the cost, at least 1 | Consistent |
-| Medical Herb, Strange Bottle | `items.md` (Strange Bottle: "keep all of your Gems if your HP hits zero") | `Cop19`/`Cop0B` on ids `$38`/`$39` in `CheckPlayerDeath` | Consistent as far as the item ids; the Gem effect is not part of this document |
+| Enter the painting with Leo's Brush | `02-grass-valley.md`: equip Leo's Brush and walk up to the painting | `code_0194CE`: `Cop19_JumpUnlessItemEquipped` with item `$1D`, then `Cop10_SetNextScene` | Consistent |
+| Switch under a cleared lair | `02-grass-valley.md`: step on the northwestern switch where the lair was | `Cop14_JumpIfSwitchSet`, switch = lair record index | Consistent |
+| Magic Bell: no Gems for magic | `items.md`: spells cost no Gems | `Cop26_PayGemsOrJump`: `equipped_bracelet` = `$40` makes the cost 0 | Consistent |
+| Magic Armor halves Gem use | `items.md`: spells cost half the Gems; `magic.md`: 4 Gems, 2 with Magic Armor | `Cop26_PayGemsOrJump`: `equipped_armor` = `$0C` halves the cost, at least 1 | Consistent |
+| Medical Herb, Strange Bottle | `items.md` (Strange Bottle: no Gems are lost at 0 HP) | `Cop19`/`Cop0B` on ids `$38`/`$39` in `CheckPlayerDeath` | Consistent as far as the item ids; the Gem effect is not part of this document |
 | Painting name | headings `Grass Valley - Leo's Painting`, `Leo's Painting - Part 1` | ROM banner text `LocationName07` (and 08, 09, 0B in `lib_banner_texts`) reads "Leo s Paintings" (plural, no apostrophe glyph) | DISCREPANCY (OQ-I045-1) |
 
 ---

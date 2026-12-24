@@ -140,7 +140,7 @@ The image offsets are `address − $1A5E + $200`:
 **Sees:** nothing directly; the file select line shows the name, the level and the area digit of the slot.
 **Why:** the game's progress is not one structure in WRAM but two ranges: `lair_state` (the lair counters, `$7F:0203`, `$200` bytes) and the image `$1A5E-$1C57` (flags, inventory, equipment, Gems, level, EXP, HP, souls, scene, name). `SaveGameToSlot` and `LoadGameFromSlot` copy exactly these two ranges (`MVN #$70,#$7F` and `MVN #$70,#$01` in `SaveGameToSlot`, the reverse pair in `LoadGameFromSlot`), so every other cell of WRAM is not part of a record: it comes from the boot and from the scene that the load starts.
 
-Two cells are worth a note. `saved_scene` (`$1B90`) is a word that `SaveGameToSlot` sets to `world_index + 1` before the copy (`INC` then `STA $saved_scene`), so the image carries the number of the shrine scene of the current world (scenes 1-7 of area 0). Its high byte is the byte after `world_index` (OQ-I046-1). The name (`$1B92`) is filled by `RunNameEntryScreen` from the Master's speech at the start of a new game (the walkthrough: "you will then get to pick a name for yourself"; `Cop3A_EnterPlayerName`), so the first Record already has a name to show.
+Two cells are worth a note. `saved_scene` (`$1B90`) is a word that `SaveGameToSlot` sets to `world_index + 1` before the copy (`INC` then `STA $saved_scene`), so the image carries the number of the shrine scene of the current world (scenes 1-7 of area 0). Its high byte is the byte after `world_index` (OQ-I046-1). The name (`$1B92`) is filled by `RunNameEntryScreen` from the Master's speech at the start of a new game (the walkthrough: the player then chooses a name; `Cop3A_EnterPlayerName`), so the first Record already has a name to show.
 
 ### `ComputeSlotChecksum`
 
@@ -167,7 +167,7 @@ The routine uses dp `$0C`, `$16` and `$18` as scratch. The main loop runs with D
 
 **When:** the hero stands on tile (7, 4) of a shrine scene (`cm_npc_master_shrine_poll_00766E`, `COP 0D` on slot 0) and chooses **Record** in the greeting menu.
 **Sees:** the voice `I will record all you have accomplished- Is this okay?` (`asciistring_0077D4`) with Yes / No. No or cancel is the farewell. On Yes a sound plays (`BRK #$66`), the hero cannot move for 61 frames (`joy_block_mask |= $7FC0`, `COP 03 #3D`), then `Finished recording- Do you wish to continue?` (`asciistring_0077FA`). Yes ends in the farewell and the game goes on; No shows `Rest well, there is still much to be done-` (`asciistring_007825`), blocks the pad for good, plays the appear puff (`cm_fx_master_hero_puff_007798`), hides the hero (`COP 34`), fades the music and ends the script.
-**Why:** the save point is a conversation, not a menu key, so it can only happen in a shrine, where the hero was also healed on arrival (`COP 37` at `cm_npc_master_shrine_menu_00766C`; the walkthrough: "go there to heal and save if wanted"). The second question lets the player stop playing at once; nothing after `Rest well` gives the pad back, so the session ends there (OQ-I041-1, carried).
+**Why:** the save point is a conversation, not a menu key, so it can only happen in a shrine, where the hero was also healed on arrival (`COP 37` at `cm_npc_master_shrine_menu_00766C`; the walkthrough: a place to heal and save). The second question lets the player stop playing at once; nothing after `Rest well` gives the pad back, so the session ends there (OQ-I041-1, carried).
 
 The script also saves `X` around the call (`PHX`, `JSL SaveGameToSlot`, `PLX`), because every COP command after it needs X = the actor's slot. The slot is whatever `save_slot` holds, and the only writer of `save_slot` is `HandleFileSelectChoice`: **Record always writes the file that was chosen at the title**, including the empty file of a new game. There is no way to move a game to another slot.
 
@@ -180,7 +180,7 @@ The order: `saved_scene` = `world_index + 1`; `$70:1FFE` = `save_slot`; slot off
 
 ### The rest of the Master's script
 
-The same actor offers two more things that matter for a save: **Move** (added to the menu once flag `$1B00` is set, the Brown Stone handed over in Grass Valley: `cm_npc_master_greeting_with_move_00769C`) sets `scene_next` to the Up Above hub (scene 9) and positions the hero from `cm_data_master_move_hub_positions_0076D3`; and tile (7, 6), the arrival tile, shows the comfort text after a death (`player_died`, `cm_npc_master_death_comfort_007773`) or, once, the stone hint (`cm_npc_master_stone_hint_00777B`, flag `$0602`). Neither touches the SRAM. The walkthrough's "save your adventure, as well as move on later in the game" (`01-in-the-beginning.md`) and "move east" (`05-mountain-of-souls.md`) are the Record and Move commands.
+The same actor offers two more things that matter for a save: **Move** (added to the menu once flag `$1B00` is set, the Brown Stone handed over in Grass Valley: `cm_npc_master_greeting_with_move_00769C`) sets `scene_next` to the Up Above hub (scene 9) and positions the hero from `cm_data_master_move_hub_positions_0076D3`; and tile (7, 6), the arrival tile, shows the comfort text after a death (`player_died`, `cm_npc_master_death_comfort_007773`) or, once, the stone hint (`cm_npc_master_stone_hint_00777B`, flag `$0602`). Neither touches the SRAM. The walkthrough's description of the place to save and, later, to move on (`01-in-the-beginning.md`) and "move east" (`05-mountain-of-souls.md`) are the Record and Move commands.
 
 ---
 
@@ -223,7 +223,7 @@ The start row is `$70:1FFE` (anything above 3 becomes 0); the count is 5 and the
 ### Loading, and the empty slot
 
 **When:** a slot row (0-3) is chosen.
-**Sees:** the file select closes and the game starts in the shrine of the saved world, with the hero on the arrival tile (7, 6) (`warp_dest` x `$70`, y `$60`, the tile of the hero row of `PlacementA00S01`); with an empty slot the game starts the way the walkthrough describes ("Opt for an empty file to begin": the Master speaks first, then the name entry).
+**Sees:** the file select closes and the game starts in the shrine of the saved world, with the hero on the arrival tile (7, 6) (`warp_dest` x `$70`, y `$60`, the tile of the hero row of `PlacementA00S01`); with an empty slot the game starts the way the walkthrough describes (an empty file starts a new game: the Master speaks first, then the name entry).
 **Why:** the loader needs the slot first, then the scene.
 `HandleFileSelectChoice` stores the choice in `save_slot` and calls `LoadGameFromSlot`, which computes the checksum and compares it with the stored words **before** copying anything, so a damaged slot never overwrites the running state. The result is in the carry:
 
@@ -253,13 +253,13 @@ Not in any slot: the position inside a scene (a load always starts on the shrine
 
 | Walkthrough | ROM evidence | Status |
 |-------------|--------------|--------|
-| "press the Start Button to reach the file selection menu" (`01-in-the-beginning.md`) | `gv_obj_title_start_button_006B61` (Start `$1000`, `file_select_request`), `EnterFileSelect` | agrees |
-| "Opt for an empty file to begin" | carry set from `LoadGameFromSlot` gives `scene_next` = 1, the first shrine, with `InitFixedState` values kept | agrees (this settles the "inferred" of OQ-I024-5; runtime check in OQ-I054-1) |
-| "begin by speaking with 'the Master' … then you get to pick a name" | scene 1 is the Master's shrine of Grass Valley; `Cop3A_EnterPlayerName` stores the name at `$1B92`, which the slot copies | agrees, not repeated ([scene-area-warp-loading.md](scene-area-warp-loading.md)) |
-| "When you come here, your health is fully restored … The northern square will allow you to save your adventure, as well as move on later in the game" (`01-in-the-beginning.md`) | `COP 37` heals on arrival (`cm_npc_master_shrine_menu_00766C`); Record and Move are offered on tile (7, 4), Move only once flag `$1B00` is set ("later in the game") | agrees; that tile (7, 4) is the northern square is OQ-I041-4, carried |
-| "go there to heal and save if wanted" (`06-dr-leos-lab.md`) | the same heal and Record | agrees |
-| "move east (actually southeast)" from the Master's Shrine (`05-mountain-of-souls.md`) | the Move entry of `ChoiceRecordMoveQuitText` and the hub positions `cm_data_master_move_hub_positions_0076D3` | agrees, not repeated |
-| "save-spamming to save Gems that are lost when dying" (`07-king-magridds-castle.md`) | Gems are inside the image; death never reloads a slot | agrees |
+| Start leads to the file selection (`01-in-the-beginning.md`) | `gv_obj_title_start_button_006B61` (Start `$1000`, `file_select_request`), `EnterFileSelect` | agrees |
+| an empty file starts a new game | carry set from `LoadGameFromSlot` gives `scene_next` = 1, the first shrine, with `InitFixedState` values kept | agrees (this settles the "inferred" of OQ-I024-5; runtime check in OQ-I054-1) |
+| the Master speaks first, then the player chooses a name | scene 1 is the Master's shrine of Grass Valley; `Cop3A_EnterPlayerName` stores the name at `$1B92`, which the slot copies | agrees, not repeated ([scene-area-warp-loading.md](scene-area-warp-loading.md)) |
+| arriving restores all HP; the square in the north saves the game and later lets the player move on (`01-in-the-beginning.md`) | `COP 37` heals on arrival (`cm_npc_master_shrine_menu_00766C`); Record and Move are offered on tile (7, 4), Move only once flag `$1B00` is set ("later in the game") | agrees; that tile (7, 4) is the northern square is OQ-I041-4, carried |
+| a place to heal and save (`06-dr-leos-lab.md`) | the same heal and Record | agrees |
+| go to the southeast from the Master's Shrine (`05-mountain-of-souls.md`) | the Move entry of `ChoiceRecordMoveQuitText` and the hub positions `cm_data_master_move_hub_positions_0076D3` | agrees, not repeated |
+| save often, because Gems are lost at death (`07-king-magridds-castle.md`) | Gems are inside the image; death never reloads a slot | agrees |
 | Terms: the walkthrough says "save point" and "file selection menu" | the ROM says `Record`, `record` and `No1`-`No4` (`SaveSlotMenuText`, `ChoiceRecordQuitText`) | naming difference only |
 | Number of files | the walkthrough does not say; the ROM has four | not stated |
 

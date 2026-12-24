@@ -174,7 +174,7 @@
 
 #### `gw8A_sand_fanger` / `btF5_neo_fanger` — Sand Fanger Boss (3,064 bytes)
 
-Multi-phase boss actor spawned in scene `$8A` (Sand Fanger Lair) and scene `$F5` (Dark Fanger Lair — Babel Tower rematch). The arena setup creates `MarkSolidAbs` barrier tiles and triggers the fight when the player enters specific tile zones, playing music `#0F`. The boss cycles through RNG-weighted attack patterns including orbital swoops (`ApplyOrbitalOffsetXY`), horizontal sweeps toward the player, and minion spawns when the active actor count drops below threshold. The `btF5_neo_fanger` entry point provides an alternate intro for the Babel Tower rematch, hijacking the player script with different post-fight flow. On defeat, the standard boss reward sequence clears spawned helpers, prints *"You've defeated the Sand Fanger!"*, and transitions to scene `$FD`. A shared subroutine `code_0B9CE8` at `$0B9CE8` (physically within the Skulker's address range) provides sine-scaled offset calculations used by the boss.
+Multi-phase boss actor spawned in scene `$8A` (Sand Fanger Lair) and scene `$F5` (Dark Fanger Lair — Babel Tower rematch). The arena setup creates `MarkSolidAbs` barrier tiles and triggers the fight when the player enters specific tile zones, playing music `#0F`. The boss cycles through RNG-weighted attack patterns including orbital swoops (`ApplyOrbitalOffsetXY`), horizontal sweeps toward the player, and minion spawns when the active actor count drops below threshold. The `btF5_neo_fanger` entry point provides an alternate intro for the Babel Tower rematch, hijacking the player script with different post-fight flow. On defeat, the standard boss reward sequence clears spawned helpers, prints the message for the defeated Sand Fanger, and transitions to scene `$FD`. A shared subroutine `code_0B9CE8` at `$0B9CE8` (physically within the Skulker's address range) provides sine-scaled offset calculations used by the boss.
 
 Key sub-actors:
 - **Orbiting eye minions** — 4 attack modes each, flag-driven
@@ -495,7 +495,7 @@ Not scene-bound — shared palette-effect thinkers:
 
 #### `s89_new_babel` — New Babel Finale (412 bytes)
 
-**Scene:** `$89`. Final narration montage after the epilogue. Sets layered BG/subscreen registers, plays closing prose about the changed Earth and Tower of Babel (*"Tomorrow morning Kara and I…"*), starts ending music (`FadeThenStartMusic #14`), then exits to `$F7` (credits).
+**Scene:** `$89`. Final narration montage after the epilogue. Sets layered BG/subscreen registers, plays closing prose about the changed Earth and Tower of Babel (Will and Kara plan the next morning), starts ending music (`FadeThenStartMusic #14`), then exits to `$F7` (credits).
 
 ### 4.10 Diary Menu System
 

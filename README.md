@@ -1,6 +1,6 @@
 # gaia-games
 
-Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: code, tables, text, graphics, with names and notes. With it, [`@gaialabs/core`](https://github.com/Azarem/gaia-core) turns your ROM into readable files and builds a ROM from them again.
+Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: code, tables, text, graphics, with names and notes. With it, [`@gaialabs/core`](https://github.com/GaiaLabsDev/gaia-kit) turns your ROM into readable files and builds a ROM from them again.
 
 **This repository contains no ROMs and nothing extracted from one.** You need your own copy of each game.
 
@@ -37,7 +37,7 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 **Renames.** `aliases.json` maps old names to new ones per version, so that mods written for an older map can be updated. Renames since the last version are under `unreleased`.
 
-**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps and any other binary file. Assembly that holds only sprite data is compared as binary too, so renamed labels or new notes in the map never break it. Other assembly is stored as text. [How it works](https://github.com/Azarem/gaia-core/blob/main/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
+**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps and any other binary file. Assembly that holds only sprite data is compared as binary too, so renamed labels or new notes in the map never break it. Other assembly is stored as text. [How it works](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
 
 1. `npm run rebuild <game> <region>` puts the finished files into `local/<game>/unpacked/<region>/`.
 2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
@@ -49,11 +49,11 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 Needs Node 22.18 or later.
 
-1. `npm install`. This also installs [gaia-core](https://github.com/Azarem/gaia-core), so `extract`, `test`, `rebuild` and `compare` work.
-2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository, run `npm install` and `npm run build` in both, and link them here:
+1. `npm install`. This also installs `@gaialabs/core`, so `extract`, `test`, `rebuild` and `compare` work.
+2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-kit](https://github.com/GaiaLabsDev/gaia-kit) next to this repository, run `npm install` and `npm run build` there, and link its two packages here:
 
    ```powershell
-   npm install --no-save --no-package-lock ../gaia-core ../gaia-analysis
+   npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis
    ```
 
    To test with your own gaia-core, link it. A release always needs the one from npm.
@@ -68,8 +68,11 @@ Needs Node 22.18 or later.
 
    The names are `<GAME>_<REGION>_ROM`, with the folder names of the game and region: `IOG_US_ROM`, `RS1_JP_ROM`.
 
+To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
+
 | Command | What it does |
 |---|---|
+| `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary |
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
@@ -126,7 +129,7 @@ Every game is an npm package of its own, and the version in its `game.json` and 
 
 1. Commit your work on `dev`. If you like, describe it under `## Unreleased` in `games/<game>/CHANGELOG.md`; otherwise the commits are listed.
 2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a finished region does not pass, nothing changes.
-3. Push `dev` and open a pull request to `main`. The "Publish" check lists what will be published.
+3. Push `dev` and open a pull request to `main`. The "Release check" lists what will be published.
 4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag follows within a day.
 
 The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. Regions marked `unfinished` may fail; the changelog says so. The report is a record and not proof, so only maintainers make releases.
@@ -140,6 +143,10 @@ Only our own descriptions of the ROM. Never: ROMs, saves, extracted or rebuilt f
 Docs and notes may name extracted files, such as `system/boot.asm`. Say that the reader has to extract them: they exist only in `local/`.
 
 The check cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
+
+## Support
+
+GaiaLabs is free. If you would like to help it along: [GitHub Sponsors](https://github.com/sponsors/GaiaLabsDev), [Patreon](https://www.patreon.com/GaiaLabs) or [Ko-fi](https://ko-fi.com/gaialabs).
 
 ## License
 

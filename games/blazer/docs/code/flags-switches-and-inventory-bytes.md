@@ -233,11 +233,11 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | `Cop18_JumpIfItemMissing` | 55 | jump when the value bits are zero | |
 | `Cop19_JumpUnlessItemEquipped` | 36 | jump unless the entry is owned **and** bit 7 is set | the NPC and floor tests |
 
-`StoreInventoryEntry` stores ids below `$19` as the plain id, and ids from `$19` up as the id ORed with the old bit 7 (and copies the id to `equipped_bracelet` when that bit was set): a removed item that was equipped comes back equipped when it is given again. It then tests the **old** value: when it was the Medical Herb (`$38`), `heal_pending = player_max_hp - player_hp`. So a Herb picked up while one is already owned heals at once, which is the walkthrough's "if you already have one and get another, effect is immediate" (`items.md`); only chests can do it, because `Cop0A` skips owned items. `DebugApplyItem` calls `StoreInventoryEntry` but has no caller.
+`StoreInventoryEntry` stores ids below `$19` as the plain id, and ids from `$19` up as the id ORed with the old bit 7 (and copies the id to `equipped_bracelet` when that bit was set): a removed item that was equipped comes back equipped when it is given again. It then tests the **old** value: when it was the Medical Herb (`$38`), `heal_pending = player_max_hp - player_hp`. So a Herb picked up while one is already owned heals at once, which is the walkthrough's immediate effect of a second Herb (`items.md`); only chests can do it, because `Cop0A` skips owned items. `DebugApplyItem` calls `StoreInventoryEntry` but has no caller.
 
 ### Giving an item to someone
 
-*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`code_0245CB`), the pass (`code_01991A`), the Mole's Ribbon (`code_01D908`) and the Delicious Seeds (`code_01E024`) all do this, and the walkthrough says the same: "Equip the Platinum Card", "equip the Harp String", "Speak to him with the Dream Rod equipped", "Equip the (Actinidia) Leaves". Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
+*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`code_0245CB`), the pass (`code_01991A`), the Mole's Ribbon (`code_01D908`) and the Delicious Seeds (`code_01E024`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
 
 *When:* `CheckPlayerDeath` runs every frame. With `player_hp` and `heal_pending` both 0 it tests the equipped Medical Herb (`$38`: `heal_pending = player_max_hp`, `Cop0B`, the player lives), then `TryStrangeBottle` (`$39`: removed, the player dies and keeps the Gems), then `TryMagicBell` (`$40`: not removed, the player dies and keeps the Gems), else `ZeroGemsAndDie`. The Bell test is OQ-I006-1.
 
@@ -318,7 +318,7 @@ Items that are also flags:
 | Four chests behind a lair: Emblem D, 80 Gems, nothing, Medical Herb (`04-st-elles.md`) | `ChestListLoc2B` | agrees |
 | Six stones open the barrier of the World of Evil (`02-grass-valley.md`, `08-world-of-evil.md`) | `$1B00-$1B05`, the stones scene takes all six and sets `$1F04` | agrees (the removal of the stones is not in the walkthrough) |
 | Equip the item before you hand it over (Platinum Card, Harp String, Leaves, Dream Rod, Mobile Key) | `Cop19` then `Cop0B` | agrees |
-| Medical Herb: "if you already have one and get another, effect is immediate" (`items.md`) | `StoreInventoryEntry` tests the old value `$38` | agrees |
+| Medical Herb: a second one works at once (`items.md`) | `StoreInventoryEntry` tests the old value `$38` | agrees |
 | Strange Bottle keeps the Gems on death; Magic Bell stops Gem use (`items.md`) | `TryStrangeBottle` keeps them; `TryMagicBell` also keeps them | OQ-I006-1 (the Bell is not mentioned for death) |
 | Phoenix: the three Red-Hot items (`items.md`, chapter 5 and 8) | `Cop0B` of `$32-$34` at the King's call | OQ-I037-1 |
 | Five souls and their places (`items.md` Souls) | five `souls_flags` writers | agrees |

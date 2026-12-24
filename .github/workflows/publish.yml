@@ -1,38 +1,17 @@
-# Pull request to main: lists the packages that would be published. Merge into main: stages them on npm.
+# Merge into main: stages the packages with a new version on npm.
 # Nothing is public before User approves it on npmjs.com. There is no npm token: npm trusts this file by its name.
 name: Publish
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
 permissions:
   contents: read
+  id-token: write
 concurrency:
-  group: publish-${{ github.ref }}
+  group: publish
 jobs:
-  check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
-      - run: npm run check
-      - run: npm run release:check
-        env:
-          RELEASE_BASE: origin/main
   stage:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

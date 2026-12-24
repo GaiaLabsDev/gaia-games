@@ -163,7 +163,7 @@ Progression items: **Platinum Card** / **VIP Card** (tower gates), **Mobile Key*
 | Demon Falcon HP | 90 | Meta `$09` HP `$63` (99) | mismatch, see **OQ-I004-1** / **OQ-I039-3** |
 | Elemental Armor | Prose name in ch. 07 | Item `$0F` `Elemental Mail`; `mc_npc_soldier_elemental_mail_024259` | mismatch, see **OQ-I004-15** / **OQ-I039-1** |
 | Skeleton Soldier | Ch. 07 tables; not in `enemy-bestiary.md` | w5:`$10` `mc_enemy_skeleton_soldier_0FE236` (23 / 750) | consistent with chapter row; bestiary gap **OQ-I004-7** |
-| Wall spear | “Spears protruding from the walls” | w5:`$0A` (5 HP, 800 EXP) | unmatched name, see **OQ-I004-8** |
+| Wall spear | spears that come out of the walls | w5:`$0A` (5 HP, 800 EXP) | unmatched name, see **OQ-I004-8** |
 | Lisa | Lisa | Dialogue `Lisa`; dictionary `Liesa` / `Deathtole` | mismatch, see **OQ-I004-5** |
 | Master's Emblem B/H | Master's Emblem * | Strings `the Master s Emblem *` | mismatch, see **OQ-I004-6** |
 | Mobile Key | A Mobile Key | Item `$23` `a mobile key` | mismatch, see **OQ-I004-6** |

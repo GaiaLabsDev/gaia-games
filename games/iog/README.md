@@ -1,6 +1,6 @@
 # Illusion of Gaia
 
-Map of **Illusion of Gaia** (USA) and **Gaia Gensouki** (Japan) for [GaiaLabs](https://github.com/sponsors/Azarem): what every known address of the ROM holds. Published on npm as `@gaialabs/iog-baserom`.
+Map of **Illusion of Gaia** (USA) and **Gaia Gensouki** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/iog-baserom`.
 
 You need your own ROM, without a 512-byte copier header.
 
@@ -20,3 +20,7 @@ You need your own ROM, without a 512-byte copier header.
 The pages name extracted files (`extracted/…`). They exist only on your computer, in `local/iog/extracted/us/`, after `npm run extract iog us`. Plans, scripts and results that some pages name (`plans/`, `scripts/`, `artifacts/`) are from the original mapping work and not part of this repository.
 
 How to extract, test and work on the map: [README of this repository](../../README.md).
+
+## Support
+
+GaiaLabs is free. If you would like to help it along: [GitHub Sponsors](https://github.com/sponsors/GaiaLabsDev), [Patreon](https://www.patreon.com/GaiaLabs) or [Ko-fi](https://ko-fi.com/gaialabs).

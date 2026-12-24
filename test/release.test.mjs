@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { changelogWith, folderId, nextVersion, releaseStates, reportProblems } from '../scripts/release.mjs';
+import { changelogWith, folderId, nextVersion, refusal, releaseStates, reportProblems } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -55,6 +55,12 @@ test('a report counts only for the folder, version and ROMs it was made with', a
     write('games/demo/game.json', { ...manifest, version: '1.2.0' });
     report();
     assert.match((await state()).notes.join(), /was tested as 1\.1\.0, but is 1\.2\.0/);
+});
+
+test('a refusal of npm says why', () => {
+    const text = refusal('npm notice x\nnpm error code ENEEDAUTH\nnpm error need auth This command requires you to be logged in\nnpm error A complete log of this run can be found in: /x\n', '@x/demo');
+    assert.match(text, /^npm refused it: code ENEEDAUTH need auth This command.* npm trust github @x\/demo --file publish\.yml/);
+    assert.equal(refusal('npm error code E409\n', '@x/demo'), 'npm refused it: code E409');
 });
 
 test('versions and changelog', () => {

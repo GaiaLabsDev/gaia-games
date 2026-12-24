@@ -326,9 +326,9 @@ The shrine of world 0 is area 0, scene 1, location `00` (`LocationName00`, "Gras
 
 | Row | Region (x, y, w × h) | Destination | Arrival | Walkthrough |
 |-----|----------------------|-------------|---------|-------------|
-| `;00` | (5, 6, 1 × 1) west of the hero | area 0, scene 8 (`LocationName0D`, "Trial room") | anim 1, ($40, $90) = tile (4, 9) | "walking left onto the blue portal" (01) |
-| `;01` | (7, 8, 1 × 1) south | area 1, scene 1 (Grass Valley highlands) | anim 0, ($0140, $0270) = tile (20, 39) | "the blue tile to the south" (01) |
-| `;02` | (9, 6, 1 × 1) east | area 3, scene 5 (`LocationName0B`, "Leo s Paintings") | anim 3, ($30, $02D0) | "exit off to the east" (06, Leo's Painting) |
+| `;00` | (5, 6, 1 × 1) west of the hero | area 0, scene 8 (`LocationName0D`, "Trial room") | anim 1, ($40, $90) = tile (4, 9) | go left onto the blue portal (01) |
+| `;01` | (7, 8, 1 × 1) south | area 1, scene 1 (Grass Valley highlands) | anim 0, ($0140, $0270) = tile (20, 39) | the blue tile in the south (01) |
+| `;02` | (9, 6, 1 × 1) east | area 3, scene 5 (`LocationName0B`, "Leo s Paintings") | anim 3, ($30, $02D0) | the exit in the east (06, Leo's Painting) |
 
 Standing on (5, 6) at exactly pixel (80, 112): `CheckExitRegions` passes `TestExitRow` (tile (5, 6) minus (5, 6) is 0, below 1) and `TestExitPixels` (both pixel differences 0, below 1), stores area 0, scene 8, anim 1 and (`$40`, `$90`), and returns carry set. The next pass of `RunMainLoop` calls `ChangeSceneIfRequested`: fade out (`transition_type` is 0), blank, copy to current, `InitSceneState`. `FindSceneRecord` finds `asset_list < #00, #08 >`, whose first command `asset8 < #0D >` sets `location_id = $0D` (`SceneProfile0D`, `world_index` 0). The record then loads one graphics block, one tileset (`b3 = 3`: both layers), a palette, the tilemap `type 1`, a second graphics block and palette, a spritemap and one music record. `InitExitListOffset` takes `ExitListLoc0D`, a single row (4, 10, 1 × 1) to area 0, scene 1, anim 3, ($60, $60): back to the shrine at tile (6, 6), one tile east of the west region it left through. The player arrives at tile (4, 9), directly above the Trial room's own exit row: the pairs are built so that neither arrival lies in a region.
 
@@ -343,12 +343,12 @@ The walkthrough is the source of truth for game names and facts; the ROM text fo
 | Walkthrough | ROM | Result |
 |-------------|-----|--------|
 | 01: begin in "Up Above", walk left onto the blue portal to the Trial Room | `ExitListLoc00` row `;00`, region west of the hero row, to area 0 scene 8 "Trial room" | Agrees. |
-| 01: an empty file begins "Up Above" with the Master; after the Trial Room you are back "wherever it is that you started" | `HandleFileSelectChoice` stores `scene_next = 1` when `LoadGameFromSlot` returns carry set, with arrival ($70, $60), the hero tile of `PlacementA00S01`; `ExitListLoc0D` leads back to area 0, scene 1 | Agrees; carry set is "no valid save", which is what an empty file is ([save-and-load.md](save-and-load.md); runtime check OQ-I024-5). |
-| 01: leave the Trial Room by the blue square, then use "the blue tile to the south" to enter the main game | `ExitListLoc0D` has one row, to the shrine; `ExitListLoc00` row `;01` is south and leads to the highlands | Agrees; the direction of the Trial room's own exit is not checked (the walkthrough says southwest, the row is at (4, 10)). |
+| 01: an empty file begins "Up Above" with the Master; after the Trial Room you are back at the starting point | `HandleFileSelectChoice` stores `scene_next = 1` when `LoadGameFromSlot` returns carry set, with arrival ($70, $60), the hero tile of `PlacementA00S01`; `ExitListLoc0D` leads back to area 0, scene 1 | Agrees; carry set is "no valid save", which is what an empty file is ([save-and-load.md](save-and-load.md); runtime check OQ-I024-5). |
+| 01: leave the Trial Room by the blue square, then use the blue tile in the south to enter the main game | `ExitListLoc0D` has one row, to the shrine; `ExitListLoc00` row `;01` is south and leads to the highlands | Agrees; the direction of the Trial room's own exit is not checked (the walkthrough says southwest, the row is at (4, 10)). |
 | 01: the Master's place has four squares: save, boss, town, midpoint | `ExitListLoc00` holds three rows (Trial room, highlands, Leo's Paintings), `ExitListLoc14` three (Woods, Lostside, Light Shrine) | Not comparable by static reading: OQ-I046-4. |
-| 06: "From the Master's Shrine in Grass Valley, exit off to the east" (Leo's Painting) | `ExitListLoc00` row `;02` to area 3 scene 5 "Leo s Paintings" | Agrees. |
-| 06: GreenWood, "exit the shrine to the west" to reach the Fire Shrine | `ExitListLoc14` row `;01` (5, 6) to area 5 scene 1 "Lostside, a marsh" | Agrees (the route to the Fire Shrine starts in the marsh). |
-| 07 and 08: Light Shrine, "exit via the portal to the east" of the GreenWood Master's Shrine | `ExitListLoc14` row `;02` (9, 6) to area 5 scene 9 "Light Shrine" | Agrees. |
+| 06: from the Master's Shrine in Grass Valley, take the exit in the east (Leo's Painting) | `ExitListLoc00` row `;02` to area 3 scene 5 "Leo s Paintings" | Agrees. |
+| 06: GreenWood, leave the shrine in the west to reach the Fire Shrine | `ExitListLoc14` row `;01` (5, 6) to area 5 scene 1 "Lostside, a marsh" | Agrees (the route to the Fire Shrine starts in the marsh). |
+| 07 and 08: Light Shrine, take the portal in the east of the GreenWood Master's Shrine | `ExitListLoc14` row `;02` (9, 6) to area 5 scene 9 "Light Shrine" | Agrees. |
 | Master's Shrine (walkthrough name for the hub room of each world) | Seven rooms named "Grass Valley Shrine", "GreenWood Shrine", "St- Elles Shrine", "The Soul s Sanctuary", "The Laboratory Shrine", "Magridd Castle Shrine", "The Evil World Shrine" (locations `00`, `14`, `28`, `3C`, `50`, `64`, `78`) | Naming difference only (crosswalk class C), no DISCREPANCY. |
 
 ---
