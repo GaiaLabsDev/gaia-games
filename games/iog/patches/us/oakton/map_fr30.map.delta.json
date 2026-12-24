@@ -3,9 +3,7 @@
   "size": 1538,
   "sha1": "6efb75e65fd3e504e3fe0d8e0c52ff62bde28d65",
   "sources": [
-    {"name":"map_fr30.map","sha1":"65a0c0ae102d861aaceca2d4fa02b41ad5488747"},
-    {"name":"map_village_hut.map","sha1":"b04ebe742c88b9e84dca4348700023967c60018f"},
-    {"name":"map_sc01.map","sha1":"d1b01b0b8c862db6cd38984aa43c1639954f9834"}
+    {"name":"map_fr30.map","sha1":"65a0c0ae102d861aaceca2d4fa02b41ad5488747"}
   ],
   "ops": [
     {"add":"AwISEhISEhISChOMfo13ao2NEhISEhISEgoTjH6NjY2NjRISEhISEhIKE5SVlZWVlZUSEhISEhISChOcnZ2dnZ2dEhISEhISEgoTk1t7e3t7exISEhISEhIKEztzYXZ2dmESEhISEhISChM7c2lkpWVpEhISEhISEgoTwHN28wD0dhISEhISEhIKFMmDg/Fn8oMSEhISEhISChX4CCaQkZInEhISEhISEjAKCCY="},
@@ -31,8 +29,8 @@
     {"add":"g8kIJgEBJw=="},
     {"copy":[0,137,9]},
     {"add":"Hx8mAQEBAScfHyaQkZIn+A=="},
-    {"copy":[1,245,33]},
-    {"add":"Cgo="},
+    {"fill":[1,32]},
+    {"add":"CgoK"},
     {"copy":[0,197,11]},
     {"add":"AQEx"},
     {"copy":[0,211,11]},
@@ -89,9 +87,11 @@
     {"copy":[0,381,13]},
     {"add":"tyMi"},
     {"fill":[18,13]},
-    {"add":"tyI="},
-    {"copy":[2,2365,30]},
-    {"add":"gQ=="},
-    {"copy":[2,2396,56]}
+    {"add":"tyIj"},
+    {"fill":[18,13]},
+    {"add":"t/v8"},
+    {"fill":[18,13]},
+    {"add":"gf3+"},
+    {"fill":[18,54]}
   ]
 }

@@ -3,7 +3,7 @@
   "$id": "gaia-games:v1/assetDelta",
   "title": "*.delta.json in patches/",
   "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
-  "description": "An edited graphic, palette, map or sprite, as copies from files the user extracted from their own ROM plus the new bytes.",
+  "description": "A file of a patch that is not assembly: copies from files the user extracted from their own ROM, plus the new bytes. Without sources it is entirely new.",
   "type": "object",
   "properties": {
     "format": {

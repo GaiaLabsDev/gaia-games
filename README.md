@@ -37,7 +37,11 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 **Renames.** `aliases.json` maps old names to new ones per version, so that mods written for an older map can be updated. Renames since the last version are under `unreleased`.
 
-**Graphics in patches.** An edited font is mostly the font of the game, so it is not stored as it is. `gfx_fonts.bin.delta.json` says which ranges to copy from the files you extracted from your own ROM, and holds only the new bytes; a piece of 16 bytes or more that is in your extract is never stored. This works for graphics, palettes, maps and sprites. `npm run rebuild` puts the files together in `local/<game>/unpacked/<region>/`. To change one, copy it from there to the same place in `local/<game>/patches/<region>/`, edit it, `rebuild` to try it, then `npm run pack <game> <region>`.
+**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps, sprites and any other file of a patch. [How it works](https://github.com/Azarem/gaia-core/blob/main/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
+
+1. `npm run rebuild <game> <region>` puts the finished files into `local/<game>/unpacked/<region>/`.
+2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
+3. `npm run pack <game> <region>` writes the deltas. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
 
 **Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
 
@@ -70,11 +74,26 @@ Needs Node 22.18 or later.
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
+| `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
+| `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks from a JSON spec; same options |
 | `npm run check` | Refuse files that must not be here, and validate the game folders |
 
 `names`, `merge`, `blocks` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+
+### See what a change does to the asm
+
+The asm is not in this repository, so a pull request shows changes to the map, not their effect. To see that, keep an accepted extract (the "truth") on your computer and compare with it:
+
+1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless `game.json` calls the region unfinished.
+2. Change the map with `names`, `merge` or `blocks`, or build another gaia-core.
+3. `npm run compare iog us` does all of that again and lists the changed, renamed, new and removed files, how many labels are new, gone or moved, whether the built ROM changed, and the test result. All lines are in `local/iog/truth/us.diff`.
+4. `npm run accept iog us` makes it the new truth. It refuses if something changed since you compared.
+
+Changed the map before accepting anything? `npm run accept iog us -- --from=origin/dev` builds the truth from the map at that commit, with the gaia-core you have now. For a change to gaia-core, accept with the old build first.
+
+`local/<game>/truth/<region>/` is a Git repository of its own: its last commit is the truth, its files are what you compared. Open it in an editor or any Git tool for the usual side-by-side view, and use `git log` there for earlier states. It holds the extract (`extracted/`) and the artifacts of the normal build (`artifacts/`: `layout.json` with every file, `master-lookup.json` with every label, `build.json` with the SHA-1). **It holds game content: never push it to a public place.**
 
 ### Local work
 
@@ -83,6 +102,7 @@ Everything you make while working goes to `local/<game>/`, which Git ignores:
 ```text
 local/terranigma/
   extracted/<region>/  rebuilt/<region>/  unpacked/<region>/    written by the commands above
+  truth/<region>/                           the accepted extract, see above
   patches/<region>/                         graphics you are editing for a patch
   sources/  walkthrough/                    guides you saved, and what you or an AI made from them
   plans/  specs/  reports/  scripts/  artifacts/

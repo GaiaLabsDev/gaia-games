@@ -12,6 +12,8 @@
     "test": "node scripts/game.mjs test",
     "rebuild": "node scripts/game.mjs rebuild",
     "pack": "node scripts/game.mjs pack",
+    "compare": "node scripts/game.mjs compare",
+    "accept": "node scripts/game.mjs accept",
     "audit": "node node_modules/@gaialabs/analysis/dist/cli.mjs audit",
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
     "merge": "node node_modules/@gaialabs/analysis/dist/cli.mjs merge",

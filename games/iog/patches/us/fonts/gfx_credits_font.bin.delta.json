@@ -3,9 +3,7 @@
   "size": 8192,
   "sha1": "fe4d14eba46cc7f0234c457a7639926217e3058a",
   "sources": [
-    {"name":"gfx_credits_font.bin","sha1":"5d3556f0b1d5ece1580e79ebe5fbd92dbef94971"},
-    {"name":"gfx_prologue_missing_effect.bin","sha1":"5d079be8bbcc9717d4c3f2975cc852fa81591389"},
-    {"name":"gfx_credits_actors3.bin","sha1":"f7da3dc6882276d57b0f3822c76048f24c25cb51"}
+    {"name":"gfx_credits_font.bin","sha1":"5d3556f0b1d5ece1580e79ebe5fbd92dbef94971"}
   ],
   "ops": [
     {"fill":[0,4100]},
@@ -29,13 +27,11 @@
     {"copy":[0,6654,92]},
     {"copy":[0,5354,14]},
     {"copy":[0,6760,232]},
-    {"copy":[0,4864,8]},
-    {"copy":[0,6408,8]},
+    {"copy":[0,6448,16]},
     {"copy":[0,7008,118]},
-    {"add":"JP8k"},
-    {"copy":[1,7805,387]},
-    {"copy":[2,452,167]},
-    {"add":"MCg4FBwMDD4CPzkHAQAAAgYGDgwcGBg+Aj85BwEAAAQcGj41d2NjPgI/OQcB"},
+    {"add":"JP8k////"},
+    {"fill":[0,550]},
+    {"add":"EDAoOBQcDAw+Aj85BwEAAAIGBg4MHBgYPgI/OQcBAAAEHBo+NXdjYz4CPzkHAQ=="},
     {"copy":[0,7728,4]},
     {"add":"ATMzf25uPgI+OAYACDg0PAwMAQcPAR8JPxk3EQIODh4YGAEHDwEfCT8ZNxEAABAwKDgUHAwM"},
     {"copy":[0,6378,8]},

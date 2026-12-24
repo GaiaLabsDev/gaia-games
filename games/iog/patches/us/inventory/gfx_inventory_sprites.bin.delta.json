@@ -3,9 +3,7 @@
   "size": 16384,
   "sha1": "5ac36b95ac154303a7cbef0a843fe961114fb59e",
   "sources": [
-    {"name":"gfx_inventory_sprites.bin","sha1":"ca1db17e920670224708cdd01bd6b12f6a1ef24c"},
-    {"name":"abil_sprites_1B8000.raw.bin","sha1":"1948ff3fe9f62e62e9ae8d0f8d0ab1110d44fe71"},
-    {"name":"gfx_darkspace_sprites.bin","sha1":"ca09a3906dd43a58a29f70165ce920157c084cc1"}
+    {"name":"gfx_inventory_sprites.bin","sha1":"ca1db17e920670224708cdd01bd6b12f6a1ef24c"}
   ],
   "ops": [
     {"copy":[0,0,10688]},
@@ -55,9 +53,8 @@
     {"copy":[0,12574,4]},
     {"add":"DgAfDh8KHw4PAh8ODg=="},
     {"copy":[0,12591,5]},
-    {"add":"Dg4KCg4OAgI="},
-    {"copy":[1,16084,44]},
-    {"copy":[2,6312,857]},
-    {"copy":[0,13505,2879]}
+    {"add":"Dg4KCg4OAgIODg=="},
+    {"fill":[0,898]},
+    {"copy":[0,13504,2880]}
   ]
 }

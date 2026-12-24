@@ -3,12 +3,11 @@
   "size": 512,
   "sha1": "e46fda38891b9361d2efee3a875151829f457e84",
   "sources": [
-    {"name":"palette_171DE1.pal","sha1":"1d8cc3891da18d8f3c4548ee57a48c037c8dea47"},
-    {"name":"tileset_0070DB.set","sha1":"44160f14e4afad7713b64e5b267f2f71e7558e57"}
+    {"name":"palette_171DE1.pal","sha1":"1d8cc3891da18d8f3c4548ee57a48c037c8dea47"}
   ],
   "ops": [
     {"copy":[0,0,64]},
-    {"add":"AAAlC+UKxAqEBkMGIwbiBSMGQwaEBsQK5QolC0YLhgsAAP9/Xx+tMTFztVafUkpOmiHODIYx/y3gA/97oQgiBQAAay2MMc45EEJSSpRStVb3Xjlne2+9d/9//3uhCCI="},
-    {"copy":[1,1567,353]}
+    {"add":"AAAlC+UKxAqEBkMGIwbiBSMGQwaEBsQK5QolC0YLhgsAAP9/Xx+tMTFztVafUkpOmiHODIYx/y3gA/97oQgiBQAAay2MMc45EEJSSpRStVb3Xjlne2+9d/9//3uhCCIF"},
+    {"fill":[0,352]}
   ]
 }

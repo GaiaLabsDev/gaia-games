@@ -4,15 +4,21 @@
 //   npm test [<game> [<region>]]        extract, then the byte-exact test; without names, every region
 //   npm run rebuild <game> <region>     the normal build: the extract plus patches/<region>/
 //   npm run pack <game> <region>        put the graphics etc. of local/<game>/patches/<region>/ into the game folder, as deltas
+//   npm run compare <game> <region>     what a changed map or gaia-core does to the asm, against the accepted extract
+//   npm run accept <game> <region>      make the compared extract the accepted one (-- --from=<commit>: that of an older map)
 //
 // The ROM paths come from .env.local (TERRANIGMA_EU_ROM and so on).
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const [command, id, regionName] = args;
+const fromCommit = process.argv.find(a => a.startsWith('--from='))?.slice('--from='.length);
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
 const core = await import('@gaialabs/core').catch(error => {
@@ -62,14 +68,23 @@ async function rebuild(game) {
         if (core.unpackPatchAssets(game.patchesDir, game.extractedDir, unpacked)) folders.push(unpacked);
     }
     const edited = join(game.localDir, 'patches', game.region);
-    if (existsSync(edited)) {
+    if (existsSync(edited)) {   // graphics being edited
         folders.push(edited);
         console.log(`With the files in ${edited}`);
     }
     const result = await core.DbRootUtils.rebuildAllContent(db, folders, out);
-    const layout = result.files.sort((a, b) => a.location - b.location).map(f => ({ name: f.name, type: f.type.name, compressed: f.compressed, location: f.location, size: f.size }));
-    writeFileSync(join(game.rebuiltDir, 'layout.json'), JSON.stringify(layout, null, 2) + '\n');
-    console.log(`ROM: ${out}\nSHA-1: ${sha1(result.romData)}\nSize: ${result.romData.length} bytes, checksum: ${result.header.checksum}`);
+    const hex = location => location.toString(16).toUpperCase().padStart(6, '0');
+    const layout = result.files.sort((a, b) => a.location - b.location).map(f => JSON.stringify({ name: f.name, type: f.type.name, compressed: f.compressed, location: f.location, size: f.size }));
+    const labels = Object.entries(result.masterLookup).filter(([name]) => !/[!+-]$/.test(name)).sort((a, b) => a[1].location - b[1].location || (a[0] < b[0] ? -1 : 1));
+    const build = { sha1: sha1(result.romData), checksum: result.header.checksum, size: result.romData.length };
+    const artifacts = {
+        'layout.json': `[\n${layout.join(',\n')}\n]\n`,
+        'master-lookup.json': `{\n${labels.map(([name, part]) => `${JSON.stringify(name)}: "${hex(part.location)}"`).join(',\n')}\n}\n`,
+        'build.json': JSON.stringify(build, null, 2) + '\n',
+    };
+    for (const [file, text] of Object.entries(artifacts)) writeFileSync(join(game.rebuiltDir, file), text);
+    console.log(`ROM: ${out}\nSHA-1: ${build.sha1}\nSize: ${build.size} bytes, checksum: ${build.checksum}`);
+    return artifacts;
 }
 
 /** The files stay in local/: this only writes the deltas. */
@@ -80,6 +95,73 @@ function pack(game) {
     for (const { file, size, added } of core.packPatchAssets(edited, game.extractedDir, join(game.folder, 'patches', game.region))) {
         console.log(`patches/${game.region}/${file}: ${added} new bytes of ${size}`);
     }
+}
+
+const byteExactTest = (game, romPath) => core.testByteExact(game.module, {
+    romPath, extractedPath: game.extractedDir, outPath: join(game.rebuiltDir, 'pinned-test.sfc'), mapping: game.byteExact,
+});
+
+const truthDir = game => join(game.localDir, 'truth', game.region);
+const coreDist = dirname(realpathSync(fileURLToPath(import.meta.resolve('@gaialabs/core'))));
+const coreVersion = () => JSON.parse(readFileSync(join(coreDist, '../package.json'), 'utf-8')).version;
+const inputOf = game => inputHash(game.folder, join(game.localDir, 'patches', game.region), coreDist);
+
+/** Extracts, tests and builds, and puts the result into the working copy of the truth */
+async function produce(game, dir) {
+    const input = inputOf(game), rom = romOf(game), unfinished = game.manifest.regions[game.region].unfinished === true;
+    await extract(game, rom);
+    let passed = false, artifacts = {};
+    try { passed = (await byteExactTest(game, rom)).passed; } catch (error) { console.log(`Byte-exact test: ${error.message}`); }
+    try { artifacts = await rebuild(game); } catch (error) {
+        if (!unfinished) throw error;
+        console.log(`No artifacts, the region does not build yet: ${error.message}`);
+    }
+    putResult(dir, game.extractedDir, artifacts, { input, passed, unfinished });
+}
+
+async function compare(game) {
+    const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
+    if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
+    await produce(game, dir);
+    const { files, labels } = differences(dir), { passed, unfinished } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
+    console.log(`\n${name} against the accepted extract:\n`);
+    for (const f of asm.slice(0, 40)) {
+        const path = f.to.slice('extracted/'.length);
+        console.log(`  ${f.status}  ${f.from === f.to ? path : `${f.from.slice('extracted/'.length)} -> ${path}`}  ${f.added === null ? '(binary)' : `+${f.added} -${f.removed}`}`);
+    }
+    if (asm.length > 40) console.log(`  ... and ${asm.length - 40} more`);
+    if (!files.length) console.log('  no difference');
+    else {
+        const patch = join(game.localDir, 'truth', `${game.region}.diff`);
+        writeDiff(dir, patch);
+        console.log(`\n${asm.length} file(s), +${asm.reduce((n, f) => n + f.added, 0)} -${asm.reduce((n, f) => n + f.removed, 0)} lines`);
+        console.log(`Labels: ${labels.added} new, ${labels.removed} gone, ${labels.moved} moved in the normal build`);
+        if (files.some(f => f.to === 'artifacts/build.json')) console.log('The ROM of the normal build changed');
+        console.log(`\nLines:  ${patch}\nIn an editor with Git, open ${dir}`);
+        if (passed || unfinished) console.log(`To take it over: npm run accept ${name}`);
+    }
+    console.log(`Byte-exact test: ${passed ? 'PASS' : 'FAIL'}`);
+    return passed || unfinished;
+}
+
+async function accept(game) {
+    const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
+    let from = 'the working copy', temp;
+    try {
+        if (fromCommit !== undefined) {
+            temp = mkdtempSync(join(tmpdir(), 'gaia-truth-'));
+            from = `commit ${filesAtCommit(root, fromCommit, `games/${game.manifest.id}`, temp).slice(0, 10)}`;
+            const folder = join(temp, 'games', game.manifest.id);
+            const old = { ...await core.loadGameFolder(folder, game.region, { allowCode: true }), localDir: join(temp, 'work'), extractedDir: join(temp, 'work/extracted'), rebuiltDir: join(temp, 'work/rebuilt'), romVariable: game.romVariable };
+            await produce(old, dir);
+        } else if (!hasTruth(dir)) await produce(game, dir);
+        else if (lastState(dir)?.input !== inputOf(game)) throw new Error(`the map, the patches or gaia-core changed since the last compare. Look at it first: npm run compare ${name}`);
+        const { passed, unfinished } = lastState(dir);
+        if (!passed && !unfinished) throw new Error('not accepted: the byte-exact test does not pass');
+        const done = commitTruth(dir, `${name} ${game.manifest.version} from ${from}, gaia-core ${coreVersion()}`);
+        console.log(done ? `Accepted ${name} from ${from}: ${dir}` : `Nothing to accept: ${name} is the accepted extract already`);
+    } finally { if (temp) rmSync(temp, { recursive: true, force: true }); }
+    return true;
 }
 
 async function testAll() {
@@ -96,9 +178,7 @@ async function testAll() {
             const failed = manifest.regions[region].unfinished === true ? 'UNFINISHED' : 'FAIL';
             try {
                 await extract(game, romPath);
-                const result = await core.testByteExact(game.module, {
-                    romPath, extractedPath: game.extractedDir, outPath: join(game.rebuiltDir, 'pinned-test.sfc'), mapping: game.byteExact,
-                });
+                const result = await byteExactTest(game, romPath);
                 results.push([name, region, result.passed ? 'PASS' : failed, result.passed ? result.sha1 : `${result.differing} bytes differ`]);
             } catch (error) {
                 results.push([name, region, failed, error.message]);   // the other regions still run
@@ -112,8 +192,10 @@ async function testAll() {
 
 try {
     if (command === 'test') { if (!await testAll()) process.exitCode = 1; }
-    else if (['extract', 'rebuild', 'pack'].includes(command) && id && regionName) await { extract, rebuild, pack }[command](await open(id, regionName));
-    else { console.error('Usage: npm run extract|rebuild|pack <game> <region>, npm test [<game> [<region>]]'); process.exitCode = 1; }
+    else if (['extract', 'rebuild', 'pack', 'compare', 'accept'].includes(command) && id && regionName) {
+        if (await { extract, rebuild, pack, compare, accept }[command](await open(id, regionName)) === false) process.exitCode = 1;
+    }
+    else { console.error('Usage: npm run extract|rebuild|pack|compare|accept <game> <region>, npm test [<game> [<region>]]'); process.exitCode = 1; }
 } catch (error) {
     console.error(`Error: ${error.message}`);
     process.exitCode = 1;
