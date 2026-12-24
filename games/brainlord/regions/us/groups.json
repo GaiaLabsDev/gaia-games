@@ -1,0 +1,318 @@
+{
+    "system": {
+        "prefix": "sy",
+        "description": "Entered by code, not through a door",
+        "scenes": {
+            "start": {
+                "id": 1,
+                "description": "room header $C6:49F3"
+            },
+            "cutscene_065": {
+                "id": 59,
+                "description": "room header $C6:57AA"
+            },
+            "cutscene_house": {
+                "id": 63,
+                "description": "room header $C6:6563"
+            },
+            "restaurant": {
+                "id": 64,
+                "description": "room header $C6:65C1; the game calls it Restaurant"
+            }
+        }
+    },
+    "arcs": {
+        "prefix": "ar",
+        "description": "Arcs",
+        "scenes": {
+            "arcs": {
+                "id": 51,
+                "description": "room header $C6:5578"
+            },
+            "arcs_interiors": {
+                "id": 53,
+                "description": "room header $C6:55FE; the game calls it Arcs, Fairy, Weapon 1"
+            },
+            "arcs_interiors_b": {
+                "id": 54,
+                "description": "room header $C6:5635"
+            }
+        }
+    },
+    "fields": {
+        "prefix": "fi",
+        "description": "Fields between the places",
+        "scenes": {
+            "house_field": {
+                "id": 44,
+                "description": "room header $C6:53CF; the game calls it House"
+            },
+            "house_interior": {
+                "id": 55,
+                "description": "room header $C6:566C"
+            },
+            "field_2": {
+                "id": 45,
+                "description": "room header $C6:5406; the game calls it Field 2"
+            },
+            "field_2_b": {
+                "id": 46,
+                "description": "room header $C6:543D"
+            },
+            "field_3": {
+                "id": 47,
+                "description": "room header $C6:547C; the game calls it Field 3"
+            },
+            "desert": {
+                "id": 48,
+                "description": "room header $C6:54BB; the game calls it Desert"
+            },
+            "field_5": {
+                "id": 49,
+                "description": "room header $C6:54FA; the game calls it Field 5"
+            }
+        }
+    },
+    "tower": {
+        "prefix": "to",
+        "description": "Tower of Light",
+        "scenes": {
+            "tower_1": {
+                "id": 2,
+                "description": "room header $C6:4A32; the game calls it Tower1"
+            },
+            "tower_2": {
+                "id": 3,
+                "description": "room header $C6:4A69; the game calls it Tower2"
+            },
+            "tower_3": {
+                "id": 4,
+                "description": "room header $C6:4AA0; the game calls it Tower3"
+            },
+            "tower_3_b": {
+                "id": 5,
+                "description": "room header $C6:4AD7"
+            },
+            "tower_4": {
+                "id": 6,
+                "description": "room header $C6:4B0E; the game calls it Tower4"
+            },
+            "tower_boss": {
+                "id": 60,
+                "description": "room header $C6:62A8; the game calls it Boss 1"
+            }
+        }
+    },
+    "ruins": {
+        "prefix": "ru",
+        "description": "Abell Ruins",
+        "scenes": {
+            "ruins_1": {
+                "id": 7,
+                "description": "room header $C6:4B5D; the game calls it Ruins1"
+            },
+            "ruins_1_b": {
+                "id": 8,
+                "description": "room header $C6:4B94"
+            },
+            "ruins_2": {
+                "id": 9,
+                "description": "room header $C6:4BCB; the game calls it Ruins2"
+            },
+            "ruins_2_b": {
+                "id": 10,
+                "description": "room header $C6:4C02"
+            },
+            "ruins_3": {
+                "id": 12,
+                "description": "room header $C6:4C70; the game calls it Ruins3"
+            },
+            "ruins_3_b": {
+                "id": 11,
+                "description": "room header $C6:4C39"
+            },
+            "ruins_3_c": {
+                "id": 13,
+                "description": "room header $C6:4CA7"
+            },
+            "ruins_4": {
+                "id": 14,
+                "description": "room header $C6:4CDE; the game calls it Ruins4"
+            },
+            "ruins_boss": {
+                "id": 61,
+                "description": "room header $C6:62E7; the game calls it Boss 2"
+            }
+        }
+    },
+    "toronto": {
+        "prefix": "tr",
+        "description": "Toronto",
+        "scenes": {
+            "toronto": {
+                "id": 52,
+                "description": "room header $C6:55B7"
+            },
+            "toronto_interiors": {
+                "id": 56,
+                "description": "room header $C6:56AB; the game calls it Toronto"
+            },
+            "weapon_shop": {
+                "id": 57,
+                "description": "room header $C6:56E2; the game calls it Weapon 2"
+            },
+            "arena": {
+                "id": 58,
+                "description": "room header $C6:5719; the game calls it Arena"
+            }
+        }
+    },
+    "castle": {
+        "prefix": "ca",
+        "description": "Ice Castle",
+        "scenes": {
+            "castle_1": {
+                "id": 15,
+                "description": "room header $C6:4D1D; the game calls it Castle1"
+            },
+            "castle_1_b": {
+                "id": 16,
+                "description": "room header $C6:4D54"
+            },
+            "castle_1_c": {
+                "id": 17,
+                "description": "room header $C6:4D8B"
+            },
+            "castle_2": {
+                "id": 18,
+                "description": "room header $C6:4DC2; the game calls it Castle2"
+            },
+            "castle_2_b": {
+                "id": 19,
+                "description": "room header $C6:4DF9"
+            },
+            "castle_2_c": {
+                "id": 20,
+                "description": "room header $C6:4E30"
+            },
+            "castle_2_d": {
+                "id": 21,
+                "description": "room header $C6:4E67"
+            },
+            "castle_3": {
+                "id": 22,
+                "description": "room header $C6:4E9E; the game calls it Castle3"
+            },
+            "castle_3_b": {
+                "id": 23,
+                "description": "room header $C6:4ED5"
+            },
+            "castle_3_c": {
+                "id": 24,
+                "description": "room header $C6:4F0C"
+            },
+            "castle_4": {
+                "id": 25,
+                "description": "room header $C6:4F4B; the game calls it Castle4"
+            },
+            "castle_4_b": {
+                "id": 26,
+                "description": "room header $C6:4FB9"
+            },
+            "castle_5": {
+                "id": 27,
+                "description": "room header $C6:4FF0"
+            },
+            "castle_6": {
+                "id": 28,
+                "description": "room header $C6:5027"
+            },
+            "castle_boss": {
+                "id": 29,
+                "description": "room header $C6:505E; the game calls it Boss 3"
+            }
+        }
+    },
+    "droog": {
+        "prefix": "dr",
+        "description": "Droog Volcano",
+        "scenes": {
+            "droog_1": {
+                "id": 32,
+                "description": "room header $C6:510B; the game calls it Droog1"
+            },
+            "droog_1_b": {
+                "id": 33,
+                "description": "room header $C6:5142"
+            },
+            "droog_2": {
+                "id": 30,
+                "description": "room header $C6:509D; the game calls it Droog2"
+            },
+            "droog_2_b": {
+                "id": 31,
+                "description": "room header $C6:50D4"
+            },
+            "droog_3": {
+                "id": 34,
+                "description": "room header $C6:5179; the game calls it Droog3"
+            },
+            "droog_3_b": {
+                "id": 35,
+                "description": "room header $C6:51B0"
+            },
+            "droog_4": {
+                "id": 36,
+                "description": "room header $C6:51E7; the game calls it Droog4"
+            },
+            "dragon": {
+                "id": 37,
+                "description": "room header $C6:521E; the game calls it Dragon, Dragon"
+            }
+        }
+    },
+    "worm": {
+        "prefix": "wo",
+        "description": "Worm tunnel",
+        "scenes": {
+            "worm": {
+                "id": 50,
+                "description": "room header $C6:5539; the game calls it Worm"
+            }
+        }
+    },
+    "platinum": {
+        "prefix": "pl",
+        "description": "Platinum Shrine",
+        "scenes": {
+            "platinum_1": {
+                "id": 38,
+                "description": "room header $C6:526D; the game calls it Platinum1"
+            },
+            "platinum_1_b": {
+                "id": 39,
+                "description": "room header $C6:52A4"
+            },
+            "platinum_2": {
+                "id": 40,
+                "description": "room header $C6:52DB; the game calls it Platinum2"
+            },
+            "platinum_3": {
+                "id": 41,
+                "description": "room header $C6:5312; the game calls it Platinum3"
+            },
+            "platinum_3_b": {
+                "id": 42,
+                "description": "room header $C6:5349"
+            },
+            "platinum_4": {
+                "id": 43,
+                "description": "room header $C6:5380; the game calls it Platinum4"
+            },
+            "platinum_boss": {
+                "id": 62,
+                "description": "room header $C6:6326; the game calls it Boss 5"
+            }
+        }
+    }
+}

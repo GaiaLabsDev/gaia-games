@@ -1,0 +1,4 @@
+{
+    "raw_15F64B": "Raw bytes, no reader known.\n$D5:F64B-$D5:FFFF: 1 data part.",
+    "status_display_tiles": "Tiles of the status display.\n$D5:0000-$D5:00FF: 1 data part.\n\nSee docs/code/room-loading.md."
+}

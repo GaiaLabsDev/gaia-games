@@ -1,0 +1,16 @@
+{
+  "config": {
+    "nativeBrk": 32793,
+    "nativeAbort": 65535,
+    "emulationCop": 65535,
+    "emulationAbort": 65535,
+    "emulationNmi": 65535,
+    "emulationBrk": 65535,
+    "vectorFFE0": 65535,
+    "vectorFFE2": 65535,
+    "vectorFFEC": 65535,
+    "vectorFFF0": 65535,
+    "vectorFFF2": 65535,
+    "vectorFFF6": 65535
+  }
+}

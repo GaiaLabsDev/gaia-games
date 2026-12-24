@@ -1,0 +1,17 @@
+{
+  "compression": "QuintetLZ",
+  "keepPacked": true,
+  "memoryMode": "Hi",
+  "cpuMode": "Fast",
+  "chipset": 2,
+  "ramSize": 3,
+  "countryCode": 0,
+  "developerId": 180,
+  "gameTitle": "SLAP STICK 1 JPN",
+  "gameVersion": 0,
+  "nativeCop": "native_mode_cop_008015",
+  "nativeBrk": "native_mode_irq_008019",
+  "nativeNmi": "native_mode_nmi_00800D",
+  "nativeIrq": "native_mode_irq_008011",
+  "emulationReset": "emulation_mode_reset_008000"
+}

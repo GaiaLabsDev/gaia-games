@@ -1,0 +1,37 @@
+# Menus and windows
+
+The three parts of a menu in the listing (places, texts, handlers) are described in [text.md](text.md#menus). This page is about the code.
+
+## Slots
+
+A menu is not in the object lists. It runs in one of the eight fixed slots from `$0480`, `$80` bytes apart, and a menu opened from another one takes the next slot. The slots before the open one stay as they are.
+
+| Offset | Meaning |
+|---|---|
+| +`$30` | window record, 3 bytes |
+| +`$33` | answer of the menu opened from here: 0 = went back, 2 = this menu ends too, 4 = as set by `MenuLeave4` |
+| +`$3A` | lines, 3 bytes |
+| +`$3D` | handlers of the lines, 3 bytes |
+
+In the listing these fields have the names of the first menu slot, `$0480` (`$D_menu_answer, X` is +`$33`).
+
+## Life of a menu
+
+1. The handler loads the window (`$82`), the lines (`$85`) and the handlers (`$88`) and calls `MenuInit`.
+2. `WindowOpen` keeps the tiles behind the window (`WindowSaveBehind`) and draws the frame into the copy of the tilemap at `$7E:A000`. `MenuDrawItems` adds the lines, `WindowUpload` sends the window to video memory from the middle out.
+3. Each frame `MenuInput` (or `MenuListInput` for a list that scrolls) reads the buttons; Enter runs the handler of the line.
+4. `WindowClose` puts the tiles back. `MenuBack` returns to the menu before, `MenuLeave2` closes that one as well.
+
+## The field menu
+
+| Line | Routine | Block |
+|---|---|---|
+| Status | `MenuStatus` | `menu_status` |
+| Items | `MenuItems`: equip or use, copy (`MenuItemMove`, `MenuItemSwap`), discard (`MenuItemDiscard`) | `menu_items` |
+| Magic | `MenuMagic` | `menu_main` |
+| Config | `MenuConfig`: message speed, buttons, stereo or mono | `menu_main` |
+| Return | `MenuReturn`: enters the current map entry again | `menu_main` |
+
+Using an item goes through `item_use_table_00A1D8`, one routine per item id.
+
+The debug menu is described in [text.md](text.md#menus). How to open it is not known.

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "size": 512,
+  "sha1": "fac4b7fa42e850b8900dfd1404dcd090909c52df",
+  "sources": [
+    {"name":"pal_boot_logos.pal","sha1":"1fcae7f6ec5abe8b66b14f7595cb73c4d495feec"}
+  ],
+  "ops": [
+    {"copy":[0,0,97]},
+    {"add":"AP9/Xx+tMTFztVafUkpOmiHODIYx/y0="},
+    {"copy":[0,24,10]},
+    {"copy":[0,130,30]},
+    {"fill":[0,352]}
+  ]
+}

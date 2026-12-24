@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "size": 2048,
+  "sha1": "b0e99f9ddfd5bee4659acb18de79d856d9ed9f09",
+  "sources": [
+    {"name":"misc_fx_1CD580.raw.bin","sha1":"3267859692e514582cd723acc65cbfd418c23822"},
+    {"name":"gfx_goldship.bin","sha1":"5b45c93e879f8fa0fed2179ba5561d8d3ba80f33"},
+    {"name":"gfx_angkor_outer_sprites.bin","sha1":"485b683de4bdae89ee09c47566561e0a54878368"}
+  ],
+  "ops": [
+    {"add":"Aw8EDAQMBAwEDAQMBAwEDA=="},
+    {"copy":[0,16,48]},
+    {"add":"BAwEDAQMBAwEDAQMBAwE"},
+    {"copy":[1,6351,17]},
+    {"copy":[0,96,354]},
+    {"add":"GhgbGBkYFRQVFBEQGBgGAAUABQAHAAoACgAOAAcAAAAAAMAA/wDfIOAf+Af/AAAAwAA/APAA/wB/AD8AHwAEDAQMBAwEDAQMBAwEDAQ="},
+    {"copy":[1,6351,17]},
+    {"copy":[0,544,32]},
+    {"add":"BAwEDAQMBAwEDAQMBw8ADw=="},
+    {"copy":[0,592,30]},
+    {"add":"AP8="},
+    {"copy":[0,624,338]},
+    {"add":"HRwVFBAQEBAWEBcQFxAHAAIACgAPAA8ACQAIAAkAfwA/AI8AwwDgAHgAPwCcA4cAwABwALwAXwCnANgAbwAAAAAALiJbRUhGbuAzsFDG"},
+    {"copy":[2,4368,20]},
+    {"add":"SKhUsiyPOmwMMQAO"},
+    {"copy":[0,1072,62]},
+    {"add":"aDA="},
+    {"copy":[0,1136,84]},
+    {"add":"AQED"},
+    {"copy":[0,1223,249]},
+    {"add":"GxgbGBMQERAVEBYQFxAXEAUABQAMAA4ACgAJAAoACQDnAP8A/wD8A/8A/wD/APcInwDhAL8A3wDnAHAAfAA/AEH3HLZTzTbjCGIAPA=="},
+    {"copy":[2,4876,24]},
+    {"add":"BgMEBhAEcJhA0ABg"},
+    {"copy":[0,1584,20]},
+    {"add":"AgUABQEHAAMAAQ=="},
+    {"copy":[2,7566,18]},
+    {"add":"8p41oUkn21isVl5XKOoAfA=="},
+    {"copy":[0,1648,92]},
+    {"add":"AQEB"},
+    {"copy":[0,1743,241]},
+    {"add":"FxAXEBcQFxAXEBMQEBAPDwkACAAIAAgACAAMAA8AAAD8A/8A/wB/AL8AHwDg4B8fnwDvAH8AvwBHAOAAHwAAAA=="}
+  ]
+}

@@ -353,7 +353,8 @@
             }
           ],
           "items": false,
-          "minItems": 2
+          "minItems": 2,
+          "maxItems": 3
         }
       },
       "propertyNames": {

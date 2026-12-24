@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "size": 8192,
+  "sha1": "3c710835c5c6c2ca30b4a32fa01184883d2ccdb7",
+  "sources": [
+    {"name":"rawbitmap_080000.raw.bin","sha1":"b408005a5303c6cafccb07a54b05578ee4e11557"}
+  ],
+  "ops": [
+    {"copy":[0,0,6088]},
+    {"add":"1as="},
+    {"copy":[0,6058,54]},
+    {"copy":[0,6144,2048]}
+  ]
+}

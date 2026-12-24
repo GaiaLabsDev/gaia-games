@@ -1,0 +1,8 @@
+{
+    "engine_entry_jumps": "Jump table 1 of bank $00 at $00:8000-$8032, one JMP per entry. Then data_008033 (205 bytes, use not known) up to $8100.",
+    "event_interpreter": "Module (Phase 9, scripts/import/code-modules.mjs): EventExecute_Dispatch and the EventOp_* handlers.",
+    "field_main_loop": "Bank $01 entry points ($01:8000-$800A), the field start and the field frame: the frame mode, scroll and input handler tables, the event run and the Start and Y buttons.",
+    "field_palettes_and_vram_queue": "Field palette loads (BG and sprite palettes) and the field VRAM queue step with its four send entries.",
+    "map_screen": "Module (Phase 9, scripts/import/code-modules.mjs): MapScreen_Load and the country/town name writers.",
+    "npc_movement": "NPC path scripts: NpcPath_RunAll, npc_path_handlers and the NPC step routines."
+}

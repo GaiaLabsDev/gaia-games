@@ -1,0 +1,1058 @@
+{
+    "map_entry": {
+        "types": [
+            "Byte",
+            "Word",
+            "Word",
+            "@map_entry",
+            "@room_header",
+            "@spawn_list",
+            "@trigger_list",
+            "@event_list",
+            "Byte",
+            "Word"
+        ]
+    },
+    "room_header": {
+        "types": [
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@Binary",
+            "@palette_list",
+            "@Code",
+            "@tile_anim",
+            "@Code",
+            "@Code",
+            "Word",
+            "Byte",
+            "Byte",
+            "@door_list"
+        ]
+    },
+    "palette_list": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "spawn_list": {
+        "types": [
+            "spawn",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "anim_step": {
+        "types": [
+            "@frame_def",
+            "Byte"
+        ]
+    },
+    "frame_piece": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "item": {
+        "types": [
+            "@Text",
+            "@Text",
+            "Word",
+            "Byte",
+            "Byte",
+            "@Text"
+        ]
+    },
+    "key_item": {
+        "types": [
+            "@Text",
+            "@Text",
+            "Word",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "equipment": {
+        "types": [
+            "@Text",
+            "@Text",
+            "Word",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "magic": {
+        "types": [
+            "@Text",
+            "@Text",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "character": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@Text!"
+        ]
+    },
+    "demo_start": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@Text!",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "@map_entry"
+        ]
+    },
+    "tile_flag": {
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "tile_block": {
+        "types": [
+            "Address",
+            "Word"
+        ]
+    },
+    "tile_upload": {
+        "types": [
+            "Address",
+            "Word"
+        ]
+    },
+    "tile_anim": {
+        "discriminator": 2,
+        "types": [
+            "@tile_upload"
+        ]
+    },
+    "tile_anim_wait": {
+        "parent": "tile_anim",
+        "discriminator": 0,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_loop": {
+        "parent": "tile_anim",
+        "discriminator": 1,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_set_03A3": {
+        "parent": "tile_anim",
+        "discriminator": 2,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_clear_03A3": {
+        "parent": "tile_anim",
+        "discriminator": 3,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_sound": {
+        "parent": "tile_anim",
+        "discriminator": 6,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_set_03B7": {
+        "parent": "tile_anim",
+        "discriminator": 7,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_clear_03B7": {
+        "parent": "tile_anim",
+        "discriminator": 8,
+        "types": [
+            "Word"
+        ]
+    },
+    "tile_anim_end": {
+        "parent": "tile_anim",
+        "discriminator": 15,
+        "types": [
+            "Word"
+        ]
+    },
+    "return_point": {
+        "types": [
+            "@map_entry",
+            "@Text!"
+        ]
+    },
+    "character_look": {
+        "types": [
+            "Address",
+            "@character_anims",
+            "Byte"
+        ]
+    },
+    "graphics_load": {
+        "types": [
+            "Address",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "mode7_screen": {
+        "types": [
+            "Address",
+            "Address",
+            "@palette_list",
+            "Word"
+        ]
+    },
+    "arena_match": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "window": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Address",
+            "Address"
+        ]
+    },
+    "shop_entry": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "jade_stats": {
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "@Text!"
+        ]
+    },
+    "drop": {
+        "types": [
+            "@Binary",
+            "@anim_def",
+            "Byte",
+            "Word"
+        ]
+    },
+    "data_pointer": {
+        "types": [
+            "@Binary"
+        ]
+    },
+    "enemy_stats": {
+        "discriminator": 8,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "&speed_table$D4"
+        ]
+    },
+    "trigger_list": {
+        "types": [
+            "trigger",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "event_list": {
+        "types": [
+            "event",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "trigger_body": {
+        "discriminator": 0,
+        "null": 65535,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "event_body": {
+        "discriminator": 0,
+        "null": 65535,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "trigger_04": {
+        "parent": "trigger_body",
+        "discriminator": 4,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_05": {
+        "parent": "trigger_body",
+        "discriminator": 5,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_0B": {
+        "parent": "trigger_body",
+        "discriminator": 11,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_19": {
+        "parent": "trigger_body",
+        "discriminator": 25,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_21": {
+        "parent": "trigger_body",
+        "discriminator": 33,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_23": {
+        "parent": "trigger_body",
+        "discriminator": 35,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_25": {
+        "parent": "trigger_body",
+        "discriminator": 37,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_2D": {
+        "parent": "trigger_body",
+        "discriminator": 45,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_33": {
+        "parent": "trigger_body",
+        "discriminator": 51,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "trigger_02": {
+        "parent": "trigger_body",
+        "discriminator": 2,
+        "types": [
+            "Byte",
+            "@Text"
+        ]
+    },
+    "event_05": {
+        "parent": "event_body",
+        "discriminator": 5,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "event_0B": {
+        "parent": "event_body",
+        "discriminator": 11,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "event_19": {
+        "parent": "event_body",
+        "discriminator": 25,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "event_23": {
+        "parent": "event_body",
+        "discriminator": 35,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "event_33": {
+        "parent": "event_body",
+        "discriminator": 51,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "event_1D": {
+        "parent": "event_body",
+        "discriminator": 29,
+        "types": [
+            "Byte",
+            "@Text"
+        ]
+    },
+    "event_person": {
+        "parent": "event_body",
+        "discriminator": 6,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "event_0E": {
+        "parent": "event_body",
+        "discriminator": 14,
+        "types": [
+            "Byte",
+            "@Text"
+        ]
+    },
+    "event_18": {
+        "parent": "event_body",
+        "discriminator": 24,
+        "types": [
+            "Byte",
+            "@Text"
+        ]
+    },
+    "event_29": {
+        "parent": "event_body",
+        "discriminator": 41,
+        "types": [
+            "Byte",
+            "@Text"
+        ]
+    },
+    "event_spawn_list_if_flag": {
+        "parent": "event_body",
+        "discriminator": 56,
+        "types": [
+            "Byte",
+            "@spawn_list"
+        ]
+    },
+    "event_set_flag": {
+        "parent": "event_body",
+        "discriminator": 46,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "event_music_unless_flag": {
+        "parent": "event_body",
+        "discriminator": 47,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "event_music_if_flag": {
+        "parent": "event_body",
+        "discriminator": 48,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "event_0F": {
+        "parent": "event_body",
+        "discriminator": 15,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "event_1A": {
+        "parent": "event_body",
+        "discriminator": 26,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "trigger_scene_change": {
+        "parent": "trigger_body",
+        "discriminator": 3,
+        "types": [
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "vector": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "box": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "tile_box": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "move_loop": {
+        "types": [
+            "Byte",
+            "Byte",
+            "&move_loop"
+        ]
+    },
+    "tile_swap": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Word",
+            "@tile_swap_list"
+        ]
+    },
+    "window_copy": {
+        "types": [
+            "Address",
+            "Address",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "tile_frame": {
+        "delimiter": 0,
+        "types": [
+            "@tile_pieces",
+            "Byte"
+        ]
+    },
+    "tile_piece": {
+        "delimiter": 0,
+        "types": [
+            "@Binary",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "scene_change": {
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "@map_entry"
+        ]
+    },
+    "object_look": {
+        "types": [
+            "Address",
+            "Byte",
+            "@anim_def"
+        ]
+    },
+    "code_slot": {
+        "types": [
+            "@Code",
+            "Byte"
+        ]
+    },
+    "enemy_stats_no_move": {
+        "parent": "enemy_stats",
+        "discriminator": 2,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "enemy_stats_empty": {
+        "parent": "enemy_stats",
+        "discriminator": 0,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "upload_step": {
+        "types": [
+            "@Code",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "gold_anim": {
+        "types": [
+            "Word",
+            "@anim_def"
+        ]
+    },
+    "door_list": {
+        "types": [
+            "door",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "frame_def": {
+        "types": [
+            "Byte",
+            "frame_piece[@0]"
+        ]
+    },
+    "anim_def": {
+        "types": [
+            "Byte",
+            "anim_step[@0]"
+        ]
+    },
+    "anim_slot": {
+        "types": [
+            "&anim_def",
+            "Word"
+        ]
+    },
+    "character_anims": {
+        "types": [
+            "@anim_def",
+            "@anim_def",
+            "@anim_def",
+            "@anim_def",
+            "@anim_def",
+            "@anim_def",
+            "@anim_def",
+            "@anim_def"
+        ]
+    },
+    "event": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "event_body"
+        ]
+    },
+    "trigger": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "trigger_body"
+        ]
+    },
+    "spawn": {
+        "delimiter": 65535,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "door": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "tile_frames": {
+        "types": [
+            "tile_frame",
+            "Word"
+        ]
+    },
+    "tile_pieces": {
+        "types": [
+            "tile_piece",
+            "Word"
+        ]
+    },
+    "move_dir": {
+        "delimiter": 128,
+        "types": [
+            "Byte"
+        ]
+    },
+    "move_script": {
+        "types": [
+            "move_dir",
+            "&move_script"
+        ]
+    },
+    "path": {
+        "delimiter": 128,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "speed_table": {
+        "types": [
+            "vector[10]"
+        ]
+    },
+    "menu_1": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!"
+        ]
+    },
+    "menu_2": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "menu_3": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "menu_4": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "menu_5": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "menu_6": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "menu_11": {
+        "types": [
+            "Byte",
+            "Address",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!",
+            "@Text!"
+        ]
+    },
+    "tile_swap_list": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "kind_row": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "direction_row": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "inn_prices": {
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "boss_end": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "player_step": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "sound_header": {
+        "types": [
+            "SoundOffset32",
+            "SoundOffset32",
+            "SoundOffset32",
+            "SoundOffset32",
+            "SoundOffset32",
+            "SoundOffset32"
+        ]
+    },
+    "sound_set_table": {
+        "types": [
+            "BigWord",
+            "sound_set[@0]"
+        ]
+    },
+    "sound_set": {
+        "types": [
+            "Word",
+            "Byte",
+            "Byte[@1]",
+            "Byte",
+            "Byte[@3]",
+            "Byte",
+            "Byte[@5]"
+        ]
+    },
+    "instrument_table": {
+        "types": [
+            "BigWord",
+            "instrument_entry[@0]"
+        ]
+    },
+    "instrument_entry": {
+        "types": [
+            "SoundOffset16",
+            "BigWord"
+        ]
+    },
+    "instrument_zone": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "sample_entry": {
+        "types": [
+            "SoundOffset32",
+            "SoundSize",
+            "BigWord"
+        ]
+    },
+    "sound_table": {
+        "types": [
+            "BigWord",
+            "sound_entry[@0]"
+        ]
+    },
+    "sound_entry": {
+        "types": [
+            "SoundOffset32",
+            "BigWord",
+            "SoundSize"
+        ]
+    }
+}

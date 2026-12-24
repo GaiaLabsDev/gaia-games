@@ -1,0 +1,4 @@
+{
+    "sound_tables": "Header, sets, instruments and sample table of the sound package.\n$C4:89A4-$C4:9BBD: 75 data parts.\n\nUsed from other blocks:\n- sound_header: sound_upload\n\nSee docs/code/sound.md.",
+    "sound_upload": "Upload to the sound CPU.\n$C4:8000-$C4:89A3: 52 routines, 2 data parts.\n\nUsed from other blocks:\n- SoundCall: sound_manager\n\nSee docs/code/sound.md, docs/code/text.md."
+}

@@ -6,6 +6,7 @@ Rules for AI agents, and for people. Read [README.md](README.md) first for the l
 - **Names, notes and blocks change only through `names`, `merge` and `blocks`**, with `--dry-run` first. Always pass `--game=<id> --region=<region>`. These commands also record renames in `aliases.json`. If a command cannot do what is needed, stop and describe what is missing.
 - **After each step run the gate:** `npm test <game> <region>` (must pass), `npm run rebuild <game> <region>` (must build), then `merge --check` and `names --check`. Never set `pinnedLayout` to make the test pass.
 - **Edit `regions/<region>/` where the fact belongs.** A fact that holds for every region goes in the region that the others extend. One that belongs to a single ROM goes in that region.
+- **Graphics, palettes, maps and sprites of a patch** go in as `.delta.json` through `npm run pack`, never as they are and never encoded by hand.
 - **Notes on blocks and routines are shared between regions**, comments are not. Write both in the main region; another region needs its own only where it differs.
 - **Never invent game facts** (places, people, items, songs). Use the ROM's own text or a cited source, otherwise a neutral name and an open question in `local/<game>/plans/`.
 - **Guides and wikis are copyrighted.** Saved copies and tables made from them stay in `local/`. In the repository write facts in your own words, with a link.

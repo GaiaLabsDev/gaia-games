@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "size": 512,
+  "sha1": "d14b97ddfd0588a092ec49746b22db06c1adaa03",
+  "sources": [
+    {"name":"pal_sc02_main_characters.pal","sha1":"cadcddfddbc250f8696ae58b2b77a0b81850fa83"}
+  ],
+  "ops": [
+    {"add":"RhlMIWUE"},
+    {"copy":[0,6,27]},
+    {"fill":[0,479]}
+  ]
+}

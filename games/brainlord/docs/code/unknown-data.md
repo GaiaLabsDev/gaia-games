@@ -1,0 +1,47 @@
+# Data nobody reads, or not worked out
+
+What is still `Binary` in `regions/us/blocks.json` without a known purpose, or typed but without a reader. Everything else that is `Binary` is read by code whose name says what it is (cell palettes, arena moves, a blank tile).
+
+## Free space
+
+Only zeros; the code never reads it. Room for additions.
+
+| Address | Bytes | Block |
+|---|---|---|
+| `$C0:C863` | 11,933 | `raw_00C863` |
+| `$C1:953D` | 2,755 | `raw_01953D` |
+| `$C1:F900` | 1,792 | `raw_01F900` |
+| `$C2:FE7A` | 390 | `raw_02FE7A` |
+| `$C3:EE3C` | 4,548 | `raw_03EE3C` |
+| `$C5:7D1B` | 741 | `raw_057D1B` |
+| `$C6:78A0` | 1,888 | `raw_0678A0` |
+| `$C8:BA6C` | 1,428 | `sound_manager` |
+| `$C8:F9F0` | 1,552 | `raw_08F9F0` |
+| `$D0:FE34` | 460 | `raw_10FE34` |
+| `$D2:FCAD` | 851 | `raw_12FCAD` |
+| `$D4:F7F4` | 2,060 | `raw_14F7F4` |
+| `$D5:F64B` | 2,485 | `raw_15F64B` |
+| `$D6:F881` | 1,919 | `raw_16F881` |
+| `$D7:FACA` | 1,334 | `dialogue_b` |
+
+## Data without a reader
+
+No instruction with this address was found, and no logged play read it.
+
+| Address | Bytes | What it looks like |
+|---|---|---|
+| `$C1:2000` | 1,024 | words 0, 4, 8, … `$18C`, then the same with `$6000` added: tile numbers |
+| `$C1:4400` | 3,072 | the same table again; the last 2,048 bytes are zeros |
+| `$CB:D800` | 1,024 | between two graphics files, looks like tiles |
+| `$C6:6365` | 34 | behind a palette list |
+| `$C4:8002` | 16 | the text "dboot ver1.03r" |
+| `$C8:B848` | 30 | the text "sndmnger (c)1993 OPUS corp." |
+| `$C0:FF28` | 136 | zeros in front of the header |
+| `$C8:CC59` | 4 | behind the last list of `map_scroll` |
+| `$C6:4F82`, `$C6:5758` | 55 each | two room headers that no map entry has, with their palette lists |
+
+## Pieces of one to four bytes
+
+Zeros behind the end of a list (`$C1:ADA9`, `$D4:9ECC`, `$D4:9FB1`, `$D4:A07A`, `$D4:A133`, `$D4:A207`), `$C0:058C`, `$C6:6079` and `$C6:60FB`.
+
+`$C0:7FFF`, `$C2:7FFF` and `$C3:7FFF` hold the first byte of an instruction whose other bytes stand in the next 32 KB page. `$C0:8000` and `$C2:8000` are the rest of it. A part cannot cross a page, so these stay bytes.

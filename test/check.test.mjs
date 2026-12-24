@@ -107,6 +107,11 @@ test('the format is checked', () => {
     assert.match(find({ [`${GAME}/regions/us/config.json`]: { memoryMode: 'Hi', sfxCount: 1 } }), /sfxCount/);
     assert.match(find({ [`${GAME}/regions/jp/blocks.json`]: {} }), /'jp' is not a region/);
     assert.match(find({ [`${GAME}/types/index.mjs`]: 'export default () => ({});\n' }), /code is only allowed when game\.json declares it/);
+    const delta = { format: 1, size: 3000, sha1: '0'.repeat(40), sources: [{ name: 'font.bin', sha1: '1'.repeat(40) }], ops: [{ copy: [0, 0, 1000] }, { add: 'QUJD'.repeat(500) }, { fill: [0, 500] }] };
+    assert.doesNotMatch(find({ [`${GAME}/patches/us/ui/font.bin.delta.json`]: JSON.stringify(delta) }), /font\.bin\.delta/);
+    assert.match(find({ [`${GAME}/patches/us/ui/font.bin.delta.json`]: JSON.stringify({ ...delta, ops: [{ copy: [0, 0] }] }) }), /font\.bin\.delta\.json: \/ops/);
+    assert.match(find({ [`${GAME}/patches/us/ui/font.bin`]: 'art' }), /font\.bin: does not belong here/);
+    assert.match(find({ [`${GAME}/docs/sound.md`]: '0407:  af        MOV (X)+, A\n0408:  c8 f0     CMP X, #$f0\n'.repeat(40) }), /disassembly listing/);
     assert.match(find({ [`${GAME}/types/index.mjs`]: "import { x } from '@gaialabs/core';\n" }), /may import only files of types/);
     assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: "import { x } from './sound.mjs';\n" }), /may import only/);
     assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.2.0', files: ['regions'], dependencies: { '@gaialabs/core': '1.0.0' } } }), /version 0\.2\.0 differs[\s\S]*must not have dependencies/);
