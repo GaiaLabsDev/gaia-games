@@ -1,0 +1,22 @@
+# Brain Lord
+
+Map of **Brain Lord** (USA) and its Japanese original for [GaiaLabs](https://github.com/sponsors/Azarem): what every known address of the ROM holds. Published on npm as `@gaialabs/brainlord-baserom`.
+
+You need your own ROM, without a 512-byte copier header.
+
+| | `us` | `jp` |
+|---|---|---|
+| ROM | Brain Lord (USA) | Brain Lord (Japan) |
+| Layout | HiROM FastROM, 1.5 MiB | HiROM FastROM, 1.5 MiB |
+| SHA-1 | `1398a08d66980f8a9f73e0ae20ed5c518b3859e8` | `fa656abd8de72e139d2634dff5fb790949421b41` |
+
+**State:** both regions pass the byte-exact test. Code, text, files and sound are mapped and named in both, with notes written for `us`.
+
+`types/index.mjs` holds the value types of the sound tables.
+
+- [docs/README.md](docs/README.md): the documentation: code, areas, event flags, RAM, differences between the regions
+- [NOTICE.md](NOTICE.md): licenses, and what belongs to the rights holders
+
+The pages name extracted files (`extracted/…`). They exist only on your computer, in `local/brainlord/extracted/us/`, after `npm run extract brainlord us`. Plans, scripts and results that some pages name (`plans/`, `scripts/`, `artifacts/`) are from the original mapping work and not part of this repository.
+
+How to extract, test and work on the map: [README of this repository](../../README.md).

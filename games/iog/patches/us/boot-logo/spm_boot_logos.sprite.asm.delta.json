@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "sprite": true,
+  "size": 658,
+  "sha1": "44c64696afcfe9b8b2be7192a7612d004fbc9fe1",
+  "notes": [
+    "; ==============================================================================",
+    "; Boot logo title sprites (spm_boot_logos)",
+    "; ==============================================================================",
+    "; What it does: Sprite map data for the title-screen boot logo animation: two sprite-set",
+    ";   entries (59-frame tick $003B each) with large multi-part OAM groups for the logo art.",
+    "; Vanilla behavior: Replaces or extends original boot logo sprite layout in ROM layout slot",
+    ";   spm_boot_logos (see rebuilt file-layout); pairs with gfx_boot_logos / pal_boot_logos assets.",
+    "; Adds: sprite_set_list_000000, sprite_set_000004 / 00000A, sprite_group_000010 / 000112.",
+    "; Hazards/notes: Pure sprite-map data (no code); tile words reference boot logo CHR in VRAM.",
+    "; =============================================================================="
+  ],
+  "sources": [
+    {"name":"spm_boot_logos.sprite.asm","sha1":"b433058cb63c9c2bc9ee5ae90f494d6a59fde84a"}
+  ],
+  "ops": [
+    {"copy":[0,0,274]},
+    {"add":"YGAoKA=="},
+    {"copy":[0,278,8]},
+    {"add":"NQEAsABAIAYBEKAAQCIGASCQAEAkBgEwgABAJgYBQHAAQCgGAVBgAEAqBgGQIABAogYBoBAAQKQGAbAAAECmBgEAsBAwQAYBEKAQMEIGASCQEDBEBgEwgBAwRgYBQHAQMEgGAVBgEDBKBgFgUBAwTAYBcEAQME4GAYAwEDDABgGQIBAwwgYBoBAQMMQGAbAAEDDGBgEAsCAgYAYBEKAgIGIGASCQICBkBgEwgCAgZgYBQHAgIGgGAVBgICBqBgFgUCAgbAYBcEAgIG4GAYAwICDgBgGQICAg4gYBoBAgIOQGAbAAICDmBgEAsDAQgAYBEKAwEIIGASCQMBCEBgFQYDAQigYBYFAwEIwGAXBAMBCOBgGAMDAQ6AYBkCAwEOoGAaAQMBDsBgGwADAQ7gYBEKBAAC4GASCQQACoBgEwgEAAqgYBQHBAAKwGAVBgQACuBgFgUEAAyAYBcEBAAMoGAYAwQADMBgGQIEAAzgYBoBBAAIgG"}
+  ]
+}

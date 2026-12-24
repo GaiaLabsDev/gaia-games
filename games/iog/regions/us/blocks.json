@@ -1,0 +1,7291 @@
+{
+  "system": {
+    "cop_dispatch": {
+      "start": 33901,
+      "end": 34382,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_audio": {
+      "start": 34580,
+      "end": 34934,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_bg_rearrange": {
+      "start": 37655,
+      "end": 37729,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_palette": {
+      "start": 37729,
+      "end": 37888,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_thinker": {
+      "start": 37888,
+      "end": 38021,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_sprite": {
+      "scene": "engine",
+      "parts": {
+        "SetTileStreamAnim": {
+          "start": 39386,
+          "end": 39527,
+          "type": "Code"
+        },
+        "StageSpriteFrame": {
+          "start": 40483,
+          "end": 41014,
+          "type": "Code"
+        }
+      }
+    },
+    "cop_handlers_player_sprite": {
+      "start": 41014,
+      "end": 41547,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_spawn": {
+      "start": 41547,
+      "end": 42462,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_actor_query": {
+      "start": 38251,
+      "end": 38533,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_callbacks": {
+      "start": 39527,
+      "end": 39658,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_linked_actor": {
+      "start": 40454,
+      "end": 40483,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_actor_death": {
+      "start": 42462,
+      "end": 42689,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_force_move": {
+      "start": 42689,
+      "end": 42931,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_oam_attribs": {
+      "start": 42931,
+      "end": 43111,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "actor_pool": {
+      "scene": "engine",
+      "parts": {
+        "UnlinkActor": {
+          "start": 44864,
+          "end": 44943,
+          "type": "Code"
+        },
+        "AnimFrameLookup": {
+          "start": 45399,
+          "end": 45727,
+          "type": "Code"
+        },
+        "ActorPoolAllocator": {
+          "start": 46337,
+          "end": 46368,
+          "type": "Code"
+        }
+      }
+    },
+    "cop_handlers_hdma_dma": {
+      "start": 34382,
+      "end": 34580,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_collision": {
+      "scene": "engine",
+      "parts": {
+        "MarkSolidHere": {
+          "start": 34934,
+          "end": 35865,
+          "type": "Code"
+        },
+        "SetCollisionAbs": {
+          "start": 38191,
+          "end": 38251,
+          "type": "Code"
+        },
+        "ParseSignedTileOffset": {
+          "start": 44943,
+          "end": 45150,
+          "type": "Code"
+        },
+        "MarkCollisionRect": {
+          "start": 45727,
+          "end": 46209,
+          "type": "Code"
+        }
+      }
+    },
+    "cop_handlers_movement": {
+      "scene": "engine",
+      "parts": {
+        "BranchIfActorNear": {
+          "start": 35865,
+          "end": 36942,
+          "type": "Code"
+        },
+        "ResolveActorIndex": {
+          "start": 45349,
+          "end": 45399,
+          "type": "Code"
+        }
+      }
+    },
+    "cop_handlers_player_query": {
+      "start": 36942,
+      "end": 37655,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_metatile": {
+      "start": 38533,
+      "end": 39096,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_vram": {
+      "start": 39096,
+      "end": 39386,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_actor_flags": {
+      "start": 39658,
+      "end": 39817,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_offscreen": {
+      "start": 40381,
+      "end": 40454,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_effects": {
+      "scene": "engine",
+      "parts": {
+        "InitSineHdma": {
+          "start": 39817,
+          "end": 40274,
+          "type": "Code"
+        },
+        "InitSpiral": {
+          "start": 43410,
+          "end": 43499,
+          "type": "Code"
+        },
+        "CameraPanDown": {
+          "start": 44255,
+          "end": 44864,
+          "type": "Code"
+        }
+      }
+    },
+    "cop_handlers_input": {
+      "start": 38021,
+      "end": 38191,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_world_map": {
+      "start": 40274,
+      "end": 40381,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_dialog": {
+      "start": 43111,
+      "end": 43410,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_script_control": {
+      "start": 43499,
+      "end": 43841,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_scene_flags": {
+      "start": 43841,
+      "end": 44037,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_inventory": {
+      "start": 44037,
+      "end": 44162,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_dungeon_switch": {
+      "start": 44162,
+      "end": 44225,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "cop_handlers_wait": {
+      "start": 44225,
+      "end": 44255,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "flag_helpers": {
+      "scene": "engine",
+      "parts": {
+        "TestWramFlag_Offset100": {
+          "start": 45150,
+          "end": 45349,
+          "type": "Code"
+        },
+        "SetEventFlag_0200": {
+          "start": 46209,
+          "end": 46337,
+          "type": "Code"
+        }
+      }
+    },
+    "system_core": {
+      "start": 32768,
+      "end": 33901,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "slider_glide": {
+      "scene": "engine",
+      "parts": {
+        "SliderGlideTriggerWest": {
+          "start": 53457,
+          "end": 53968,
+          "type": "actor-def"
+        },
+        "LockPlayerForGlide": {
+          "start": 53384,
+          "end": 53457,
+          "type": "Code",
+          "order": 53923
+        },
+        "RestorePlayerControl": {
+          "start": 54666,
+          "end": 54720,
+          "type": "Code"
+        }
+      }
+    },
+    "smooth_follow": {
+      "scene": "engine",
+      "parts": {
+        "CopySiblingFollowState": {
+          "start": 59011,
+          "end": 59607,
+          "type": "Code"
+        },
+        "ComputeFollowAngle": {
+          "start": 60840,
+          "end": 62387,
+          "type": "Code"
+        }
+      }
+    },
+    "camera_scroll": {
+      "scene": "engine",
+      "parts": {
+        "ScrollCameraInit": {
+          "start": 59725,
+          "end": 59787,
+          "type": "actor-def"
+        },
+        "ScrollCameraTrack": {
+          "start": 60054,
+          "end": 60141,
+          "type": "actor-def"
+        },
+        "TileAlignCoord": {
+          "start": 60651,
+          "end": 60712,
+          "type": "Code"
+        }
+      }
+    },
+    "forced_walk": {
+      "scene": "engine",
+      "parts": {
+        "ForcedWalkSouth": {
+          "start": 60315,
+          "end": 60651,
+          "type": "Code"
+        },
+        "ReadDirSprite_YVelocity": {
+          "start": 60712,
+          "end": 60840,
+          "type": "Code"
+        }
+      }
+    },
+    "hardware_math": {
+      "scene": "engine",
+      "parts": {
+        "MulDivide": {
+          "start": 163840,
+          "end": 163899,
+          "type": "Code"
+        },
+        "Multiply8x8Unsigned": {
+          "start": 164305,
+          "end": 164464,
+          "type": "Code"
+        }
+      }
+    },
+    "vblank_joypad": {
+      "start": 163899,
+      "end": 164305,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "QuintetLzDecompress": {
+      "start": 164464,
+      "end": 164770,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "DmaWordToVram": {
+      "start": 164770,
+      "end": 164795,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "scene_script": {
+      "start": 164795,
+      "end": 168078,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "spc_transfer": {
+      "start": 168078,
+      "end": 171490,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "system_init": {
+      "start": 171490,
+      "end": 172096,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "music_actors": {
+      "start": 172096,
+      "end": 172315,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "DisplaySceneTitle": {
+      "start": 172315,
+      "end": 172521,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "event_blocks": {
+      "start": 172521,
+      "end": 173533,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "warps_interaction": {
+      "start": 173533,
+      "end": 174986,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "camera_tilemap": {
+      "start": 174986,
+      "end": 176291,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "map_coords": {
+      "start": 176291,
+      "end": 176654,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "player_move_main": {
+      "scene": "player",
+      "parts": {
+        "PlayerMovementTick": {
+          "start": 184272,
+          "end": 184376,
+          "type": "Code"
+        },
+        "ComputeYSnapOffset": {
+          "start": 184902,
+          "end": 185206,
+          "type": "Code"
+        }
+      }
+    },
+    "player_move_ns": {
+      "start": 184376,
+      "end": 184902,
+      "type": "Code",
+      "scene": "player"
+    },
+    "player_move_south": {
+      "start": 185206,
+      "end": 186076,
+      "type": "Code",
+      "scene": "player"
+    },
+    "player_move_east": {
+      "scene": "player",
+      "parts": {
+        "DispatchEastMove": {
+          "start": 186076,
+          "end": 186435,
+          "type": "Code"
+        },
+        "AutoAlignNS_East": {
+          "start": 187085,
+          "end": 187264,
+          "type": "Code"
+        }
+      }
+    },
+    "player_move_ramps": {
+      "start": 186435,
+      "end": 187085,
+      "type": "Code",
+      "scene": "player"
+    },
+    "player_move_west": {
+      "start": 187264,
+      "end": 188674,
+      "type": "Code",
+      "scene": "player"
+    },
+    "tile_collision": {
+      "start": 188674,
+      "end": 189334,
+      "type": "Code",
+      "scene": "player"
+    },
+    "inventory_overlay": {
+      "start": 191746,
+      "end": 192584,
+      "type": "Code",
+      "scene": "inventory",
+      "movable": true
+    },
+    "ShowDialogueFrame": {
+      "start": 192584,
+      "end": 192618,
+      "type": "Code",
+      "scene": "functions",
+      "movable": true
+    },
+    "vram_buffer_clear": {
+      "start": 192618,
+      "end": 192652,
+      "type": "Code",
+      "scene": "functions",
+      "movable": true
+    },
+    "GlobalInputHandler": {
+      "start": 229376,
+      "end": 229567,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "radar_map_screen": {
+      "start": 229567,
+      "end": 230416,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "item_use_system": {
+      "start": 230416,
+      "end": 237738,
+      "type": "Code",
+      "scene": "inventory"
+    },
+    "oam_digit_compose": {
+      "start": 244449,
+      "end": 244613,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "combat_collision": {
+      "start": 244613,
+      "end": 247295,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "sprite_composition": {
+      "scene": "engine",
+      "parts": {
+        "ClearActorRenderList": {
+          "start": 252010,
+          "end": 252033,
+          "type": "Code"
+        },
+        "SortActorsByDepth": {
+          "start": 247295,
+          "end": 248565,
+          "type": "Code",
+          "order": 252011
+        }
+      }
+    },
+    "actor_execution": {
+      "start": 248565,
+      "end": 250157,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "thinker_execution": {
+      "scene": "engine",
+      "parts": {
+        "SpawnSceneThinkers": {
+          "start": 251879,
+          "end": 252010,
+          "type": "Code"
+        },
+        "RunThinkers_General": {
+          "start": 250157,
+          "end": 250357,
+          "type": "Code",
+          "order": 251880
+        }
+      }
+    },
+    "tile_collision_physics": {
+      "start": 250357,
+      "end": 251879,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "scene_lifecycle": {
+      "start": 252392,
+      "end": 254128,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "save_system": {
+      "start": 252182,
+      "end": 252392,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "hdma_dma_spc": {
+      "scene": "engine",
+      "parts": {
+        "DmaPlayerTilesToVram": {
+          "start": 252033,
+          "end": 252182,
+          "type": "Code"
+        },
+        "LoadPaletteBundle": {
+          "start": 254128,
+          "end": 254549,
+          "type": "Code"
+        },
+        "DmaAdhocVramBlock": {
+          "start": 258512,
+          "end": 258561,
+          "type": "Code"
+        }
+      }
+    },
+    "DialogStringRenderer": {
+      "start": 254549,
+      "end": 256073,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "MenuSelectionHandler": {
+      "start": 256073,
+      "end": 256610,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "ConsoleStringRenderer": {
+      "start": 256610,
+      "end": 257943,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "inventory_mgmt": {
+      "start": 257943,
+      "end": 258250,
+      "type": "Code",
+      "scene": "inventory"
+    },
+    "GetPlayerFacingDirection": {
+      "start": 258250,
+      "end": 258512,
+      "type": "Code",
+      "scene": "engine"
+    },
+    "boot_logo_enix_palette_obj0": {
+      "start": 47167,
+      "end": 47187,
+      "type": "thinker-def",
+      "scene": "boot_logos",
+      "movable": true
+    },
+    "boot_logo_enix_palette_obj1": {
+      "start": 47187,
+      "end": 47207,
+      "type": "thinker-def",
+      "scene": "boot_logos",
+      "movable": true
+    },
+    "boot_logo_enix_palette_obj2": {
+      "start": 47207,
+      "end": 47227,
+      "type": "thinker-def",
+      "scene": "boot_logos",
+      "movable": true
+    },
+    "inventory_bg3_scroll_hdma": {
+      "start": 48014,
+      "end": 48045,
+      "type": "thinker-def",
+      "scene": "inventory",
+      "movable": true
+    },
+    "diary_menu_window_dma": {
+      "start": 48047,
+      "end": 48279,
+      "type": "thinker-def",
+      "scene": "diary_menu",
+      "movable": true
+    },
+    "statue_inventory_reward": {
+      "start": 52569,
+      "end": 53033,
+      "type": "actor-def",
+      "scene": "statue_inventory",
+      "movable": true
+    },
+    "inventory_statue_slot": {
+      "start": 53033,
+      "end": 53134,
+      "type": "actor-def",
+      "scene": "inventory",
+      "movable": true
+    },
+    "math_lookup_tables": {
+      "parts": {
+        "slope_curve_table": {
+          "start": 115588,
+          "end": 115797,
+          "type": "Byte"
+        },
+        "sine_table_8bit": {
+          "start": 115797,
+          "end": 115861,
+          "type": "Byte"
+        },
+        "signed_cosine_table_8bit": {
+          "start": 115861,
+          "end": 116117,
+          "type": "Byte"
+        },
+        "sine_table_16bit": {
+          "start": 116117,
+          "end": 116373,
+          "type": "Word"
+        },
+        "cosine_table_16bit": {
+          "start": 116373,
+          "end": 116629,
+          "type": "Word"
+        },
+        "neg_sine_halfwave_16bit": {
+          "start": 116629,
+          "end": 117141,
+          "type": "Word"
+        },
+        "cosine_table_16bit_tail": {
+          "start": 117141,
+          "end": 117397,
+          "type": "Word"
+        }
+      }
+    },
+    "music_pointer_array": {
+      "start": 117670,
+      "end": 117760,
+      "type": "@Binary"
+    },
+    "event_block_table": {
+      "start": 119758,
+      "end": 121022,
+      "type": "event-block-def"
+    },
+    "hdma_ramp_tables": {
+      "parts": {
+        "hdma_channel_config": {
+          "start": 121022,
+          "end": 121086,
+          "type": "Byte"
+        },
+        "hdma_entry_stride_by_mode": {
+          "start": 121086,
+          "end": 121099,
+          "type": "Byte"
+        },
+        "ramp_motion_curves": {
+          "start": 121099,
+          "end": 121201,
+          "type": "ramp-motion"
+        }
+      }
+    },
+    "WorldMapController": {
+      "start": 238321,
+      "end": 239290,
+      "type": "actor-def",
+      "scene": "world_map"
+    },
+    "WorldMapSplitEffect": {
+      "start": 239678,
+      "end": 239936,
+      "type": "Code",
+      "scene": "world_map",
+      "movable": true
+    },
+    "world_map_route_table": {
+      "start": 241015,
+      "end": 242132,
+      "type": "&route-step",
+      "scene": "world_map",
+      "movable": true
+    },
+    "world_map_scene_names": {
+      "start": 242132,
+      "end": 242689,
+      "type": "map-label",
+      "scene": "world_map"
+    },
+    "world_map_options": {
+      "start": 242689,
+      "end": 244449,
+      "type": "&Code",
+      "scene": "world_map"
+    },
+    "sE6_gaia": {
+      "movable": true,
+      "scene": "dark_space",
+      "parts": {
+        "sE6_gaia": {
+          "start": 579496,
+          "end": 579562,
+          "type": "actor-def"
+        },
+        "DarkSpaceExit": {
+          "start": 579562,
+          "end": 580506,
+          "type": "Code"
+        },
+        "GaiaHintNotFoundSave": {
+          "start": 580506,
+          "end": 580875,
+          "type": "Code"
+        },
+        "dialogstring_08DD0B": {
+          "start": 580875,
+          "end": 581234,
+          "type": "DialogString"
+        },
+        "GaiaHintSceneTable": {
+          "start": 581234,
+          "end": 581270,
+          "type": "Binary"
+        },
+        "dialogstring_08DE96": {
+          "start": 581270,
+          "end": 584148,
+          "type": "DialogString"
+        },
+        "AbilityOrbActor": {
+          "start": 584148,
+          "end": 584495,
+          "type": "Code"
+        },
+        "LookupAbilityForm": {
+          "start": 584495,
+          "end": 584538,
+          "type": "Code"
+        },
+        "AbilitySceneTable": {
+          "start": 584538,
+          "end": 584552,
+          "type": "Binary"
+        },
+        "dialogstring_08EB68": {
+          "start": 584552,
+          "end": 584591,
+          "type": "DialogString"
+        },
+        "AbilityNameTable": {
+          "start": 584591,
+          "end": 584659,
+          "type": "&DialogString"
+        },
+        "AbilityDescriptionTable": {
+          "start": 584659,
+          "end": 585522,
+          "type": "&DialogString"
+        },
+        "AuraItemInteraction": {
+          "start": 585522,
+          "end": 586293,
+          "type": "Code"
+        },
+        "Transform_WillToFreedan": {
+          "start": 586293,
+          "end": 586350,
+          "type": "Code"
+        },
+        "Transform_WillToFreedanAlt": {
+          "start": 586350,
+          "end": 586403,
+          "type": "Code"
+        },
+        "Transform_ShadowToFreedan": {
+          "start": 586403,
+          "end": 586463,
+          "type": "Code"
+        },
+        "WillRevertDialogue": {
+          "start": 586463,
+          "end": 586621,
+          "type": "Code"
+        },
+        "Transform_FreedanToWill": {
+          "start": 586621,
+          "end": 586673,
+          "type": "Code"
+        },
+        "Transform_ShadowToWill": {
+          "start": 586673,
+          "end": 586730,
+          "type": "Code"
+        },
+        "ShadowTransformDialogue": {
+          "start": 586730,
+          "end": 587257,
+          "type": "Code"
+        },
+        "Transform_WillToShadow": {
+          "start": 587257,
+          "end": 587324,
+          "type": "Code"
+        },
+        "Transform_FreedanToShadow": {
+          "start": 587324,
+          "end": 587391,
+          "type": "Code"
+        },
+        "DarkSpaceAmbientParticle": {
+          "start": 587391,
+          "end": 587475,
+          "type": "actor-def"
+        },
+        "DarkSpaceRestoreControl": {
+          "start": 587475,
+          "end": 587529,
+          "type": "Code"
+        },
+        "GaiaNpcSprite": {
+          "start": 630928,
+          "end": 630999,
+          "type": "Code"
+        }
+      }
+    },
+    "diary_entry_table": {
+      "start": 784134,
+      "end": 784983,
+      "type": "&diary-entry",
+      "scene": "diary_menu"
+    },
+    "sFB_boot_logo": {
+      "scene": "boot_logos",
+      "movable": true,
+      "parts": {
+        "sFB_boot_logo": {
+          "start": 772282,
+          "end": 772388,
+          "type": "actor-def"
+        },
+        "BootLogoPalLockout": {
+          "start": 772246,
+          "end": 772280,
+          "order": 772286,
+          "type": "Code"
+        }
+      }
+    },
+    "sFC_title_intro": {
+      "start": 772388,
+      "end": 772526,
+      "type": "actor-def",
+      "scene": "title_screen",
+      "movable": true
+    },
+    "sFC_title_start_handler": {
+      "start": 772526,
+      "end": 772610,
+      "type": "actor-def",
+      "scene": "title_screen",
+      "movable": true
+    },
+    "sFA_diary_menu": {
+      "movable": false,
+      "scene": "diary_menu",
+      "parts": {
+        "sFA_diary_menu": {
+          "start": 778807,
+          "end": 778956,
+          "type": "actor-def"
+        },
+        "DiaryMainMenuEntry": {
+          "start": 778956,
+          "end": 779891,
+          "type": "Code"
+        },
+        "ApplySoundAndRemap": {
+          "start": 779891,
+          "end": 779962,
+          "type": "Code"
+        },
+        "DiarySndBtnTab": {
+          "start": 779962,
+          "end": 780352,
+          "type": "Code"
+        },
+        "ReadSramSettings": {
+          "start": 780352,
+          "end": 780412,
+          "type": "Code"
+        },
+        "WriteSramSettings": {
+          "start": 780412,
+          "end": 780456,
+          "type": "Code"
+        },
+        "DiaryCopyTab": {
+          "start": 780456,
+          "end": 781305,
+          "type": "Code"
+        },
+        "DiaryMenuClearVram": {
+          "start": 781305,
+          "end": 781318,
+          "type": "Code"
+        },
+        "DiaryCursorNav_noref": {
+          "start": 781318,
+          "end": 781374,
+          "type": "Code"
+        },
+        "DiaryCursorApplyMove": {
+          "start": 781374,
+          "end": 781489,
+          "type": "Code"
+        },
+        "DiaryDrawCursorHighlight": {
+          "start": 781489,
+          "end": 781529,
+          "type": "Code"
+        },
+        "DiaryClearCursor": {
+          "start": 781529,
+          "end": 781563,
+          "type": "Code"
+        },
+        "DiaryClearAllCursors": {
+          "start": 781563,
+          "end": 781628,
+          "type": "Code"
+        },
+        "diary_cursor_menu_table": {
+          "start": 781628,
+          "end": 781668,
+          "type": "&Word"
+        },
+        "DiaryScanSramSlots": {
+          "start": 781668,
+          "end": 781856,
+          "type": "Code"
+        },
+        "DiaryJoypadFilter_noref": {
+          "start": 782712,
+          "end": 782754,
+          "type": "Code"
+        },
+        "DiaryResetCounter_noref": {
+          "start": 782754,
+          "end": 782758,
+          "type": "Code"
+        },
+        "DiaryIncCounter_noref": {
+          "start": 782758,
+          "end": 782762,
+          "type": "Code"
+        },
+        "DiaryDigitDisplay_noref": {
+          "start": 782762,
+          "end": 782811,
+          "type": "Code"
+        },
+        "FormatBcdNumber": {
+          "start": 782811,
+          "end": 782923,
+          "type": "Code"
+        },
+        "DiaryUnused24B_noref": {
+          "start": 782923,
+          "end": 782937,
+          "type": "Code"
+        },
+        "DiaryReadJoy2_noref": {
+          "start": 782937,
+          "end": 782944,
+          "type": "Code"
+        },
+        "DiaryNullHandler_noref": {
+          "start": 782944,
+          "end": 782945,
+          "type": "Code"
+        },
+        "DiaryAwaitButtonRelease_noref": {
+          "start": 782945,
+          "end": 783014,
+          "type": "Code"
+        },
+        "DiaryMenuVBlankHandler": {
+          "start": 783014,
+          "end": 783348,
+          "type": "Code"
+        },
+        "diary_erase_stat_line_table": {
+          "start": 784045,
+          "end": 784051,
+          "type": "&DialogString"
+        },
+        "dialogstring_0BF3F4": {
+          "start": 783348,
+          "end": 783931,
+          "order": 784046,
+          "type": "DialogString"
+        },
+        "diary_button_legend_table": {
+          "start": 783931,
+          "end": 783975,
+          "order": 784047,
+          "type": "&DialogString"
+        },
+        "diary_sound_value_table": {
+          "start": 783975,
+          "end": 783993,
+          "order": 784048,
+          "type": "&DialogString"
+        },
+        "dialogstring_0BF679": {
+          "start": 783993,
+          "end": 784036,
+          "order": 784049,
+          "type": "DialogString"
+        },
+        "dialogstring_0BF6A4": {
+          "start": 784036,
+          "end": 784045,
+          "order": 784050,
+          "type": "DialogString"
+        },
+        "dialogstring_0BF6B3": {
+          "start": 784051,
+          "end": 784089,
+          "order": 784051,
+          "type": "DialogString"
+        },
+        "diary_erase_slot_name_table": {
+          "start": 784089,
+          "end": 784134,
+          "order": 784052,
+          "type": "&DialogString"
+        }
+      }
+    },
+    "inventory_menu": {
+      "start": 189334,
+      "end": 191746,
+      "type": "actor-def",
+      "scene": "inventory",
+      "movable": false
+    }
+  },
+  "actors": {
+    "hit_switch": {
+      "start": 51707,
+      "end": 51778,
+      "type": "actor-def",
+      "movable": true
+    },
+    "hidden_red_jewel": {
+      "start": 50799,
+      "end": 50916,
+      "type": "actor-def",
+      "movable": true
+    },
+    "boss_clear_reward_handler": {
+      "start": 49851,
+      "end": 50071,
+      "type": "actor-def",
+      "movable": true
+    },
+    "player_transition_handlers": {
+      "start": 50200,
+      "end": 50675,
+      "type": "Code",
+      "movable": true
+    },
+    "scene_flag_init": {
+      "start": 50791,
+      "end": 50799,
+      "type": "actor-def",
+      "movable": true
+    },
+    "overworld_exit": {
+      "start": 51778,
+      "end": 52569,
+      "type": "actor-def",
+      "movable": true
+    },
+    "hit_stagger_controller": {
+      "start": 55415,
+      "end": 55928,
+      "type": "Code",
+      "movable": true
+    },
+    "town_door": {
+      "start": 50675,
+      "end": 50733,
+      "type": "actor-def",
+      "movable": true
+    },
+    "large_ramps": {
+      "start": 51555,
+      "end": 51598,
+      "type": "actor-def",
+      "movable": false
+    },
+    "ramps": {
+      "movable": false,
+      "parts": {
+        "ramp_east": {
+          "start": 53968,
+          "end": 54666,
+          "type": "actor-def"
+        },
+        "RampArcDriver": {
+          "start": 54720,
+          "end": 54831,
+          "type": "Code"
+        }
+      }
+    },
+    "field_reveal_object": {
+      "start": 55928,
+      "end": 56202,
+      "type": "Code",
+      "movable": true
+    },
+    "reward_actors": {
+      "start": 57389,
+      "end": 57685,
+      "type": "Code",
+      "movable": true
+    },
+    "interaction_handlers": {
+      "start": 57685,
+      "end": 58587,
+      "type": "Code",
+      "movable": true
+    },
+    "smooth_follow_child": {
+      "start": 58587,
+      "end": 58965,
+      "type": "Code",
+      "movable": false
+    },
+    "layer1_scroll_actors": {
+      "movable": true,
+      "parts": {
+        "Layer1DriftUnbounded": {
+          "start": 59607,
+          "end": 59725,
+          "type": "actor-def"
+        },
+        "Layer1ParallaxRatio": {
+          "start": 59787,
+          "end": 59884,
+          "type": "Code"
+        },
+        "Layer1DriftWrapped": {
+          "start": 59884,
+          "end": 60054,
+          "type": "actor-def"
+        }
+      }
+    },
+    "camera_scroll_controller": {
+      "start": 60141,
+      "end": 60315,
+      "type": "actor-def",
+      "movable": true
+    },
+    "shadow_shimmer": {
+      "start": 176654,
+      "end": 176798,
+      "type": "Code",
+      "scene": "player",
+      "movable": true
+    },
+    "player_move_controller": {
+      "start": 176798,
+      "end": 177195,
+      "type": "Code",
+      "scene": "player",
+      "movable": true
+    },
+    "slope_ramp_physics": {
+      "start": 177195,
+      "end": 178099,
+      "type": "Code",
+      "scene": "player",
+      "movable": false
+    },
+    "attack_ability_system": {
+      "start": 178099,
+      "end": 181132,
+      "type": "Code",
+      "scene": "player",
+      "movable": false
+    },
+    "player_character": {
+      "start": 181132,
+      "end": 184272,
+      "type": "actor-def",
+      "scene": "player",
+      "movable": false
+    },
+    "camera_delta_oscillator": {
+      "start": 570743,
+      "end": 570770,
+      "type": "actor-def",
+      "movable": true
+    },
+    "jeweler_gem": {
+      "start": 577184,
+      "end": 579227,
+      "type": "actor-def",
+      "movable": true
+    },
+    "dark_space": {
+      "start": 579227,
+      "end": 579496,
+      "type": "actor-def",
+      "movable": true
+    },
+    "idle_sprite_display": {
+      "start": 589055,
+      "end": 589078,
+      "type": "actor-def",
+      "movable": true
+    },
+    "unused_particle_rain_spawner": {
+      "start": 774827,
+      "end": 774918,
+      "type": "actor-def",
+      "movable": true
+    },
+    "dialog_string_scanner": {
+      "start": 778693,
+      "end": 778807,
+      "type": "actor-def",
+      "movable": true
+    },
+    "debug_man": {
+      "start": 781856,
+      "end": 782712,
+      "type": "actor-def",
+      "movable": true
+    },
+    "debug_stat_setter": {
+      "start": 784983,
+      "end": 785012,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "thinkers": {
+    "ambient_palette_cycler": {
+      "start": 46368,
+      "end": 46376,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "flag_gated_palette_warm": {
+      "start": 46528,
+      "end": 46559,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "flag_gated_palette_cool": {
+      "start": 46559,
+      "end": 46590,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "palette_parent_child": {
+      "start": 46590,
+      "end": 46641,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_coldata_warm_flash": {
+      "start": 46686,
+      "end": 46705,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "gold_ship_wreck_palette": {
+      "start": 46705,
+      "end": 46802,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_coldata_r11g4b2": {
+      "start": 46821,
+      "end": 46845,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_palette_flash_18": {
+      "start": 47052,
+      "end": 47062,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_palette_flash_19": {
+      "start": 47062,
+      "end": 47072,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_backdrop_fade_in_1B": {
+      "start": 47072,
+      "end": 47082,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_backdrop_fade_out_1C": {
+      "start": 47082,
+      "end": 47092,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_backdrop_fade_out_fast_40": {
+      "start": 47092,
+      "end": 47102,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "oneshot_palette15_grey_fade_in_1F": {
+      "start": 47102,
+      "end": 47112,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "scanline_band_hdma_thinker": {
+      "start": 47243,
+      "end": 48014,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "sine_hdma_slow_wave": {
+      "start": 48664,
+      "end": 48697,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "global_ambient_dispatcher": {
+      "start": 49033,
+      "end": 49578,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "mode7_perspective": {
+      "start": 239936,
+      "end": 240520,
+      "type": "thinker-def"
+    },
+    "hdma_circle_window_thinker": {
+      "start": 391958,
+      "end": 392914,
+      "type": "thinker-def",
+      "movable": true
+    }
+  },
+  "unused": {
+    "SceneTransPaletteThinker_unused": {
+      "start": 46376,
+      "end": 46515,
+      "type": "Code",
+      "movable": true
+    },
+    "palette_buffer_clear_unused": {
+      "start": 46845,
+      "end": 46878,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "babel_palette_65_unused": {
+      "start": 46977,
+      "end": 46991,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "palette_loop_flash_unused": {
+      "start": 47112,
+      "end": 47128,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "dma_setup_variant_unused": {
+      "start": 48279,
+      "end": 48307,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "empty_stub_unused": {
+      "start": 48586,
+      "end": 48589,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "native_village_dup_unused": {
+      "start": 48810,
+      "end": 48849,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "gen_hdma_sine_oneshot_unused": {
+      "start": 48978,
+      "end": 49016,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "speed_zone_ns_fast_unused": {
+      "start": 49745,
+      "end": 49798,
+      "type": "actor-def",
+      "movable": true
+    },
+    "DamageNumberShort_unused": {
+      "start": 56441,
+      "end": 56500,
+      "type": "Code",
+      "movable": true
+    },
+    "InitSmoothFollowChase_unused": {
+      "start": 58965,
+      "end": 59011,
+      "type": "Code",
+      "movable": true
+    },
+    "CopyRefActorPos_unused": {
+      "start": 62504,
+      "end": 62514,
+      "type": "Code",
+      "movable": true
+    },
+    "mode7_perspective_unused": {
+      "start": 240520,
+      "end": 241015,
+      "type": "Code",
+      "movable": true
+    },
+    "sc01_unused_null_npc": {
+      "start": 297454,
+      "end": 297458,
+      "type": "actor-def",
+      "movable": true
+    },
+    "hint_npc": {
+      "movable": true,
+      "parts": {
+        "hint_npc1": {
+          "start": 630999,
+          "end": 631013,
+          "type": "actor-def"
+        },
+        "hint_npc2": {
+          "start": 631013,
+          "end": 631107,
+          "type": "actor-def"
+        },
+        "code_09A143": {
+          "start": 631107,
+          "end": 631775,
+          "type": "Code"
+        }
+      }
+    },
+    "dark_rewards": {
+      "movable": true,
+      "parts": {
+        "dark_rewards1": {
+          "start": 631775,
+          "end": 631789,
+          "type": "actor-def"
+        },
+        "dark_rewards2": {
+          "start": 631789,
+          "end": 633109,
+          "type": "actor-def"
+        }
+      }
+    },
+    "unused_mode7_boss": {
+      "movable": true,
+      "parts": {
+        "actor_09AA6E": {
+          "start": 633454,
+          "end": 635484,
+          "type": "actor-def"
+        },
+        "byte_09B25C": {
+          "start": 635484,
+          "end": 635492,
+          "type": "Byte"
+        },
+        "byte_09B264": {
+          "start": 635492,
+          "end": 635500,
+          "type": "Byte"
+        },
+        "byte_09B26C": {
+          "start": 635500,
+          "end": 636282,
+          "type": "Byte"
+        },
+        "byte_09B57A": {
+          "start": 636282,
+          "end": 637568,
+          "type": "Byte"
+        }
+      }
+    },
+    "unused_debug_mode": {
+      "start": 637568,
+      "end": 637667,
+      "type": "actor-def",
+      "movable": true
+    },
+    "unused_debug_input_test": {
+      "start": 637667,
+      "end": 637719,
+      "type": "actor-def",
+      "movable": true
+    },
+    "unused_kara_dialog": {
+      "start": 637879,
+      "end": 638004,
+      "type": "actor-def",
+      "movable": true
+    },
+    "unused_window_config": {
+      "start": 711480,
+      "end": 711493,
+      "type": "actor-def",
+      "movable": true
+    },
+    "unused_proximity_check_noref": {
+      "start": 716438,
+      "end": 716447,
+      "type": "Code"
+    },
+    "unused_follow_chain": {
+      "start": 711493,
+      "end": 711531,
+      "type": "Code",
+      "movable": true
+    },
+    "unused_random_position_noref": {
+      "start": 720218,
+      "end": 720233,
+      "type": "Code"
+    },
+    "unused_null_actor": {
+      "start": 849439,
+      "end": 849443,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "edward_castle": {
+    "edward_castle_alarm_palette": {
+      "start": 46641,
+      "end": 46686,
+      "type": "thinker-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_torch1": {
+      "start": 311184,
+      "end": 311226,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_torch2": {
+      "start": 311226,
+      "end": 311268,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_left_guard": {
+      "start": 311268,
+      "end": 311730,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_right_guard": {
+      "start": 311730,
+      "end": 312062,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_stair_guard": {
+      "start": 312062,
+      "end": 312264,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_edward": {
+      "start": 312264,
+      "end": 312682,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_null_actor": {
+      "start": 312682,
+      "end": 312686,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_edwina": {
+      "start": 312686,
+      "end": 312776,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_door_guard": {
+      "start": 312776,
+      "end": 312858,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_throne_guards": {
+      "start": 312858,
+      "end": 313262,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_bed_maid": {
+      "start": 313262,
+      "end": 313340,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_stair_maid": {
+      "start": 313340,
+      "end": 313520,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_shy_guard": {
+      "start": 313520,
+      "end": 313574,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_caring_maid": {
+      "start": 313574,
+      "end": 313671,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_kara_guard": {
+      "start": 313671,
+      "end": 314202,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_kara": {
+      "start": 314202,
+      "end": 315603,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_barrel_roast": {
+      "start": 315603,
+      "end": 315805,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0A_prison_guard": {
+      "start": 315805,
+      "end": 315906,
+      "type": "actor-def",
+      "scene": "edward_castle",
+      "movable": true
+    },
+    "ec0B_cell": {
+      "start": 315906,
+      "end": 318226,
+      "type": "actor-def",
+      "scene": "castle_prison",
+      "movable": true
+    },
+    "ec0B_door": {
+      "start": 318226,
+      "end": 318282,
+      "type": "actor-def",
+      "scene": "castle_prison",
+      "movable": true
+    },
+    "ec0B_moss": {
+      "start": 318282,
+      "end": 318425,
+      "type": "actor-def",
+      "scene": "castle_prison",
+      "movable": true
+    },
+    "ec0B_ball": {
+      "start": 318425,
+      "end": 318489,
+      "type": "actor-def",
+      "scene": "castle_prison",
+      "movable": true
+    },
+    "ec0B_guard": {
+      "start": 318489,
+      "end": 318610,
+      "type": "actor-def",
+      "scene": "castle_prison",
+      "movable": true
+    },
+    "ec0C_force_hint": {
+      "start": 318610,
+      "end": 318717,
+      "type": "actor-def",
+      "scene": "aqueduct_entrance",
+      "movable": true
+    },
+    "ec10_dp_hint_spirit": {
+      "start": 318717,
+      "end": 318902,
+      "type": "actor-def",
+      "scene": "aqueduct_treasure",
+      "movable": true
+    },
+    "ec0E_lily": {
+      "start": 633109,
+      "end": 633408,
+      "type": "actor-def",
+      "scene": "aqueduct_lockway",
+      "movable": true
+    },
+    "ec11_aqueduct_gate_sprite": {
+      "start": 633408,
+      "end": 633454,
+      "type": "actor-def",
+      "scene": "aqueduct_doorway",
+      "movable": true
+    },
+    "ec11_flower": {
+      "start": 638004,
+      "end": 638091,
+      "type": "actor-def",
+      "scene": "aqueduct_doorway",
+      "movable": true
+    },
+    "ec11_aqueduct_blocker": {
+      "start": 638091,
+      "end": 638161,
+      "type": "actor-def",
+      "scene": "aqueduct_doorway",
+      "movable": true
+    },
+    "ec11_button_voice": {
+      "start": 638161,
+      "end": 638389,
+      "type": "actor-def",
+      "scene": "aqueduct_doorway",
+      "movable": false
+    },
+    "ec11_countdown": {
+      "start": 638389,
+      "end": 638735,
+      "type": "actor-def",
+      "scene": "aqueduct_doorway",
+      "movable": false
+    },
+    "ec12_aqueduct_enemy": {
+      "start": 638735,
+      "end": 638827,
+      "type": "actor-def",
+      "scene": "aqueduct_back",
+      "movable": true
+    },
+    "ec12_aqueduct_dark_space": {
+      "start": 638827,
+      "end": 638864,
+      "type": "actor-def",
+      "scene": "aqueduct_back",
+      "movable": true
+    },
+    "ec13_lily": {
+      "start": 638864,
+      "end": 639599,
+      "type": "actor-def",
+      "scene": "aqueduct_exit",
+      "movable": true
+    },
+    "ec_proximity_door_toggle": {
+      "start": 639696,
+      "end": 639803,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec0D_canal_worm": {
+      "start": 688128,
+      "end": 688748,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec0C_ribber": {
+      "start": 688748,
+      "end": 689270,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec12_skull_chaser": {
+      "start": 689270,
+      "end": 689655,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec0F_king_bat": {
+      "start": 689655,
+      "end": 690005,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec0C_bat": {
+      "start": 690005,
+      "end": 690115,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ec0F_spear": {
+      "start": 690115,
+      "end": 690229,
+      "type": "actor-def",
+      "scene": "aqueduct_hall",
+      "movable": true
+    },
+    "ec0E_statue": {
+      "start": 690229,
+      "end": 690326,
+      "type": "actor-def",
+      "scene": "aqueduct_lockway",
+      "movable": true
+    },
+    "ec0E_switch": {
+      "start": 690481,
+      "end": 690545,
+      "type": "actor-def",
+      "scene": "aqueduct_lockway",
+      "movable": true
+    },
+    "ec0F_rusty_switch": {
+      "start": 690545,
+      "end": 690654,
+      "type": "actor-def",
+      "scene": "aqueduct_hall",
+      "movable": true
+    },
+    "ec0E_barrier": {
+      "start": 690654,
+      "end": 690862,
+      "type": "actor-def",
+      "scene": "aqueduct_lockway",
+      "movable": true
+    },
+    "ec0E_spiney": {
+      "start": 690862,
+      "end": 690971,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "gold_ship": {
+    "dream_palette_loop": {
+      "start": 46802,
+      "end": 46821,
+      "type": "thinker-def",
+      "scene": "dream",
+      "movable": true
+    },
+    "dream_zoom_controller": {
+      "start": 49578,
+      "end": 49631,
+      "type": "actor-def",
+      "scene": "dream",
+      "movable": true
+    },
+    "gs_gold_ship_intro_text": {
+      "start": 360448,
+      "end": 360487,
+      "type": "DialogString",
+      "movable": true
+    },
+    "gs2B_wreck_wave_motion": {
+      "scene": "ship_wreck",
+      "movable": true,
+      "parts": {
+        "gs2B_wreck_wave_motion": {
+          "start": 360487,
+          "end": 360624,
+          "type": "actor-def"
+        },
+        "unk18_0580B0": {
+          "start": 360624,
+          "end": 360762,
+          "type": "camera-keyframe"
+        },
+        "code_05F859": {
+          "start": 391257,
+          "end": 391360,
+          "type": "Code"
+        }
+      }
+    },
+    "gs2C_rain_spawner": {
+      "start": 360762,
+      "end": 360815,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_rain_particle": {
+      "start": 360815,
+      "end": 360825,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_descent": {
+      "start": 360825,
+      "end": 361039,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crew1": {
+      "start": 361039,
+      "end": 361092,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crew2": {
+      "start": 361092,
+      "end": 361221,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crew3": {
+      "start": 361221,
+      "end": 361347,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crew4": {
+      "start": 361347,
+      "end": 361414,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crew5": {
+      "start": 361414,
+      "end": 361508,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2C_crow_crew": {
+      "start": 361508,
+      "end": 361880,
+      "type": "actor-def",
+      "scene": "ship_gold",
+      "movable": true
+    },
+    "gs2E_sleep": {
+      "start": 362028,
+      "end": 362380,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2E_crew0": {
+      "start": 362380,
+      "end": 362541,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2E_crew1": {
+      "start": 362541,
+      "end": 362725,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2E_crew2": {
+      "start": 362725,
+      "end": 362954,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2E_crew3": {
+      "start": 362954,
+      "end": 363007,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2E_queen": {
+      "start": 363007,
+      "end": 363291,
+      "type": "actor-def",
+      "scene": "ship_gold_interior",
+      "movable": true
+    },
+    "gs2D_mummy": {
+      "start": 363291,
+      "end": 363443,
+      "type": "actor-def",
+      "scene": "ship_wreck_interior",
+      "movable": true
+    },
+    "gs2D_kara": {
+      "start": 363523,
+      "end": 363682,
+      "type": "actor-def",
+      "scene": "ship_wreck_interior",
+      "movable": true
+    },
+    "gs2D_lily": {
+      "start": 363682,
+      "end": 364480,
+      "type": "actor-def",
+      "scene": "ship_wreck_interior",
+      "movable": true
+    },
+    "gs2D_lance": {
+      "start": 364480,
+      "end": 364953,
+      "type": "actor-def",
+      "scene": "ship_wreck_interior",
+      "movable": true
+    },
+    "gs2B_bones": {
+      "start": 363443,
+      "end": 363523,
+      "type": "actor-def",
+      "scene": "ship_wreck",
+      "movable": true
+    },
+    "gs2B_seth": {
+      "start": 366142,
+      "end": 366330,
+      "type": "actor-def",
+      "scene": "ship_wreck",
+      "movable": true
+    },
+    "gs2B_erik": {
+      "scene": "ship_wreck",
+      "movable": true,
+      "parts": {
+        "gs2B_erik": {
+          "start": 364953,
+          "end": 365652,
+          "type": "actor-def"
+        },
+        "code_058598": {
+          "start": 361880,
+          "end": 361990,
+          "order": 364957,
+          "type": "Code"
+        },
+        "unk18_058606": {
+          "start": 361990,
+          "end": 362028,
+          "order": 364958,
+          "type": "camera-keyframe"
+        }
+      }
+    },
+    "gs2A_shira": {
+      "start": 365652,
+      "end": 366142,
+      "type": "actor-def",
+      "scene": "dream",
+      "movable": false
+    },
+    "dc2F_adrift_fx": {
+      "start": 366330,
+      "end": 366351,
+      "type": "actor-def",
+      "scene": "adrift",
+      "movable": true
+    },
+    "dc2F_adrift": {
+      "start": 366351,
+      "end": 371308,
+      "type": "actor-def",
+      "scene": "adrift",
+      "movable": false
+    }
+  },
+  "seaside_palace": {
+    "palace_fountain_palette": {
+      "start": 46878,
+      "end": 46932,
+      "type": "thinker-def",
+      "scene": "palace_fountain",
+      "movable": true
+    },
+    "palace_scroll_brightness": {
+      "start": 47005,
+      "end": 47038,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "palace_coffin_hdma_table": {
+      "start": 48697,
+      "end": 48771,
+      "type": "thinker-def",
+      "scene": "palace_coffins",
+      "movable": true
+    },
+    "sine_hdma_dual_channel": {
+      "start": 48771,
+      "end": 48810,
+      "type": "thinker-def",
+      "scene": "palace_coffins",
+      "movable": true
+    },
+    "sp5A_monologue": {
+      "start": 427158,
+      "end": 427550,
+      "type": "actor-def",
+      "scene": "palace_main",
+      "movable": true
+    },
+    "sp5B_kara": {
+      "start": 427550,
+      "end": 427653,
+      "type": "actor-def",
+      "scene": "palace_rooms",
+      "movable": true
+    },
+    "sp5B_lily": {
+      "start": 427653,
+      "end": 428150,
+      "type": "actor-def",
+      "scene": "palace_rooms",
+      "movable": true
+    },
+    "sp5B_erik": {
+      "start": 428150,
+      "end": 428272,
+      "type": "actor-def",
+      "scene": "palace_rooms",
+      "movable": true
+    },
+    "sp5B_lance": {
+      "start": 428272,
+      "end": 428364,
+      "type": "actor-def",
+      "scene": "palace_rooms",
+      "movable": true
+    },
+    "sp5B_neil": {
+      "start": 428364,
+      "end": 428451,
+      "type": "actor-def",
+      "scene": "palace_rooms",
+      "movable": true
+    },
+    "sp5A_phantom_ribber": {
+      "start": 428451,
+      "end": 428633,
+      "type": "actor-def",
+      "scene": "palace_main",
+      "movable": true
+    },
+    "sp5A_villagers": {
+      "start": 428633,
+      "end": 430059,
+      "type": "actor-def",
+      "scene": "palace_main",
+      "movable": true
+    },
+    "sp5C_key_coffin": {
+      "start": 430059,
+      "end": 430508,
+      "type": "actor-def",
+      "scene": "palace_coffins",
+      "movable": true
+    },
+    "sp5C_stone_coffin": {
+      "start": 430508,
+      "end": 431096,
+      "type": "actor-def",
+      "scene": "palace_coffins",
+      "movable": true
+    },
+    "sp5D_fountain": {
+      "start": 431096,
+      "end": 431413,
+      "type": "actor-def",
+      "scene": "palace_fountain",
+      "movable": true
+    },
+    "sp5A_voice": {
+      "start": 431413,
+      "end": 431926,
+      "type": "actor-def",
+      "scene": "palace_main",
+      "movable": true
+    },
+    "sp5E_passageway": {
+      "start": 431926,
+      "end": 432038,
+      "type": "actor-def",
+      "scene": "palace_passageway",
+      "movable": true
+    },
+    "sp5C_slipper": {
+      "start": 713820,
+      "end": 714444,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sp5C_skuddle": {
+      "start": 714444,
+      "end": 715075,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "watermia": {
+    "watermia_festival_palette": {
+      "start": 46932,
+      "end": 46977,
+      "type": "thinker-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_intro": {
+      "start": 491520,
+      "end": 491966,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_lance_camera_pan": {
+      "start": 491966,
+      "end": 492162,
+      "type": "actor-def",
+      "movable": true
+    },
+    "wa78_centipede_man": {
+      "start": 492162,
+      "end": 492525,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_moving_woman": {
+      "start": 492525,
+      "end": 492699,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_water_kid": {
+      "start": 492699,
+      "end": 492801,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_men": {
+      "start": 492801,
+      "end": 493922,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_women": {
+      "start": 493922,
+      "end": 494527,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_children": {
+      "start": 494527,
+      "end": 494961,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa7D_glass_opponent": {
+      "start": 494961,
+      "end": 495559,
+      "type": "actor-def",
+      "scene": "glass_players_house",
+      "movable": true
+    },
+    "wa78_glass_game": {
+      "start": 495559,
+      "end": 498387,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_kruk": {
+      "start": 498387,
+      "end": 498438,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_prize_kruk": {
+      "start": 498438,
+      "end": 498535,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_flower": {
+      "start": 498535,
+      "end": 498556,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_lily_pad": {
+      "start": 498556,
+      "end": 498568,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_full_pad": {
+      "start": 498568,
+      "end": 498677,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_diary": {
+      "start": 498677,
+      "end": 499234,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa78_moving_pad": {
+      "scene": "watermia",
+      "movable": true,
+      "parts": {
+        "wa78_moving_pad": {
+          "start": 499614,
+          "end": 499852,
+          "type": "actor-def"
+        },
+        "actor_079E22": {
+          "start": 499234,
+          "end": 499614,
+          "order": 499618,
+          "type": "Code"
+        }
+      }
+    },
+    "wa78_crazy_man": {
+      "start": 499852,
+      "end": 499952,
+      "type": "actor-def",
+      "scene": "watermia",
+      "movable": true
+    },
+    "wa7B_competitor_left": {
+      "start": 499952,
+      "end": 500038,
+      "type": "actor-def",
+      "scene": "gambling_house",
+      "movable": true
+    },
+    "wa7B_competitor_right": {
+      "start": 500038,
+      "end": 500124,
+      "type": "actor-def",
+      "scene": "gambling_house",
+      "movable": true
+    },
+    "wa79_neil": {
+      "start": 500124,
+      "end": 500776,
+      "type": "actor-def",
+      "scene": "lukes_house",
+      "movable": true
+    },
+    "wa79_erik": {
+      "start": 500776,
+      "end": 501047,
+      "type": "actor-def",
+      "scene": "lukes_house",
+      "movable": true
+    },
+    "wa79_kara": {
+      "start": 501047,
+      "end": 501869,
+      "type": "actor-def",
+      "scene": "lukes_house",
+      "movable": true
+    },
+    "wa79_lily": {
+      "start": 501869,
+      "end": 502517,
+      "type": "actor-def",
+      "scene": "lukes_house",
+      "movable": true
+    },
+    "wa7A_lance": {
+      "start": 502517,
+      "end": 502908,
+      "type": "actor-def",
+      "scene": "lances_fathers_house",
+      "movable": true
+    },
+    "wa79_lance": {
+      "start": 502908,
+      "end": 503754,
+      "type": "actor-def",
+      "scene": "lukes_house",
+      "movable": true
+    },
+    "wa7F_lance": {
+      "start": 503754,
+      "end": 504269,
+      "type": "actor-def",
+      "scene": "lance_lily_exchange",
+      "movable": true
+    },
+    "wa7F_lily": {
+      "scene": "lance_lily_exchange",
+      "movable": true,
+      "parts": {
+        "wa7F_lily": {
+          "start": 504280,
+          "end": 504730,
+          "type": "actor-def"
+        },
+        "code_07B1CD": {
+          "start": 504269,
+          "end": 504280,
+          "order": 504284,
+          "type": "Code"
+        }
+      }
+    },
+    "wa7A_lances_father": {
+      "start": 504730,
+      "end": 505019,
+      "type": "actor-def",
+      "scene": "lances_fathers_house",
+      "movable": true
+    },
+    "fireplace_journal": {
+      "start": 505019,
+      "end": 505135,
+      "type": "actor-def",
+      "scene": "lances_fathers_house",
+      "movable": true
+    }
+  },
+  "babel_tower": {
+    "babel_elevator_color_add": {
+      "start": 46991,
+      "end": 47005,
+      "type": "thinker-def",
+      "scene": "babel_light_elevator",
+      "movable": true
+    },
+    "comet_lair_hdma_a": {
+      "start": 48373,
+      "end": 48417,
+      "type": "thinker-def",
+      "scene": "comet_lair",
+      "movable": true
+    },
+    "comet_lair_hdma_b": {
+      "start": 48417,
+      "end": 48450,
+      "type": "thinker-def",
+      "scene": "comet_lair",
+      "movable": true
+    },
+    "comet_lair_hdma_c_timed": {
+      "start": 48450,
+      "end": 48534,
+      "type": "thinker-def",
+      "scene": "comet_lair",
+      "movable": true
+    },
+    "sine_hdma_ending_wave": {
+      "start": 48921,
+      "end": 48978,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "dark_castoth_layer_config": {
+      "start": 49016,
+      "end": 49033,
+      "type": "thinker-def",
+      "scene": "dark_castoth_lair",
+      "movable": true
+    },
+    "btE3_dao_travel_spirit": {
+      "start": 622592,
+      "end": 622787,
+      "type": "actor-def",
+      "scene": "babel_upper_floors",
+      "movable": true
+    },
+    "btDC_plane_jumping": {
+      "start": 622918,
+      "end": 623893,
+      "type": "actor-def",
+      "scene": "babel_flight",
+      "movable": true
+    },
+    "btE3_kara": {
+      "scene": "babel_upper_floors",
+      "parts": {
+        "btE3_kara": {
+          "start": 623893,
+          "end": 624160,
+          "type": "actor-def"
+        }
+      }
+    },
+    "btDE_kara_missing": {
+      "start": 624160,
+      "end": 624408,
+      "type": "actor-def",
+      "scene": "babel_entrance"
+    },
+    "btE0_crystal_gate_a": {
+      "start": 624408,
+      "end": 624456,
+      "type": "actor-def",
+      "scene": "babel_middle_floors",
+      "movable": true
+    },
+    "btE0_crystal_gate_b": {
+      "start": 624456,
+      "end": 624504,
+      "type": "actor-def",
+      "scene": "babel_middle_floors",
+      "movable": true
+    },
+    "btE0_crystal_gate_c": {
+      "start": 624504,
+      "end": 624552,
+      "type": "actor-def",
+      "scene": "babel_middle_floors",
+      "movable": true
+    },
+    "btE0_crystal_gate_d": {
+      "start": 624552,
+      "end": 624600,
+      "type": "actor-def",
+      "scene": "babel_middle_floors",
+      "movable": true
+    },
+    "btE3_crystal_gate": {
+      "start": 624600,
+      "end": 624648,
+      "type": "actor-def",
+      "scene": "babel_upper_floors",
+      "movable": true
+    },
+    "btDE_olman": {
+      "start": 624648,
+      "end": 625944,
+      "type": "actor-def",
+      "scene": "babel_entrance",
+      "movable": true
+    },
+    "btE4_kara": {
+      "start": 625944,
+      "end": 626578,
+      "type": "actor-def",
+      "scene": "babel_rooftop",
+      "movable": true
+    },
+    "btE4_olman": {
+      "start": 626578,
+      "end": 628102,
+      "type": "actor-def",
+      "scene": "babel_rooftop",
+      "movable": true
+    },
+    "btE1_light_elevator": {
+      "start": 628102,
+      "end": 628276,
+      "type": "actor-def",
+      "scene": "babel_light_elevator",
+      "movable": true
+    },
+    "btE1_comet_soon": {
+      "start": 628276,
+      "end": 628684,
+      "type": "actor-def",
+      "scene": "babel_light_elevator",
+      "movable": true
+    },
+    "btE2_brought_back": {
+      "start": 628684,
+      "end": 628915,
+      "type": "actor-def",
+      "scene": "babel_exterior",
+      "movable": true
+    },
+    "btDE_monologue": {
+      "start": 628915,
+      "end": 629106,
+      "type": "actor-def",
+      "scene": "babel_entrance",
+      "movable": true
+    },
+    "btDF_crystal_ring": {
+      "start": 629106,
+      "end": 629532,
+      "type": "actor-def",
+      "scene": "babel_lower_floors",
+      "movable": true
+    },
+    "bt_static_sprite": {
+      "start": 629532,
+      "end": 629550,
+      "type": "Code",
+      "movable": true
+    },
+    "btDF_spirits": {
+      "start": 629550,
+      "end": 630412,
+      "type": "actor-def",
+      "scene": "babel_lower_floors",
+      "movable": true
+    },
+    "btDF_kara": {
+      "start": 630412,
+      "end": 630928,
+      "type": "actor-def",
+      "scene": "babel_lower_floors",
+      "movable": true
+    },
+    "sE7_space_bg_scroll": {
+      "start": 846683,
+      "end": 846708,
+      "type": "thinker-def",
+      "scene": "space_flight",
+      "movable": true
+    },
+    "sE8_comet_display_config": {
+      "start": 846708,
+      "end": 846949,
+      "type": "thinker-def",
+      "scene": "comet_lair",
+      "movable": false
+    },
+    "sE7_space_flight_controller": {
+      "scene": "space_flight",
+      "movable": true,
+      "parts": {
+        "sE7_space_flight_controller": {
+          "start": 847301,
+          "end": 847530,
+          "type": "actor-def"
+        },
+        "code_0CED4C": {
+          "start": 847180,
+          "end": 847301,
+          "order": 847305,
+          "type": "Code"
+        }
+      }
+    },
+    "sE8_dark_gaia": {
+      "scene": "comet_lair",
+      "movable": false,
+      "parts": {
+        "sE8_dark_gaia": {
+          "start": 847530,
+          "end": 849439,
+          "type": "actor-def"
+        },
+        "code_0CEC65": {
+          "start": 846949,
+          "end": 847180,
+          "order": 848458,
+          "type": "Code"
+        }
+      }
+    }
+  },
+  "dao": {
+    "dao_window_mask": {
+      "start": 47038,
+      "end": 47052,
+      "type": "thinker-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "dao_sine_hdma_slow": {
+      "start": 48849,
+      "end": 48882,
+      "type": "thinker-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC4_kara": {
+      "start": 566443,
+      "end": 566631,
+      "type": "actor-def",
+      "scene": "dao_hotel",
+      "movable": true
+    },
+    "daC4_erik": {
+      "start": 566631,
+      "end": 566702,
+      "type": "actor-def",
+      "scene": "dao_hotel",
+      "movable": true
+    },
+    "daC8_neil": {
+      "start": 566702,
+      "end": 567286,
+      "type": "actor-def",
+      "scene": "dao_dorm",
+      "movable": true
+    },
+    "daC3_man1": {
+      "start": 567286,
+      "end": 567391,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_sandy": {
+      "start": 567391,
+      "end": 567451,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_merchant": {
+      "start": 567451,
+      "end": 567547,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC9_businessman": {
+      "start": 567547,
+      "end": 567694,
+      "type": "actor-def",
+      "scene": "indecision_room",
+      "movable": true
+    },
+    "daC7_explorer1": {
+      "start": 567694,
+      "end": 567773,
+      "type": "actor-def",
+      "scene": "desert_explorers",
+      "movable": true
+    },
+    "daC7_explorer2": {
+      "start": 567773,
+      "end": 567963,
+      "type": "actor-def",
+      "scene": "desert_explorers",
+      "movable": true
+    },
+    "daC7_explorer3": {
+      "start": 567963,
+      "end": 568031,
+      "type": "actor-def",
+      "scene": "desert_explorers",
+      "movable": true
+    },
+    "daC3_moving_kruk": {
+      "start": 568031,
+      "end": 568099,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_freedom_man": {
+      "start": 568099,
+      "end": 568200,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_carpet_man": {
+      "start": 568200,
+      "end": 568311,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_kruk1": {
+      "start": 568311,
+      "end": 568355,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_kruk2": {
+      "start": 568355,
+      "end": 568399,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_prisoner": {
+      "start": 568399,
+      "end": 568517,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_jackal_girl": {
+      "start": 568517,
+      "end": 568719,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_training_man": {
+      "start": 568719,
+      "end": 568905,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC6_snake_panic": {
+      "start": 568905,
+      "end": 569682,
+      "type": "actor-def",
+      "scene": "panic_room",
+      "movable": true
+    },
+    "daC3_luggage_man": {
+      "start": 569682,
+      "end": 570093,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_slaver": {
+      "start": 570093,
+      "end": 570164,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC3_treasure_man": {
+      "start": 570164,
+      "end": 570274,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    },
+    "daC5_slaver": {
+      "start": 570274,
+      "end": 570468,
+      "type": "actor-def",
+      "scene": "sweatshop",
+      "movable": true
+    },
+    "daC5_weaver": {
+      "start": 570468,
+      "end": 570743,
+      "type": "actor-def",
+      "scene": "sweatshop",
+      "movable": true
+    },
+    "daC3_babel_travel_spirit": {
+      "start": 622787,
+      "end": 622918,
+      "type": "actor-def",
+      "scene": "dao",
+      "movable": true
+    }
+  },
+  "itory": {
+    "itory_village_fog": {
+      "start": 47128,
+      "end": 47167,
+      "type": "thinker-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it18_warning_man": {
+      "start": 318902,
+      "end": 319009,
+      "type": "actor-def",
+      "scene": "itory_couple_house",
+      "movable": true
+    },
+    "it15_running_man": {
+      "start": 319009,
+      "end": 319088,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it18_warning_woman": {
+      "start": 319088,
+      "end": 319155,
+      "type": "actor-def",
+      "scene": "itory_couple_house",
+      "movable": true
+    },
+    "it15_fable_man": {
+      "start": 319155,
+      "end": 319244,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it15_fable_woman": {
+      "start": 319244,
+      "end": 319365,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it16_song_woman": {
+      "start": 319365,
+      "end": 319522,
+      "type": "actor-def",
+      "scene": "itory_legend_house",
+      "movable": true
+    },
+    "it15_friendly_woman": {
+      "start": 319522,
+      "end": 319594,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it15_kara": {
+      "start": 319594,
+      "end": 319923,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it17_kara": {
+      "start": 319923,
+      "end": 320163,
+      "type": "actor-def",
+      "scene": "lilys_house",
+      "movable": true
+    },
+    "it15_lily": {
+      "start": 320163,
+      "end": 320929,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it17_lily": {
+      "start": 320929,
+      "end": 321833,
+      "type": "actor-def",
+      "scene": "lilys_house",
+      "movable": true
+    },
+    "it15_elder": {
+      "start": 321833,
+      "end": 323444,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it15_bill": {
+      "start": 323444,
+      "end": 323747,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it15_lola": {
+      "start": 323747,
+      "end": 324441,
+      "type": "actor-def",
+      "scene": "itory_village",
+      "movable": true
+    },
+    "it19_inca_statue_a": {
+      "start": 324441,
+      "end": 324557,
+      "type": "actor-def",
+      "scene": "itory_cave",
+      "movable": true
+    },
+    "it19_breakable_wall": {
+      "start": 324557,
+      "end": 324673,
+      "type": "actor-def",
+      "scene": "itory_cave",
+      "movable": true
+    },
+    "it1A_lily": {
+      "start": 324673,
+      "end": 325781,
+      "type": "actor-def",
+      "scene": "moon_tribe_camp",
+      "movable": true
+    },
+    "it1B_trial": {
+      "start": 325781,
+      "end": 326341,
+      "type": "actor-def",
+      "scene": "moon_tribe_cave",
+      "movable": true
+    },
+    "it1B_inca_statue_b": {
+      "start": 326341,
+      "end": 326463,
+      "type": "actor-def",
+      "scene": "moon_tribe_cave",
+      "movable": true
+    },
+    "it1A_moon_tribe": {
+      "start": 643317,
+      "end": 644685,
+      "type": "actor-def",
+      "scene": "moon_tribe_camp",
+      "movable": true
+    }
+  },
+  "angel_village": {
+    "angel_tunnel_window_dma": {
+      "start": 47227,
+      "end": 47243,
+      "type": "thinker-def",
+      "scene": "angel_tunnel_rooms",
+      "movable": true
+    },
+    "st68_campfire": {
+      "start": 436909,
+      "end": 436949,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_neil": {
+      "start": 436949,
+      "end": 437741,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_erik": {
+      "start": 437741,
+      "end": 437936,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_lance": {
+      "start": 437936,
+      "end": 438063,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_kara": {
+      "start": 438063,
+      "end": 439532,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_lily": {
+      "start": 439532,
+      "end": 440384,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_mushrooms": {
+      "start": 440384,
+      "end": 440631,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "st68_ambient_bubbles": {
+      "start": 440631,
+      "end": 440818,
+      "type": "actor-def",
+      "scene": "undersea_tunnel",
+      "movable": true
+    },
+    "av69_signs": {
+      "start": 440841,
+      "end": 440965,
+      "type": "actor-def",
+      "scene": "angel_entrance",
+      "movable": true
+    },
+    "av69_lance": {
+      "start": 440965,
+      "end": 441327,
+      "type": "actor-def",
+      "scene": "angel_entrance"
+    },
+    "av6A_lance": {
+      "scene": "angel_annex",
+      "parts": {
+        "av6A_lance": {
+          "start": 441327,
+          "end": 442362,
+          "type": "actor-def"
+        }
+      }
+    },
+    "av69_neil": {
+      "start": 442362,
+      "end": 442424,
+      "type": "actor-def",
+      "scene": "angel_entrance"
+    },
+    "av6A_neil": {
+      "scene": "angel_annex",
+      "parts": {
+        "av6A_neil": {
+          "start": 442424,
+          "end": 442802,
+          "type": "actor-def"
+        }
+      }
+    },
+    "av69_lily": {
+      "start": 442802,
+      "end": 443022,
+      "type": "actor-def",
+      "scene": "angel_entrance"
+    },
+    "av6A_lily": {
+      "scene": "angel_annex",
+      "parts": {
+        "av6A_lily": {
+          "start": 443022,
+          "end": 443208,
+          "type": "actor-def"
+        }
+      }
+    },
+    "av69_kara": {
+      "scene": "angel_entrance",
+      "parts": {
+        "av69_kara": {
+          "start": 443208,
+          "end": 443266,
+          "type": "actor-def"
+        },
+        "dialogstring_06C3B1": {
+          "start": 443313,
+          "end": 443415,
+          "type": "DialogString"
+        }
+      }
+    },
+    "av6A_kara": {
+      "scene": "angel_annex",
+      "parts": {
+        "av6A_kara": {
+          "start": 443266,
+          "end": 443313,
+          "type": "actor-def"
+        },
+        "dialogstring_06C417": {
+          "start": 443415,
+          "end": 443498,
+          "order": 443271,
+          "type": "DialogString"
+        }
+      }
+    },
+    "av69_erik": {
+      "start": 443498,
+      "end": 443577,
+      "type": "actor-def",
+      "scene": "angel_entrance"
+    },
+    "av6A_erik": {
+      "scene": "angel_annex",
+      "parts": {
+        "av6A_erik": {
+          "start": 443577,
+          "end": 444122,
+          "type": "actor-def"
+        }
+      }
+    },
+    "av6B_ocean_ache": {
+      "start": 444122,
+      "end": 444245,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av6B_villagers1": {
+      "start": 444245,
+      "end": 444944,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av6C_villagers4": {
+      "start": 444944,
+      "end": 445130,
+      "type": "actor-def",
+      "scene": "angel_rooms",
+      "movable": true
+    },
+    "av6B_villagers2": {
+      "start": 445130,
+      "end": 445359,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av6B_villagers3": {
+      "start": 445359,
+      "end": 445767,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av6C_villagers5": {
+      "start": 445767,
+      "end": 446082,
+      "type": "actor-def",
+      "scene": "angel_rooms",
+      "movable": true
+    },
+    "av74_ishtar": {
+      "start": 446082,
+      "end": 446541,
+      "type": "actor-def",
+      "scene": "angel_tunnel_rooms",
+      "movable": true
+    },
+    "av6C_only_sleeping": {
+      "start": 446541,
+      "end": 446635,
+      "type": "actor-def",
+      "scene": "angel_rooms",
+      "movable": true
+    },
+    "av6B_musician": {
+      "start": 446635,
+      "end": 446756,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av6C_harpist": {
+      "start": 446756,
+      "end": 446772,
+      "type": "actor-def",
+      "scene": "angel_rooms",
+      "movable": true
+    },
+    "av6C_portrait": {
+      "start": 446772,
+      "end": 446798,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av74_kara": {
+      "start": 446798,
+      "end": 447835,
+      "type": "actor-def",
+      "scene": "angel_tunnel_rooms",
+      "movable": true
+    },
+    "av6B_flame": {
+      "start": 447835,
+      "end": 447855,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av6D_flame_left": {
+      "start": 447855,
+      "end": 447870,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av6D_flame_right": {
+      "start": 447870,
+      "end": 447887,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av70_flame_center": {
+      "start": 447887,
+      "end": 447902,
+      "type": "actor-def",
+      "scene": "angel_tunnel_river",
+      "movable": true
+    },
+    "av70_hidden_passage": {
+      "start": 447902,
+      "end": 448047,
+      "type": "actor-def",
+      "scene": "angel_tunnel_river",
+      "movable": true
+    },
+    "av70_crawlspace": {
+      "start": 448047,
+      "end": 448141,
+      "type": "actor-def",
+      "scene": "angel_tunnel_river",
+      "movable": true
+    },
+    "av71_wind_effect": {
+      "start": 448141,
+      "end": 448244,
+      "type": "actor-def",
+      "scene": "angel_tunnel_wind",
+      "movable": true
+    },
+    "av73_waterfall_sound": {
+      "start": 448244,
+      "end": 448325,
+      "type": "actor-def",
+      "scene": "angel_tunnel_waterfall",
+      "movable": true
+    },
+    "av6B_door": {
+      "start": 448325,
+      "end": 448388,
+      "type": "actor-def",
+      "scene": "angel_village",
+      "movable": true
+    },
+    "av75_voice_doors": {
+      "start": 448388,
+      "end": 448700,
+      "type": "actor-def",
+      "scene": "angel_tunnel_test",
+      "movable": true
+    },
+    "av75_voice_rooms": {
+      "start": 448700,
+      "end": 449616,
+      "type": "actor-def",
+      "scene": "angel_tunnel_test",
+      "movable": true
+    },
+    "av75_apprentice": {
+      "start": 449616,
+      "end": 449752,
+      "type": "actor-def",
+      "scene": "angel_tunnel_test",
+      "movable": true
+    },
+    "av6D_dive_bat": {
+      "start": 716447,
+      "end": 716595,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av6D_steelbones": {
+      "start": 715345,
+      "end": 716438,
+      "type": "actor-def",
+      "movable": true
+    },
+    "av6E_draco": {
+      "movable": true,
+      "parts": {
+        "av6E_draco": {
+          "start": 716595,
+          "end": 716999,
+          "type": "actor-def"
+        },
+        "sub_0AFD26": {
+          "start": 720166,
+          "end": 720218,
+          "type": "Code"
+        }
+      }
+    },
+    "av70_ramskull": {
+      "start": 716999,
+      "end": 717136,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "ending": {
+    "ending_comet_sine_hdma": {
+      "start": 48307,
+      "end": 48351,
+      "type": "thinker-def",
+      "scene": "ending_comet",
+      "movable": true
+    },
+    "ending_comet_dma_setup": {
+      "start": 48351,
+      "end": 48373,
+      "type": "thinker-def",
+      "scene": "ending_comet",
+      "movable": true
+    },
+    "sF7_credits": {
+      "scene": "ending_credits",
+      "movable": false,
+      "parts": {
+        "sF7_credits": {
+          "start": 644685,
+          "end": 645991,
+          "type": "actor-def"
+        },
+        "code_09E62F": {
+          "start": 648751,
+          "end": 648779,
+          "type": "Code"
+        },
+        "code_09E919": {
+          "start": 649497,
+          "end": 650356,
+          "type": "Code"
+        },
+        "table_09EC74": {
+          "start": 650356,
+          "end": 650431,
+          "type": "&Code"
+        },
+        "dialogstring_09ECBF": {
+          "start": 650431,
+          "end": 652080,
+          "type": "DialogString!"
+        },
+        "code_09F4AA": {
+          "start": 652458,
+          "end": 652560,
+          "type": "Code"
+        },
+        "func_09F69F": {
+          "start": 652959,
+          "end": 652966,
+          "type": "Code"
+        }
+      }
+    },
+    "sF0_class_dismissed": {
+      "start": 645991,
+      "end": 646567,
+      "type": "actor-def",
+      "scene": "ending_class_dismissed",
+      "movable": true
+    },
+    "sF7_credits_player": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09DFF8": {
+          "start": 647160,
+          "end": 647499,
+          "type": "actor-def"
+        },
+        "e_actor_09DDA7": {
+          "start": 646567,
+          "end": 647160,
+          "order": 647164,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_npc_a": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09E26C": {
+          "start": 647788,
+          "end": 647962,
+          "type": "actor-def"
+        },
+        "e_actor_09E14B": {
+          "start": 647499,
+          "end": 647788,
+          "order": 647792,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_npc_b": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09E3EB": {
+          "start": 648171,
+          "end": 648292,
+          "type": "actor-def"
+        },
+        "e_actor_09E31A": {
+          "start": 647962,
+          "end": 648171,
+          "order": 648175,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_npc_c": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09E4DD": {
+          "start": 648413,
+          "end": 648504,
+          "type": "actor-def"
+        },
+        "e_actor_09E464": {
+          "start": 648292,
+          "end": 648413,
+          "order": 648417,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_npc_d": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09E591": {
+          "start": 648593,
+          "end": 648670,
+          "type": "actor-def"
+        },
+        "e_actor_09E538": {
+          "start": 648504,
+          "end": 648593,
+          "order": 648597,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_npc_e": {
+      "scene": "ending_credits",
+      "movable": true,
+      "parts": {
+        "sF7_actor_09E607": {
+          "start": 648711,
+          "end": 648751,
+          "type": "actor-def"
+        },
+        "func_09E5DE": {
+          "start": 648670,
+          "end": 648711,
+          "order": 648715,
+          "type": "Code"
+        }
+      }
+    },
+    "sF7_credits_misc_timeline": {
+      "start": 648779,
+      "end": 649444,
+      "type": "Code",
+      "scene": "ending_credits",
+      "movable": true
+    },
+    "CreditPositionLookup": {
+      "start": 649444,
+      "end": 649497,
+      "type": "Code",
+      "scene": "ending_credits",
+      "movable": true
+    },
+    "crF7_credits_hdma_flicker": {
+      "start": 652080,
+      "end": 652128,
+      "type": "thinker-def",
+      "scene": "ending_credits",
+      "movable": true
+    },
+    "crF7_credits_dma_scroll": {
+      "start": 652128,
+      "end": 652458,
+      "type": "thinker-def",
+      "scene": "ending_credits",
+      "movable": true
+    },
+    "crF7_credits_camera_pan": {
+      "start": 652560,
+      "end": 652959,
+      "type": "thinker-def",
+      "scene": "ending_credits",
+      "movable": true
+    },
+    "sE5_epilogue": {
+      "start": 774918,
+      "end": 777792,
+      "type": "actor-def",
+      "scene": "ending_comet",
+      "movable": true
+    },
+    "s90_changed_world": {
+      "start": 777792,
+      "end": 778281,
+      "type": "actor-def",
+      "scene": "ending_changed_world",
+      "movable": true
+    },
+    "s89_new_babel": {
+      "start": 778281,
+      "end": 778693,
+      "type": "actor-def",
+      "scene": "ending_new_babel",
+      "movable": true
+    }
+  },
+  "incan_ruins": {
+    "larai_cliff_scroll_wave": {
+      "start": 48534,
+      "end": 48586,
+      "type": "thinker-def",
+      "scene": "larai_cliff",
+      "movable": true
+    },
+    "ir1D_bones": {
+      "start": 639599,
+      "end": 639696,
+      "type": "actor-def",
+      "scene": "larai_cliff",
+      "movable": true
+    },
+    "ir25_ceiling_tile": {
+      "start": 639803,
+      "end": 639903,
+      "type": "actor-def",
+      "scene": "inca_entryway",
+      "movable": true
+    },
+    "ir25_block_slot": {
+      "start": 639903,
+      "end": 639931,
+      "type": "actor-def",
+      "scene": "inca_entryway",
+      "movable": true
+    },
+    "ir1F_gold_tile": {
+      "start": 639931,
+      "end": 640137,
+      "type": "actor-def",
+      "scene": "stone_lord_plates",
+      "movable": true
+    },
+    "ir1F_plate_gate_opener": {
+      "start": 640137,
+      "end": 640178,
+      "type": "actor-def",
+      "scene": "stone_lord_plates",
+      "movable": true
+    },
+    "ir1E_cliff_slide_trigger": {
+      "start": 640178,
+      "end": 640333,
+      "type": "actor-def",
+      "scene": "larai_cliff_back",
+      "movable": true
+    },
+    "ir1E_cliff_mantel_a": {
+      "start": 640333,
+      "end": 640355,
+      "type": "actor-def",
+      "scene": "larai_cliff_back",
+      "movable": true
+    },
+    "ir1E_cliff_mantel_b": {
+      "start": 640355,
+      "end": 640377,
+      "type": "actor-def",
+      "scene": "larai_cliff_back",
+      "movable": true
+    },
+    "ir1D_wind_melody": {
+      "start": 640377,
+      "end": 640622,
+      "type": "actor-def",
+      "scene": "larai_cliff",
+      "movable": true
+    },
+    "ir24_glowing_tile": {
+      "start": 640622,
+      "end": 640681,
+      "type": "actor-def",
+      "scene": "inca_plate_room",
+      "movable": true
+    },
+    "ir28_ceiling_trap_trigger": {
+      "start": 640681,
+      "end": 640920,
+      "type": "actor-def",
+      "scene": "ceiling_trap_room",
+      "movable": true
+    },
+    "ir26_bones": {
+      "start": 640920,
+      "end": 641181,
+      "type": "actor-def",
+      "scene": "inca_treasure_room",
+      "movable": true
+    },
+    "ir28_bones": {
+      "start": 641181,
+      "end": 641271,
+      "type": "actor-def",
+      "scene": "ceiling_trap_room",
+      "movable": true
+    },
+    "ir26_journal_bones": {
+      "start": 641271,
+      "end": 641535,
+      "type": "actor-def",
+      "scene": "inca_treasure_room",
+      "movable": true
+    },
+    "ir1C_lily": {
+      "start": 641535,
+      "end": 642723,
+      "type": "actor-def",
+      "scene": "incan_ruins_entrance",
+      "movable": true
+    },
+    "ir1C_kara": {
+      "start": 642723,
+      "end": 642950,
+      "type": "actor-def",
+      "scene": "incan_ruins_entrance",
+      "movable": true
+    },
+    "ir29_transform": {
+      "start": 642950,
+      "end": 643115,
+      "type": "actor-def",
+      "scene": "castoth_lair",
+      "movable": true
+    },
+    "ir1D_monologue": {
+      "scene": "larai_cliff",
+      "movable": true,
+      "parts": {
+        "ir1D_monologue": {
+          "start": 643115,
+          "end": 643317,
+          "type": "actor-def"
+        },
+        "dialogstring_05F8F7": {
+          "start": 391415,
+          "end": 391580,
+          "order": 643119,
+          "type": "DialogString"
+        }
+      }
+    },
+    "ir26_statue": {
+      "start": 690326,
+      "end": 690398,
+      "type": "actor-def",
+      "scene": "inca_treasure_room",
+      "movable": true
+    },
+    "ir20_statue": {
+      "start": 690398,
+      "end": 690481,
+      "type": "actor-def",
+      "scene": "inca_secret_hallway",
+      "movable": true
+    },
+    "ir1D_mudpit": {
+      "start": 690971,
+      "end": 691312,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir1D_four_way": {
+      "start": 691312,
+      "end": 691639,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir1B_slugger": {
+      "start": 691639,
+      "end": 691894,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir1D_scuttlebug": {
+      "start": 691894,
+      "end": 692262,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir21_switch": {
+      "start": 692262,
+      "end": 692321,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir1F_stone_guard": {
+      "movable": true,
+      "parts": {
+        "ir1F_stone_guard1": {
+          "start": 692321,
+          "end": 692326,
+          "type": "actor-def"
+        },
+        "ir1F_stone_guard2": {
+          "start": 692326,
+          "end": 692331,
+          "type": "actor-def"
+        },
+        "ir1F_stone_guard3": {
+          "start": 692331,
+          "end": 692336,
+          "type": "actor-def"
+        },
+        "ir1F_stone_guard4": {
+          "start": 692336,
+          "end": 692481,
+          "type": "actor-def"
+        },
+        "ir1F_stone_guard5": {
+          "start": 692481,
+          "end": 693683,
+          "type": "actor-def"
+        }
+      }
+    },
+    "ir1F_stone_lord": {
+      "start": 693683,
+      "end": 694254,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir21_splop": {
+      "start": 694254,
+      "end": 694460,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir21_whirligig": {
+      "start": 694460,
+      "end": 694723,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir21_frozen_whirligig": {
+      "start": 694723,
+      "end": 694743,
+      "type": "actor-def",
+      "movable": true
+    },
+    "ir29_castoth": {
+      "movable": true,
+      "parts": {
+        "btF2_neo_castoth": {
+          "start": 694743,
+          "end": 695043,
+          "type": "actor-def"
+        },
+        "ir29_castoth": {
+          "start": 695043,
+          "end": 695234,
+          "type": "actor-def"
+        },
+        "func_0A9BC2": {
+          "start": 695234,
+          "end": 695311,
+          "type": "Code"
+        },
+        "binary_0A9C0F": {
+          "start": 695311,
+          "end": 695319,
+          "type": "Binary"
+        },
+        "func_0A9C17": {
+          "start": 695319,
+          "end": 695326,
+          "type": "Code"
+        },
+        "func_0A9C1E": {
+          "start": 695326,
+          "end": 695474,
+          "type": "Code"
+        },
+        "func_0A9CB2": {
+          "start": 695474,
+          "end": 695550,
+          "type": "Code"
+        },
+        "sub_0A9CFE": {
+          "start": 695550,
+          "end": 695589,
+          "type": "Code"
+        },
+        "func_0A9D25": {
+          "start": 695589,
+          "end": 695971,
+          "type": "Code"
+        },
+        "array_0A9EA3": {
+          "start": 695971,
+          "end": 695995,
+          "type": "screen-pos"
+        },
+        "array_0A9EBB": {
+          "start": 695995,
+          "end": 696019,
+          "type": "screen-pos"
+        },
+        "array_0A9ED3": {
+          "start": 696019,
+          "end": 696043,
+          "type": "screen-pos"
+        },
+        "func_0A9EEB": {
+          "start": 696043,
+          "end": 697198,
+          "type": "Code"
+        },
+        "func_0AA37B": {
+          "start": 697211,
+          "end": 697233,
+          "type": "Code"
+        },
+        "func_0AA391": {
+          "start": 697233,
+          "end": 697255,
+          "type": "Code"
+        }
+      }
+    }
+  },
+  "mu": {
+    "mu_tint_and_wave": {
+      "start": 48589,
+      "end": 48664,
+      "type": "thinker-def",
+      "movable": true
+    },
+    "mu61_hint": {
+      "start": 432038,
+      "end": 432290,
+      "type": "actor-def",
+      "scene": "mu_south",
+      "movable": true
+    },
+    "mu62_hope_statue": {
+      "start": 432290,
+      "end": 432583,
+      "type": "actor-def",
+      "scene": "mu_west",
+      "movable": true
+    },
+    "mu63_spirits": {
+      "start": 432583,
+      "end": 433194,
+      "type": "actor-def",
+      "scene": "mu_prayer_room",
+      "movable": true
+    },
+    "mu66_altar1": {
+      "start": 433194,
+      "end": 433261,
+      "type": "actor-def",
+      "scene": "mu_altar_room",
+      "movable": true
+    },
+    "mu66_altar2": {
+      "start": 433261,
+      "end": 433285,
+      "type": "actor-def",
+      "scene": "mu_altar_room",
+      "movable": true
+    },
+    "mu66_altar_dialog": {
+      "start": 433285,
+      "end": 433385,
+      "type": "actor-def",
+      "scene": "mu_altar_room",
+      "movable": true
+    },
+    "mu60_floor_spikes": {
+      "start": 433385,
+      "end": 433439,
+      "type": "actor-def",
+      "movable": true
+    },
+    "mu64_switch_spikes": {
+      "start": 433439,
+      "end": 433485,
+      "type": "actor-def",
+      "scene": "mu_connector",
+      "movable": true
+    },
+    "mu60_force_ball": {
+      "start": 433485,
+      "end": 433724,
+      "type": "actor-def",
+      "movable": true
+    },
+    "mu66_rama_spirits": {
+      "start": 433724,
+      "end": 434878,
+      "type": "actor-def",
+      "scene": "mu_altar_room",
+      "movable": true
+    },
+    "mu67_erik": {
+      "start": 434878,
+      "end": 435216,
+      "type": "actor-def",
+      "scene": "mu_vampire_lair",
+      "movable": true
+    },
+    "mu67_bomb": {
+      "start": 435216,
+      "end": 436037,
+      "type": "actor-def",
+      "scene": "mu_vampire_lair",
+      "movable": true
+    },
+    "mu67_neil_lily": {
+      "scene": "mu_vampire_lair",
+      "movable": true,
+      "parts": {
+        "mu67_neil": {
+          "start": 436037,
+          "end": 436264,
+          "type": "actor-def"
+        },
+        "e_mu67_lily": {
+          "start": 436711,
+          "end": 436909,
+          "type": "Code"
+        }
+      }
+    },
+    "mu67_lair_curtain": {
+      "start": 436264,
+      "end": 436294,
+      "type": "actor-def",
+      "scene": "mu_vampire_lair",
+      "movable": true
+    },
+    "mu67_kara": {
+      "start": 436294,
+      "end": 436711,
+      "type": "actor-def",
+      "scene": "mu_vampire_lair",
+      "movable": true
+    },
+    "mu5F_cyclops": {
+      "start": 712094,
+      "end": 713326,
+      "type": "actor-def",
+      "movable": true
+    },
+    "mu5F_flasher": {
+      "start": 713326,
+      "end": 713820,
+      "type": "actor-def",
+      "movable": true
+    },
+    "mu60_plasma_chain": {
+      "start": 715075,
+      "end": 715345,
+      "type": "actor-def",
+      "movable": true
+    },
+    "mu67_vampires": {
+      "movable": true,
+      "scene": "mu_vampire_lair",
+      "parts": {
+        "btF4_neo_male_vampire": {
+          "start": 717136,
+          "end": 717212,
+          "type": "actor-def"
+        },
+        "btF4_neo_female_vampire": {
+          "start": 717212,
+          "end": 717303,
+          "type": "actor-def"
+        },
+        "mu67_male_vampire": {
+          "start": 717303,
+          "end": 717768,
+          "type": "actor-def"
+        },
+        "mu67_female_vampire": {
+          "start": 717768,
+          "end": 717862,
+          "type": "actor-def"
+        },
+        "func_0AF426": {
+          "start": 717862,
+          "end": 718023,
+          "type": "Code"
+        },
+        "func_0AF4C7": {
+          "start": 718023,
+          "end": 718041,
+          "type": "Code"
+        },
+        "func_0AF4D9": {
+          "start": 718041,
+          "end": 718059,
+          "type": "Code"
+        },
+        "func_0AF4EB": {
+          "start": 718059,
+          "end": 718077,
+          "type": "Code"
+        },
+        "func_0AF4FD": {
+          "start": 718077,
+          "end": 718095,
+          "type": "Code"
+        },
+        "func_0AF50F": {
+          "start": 718095,
+          "end": 718506,
+          "type": "Code"
+        },
+        "sub_0AF6AA": {
+          "start": 718506,
+          "end": 718551,
+          "type": "Code"
+        },
+        "sub_0AF6D7": {
+          "start": 718551,
+          "end": 718566,
+          "type": "Code"
+        },
+        "func_0AF6E6": {
+          "start": 718566,
+          "end": 718962,
+          "type": "Code"
+        },
+        "func_0AF872_noref": {
+          "start": 718962,
+          "end": 719201,
+          "type": "Code"
+        },
+        "sub_0AF961": {
+          "start": 719201,
+          "end": 719272,
+          "type": "Code"
+        },
+        "sub_0AF9A8": {
+          "start": 719272,
+          "end": 719383,
+          "type": "Code"
+        },
+        "sub_0AFA17": {
+          "start": 719383,
+          "end": 719416,
+          "type": "Code"
+        },
+        "word_0AFA38": {
+          "start": 719416,
+          "end": 719424,
+          "type": "Word"
+        },
+        "word_0AFA40": {
+          "start": 719424,
+          "end": 719432,
+          "type": "Word"
+        },
+        "func_0AFA48": {
+          "start": 719432,
+          "end": 719441,
+          "type": "Code"
+        },
+        "binary_0AFA51": {
+          "start": 719441,
+          "end": 719449,
+          "type": "Binary"
+        },
+        "func_0AFA59": {
+          "start": 719449,
+          "end": 719656,
+          "type": "Code"
+        },
+        "sub_0AFB28": {
+          "start": 719656,
+          "end": 719685,
+          "type": "Code"
+        },
+        "dialogstring_0AFB45": {
+          "start": 719685,
+          "end": 720166,
+          "type": "DialogString"
+        }
+      }
+    }
+  },
+  "native_village": {
+    "native_village_sine_hdma": {
+      "start": 48882,
+      "end": 48921,
+      "type": "thinker-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_bones": {
+      "start": 557056,
+      "end": 557143,
+      "type": "actor-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_kara": {
+      "scene": "native_village",
+      "movable": true,
+      "parts": {
+        "nvAC_kara": {
+          "start": 557143,
+          "end": 557477,
+          "type": "actor-def"
+        },
+        "code_0881BE": {
+          "start": 557502,
+          "end": 558406,
+          "type": "Code"
+        },
+        "dialogstring_0887C6": {
+          "start": 559046,
+          "end": 559196,
+          "type": "DialogString"
+        },
+        "code_088A60": {
+          "start": 559712,
+          "end": 559815,
+          "type": "Code"
+        }
+      }
+    },
+    "nv_village_event_sprite": {
+      "start": 557477,
+      "end": 557502,
+      "type": "Code",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_erik": {
+      "start": 558406,
+      "end": 558681,
+      "type": "actor-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_hamlet": {
+      "scene": "native_village",
+      "movable": true,
+      "parts": {
+        "nvAC_hamlet": {
+          "start": 558681,
+          "end": 559046,
+          "type": "actor-def"
+        },
+        "dialogstring_08885C": {
+          "start": 559196,
+          "end": 559712,
+          "type": "DialogString"
+        }
+      }
+    },
+    "nvAD_kara": {
+      "start": 559815,
+      "end": 560031,
+      "type": "actor-def",
+      "scene": "vacant_hut",
+      "movable": true
+    },
+    "nvAD_erik": {
+      "start": 560031,
+      "end": 560142,
+      "type": "actor-def",
+      "scene": "vacant_hut",
+      "movable": true
+    },
+    "nvAD_hamlet": {
+      "start": 560142,
+      "end": 560209,
+      "type": "actor-def",
+      "scene": "vacant_hut",
+      "movable": true
+    },
+    "nvAC_bonfire": {
+      "start": 560209,
+      "end": 560237,
+      "type": "actor-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_hand_man": {
+      "scene": "native_village",
+      "parts": {
+        "nvAC_hand_man1": {
+          "start": 560237,
+          "end": 560491,
+          "type": "actor-def"
+        },
+        "nvAC_hand_man2": {
+          "start": 561736,
+          "end": 561756,
+          "type": "actor-def"
+        }
+      }
+    },
+    "nvAC_dumpling_man": {
+      "scene": "native_village",
+      "movable": true,
+      "parts": {
+        "nvAC_dumpling_man1": {
+          "start": 560491,
+          "end": 560774,
+          "type": "actor-def"
+        },
+        "nvAC_dumpling_man2": {
+          "start": 561664,
+          "end": 561736,
+          "type": "actor-def"
+        }
+      }
+    },
+    "nvAC_staring_man": {
+      "scene": "native_village",
+      "parts": {
+        "nvAC_staring_man1": {
+          "start": 560774,
+          "end": 561032,
+          "type": "actor-def"
+        },
+        "nvAC_staring_man2": {
+          "start": 561756,
+          "end": 561826,
+          "type": "actor-def"
+        }
+      }
+    },
+    "nvAC_map_kid": {
+      "start": 561032,
+      "end": 561290,
+      "type": "actor-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAC_beckon_kid": {
+      "start": 561290,
+      "end": 561664,
+      "type": "actor-def",
+      "scene": "native_village",
+      "movable": true
+    },
+    "nvAE_stone_girl1": {
+      "start": 561826,
+      "end": 562022,
+      "type": "actor-def",
+      "scene": "gorgon_hut",
+      "movable": true
+    },
+    "nvAE_stone_girl2": {
+      "start": 562022,
+      "end": 562289,
+      "type": "actor-def",
+      "scene": "gorgon_hut",
+      "movable": true
+    },
+    "nvAE_stone_girl3": {
+      "start": 562289,
+      "end": 562462,
+      "type": "actor-def",
+      "scene": "gorgon_hut",
+      "movable": true
+    },
+    "nvAE_kara": {
+      "start": 562462,
+      "end": 562992,
+      "type": "actor-def",
+      "scene": "gorgon_hut",
+      "movable": true
+    },
+    "nvAE_erik": {
+      "start": 562992,
+      "end": 563147,
+      "type": "actor-def",
+      "scene": "gorgon_hut",
+      "movable": true
+    }
+  },
+  "mountain_temple": {
+    "movement_speed_zones": {
+      "movable": true,
+      "parts": {
+        "speed_zone_ew_slow": {
+          "start": 49631,
+          "end": 49688,
+          "type": "actor-def"
+        },
+        "speed_zone_ew_fast": {
+          "start": 49688,
+          "end": 49745,
+          "type": "actor-def"
+        },
+        "speed_zone_ns_slow": {
+          "start": 49798,
+          "end": 49851,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA0_intro": {
+      "start": 517981,
+      "end": 518128,
+      "type": "actor-def",
+      "scene": "kress_entrance",
+      "movable": true
+    },
+    "mtA2_mushroom_drop_gate": {
+      "scene": "kress_crossroads",
+      "parts": {
+        "mtA2_mushroom_drop_gate": {
+          "start": 518128,
+          "end": 518209,
+          "type": "actor-def"
+        },
+        "f_mtA2_actor_07E7F0_destroy": {
+          "start": 518209,
+          "end": 518211,
+          "type": "Code"
+        }
+      }
+    },
+    "mtA5_mushroom_drop_gate_a": {
+      "scene": "kress_circuit",
+      "parts": {
+        "mtA5_mushroom_drop_gate_a": {
+          "start": 518211,
+          "end": 518294,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA5_mushroom_drop_gate_b": {
+      "scene": "kress_circuit",
+      "parts": {
+        "mtA5_mushroom_drop_gate_b": {
+          "start": 518294,
+          "end": 518401,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA1_fire_sprite": {
+      "movable": true,
+      "parts": {
+        "mtA1_fire_sprite": {
+          "start": 759867,
+          "end": 760738,
+          "type": "actor-def"
+        },
+        "sub_0BA5D5": {
+          "start": 763349,
+          "end": 763359,
+          "type": "Code"
+        }
+      }
+    },
+    "mtA0_skulker": {
+      "parts": {
+        "mtA0_skulker1": {
+          "start": 760738,
+          "end": 760748,
+          "type": "actor-def"
+        },
+        "mtA0_skulker_ns": {
+          "start": 760748,
+          "end": 760900,
+          "type": "actor-def"
+        },
+        "mtA0_skulker2": {
+          "start": 760900,
+          "end": 760910,
+          "type": "actor-def"
+        },
+        "mtA0_skulker_ew": {
+          "start": 760910,
+          "end": 761103,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA1_yorrick_ns": {
+      "movable": true,
+      "parts": {
+        "mtA1_yorrick_1": {
+          "start": 761103,
+          "end": 761293,
+          "type": "actor-def"
+        },
+        "mtA1_yorrick_2": {
+          "start": 761293,
+          "end": 761483,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA1_yorrick_ew": {
+      "movable": true,
+      "parts": {
+        "mtA1_yorrick_3": {
+          "start": 761483,
+          "end": 761683,
+          "type": "actor-def"
+        },
+        "mtA1_yorrick_4": {
+          "start": 761683,
+          "end": 761885,
+          "type": "actor-def"
+        }
+      }
+    },
+    "mtA0_acid_spider": {
+      "movable": true,
+      "parts": {
+        "mtA0_acid_spider1": {
+          "start": 761885,
+          "end": 761929,
+          "type": "actor-def"
+        },
+        "mtA0_acid_spider2": {
+          "start": 761929,
+          "end": 761973,
+          "type": "actor-def"
+        },
+        "mtA0_acid_spider3": {
+          "start": 761973,
+          "end": 762017,
+          "type": "actor-def"
+        },
+        "mtA0_acid_spider4": {
+          "start": 762017,
+          "end": 762063,
+          "type": "actor-def"
+        },
+        "mtA0_acid_spider5": {
+          "start": 762063,
+          "end": 763349,
+          "type": "actor-def"
+        }
+      }
+    }
+  },
+  "functions": {
+    "ApplyPlayerHitstun": {
+      "start": 50071,
+      "end": 50200,
+      "type": "Code",
+      "movable": true
+    },
+    "SetPlayerIdleFacing": {
+      "start": 50916,
+      "end": 50968,
+      "type": "Code",
+      "movable": true
+    },
+    "npc_wander_ai": {
+      "start": 50968,
+      "end": 51194,
+      "type": "Code",
+      "movable": true
+    },
+    "FlickerParentActor": {
+      "start": 51194,
+      "end": 51206,
+      "type": "Code",
+      "movable": true
+    },
+    "EscortFollowPathTracker": {
+      "start": 51206,
+      "end": 51555,
+      "type": "Code",
+      "movable": true
+    },
+    "f_inventory_full": {
+      "start": 51598,
+      "end": 51640,
+      "type": "Code",
+      "movable": true
+    },
+    "SpawnDebrisBurst": {
+      "start": 51640,
+      "end": 51707,
+      "type": "Code",
+      "movable": true
+    },
+    "camera_drift": {
+      "start": 53134,
+      "end": 53384,
+      "type": "Code",
+      "movable": true
+    },
+    "game_over_sequence": {
+      "start": 54831,
+      "end": 55415,
+      "type": "Code",
+      "movable": true
+    },
+    "DeathPaletteFadeThinker": {
+      "start": 46515,
+      "end": 46528,
+      "type": "Code",
+      "movable": true
+    },
+    "StandardEnemyDefeatHandler": {
+      "movable": true,
+      "parts": {
+        "StandardEnemyDefeatHandler": {
+          "start": 56202,
+          "end": 56439,
+          "type": "Code"
+        },
+        "EnemyGemDropRouter": {
+          "start": 56667,
+          "end": 56818,
+          "type": "Code"
+        }
+      }
+    },
+    "NpcDespawnStub": {
+      "start": 56439,
+      "end": 56441,
+      "type": "Code",
+      "movable": true
+    },
+    "SpawnDamageNumberEffect": {
+      "start": 56500,
+      "end": 56579,
+      "type": "Code",
+      "movable": true
+    },
+    "SpawnItemSparkleEffect": {
+      "start": 56579,
+      "end": 56667,
+      "type": "Code",
+      "movable": true
+    },
+    "SpawnFieldRevealEffect": {
+      "start": 56818,
+      "end": 57109,
+      "type": "Code",
+      "movable": true
+    },
+    "EnemyDeathFlash": {
+      "start": 57109,
+      "end": 57129,
+      "type": "Code",
+      "movable": true
+    },
+    "EnemyDropSystem": {
+      "start": 57129,
+      "end": 57389,
+      "type": "Code",
+      "movable": true
+    },
+    "StopPlayerOnDeath": {
+      "start": 62387,
+      "end": 62409,
+      "type": "Code",
+      "movable": true
+    },
+    "ApplyOrbitalOffsetFromRef": {
+      "start": 62409,
+      "end": 62504,
+      "type": "Code",
+      "movable": true
+    },
+    "ApplyOrbitalOffsetXY": {
+      "start": 62514,
+      "end": 62607,
+      "type": "Code",
+      "movable": true
+    },
+    "ActorDisplayModeSwap": {
+      "start": 440818,
+      "end": 440841,
+      "type": "Code",
+      "movable": true
+    },
+    "SetPlayerIgnoreContactFlag": {
+      "start": 697198,
+      "end": 697211,
+      "type": "Code",
+      "movable": true
+    },
+    "EnemyPositionSnap": {
+      "start": 697255,
+      "end": 697341,
+      "type": "Code",
+      "movable": true
+    },
+    "EnemyInitBasic": {
+      "start": 697341,
+      "end": 697372,
+      "type": "Code",
+      "movable": true
+    },
+    "ActorMidpointCalc": {
+      "start": 697372,
+      "end": 697407,
+      "type": "Code",
+      "movable": true
+    },
+    "EnemyDefeatDispatch": {
+      "start": 697407,
+      "end": 697570,
+      "type": "Code",
+      "movable": true
+    },
+    "RandomPlayerOffset": {
+      "start": 720233,
+      "end": 720263,
+      "type": "Code",
+      "movable": true
+    }
+  },
+  "freejia": {
+    "freejia_street_prop": {
+      "start": 50733,
+      "end": 50791,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "dc30_dog": {
+      "start": 371308,
+      "end": 371358,
+      "type": "actor-def",
+      "scene": "oakton",
+      "movable": true
+    },
+    "dc30_kara": {
+      "start": 371358,
+      "end": 371548,
+      "type": "actor-def",
+      "scene": "oakton",
+      "movable": true
+    },
+    "dc31_rescuer": {
+      "scene": "oakton_interior",
+      "movable": true,
+      "parts": {
+        "dc31_rescuer": {
+          "start": 371548,
+          "end": 372142,
+          "type": "actor-def"
+        },
+        "dialogstring_05AEA3": {
+          "start": 372387,
+          "end": 372527,
+          "type": "DialogString"
+        }
+      }
+    },
+    "dc31_kara": {
+      "scene": "oakton_interior",
+      "movable": true,
+      "parts": {
+        "dc31_kara": {
+          "start": 372613,
+          "end": 372766,
+          "type": "actor-def"
+        },
+        "dialogstring_05ADAE": {
+          "start": 372142,
+          "end": 372387,
+          "order": 372617,
+          "type": "DialogString"
+        },
+        "dialogstring_05AF2F": {
+          "start": 372527,
+          "end": 372613,
+          "order": 372618,
+          "type": "DialogString"
+        }
+      }
+    },
+    "fr32_laborer_npc": {
+      "start": 372766,
+      "end": 372816,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_kara": {
+      "start": 372816,
+      "end": 373141,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_guide": {
+      "start": 373141,
+      "end": 373548,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_idle_npc_a": {
+      "start": 373548,
+      "end": 373565,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_walking_npc": {
+      "start": 373565,
+      "end": 373597,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_idle_npc_b": {
+      "start": 373597,
+      "end": 373614,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_kidnapper": {
+      "start": 373614,
+      "end": 374140,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_slap": {
+      "start": 374140,
+      "end": 374371,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_hotel_hint": {
+      "start": 374371,
+      "end": 374464,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_creep": {
+      "start": 374464,
+      "end": 374681,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_alley_guard": {
+      "start": 374681,
+      "end": 374806,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_slaver1": {
+      "start": 374806,
+      "end": 374866,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_slaver2": {
+      "start": 374866,
+      "end": 375308,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_fragrance": {
+      "start": 375308,
+      "end": 375377,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_honest_life": {
+      "start": 376334,
+      "end": 376405,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_doomsday": {
+      "start": 376405,
+      "end": 376550,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr38_ashamed": {
+      "start": 375377,
+      "end": 375437,
+      "type": "actor-def",
+      "scene": "adequacy_manor",
+      "movable": true
+    },
+    "fr38_girlfriend": {
+      "start": 375437,
+      "end": 375527,
+      "type": "actor-def",
+      "scene": "adequacy_manor",
+      "movable": true
+    },
+    "fr38_boyfriend": {
+      "start": 375527,
+      "end": 375623,
+      "type": "actor-def",
+      "scene": "adequacy_manor",
+      "movable": true
+    },
+    "fr36_mother": {
+      "start": 375623,
+      "end": 375791,
+      "type": "actor-def",
+      "scene": "mothers_house",
+      "movable": true
+    },
+    "fr3B_tornado": {
+      "start": 375791,
+      "end": 375894,
+      "type": "actor-def",
+      "scene": "messy_house",
+      "movable": true
+    },
+    "fr3A_harborer": {
+      "start": 375894,
+      "end": 376063,
+      "type": "actor-def",
+      "scene": "harborer_house",
+      "movable": true
+    },
+    "fr37_caution": {
+      "start": 376063,
+      "end": 376187,
+      "type": "actor-def",
+      "scene": "thorn_tower",
+      "movable": true
+    },
+    "fr32_showman": {
+      "start": 376187,
+      "end": 376334,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": false
+    },
+    "fr3C_imas": {
+      "start": 376550,
+      "end": 376746,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3C_remus": {
+      "start": 376746,
+      "end": 376947,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3C_sam": {
+      "start": 376947,
+      "end": 377172,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3C_slaver": {
+      "start": 377172,
+      "end": 377390,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3C_man1": {
+      "start": 377390,
+      "end": 377517,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3C_man2": {
+      "start": 377517,
+      "end": 377614,
+      "type": "actor-def",
+      "scene": "slave_market",
+      "movable": true
+    },
+    "fr3A_sympathetic": {
+      "start": 377614,
+      "end": 377717,
+      "type": "actor-def",
+      "scene": "harborer_house",
+      "movable": true
+    },
+    "fr35_slave1": {
+      "start": 377717,
+      "end": 377765,
+      "type": "actor-def",
+      "movable": true
+    },
+    "fr35_slave2": {
+      "start": 377765,
+      "end": 377848,
+      "type": "actor-def",
+      "movable": true
+    },
+    "fr35_slave3": {
+      "start": 377848,
+      "end": 377942,
+      "type": "actor-def",
+      "movable": true
+    },
+    "fr39_kara": {
+      "start": 377942,
+      "end": 378291,
+      "type": "actor-def",
+      "scene": "freejia_hotel"
+    },
+    "fr39_lily": {
+      "start": 378291,
+      "end": 378750,
+      "type": "actor-def",
+      "scene": "freejia_hotel"
+    },
+    "fr39_lance": {
+      "scene": "freejia_hotel",
+      "movable": true,
+      "parts": {
+        "fr39_lance": {
+          "start": 378750,
+          "end": 379696,
+          "type": "actor-def"
+        },
+        "code_05CD16": {
+          "start": 380182,
+          "end": 380276,
+          "type": "Code"
+        }
+      }
+    },
+    "fr39_erik": {
+      "start": 379696,
+      "end": 380182,
+      "type": "actor-def",
+      "scene": "freejia_hotel",
+      "movable": true
+    },
+    "fr33_erik": {
+      "start": 380276,
+      "end": 380664,
+      "type": "actor-def",
+      "scene": "eriks_captivity",
+      "movable": true
+    },
+    "fr32_bg_sprite_a": {
+      "start": 380664,
+      "end": 380676,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_bg_sprite_b": {
+      "start": 380676,
+      "end": 380688,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_bg_sprite_c": {
+      "start": 380688,
+      "end": 380704,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_herb": {
+      "start": 380704,
+      "end": 380805,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_hp_jewel": {
+      "start": 380805,
+      "end": 380860,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    },
+    "fr32_locked_door": {
+      "start": 380860,
+      "end": 380960,
+      "type": "actor-def",
+      "scene": "freejia",
+      "movable": true
+    }
+  },
+  "tables": {
+    "display_preset_table": {
+      "start": 98304,
+      "end": 98868,
+      "type": "&display-preset"
+    },
+    "scene_warps": {
+      "start": 98868,
+      "end": 108894,
+      "type": "&warp-def"
+    },
+    "forced_walk_pan_table": {
+      "start": 108894,
+      "end": 109278,
+      "type": "&Binary"
+    },
+    "enemy_clear_reward_table": {
+      "start": 109278,
+      "end": 109534,
+      "type": "Byte"
+    },
+    "walk_step_table": {
+      "start": 109534,
+      "end": 109552,
+      "type": "direction-velocity"
+    },
+    "enemy_stats_table": {
+      "start": 109552,
+      "end": 109992,
+      "type": "enemy-stats"
+    },
+    "scene_chest_table": {
+      "start": 109992,
+      "end": 110726,
+      "type": "&chest-entry"
+    },
+    "move_chain_table": {
+      "start": 110726,
+      "end": 115588,
+      "type": "&delta-node"
+    },
+    "dialog_template_table": {
+      "start": 117397,
+      "end": 117670,
+      "type": "&DialogString"
+    },
+    "parallax_scroll_table": {
+      "start": 117760,
+      "end": 119758,
+      "type": "&Binary"
+    },
+    "body_table": {
+      "start": 121201,
+      "end": 121255,
+      "type": "body-entry"
+    },
+    "ability_damage_tables": {
+      "parts": {
+        "will_ability_damage_table": {
+          "start": 121255,
+          "end": 121279,
+          "type": "&Binary"
+        },
+        "freedan_ability_damage_table": {
+          "start": 121279,
+          "end": 121304,
+          "type": "&Binary"
+        }
+      }
+    },
+    "system_strings": {
+      "parts": {
+        "boot_title_strings": {
+          "start": 121304,
+          "end": 121535,
+          "type": "ConsoleString"
+        },
+        "item_name_table": {
+          "start": 121535,
+          "end": 122398,
+          "type": "&ConsoleString"
+        },
+        "item_name_line_table": {
+          "start": 122398,
+          "end": 123178,
+          "type": "&ConsoleString"
+        },
+        "non_discardable_item_bits": {
+          "start": 123178,
+          "end": 123186,
+          "type": "Binary"
+        },
+        "item_description_table": {
+          "start": 123186,
+          "end": 124396,
+          "type": "&ConsoleString"
+        },
+        "ability_menu_table": {
+          "start": 124396,
+          "end": 124509,
+          "type": "&ConsoleString"
+        },
+        "ability_name_table": {
+          "start": 124509,
+          "end": 124636,
+          "type": "&ConsoleString"
+        },
+        "ability_description_table": {
+          "start": 124636,
+          "end": 124878,
+          "type": "&ConsoleString"
+        },
+        "character_name_table": {
+          "start": 124878,
+          "end": 125260,
+          "type": "&ConsoleString"
+        },
+        "misc_ui_strings": {
+          "start": 125260,
+          "end": 125711,
+          "type": "&ConsoleString"
+        }
+      }
+    },
+    "shared_word_table": {
+      "start": 125711,
+      "end": 125864,
+      "type": "&ConsoleString",
+      "movable": true
+    },
+    "dialog_dictionaries": {
+      "movable": true,
+      "parts": {
+        "dialog_dictionary_a": {
+          "start": 125864,
+          "end": 128333,
+          "type": "&DialogString!"
+        },
+        "dialog_dictionary_b": {
+          "start": 128333,
+          "end": 130340,
+          "type": "&DialogString!"
+        }
+      }
+    },
+    "item_pickup_text_table": {
+      "start": 130340,
+      "end": 130924,
+      "type": "&DialogString"
+    },
+    "scene_actors": {
+      "start": 819200,
+      "end": 845285,
+      "type": "&scene-event",
+      "postProcess": "Extract(1)",
+      "movable": true,
+      "order": -1
+    },
+    "scene_thinkers": {
+      "start": 845285,
+      "end": 846683,
+      "type": "&thinker-spawn",
+      "order": -1
+    },
+    "scene_meta": {
+      "start": 884736,
+      "end": 897023,
+      "type": "scene-meta",
+      "postProcess": "Lookup(0,1)&&Label(label,meta_label)",
+      "movable": true
+    },
+    "spriteset_freedan": {
+      "start": 950272,
+      "end": 969435,
+      "type": "&sprite-set"
+    },
+    "spriteset_npc_props": {
+      "start": 973312,
+      "end": 974144,
+      "type": "&sprite-set"
+    },
+    "spriteset_pickups_effects": {
+      "start": 974848,
+      "end": 982479,
+      "type": "&sprite-set"
+    },
+    "spriteset_will_abilities": {
+      "start": 1015808,
+      "end": 1020133,
+      "type": "&sprite-set"
+    },
+    "spriteset_transform_poses": {
+      "start": 1032192,
+      "end": 1043845,
+      "type": "&sprite-set"
+    },
+    "inventory_spritemap": {
+      "start": 1081344,
+      "end": 1085191,
+      "type": "&sprite-set"
+    },
+    "spriteset_shadow": {
+      "start": 1343488,
+      "end": 1355931,
+      "type": "&sprite-set"
+    },
+    "spriteset_freejia_tilefx": {
+      "start": 1359872,
+      "end": 1360072,
+      "type": "&sprite-set"
+    },
+    "spriteset_adrift_wave": {
+      "start": 1360072,
+      "end": 1360172,
+      "type": "&sprite-set"
+    },
+    "spriteset_snake_pit_fx": {
+      "start": 1360172,
+      "end": 1360280,
+      "type": "&sprite-set"
+    },
+    "spriteset_will": {
+      "start": 1409024,
+      "end": 1426465,
+      "type": "&sprite-set"
+    },
+    "palette_bundles": {
+      "start": 1474560,
+      "end": 1497132,
+      "type": "&palette-bundle"
+    },
+    "spriteset_dark_friar": {
+      "start": 1540096,
+      "end": 1541149,
+      "type": "&sprite-set"
+    },
+    "spriteset_aura": {
+      "start": 1544192,
+      "end": 1544618,
+      "type": "&sprite-set"
+    },
+    "spriteset_freedan_fx": {
+      "start": 1548288,
+      "end": 1549554,
+      "type": "&sprite-set"
+    },
+    "spriteset_shadow_fx": {
+      "start": 1552384,
+      "end": 1553318,
+      "type": "&sprite-set"
+    },
+    "spriteset_shadow_aura_body": {
+      "start": 1556480,
+      "end": 1557571,
+      "type": "&sprite-set"
+    },
+    "spriteset_darkgaia_projectile": {
+      "start": 1560576,
+      "end": 1561584,
+      "type": "&sprite-set"
+    }
+  },
+  "sky_garden": {
+    "garden_crash_cutscene": {
+      "start": 237738,
+      "end": 238074,
+      "type": "actor-def",
+      "scene": "garden_crash",
+      "movable": true
+    },
+    "sg4C_spirits": {
+      "start": 389974,
+      "end": 390337,
+      "type": "actor-def",
+      "scene": "garden_main",
+      "movable": true
+    },
+    "sg___hint_spirit": {
+      "start": 390337,
+      "end": 390404,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sg4C_platforms": {
+      "start": 390404,
+      "end": 390622,
+      "type": "actor-def",
+      "scene": "garden_main",
+      "movable": true
+    },
+    "sg52_blocker_enemy_a": {
+      "start": 390622,
+      "end": 390741,
+      "type": "actor-def",
+      "scene": "garden_southwest_underside",
+      "movable": true
+    },
+    "sg52_blocker_enemy_b": {
+      "start": 390741,
+      "end": 390864,
+      "type": "actor-def",
+      "scene": "garden_southwest_underside",
+      "movable": true
+    },
+    "sg52_switch": {
+      "start": 390864,
+      "end": 390985,
+      "type": "actor-def",
+      "scene": "garden_southwest_underside",
+      "movable": true
+    },
+    "sg54_pressure_switch": {
+      "start": 390985,
+      "end": 391019,
+      "type": "actor-def",
+      "scene": "garden_west_underside",
+      "movable": true
+    },
+    "sg4D_jump_handler": {
+      "start": 391019,
+      "end": 391257,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sg51_statue": {
+      "start": 391360,
+      "end": 391415,
+      "type": "actor-def",
+      "scene": "garden_southwest",
+      "movable": true
+    },
+    "sp58_missed_flight": {
+      "start": 425984,
+      "end": 426257,
+      "type": "actor-def",
+      "scene": "garden_descent",
+      "movable": true
+    },
+    "sp58_descent_cutscene": {
+      "start": 426257,
+      "end": 426384,
+      "type": "actor-def",
+      "scene": "garden_descent",
+      "movable": true
+    },
+    "sp58_red_eye": {
+      "start": 426384,
+      "end": 426880,
+      "type": "actor-def",
+      "scene": "garden_descent",
+      "movable": true
+    },
+    "sp58_monologue": {
+      "start": 426880,
+      "end": 427158,
+      "type": "actor-def",
+      "scene": "garden_descent",
+      "movable": true
+    },
+    "sg4C_auto_advance": {
+      "start": 701590,
+      "end": 701616,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sg4D_cyber": {
+      "movable": true,
+      "parts": {
+        "sg4D_blue_cyber": {
+          "start": 701616,
+          "end": 704766,
+          "type": "actor-def"
+        },
+        "sub_0ADD1E": {
+          "start": 711966,
+          "end": 711975,
+          "type": "Code"
+        }
+      }
+    },
+    "sg4D_knight_armor": {
+      "movable": true,
+      "parts": {
+        "sg4D_knight_armor1": {
+          "start": 704766,
+          "end": 705824,
+          "type": "actor-def"
+        },
+        "sub_0ADD59": {
+          "start": 712025,
+          "end": 712038,
+          "type": "Code"
+        },
+        "code_0AD9D2": {
+          "start": 711122,
+          "end": 711250,
+          "order": 712026,
+          "type": "Code"
+        }
+      }
+    },
+    "sg4D_dynapede": {
+      "start": 705824,
+      "end": 706582,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sg4E_nitropede": {
+      "movable": true,
+      "parts": {
+        "sg4E_nitropede1": {
+          "start": 706582,
+          "end": 706607,
+          "type": "actor-def"
+        },
+        "sg4E_nitropede2": {
+          "start": 706607,
+          "end": 707796,
+          "type": "actor-def"
+        }
+      }
+    },
+    "sg4E_plasma_snake": {
+      "start": 707796,
+      "end": 708148,
+      "type": "actor-def",
+      "movable": true
+    },
+    "sg55_mystic_statue": {
+      "start": 708148,
+      "end": 708581,
+      "type": "actor-def",
+      "scene": "viper_lair",
+      "movable": true
+    },
+    "sg55_falling_tile": {
+      "start": 708581,
+      "end": 708608,
+      "type": "actor-def",
+      "scene": "viper_lair",
+      "movable": true
+    },
+    "sg55_viper_arena": {
+      "start": 708608,
+      "end": 708821,
+      "type": "Code",
+      "scene": "viper_lair",
+      "movable": true
+    },
+    "sg55_viper": {
+      "start": 708821,
+      "end": 711122,
+      "type": "actor-def",
+      "scene": "viper_lair",
+      "movable": true
+    },
+    "sg_bird_flight_patterns": {
+      "start": 711250,
+      "end": 711480,
+      "type": "Code",
+      "movable": true
+    }
+  },
+  "angkor_wat": {
+    "future_vision_cutscene": {
+      "start": 238074,
+      "end": 238321,
+      "type": "actor-def",
+      "scene": "future_vision",
+      "movable": true
+    },
+    "awB4_snake_pit_fx": {
+      "start": 563147,
+      "end": 563168,
+      "type": "actor-def",
+      "scene": "snake_pit",
+      "movable": true
+    },
+    "awB0_intro": {
+      "start": 563168,
+      "end": 563294,
+      "type": "actor-def",
+      "scene": "angkor_entrance",
+      "movable": true
+    },
+    "awBD_fall_trigger": {
+      "start": 563294,
+      "end": 563400,
+      "type": "actor-def",
+      "movable": true
+    },
+    "awB2_slider_glide_trigger": {
+      "start": 563400,
+      "end": 563418,
+      "type": "actor-def",
+      "scene": "angkor_outer_east",
+      "movable": true
+    },
+    "awB3_ledge_jump_trigger": {
+      "start": 563418,
+      "end": 563498,
+      "type": "actor-def",
+      "scene": "angkor_outer_north",
+      "movable": true
+    },
+    "awB4_snake_pit_entry": {
+      "start": 563498,
+      "end": 563631,
+      "type": "actor-def",
+      "scene": "snake_pit",
+      "movable": true
+    },
+    "awB7_sliding_gate": {
+      "start": 563631,
+      "end": 563740,
+      "type": "actor-def",
+      "scene": "angkor_inner_gate",
+      "movable": true
+    },
+    "awBC_blinding_light": {
+      "start": 563740,
+      "end": 563875,
+      "type": "actor-def",
+      "scene": "angkor_shrine_crystal",
+      "movable": true
+    },
+    "awBF_spirit_guide": {
+      "start": 563875,
+      "end": 565036,
+      "type": "actor-def",
+      "scene": "angkor_pinnacle",
+      "movable": true
+    },
+    "awBC_bouncing_crystal": {
+      "start": 565036,
+      "end": 565116,
+      "type": "actor-def",
+      "scene": "angkor_shrine_crystal",
+      "movable": true
+    },
+    "awBA_glasses": {
+      "start": 565116,
+      "end": 565244,
+      "type": "actor-def",
+      "scene": "angkor_inner_courtyard",
+      "movable": true
+    },
+    "awB6_bones": {
+      "start": 565244,
+      "end": 565854,
+      "type": "actor-def",
+      "scene": "angkor_outer_courtyard",
+      "movable": true
+    },
+    "awBA_bones": {
+      "start": 565854,
+      "end": 566443,
+      "type": "actor-def",
+      "scene": "angkor_inner_courtyard",
+      "movable": true
+    },
+    "awB0_zip_fly": {
+      "start": 765775,
+      "end": 766388,
+      "type": "actor-def",
+      "movable": true
+    },
+    "awB0_shrubber": {
+      "start": 766388,
+      "end": 766581,
+      "type": "actor-def",
+      "movable": true
+    },
+    "awB0_zombie": {
+      "start": 766581,
+      "end": 768023,
+      "type": "actor-def",
+      "movable": true
+    },
+    "awB1_gorgon": {
+      "start": 768023,
+      "end": 768860,
+      "type": "actor-def",
+      "movable": true
+    },
+    "awB1_wall_walker": {
+      "movable": true,
+      "parts": {
+        "awB1_wall_walker1": {
+          "start": 768860,
+          "end": 769421,
+          "type": "actor-def"
+        },
+        "awB1_wall_walker3": {
+          "start": 769979,
+          "end": 770436,
+          "type": "actor-def"
+        }
+      }
+    },
+    "awB1_goldcap": {
+      "movable": false,
+      "parts": {
+        "awB1_goldcap": {
+          "start": 769421,
+          "end": 769769,
+          "type": "actor-def"
+        },
+        "code_0BBF8C": {
+          "start": 769932,
+          "end": 769979,
+          "type": "Code"
+        }
+      }
+    },
+    "aw_spirit_follower": {
+      "start": 769769,
+      "end": 769932,
+      "type": "Code",
+      "movable": false
+    }
+  },
+  "prologue": {
+    "IrisCircleEffect": {
+      "start": 239290,
+      "end": 239678,
+      "type": "thinker-def",
+      "scene": "prologue_prophecy",
+      "movable": true
+    },
+    "pr8C_prologue1": {
+      "scene": "prologue_prophecy",
+      "movable": true,
+      "parts": {
+        "pr8C_prologue1": {
+          "start": 772610,
+          "end": 772942,
+          "type": "actor-def"
+        },
+        "spritestring_0BD044": {
+          "start": 774212,
+          "end": 774322,
+          "type": "SpriteString"
+        }
+      }
+    },
+    "pr8D_prologue2": {
+      "scene": "prologue_legends",
+      "movable": true,
+      "parts": {
+        "pr8D_prologue2": {
+          "start": 772942,
+          "end": 773451,
+          "type": "actor-def"
+        },
+        "spritestring_0BD0B2": {
+          "start": 774322,
+          "end": 774602,
+          "type": "SpriteString"
+        }
+      }
+    },
+    "pr8E_prologue3": {
+      "scene": "prologue_missing",
+      "movable": true,
+      "parts": {
+        "pr8E_prologue3": {
+          "start": 773451,
+          "end": 773683,
+          "type": "actor-def"
+        },
+        "spritestring_0BD1CA": {
+          "start": 774602,
+          "end": 774690,
+          "type": "SpriteString"
+        }
+      }
+    },
+    "pr8F_prologue4": {
+      "scene": "prologue_mishap",
+      "movable": true,
+      "parts": {
+        "pr8F_prologue4": {
+          "start": 773683,
+          "end": 773753,
+          "type": "actor-def"
+        },
+        "spritestring_0BD222": {
+          "start": 774690,
+          "end": 774770,
+          "type": "SpriteString"
+        }
+      }
+    },
+    "pr8C_prologue5": {
+      "scene": "prologue_prophecy",
+      "movable": true,
+      "parts": {
+        "pr8C_prologue5": {
+          "start": 773753,
+          "end": 773970,
+          "type": "actor-def"
+        },
+        "spritestring_0BD272": {
+          "start": 774770,
+          "end": 774827,
+          "type": "SpriteString"
+        }
+      }
+    },
+    "pr_text_placement_calc": {
+      "start": 773970,
+      "end": 774193,
+      "type": "Code",
+      "movable": true
+    },
+    "pr_thinkers": {
+      "movable": true,
+      "parts": {
+        "e_pr_thinker_0BD031": {
+          "start": 774193,
+          "end": 774201,
+          "type": "Code"
+        },
+        "e_pr_thinker_0BD039": {
+          "start": 774201,
+          "end": 774212,
+          "type": "Code"
+        }
+      }
+    }
+  },
+  "south_cape": {
+    "sc01_smoke": {
+      "start": 294912,
+      "end": 294916,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_seagull": {
+      "start": 294916,
+      "end": 295080,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_girl1": {
+      "start": 295080,
+      "end": 295220,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_girl2": {
+      "start": 295220,
+      "end": 295336,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_girl3": {
+      "start": 295336,
+      "end": 295405,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_salesman": {
+      "start": 295405,
+      "end": 295791,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_fisherman": {
+      "start": 295791,
+      "end": 296084,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_roof_man": {
+      "start": 296084,
+      "end": 296241,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_guard": {
+      "start": 296241,
+      "end": 296532,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_worried_woman": {
+      "start": 296532,
+      "end": 296802,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_startled_woman": {
+      "start": 296802,
+      "end": 297039,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_astronomer": {
+      "start": 297039,
+      "end": 297274,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_sympathetic_woman": {
+      "start": 297274,
+      "end": 297454,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc01_jar_door": {
+      "start": 297458,
+      "end": 297612,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc08_priest": {
+      "start": 297612,
+      "end": 298273,
+      "type": "actor-def",
+      "scene": "church",
+      "movable": true
+    },
+    "sc08_lance": {
+      "start": 298273,
+      "end": 298350,
+      "type": "actor-def",
+      "scene": "church",
+      "movable": true
+    },
+    "sc08_seth": {
+      "start": 298350,
+      "end": 298389,
+      "type": "actor-def",
+      "scene": "church",
+      "movable": true
+    },
+    "sc08_erik": {
+      "start": 298389,
+      "end": 298628,
+      "type": "actor-def",
+      "scene": "church",
+      "movable": true
+    },
+    "sc03_lances_mother": {
+      "start": 298628,
+      "end": 298874,
+      "type": "actor-def",
+      "scene": "lances_house",
+      "movable": true
+    },
+    "sc04_poverty": {
+      "start": 298874,
+      "end": 298974,
+      "type": "actor-def",
+      "scene": "erics_house",
+      "movable": true
+    },
+    "sc04_eriks_father": {
+      "start": 298974,
+      "end": 299090,
+      "type": "actor-def",
+      "scene": "erics_house",
+      "movable": true
+    },
+    "sc04_eriks_mother": {
+      "start": 299090,
+      "end": 299263,
+      "type": "actor-def",
+      "scene": "erics_house",
+      "movable": true
+    },
+    "sc05_seths_mother": {
+      "start": 299263,
+      "end": 299394,
+      "type": "actor-def",
+      "scene": "seths_house",
+      "movable": true
+    },
+    "sc05_seths_father": {
+      "start": 299394,
+      "end": 299484,
+      "type": "actor-def",
+      "scene": "seths_house",
+      "movable": true
+    },
+    "sc07_chef": {
+      "start": 299484,
+      "end": 299564,
+      "type": "actor-def",
+      "scene": "chefs_house",
+      "movable": true
+    },
+    "sc01_sprint_man": {
+      "start": 299564,
+      "end": 299641,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc06_bill": {
+      "start": 299641,
+      "end": 301154,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_lola": {
+      "start": 301154,
+      "end": 302508,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_kara": {
+      "start": 302508,
+      "end": 303575,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_hamlet": {
+      "start": 303575,
+      "end": 303968,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_main_soldier": {
+      "start": 303968,
+      "end": 304175,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_wills_pet": {
+      "start": 304175,
+      "end": 304225,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_monologue": {
+      "start": 304225,
+      "end": 304559,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc06_kara_return": {
+      "scene": "wills_house",
+      "movable": true,
+      "parts": {
+        "sc06_kara_return": {
+          "start": 304559,
+          "end": 305913,
+          "type": "actor-def"
+        },
+        "e_sc06_actor_04AF48": {
+          "start": 307016,
+          "end": 307122,
+          "type": "Code"
+        }
+      }
+    },
+    "sc06_lily": {
+      "start": 305913,
+      "end": 307016,
+      "type": "actor-def",
+      "scene": "wills_house",
+      "movable": true
+    },
+    "sc02_card": {
+      "start": 307122,
+      "end": 307281,
+      "type": "actor-def",
+      "scene": "coastal_cave",
+      "movable": false
+    },
+    "sc02_lance": {
+      "start": 307298,
+      "end": 308309,
+      "type": "actor-def",
+      "scene": "coastal_cave",
+      "movable": true
+    },
+    "sc02_seth": {
+      "scene": "coastal_cave",
+      "movable": true,
+      "parts": {
+        "sc02_seth": {
+          "start": 308309,
+          "end": 309425,
+          "type": "actor-def"
+        },
+        "e_sc02_actor_04B051": {
+          "start": 307281,
+          "end": 307298,
+          "order": 308313,
+          "type": "Code"
+        }
+      }
+    },
+    "sc02_erik": {
+      "start": 309425,
+      "end": 310373,
+      "type": "actor-def",
+      "scene": "coastal_cave",
+      "movable": true
+    },
+    "sc01_house_intro": {
+      "start": 310373,
+      "end": 310840,
+      "type": "actor-def",
+      "scene": "south_cape",
+      "movable": true
+    },
+    "sc02_entry": {
+      "start": 310840,
+      "end": 311184,
+      "type": "actor-def",
+      "scene": "coastal_cave",
+      "movable": false
+    }
+  },
+  "diamond_mine": {
+    "dm3F_switch": {
+      "start": 380960,
+      "end": 381030,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": true
+    },
+    "dm3F_mine_collapse_trigger": {
+      "start": 381030,
+      "end": 381070,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": false
+    },
+    "dm47_imas": {
+      "start": 381070,
+      "end": 381274,
+      "type": "actor-def",
+      "scene": "mine_inner"
+    },
+    "dm47_remus": {
+      "scene": "mine_inner",
+      "parts": {
+        "dm47_remus": {
+          "start": 381274,
+          "end": 381475,
+          "type": "actor-def"
+        }
+      }
+    },
+    "dm47_sam": {
+      "scene": "mine_inner",
+      "parts": {
+        "dm47_sam": {
+          "start": 381475,
+          "end": 382110,
+          "type": "actor-def"
+        }
+      }
+    },
+    "dm_mine_static_prop": {
+      "start": 382110,
+      "end": 382127,
+      "type": "Code",
+      "scene": "mine_inner",
+      "movable": true
+    },
+    "dm45_key": {
+      "start": 382127,
+      "end": 382248,
+      "type": "actor-def",
+      "scene": "mine_morgue",
+      "movable": true
+    },
+    "dm44_cell_door": {
+      "start": 382248,
+      "end": 382494,
+      "type": "actor-def",
+      "scene": "mine_foyer",
+      "movable": true
+    },
+    "dm40_hidden_dark_space": {
+      "start": 382494,
+      "end": 382530,
+      "type": "actor-def",
+      "scene": "mine_collapsed_tunnel",
+      "movable": false
+    },
+    "dm3F_elevator_door": {
+      "start": 382530,
+      "end": 382632,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": true
+    },
+    "dm3F_elevator_sign": {
+      "start": 382632,
+      "end": 382707,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": true
+    },
+    "dm41_solid_wall_setup": {
+      "start": 382707,
+      "end": 382730,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": true
+    },
+    "dm41_bat_spawner": {
+      "start": 382730,
+      "end": 382774,
+      "type": "actor-def",
+      "scene": "mine_zigzag",
+      "movable": true
+    },
+    "dm40_trapped_slave": {
+      "start": 382774,
+      "end": 383130,
+      "type": "actor-def",
+      "scene": "mine_collapsed_tunnel",
+      "movable": true
+    },
+    "dm3E_intro": {
+      "start": 391580,
+      "end": 391958,
+      "type": "actor-def",
+      "scene": "mine_entrance",
+      "movable": true
+    },
+    "dm41_minecart": {
+      "start": 697570,
+      "end": 697766,
+      "type": "actor-def",
+      "scene": "mine_zigzag",
+      "movable": true
+    },
+    "dm43_elevator": {
+      "start": 697766,
+      "end": 698038,
+      "type": "actor-def",
+      "scene": "mine_elevator",
+      "movable": true
+    },
+    "dm3F_laborer": {
+      "start": 698038,
+      "end": 698860,
+      "type": "actor-def",
+      "scene": "mine_main",
+      "movable": true
+    },
+    "dm3D_breakable_wall": {
+      "start": 698860,
+      "end": 698964,
+      "type": "actor-def",
+      "scene": "mine_promise_passage",
+      "movable": true
+    },
+    "dm3D_flayzer": {
+      "start": 698964,
+      "end": 700405,
+      "type": "actor-def",
+      "movable": true
+    },
+    "dm3D_grundit": {
+      "start": 700405,
+      "end": 700595,
+      "type": "actor-def",
+      "movable": true
+    },
+    "dm3D_eye_stalker": {
+      "movable": true,
+      "parts": {
+        "dm3D_eye_stalker1": {
+          "start": 700595,
+          "end": 701590,
+          "type": "actor-def"
+        },
+        "code_0ADD66": {
+          "start": 712038,
+          "end": 712094,
+          "type": "Code"
+        }
+      }
+    },
+    "dm_follower_behavior": {
+      "movable": true,
+      "parts": {
+        "dm_func_0ADB6B": {
+          "start": 711531,
+          "end": 711765,
+          "type": "Code"
+        },
+        "dm_sub_0ADD27": {
+          "start": 711975,
+          "end": 712025,
+          "type": "Code"
+        }
+      }
+    }
+  },
+  "nazca": {
+    "na49_neil": {
+      "start": 383130,
+      "end": 384316,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_lily": {
+      "start": 384316,
+      "end": 385048,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": false
+    },
+    "na49_kara": {
+      "start": 385048,
+      "end": 385346,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": false
+    },
+    "na49_lance": {
+      "start": 385346,
+      "end": 385685,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_erik": {
+      "start": 385685,
+      "end": 385797,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_tank": {
+      "start": 385797,
+      "end": 386035,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_wings": {
+      "start": 386035,
+      "end": 386263,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_telescope": {
+      "start": 386263,
+      "end": 386362,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na49_camera": {
+      "start": 386362,
+      "end": 386631,
+      "type": "actor-def",
+      "scene": "neils_cottage",
+      "movable": true
+    },
+    "na4B_buried_tile": {
+      "start": 386631,
+      "end": 387137,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_neil": {
+      "start": 387137,
+      "end": 388235,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_kara": {
+      "start": 388235,
+      "end": 388769,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_lance": {
+      "start": 388769,
+      "end": 389097,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_lily": {
+      "start": 389097,
+      "end": 389625,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_erik": {
+      "start": 389625,
+      "end": 389871,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    },
+    "na4B_spirit": {
+      "start": 389871,
+      "end": 389974,
+      "type": "actor-def",
+      "scene": "nazca",
+      "movable": true
+    }
+  },
+  "great_wall": {
+    "gw82_trail_intro": {
+      "start": 505135,
+      "end": 505246,
+      "type": "actor-def",
+      "scene": "wall_entrance",
+      "movable": true
+    },
+    "gw82_necklace_stone": {
+      "start": 505246,
+      "end": 505463,
+      "type": "actor-def",
+      "movable": true
+    },
+    "gw83_lily": {
+      "start": 505463,
+      "end": 505715,
+      "type": "actor-def",
+      "scene": "wall_dive",
+      "movable": true
+    },
+    "gw8B_lance_lily": {
+      "movable": true,
+      "scene": "wall_inner",
+      "parts": {
+        "gw8B_lance": {
+          "start": 505715,
+          "end": 505892,
+          "type": "actor-def"
+        },
+        "dialogstring_07B824": {
+          "start": 505892,
+          "end": 506557,
+          "type": "DialogString"
+        },
+        "e_gw8B_lily": {
+          "start": 506557,
+          "end": 507112,
+          "type": "Code"
+        }
+      }
+    },
+    "gw85_retractable_gate": {
+      "start": 507112,
+      "end": 507159,
+      "type": "actor-def",
+      "scene": "wall_rampway",
+      "movable": true
+    },
+    "gw85_short_switch_spear": {
+      "start": 507159,
+      "end": 507206,
+      "type": "actor-def",
+      "scene": "wall_rampway",
+      "movable": true
+    },
+    "gw85_long_switch_spear": {
+      "start": 507206,
+      "end": 507253,
+      "type": "actor-def",
+      "scene": "wall_rampway",
+      "movable": true
+    },
+    "gw85_multi_switch_spear": {
+      "start": 507253,
+      "end": 507300,
+      "type": "actor-def",
+      "scene": "wall_rampway",
+      "movable": true
+    },
+    "gw83_switch": {
+      "start": 507300,
+      "end": 507368,
+      "type": "actor-def",
+      "scene": "wall_dive",
+      "movable": true
+    },
+    "gw88_tomb_dark_space": {
+      "start": 507368,
+      "end": 507426,
+      "type": "actor-def",
+      "scene": "wall_tomb",
+      "movable": true
+    },
+    "gw85_spin_dash_gate": {
+      "start": 518401,
+      "end": 518439,
+      "type": "actor-def",
+      "scene": "wall_rampway",
+      "movable": true
+    },
+    "gw8A_sand_fanger": {
+      "scene": "sand_fanger_lair",
+      "parts": {
+        "btF5_neo_fanger": {
+          "start": 753664,
+          "end": 756728,
+          "type": "actor-def"
+        }
+      }
+    },
+    "gw88_short_wall_spear": {
+      "start": 756728,
+      "end": 756784,
+      "type": "actor-def",
+      "scene": "wall_tomb",
+      "movable": true
+    },
+    "gw82_wall_spear": {
+      "start": 756784,
+      "end": 756848,
+      "type": "actor-def",
+      "movable": true
+    },
+    "gw82_fire_bug": {
+      "start": 756848,
+      "end": 757182,
+      "type": "actor-def",
+      "movable": true
+    },
+    "gw82_eyesore": {
+      "start": 757182,
+      "end": 757490,
+      "type": "actor-def",
+      "movable": true
+    },
+    "gw82_archer": {
+      "start": 757490,
+      "end": 758819,
+      "type": "actor-def",
+      "movable": true
+    },
+    "gw83_asp": {
+      "start": 758819,
+      "end": 759867,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "euro": {
+    "eu91_intro": {
+      "start": 507426,
+      "end": 507995,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu91_merchant_counter": {
+      "start": 507995,
+      "end": 508518,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu91_crate": {
+      "start": 508518,
+      "end": 508550,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu91_merchant": {
+      "start": 508550,
+      "end": 508930,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu91_men1": {
+      "start": 508930,
+      "end": 509777,
+      "type": "actor-def",
+      "movable": true
+    },
+    "eu91_women1": {
+      "start": 509777,
+      "end": 510250,
+      "type": "actor-def",
+      "movable": true
+    },
+    "eu91_men2": {
+      "start": 510250,
+      "end": 510565,
+      "type": "actor-def",
+      "movable": true
+    },
+    "eu91_women2": {
+      "start": 510565,
+      "end": 510869,
+      "type": "actor-def",
+      "movable": true
+    },
+    "eu97_clerk1": {
+      "start": 510869,
+      "end": 511033,
+      "type": "actor-def",
+      "scene": "flea_market",
+      "movable": true
+    },
+    "eu97_clerk2": {
+      "start": 511033,
+      "end": 511219,
+      "type": "actor-def",
+      "scene": "flea_market",
+      "movable": true
+    },
+    "eu97_life_medicine": {
+      "start": 511219,
+      "end": 511450,
+      "type": "actor-def",
+      "scene": "flea_market",
+      "movable": true
+    },
+    "eu97_dark_medicine": {
+      "start": 511450,
+      "end": 511738,
+      "type": "actor-def",
+      "scene": "flea_market",
+      "movable": true
+    },
+    "eu94_employee": {
+      "start": 511738,
+      "end": 512081,
+      "type": "actor-def",
+      "scene": "rolek_office",
+      "movable": true
+    },
+    "eu91_peeking_man": {
+      "start": 512081,
+      "end": 512140,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "euro_bg_scroll_actor": {
+      "start": 512140,
+      "end": 512153,
+      "type": "actor-def",
+      "movable": true
+    },
+    "eu9D_slaves": {
+      "start": 512153,
+      "end": 512567,
+      "type": "actor-def",
+      "scene": "dark_chapel",
+      "movable": true
+    },
+    "eu9D_bones": {
+      "start": 512567,
+      "end": 512594,
+      "type": "actor-def",
+      "scene": "dark_chapel",
+      "movable": true
+    },
+    "eu91_shop_queue": {
+      "start": 512594,
+      "end": 513493,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu91_shop_door": {
+      "start": 513493,
+      "end": 513511,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu92_rofsky": {
+      "start": 513511,
+      "end": 513950,
+      "type": "actor-def",
+      "scene": "geezer_central",
+      "movable": true
+    },
+    "eu92_erasquez": {
+      "start": 513950,
+      "end": 514437,
+      "type": "actor-def",
+      "scene": "geezer_central",
+      "movable": true
+    },
+    "eu96_kara": {
+      "start": 514437,
+      "end": 514717,
+      "type": "actor-def",
+      "scene": "guest_room",
+      "movable": true
+    },
+    "eu96_erik": {
+      "start": 514717,
+      "end": 514853,
+      "type": "actor-def",
+      "scene": "guest_room",
+      "movable": true
+    },
+    "eu96_neil": {
+      "start": 514853,
+      "end": 515844,
+      "type": "actor-def",
+      "scene": "guest_room",
+      "movable": true
+    },
+    "eu95_ann": {
+      "start": 515844,
+      "end": 516538,
+      "type": "actor-def",
+      "scene": "rolek_mansion",
+      "movable": true
+    },
+    "eu95_neils_father": {
+      "start": 516538,
+      "end": 516823,
+      "type": "actor-def",
+      "scene": "rolek_mansion",
+      "movable": true
+    },
+    "eu95_neils_mother": {
+      "start": 516823,
+      "end": 516986,
+      "type": "actor-def",
+      "scene": "rolek_mansion",
+      "movable": true
+    },
+    "eu95_neil": {
+      "start": 516986,
+      "end": 517308,
+      "type": "actor-def",
+      "scene": "rolek_mansion",
+      "movable": true
+    },
+    "eu91_book": {
+      "start": 517308,
+      "end": 517387,
+      "type": "actor-def",
+      "scene": "euro",
+      "movable": true
+    },
+    "eu93_found": {
+      "start": 517387,
+      "end": 517485,
+      "type": "actor-def",
+      "scene": "power_house",
+      "movable": true
+    },
+    "eu9D_altar": {
+      "start": 517485,
+      "end": 517636,
+      "type": "actor-def",
+      "scene": "dark_chapel",
+      "movable": true
+    },
+    "eu9A_friezer": {
+      "start": 517636,
+      "end": 517782,
+      "type": "actor-def",
+      "scene": "friezers_house"
+    },
+    "eu9A_max": {
+      "scene": "friezers_house",
+      "parts": {
+        "eu9A_max": {
+          "start": 517782,
+          "end": 517907,
+          "type": "actor-def"
+        }
+      }
+    },
+    "eu9A_rudy": {
+      "scene": "friezers_house",
+      "parts": {
+        "eu9A_rudy": {
+          "start": 517907,
+          "end": 517981,
+          "type": "actor-def"
+        }
+      }
+    }
+  },
+  "pyramid": {
+    "pyD0_ledge_jump_trigger": {
+      "start": 570770,
+      "end": 570984,
+      "type": "actor-def",
+      "movable": true
+    },
+    "pyCC_dark_space_portal": {
+      "start": 570984,
+      "end": 571042,
+      "type": "actor-def",
+      "scene": "pyramid_main",
+      "movable": true
+    },
+    "pyCC_entrance_portal": {
+      "scene": "pyramid_main",
+      "movable": true,
+      "parts": {
+        "pyCC_entrance_portal": {
+          "start": 571042,
+          "end": 571124,
+          "type": "actor-def"
+        },
+        "dialogstring_08B70D": {
+          "start": 571149,
+          "end": 571213,
+          "type": "DialogString"
+        }
+      }
+    },
+    "py_death_particle": {
+      "start": 571124,
+      "end": 571149,
+      "type": "actor-def",
+      "movable": true
+    },
+    "pyCD_flame_statue": {
+      "start": 571213,
+      "end": 571368,
+      "type": "actor-def",
+      "scene": "puzzle_room",
+      "movable": true
+    },
+    "pyCD_jackal": {
+      "scene": "puzzle_room",
+      "movable": true,
+      "parts": {
+        "pyCD_jackal": {
+          "start": 571422,
+          "end": 572720,
+          "type": "actor-def"
+        },
+        "code_08B7E8": {
+          "start": 571368,
+          "end": 571422,
+          "order": 572576,
+          "type": "Code"
+        }
+      }
+    },
+    "pyCD_kara": {
+      "start": 572720,
+      "end": 573949,
+      "type": "actor-def",
+      "scene": "puzzle_room",
+      "movable": true
+    },
+    "pyCD_explorer": {
+      "start": 573949,
+      "end": 574170,
+      "type": "actor-def",
+      "scene": "puzzle_room",
+      "movable": true
+    },
+    "pyD6_vader_barrier_upper": {
+      "start": 574170,
+      "end": 574461,
+      "type": "actor-def",
+      "scene": "pyramid_vader_a",
+      "movable": true
+    },
+    "pyD6_vader_barrier_lower": {
+      "start": 574461,
+      "end": 574698,
+      "type": "actor-def",
+      "scene": "pyramid_vader_a",
+      "movable": true
+    },
+    "pyD7_sliding_wall": {
+      "start": 574698,
+      "end": 574922,
+      "type": "actor-def",
+      "scene": "pyramid_vader_b",
+      "movable": true
+    },
+    "pyD9_dangerslide_controller": {
+      "start": 574922,
+      "end": 575210,
+      "type": "actor-def",
+      "scene": "pyramid_dangerslide_b",
+      "movable": true
+    },
+    "pyD4_falling_orb": {
+      "start": 575210,
+      "end": 575359,
+      "type": "actor-def",
+      "scene": "pyramid_trickle_a",
+      "movable": true
+    },
+    "pyDA_lithograph1": {
+      "start": 575359,
+      "end": 575564,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyDA_lithograph2": {
+      "start": 575564,
+      "end": 575732,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyDA_lithograph3": {
+      "start": 575732,
+      "end": 575900,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyDA_lithograph4": {
+      "start": 575900,
+      "end": 576068,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyDA_lithograph5": {
+      "start": 576068,
+      "end": 576236,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyDA_lithograph6": {
+      "start": 576236,
+      "end": 576404,
+      "type": "actor-def",
+      "scene": "heiroglyph_room",
+      "movable": false
+    },
+    "pyCD_puzzle": {
+      "scene": "puzzle_room",
+      "movable": true,
+      "parts": {
+        "pyCD_puzzle": {
+          "start": 576410,
+          "end": 576876,
+          "type": "actor-def"
+        },
+        "hieroglyphMetatiles": {
+          "start": 576404,
+          "end": 576410,
+          "order": 576414,
+          "type": "Byte"
+        }
+      }
+    },
+    "pyCC_portal": {
+      "start": 576876,
+      "end": 577042,
+      "type": "actor-def",
+      "scene": "pyramid_main",
+      "movable": true
+    },
+    "pyDD_mystic_statue": {
+      "start": 577042,
+      "end": 577184,
+      "type": "actor-def",
+      "scene": "mummy_queen_lair",
+      "movable": true
+    },
+    "CollisionLayerRenderer": {
+      "start": 637719,
+      "end": 637879,
+      "type": "Code",
+      "movable": true
+    },
+    "pyDD_queen_arena_boundary": {
+      "start": 763359,
+      "end": 763418,
+      "type": "actor-def",
+      "scene": "mummy_queen_lair",
+      "movable": true
+    },
+    "pyDD_mummy_queen": {
+      "scene": "mummy_queen_lair",
+      "movable": false,
+      "parts": {
+        "btF6_neo_queen": {
+          "start": 763418,
+          "end": 764586,
+          "type": "actor-def"
+        },
+        "code_0BAC7D": {
+          "start": 765053,
+          "end": 765108,
+          "type": "Code"
+        }
+      }
+    },
+    "pyDD_queen_orb_shot": {
+      "start": 764586,
+      "end": 764851,
+      "type": "Code",
+      "scene": "mummy_queen_lair",
+      "movable": false
+    },
+    "pyDD_queen_spirit_attack": {
+      "start": 764851,
+      "end": 765053,
+      "type": "Code",
+      "scene": "mummy_queen_lair",
+      "movable": false
+    },
+    "mummy_queen_angle_table": {
+      "start": 765108,
+      "end": 765116,
+      "type": "Binary",
+      "scene": "mummy_queen_lair",
+      "movable": false
+    },
+    "pyDD_queen_phase_transition": {
+      "start": 765116,
+      "end": 765291,
+      "type": "Code",
+      "scene": "mummy_queen_lair",
+      "movable": false
+    },
+    "pyDD_queen_debris": {
+      "start": 765291,
+      "end": 765374,
+      "type": "Code",
+      "scene": "mummy_queen_lair",
+      "movable": false
+    },
+    "pyDD_queen_invincible_orb": {
+      "start": 765374,
+      "end": 765383,
+      "type": "actor-def",
+      "scene": "mummy_queen_lair",
+      "movable": true
+    },
+    "pyDD_teleporter": {
+      "start": 765383,
+      "end": 765775,
+      "type": "actor-def",
+      "scene": "mummy_queen_lair",
+      "movable": true
+    },
+    "pyD2_haunt": {
+      "start": 770436,
+      "end": 770973,
+      "type": "actor-def",
+      "movable": true
+    },
+    "pyCE_tuts": {
+      "start": 770973,
+      "end": 771491,
+      "type": "actor-def",
+      "movable": true
+    },
+    "pyCC_mystic_ball": {
+      "start": 771491,
+      "end": 771992,
+      "type": "actor-def",
+      "movable": true
+    },
+    "pyCC_blaster": {
+      "start": 771992,
+      "end": 772246,
+      "type": "actor-def",
+      "movable": true
+    }
+  },
+  "mansion": {
+    "sEA_solid_arm": {
+      "start": 587529,
+      "end": 588906,
+      "type": "actor-def",
+      "scene": "solid_arm_lair",
+      "movable": true
+    },
+    "sE9_mansion_intro": {
+      "start": 588906,
+      "end": 589055,
+      "type": "actor-def",
+      "scene": "mansion",
+      "movable": true
+    },
+    "btEA_conveyor_controller": {
+      "scene": "solid_arm_lair",
+      "movable": true,
+      "parts": {
+        "btEA_conveyor_controller": {
+          "start": 711765,
+          "end": 711934,
+          "type": "actor-def"
+        },
+        "sc_ix_0ADCFE": {
+          "start": 711934,
+          "end": 711941,
+          "type": "conveyor-index"
+        },
+        "sc_data_0ADD05": {
+          "start": 711941,
+          "end": 711966,
+          "type": "conveyor-zone"
+        }
+      }
+    }
+  }
+}

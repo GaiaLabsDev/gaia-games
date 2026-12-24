@@ -1,0 +1,56 @@
+# Shops and the arena
+
+## Shop lists
+
+25 lists at `$C1:83C2`, 64 bytes each: 16 entries (`shop_entry`) of an item word (category and id, see [items.md](items.md)) and a flag number. A text opens a list with a code such as `[ShopWeapons1]` ([text.md](text.md)). `scripts/analysis/shop-lists.mjs` prints them (`25 0183C2` for all).
+
+| Kind | Text codes | Lists | In use |
+|---|---|---|---|
+| items | `1F`–`23` | `$C1:83C2`–`84C2` | 4 |
+| weapons | `15`–`19` | `$C1:8502`–`8602` | 4 |
+| armor, shields, helmets | `1A`–`1E` | `$C1:8642`–`8742` | 3 |
+| magic | `24`–`28` | `$C1:8782`–`8882` | 2 |
+| jades | `29`–`2D` | `$C1:88C2`–`89C2` | 2 |
+
+"In use" counts the lists that look like a real shop; the others hold only the same repeated filler goods.
+
+`ShopListBuild` copies the entries whose flag is set to `$0100`. Flag 2 is set and flag 1 cleared by `BaseFlagsSet`, which every shop calls before it builds its list, so 2 means "always" and 1 "never". Other numbers are story flags: the first weapon list adds Morning Star, Steel Buster and Tomahawk with flag `$0E`; the jade lists offer Foundation, Crimson, Light and Life with flags `$C9`, `$ED`, `$F8`, `$21`. Magic is also left out when flag `$26C` + id is set (`ShopListBuildMagic`), probably because it is already known.
+
+Paying is `GoldPay` (`$72` from the gold at `$0374`, carry set if there is not enough). Selling pays half of the price; for a shield the half price is scaled by its remaining endurance (`ShieldSellPrice`).
+
+Checks against the walkthrough:
+
+- `[ShopMagic1]` sells Magic Shield 6000, Impulse 8000, Bound 7000 and Slow 5000: the magic shop of Arcs.
+- `[ShopMagic2]` adds Flame Ring, Fire Ball, Lightning and Ghost: the magic shop of Toronto.
+- `[ShopJades1]` has the five jades of the jade merchant and their prices.
+
+The Arcs and Toronto inns: see Return points in [room-loading.md](room-loading.md).
+
+Which room each other list belongs to needs the dialogue text.
+
+## The table of text routines
+
+`text_routines_02C49B`: 140 long code pointers. Unused numbers point to the shared empty routine `$C2:C63F`. The routines from `$C2:1BDA` to `$C2:77..` are inns, shops, the arena and events; most were never run in a logged play and are decoded from this table and the menu tables (`JSL $C0:153C`, handler list in `$88`).
+
+## The arena
+
+52 matches, table `$C6:05AC`, records from `$C1:70D4` (`arena_match`, 6 bytes). The match is picked at random (`$C2:5339`, 0 to `$33`).
+
+| Offset | Meaning |
+|---|---|
+| +0, +1 | the two fighters, 0–11 |
+| +2 Word | payout for the first fighter × 100 (`$00D2` = 2.10) |
+| +4 Word | payout for the second fighter × 100 |
+
+`ArenaPayoutFind` takes +2 or +4 by the fighter the player backed and multiplies it by the two-digit stake (`+$52` × 10 + `+$50` of the menu object), so one stake unit is worth 100 gold at 1.00.
+
+| Fighter | Object type | Name (`$C6:0658`) | Fighter | Object type | Name |
+|---|---|---|---|---|---|
+| 0 | `3C` | Morguai | 6 | `42` | Dragonite |
+| 1 | `3D` | BlustOwk | 7 | `43` | Gr.Lance |
+| 2 | `3E` | Bug-Aug | 8 | `44` | Bachoff |
+| 3 | `3F` | Sabarri | 9 | `45` | Ball Man |
+| 4 | `40` | Dk.Hirai | 10 | `46` | Iron Bear |
+| 5 | `41` | Chocoff | 11 | `47` | King Bull |
+
+`$C6:067C` points to one table of 301 bytes per fighter (`arena_moves_…`): three groups of 100 values and a last byte `$81` + fighter. The values look like moves chosen by a percentage; the code that reads them (`ArenaMovesFind` finds the table) is not fully read.

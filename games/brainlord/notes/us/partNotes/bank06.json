@@ -1,0 +1,15 @@
+{
+    "accessories_table_0601F2": "Record by accessory id.",
+    "arena_match_table_0605AC": "The two fighters by arena match.",
+    "armor_table_0603A5": "Record by armor id.",
+    "dictionary_table_06045C": "Words of the text codes $88 and up, long pointers.",
+    "enemy_stat_table_060084": "Stats record by enemy id, 81 long pointers; entry 0 is not a stats record.",
+    "helmets_table_0603C3": "Record by helmet id.",
+    "items_table_060177": "Record by item id.",
+    "jades_table_0602D0": "Record by jade id.",
+    "keys_table_060210": "Record by key item id.",
+    "magic_table_0603FF": "Record by magic id.",
+    "return_points_065B7B": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
+    "shields_table_0603E1": "Record by shield id.",
+    "weapons_table_060348": "Record by weapon id."
+}

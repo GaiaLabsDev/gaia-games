@@ -1,0 +1,2177 @@
+{
+  "system": {
+    "": {
+      "palettes_bg_010000": {
+        "start": 65536,
+        "end": 73728,
+        "type": "Palette"
+      },
+      "palettes_sprite_012400": {
+        "start": 74752,
+        "end": 82944,
+        "type": "Palette"
+      },
+      "demoinput_015000": {
+        "start": 86016,
+        "end": 88576,
+        "type": "DemoInput"
+      },
+      "demoinput_015A00": {
+        "start": 88576,
+        "end": 91136,
+        "type": "DemoInput"
+      },
+      "demoinput_016400": {
+        "start": 91136,
+        "end": 93696,
+        "type": "DemoInput"
+      },
+      "spritegfx_040000": {
+        "start": 262144,
+        "end": 263168,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_040400": {
+        "start": 263168,
+        "end": 264192,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_040800": {
+        "start": 264192,
+        "end": 266240,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_041000": {
+        "start": 266240,
+        "end": 277504,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_043C00": {
+        "start": 277504,
+        "end": 289792,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_046C00": {
+        "start": 289792,
+        "end": 294912,
+        "type": "BitmapRaw"
+      },
+      "sample_00": {
+        "start": 302014,
+        "end": 303508,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_01": {
+        "start": 303508,
+        "end": 306092,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_02": {
+        "start": 306092,
+        "end": 306704,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_03": {
+        "start": 306704,
+        "end": 308504,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_04": {
+        "start": 308504,
+        "end": 309990,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_05": {
+        "start": 309990,
+        "end": 313158,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_06": {
+        "start": 313158,
+        "end": 314806,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_07": {
+        "start": 314806,
+        "end": 316012,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_08": {
+        "start": 316012,
+        "end": 316490,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_09": {
+        "start": 316490,
+        "end": 317508,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_10": {
+        "start": 317508,
+        "end": 317652,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_11": {
+        "start": 317652,
+        "end": 320776,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_12": {
+        "start": 320776,
+        "end": 322676,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_13": {
+        "start": 322676,
+        "end": 324594,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_14": {
+        "start": 324594,
+        "end": 324694,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_15": {
+        "start": 324694,
+        "end": 326440,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_16": {
+        "start": 326440,
+        "end": 361548,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_17": {
+        "start": 361548,
+        "end": 365004,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_18": {
+        "start": 365004,
+        "end": 368046,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_19": {
+        "start": 368046,
+        "end": 369964,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_20": {
+        "start": 369964,
+        "end": 370468,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_21": {
+        "start": 370468,
+        "end": 372340,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_22": {
+        "start": 372340,
+        "end": 372682,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_23": {
+        "start": 372682,
+        "end": 373078,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_24": {
+        "start": 373078,
+        "end": 373492,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_25": {
+        "start": 373492,
+        "end": 373754,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_26": {
+        "start": 373754,
+        "end": 373826,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_27": {
+        "start": 373826,
+        "end": 373908,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_28": {
+        "start": 373908,
+        "end": 374502,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_29": {
+        "start": 374502,
+        "end": 374592,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_30": {
+        "start": 374592,
+        "end": 375510,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_31": {
+        "start": 375510,
+        "end": 379290,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_32": {
+        "start": 379290,
+        "end": 381000,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_33": {
+        "start": 381000,
+        "end": 381370,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_34": {
+        "start": 381370,
+        "end": 381388,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_35": {
+        "start": 381388,
+        "end": 382478,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_36": {
+        "start": 382478,
+        "end": 383280,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_37": {
+        "start": 383280,
+        "end": 383676,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_38": {
+        "start": 383676,
+        "end": 384442,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_39": {
+        "start": 384442,
+        "end": 385280,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_40": {
+        "start": 385280,
+        "end": 386288,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_41": {
+        "start": 386288,
+        "end": 387774,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_42": {
+        "start": 387774,
+        "end": 388386,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_43": {
+        "start": 388386,
+        "end": 388746,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_44": {
+        "start": 388746,
+        "end": 390726,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_45": {
+        "start": 390726,
+        "end": 391122,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_46": {
+        "start": 391122,
+        "end": 392698,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_47": {
+        "start": 392698,
+        "end": 426106,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_48": {
+        "start": 426106,
+        "end": 426962,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_49": {
+        "start": 426962,
+        "end": 427872,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_50": {
+        "start": 427872,
+        "end": 428422,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_51": {
+        "start": 428422,
+        "end": 431276,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_52": {
+        "start": 431276,
+        "end": 433256,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sample_53": {
+        "start": 433256,
+        "end": 435264,
+        "type": "Sample",
+        "upper": true,
+        "split": true
+      },
+      "sound_driver": {
+        "start": 435264,
+        "end": 441852,
+        "type": "SoundDriver",
+        "upper": true,
+        "split": true
+      },
+      "effect_00": {
+        "start": 442470,
+        "end": 442514,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_01": {
+        "start": 442514,
+        "end": 442568,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_02": {
+        "start": 442568,
+        "end": 442654,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_03": {
+        "start": 442654,
+        "end": 442706,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_04": {
+        "start": 442706,
+        "end": 442724,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_05": {
+        "start": 442724,
+        "end": 442752,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_06": {
+        "start": 442752,
+        "end": 442770,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_07": {
+        "start": 442770,
+        "end": 442844,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_08": {
+        "start": 442844,
+        "end": 442916,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_09": {
+        "start": 442916,
+        "end": 443004,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_10": {
+        "start": 443004,
+        "end": 443060,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_11": {
+        "start": 443060,
+        "end": 443166,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_12": {
+        "start": 443166,
+        "end": 443232,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_13": {
+        "start": 443232,
+        "end": 443328,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_14": {
+        "start": 443328,
+        "end": 443400,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_15": {
+        "start": 443400,
+        "end": 443490,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_16": {
+        "start": 443490,
+        "end": 443538,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_17": {
+        "start": 443538,
+        "end": 443574,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_18": {
+        "start": 443574,
+        "end": 443608,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_19": {
+        "start": 443608,
+        "end": 443670,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_20": {
+        "start": 443670,
+        "end": 443696,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_21": {
+        "start": 443696,
+        "end": 443724,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_22": {
+        "start": 443724,
+        "end": 443766,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_23": {
+        "start": 443766,
+        "end": 443830,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_24": {
+        "start": 443830,
+        "end": 443920,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_25": {
+        "start": 443920,
+        "end": 443946,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_26": {
+        "start": 443946,
+        "end": 444000,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_27": {
+        "start": 444000,
+        "end": 444052,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_28": {
+        "start": 444052,
+        "end": 444098,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_29": {
+        "start": 444098,
+        "end": 444144,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_30": {
+        "start": 444144,
+        "end": 444172,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_31": {
+        "start": 444172,
+        "end": 444226,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_32": {
+        "start": 444226,
+        "end": 444506,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_33": {
+        "start": 444506,
+        "end": 444594,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_34": {
+        "start": 444594,
+        "end": 444642,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_35": {
+        "start": 444642,
+        "end": 444668,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_36": {
+        "start": 444668,
+        "end": 444728,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_37": {
+        "start": 444728,
+        "end": 444806,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_38": {
+        "start": 444806,
+        "end": 445088,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_39": {
+        "start": 445088,
+        "end": 445182,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_40": {
+        "start": 445182,
+        "end": 445288,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_41": {
+        "start": 445288,
+        "end": 445356,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_42": {
+        "start": 445356,
+        "end": 445412,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_43": {
+        "start": 445412,
+        "end": 445456,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_44": {
+        "start": 445456,
+        "end": 445484,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_45": {
+        "start": 445484,
+        "end": 445534,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_46": {
+        "start": 445534,
+        "end": 445600,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_47": {
+        "start": 445600,
+        "end": 445674,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_48": {
+        "start": 445674,
+        "end": 445738,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_49": {
+        "start": 445738,
+        "end": 445830,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_50": {
+        "start": 445830,
+        "end": 445870,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_51": {
+        "start": 445870,
+        "end": 445960,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_52": {
+        "start": 445960,
+        "end": 445986,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_53": {
+        "start": 445986,
+        "end": 446036,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_54": {
+        "start": 446036,
+        "end": 446116,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_55": {
+        "start": 446116,
+        "end": 446222,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_56": {
+        "start": 446222,
+        "end": 446290,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_57": {
+        "start": 446290,
+        "end": 446322,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_58": {
+        "start": 446322,
+        "end": 446418,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_59": {
+        "start": 446418,
+        "end": 446444,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_60": {
+        "start": 446444,
+        "end": 446496,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_61": {
+        "start": 446496,
+        "end": 446552,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_62": {
+        "start": 446552,
+        "end": 446608,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_63": {
+        "start": 446608,
+        "end": 446678,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_64": {
+        "start": 446678,
+        "end": 446728,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_65": {
+        "start": 446728,
+        "end": 446830,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_66": {
+        "start": 446830,
+        "end": 446924,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_67": {
+        "start": 446924,
+        "end": 446956,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_68": {
+        "start": 446956,
+        "end": 446988,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_69": {
+        "start": 446988,
+        "end": 447042,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_70": {
+        "start": 447042,
+        "end": 447096,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_71": {
+        "start": 447096,
+        "end": 447154,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_72": {
+        "start": 447154,
+        "end": 447194,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_73": {
+        "start": 447194,
+        "end": 447226,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_74": {
+        "start": 447226,
+        "end": 447276,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_75": {
+        "start": 447276,
+        "end": 447302,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "effect_76": {
+        "start": 447302,
+        "end": 447414,
+        "type": "SoundEffect",
+        "upper": true,
+        "split": true
+      },
+      "song_00": {
+        "start": 447672,
+        "end": 450956,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_01": {
+        "start": 450956,
+        "end": 453932,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_02": {
+        "start": 453932,
+        "end": 457578,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_03": {
+        "start": 457578,
+        "end": 492228,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "icongfx_070000": {
+        "start": 458752,
+        "end": 461312,
+        "type": "BitmapRaw"
+      },
+      "icongfx_070A00": {
+        "start": 461312,
+        "end": 462848,
+        "type": "BitmapRaw"
+      },
+      "icongfx_071000": {
+        "start": 462848,
+        "end": 464384,
+        "type": "BitmapRaw"
+      },
+      "icongfx_071600": {
+        "start": 464384,
+        "end": 465408,
+        "type": "BitmapRaw"
+      },
+      "icongfx_071A00": {
+        "start": 465408,
+        "end": 466432,
+        "type": "BitmapRaw"
+      },
+      "icongfx_071E00": {
+        "start": 466432,
+        "end": 466944,
+        "type": "BitmapRaw"
+      },
+      "icongfx_072000": {
+        "start": 466944,
+        "end": 471040,
+        "type": "BitmapRaw"
+      },
+      "icongfx_073000": {
+        "start": 471040,
+        "end": 475136,
+        "type": "BitmapRaw"
+      },
+      "font_074000": {
+        "start": 475136,
+        "end": 491520,
+        "type": "BitmapRaw"
+      },
+      "song_04": {
+        "start": 492228,
+        "end": 494746,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_05": {
+        "start": 494746,
+        "end": 497132,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_06": {
+        "start": 497132,
+        "end": 499382,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_07": {
+        "start": 499382,
+        "end": 501480,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_08": {
+        "start": 501480,
+        "end": 503452,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_09": {
+        "start": 503452,
+        "end": 505956,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_10": {
+        "start": 505956,
+        "end": 507092,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_11": {
+        "start": 507092,
+        "end": 509566,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_12": {
+        "start": 509566,
+        "end": 512042,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_13": {
+        "start": 512042,
+        "end": 513350,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_14": {
+        "start": 513350,
+        "end": 513640,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_15": {
+        "start": 513640,
+        "end": 513918,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_16": {
+        "start": 513918,
+        "end": 514670,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_17": {
+        "start": 514670,
+        "end": 515932,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_18": {
+        "start": 515932,
+        "end": 518256,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_19": {
+        "start": 518256,
+        "end": 520418,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_20": {
+        "start": 520418,
+        "end": 522348,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_21": {
+        "start": 522348,
+        "end": 557710,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "uigfx_080000": {
+        "start": 524288,
+        "end": 528384,
+        "type": "BitmapRaw"
+      },
+      "uigfx_081000": {
+        "start": 528384,
+        "end": 532480,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_082600": {
+        "start": 534016,
+        "end": 540160,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_083E00": {
+        "start": 540160,
+        "end": 541184,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_084200": {
+        "start": 541184,
+        "end": 544256,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_084E00": {
+        "start": 544256,
+        "end": 545280,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_085200": {
+        "start": 545280,
+        "end": 547328,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_085A00": {
+        "start": 547328,
+        "end": 557056,
+        "type": "BitmapRaw"
+      },
+      "song_22": {
+        "start": 557710,
+        "end": 558160,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_23": {
+        "start": 558160,
+        "end": 558490,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_24": {
+        "start": 558490,
+        "end": 559492,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_25": {
+        "start": 559492,
+        "end": 560552,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_26": {
+        "start": 560552,
+        "end": 561054,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_27": {
+        "start": 561054,
+        "end": 564116,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_28": {
+        "start": 564116,
+        "end": 564272,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_29": {
+        "start": 564272,
+        "end": 564840,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_30": {
+        "start": 564840,
+        "end": 566042,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "song_31": {
+        "start": 566042,
+        "end": 568178,
+        "type": "Song",
+        "upper": true,
+        "split": true
+      },
+      "spritegfx_090000": {
+        "start": 589824,
+        "end": 599040,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_092400": {
+        "start": 599040,
+        "end": 648192,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_09E400": {
+        "start": 648192,
+        "end": 649216,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_09E800": {
+        "start": 649216,
+        "end": 650240,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_09EC00": {
+        "start": 650240,
+        "end": 652288,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_09F400": {
+        "start": 652288,
+        "end": 654336,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_09FC00": {
+        "start": 654336,
+        "end": 655360,
+        "type": "BitmapRaw"
+      },
+      "shared_gfx_0A0000": {
+        "start": 655360,
+        "end": 709632,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_0AD400": {
+        "start": 709632,
+        "end": 710656,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0AD800": {
+        "start": 710656,
+        "end": 711680,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0ADC00": {
+        "start": 711680,
+        "end": 720896,
+        "type": "BitmapRaw"
+      },
+      "animgfx_0B8000": {
+        "start": 753664,
+        "end": 759808,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0BDC00": {
+        "start": 777216,
+        "end": 786432,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0C6000": {
+        "start": 811008,
+        "end": 826368,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_0CDC00": {
+        "start": 842752,
+        "end": 849920,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0CF800": {
+        "start": 849920,
+        "end": 851968,
+        "type": "BitmapRaw"
+      },
+      "shared_gfx_0D0000": {
+        "start": 851968,
+        "end": 880640,
+        "type": "BitmapRaw"
+      },
+      "mode7gfx_0D7000": {
+        "start": 880640,
+        "end": 897024,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_0DB000": {
+        "start": 897024,
+        "end": 913408,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0E0000": {
+        "start": 917504,
+        "end": 929792,
+        "type": "BitmapRaw"
+      },
+      "shared_gfx_0E3000": {
+        "start": 929792,
+        "end": 975872,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_0EE400": {
+        "start": 975872,
+        "end": 977920,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0EEC00": {
+        "start": 977920,
+        "end": 983040,
+        "type": "BitmapRaw"
+      },
+      "shared_gfx_0F0000": {
+        "start": 983040,
+        "end": 1015808,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0F8000": {
+        "start": 1015808,
+        "end": 1026048,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0FA800": {
+        "start": 1026048,
+        "end": 1029120,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0FB400": {
+        "start": 1029120,
+        "end": 1038336,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0FD800": {
+        "start": 1038336,
+        "end": 1040384,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_0FE000": {
+        "start": 1040384,
+        "end": 1048576,
+        "type": "BitmapRaw"
+      },
+      "shared_gfx_1011D9": {
+        "start": 1053145,
+        "end": 1102297,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "gfx_10D1D9": {
+        "start": 1102297,
+        "end": 1111513,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_116000": {
+        "start": 1138688,
+        "end": 1155072,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_11A000": {
+        "start": 1155072,
+        "end": 1173504,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_11E800": {
+        "start": 1173504,
+        "end": 1178624,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_11FC00": {
+        "start": 1178624,
+        "end": 1179648,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_126000": {
+        "start": 1204224,
+        "end": 1205248,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_126400": {
+        "start": 1205248,
+        "end": 1209344,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_127400": {
+        "start": 1209344,
+        "end": 1215488,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_128C00": {
+        "start": 1215488,
+        "end": 1217536,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_129400": {
+        "start": 1217536,
+        "end": 1218560,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_129800": {
+        "start": 1218560,
+        "end": 1219584,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_129C00": {
+        "start": 1219584,
+        "end": 1225728,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_130000": {
+        "start": 1245184,
+        "end": 1246208,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_130400": {
+        "start": 1246208,
+        "end": 1247232,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_130800": {
+        "start": 1247232,
+        "end": 1268736,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_135C00": {
+        "start": 1268736,
+        "end": 1293312,
+        "type": "BitmapRaw",
+        "crossPage": true
+      },
+      "spritegfx_13BC00": {
+        "start": 1293312,
+        "end": 1299456,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_13D400": {
+        "start": 1299456,
+        "end": 1308672,
+        "type": "BitmapRaw"
+      },
+      "spritegfx_13F800": {
+        "start": 1308672,
+        "end": 1310720,
+        "type": "BitmapRaw"
+      },
+      "shared_celltiles_1566D2": {
+        "start": 1402578,
+        "end": 1403504,
+        "type": "CellTiles"
+      },
+      "shared_metatiles_15845F": {
+        "start": 1410143,
+        "end": 1411679,
+        "type": "Metatiles"
+      },
+      "shared_celltiles_158A5F": {
+        "start": 1411679,
+        "end": 1412207,
+        "type": "CellTiles"
+      },
+      "shared_cellprops_158C6F": {
+        "start": 1412207,
+        "end": 1412471,
+        "type": "CellProps"
+      },
+      "mode7map_15D61A": {
+        "start": 1431066,
+        "end": 1435162,
+        "type": "Mode7Map"
+      },
+      "shared_metatiles_160A2A": {
+        "start": 1444394,
+        "end": 1446698,
+        "type": "Metatiles"
+      },
+      "shared_celltiles_16132A": {
+        "start": 1446698,
+        "end": 1447308,
+        "type": "CellTiles"
+      },
+      "shared_cellprops_16158C": {
+        "start": 1447308,
+        "end": 1447613,
+        "type": "CellProps"
+      },
+      "shared_metatiles_164C85": {
+        "start": 1461381,
+        "end": 1462725,
+        "type": "Metatiles"
+      },
+      "shared_celltiles_1651C5": {
+        "start": 1462725,
+        "end": 1463197,
+        "type": "CellTiles"
+      },
+      "shared_map_layer2_168111": {
+        "start": 1474833,
+        "end": 1474977,
+        "type": "RoomMap"
+      },
+      "shared_map_layer2_16C9F3": {
+        "start": 1493491,
+        "end": 1493739,
+        "type": "RoomMap"
+      }
+    },
+    "cutscene_house": {
+      "cutscene_house_gfx": {
+        "start": 913408,
+        "end": 917504,
+        "type": "BitmapRaw"
+      },
+      "cutscene_house_map_layer2": {
+        "start": 1427492,
+        "end": 1427604,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "fields": {
+    "": {
+      "fields_gfx": {
+        "start": 720896,
+        "end": 753664,
+        "type": "BitmapRaw"
+      },
+      "fields_metatiles": {
+        "start": 1399538,
+        "end": 1402578,
+        "type": "Metatiles"
+      },
+      "fields_cellprops": {
+        "start": 1403504,
+        "end": 1403967,
+        "type": "CellProps"
+      }
+    },
+    "desert": {
+      "desert_map": {
+        "start": 1395496,
+        "end": 1396396,
+        "type": "RoomMap"
+      },
+      "desert_map_layer2": {
+        "start": 1493739,
+        "end": 1493851,
+        "type": "RoomMap"
+      }
+    },
+    "field_2": {
+      "field_2_map": {
+        "start": 1403967,
+        "end": 1406653,
+        "type": "RoomMap"
+      }
+    },
+    "field_3": {
+      "field_3_map": {
+        "start": 1393682,
+        "end": 1395496,
+        "type": "RoomMap"
+      }
+    },
+    "field_5": {
+      "field_5_map": {
+        "start": 1396396,
+        "end": 1399538,
+        "type": "RoomMap"
+      }
+    },
+    "house_field": {
+      "house_field_map": {
+        "start": 1390366,
+        "end": 1393682,
+        "type": "RoomMap"
+      }
+    },
+    "house_interior": {
+      "house_interior_map": {
+        "start": 1443712,
+        "end": 1444394,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "tower": {
+    "": {
+      "tower_metatiles": {
+        "start": 1388228,
+        "end": 1389604,
+        "type": "Metatiles"
+      },
+      "tower_celltiles": {
+        "start": 1389604,
+        "end": 1390112,
+        "type": "CellTiles"
+      },
+      "tower_cellprops": {
+        "start": 1390112,
+        "end": 1390366,
+        "type": "CellProps"
+      },
+      "tower_map_layer2": {
+        "start": 1475089,
+        "end": 1475681,
+        "type": "RoomMap"
+      }
+    },
+    "tower_1": {
+      "tower_1_map": {
+        "start": 1376512,
+        "end": 1379228,
+        "type": "RoomMap"
+      }
+    },
+    "tower_2": {
+      "tower_2_map": {
+        "start": 1379228,
+        "end": 1382310,
+        "type": "RoomMap"
+      }
+    },
+    "tower_3": {
+      "tower_3_map": {
+        "start": 1382310,
+        "end": 1385682,
+        "type": "RoomMap"
+      }
+    },
+    "tower_4": {
+      "tower_4_map": {
+        "start": 1385682,
+        "end": 1388228,
+        "type": "RoomMap"
+      }
+    },
+    "tower_boss": {
+      "tower_boss_gfx": {
+        "start": 759808,
+        "end": 776192,
+        "type": "BitmapRaw"
+      },
+      "tower_boss_map_layer2": {
+        "start": 1427604,
+        "end": 1427764,
+        "type": "RoomMap"
+      },
+      "tower_boss_metatiles": {
+        "start": 1427764,
+        "end": 1427956,
+        "type": "Metatiles"
+      },
+      "tower_boss_celltiles": {
+        "start": 1427956,
+        "end": 1428372,
+        "type": "CellTiles"
+      },
+      "tower_boss_cellprops": {
+        "start": 1428372,
+        "end": 1428580,
+        "type": "CellProps"
+      }
+    }
+  },
+  "arcs": {
+    "arcs": {
+      "arcs_gfx": {
+        "start": 786432,
+        "end": 811008,
+        "type": "BitmapRaw"
+      },
+      "arcs_map": {
+        "start": 1412471,
+        "end": 1413673,
+        "type": "RoomMap"
+      },
+      "arcs_map_layer2": {
+        "start": 1474977,
+        "end": 1475089,
+        "type": "RoomMap"
+      },
+      "arcs_metatiles": {
+        "start": 1497951,
+        "end": 1499359,
+        "type": "Metatiles"
+      },
+      "arcs_celltiles": {
+        "start": 1499359,
+        "end": 1499823,
+        "type": "CellTiles"
+      },
+      "arcs_cellprops": {
+        "start": 1499823,
+        "end": 1500055,
+        "type": "CellProps"
+      }
+    },
+    "arcs_interiors": {
+      "arcs_interiors_map": {
+        "start": 1441792,
+        "end": 1443712,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "platinum": {
+    "": {
+      "platinum_gfx": {
+        "start": 1179648,
+        "end": 1204224,
+        "type": "BitmapRaw"
+      },
+      "platinum_metatiles": {
+        "start": 1491815,
+        "end": 1492807,
+        "type": "Metatiles"
+      },
+      "platinum_celltiles": {
+        "start": 1492807,
+        "end": 1493263,
+        "type": "CellTiles"
+      },
+      "platinum_cellprops": {
+        "start": 1493263,
+        "end": 1493491,
+        "type": "CellProps"
+      }
+    },
+    "platinum_1": {
+      "platinum_1_map": {
+        "start": 1479271,
+        "end": 1482449,
+        "type": "RoomMap"
+      }
+    },
+    "platinum_2": {
+      "platinum_2_map": {
+        "start": 1482449,
+        "end": 1486147,
+        "type": "RoomMap"
+      }
+    },
+    "platinum_3": {
+      "platinum_3_map": {
+        "start": 1486147,
+        "end": 1489087,
+        "type": "RoomMap"
+      }
+    },
+    "platinum_4": {
+      "platinum_4_map": {
+        "start": 1489087,
+        "end": 1491815,
+        "type": "RoomMap"
+      }
+    },
+    "platinum_boss": {
+      "platinum_boss_gfx": {
+        "start": 826368,
+        "end": 842752,
+        "type": "BitmapRaw"
+      },
+      "platinum_boss_metatiles": {
+        "start": 1413673,
+        "end": 1414441,
+        "type": "Metatiles"
+      },
+      "platinum_boss_celltiles": {
+        "start": 1414441,
+        "end": 1414789,
+        "type": "CellTiles"
+      },
+      "platinum_boss_cellprops": {
+        "start": 1414789,
+        "end": 1414963,
+        "type": "CellProps"
+      },
+      "platinum_boss_map_layer2": {
+        "start": 1436993,
+        "end": 1439307,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "toronto": {
+    "": {
+      "toronto_shared_metatiles": {
+        "start": 1475681,
+        "end": 1478305,
+        "type": "Metatiles"
+      },
+      "toronto_shared_celltiles": {
+        "start": 1478305,
+        "end": 1478949,
+        "type": "CellTiles"
+      },
+      "toronto_shared_cellprops": {
+        "start": 1478949,
+        "end": 1479271,
+        "type": "CellProps"
+      }
+    },
+    "arena": {
+      "arena_map": {
+        "start": 1504723,
+        "end": 1505373,
+        "type": "RoomMap"
+      }
+    },
+    "toronto": {
+      "toronto_gfx": {
+        "start": 1114112,
+        "end": 1138688,
+        "type": "BitmapRaw"
+      },
+      "toronto_map_layer2": {
+        "start": 1435162,
+        "end": 1435274,
+        "type": "RoomMap"
+      },
+      "toronto_map": {
+        "start": 1493851,
+        "end": 1495503,
+        "type": "RoomMap"
+      },
+      "toronto_metatiles": {
+        "start": 1495503,
+        "end": 1497039,
+        "type": "Metatiles"
+      },
+      "toronto_celltiles": {
+        "start": 1497039,
+        "end": 1497647,
+        "type": "CellTiles"
+      },
+      "toronto_cellprops": {
+        "start": 1497647,
+        "end": 1497951,
+        "type": "CellProps"
+      }
+    },
+    "toronto_interiors": {
+      "toronto_interiors_map": {
+        "start": 1500055,
+        "end": 1502719,
+        "type": "RoomMap"
+      }
+    },
+    "weapon_shop": {
+      "weapon_shop_map": {
+        "start": 1502719,
+        "end": 1504723,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "ruins": {
+    "": {
+      "ruins_map_layer2": {
+        "start": 1426984,
+        "end": 1427492,
+        "type": "RoomMap"
+      },
+      "ruins_cellprops": {
+        "start": 1463197,
+        "end": 1463433,
+        "type": "CellProps"
+      }
+    },
+    "ruins_1": {
+      "ruins_1_map": {
+        "start": 1447613,
+        "end": 1451339,
+        "type": "RoomMap"
+      }
+    },
+    "ruins_2": {
+      "ruins_2_map": {
+        "start": 1451339,
+        "end": 1455407,
+        "type": "RoomMap"
+      }
+    },
+    "ruins_3": {
+      "ruins_3_map": {
+        "start": 1455407,
+        "end": 1458403,
+        "type": "RoomMap"
+      }
+    },
+    "ruins_4": {
+      "ruins_4_map": {
+        "start": 1458403,
+        "end": 1461381,
+        "type": "RoomMap"
+      }
+    },
+    "ruins_boss": {
+      "ruins_boss_gfx": {
+        "start": 1225728,
+        "end": 1242112,
+        "type": "BitmapRaw"
+      },
+      "ruins_boss_map_layer2": {
+        "start": 1428580,
+        "end": 1429938,
+        "type": "RoomMap"
+      },
+      "ruins_boss_metatiles": {
+        "start": 1429938,
+        "end": 1430322,
+        "type": "Metatiles"
+      },
+      "ruins_boss_celltiles": {
+        "start": 1430322,
+        "end": 1430818,
+        "type": "CellTiles"
+      },
+      "ruins_boss_cellprops": {
+        "start": 1430818,
+        "end": 1431066,
+        "type": "CellProps"
+      }
+    }
+  },
+  "worm": {
+    "worm": {
+      "worm_map": {
+        "start": 1406653,
+        "end": 1410143,
+        "type": "RoomMap",
+        "crossPage": true
+      }
+    }
+  },
+  "droog": {
+    "": {
+      "droog_map_layer2": {
+        "start": 1425173,
+        "end": 1425285,
+        "type": "RoomMap"
+      },
+      "droog_metatiles": {
+        "start": 1425285,
+        "end": 1426309,
+        "type": "Metatiles"
+      },
+      "droog_celltiles": {
+        "start": 1426309,
+        "end": 1426759,
+        "type": "CellTiles"
+      },
+      "droog_cellprops": {
+        "start": 1426759,
+        "end": 1426984,
+        "type": "CellProps"
+      }
+    },
+    "dragon": {
+      "dragon_map_layer2": {
+        "start": 1435722,
+        "end": 1436042,
+        "type": "RoomMap"
+      },
+      "dragon_metatiles": {
+        "start": 1436042,
+        "end": 1436522,
+        "type": "Metatiles"
+      },
+      "dragon_celltiles": {
+        "start": 1436522,
+        "end": 1436836,
+        "type": "CellTiles"
+      },
+      "dragon_cellprops": {
+        "start": 1436836,
+        "end": 1436993,
+        "type": "CellProps"
+      }
+    },
+    "droog_1": {
+      "droog_1_map": {
+        "start": 1417907,
+        "end": 1421157,
+        "type": "RoomMap"
+      }
+    },
+    "droog_2": {
+      "droog_2_map": {
+        "start": 1414963,
+        "end": 1417907,
+        "type": "RoomMap"
+      }
+    },
+    "droog_3": {
+      "droog_3_map": {
+        "start": 1421157,
+        "end": 1424199,
+        "type": "RoomMap"
+      }
+    },
+    "droog_4": {
+      "droog_4_map": {
+        "start": 1424199,
+        "end": 1425173,
+        "type": "RoomMap"
+      }
+    }
+  },
+  "castle": {
+    "": {
+      "castle_map_layer2": {
+        "start": 1435274,
+        "end": 1435722,
+        "type": "RoomMap"
+      },
+      "castle_metatiles": {
+        "start": 1473085,
+        "end": 1474077,
+        "type": "Metatiles"
+      },
+      "castle_celltiles": {
+        "start": 1474077,
+        "end": 1474581,
+        "type": "CellTiles",
+        "crossPage": true
+      },
+      "castle_cellprops": {
+        "start": 1474581,
+        "end": 1474833,
+        "type": "CellProps"
+      }
+    },
+    "castle_1": {
+      "castle_1_map": {
+        "start": 1463433,
+        "end": 1466343,
+        "type": "RoomMap"
+      }
+    },
+    "castle_2": {
+      "castle_2_map": {
+        "start": 1466343,
+        "end": 1469079,
+        "type": "RoomMap"
+      }
+    },
+    "castle_3": {
+      "castle_3_map": {
+        "start": 1469079,
+        "end": 1471245,
+        "type": "RoomMap"
+      }
+    },
+    "castle_4": {
+      "castle_4_map": {
+        "start": 1471245,
+        "end": 1472179,
+        "type": "RoomMap"
+      }
+    },
+    "castle_5": {
+      "castle_5_map": {
+        "start": 1472179,
+        "end": 1472743,
+        "type": "RoomMap"
+      }
+    },
+    "castle_6": {
+      "castle_6_map": {
+        "start": 1472743,
+        "end": 1473085,
+        "type": "RoomMap"
+      }
+    }
+  }
+}

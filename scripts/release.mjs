@@ -1,0 +1,250 @@
+// Prepares a release of one game on a computer with its ROMs, and checks and stages it on GitHub, which has none.
+//
+//   npm run release <game> [patch|minor|major|x.y.z]   test every region, write the report, commit (-- --dry-run: change nothing)
+//   npm run release:check                              what would be published, and what keeps it from it
+//
+// On GitHub: `release.mjs stage` also sends what is ready to npm's staging area, where User approves it.
+// `release.mjs tag` adds the Git tag and GitHub release of versions that are on npm.
+//
+// releases/<game>.json is the report: which regions passed with which gaia-core, and Git's ID of the tested folder. If a
+// file of the game changes later, the ID is another one and the report no longer counts.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const CORE = '@gaialabs/core';
+const readJson = path => JSON.parse(readFileSync(path, 'utf-8'));
+const git = (root, args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } }).trim();
+/** npm is a script on Windows and needs a shell there, so nothing with spaces or quotes may go in */
+const npm = (args, options = {}) => {
+    if (args.some(a => !/^[\w@/.:=^-]+$/.test(a))) throw new Error(`unexpected argument for npm: ${args.join(' ')}`);
+    return spawnSync(`npm ${args.join(' ')}`, { encoding: 'utf-8', shell: true, ...options });
+};
+
+export const gamesIn = root => readdirSync(join(root, 'games')).filter(id => existsSync(join(root, 'games', id, 'game.json'))).sort();
+const reportPath = id => `releases/${id}.json`;
+
+/** Git's ID of a game folder as it is on disk. The index of the user stays as it is. */
+export function folderId(root, id) {
+    const temp = mkdtempSync(join(tmpdir(), 'gaia-index-'));
+    try {
+        const index = resolve(root, git(root, ['rev-parse', '--git-path', 'index'])), env = { GIT_INDEX_FILE: join(temp, 'index') };
+        if (existsSync(index)) copyFileSync(index, env.GIT_INDEX_FILE);
+        git(root, ['add', '--all', '--', `games/${id}`], env);
+        return git(root, ['write-tree', `--prefix=games/${id}/`], env);
+    } finally { rmSync(temp, { recursive: true, force: true }); }
+}
+
+export function nextVersion(version, step) {
+    if (step === undefined) return version;
+    if (/^\d+\.\d+\.\d+$/.test(step)) return step;
+    const [major, minor, patch] = version.split('.').map(Number);
+    const next = { major: [major + 1, 0, 0], minor: [major, minor + 1, 0], patch: [major, minor, patch + 1] }[step];
+    if (!next) throw new Error(`'${step}' is not patch, minor, major or a version`);
+    return next.join('.');
+}
+
+/** The versions on npm, or [] for a package that npm does not know */
+function npmVersions(name) {
+    const run = npm(['view', name, 'versions', '--json', '--prefer-online']);
+    if (run.status === 0) { const versions = JSON.parse(run.stdout); return Array.isArray(versions) ? versions : [versions]; }
+    if (/E404/.test(run.stdout + run.stderr)) return [];
+    throw new Error(`npm view ${name} failed: ${run.stderr.trim()}`);
+}
+
+/** gaia-core as everybody gets it from npm, in a folder of its own */
+function installCore(version, into) {
+    if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`'${version}' is not a version`);
+    writeFileSync(join(into, 'package.json'), '{"private":true}');
+    const run = npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-online', `${CORE}@${version}`], { cwd: into });
+    if (run.status !== 0) throw new Error(`${CORE} ${version} cannot be installed from npm`);
+    return join(into, 'node_modules', CORE, 'dist');
+}
+/** Two builds can carry one version number, so the report names the build too */
+const buildOf = dist => createHash('sha1').update(readFileSync(join(dist, 'index.mjs'))).digest('hex');
+
+/** What is wrong with the report of a game that is about to be published. `coreProblem(report)` looks at gaia-core. */
+export async function reportProblems(root, id, coreProblem = async () => null) {
+    const manifest = readJson(join(root, 'games', id, 'game.json')), again = `run: npm run release ${id}`;
+    if (!existsSync(join(root, reportPath(id)))) return [`has no test report; ${again}`];
+    const report = readJson(join(root, reportPath(id))), problems = [];
+    if (report.format !== 1 || report.game !== id) return [`${reportPath(id)} is not a report of ${id}`];
+    if (report.version !== manifest.version) problems.push(`was tested as ${report.version}, but is ${manifest.version} now; ${again}`);
+    if (report.folder !== folderId(root, id)) problems.push(`has changed since it was tested; ${again}`);
+    for (const [region, { sha1, unfinished }] of Object.entries(manifest.regions)) {
+        const tested = report.regions?.[region];
+        if (!tested || tested.rom !== sha1) problems.push(`${region} was not tested with the ROM of game.json; ${again}`);
+        else if (tested.result !== 'pass' && !unfinished) problems.push(`${region} does not pass the byte-exact test`);
+    }
+    if (!problems.length) { const problem = await coreProblem(report); if (problem) problems.push(problem); }
+    return problems;
+}
+
+/** Loads every region with the gaia-core of the report, from npm: works without a ROM */
+async function checkCore(root, { game, core, regions }, cache) {
+    let dist = cache.get(core.version);
+    if (!dist) {
+        const into = mkdtempSync(join(tmpdir(), 'gaia-core-'));
+        cache.set('folders', [...(cache.get('folders') ?? []), into]);
+        try { dist = installCore(core.version, into); } catch (error) { return error.message; }
+        cache.set(core.version, dist);
+    }
+    if (buildOf(dist) !== core.build) return `was tested with another build of ${CORE} ${core.version} than the one on npm`;
+    const { loadGameFolder } = await import(pathToFileURL(join(dist, 'index.mjs')).href);
+    if (!loadGameFolder) return `${CORE} ${core.version} cannot load game folders`;
+    for (const region of Object.keys(regions)) {
+        try { await loadGameFolder(join(root, 'games', game), region, { allowCode: true }); } catch (error) { return `${region} does not load: ${error.message}`; }
+    }
+    return null;
+}
+
+/** state: `published`, `ready`, `blocked` (a report that no longer fits), `waiting` (no report: nobody asked for a release) */
+export async function releaseStates(root, { versionsOf = npmVersions, coreProblem, base } = {}) {
+    const states = [];
+    for (const id of gamesIn(root)) {
+        const { name, version } = readJson(join(root, 'games', id, 'package.json')), known = await versionsOf(name);
+        const state = { id, name, version, isNew: !known.length, notes: [] };
+        if (known.includes(version)) {
+            state.state = 'published';
+            if (base && spawnSync('git', ['diff', '--quiet', `${base}...HEAD`, '--', `games/${id}`], { cwd: root }).status === 1) state.notes.push('changed, but has no new version: not publishing');
+        } else {
+            state.notes = await reportProblems(root, id, coreProblem);
+            state.state = !state.notes.length ? 'ready' : existsSync(join(root, reportPath(id))) ? 'blocked' : 'waiting';
+            const unfinished = Object.entries(readJson(join(root, 'games', id, 'game.json')).regions).filter(([, r]) => r.unfinished).map(([r]) => r);
+            if (state.state === 'ready' && unfinished.length) state.notes.push(`${unfinished.join(', ')} is unfinished`);
+            if (state.state === 'ready' && state.isNew) state.notes.push('not on npm yet: User publishes the first version by hand');
+        }
+        states.push(state);
+    }
+    return states;
+}
+
+async function check(root, stage) {
+    const cache = new Map();
+    let failed = false;
+    try {
+        const states = await releaseStates(root, { base: process.env.RELEASE_BASE || undefined, coreProblem: report => checkCore(root, report, cache) });
+        for (const state of states) {
+            if (stage && state.state === 'ready' && !state.isNew) {
+                const run = npm(['stage', 'publish', '--access', 'public', '--ignore-scripts'], { cwd: join(root, 'games', state.id) });
+                console.log(run.stdout + run.stderr);
+                if (run.status === 0) state.state = 'staged';
+                else { state.state = 'failed'; state.notes.push('npm refused it, see the log. If this version is staged already, approve or reject it on npmjs.com'); }
+            }
+            if (['blocked', 'failed'].includes(state.state)) failed = true;
+        }
+        const words = { published: 'on npm', ready: 'READY', staged: 'STAGED', blocked: 'NOT READY', waiting: 'no release', failed: 'FAILED' };
+        for (const s of states) console.log(`${words[s.state].padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
+        if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${words[s.state]} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
+    } finally { for (const folder of cache.get('folders') ?? []) rmSync(folder, { recursive: true, force: true }); }
+    return !failed;
+}
+
+/** `## Unreleased` of CHANGELOG.md gets the version. Without that section, the commits since the last report are listed. */
+export function changelogWith(text, version, date, commits, unfinished) {
+    const heading = `## ${version} (${date})`, note = unfinished.length ? `\n\nUnfinished: ${unfinished.join(', ')}. The byte-exact test does not pass there yet.` : '';
+    const old = text ?? '# Changelog\n';
+    if (old.includes(`\n## ${version} (`)) return old;   // the same version again, after a change
+    if (/^## Unreleased[ \t]*$/m.test(old)) return old.replace(/^## Unreleased[ \t]*$/m, () => heading + note);
+    const entry = `${heading}${note}\n\n${commits.length ? commits.map(c => `- ${c}`).join('\n') : '- First release from this repository'}\n`;
+    const at = old.search(/^## /m);
+    return at < 0 ? `${old.trimEnd()}\n\n${entry}` : `${old.slice(0, at)}${entry}\n${old.slice(at)}`;
+}
+
+async function release(root, id, step, dryRun) {
+    if (!id || !gamesIn(root).includes(id)) throw new Error(`there is no game '${id ?? ''}' (there is ${gamesIn(root).join(', ')})`);
+    if (git(root, ['diff', '--cached', '--name-only'])) throw new Error('there are staged changes: commit or unstage them first');
+    if (git(root, ['status', '--porcelain', '--', `games/${id}`, reportPath(id)])) throw new Error(`games/${id} has changes: commit them first`);
+    const folder = join(root, 'games', id), manifest = readJson(join(folder, 'game.json')), version = nextVersion(manifest.version, step);
+    const name = readJson(join(folder, 'package.json')).name;
+    const parts = v => v.split('.').map(Number), older = parts(version).map((n, i) => n - parts(manifest.version)[i]).find(Boolean) < 0;
+    if (older) throw new Error(`${version} is older than ${manifest.version}`);
+    if (npmVersions(name).includes(version)) throw new Error(`${name} ${version} is on npm already: npm run release ${id} patch (or minor, major)`);
+
+    // Everybody must be able to use the gaia-core that the game was tested with
+    const dist = dirname(realpathSync(fileURLToPath(import.meta.resolve(CORE)))), core = { version: readJson(join(dist, '../package.json')).version, build: buildOf(dist) };
+    const temp = mkdtempSync(join(tmpdir(), 'gaia-release-'));
+    const files = ['game.json', 'package.json', 'aliases.json', 'CHANGELOG.md'].map(f => join(folder, f)).concat(join(root, reportPath(id)));
+    const before = new Map(files.map(f => [f, existsSync(f) ? readFileSync(f) : null]));
+    let done = false;
+    try {
+        let problem = null;
+        try { if (buildOf(installCore(core.version, temp)) !== core.build) problem = `the ${CORE} here is not the ${core.version} on npm`; } catch (error) { problem = error.message; }
+        if (problem && !dryRun) throw new Error(`${problem}. Publish gaia-core under a new version first, then release the game`);
+        if (problem) console.log(`A real release would stop here: ${problem}`);
+
+        const date = new Date().toISOString().slice(0, 10), unfinished = Object.entries(manifest.regions).filter(([, r]) => r.unfinished).map(([r]) => r);
+        for (const file of ['game.json', 'package.json']) {
+            const text = readFileSync(join(folder, file), 'utf-8');
+            writeFileSync(join(folder, file), text.replace(/^(\s*"version":\s*")[^"]+"/m, (_, start) => `${start}${version}"`));
+        }
+        const aliases = join(folder, 'aliases.json');
+        if (existsSync(aliases) && version !== manifest.version) {
+            const { unreleased, ...rest } = readJson(aliases);
+            if (unreleased) writeFileSync(aliases, JSON.stringify({ ...rest, [version]: unreleased }, null, 2) + '\n');
+        }
+        const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]);
+        const commits = last ? git(root, ['log', '--format=%s', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n').filter(Boolean) : [];
+        const log = join(folder, 'CHANGELOG.md');
+        writeFileSync(log, changelogWith(existsSync(log) ? readFileSync(log, 'utf-8') : undefined, version, date, commits, unfinished));
+
+        const resultFile = join(temp, 'results.json');
+        const test = spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, `--results=${resultFile}`], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
+        const results = existsSync(resultFile) ? readJson(resultFile) : [];
+        const regions = Object.fromEntries(Object.entries(manifest.regions).map(([region, { sha1 }]) => {
+            const state = results.find(r => r.region === region)?.state;
+            return [region, { rom: sha1, result: { PASS: 'pass', UNFINISHED: 'unfinished' }[state] ?? 'not tested' }];
+        }));
+        const missing = Object.entries(regions).filter(([region, r]) => r.result !== 'pass' && !manifest.regions[region].unfinished);
+        if (test.status !== 0 || missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'did not pass or has no ROM' : r.result}`).join(', ') || 'the test failed'}`);
+
+        const report = { format: 1, game: id, version, date, folder: folderId(root, id), core, regions };
+        mkdirSync(join(root, 'releases'), { recursive: true });
+        writeFileSync(join(root, reportPath(id)), JSON.stringify(report, null, 2) + '\n');
+        const problems = await reportProblems(root, id);
+        if (problems.length) throw new Error(`no release: ${problems.join('; ')}`);
+        console.log(`\n${readFileSync(join(root, reportPath(id)), 'utf-8')}`);
+        if (dryRun) { console.log(`Dry run: ${name} ${version} could be released. Nothing was changed.`); return true; }
+        git(root, ['add', '--', `games/${id}`, reportPath(id)]);
+        git(root, ['commit', '-m', `Release ${id} ${version}`]);
+        done = true;
+        console.log(`Committed: Release ${id} ${version}\nNext: push dev, then open a pull request from dev to main. Merging it stages the package on npm.`);
+        return true;
+    } finally {
+        if (!done) {
+            git(root, ['reset', '-q', '--', `games/${id}`, ...(before.get(files.at(-1)) ? [reportPath(id)] : [])]);
+            for (const [file, data] of before) data ? writeFileSync(file, data) : rmSync(file, { force: true });
+        }
+        rmSync(temp, { recursive: true, force: true });
+    }
+}
+
+/** For versions that are on npm and have no tag: npm shows a version only once User approved it */
+function tag(root) {
+    const tags = new Set(git(root, ['tag', '--list']).split('\n'));
+    for (const id of gamesIn(root).filter(id => existsSync(join(root, reportPath(id))))) {
+        const { version } = readJson(join(root, reportPath(id))), { name } = readJson(join(root, 'games', id, 'package.json')), label = `${id}-v${version}`;
+        if (tags.has(label) || !npmVersions(name).includes(version)) continue;
+        const commit = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]);
+        const log = git(root, ['show', `${commit}:games/${id}/CHANGELOG.md`]), start = log.indexOf(`## ${version} (`), end = log.indexOf('\n## ', start + 1);
+        execFileSync('gh', ['release', 'create', label, '--target', commit, '--title', `${name} ${version}`, '--notes', start < 0 ? '' : log.slice(log.indexOf('\n', start), end < 0 ? undefined : end).trim()], { cwd: root, stdio: 'inherit' });
+        console.log(`Tagged ${label}`);
+    }
+    return true;
+}
+
+if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
+    const root = resolve(import.meta.dirname, '..'), [command, id, step] = process.argv.slice(2).filter(a => !a.startsWith('--'));
+    try {
+        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run')), check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root) }[command];
+        if (!run) throw new Error('usage: npm run release <game> [patch|minor|major|x.y.z], npm run release:check');
+        if (!await run()) process.exitCode = 1;
+    } catch (error) {
+        console.error(`Error: ${error.message}${error.stderr ? `\n${error.stderr}` : ''}`);
+        process.exitCode = 1;
+    }
+}

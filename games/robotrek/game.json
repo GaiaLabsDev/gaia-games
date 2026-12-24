@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "robotrek",
+  "title": "Robotrek",
+  "version": "1.0.0",
+  "minCore": "1.0.16",
+  "code": "types/index.mjs",
+  "regions": {
+    "us": {
+      "title": "Robotrek (USA)",
+      "sha1": "e315830e71cc6da91234813f70835d26802c0ea1"
+    },
+    "jp": {
+      "title": "Slap Stick (Japan)",
+      "sha1": "af9bcfaa13d2cdbed7d946fcb68e7028210a2489",
+      "extends": "us",
+      "own": ["config", "groups", "copdef"],
+      "unfinished": true
+    }
+  },
+  "credits": []
+}

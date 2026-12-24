@@ -11,12 +11,18 @@
     "extract": "node scripts/game.mjs extract",
     "test": "node scripts/game.mjs test",
     "rebuild": "node scripts/game.mjs rebuild",
+    "pack": "node scripts/game.mjs pack",
+    "compare": "node scripts/game.mjs compare",
+    "accept": "node scripts/game.mjs accept",
+    "release": "node scripts/release.mjs prepare",
+    "release:check": "node scripts/release.mjs check",
     "audit": "node node_modules/@gaialabs/analysis/dist/cli.mjs audit",
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
     "merge": "node node_modules/@gaialabs/analysis/dist/cli.mjs merge",
     "blocks": "node node_modules/@gaialabs/analysis/dist/cli.mjs blocks"
   },
   "devDependencies": {
+    "@gaialabs/core": "1.0.16",
     "ajv": "8.20.0"
   }
 }

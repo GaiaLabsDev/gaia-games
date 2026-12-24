@@ -1,0 +1,17 @@
+{
+    "1051469": "JadePathStep",
+    "1051547": "JadeSpeedTable",
+    "1051596": "JadeTargetBesidePlayer",
+    "1051656": "JadeResetPosition",
+    "1051807": "JadeMoveStep",
+    "1051998": "JadeNearPlayerX",
+    "1052014": "JadeNearPlayerY",
+    "1052030": "JadeWalkAnimate",
+    "1052236": "JadeMoveToClaimed",
+    "1052290": "JadePairTest",
+    "1052341": "JadeClaimTest",
+    "1052389": "JadeTouchTest",
+    "1052461": "JadeReactBoth",
+    "1052476": "JadeReact",
+    "1052733": "jade_react_table_10103D"
+}

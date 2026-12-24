@@ -1,0 +1,17 @@
+{
+  "13": {"id":19,"parts":[]},
+  "25": {"id":37,"parts":[]},
+  "29": {"id":41,"parts":[]},
+  "89": {"id":137,"parts":[]},
+  "93": {"id":147,"parts":[]},
+  "01": {"id":1,"parts":["&ASCIIString"],"note":"loads word into Y and jumps to code_012C27"},
+  "06": {"id":6,"parts":[]},
+  "8A": {"id":138,"parts":[]},
+  "8B": {"id":139,"parts":[]},
+  "8C": {"id":140,"parts":[]},
+  "8D": {"id":141,"parts":[]},
+  "8E": {"id":142,"parts":[]},
+  "AB": {"id":171,"parts":[]},
+  "B1": {"id":177,"parts":["Word","Byte","Word","Word","Word"]},
+  "B2": {"id":178,"parts":["&Code","Byte","Word","Word","Word"]}
+}

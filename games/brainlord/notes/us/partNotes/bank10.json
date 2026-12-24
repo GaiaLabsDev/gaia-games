@@ -1,0 +1,15 @@
+{
+    "JadeClaimTest": "Carry set when the jade object in Y is active, free (+$32 = 0) and its level byte is below $13; then claims it (+$32 = X).",
+    "JadeMoveStep": "Movement of a jade around the player.",
+    "JadeMoveToClaimed": "Moves toward the object in +$32, then frees it and sets bit 1 of +$35.",
+    "JadeNearPlayerX": "Carry set when the object's x is within 1 of the player's.",
+    "JadeNearPlayerY": "Carry set when the object's y is within 1 of the player's.",
+    "JadePairTest": "Runs JadeTouchTest on $0A00 and $0A80, then JadeClaimTest starting from the one picked by $01B6.",
+    "JadePathStep": "Next step of its path.",
+    "JadeReact": "Calls the reaction of the jade by its number.",
+    "JadeReactBoth": "Calls JadeReact for both jade objects ($0A00, $0A80).",
+    "JadeResetPosition": "Puts the jade on the player.",
+    "JadeSpeedTable": "Picks the speed table $1734 when the object is in box_101944, else $18B4.",
+    "JadeTargetBesidePlayer": "Sets obj_move_script and obj_path_pos to a place beside the player, by the player's direction (words_101974, or words_101978 with a VRAM slot).",
+    "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in box_10194C; then flips bit 7 of $01B6."
+}

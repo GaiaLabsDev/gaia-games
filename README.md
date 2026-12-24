@@ -6,13 +6,18 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 
 | Game | Folder | Regions |
 |---|---|---|
+| Brain Lord | [games/brainlord](games/brainlord) | USA, Japan |
+| Illusion of Gaia | [games/iog](games/iog) | USA; Japan unfinished |
+| Robotrek | [games/robotrek](games/robotrek) | USA; Japan unfinished |
+| Romancing SaGa | [games/rs1](games/rs1) | Japan (Rev 1) |
+| Soul Blazer | [games/blazer](games/blazer) | USA; Japan unfinished |
 | Terranigma | [games/terranigma](games/terranigma) | Europe, Japan |
 
 Questions, ideas or bug reports? Join the [GaiaLabs Discord](https://discord.com/invite/TbeN7YA2F7).
 
 ## A game folder
 
-A game is data only, in format version 1. The format is a **draft**: it is frozen once a second game has moved in.
+A game is data only, in format version 1. The format is a **draft**: it can still change without a new number.
 
 ```text
 games/<id>/
@@ -21,31 +26,37 @@ games/<id>/
   NOTICE.md          what the license covers and what belongs to the rights holders
   regions/<region>/  the map: config, blocks, files, types, ... and names/bankNN.json
   notes/<region>/    blockNotes, partNotes, comments
-  patches/<region>/  assembly added by a normal build
+  patches/<region>/  assembly added by a normal build, and its graphics as *.delta.json
   types/             only for a game that needs code; game.json must declare it
   docs/
 ```
 
 All addresses are ROM file offsets in decimal. Files that would be empty are left out. [schema/v1](schema/v1) describes every file.
 
-**Regions.** A region with `"extends": "eu"` starts from the `config`, `structs`, `stringTypes`, `fileTypes`, `groups`, `mnemonics` and `copdef` of that region, and its own files replace single entries. `"own": ["copdef"]` names files that it does not take over. Everything that depends on the addresses of one ROM is never taken over: `blocks`, `files`, `names`, `labels`, `overrides`, `rewrites`, `types`, `transforms`, notes and patches, and in `config` the vectors, `entryPoints` and `allowCrossBank`.
+**Regions.** A region with `"extends": "eu"` starts from the `config`, `structs`, `stringTypes`, `fileTypes`, `groups`, `mnemonics` and `copdef` of that region, and its own files replace single entries. Block and part notes are shared the same way, because they go by name; names made from an address, such as `code_0080DF`, are left out. `"own": ["copdef"]` names files that it does not take over. Everything that depends on the addresses of one ROM is never taken over: `blocks`, `files`, `names`, `labels`, `overrides`, `rewrites`, `types`, `transforms`, comments and patches, and in `config` the vectors, `entryPoints` and `allowCrossBank`.
 
 **Renames.** `aliases.json` maps old names to new ones per version, so that mods written for an older map can be updated. Renames since the last version are under `unreleased`.
 
-**Code.** A folder with code is only loaded with `--allow-code`, because loading it runs the code.
+**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps and any other binary file. Assembly that holds only sprite data is compared as binary too, so renamed labels or new notes in the map never break it. Other assembly is stored as text. [How it works](https://github.com/Azarem/gaia-core/blob/main/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
+
+1. `npm run rebuild <game> <region>` puts the finished files into `local/<game>/unpacked/<region>/`.
+2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
+3. `npm run pack <game> <region>` writes the deltas, and copies assembly with code as it is. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
+
+**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
 
 ## Work on a game
 
 Needs Node 22.18 or later.
 
-1. `npm install`
-2. Link the tools. Game folders need a newer `@gaialabs/core` than 1.0.15; until it is on npm, clone and build [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository and link them (Windows; elsewhere use `ln -s`). Repeat this after each `npm install`, which removes the links.
+1. `npm install`. This also installs [gaia-core](https://github.com/Azarem/gaia-core), so `extract`, `test`, `rebuild` and `compare` work.
+2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository, run `npm install` and `npm run build` in both, and link them here:
 
    ```powershell
-   New-Item -ItemType Directory -Force node_modules\@gaialabs
-   New-Item -ItemType Junction -Path node_modules\@gaialabs\core -Target ..\gaia-core
-   New-Item -ItemType Junction -Path node_modules\@gaialabs\analysis -Target ..\gaia-analysis
+   npm install --no-save --no-package-lock ../gaia-core ../gaia-analysis
    ```
+
+   To test with your own gaia-core, link it. A release always needs the one from npm.
 
 3. Turn on the check before each commit: `git config core.hooksPath .githooks`
 4. Create `.env.local` with the paths of your ROMs (without a copier header):
@@ -55,16 +66,42 @@ Needs Node 22.18 or later.
    TERRANIGMA_JP_ROM=C:/ROMs/Tenchi Souzou (Japan).sfc
    ```
 
+   The names are `<GAME>_<REGION>_ROM`, with the folder names of the game and region: `IOG_US_ROM`, `RS1_JP_ROM`.
+
 | Command | What it does |
 |---|---|
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
+| `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
+| `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
+| `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks from a JSON spec; same options |
+| `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
+| `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders |
 
 `names`, `merge`, `blocks` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+
+### See what a change does to the asm
+
+The asm is not in this repository, so a pull request shows changes to the map, not their effect. To see that, keep an accepted extract (the "truth") on your computer and compare with it:
+
+1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless `game.json` calls the region unfinished.
+2. Change the map with `names`, `merge` or `blocks`, or build another gaia-core.
+3. `npm run compare iog us` does all of that again (it reads the ROM twice: once for the asm you see, once in memory for the exact asm that the byte-exact test needs) and shows what changed:
+   - the extracted files: changed, renamed, new and removed, with line counts;
+   - the list of files in the normal build (`layout.json`): renamed, new, gone, moved or with another size;
+   - the list of labels (`master-lookup.json`): renamed, new, gone or moved, with the file they are in;
+   - whether the built ROM changed, and the result of the byte-exact test.
+
+   The screen shows the first 20 of each. `local/iog/truth/us.changes.txt` has all of them, and `us.diff` next to it has every changed line, of the asm and of both lists.
+4. `npm run accept iog us` makes it the new truth. It refuses if something changed since you compared.
+
+Changed the map before accepting anything? `npm run accept iog us -- --from=origin/dev` builds the truth from the map at that commit, with the gaia-core you have now. For a change to gaia-core, accept with the old build first.
+
+`local/<game>/truth/<region>/` is a Git repository of its own: its last commit is the truth, its files are what you compared. Open it in an editor or any Git tool for the usual side-by-side view, and use `git log` there for earlier states. It holds the extract (`extracted/`) and the artifacts of the normal build (`artifacts/`: `layout.json` with every file, `master-lookup.json` with every label, `build.json` with the SHA-1). **It holds game content: never push it to a public place.**
 
 ### Local work
 
@@ -72,7 +109,9 @@ Everything you make while working goes to `local/<game>/`, which Git ignores:
 
 ```text
 local/terranigma/
-  extracted/<region>/  rebuilt/<region>/    written by the commands above
+  extracted/<region>/  rebuilt/<region>/  unpacked/<region>/    written by the commands above
+  truth/<region>/                           the accepted extract, see above
+  patches/<region>/                         graphics you are editing for a patch
   sources/  walkthrough/                    guides you saved, and what you or an AI made from them
   plans/  specs/  reports/  scripts/  artifacts/
 ```
@@ -81,11 +120,26 @@ local/terranigma/
 - **Git does not back it up, and `git clean -fdx` deletes it.** To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`.
 - When a finding is certain, move it into the map with `names`, `merge` or `blocks`, in your own words and with its source.
 
+## Release a game
+
+Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
+
+1. Commit your work on `dev`. If you like, describe it under `## Unreleased` in `games/<game>/CHANGELOG.md`; otherwise the commits are listed.
+2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a finished region does not pass, nothing changes.
+3. Push `dev` and open a pull request to `main`. The "Publish" check lists what will be published.
+4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag follows within a day.
+
+The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. Regions marked `unfinished` may fail; the changelog says so. The report is a record and not proof, so only maintainers make releases.
+
+**Once per package** (maintainers): publish the first version by hand with `npm publish` in `games/<game>/`, then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish`. npm drops the connection if nothing is published within two days, so do it right before a release.
+
 ## What may be here
 
 Only our own descriptions of the ROM. Never: ROMs, saves, extracted or rebuilt files, string tables, screenshots, converted audio, archives, copied guides or wiki pages, `.env.local`. `npm run check` enforces this by file name and content, before each commit (step 3) and on GitHub.
 
-It cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
+Docs and notes may name extracted files, such as `system/boot.asm`. Say that the reader has to extract them: they exist only in `local/`.
+
+The check cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
 
 ## License
 

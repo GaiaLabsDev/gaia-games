@@ -1,0 +1,10 @@
+{
+  "name": "@gaialabs/blazer-baserom",
+  "version": "1.0.0",
+  "description": "Map of Soul Blazer and Soul Blader for GaiaLabs, as data. Contains no ROM.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/GaiaLabsDev/gaia-games.git", "directory": "games/blazer" },
+  "publishConfig": { "access": "public" },
+  "keywords": ["rom-hacking", "snes", "soul-blazer"]
+}

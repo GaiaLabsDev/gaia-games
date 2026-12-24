@@ -1,0 +1,10 @@
+{
+  "name": "@gaialabs/robotrek-baserom",
+  "version": "1.0.0",
+  "description": "Map of Robotrek and Slap Stick for GaiaLabs, as data. Contains no ROM.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/GaiaLabsDev/gaia-games.git", "directory": "games/robotrek" },
+  "publishConfig": { "access": "public" },
+  "keywords": ["rom-hacking", "snes", "robotrek"]
+}

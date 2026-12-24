@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "size": 512,
+  "sha1": "d14b97ddfd0588a092ec49746b22db06c1adaa03",
+  "sources": [
+    {"name":"fx_palette_198000.pal","sha1":"9e69e258e87ae4914f36b198f658534be7b5568d"}
+  ],
+  "ops": [
+    {"add":"RhlMIWUE"},
+    {"copy":[0,6,26]},
+    {"fill":[0,480]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "size": 512,
+  "sha1": "e46fda38891b9361d2efee3a875151829f457e84",
+  "sources": [
+    {"name":"palette_171DE1.pal","sha1":"1d8cc3891da18d8f3c4548ee57a48c037c8dea47"}
+  ],
+  "ops": [
+    {"copy":[0,0,64]},
+    {"add":"AAAlC+UKxAqEBkMGIwbiBSMGQwaEBsQK5QolC0YLhgsAAP9/Xx+tMTFztVafUkpOmiHODIYx/y3gA/97oQgiBQAAay2MMc45EEJSSpRStVb3Xjlne2+9d/9//3uhCCIF"},
+    {"fill":[0,352]}
+  ]
+}

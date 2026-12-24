@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "blazer",
+  "title": "Soul Blazer",
+  "version": "1.0.0",
+  "minCore": "1.0.16",
+  "regions": {
+    "us": {
+      "title": "Soul Blazer (USA)",
+      "sha1": "f2832eb02547c39cae3bdaab5c2a53e4f8b31810"
+    },
+    "jp": {
+      "title": "Soul Blader (Japan)",
+      "sha1": "9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e",
+      "extends": "us",
+      "own": ["config", "structs", "fileTypes", "groups", "mnemonics"],
+      "unfinished": true
+    }
+  },
+  "credits": []
+}

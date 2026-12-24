@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "sprite": true,
+  "size": 2705,
+  "sha1": "6373c02e09f5a90329e936ca13c369a4e749f3f1",
+  "notes": [
+    "; ==============================================================================",
+    "; Gold ship crew - replacement sprite map (bank default from build)",
+    "; ==============================================================================",
+    "; What it does: Defines sprite_set_list and animation groups for gold-ship",
+    ";   NPC/enemy visuals (multi-part groups with CHR references in $07xx/$09xx).",
+    "; Vanilla behavior: Original ROM used different crew sprite data (this file replaces",
+    ";   the spm gold ship sprite asset block in the baserom set).",
+    "; Hooks (overrides): none (standalone sprite asset file).",
+    "; Depends on: Referenced by gold ship scene actors via metasprite pointer.",
+    "; Hazards/notes: Pure data; sprite_group headers set flip and frame timing fields.",
+    "; =============================================================================="
+  ],
+  "sources": [
+    {"name":"spm_goldship_sprites.sprite.asm","sha1":"c23e08f147d16cde0d733675d75b12caebff43c0"}
+  ],
+  "ops": [
+    {"copy":[0,0,2451]},
+    {"add":"Gw=="},
+    {"copy":[0,2452,6]},
+    {"add":"Ww=="},
+    {"copy":[0,2459,246]}
+  ]
+}

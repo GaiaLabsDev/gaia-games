@@ -1,0 +1,18 @@
+{
+  "compression": null,
+  "uncompress": false,
+  "memoryMode": "Lo",
+  "cpuMode": "Slow",
+  "chipset": 2,
+  "ramSize": 3,
+  "countryCode": 0,
+  "developerId": 195,
+  "gameTitle": "ROMANCING SAGA",
+  "gameVersion": 1,
+  "defaultBank": 0,
+  "nativeNmi": "Nmi",
+  "nativeIrq": "IrqHandler",
+  "emulationReset": "Reset",
+  "pinnedLayout": true,
+  "keepPacked": true
+}

@@ -18,13 +18,13 @@ const REGION = '[a-z0-9][a-z0-9-]*';
 
 /** Every path that may be in the repository */
 const allowed = [
-    /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package(-lock)?\.json$/,
-    /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
+    /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package\.json$/,
+    /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^releases\/[a-z0-9-]+\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
     /^\.github\/workflows\/[\w-]+\.yml$/, /^\.githooks\/[\w-]+$/,
     new RegExp(`^${GAME}/(game\\.json|package\\.json|LICENSE|(README|NOTICE|AGENTS|CHANGELOG)\\.md)$`),
     new RegExp(`^${GAME}/regions/${REGION}/([A-Za-z]+|names/bank[0-9A-F]{2})\\.json$`),
     new RegExp(`^${GAME}/notes/${REGION}/(blockNotes|partNotes|comments)/bank[0-9A-F]{2}\\.json$`),
-    new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*\\.asm)$`),
+    new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*(\\.asm|\\.delta\\.json))$`),
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
@@ -56,6 +56,9 @@ function hasSnesHeader(data) {
         data.length >= skip + at + 4 && (data.readUInt16LE(skip + at) ^ data.readUInt16LE(skip + at + 2)) === 0xffff));
 }
 
+/** Edited graphics and the like: what to copy from the user's own extract, and the new bytes (`npm run pack`) */
+const isAssetDelta = path => path.endsWith('.delta.json') && /\/patches\//.test(path);
+
 const count = (text, pattern) => (text.match(pattern) ?? []).length;
 
 /** What is wrong with the content of a file, or null */
@@ -69,9 +72,10 @@ export function contentProblem(path, data, romHashes = new Set()) {
     try { text = new TextDecoder('utf-8', { fatal: true }).decode(data); } catch { return 'is a binary file'; }
     if (/[\0-\x08\x0e-\x1f]/.test(text)) return 'is a binary file';
     if (data.length > MAX_SIZE) return `has ${data.length} bytes (at most ${MAX_SIZE})`;
-    if (path === 'package-lock.json') return null;
-    if (/[A-Za-z0-9+/]{1000}|(?:[0-9A-Fa-f]{2}[\s,]+){400}/.test(text)) return 'holds a long run of encoded data';
+    if (/[A-Za-z0-9+/]{1000}/.test(text) && !isAssetDelta(path)) return 'holds a long run of encoded data';
+    if (/(?:[0-9A-Fa-f]{2}[\s,]+){400}/.test(text)) return 'holds a long run of encoded data';
     if (count(text, /^\s*(?:\/|\*|\$)?[0-9A-Fa-f]{2,6}\s*=.{0,40}$/gm) >= 24) return 'looks like a string table';
+    if (count(text, /^\s*\$?[0-9A-Fa-f]{4,6}:?\s+(?:[0-9A-Fa-f]{2}\s+){1,4}[A-Z][A-Z0-9]{1,4}\b/gm) >= 60) return 'looks like a disassembly listing';
     // Text the extractor writes: address tags, or a whole file with its bank and labels by address
     if (count(text, /;\s*\{\d+\}/g) >= 3) return 'looks like extracted assembly (address tags)';
     if (!path.startsWith('scripts/') && /^\?BANK\s/m.test(text) && count(text, /^\w+_[0-9A-F]{6}\s*[:{[]/gm) >= 8) return 'looks like extracted assembly';
@@ -85,7 +89,7 @@ export function pathProblem(path) {
 }
 
 const compile = root => {
-    const ajv = new Ajv({ allErrors: true, strict: true, strictTypes: false, strictRequired: false });
+    const ajv = new Ajv({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
     const dir = join(root, 'schema/v1');
     for (const file of readdirSync(dir)) ajv.addSchema(JSON.parse(readFileSync(join(dir, file), 'utf-8')));
     return name => ajv.getSchema(`gaia-games:v1/${name}`);
@@ -95,6 +99,7 @@ function schemaOf(path) {
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
+    if (isAssetDelta(path)) return 'assetDelta';
     if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
     if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
     return file.split('/').at(-1);
@@ -116,6 +121,7 @@ function gameProblems(game, read, paths) {
     for (const path of paths) {
         const region = path.match(new RegExp(`^${game}/(?:regions|notes|patches)/([^/]+)/`))?.[1];
         if (region && !regions.includes(region)) problems.push(`${path}: '${region}' is not a region of game.json`);
+        if (path.startsWith(`${game}/types/`) && /\b(?:from|import)\s*\(?\s*['"](?!\.\.?\/)|\brequire\s*\(/.test(read(path).replace(/\/\*[\s\S]*?\*\//g, ''))) problems.push(`${path}: may import only files of types/, because the package has no dependencies and also runs in a browser`);
         if (path.startsWith(`${game}/types/`) && !manifest.code) problems.push(`${path}: code is only allowed when game.json declares it`);
     }
     if ([...paths].some(p => p.startsWith(`${game}/patches/`)) && !paths.has(`${game}/patches/LICENSE`)) bad('patches', 'needs its own LICENSE (MIT-0)');

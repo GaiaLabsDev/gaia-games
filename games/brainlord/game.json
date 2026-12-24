@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "brainlord",
+  "title": "Brain Lord",
+  "version": "0.2.0",
+  "minCore": "1.0.16",
+  "code": "types/index.mjs",
+  "regions": {
+    "us": {
+      "title": "Brain Lord (USA)",
+      "sha1": "1398a08d66980f8a9f73e0ae20ed5c518b3859e8"
+    },
+    "jp": {
+      "title": "Brain Lord (Japan)",
+      "sha1": "fa656abd8de72e139d2634dff5fb790949421b41",
+      "extends": "us"
+    }
+  },
+  "credits": []
+}

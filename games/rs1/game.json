@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "rs1",
+  "title": "Romancing SaGa",
+  "version": "0.2.0",
+  "minCore": "1.0.16",
+  "regions": {
+    "jp": {
+      "title": "Romancing Sa-Ga (Japan) (Rev 1)",
+      "sha1": "6ab826e716869d4065307186a09925dde7cd488d"
+    }
+  },
+  "credits": [
+    {
+      "name": "ViewtifulSlayer",
+      "role": "region names, routine names, notes, RAM names, table layouts and text codecs (MIT, see NOTICE.md)",
+      "url": "https://github.com/ViewtifulSlayer/rs1-baserom"
+    }
+  ]
+}

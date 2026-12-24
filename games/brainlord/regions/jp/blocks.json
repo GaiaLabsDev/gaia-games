@@ -1,0 +1,2901 @@
+{
+    "system": {
+        "title_sequence": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_000000": { "start": 0, "end": 244, "type": "frame_def" },
+                "anim_def_0000F4": { "start": 244, "end": 249, "type": "anim_def" },
+                "anim_def_0000F9": { "start": 249, "end": 254, "type": "anim_def" },
+                "anim_def_0000FE": { "start": 254, "end": 259, "type": "anim_def" },
+                "anim_def_000103": { "start": 259, "end": 264, "type": "anim_def" },
+                "words_000108": { "start": 264, "end": 266, "type": "Word" },
+                "TitleSeqAttractDemoEnd": { "start": 266, "end": 1133, "type": "Code" },
+                "binary_00046D": { "start": 1133, "end": 1135, "type": "Binary" },
+                "words_00046F": { "start": 1135, "end": 1169, "type": "Word" },
+                "TitleSequenceStep3": { "start": 1169, "end": 2757, "type": "Code" },
+                "demo_input_table_000AC5": { "start": 2757, "end": 2769, "type": "data_pointer" },
+                "TitleSeqStartPressed": { "start": 2769, "end": 3158, "type": "Code" }
+            }
+        },
+        "game_scene": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "GameSceneLoad": { "start": 3158, "end": 3631, "type": "Code" },
+                "object_handlers_000E2F": { "start": 3631, "end": 3652, "type": "@Code" },
+                "object_handlers_000E44": { "start": 3652, "end": 3676, "type": "@Code" },
+                "word_000E5C": { "start": 3676, "end": 3678, "type": "Word" },
+                "text_table_000E5E": { "start": 3678, "end": 3783, "type": "@Text" }
+            }
+        },
+        "fades_and_vblank_queue": {
+            "movable": true,
+            "parts": {
+                "ObjectListsResetStep": { "start": 48072, "end": 49129, "type": "Code" }
+            }
+        },
+        "object_lists": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "FadeInBegin": { "start": 49129, "end": 51004, "type": "Code" }
+            }
+        },
+        "interrupts_and_main_loop": {
+            "index": 3840,
+            "parts": {
+                "native_cop_00F700": { "start": 63232, "end": 63233, "type": "Code" },
+                "native_irq_00F701": { "start": 63233, "end": 63306, "type": "Code" },
+                "native_nmi_00F74A": { "start": 63306, "end": 63482, "type": "Code" },
+                "emulation_reset_00F7FA": { "start": 63482, "end": 65166, "type": "Code" },
+                "bytes_00FE8E": { "start": 65166, "end": 65291, "type": "Byte" },
+                "bytes_00FF0B": { "start": 65291, "end": 65320, "type": "Byte" },
+                "binary_00FF28": { "start": 65320, "end": 65456, "type": "Binary" }
+            }
+        },
+        "title_screen": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "TileAnimPause": { "start": 106496, "end": 106504, "type": "Code" },
+                "frame_def_01A008": { "start": 106504, "end": 108122, "type": "frame_def" },
+                "anim_def_01A65A": { "start": 108122, "end": 108175, "type": "anim_def" },
+                "anim_def_01A68F": { "start": 108175, "end": 108272, "type": "anim_def" },
+                "anim_def_01A6F0": { "start": 108272, "end": 108277, "type": "anim_def" },
+                "anim_def_01A6F5": { "start": 108277, "end": 108282, "type": "anim_def" },
+                "TitleSeqStartObject": { "start": 108282, "end": 108996, "type": "Code" }
+            }
+        },
+        "event_3d": {
+            "scene": "start",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_01A9C4": { "start": 108996, "end": 109153, "type": "frame_def" },
+                "anim_def_01AA61": { "start": 109153, "end": 109158, "type": "anim_def" },
+                "anim_def_01AA66": { "start": 109158, "end": 109163, "type": "anim_def" },
+                "Event3D": { "start": 109163, "end": 109547, "type": "Code" }
+            }
+        },
+        "event_3c": {
+            "scene": "restaurant",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event3C": { "start": 109547, "end": 109723, "type": "Code" },
+                "upload_steps_01AC9B": { "start": 109723, "end": 109993, "type": "upload_step" },
+                "binary_01ADA9": { "start": 109993, "end": 109996, "type": "Binary" },
+                "Event3CStep2": { "start": 109996, "end": 111073, "type": "Code" }
+            }
+        },
+        "event_3a": {
+            "scene": "cutscene_house",
+            "movable": true,
+            "parts": {
+                "Event3AStaffRoll": { "start": 111073, "end": 111922, "type": "Code" }
+            }
+        },
+        "event_3a_objects": {
+            "scene": "cutscene_house",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_01B9E5": { "start": 113125, "end": 113567, "type": "frame_def" },
+                "anim_def_01BB9F": { "start": 113567, "end": 113572, "type": "anim_def" },
+                "anim_def_01BBA4": { "start": 113572, "end": 113577, "type": "anim_def" },
+                "Event3AStaffRollObject4": { "start": 113577, "end": 114132, "type": "Code" },
+                "frame_def_01BDD4": { "start": 114132, "end": 114213, "type": "frame_def" },
+                "anim_def_01BE25": { "start": 114213, "end": 114218, "type": "anim_def" },
+                "Event3AObjectsGfxShare": { "start": 114218, "end": 114326, "type": "Code" }
+            }
+        },
+        "staff_roll_texts": {
+            "scene": "cutscene_house",
+            "movable": true,
+            "parts": {
+                "staff_roll_01BE96": { "start": 114326, "end": 116035, "type": "StaffText" }
+            }
+        },
+        "palettes": {
+            "movable": true,
+            "parts": {
+                "PalettesSetSprite": { "start": 116035, "end": 117424, "type": "Code" },
+                "bytes_01CAB0": { "start": 117424, "end": 117440, "type": "Byte" },
+                "bytes_01CAC0": { "start": 117440, "end": 117456, "type": "Byte" },
+                "DmaCgramBuffer": { "start": 117456, "end": 117504, "type": "Code" }
+            }
+        },
+        "sprite_animation": {
+            "index": 3840,
+            "parts": {
+                "PaletteSlotsReset": { "start": 117504, "end": 117588, "type": "Code" },
+                "bytes_01CB54": { "start": 117588, "end": 117596, "type": "Byte" },
+                "PaletteSet": { "start": 117596, "end": 118263, "type": "Code" },
+                "words_01CDF7": { "start": 118263, "end": 118295, "type": "Word" },
+                "AnimStartNoUpload": { "start": 118295, "end": 118503, "type": "Code" },
+                "binary_01CEE7": { "start": 118503, "end": 118504, "type": "Binary" },
+                "SpriteLayer2ListInit": { "start": 118504, "end": 122358, "type": "Code" }
+            }
+        },
+        "vram_dma": {
+            "movable": true,
+            "parts": {
+                "RunVramDmaQueue": { "start": 122358, "end": 123533, "type": "Code" },
+                "debug_items_01E28D": { "start": 123533, "end": 123629, "type": "Word" }
+            }
+        },
+        "scroll_effects": {
+            "movable": true,
+            "parts": {
+                "code_020000": { "start": 131072, "end": 131990, "type": "Code" },
+                "hdma_wave_table_020396": { "start": 131990, "end": 132002, "type": "@Code" },
+                "HdmaWaveOrder3": { "start": 132002, "end": 132299, "type": "Code" },
+                "words_0204CB": { "start": 132299, "end": 132363, "type": "Word" }
+            }
+        },
+        "room_music": {
+            "parts": {
+                "MusicStopIfChanged": { "start": 163703, "end": 163838, "type": "Code" },
+                "binary_027F72": { "start": 163838, "end": 163840, "type": "Binary" }
+            }
+        },
+        "room_music_028000": {
+            "parts": {
+                "binary_027F74": { "start": 163840, "end": 163842, "type": "Binary" },
+                "code_028002": { "start": 163842, "end": 163920, "type": "Code" }
+            }
+        },
+        "status_display": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "ArenaMatchStartSub2": { "start": 169891, "end": 170992, "type": "Code" },
+                "bytes_029BF0": { "start": 170992, "end": 171074, "type": "Byte" },
+                "MagicBarDraw": { "start": 171074, "end": 172019, "type": "Code" }
+            }
+        },
+        "windows": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "tiles_029FF3": { "start": 172019, "end": 172083, "type": "Word" },
+                "GoldDrawStatus": { "start": 172083, "end": 172556, "type": "Code" },
+                "windows_02A20C": { "start": 172556, "end": 172856, "type": "window" },
+                "MenuDrawItems": { "start": 172856, "end": 175378, "type": "Code" },
+                "words_02AD12": { "start": 175378, "end": 175386, "type": "Word" },
+                "code_table_02AD1A": { "start": 175386, "end": 175394, "type": "&Code" },
+                "words_02AD22": { "start": 175394, "end": 175442, "type": "Word" },
+                "ArenaStakeDrawSub": { "start": 175442, "end": 177112, "type": "Code" },
+                "dialogue_box_tiles_02B3D8": { "start": 177112, "end": 177672, "type": "Word" }
+            }
+        },
+        "text_engine": {
+            "index": 1152,
+            "parts": {
+                "text_routines_02C38E": { "start": 181134, "end": 181554, "type": "@Code" },
+                "TextFnNothing": { "start": 181554, "end": 182302, "type": "Code" },
+                "menu_02C81E": { "start": 182302, "end": 182312, "type": "menu_2" },
+                "code_02C828": { "start": 182312, "end": 186636, "type": "Code" },
+                "binary_02D90C": { "start": 186636, "end": 187148, "type": "Binary" },
+                "code_table_02DB0C": { "start": 187148, "end": 187172, "type": "@Code" },
+                "code_02DB24": { "start": 187172, "end": 187981, "type": "Code" },
+                "words_02DE4D": { "start": 187981, "end": 188045, "type": "Word" },
+                "words_02DE8D": { "start": 188045, "end": 188053, "type": "Word" },
+                "TextDrawTiles": { "start": 188053, "end": 188225, "type": "Code" }
+            }
+        },
+        "number_text": {
+            "movable": true,
+            "parts": {
+                "NumberDigits4": { "start": 188225, "end": 188830, "type": "Code" },
+                "decimal_digits_02E19E": { "start": 188830, "end": 188894, "type": "Byte" },
+                "decimal_digits_02E1DE": { "start": 188894, "end": 188958, "type": "Byte" },
+                "decimal_digits_02E21E": { "start": 188958, "end": 189022, "type": "Byte" },
+                "decimal_digits_02E25E": { "start": 189022, "end": 189086, "type": "Byte" },
+                "decimal_digits_02E29E": { "start": 189086, "end": 189150, "type": "Byte" },
+                "decimal_digits_02E2DE": { "start": 189150, "end": 189214, "type": "Byte" },
+                "TitleSeqToDemoSub": { "start": 189214, "end": 189241, "type": "Code" }
+            }
+        },
+        "new_game_and_flags": {
+            "movable": true,
+            "parts": {
+                "NewGameInit": { "start": 189241, "end": 190199, "type": "Code" }
+            }
+        },
+        "sound_queue": {
+            "movable": true,
+            "parts": {
+                "words_02FCA9": { "start": 195753, "end": 195845, "type": "Word" },
+                "SoundInit": { "start": 195845, "end": 196068, "type": "Code" }
+            }
+        },
+        "sound_upload": {
+            "direct": 7936,
+            "parts": {
+                "SoundCall": { "start": 294912, "end": 294914, "type": "Code" },
+                "binary_048002": { "start": 294914, "end": 294930, "type": "Binary" },
+                "code_048012": { "start": 294930, "end": 294961, "type": "Code" },
+                "sound_call_table_048031": { "start": 294961, "end": 295015, "type": "&Code" },
+                "code_048067": { "start": 295015, "end": 297380, "type": "Code" }
+            }
+        },
+        "sound_tables": {
+            "movable": true,
+            "upper": true,
+            "parts": {
+                "sound_header": { "start": 297380, "end": 297404, "type": "sound_header" },
+                "sound_sets": { "start": 297404, "end": 300096, "type": "sound_set_table" },
+                "sound_instruments": { "start": 300096, "end": 300382, "type": "instrument_table" },
+                "instrument_zone_04955E": { "start": 300382, "end": 301582, "type": "instrument_zone" },
+                "sound_sample_table": { "start": 301582, "end": 302014, "type": "sample_entry" }
+            }
+        },
+        "sound_effects": {
+            "movable": true,
+            "upper": true,
+            "parts": {
+                "sound_effect_table": { "start": 441852, "end": 442470, "type": "sound_table" }
+            }
+        },
+        "sound_songs": {
+            "movable": true,
+            "upper": true,
+            "parts": {
+                "sound_song_table": { "start": 447414, "end": 447672, "type": "sound_table" }
+            }
+        },
+        "sound_manager": {
+            "parts": {
+                "SoundDriverInit": { "start": 571392, "end": 571464, "type": "Code" },
+                "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
+                "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
+                "binary_08B9E9": { "start": 571881, "end": 572011, "type": "Binary" },
+                "code_08BA6B": { "start": 572011, "end": 572012, "type": "Code" },
+                "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
+            }
+        },
+        "scene_loading": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "RoomLoad": { "start": 573440, "end": 575581, "type": "Code" }
+            }
+        },
+        "map_scroll": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "MapEdgeLeftDraw": { "start": 575581, "end": 576441, "type": "Code" },
+                "words_08CBB9": { "start": 576441, "end": 576481, "type": "Word" },
+                "words_08CBE1": { "start": 576481, "end": 576521, "type": "Word" },
+                "words_08CC09": { "start": 576521, "end": 576561, "type": "Word" },
+                "words_08CC31": { "start": 576561, "end": 576601, "type": "Word" },
+                "binary_08CC59": { "start": 576601, "end": 576605, "type": "Binary" },
+                "code_08CC5D": { "start": 576605, "end": 578348, "type": "Code" }
+            }
+        },
+        "map_tile_effects": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "CellTimersStart1": { "start": 578348, "end": 579944, "type": "Code" },
+                "sprite_bits_08D968": { "start": 579944, "end": 580216, "type": "Word" },
+                "code_08DA78": { "start": 580216, "end": 581304, "type": "Code" }
+            }
+        },
+        "save_data": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "bytes_140000": { "start": 1310720, "end": 1310728, "type": "Byte" },
+                "TitleSeqMenuObject": { "start": 1310728, "end": 1311517, "type": "Code" },
+                "words_14031D": { "start": 1311517, "end": 1311529, "type": "Word" },
+                "SaveSlotsUsed": { "start": 1311529, "end": 1311820, "type": "Code" },
+                "words_14044C": { "start": 1311820, "end": 1311822, "type": "Word" },
+                "words_14044E": { "start": 1311822, "end": 1311826, "type": "Word" },
+                "SaveSlotInput2": { "start": 1311826, "end": 1312305, "type": "Code" },
+                "menu_140631": { "start": 1312305, "end": 1312312, "type": "menu_1" },
+                "menu_140638": { "start": 1312312, "end": 1312322, "type": "menu_2" },
+                "windows_140642": { "start": 1312322, "end": 1312342, "type": "window" },
+                "SaveDataStep5": { "start": 1312342, "end": 1312415, "type": "Code" }
+            }
+        },
+        "return_points": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "SaveGame": { "start": 1315590, "end": 1316133, "type": "Code" }
+            }
+        }
+    },
+    "menus": {
+        "menu_main": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "MenuMainStep1": { "start": 3783, "end": 5402, "type": "Code" },
+                "menu_00151A": { "start": 5402, "end": 5421, "type": "menu_5" },
+                "menu_00151A_handlers": { "start": 5421, "end": 5439, "type": "@Code" },
+                "MenuReturn": { "start": 5439, "end": 5837, "type": "Code" },
+                "code_table_0016CD": { "start": 5837, "end": 5840, "type": "@Code" },
+                "code_0016D0": { "start": 5840, "end": 6223, "type": "Code" },
+                "menu_00184F": { "start": 6223, "end": 6236, "type": "menu_3" },
+                "menu_00184F_handlers": { "start": 6236, "end": 6245, "type": "@Code" },
+                "MenuKeys": { "start": 6245, "end": 6700, "type": "Code" },
+                "menu_001A2C": { "start": 6700, "end": 6722, "type": "menu_6" },
+                "setting_addresses_001A42": { "start": 6722, "end": 6740, "type": "Address" },
+                "code_table_001A54": { "start": 6740, "end": 6743, "type": "@Code" },
+                "code_001A57": { "start": 6743, "end": 6869, "type": "Code" },
+                "words_001AD5": { "start": 6869, "end": 6877, "type": "Word" },
+                "MenuMainKeysDraw": { "start": 6877, "end": 7183, "type": "Code" },
+                "bytes_001C0F": { "start": 7183, "end": 7187, "type": "Byte" },
+                "code_001C13": { "start": 7187, "end": 7331, "type": "Code" },
+                "menu_001CA3": { "start": 7331, "end": 7341, "type": "menu_2" },
+                "menu_001CA3_handlers": { "start": 7341, "end": 7347, "type": "@Code" },
+                "code_001CB3": { "start": 7347, "end": 7554, "type": "Code" },
+                "menu_001D82": { "start": 7554, "end": 7567, "type": "menu_3" },
+                "menu_001D82_handlers": { "start": 7567, "end": 7576, "type": "@Code" },
+                "MenuMessageSpeedSet": { "start": 7576, "end": 7596, "type": "Code" }
+            }
+        },
+        "menu_status": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "MenuStatusHasKind6": { "start": 7596, "end": 7842, "type": "Code" },
+                "code_table_001EA2": { "start": 7842, "end": 7845, "type": "@Code" },
+                "MenuStatusKind6List": { "start": 7845, "end": 8248, "type": "Code" },
+                "code_table_002038": { "start": 8248, "end": 8251, "type": "@Code" },
+                "code_00203B": { "start": 8251, "end": 8651, "type": "Code" },
+                "menu_0021CB": { "start": 8651, "end": 8667, "type": "menu_4" }
+            }
+        },
+        "menu_items": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "MenuItemsWindow": { "start": 8667, "end": 9439, "type": "Code" },
+                "code_table_0024DF": { "start": 9439, "end": 9442, "type": "@Code" },
+                "MenuItemChosen": { "start": 9442, "end": 10277, "type": "Code" },
+                "menu_002825": { "start": 10277, "end": 10290, "type": "menu_3" },
+                "menu_002832": { "start": 10290, "end": 10303, "type": "menu_3" },
+                "menu_002832_handlers": { "start": 10303, "end": 10321, "type": "@Code" },
+                "MenuItemMove": { "start": 10321, "end": 10912, "type": "Code" },
+                "code_table_002AA0": { "start": 10912, "end": 10915, "type": "@Code" },
+                "MenuItemSwap": { "start": 10915, "end": 13063, "type": "Code" }
+            }
+        },
+        "debug_menu": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "code_01E2ED": { "start": 123629, "end": 123790, "type": "Code" },
+                "bytes_01E38E": { "start": 123790, "end": 123794, "type": "Byte" },
+                "code_01E392": { "start": 123794, "end": 123845, "type": "Code" },
+                "bytes_01E3C5": { "start": 123845, "end": 123853, "type": "Byte" },
+                "DebugMenu": { "start": 123853, "end": 124005, "type": "Code" },
+                "menu_01E465": { "start": 124005, "end": 124042, "type": "menu_11" },
+                "menu_01E465_handlers": { "start": 124042, "end": 124075, "type": "@Code" },
+                "DebugMenuWarp": { "start": 124075, "end": 124246, "type": "Code" },
+                "code_table_01E556": { "start": 124246, "end": 124249, "type": "@Code" },
+                "DebugWarp": { "start": 124249, "end": 124814, "type": "Code" },
+                "code_table_01E78E": { "start": 124814, "end": 124817, "type": "@Code" },
+                "DebugFlagToggle": { "start": 124817, "end": 125220, "type": "Code" },
+                "bytes_01E924": { "start": 125220, "end": 125224, "type": "Byte" },
+                "DebugMenuItems": { "start": 125224, "end": 125535, "type": "Code" },
+                "code_table_01EA5F": { "start": 125535, "end": 125541, "type": "@Code" },
+                "DebugMusicPlay": { "start": 125541, "end": 126148, "type": "Code" },
+                "code_table_01ECC4": { "start": 126148, "end": 126154, "type": "@Code" },
+                "DebugMenuRecordInput": { "start": 126154, "end": 126853, "type": "Code" },
+                "code_table_01EF85": { "start": 126853, "end": 126859, "type": "@Code" },
+                "DebugTaskOn": { "start": 126859, "end": 127638, "type": "Code" },
+                "code_table_01F296": { "start": 127638, "end": 127644, "type": "@Code" },
+                "DebugEscapeOn": { "start": 127644, "end": 127759, "type": "Code" },
+                "code_table_01F30F": { "start": 127759, "end": 127765, "type": "@Code" },
+                "DebugSlowOn": { "start": 127765, "end": 127880, "type": "Code" },
+                "code_table_01F388": { "start": 127880, "end": 127886, "type": "@Code" },
+                "DebugTimeOn": { "start": 127886, "end": 128001, "type": "Code" },
+                "code_table_01F401": { "start": 128001, "end": 128007, "type": "@Code" },
+                "DebugSetOn": { "start": 128007, "end": 128330, "type": "Code" },
+                "menu_01F54A": { "start": 128330, "end": 128337, "type": "menu_1" },
+                "DebugMenuMemoryObject": { "start": 128337, "end": 128718, "type": "Code" },
+                "warp_list_01F6CE": { "start": 128718, "end": 130989, "type": "@map_entry" }
+            }
+        },
+        "name_entry": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "NameEntryTextStart": { "start": 150481, "end": 151679, "type": "Code" },
+                "words_02507F": { "start": 151679, "end": 151759, "type": "Word" },
+                "menu_0250CF": { "start": 151759, "end": 151778, "type": "menu_5" }
+            }
+        },
+        "menu_windows": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "MenuStatusWindowSub": { "start": 177672, "end": 178920, "type": "Code" },
+                "window_copies_02BAE8": { "start": 178920, "end": 178990, "type": "window_copy" },
+                "MenuIconsDraw16": { "start": 178990, "end": 179599, "type": "Code" },
+                "icon_gfx_table_02BD8F": { "start": 179599, "end": 179623, "type": "@Binary" },
+                "icon_palette_table_02BDA7": { "start": 179623, "end": 179647, "type": "@Binary" },
+                "IconsDraw": { "start": 179647, "end": 180314, "type": "Code" },
+                "window_copies_02C05A": { "start": 180314, "end": 180538, "type": "window_copy" },
+                "MenuDrawEntryName": { "start": 180538, "end": 181126, "type": "Code" },
+                "words_02C386": { "start": 181126, "end": 181134, "type": "Word" }
+            }
+        },
+        "save_menu": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "SaveMenuStart": { "start": 1312415, "end": 1312774, "type": "Code" },
+                "windows_140806": { "start": 1312774, "end": 1312824, "type": "window" },
+                "code_table_140838": { "start": 1312824, "end": 1312836, "type": "@Code" },
+                "code_table_140844": { "start": 1312836, "end": 1312839, "type": "@Code" },
+                "code_table_140847": { "start": 1312839, "end": 1312845, "type": "@Code" },
+                "menu_14084D": { "start": 1312845, "end": 1312855, "type": "menu_2" },
+                "menu_140857": { "start": 1312855, "end": 1312862, "type": "menu_1" },
+                "menu_14085E": { "start": 1312862, "end": 1312878, "type": "menu_4" },
+                "menu_14086E": { "start": 1312878, "end": 1312888, "type": "menu_2" },
+                "menu_140878": { "start": 1312888, "end": 1312898, "type": "menu_2" },
+                "SaveMenuStep2": { "start": 1312898, "end": 1313111, "type": "Code" },
+                "code_table_140957": { "start": 1313111, "end": 1313114, "type": "@Code" },
+                "code_14095A": { "start": 1313114, "end": 1313332, "type": "Code" },
+                "windows_140A34": { "start": 1313332, "end": 1313342, "type": "window" },
+                "menu_140A3E": { "start": 1313342, "end": 1313352, "type": "menu_2" },
+                "menu_140A3E_handlers": { "start": 1313352, "end": 1313358, "type": "@Code" },
+                "SaveEraseConfirmed": { "start": 1313358, "end": 1313527, "type": "Code" },
+                "code_table_140AF7": { "start": 1313527, "end": 1313530, "type": "@Code" },
+                "code_140AFA": { "start": 1313530, "end": 1313726, "type": "Code" },
+                "code_table_140BBE": { "start": 1313726, "end": 1313729, "type": "@Code" },
+                "code_140BC1": { "start": 1313729, "end": 1313929, "type": "Code" },
+                "windows_140C89": { "start": 1313929, "end": 1313939, "type": "window" },
+                "menu_140C93": { "start": 1313939, "end": 1313949, "type": "menu_2" },
+                "menu_140C93_handlers": { "start": 1313949, "end": 1313955, "type": "@Code" },
+                "SaveCopyConfirmed": { "start": 1313955, "end": 1314233, "type": "Code" },
+                "code_table_140DB9": { "start": 1314233, "end": 1314236, "type": "@Code" },
+                "code_140DBC": { "start": 1314236, "end": 1314885, "type": "Code" },
+                "code_table_141045": { "start": 1314885, "end": 1314888, "type": "@Code" },
+                "code_141048": { "start": 1314888, "end": 1315164, "type": "Code" },
+                "text_14115C": { "start": 1315164, "end": 1315179, "type": "Text!" },
+                "SaveMenuSlotsDraw": { "start": 1315179, "end": 1315590, "type": "Code" }
+            }
+        }
+    },
+    "player": {
+        "player_frames": {
+            "movable": true,
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "frame_def_003307": { "start": 13063, "end": 13069, "type": "frame_def" },
+                "anim_def_00330D": { "start": 13069, "end": 13074, "type": "anim_def" },
+                "frame_def_003312": { "start": 13074, "end": 14324, "type": "frame_def" },
+                "anim_def_0037F4": { "start": 14324, "end": 14540, "type": "anim_def" },
+                "frame_def_0038CC": { "start": 14540, "end": 15765, "type": "frame_def" },
+                "anim_def_003D95": { "start": 15765, "end": 15981, "type": "anim_def" },
+                "frame_def_003E6D": { "start": 15981, "end": 17301, "type": "frame_def" },
+                "anim_def_004395": { "start": 17301, "end": 17517, "type": "anim_def" },
+                "frame_def_00446D": { "start": 17517, "end": 18792, "type": "frame_def" },
+                "anim_def_004968": { "start": 18792, "end": 19008, "type": "anim_def" },
+                "frame_def_004A40": { "start": 19008, "end": 19071, "type": "frame_def" },
+                "anim_def_004A7F": { "start": 19071, "end": 19088, "type": "anim_def" },
+                "frame_def_004A90": { "start": 19088, "end": 19151, "type": "frame_def" },
+                "anim_def_004ACF": { "start": 19151, "end": 19168, "type": "anim_def" },
+                "frame_def_004AE0": { "start": 19168, "end": 19216, "type": "frame_def" },
+                "anim_def_004B10": { "start": 19216, "end": 19233, "type": "anim_def" },
+                "frame_def_004B21": { "start": 19233, "end": 19281, "type": "frame_def" },
+                "anim_def_004B51": { "start": 19281, "end": 19298, "type": "anim_def" },
+                "frame_def_004B62": { "start": 19298, "end": 19575, "type": "frame_def" },
+                "anim_def_004C77": { "start": 19575, "end": 19643, "type": "anim_def" },
+                "frame_def_004CBB": { "start": 19643, "end": 19905, "type": "frame_def" },
+                "anim_def_004DC1": { "start": 19905, "end": 19973, "type": "anim_def" },
+                "frame_def_004E05": { "start": 19973, "end": 20290, "type": "frame_def" },
+                "anim_def_004F42": { "start": 20290, "end": 20358, "type": "anim_def" },
+                "frame_def_004F86": { "start": 20358, "end": 20670, "type": "frame_def" },
+                "anim_def_0050BE": { "start": 20670, "end": 20738, "type": "anim_def" },
+                "frame_def_005102": { "start": 20738, "end": 20771, "type": "frame_def" },
+                "anim_def_005123": { "start": 20771, "end": 20788, "type": "anim_def" },
+                "frame_def_005134": { "start": 20788, "end": 20821, "type": "frame_def" },
+                "anim_def_005155": { "start": 20821, "end": 20838, "type": "anim_def" },
+                "frame_def_005166": { "start": 20838, "end": 20871, "type": "frame_def" },
+                "anim_def_005187": { "start": 20871, "end": 20888, "type": "anim_def" },
+                "frame_def_005198": { "start": 20888, "end": 20921, "type": "frame_def" },
+                "anim_def_0051B9": { "start": 20921, "end": 20938, "type": "anim_def" },
+                "frame_def_0051CA": { "start": 20938, "end": 21147, "type": "frame_def" },
+                "anim_def_00529B": { "start": 21147, "end": 21267, "type": "anim_def" },
+                "frame_def_005313": { "start": 21267, "end": 21476, "type": "frame_def" },
+                "anim_def_0053E4": { "start": 21476, "end": 21596, "type": "anim_def" },
+                "frame_def_00545C": { "start": 21596, "end": 21805, "type": "frame_def" },
+                "anim_def_00552D": { "start": 21805, "end": 21925, "type": "anim_def" },
+                "frame_def_0055A5": { "start": 21925, "end": 22134, "type": "frame_def" },
+                "anim_def_005676": { "start": 22134, "end": 22254, "type": "anim_def" },
+                "frame_def_0056EE": { "start": 22254, "end": 22375, "type": "frame_def" },
+                "anim_def_005767": { "start": 22375, "end": 22422, "type": "anim_def" },
+                "frame_def_005796": { "start": 22422, "end": 22543, "type": "frame_def" },
+                "anim_def_00580F": { "start": 22543, "end": 22590, "type": "anim_def" },
+                "frame_def_00583E": { "start": 22590, "end": 22711, "type": "frame_def" },
+                "anim_def_0058B7": { "start": 22711, "end": 22758, "type": "anim_def" },
+                "frame_def_0058E6": { "start": 22758, "end": 22879, "type": "frame_def" },
+                "anim_def_00595F": { "start": 22879, "end": 22926, "type": "anim_def" }
+            }
+        },
+        "player_actions": {
+            "movable": true,
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "frame_def_00598E": { "start": 22926, "end": 23135, "type": "frame_def" },
+                "anim_def_005A5F": { "start": 23135, "end": 23180, "type": "anim_def" },
+                "anim_def_005A8C": { "start": 23180, "end": 23205, "type": "anim_def" },
+                "anim_def_005AA5": { "start": 23205, "end": 23210, "type": "anim_def" },
+                "anim_def_005AAA": { "start": 23210, "end": 23215, "type": "anim_def" },
+                "PlayerStart": { "start": 23215, "end": 27327, "type": "Code" }
+            }
+        },
+        "player_magic": {
+            "movable": true,
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "PlayerMagicRelease": { "start": 27327, "end": 27615, "type": "Code" },
+                "spell_table_006BDF": { "start": 27615, "end": 27678, "type": "@Code" },
+                "PlayerMagicSpeedFromPad": { "start": 27678, "end": 27725, "type": "Code" },
+                "words_006C4D": { "start": 27725, "end": 27761, "type": "Word" },
+                "PlayerCornersKind7Test": { "start": 27761, "end": 28447, "type": "Code" }
+            }
+        },
+        "player_weapons": {
+            "movable": true,
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "code_006F1F": { "start": 28447, "end": 29124, "type": "Code" },
+                "weapon_attack_table_0071C4": { "start": 29124, "end": 29241, "type": "@Code" },
+                "AttackBareHands": { "start": 29241, "end": 31991, "type": "Code" }
+            }
+        },
+        "player_helpers": {
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "PlayerAttackPower": { "start": 31991, "end": 32488, "type": "Code" }
+            }
+        },
+        "player_collision": {
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "PlayerCellUnderTest": { "start": 32488, "end": 32768, "type": "Code" }
+            }
+        },
+        "player_collision_008000": {
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "code_008000": { "start": 32768, "end": 33077, "type": "Code" },
+                "bytes_008135": { "start": 33077, "end": 33093, "type": "Byte" },
+                "kind_rows_008145": { "start": 33093, "end": 33237, "type": "kind_row" },
+                "PlayerCellsTest": { "start": 33237, "end": 38323, "type": "Code" },
+                "frame_def_0095B3": { "start": 38323, "end": 38455, "type": "frame_def" },
+                "anim_def_009637": { "start": 38455, "end": 38504, "type": "anim_def" },
+                "PoisonEffect": { "start": 38504, "end": 38579, "type": "Code" },
+                "item_graphics_0096B3": { "start": 38579, "end": 38675, "type": "graphics_load" },
+                "words_009713": { "start": 38675, "end": 38691, "type": "Word" },
+                "bytes_009723": { "start": 38691, "end": 38706, "type": "Byte" },
+                "words_009732": { "start": 38706, "end": 38722, "type": "Word" },
+                "code_table_009742": { "start": 38722, "end": 38726, "type": "&Code" },
+                "code_table_009746": { "start": 38726, "end": 38734, "type": "&Code" },
+                "words_00974E": { "start": 38734, "end": 38750, "type": "Word" },
+                "words_00975E": { "start": 38750, "end": 38786, "type": "Word" },
+                "words_009782": { "start": 38786, "end": 38822, "type": "Word" },
+                "words_0097A6": { "start": 38822, "end": 38858, "type": "Word" },
+                "words_0097CA": { "start": 38858, "end": 38894, "type": "Word" },
+                "words_0097EE": { "start": 38894, "end": 38930, "type": "Word" },
+                "words_009812": { "start": 38930, "end": 38966, "type": "Word" },
+                "words_009836": { "start": 38966, "end": 39002, "type": "Word" },
+                "words_00985A": { "start": 39002, "end": 39018, "type": "Word" },
+                "direction_rows_00986A": { "start": 39018, "end": 39099, "type": "direction_row" },
+                "words_0098BB": { "start": 39099, "end": 39115, "type": "Word" },
+                "pointer_table_0098CB": { "start": 39115, "end": 39139, "type": "@anim_def" },
+                "pointer_table_0098E3": { "start": 39139, "end": 39163, "type": "@anim_def" },
+                "pointer_table_0098FB": { "start": 39163, "end": 39175, "type": "@anim_def" },
+                "pointer_table_009907": { "start": 39175, "end": 39187, "type": "@anim_def" },
+                "pointer_table_009913": { "start": 39187, "end": 39199, "type": "@anim_def" },
+                "pointer_table_00991F": { "start": 39199, "end": 39211, "type": "@anim_def" },
+                "pointer_table_00992B": { "start": 39211, "end": 39223, "type": "@anim_def" },
+                "pointer_table_009937": { "start": 39223, "end": 39235, "type": "@anim_def" },
+                "pointer_table_009943": { "start": 39235, "end": 39247, "type": "@anim_def" },
+                "pointer_table_00994F": { "start": 39247, "end": 39259, "type": "@anim_def" },
+                "pointer_table_00995B": { "start": 39259, "end": 39271, "type": "@anim_def" },
+                "pointer_table_009967": { "start": 39271, "end": 39283, "type": "@anim_def" },
+                "pointer_table_009973": { "start": 39283, "end": 39295, "type": "@anim_def" },
+                "pointer_table_00997F": { "start": 39295, "end": 39307, "type": "@anim_def" },
+                "pointer_table_00998B": { "start": 39307, "end": 39319, "type": "@anim_def" },
+                "pointer_table_009997": { "start": 39319, "end": 39331, "type": "@anim_def" },
+                "pointer_table_0099A3": { "start": 39331, "end": 39343, "type": "@anim_def" },
+                "pointer_table_0099AF": { "start": 39343, "end": 39355, "type": "@anim_def" },
+                "pointer_table_0099BB": { "start": 39355, "end": 39367, "type": "@anim_def" },
+                "pointer_table_0099C7": { "start": 39367, "end": 39379, "type": "@anim_def" },
+                "pointer_table_0099D3": { "start": 39379, "end": 39403, "type": "@anim_def" },
+                "pointer_table_0099EB": { "start": 39403, "end": 39427, "type": "@anim_def" },
+                "pointer_table_009A03": { "start": 39427, "end": 39439, "type": "@anim_def" },
+                "pointer_table_009A0F": { "start": 39439, "end": 39451, "type": "@anim_def" },
+                "pointer_table_009A1B": { "start": 39451, "end": 39463, "type": "@anim_def" },
+                "pointer_table_009A27": { "start": 39463, "end": 39475, "type": "@anim_def" },
+                "pointer_table_009A33": { "start": 39475, "end": 39487, "type": "@anim_def" },
+                "pointer_table_009A3F": { "start": 39487, "end": 39499, "type": "@anim_def" },
+                "pointer_table_009A4B": { "start": 39499, "end": 39511, "type": "@anim_def" },
+                "pointer_table_009A57": { "start": 39511, "end": 39523, "type": "@anim_def" },
+                "pointer_table_009A63": { "start": 39523, "end": 39535, "type": "@anim_def" },
+                "pointer_table_009A6F": { "start": 39535, "end": 39547, "type": "@anim_def" },
+                "pointer_table_009A7B": { "start": 39547, "end": 39559, "type": "@anim_def" },
+                "pointer_table_009A87": { "start": 39559, "end": 39571, "type": "@anim_def" },
+                "pointer_table_009A93": { "start": 39571, "end": 39583, "type": "@anim_def" },
+                "pointer_table_009A9F": { "start": 39583, "end": 39595, "type": "@anim_def" },
+                "pointer_table_009AAB": { "start": 39595, "end": 39607, "type": "@anim_def" },
+                "pointer_table_009AB7": { "start": 39607, "end": 39619, "type": "@anim_def" },
+                "pointer_table_009AC3": { "start": 39619, "end": 39631, "type": "@anim_def" }
+            }
+        },
+        "item_use": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "pointer_table_009ACF": { "start": 39631, "end": 39643, "type": "data_pointer" },
+                "box_table_009ADB": { "start": 39643, "end": 39745, "type": "data_pointer" },
+                "box_table_009B41": { "start": 39745, "end": 39785, "type": "&box$C0" },
+                "pointer_table_009B69": { "start": 39785, "end": 39887, "type": "data_pointer" },
+                "box_table_009BCF": { "start": 39887, "end": 39971, "type": "@box" },
+                "code_pair_009C23": { "start": 39971, "end": 39977, "type": "@Code" },
+                "code_pair_009C29": { "start": 39977, "end": 39983, "type": "@Code" },
+                "box_009C2F": { "start": 39983, "end": 40159, "type": "box" },
+                "ItemUseTextEndLeave4": { "start": 40159, "end": 41137, "type": "Code" },
+                "item_use_table_00A0B1": { "start": 41137, "end": 41521, "type": "@Code" },
+                "ItemUseNothing": { "start": 41521, "end": 41761, "type": "Code" }
+            }
+        },
+        "item_effects": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "ItemWarpGate": { "start": 41761, "end": 42027, "type": "Code" },
+                "code_table_00A42B": { "start": 42027, "end": 42030, "type": "@Code" },
+                "code_00A42E": { "start": 42030, "end": 43478, "type": "Code" },
+                "code_table_00A9D6": { "start": 43478, "end": 43481, "type": "@Code" },
+                "ItemDebugWarpGateList": { "start": 43481, "end": 43619, "type": "Code" },
+                "frame_def_00AA63": { "start": 43619, "end": 43800, "type": "frame_def" },
+                "anim_def_00AB18": { "start": 43800, "end": 43881, "type": "anim_def" },
+                "frame_def_00AB69": { "start": 43881, "end": 43925, "type": "frame_def" },
+                "anim_def_00AB95": { "start": 43925, "end": 43942, "type": "anim_def" },
+                "frame_def_00ABA6": { "start": 43942, "end": 44217, "type": "frame_def" },
+                "anim_def_00ACB9": { "start": 44217, "end": 44474, "type": "anim_def" },
+                "frame_def_00ADBA": { "start": 44474, "end": 45342, "type": "frame_def" },
+                "anim_def_00B11E": { "start": 45342, "end": 45487, "type": "anim_def" },
+                "PowerCapsuleEffect": { "start": 45487, "end": 46879, "type": "Code" },
+                "words_00B71F": { "start": 46879, "end": 46919, "type": "Word" },
+                "ItemEffectsUploadA800": { "start": 46919, "end": 47321, "type": "Code" },
+                "words_00B8D9": { "start": 47321, "end": 47337, "type": "Word" },
+                "ItemDrink": { "start": 47337, "end": 47696, "type": "Code" }
+            }
+        },
+        "player_hit_boxes": {
+            "movable": true,
+            "index": 2176,
+            "indexY": 3840,
+            "parts": {
+                "PlayerBodyBoxSet": { "start": 47696, "end": 47848, "type": "Code" }
+            }
+        },
+        "player_shots": {
+            "index": 3840,
+            "parts": {
+                "frame_def_02050B": { "start": 132363, "end": 132369, "type": "frame_def" },
+                "anim_def_020511": { "start": 132369, "end": 132374, "type": "anim_def" },
+                "frame_def_020516": { "start": 132374, "end": 132380, "type": "frame_def" },
+                "anim_def_02051C": { "start": 132380, "end": 132385, "type": "anim_def" },
+                "frame_def_020521": { "start": 132385, "end": 132391, "type": "frame_def" },
+                "anim_def_020527": { "start": 132391, "end": 132396, "type": "anim_def" },
+                "frame_def_02052C": { "start": 132396, "end": 132402, "type": "frame_def" },
+                "anim_def_020532": { "start": 132402, "end": 132407, "type": "anim_def" },
+                "AttackBowObject": { "start": 132407, "end": 132731, "type": "Code" },
+                "words_02067B": { "start": 132731, "end": 132747, "type": "Word" },
+                "pointer_table_02068B": { "start": 132747, "end": 132759, "type": "@anim_def" },
+                "words_020697": { "start": 132759, "end": 132775, "type": "Word" },
+                "frame_def_0206A7": { "start": 132775, "end": 132799, "type": "frame_def" },
+                "anim_def_0206BF": { "start": 132799, "end": 132816, "type": "anim_def" },
+                "PlayerShotSlotEmpty": { "start": 132816, "end": 132834, "type": "Code" },
+                "move_scripts_table_0206E2": { "start": 132834, "end": 132882, "type": "@move_script" },
+                "move_script_020712": { "start": 132882, "end": 132910, "type": "move_script" },
+                "move_scripts_table_02072E": { "start": 132910, "end": 132958, "type": "@move_script" },
+                "move_script_02075E": { "start": 132958, "end": 132986, "type": "move_script" },
+                "words_02077A": { "start": 132986, "end": 133002, "type": "Word" },
+                "AttackBoomerangObject": { "start": 133002, "end": 133678, "type": "Code" },
+                "words_020A2E": { "start": 133678, "end": 133694, "type": "Word" },
+                "words_020A3E": { "start": 133694, "end": 133714, "type": "Word" },
+                "box_020A52": { "start": 133714, "end": 133722, "type": "box" },
+                "Event18ObjectChildObject": { "start": 133722, "end": 133780, "type": "Code" }
+            }
+        },
+        "jade_objects": {
+            "index": 3840,
+            "parts": {
+                "frame_def_030000": { "start": 196608, "end": 196632, "type": "frame_def" },
+                "anim_def_030018": { "start": 196632, "end": 196649, "type": "anim_def" },
+                "JadeSlotEmpty": { "start": 196649, "end": 196817, "type": "Code" },
+                "jade_table_0300D1": { "start": 196817, "end": 196871, "type": "@Code" },
+                "JadeLife": { "start": 196871, "end": 197007, "type": "Code" },
+                "words_03018F": { "start": 197007, "end": 197049, "type": "Word" },
+                "code_0301B9": { "start": 197049, "end": 197987, "type": "Code" },
+                "frame_def_030563": { "start": 197987, "end": 198413, "type": "frame_def" },
+                "anim_def_03070D": { "start": 198413, "end": 198430, "type": "anim_def" },
+                "anim_def_03071E": { "start": 198430, "end": 198605, "type": "anim_def" },
+                "pointer_table_0307CD": { "start": 198605, "end": 198701, "type": "@anim_def" },
+                "JadeObjectsSpawn82DObject": { "start": 198701, "end": 198941, "type": "Code" },
+                "box_03091D": { "start": 198941, "end": 198949, "type": "box" },
+                "JadeFoundation": { "start": 198949, "end": 199029, "type": "Code" },
+                "frame_def_030975": { "start": 199029, "end": 199361, "type": "frame_def" },
+                "anim_def_030AC1": { "start": 199361, "end": 199768, "type": "anim_def" },
+                "JadeLightning2": { "start": 199768, "end": 199903, "type": "Code" },
+                "pointer_table_030CDF": { "start": 199903, "end": 199999, "type": "@anim_def" },
+                "JadeObjectsSpawnD76": { "start": 199999, "end": 200279, "type": "Code" },
+                "words_030E57": { "start": 200279, "end": 200431, "type": "Word" },
+                "frame_def_030EEF": { "start": 200431, "end": 200965, "type": "frame_def" },
+                "anim_def_031105": { "start": 200965, "end": 201372, "type": "anim_def" },
+                "JadeAnger2": { "start": 201372, "end": 201481, "type": "Code" },
+                "pointer_table_031309": { "start": 201481, "end": 201577, "type": "@anim_def" },
+                "JadeAngerWaitStep": { "start": 201577, "end": 202253, "type": "Code" },
+                "box_03160D": { "start": 202253, "end": 202261, "type": "box" },
+                "box_031615": { "start": 202261, "end": 202269, "type": "box" },
+                "box_03161D": { "start": 202269, "end": 202277, "type": "box" },
+                "box_031625": { "start": 202277, "end": 202285, "type": "box" },
+                "speeds_03162D": { "start": 202285, "end": 202291, "type": "&speed_table$D4" },
+                "speeds_031633": { "start": 202291, "end": 202297, "type": "&speed_table$D4" },
+                "JadeWater2": { "start": 202297, "end": 203027, "type": "Code" },
+                "box_031913": { "start": 203027, "end": 203035, "type": "box" },
+                "box_03191B": { "start": 203035, "end": 203043, "type": "box" },
+                "box_031923": { "start": 203043, "end": 203051, "type": "box" },
+                "JadeDeceased": { "start": 203051, "end": 203224, "type": "Code" },
+                "words_0319D8": { "start": 203224, "end": 203244, "type": "Word" },
+                "JadeLightSub2": { "start": 203244, "end": 203531, "type": "Code" },
+                "box_031B0B": { "start": 203531, "end": 203539, "type": "box" },
+                "box_031B13": { "start": 203539, "end": 203547, "type": "box" },
+                "speeds_031B1B": { "start": 203547, "end": 203553, "type": "&speed_table$D4" },
+                "code_031B21": { "start": 203553, "end": 203597, "type": "Code" },
+                "words_031B4D": { "start": 203597, "end": 203613, "type": "Word" }
+            }
+        },
+        "spells": {
+            "index": 3840,
+            "parts": {
+                "frame_def_03C851": { "start": 247889, "end": 248063, "type": "frame_def" },
+                "anim_def_03C8FF": { "start": 248063, "end": 248131, "type": "anim_def" },
+                "SpellMagicShot": { "start": 248131, "end": 248422, "type": "Code" },
+                "words_03CA66": { "start": 248422, "end": 248424, "type": "Word" },
+                "words_03CA68": { "start": 248424, "end": 248438, "type": "Word" },
+                "words_03CA76": { "start": 248438, "end": 248440, "type": "Word" },
+                "words_03CA78": { "start": 248440, "end": 248454, "type": "Word" },
+                "box_03CA86": { "start": 248454, "end": 248462, "type": "box" },
+                "anim_table_03CA8E": { "start": 248462, "end": 248478, "type": "anim_slot" },
+                "frame_def_03CA9E": { "start": 248478, "end": 248528, "type": "frame_def" },
+                "anim_def_03CAD0": { "start": 248528, "end": 248564, "type": "anim_def" },
+                "SpellMagicShield": { "start": 248564, "end": 248745, "type": "Code" },
+                "box_03CBA9": { "start": 248745, "end": 248777, "type": "box" },
+                "anim_table_03CBC9": { "start": 248777, "end": 248785, "type": "&anim_def$C3" },
+                "frame_def_03CBD1": { "start": 248785, "end": 248857, "type": "frame_def" },
+                "anim_def_03CC19": { "start": 248857, "end": 248908, "type": "anim_def" },
+                "SpellFlameRing": { "start": 248908, "end": 249401, "type": "Code" },
+                "box_03CE39": { "start": 249401, "end": 249409, "type": "box" },
+                "anim_table_03CE41": { "start": 249409, "end": 249415, "type": "&anim_def$C3" },
+                "words_03CE47": { "start": 249415, "end": 249421, "type": "Word" },
+                "SpellFireBall": { "start": 249421, "end": 249837, "type": "Code" },
+                "words_03CFED": { "start": 249837, "end": 249853, "type": "Word" },
+                "words_03CFFD": { "start": 249853, "end": 249869, "type": "Word" },
+                "box_03D00D": { "start": 249869, "end": 249877, "type": "box" },
+                "box_03D015": { "start": 249877, "end": 249885, "type": "box" },
+                "frame_def_03D01D": { "start": 249885, "end": 250020, "type": "frame_def" },
+                "anim_def_03D0A4": { "start": 250020, "end": 250029, "type": "anim_def" },
+                "anim_def_03D0AD": { "start": 250029, "end": 250082, "type": "anim_def" },
+                "SpellImpulse": { "start": 250082, "end": 250687, "type": "Code" },
+                "words_03D33F": { "start": 250687, "end": 250703, "type": "Word" },
+                "words_03D34F": { "start": 250703, "end": 250719, "type": "Word" },
+                "box_03D35F": { "start": 250719, "end": 250727, "type": "box" },
+                "frame_def_03D367": { "start": 250727, "end": 250921, "type": "frame_def" },
+                "anim_def_03D429": { "start": 250921, "end": 250941, "type": "anim_def" },
+                "anim_def_03D43D": { "start": 250941, "end": 251102, "type": "anim_def" },
+                "SpellLightning": { "start": 251102, "end": 251733, "type": "Code" },
+                "words_03D755": { "start": 251733, "end": 251735, "type": "Word" },
+                "words_03D757": { "start": 251735, "end": 251749, "type": "Word" },
+                "words_03D765": { "start": 251749, "end": 251765, "type": "Word" },
+                "words_03D775": { "start": 251765, "end": 251767, "type": "Word" },
+                "words_03D777": { "start": 251767, "end": 251781, "type": "Word" },
+                "box_03D785": { "start": 251781, "end": 251789, "type": "box" },
+                "anim_table_03D78D": { "start": 251789, "end": 251805, "type": "anim_slot" },
+                "frame_def_03D79D": { "start": 251805, "end": 251901, "type": "frame_def" },
+                "anim_def_03D7FD": { "start": 251901, "end": 251910, "type": "anim_def" },
+                "anim_def_03D806": { "start": 251910, "end": 251927, "type": "anim_def" },
+                "SpellMagicMissile": { "start": 251927, "end": 252504, "type": "Code" },
+                "box_03DA58": { "start": 252504, "end": 252512, "type": "box" },
+                "box_03DA60": { "start": 252512, "end": 252520, "type": "box" },
+                "box_03DA68": { "start": 252520, "end": 252528, "type": "box" },
+                "SpellBound": { "start": 252528, "end": 252925, "type": "Code" },
+                "tile_box_03DBFD": { "start": 252925, "end": 252941, "type": "tile_box" },
+                "box_03DC0D": { "start": 252941, "end": 252949, "type": "box" },
+                "frame_def_03DC15": { "start": 252949, "end": 253123, "type": "frame_def" },
+                "anim_def_03DCC3": { "start": 253123, "end": 253191, "type": "anim_def" },
+                "SpellIce": { "start": 253191, "end": 253486, "type": "Code" },
+                "words_03DE2E": { "start": 253486, "end": 253488, "type": "Word" },
+                "words_03DE30": { "start": 253488, "end": 253502, "type": "Word" },
+                "words_03DE3E": { "start": 253502, "end": 253504, "type": "Word" },
+                "words_03DE40": { "start": 253504, "end": 253518, "type": "Word" },
+                "box_03DE4E": { "start": 253518, "end": 253526, "type": "box" },
+                "anim_table_03DE56": { "start": 253526, "end": 253542, "type": "anim_slot" },
+                "frame_def_03DE66": { "start": 253542, "end": 254198, "type": "frame_def" },
+                "anim_def_03E0F6": { "start": 254198, "end": 254346, "type": "anim_def" },
+                "SpellPhaser": { "start": 254346, "end": 254641, "type": "Code" },
+                "words_03E2B1": { "start": 254641, "end": 254643, "type": "Word" },
+                "words_03E2B3": { "start": 254643, "end": 254657, "type": "Word" },
+                "words_03E2C1": { "start": 254657, "end": 254659, "type": "Word" },
+                "words_03E2C3": { "start": 254659, "end": 254673, "type": "Word" },
+                "box_03E2D1": { "start": 254673, "end": 254681, "type": "box" },
+                "anim_table_03E2D9": { "start": 254681, "end": 254697, "type": "anim_slot" },
+                "frame_def_03E2E9": { "start": 254697, "end": 254818, "type": "frame_def" },
+                "anim_def_03E362": { "start": 254818, "end": 254839, "type": "anim_def" },
+                "anim_def_03E377": { "start": 254839, "end": 254872, "type": "anim_def" },
+                "SpellSlow": { "start": 254872, "end": 255282, "type": "Code" },
+                "words_03E532": { "start": 255282, "end": 255284, "type": "Word" },
+                "code_03E534": { "start": 255284, "end": 255547, "type": "Code" },
+                "words_03E63B": { "start": 255547, "end": 255549, "type": "Word" },
+                "words_03E63D": { "start": 255549, "end": 255579, "type": "Word" },
+                "tile_box_03E65B": { "start": 255579, "end": 255595, "type": "tile_box" },
+                "words_03E66B": { "start": 255595, "end": 255611, "type": "Word" },
+                "box_03E67B": { "start": 255611, "end": 255619, "type": "box" },
+                "frame_def_03E683": { "start": 255619, "end": 256039, "type": "frame_def" },
+                "anim_def_03E827": { "start": 256039, "end": 256072, "type": "anim_def" },
+                "anim_def_03E848": { "start": 256072, "end": 256085, "type": "anim_def" },
+                "anim_def_03E855": { "start": 256085, "end": 256230, "type": "anim_def" },
+                "SpellStop": { "start": 256230, "end": 256548, "type": "Code" },
+                "words_03EA24": { "start": 256548, "end": 256564, "type": "Word" },
+                "words_03EA34": { "start": 256564, "end": 256580, "type": "Word" },
+                "box_03EA44": { "start": 256580, "end": 256588, "type": "box" },
+                "SpellGhost": { "start": 256588, "end": 257476, "type": "Code" },
+                "anim_table_03EDC4": { "start": 257476, "end": 257484, "type": "&anim_def$C3" },
+                "words_03EDCC": { "start": 257484, "end": 257564, "type": "Word" },
+                "box_03EE1C": { "start": 257564, "end": 257572, "type": "box" },
+                "box_03EE24": { "start": 257572, "end": 257580, "type": "box" },
+                "box_03EE2C": { "start": 257580, "end": 257588, "type": "box" },
+                "box_03EE34": { "start": 257588, "end": 257596, "type": "box" }
+            }
+        },
+        "jade_frames": {
+            "index": 3840,
+            "parts": {
+                "frame_def_100000": { "start": 1048576, "end": 1048756, "type": "frame_def" },
+                "anim_def_1000B4": { "start": 1048756, "end": 1048908, "type": "anim_def" },
+                "frame_def_10014C": { "start": 1048908, "end": 1049100, "type": "frame_def" },
+                "anim_def_10020C": { "start": 1049100, "end": 1049232, "type": "anim_def" },
+                "frame_def_100290": { "start": 1049232, "end": 1049328, "type": "frame_def" },
+                "anim_def_1002F0": { "start": 1049328, "end": 1049428, "type": "anim_def" },
+                "frame_def_100354": { "start": 1049428, "end": 1049668, "type": "frame_def" },
+                "anim_def_100444": { "start": 1049668, "end": 1050041, "type": "anim_def" },
+                "frame_def_1005B9": { "start": 1050041, "end": 1050209, "type": "frame_def" },
+                "anim_def_100661": { "start": 1050209, "end": 1050357, "type": "anim_def" },
+                "frame_def_1006F5": { "start": 1050357, "end": 1050549, "type": "frame_def" },
+                "anim_def_1007B5": { "start": 1050549, "end": 1050681, "type": "anim_def" },
+                "frame_def_100839": { "start": 1050681, "end": 1050921, "type": "frame_def" },
+                "anim_def_100929": { "start": 1050921, "end": 1051341, "type": "anim_def" },
+                "frame_def_100ACD": { "start": 1051341, "end": 1051365, "type": "frame_def" },
+                "anim_def_100AE5": { "start": 1051365, "end": 1051385, "type": "anim_def" },
+                "frame_def_100AF9": { "start": 1051385, "end": 1051433, "type": "frame_def" },
+                "anim_def_100B29": { "start": 1051433, "end": 1051469, "type": "anim_def" }
+            }
+        },
+        "jade_movement": {
+            "index": 3840,
+            "parts": {
+                "JadePathStep": { "start": 1051469, "end": 1052729, "type": "Code" },
+                "jade_react_table_101039": { "start": 1052729, "end": 1052801, "type": "code_slot" },
+                "bytes_101081": { "start": 1052801, "end": 1052857, "type": "Byte" },
+                "bytes_1010B9": { "start": 1052857, "end": 1052865, "type": "Byte" },
+                "words_1010C1": { "start": 1052865, "end": 1052897, "type": "Word" },
+                "box_1010E1": { "start": 1052897, "end": 1052905, "type": "box" },
+                "box_1010E9": { "start": 1052905, "end": 1052913, "type": "box" },
+                "box_1010F1": { "start": 1052913, "end": 1052921, "type": "box" },
+                "tile_box_1010F9": { "start": 1052921, "end": 1052953, "type": "tile_box" },
+                "words_101119": { "start": 1052953, "end": 1052957, "type": "Word" },
+                "words_10111D": { "start": 1052957, "end": 1052973, "type": "Word" },
+                "words_10112D": { "start": 1052973, "end": 1052989, "type": "Word" },
+                "box_10113D": { "start": 1052989, "end": 1052997, "type": "box" },
+                "box_101145": { "start": 1052997, "end": 1053005, "type": "box" },
+                "words_10114D": { "start": 1053005, "end": 1053007, "type": "Word" },
+                "anim_lists_10114F": { "start": 1053007, "end": 1053039, "type": "&Binary$D0" },
+                "words_10116F": { "start": 1053039, "end": 1053073, "type": "Word" },
+                "anim_table_101191": { "start": 1053073, "end": 1053081, "type": "&anim_def$D0" },
+                "anim_table_101199": { "start": 1053081, "end": 1053089, "type": "&anim_def$D0" },
+                "anim_table_1011A1": { "start": 1053089, "end": 1053097, "type": "&anim_def$D0" },
+                "anim_table_1011A9": { "start": 1053097, "end": 1053105, "type": "&anim_def$D0" },
+                "anim_table_1011B1": { "start": 1053105, "end": 1053113, "type": "&anim_def$D0" },
+                "anim_table_1011B9": { "start": 1053113, "end": 1053121, "type": "&anim_def$D0" },
+                "anim_table_1011C1": { "start": 1053121, "end": 1053129, "type": "&anim_def$D0" },
+                "anim_table_1011C9": { "start": 1053129, "end": 1053137, "type": "&anim_def$D0" },
+                "anim_table_1011D1": { "start": 1053137, "end": 1053145, "type": "&anim_def$D0" }
+            }
+        },
+        "weapon_object_14f72c": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "AttackFireSwordObject": { "start": 1373882, "end": 1374050, "type": "Code" },
+                "words_14F762": { "start": 1374050, "end": 1374066, "type": "Word" },
+                "words_14F772": { "start": 1374066, "end": 1374068, "type": "Word" },
+                "words_14F774": { "start": 1374068, "end": 1374082, "type": "Word" }
+            }
+        }
+    },
+    "functions": {
+        "hit_checks": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "BoxToWorld": { "start": 47848, "end": 48072, "type": "Code" }
+            }
+        },
+        "object_records": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "PlayerStepsRun": { "start": 133780, "end": 134185, "type": "Code" }
+            }
+        },
+        "item_functions": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "ObjectSetFromRecord": { "start": 134185, "end": 136700, "type": "Code" }
+            }
+        },
+        "object_searches": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "code_0215FC": { "start": 136700, "end": 136911, "type": "Code" },
+                "words_0216CF": { "start": 136911, "end": 136927, "type": "Word" },
+                "words_0216DF": { "start": 136927, "end": 136943, "type": "Word" },
+                "ObjectIsNear": { "start": 136943, "end": 137169, "type": "Code" },
+                "words_0217D1": { "start": 137169, "end": 137185, "type": "Word" },
+                "BehindTouchesObject": { "start": 137185, "end": 137301, "type": "Code" },
+                "words_021855": { "start": 137301, "end": 137317, "type": "Word" }
+            }
+        },
+        "spawn_lists": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "SpawnListLoad": { "start": 137317, "end": 138196, "type": "Code" }
+            }
+        },
+        "object_helpers": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "EnemyLoadStats": { "start": 203613, "end": 203764, "type": "Code" },
+                "tile_box_031BF4": { "start": 203764, "end": 203780, "type": "tile_box" },
+                "ObjectKnockbackSpeed": { "start": 203780, "end": 203828, "type": "Code" },
+                "words_031C34": { "start": 203828, "end": 203860, "type": "Word" },
+                "ObjectsWithinRange": { "start": 203860, "end": 204154, "type": "Code" },
+                "words_031D7A": { "start": 204154, "end": 204186, "type": "Word" },
+                "words_031D9A": { "start": 204186, "end": 204194, "type": "Word" },
+                "DirectionTo16": { "start": 204194, "end": 205001, "type": "Code" },
+                "objects_by_direction_0320C9": { "start": 205001, "end": 205049, "type": "@move_loop" },
+                "MoveScriptStart": { "start": 205049, "end": 205671, "type": "Code" },
+                "box_032367": { "start": 205671, "end": 205679, "type": "box" },
+                "code_03236F": { "start": 205679, "end": 205961, "type": "Code" },
+                "words_032489": { "start": 205961, "end": 206001, "type": "Word" },
+                "code_table_0324B1": { "start": 206001, "end": 206017, "type": "code_slot" },
+                "ObjectMoveTest": { "start": 206017, "end": 208018, "type": "Code" },
+                "enemy_death_sounds_032C92": { "start": 208018, "end": 208035, "type": "Byte" },
+                "enemy_hit_sounds_032CA3": { "start": 208035, "end": 208053, "type": "Byte" },
+                "EnemyDeathSound": { "start": 208053, "end": 208307, "type": "Code" },
+                "words_032DB3": { "start": 208307, "end": 208819, "type": "Word" },
+                "SineTimes": { "start": 208819, "end": 209976, "type": "Code" },
+                "code_table_033438": { "start": 209976, "end": 210080, "type": "code_slot" },
+                "ObjectField62Is257": { "start": 210080, "end": 210596, "type": "Code" }
+            }
+        },
+        "enemy_common": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "EnemyInit": { "start": 210596, "end": 210782, "type": "Code" },
+                "enemy_graphics_03375E": { "start": 210782, "end": 210998, "type": "@Binary" },
+                "enemy_palettes_033836": { "start": 210998, "end": 211070, "type": "Byte" },
+                "EnemyHitStep": { "start": 211070, "end": 211254, "type": "Code" },
+                "box_033936": { "start": 211254, "end": 211262, "type": "box" },
+                "EnemyLimit": { "start": 211262, "end": 211352, "type": "Code" }
+            }
+        }
+    },
+    "unknown": {
+        "raw_00C73C": {
+            "parts": {
+                "binary_00C73C": { "start": 51004, "end": 63232, "type": "Binary" }
+            }
+        },
+        "raw_012000": {
+            "parts": {
+                "binary_012000": { "start": 73728, "end": 74752, "type": "Binary" }
+            }
+        },
+        "raw_014400": {
+            "parts": {
+                "binary_014400": { "start": 82944, "end": 86016, "type": "Binary" }
+            }
+        },
+        "raw_01953D": {
+            "parts": {
+                "binary_01953D": { "start": 103741, "end": 106496, "type": "Binary" }
+            }
+        },
+        "raw_01FFAD": {
+            "parts": {
+                "binary_01FFAD": { "start": 130989, "end": 131072, "type": "Binary" }
+            }
+        },
+        "raw_02FDE4": {
+            "parts": {
+                "binary_02FDE4": { "start": 196068, "end": 196608, "type": "Binary" }
+            }
+        },
+        "raw_03EE3C": {
+            "parts": {
+                "binary_03EE3C": { "start": 257596, "end": 262144, "type": "Binary" }
+            }
+        },
+        "raw_057D2A": {
+            "parts": {
+                "binary_057D2A": { "start": 359722, "end": 360448, "type": "Binary" }
+            }
+        },
+        "raw_065F58": {
+            "parts": {
+                "binary_065F58": { "start": 417624, "end": 425984, "type": "Binary" }
+            }
+        },
+        "raw_08AB72": {
+            "parts": {
+                "binary_08AB72": { "start": 568178, "end": 571392, "type": "Binary" }
+            }
+        },
+        "raw_08DEB8": {
+            "parts": {
+                "binary_08DEB8": { "start": 581304, "end": 589824, "type": "Binary" }
+            }
+        },
+        "raw_0BD800": {
+            "parts": {
+                "binary_0BD800": { "start": 776192, "end": 777216, "type": "Binary" }
+            }
+        },
+        "raw_10F5D9": {
+            "parts": {
+                "binary_10F5D9": { "start": 1111513, "end": 1114112, "type": "Binary" }
+            }
+        },
+        "raw_12F400": {
+            "parts": {
+                "binary_12F400": { "start": 1242112, "end": 1245184, "type": "Binary" }
+            }
+        },
+        "raw_14F782": {
+            "parts": {
+                "binary_14F782": { "start": 1374082, "end": 1376256, "type": "Binary" }
+            }
+        },
+        "raw_15F64B": {
+            "parts": {
+                "binary_15F64B": { "start": 1439307, "end": 1441792, "type": "Binary" }
+            }
+        },
+        "raw_16F85D": {
+            "parts": {
+                "binary_16F85D": { "start": 1505373, "end": 1507328, "type": "Binary" }
+            }
+        },
+        "raw_17F535": {
+            "parts": {
+                "binary_17F535": { "start": 1570101, "end": 1572864, "type": "Binary" }
+            }
+        }
+    },
+    "tables": {
+        "object_type_table": {
+            "parts": {
+                "SpawnNothing": { "start": 93696, "end": 93697, "type": "Code" },
+                "spawn_handlers_016E01": { "start": 93697, "end": 93997, "type": "@Code" },
+                "spawn_list_016F2D": { "start": 93997, "end": 94009, "type": "spawn_list" },
+                "spawn_records_016F39": { "start": 94009, "end": 94021, "type": "Byte" }
+            }
+        },
+        "character_records": {
+            "movable": true,
+            "parts": {
+                "character_remeer": { "start": 94021, "end": 94039, "type": "character" },
+                "character_rein": { "start": 94039, "end": 94057, "type": "character" },
+                "character_ferris": { "start": 94057, "end": 94075, "type": "character" },
+                "character_barness": { "start": 94075, "end": 94093, "type": "character" },
+                "character_kashian": { "start": 94093, "end": 94111, "type": "character" },
+                "character_ason": { "start": 94111, "end": 94129, "type": "character" },
+                "character_ifrie": { "start": 94129, "end": 94147, "type": "character" },
+                "character_golem": { "start": 94147, "end": 94165, "type": "character" },
+                "character_sarah": { "start": 94165, "end": 94183, "type": "character" },
+                "character_pilulu": { "start": 94183, "end": 94201, "type": "character" },
+                "character_wak": { "start": 94201, "end": 94219, "type": "character" },
+                "character_domul": { "start": 94219, "end": 94237, "type": "character" },
+                "character_kass": { "start": 94237, "end": 94255, "type": "character" },
+                "character_pazun": { "start": 94255, "end": 94273, "type": "character" },
+                "character_jima": { "start": 94273, "end": 94291, "type": "character" },
+                "demo_start_017053": { "start": 94291, "end": 94334, "type": "demo_start" },
+                "demo_start_01707E": { "start": 94334, "end": 94377, "type": "demo_start" },
+                "demo_start_0170A9": { "start": 94377, "end": 94420, "type": "demo_start" }
+            }
+        },
+        "arena_match_records": {
+            "movable": true,
+            "parts": {
+                "arena_match_0170D4": { "start": 94420, "end": 94732, "type": "arena_match" }
+            }
+        },
+        "jade_records": {
+            "movable": true,
+            "parts": {
+                "jade_stats_ason": { "start": 94732, "end": 94739, "type": "jade_stats" },
+                "jade_stats_ifrie": { "start": 94739, "end": 94746, "type": "jade_stats" },
+                "jade_stats_golem": { "start": 94746, "end": 94753, "type": "jade_stats" },
+                "jade_stats_sarah": { "start": 94753, "end": 94760, "type": "jade_stats" },
+                "jade_stats_pilulu": { "start": 94760, "end": 94767, "type": "jade_stats" },
+                "jade_stats_wak": { "start": 94767, "end": 94774, "type": "jade_stats" },
+                "jade_stats_domul": { "start": 94774, "end": 94781, "type": "jade_stats" },
+                "jade_stats_kass": { "start": 94781, "end": 94788, "type": "jade_stats" },
+                "jade_stats_pazun": { "start": 94788, "end": 94795, "type": "jade_stats" },
+                "jade_stats_jima": { "start": 94795, "end": 94802, "type": "jade_stats" },
+                "jade_stats_griffin": { "start": 94802, "end": 94809, "type": "jade_stats" },
+                "jade_stats_priss": { "start": 94809, "end": 94816, "type": "jade_stats" },
+                "jade_stats_gala": { "start": 94816, "end": 94823, "type": "jade_stats" },
+                "jade_stats_017267": { "start": 94823, "end": 94830, "type": "jade_stats" },
+                "jade_stats_01726E": { "start": 94830, "end": 94837, "type": "jade_stats" },
+                "jade_stats_remeer": { "start": 94837, "end": 94844, "type": "jade_stats" }
+            }
+        },
+        "enemy_records": {
+            "parts": {
+                "enemy_stats_01727C": { "start": 94844, "end": 95654, "type": "enemy_stats" }
+            }
+        },
+        "arena_moves_a": {
+            "movable": true,
+            "parts": {
+                "arena_moves_0175A6": { "start": 95654, "end": 95955, "type": "Binary" },
+                "arena_moves_0176D3": { "start": 95955, "end": 96256, "type": "Binary" },
+                "arena_moves_017800": { "start": 96256, "end": 96557, "type": "Binary" },
+                "arena_moves_01792D": { "start": 96557, "end": 96858, "type": "Binary" },
+                "arena_moves_017A5A": { "start": 96858, "end": 97159, "type": "Binary" },
+                "arena_moves_017B87": { "start": 97159, "end": 97460, "type": "Binary" },
+                "arena_moves_017CB4": { "start": 97460, "end": 97761, "type": "Binary" },
+                "arena_moves_017DE1": { "start": 97761, "end": 98062, "type": "Binary" },
+                "arena_moves_017F0E": { "start": 98062, "end": 98304, "type": "Binary" }
+            }
+        },
+        "arena_moves_b": {
+            "movable": true,
+            "parts": {
+                "arena_moves_017F0E_rest": { "start": 98304, "end": 98363, "type": "Binary" },
+                "arena_moves_01803B": { "start": 98363, "end": 98664, "type": "Binary" },
+                "arena_moves_018168": { "start": 98664, "end": 98965, "type": "Binary" },
+                "arena_moves_018295": { "start": 98965, "end": 99266, "type": "Binary" }
+            }
+        },
+        "shop_lists": {
+            "movable": true,
+            "parts": {
+                "shop_list_0183C2": { "start": 99266, "end": 99330, "type": "shop_entry" },
+                "shop_list_018402": { "start": 99330, "end": 99394, "type": "shop_entry" },
+                "shop_list_018442": { "start": 99394, "end": 99458, "type": "shop_entry" },
+                "shop_list_018482": { "start": 99458, "end": 99522, "type": "shop_entry" },
+                "shop_list_0184C2": { "start": 99522, "end": 99586, "type": "shop_entry" },
+                "shop_list_018502": { "start": 99586, "end": 99650, "type": "shop_entry" },
+                "shop_list_018542": { "start": 99650, "end": 99714, "type": "shop_entry" },
+                "shop_list_018582": { "start": 99714, "end": 99778, "type": "shop_entry" },
+                "shop_list_0185C2": { "start": 99778, "end": 99842, "type": "shop_entry" },
+                "shop_list_018602": { "start": 99842, "end": 99906, "type": "shop_entry" },
+                "shop_list_018642": { "start": 99906, "end": 99970, "type": "shop_entry" },
+                "shop_list_018682": { "start": 99970, "end": 100034, "type": "shop_entry" },
+                "shop_list_0186C2": { "start": 100034, "end": 100098, "type": "shop_entry" },
+                "shop_list_018702": { "start": 100098, "end": 100162, "type": "shop_entry" },
+                "shop_list_018742": { "start": 100162, "end": 100226, "type": "shop_entry" },
+                "shop_list_018782": { "start": 100226, "end": 100290, "type": "shop_entry" },
+                "shop_list_0187C2": { "start": 100290, "end": 100354, "type": "shop_entry" },
+                "shop_list_018802": { "start": 100354, "end": 100418, "type": "shop_entry" },
+                "shop_list_018842": { "start": 100418, "end": 100482, "type": "shop_entry" },
+                "shop_list_018882": { "start": 100482, "end": 100546, "type": "shop_entry" },
+                "shop_list_0188C2": { "start": 100546, "end": 100610, "type": "shop_entry" },
+                "shop_list_018902": { "start": 100610, "end": 100674, "type": "shop_entry" },
+                "shop_list_018942": { "start": 100674, "end": 100738, "type": "shop_entry" },
+                "shop_list_018982": { "start": 100738, "end": 100802, "type": "shop_entry" },
+                "shop_list_0189C2": { "start": 100802, "end": 100866, "type": "shop_entry" }
+            }
+        },
+        "item_records": {
+            "movable": true,
+            "parts": {
+                "item_apple_2": { "start": 100866, "end": 101399, "type": "item" },
+                "keys_018C17": { "start": 101399, "end": 102039, "type": "key_item" },
+                "jade_jade_2": { "start": 102039, "end": 102559, "type": "item" },
+                "weapon_copper_sword_2": { "start": 102559, "end": 103369, "type": "equipment" },
+                "magic_0193C9": { "start": 103369, "end": 103741, "type": "magic" }
+            }
+        },
+        "inn_prices_and_text_tables": {
+            "movable": true,
+            "parts": {
+                "inn_prices_050000": { "start": 327680, "end": 327687, "type": "inn_prices" },
+                "text_tables_050007": { "start": 327687, "end": 327696, "type": "data_pointer" },
+                "text_table_050010": { "start": 327696, "end": 328326, "type": "@Text" }
+            }
+        },
+        "character_looks": {
+            "movable": true,
+            "parts": {
+                "frame_def_050286": { "start": 328326, "end": 328518, "type": "frame_def" },
+                "anim_def_050346": { "start": 328518, "end": 328670, "type": "anim_def" },
+                "character_anims_0503DE": { "start": 328670, "end": 328694, "type": "character_anims" },
+                "frame_def_0503F6": { "start": 328694, "end": 328826, "type": "frame_def" },
+                "anim_def_05047A": { "start": 328826, "end": 328978, "type": "anim_def" },
+                "character_anims_050512": { "start": 328978, "end": 329002, "type": "character_anims" },
+                "frame_def_05052A": { "start": 329002, "end": 329134, "type": "frame_def" },
+                "anim_def_0505AE": { "start": 329134, "end": 329286, "type": "anim_def" },
+                "character_anims_050646": { "start": 329286, "end": 329310, "type": "character_anims" },
+                "frame_def_05065E": { "start": 329310, "end": 329354, "type": "frame_def" },
+                "anim_def_05068A": { "start": 329354, "end": 329374, "type": "anim_def" },
+                "character_anims_05069E": { "start": 329374, "end": 329398, "type": "character_anims" },
+                "frame_def_0506B6": { "start": 329398, "end": 329442, "type": "frame_def" },
+                "anim_def_0506E2": { "start": 329442, "end": 329462, "type": "anim_def" },
+                "character_anims_0506F6": { "start": 329462, "end": 329486, "type": "character_anims" },
+                "frame_def_05070E": { "start": 329486, "end": 329550, "type": "frame_def" },
+                "anim_def_05074E": { "start": 329550, "end": 329570, "type": "anim_def" },
+                "character_anims_050762": { "start": 329570, "end": 329594, "type": "character_anims" },
+                "frame_def_05077A": { "start": 329594, "end": 329786, "type": "frame_def" },
+                "anim_def_05083A": { "start": 329786, "end": 329938, "type": "anim_def" },
+                "character_anims_0508D2": { "start": 329938, "end": 329962, "type": "character_anims" },
+                "frame_def_0508EA": { "start": 329962, "end": 330105, "type": "frame_def" },
+                "anim_def_050979": { "start": 330105, "end": 330261, "type": "anim_def" },
+                "frame_def_050A15": { "start": 330261, "end": 330393, "type": "frame_def" },
+                "anim_def_050A99": { "start": 330393, "end": 330545, "type": "anim_def" },
+                "character_anims_050B31": { "start": 330545, "end": 330617, "type": "character_anims" },
+                "character_looks_050B79": { "start": 330617, "end": 332227, "type": "character_look" }
+            }
+        },
+        "room_handlers": {
+            "movable": true,
+            "parts": {
+                "RoomRecordNothing": { "start": 332227, "end": 332228, "type": "Code" },
+                "event_handlers_0511C4": { "start": 332228, "end": 332423, "type": "@Code" },
+                "trigger_handlers_051287": { "start": 332423, "end": 332618, "type": "@Code" },
+                "scene_changes_05134A": { "start": 332618, "end": 332653, "type": "scene_change" }
+            }
+        },
+        "room_events": {
+            "parts": {
+                "event_list_05136D": { "start": 332653, "end": 334508, "type": "event_list" },
+                "trigger_list_051AAC": { "start": 334508, "end": 335488, "type": "trigger_list" },
+                "event_list_051E80": { "start": 335488, "end": 337504, "type": "event_list" },
+                "trigger_list_052660": { "start": 337504, "end": 338652, "type": "trigger_list" },
+                "event_list_052ADC": { "start": 338652, "end": 341270, "type": "event_list" },
+                "trigger_list_053516": { "start": 341270, "end": 342719, "type": "trigger_list" },
+                "event_list_053ABF": { "start": 342719, "end": 343307, "type": "event_list" },
+                "trigger_list_053D0B": { "start": 343307, "end": 343776, "type": "trigger_list" },
+                "event_list_053EE0": { "start": 343776, "end": 344742, "type": "event_list" },
+                "trigger_list_0542A6": { "start": 344742, "end": 345652, "type": "trigger_list" },
+                "event_list_054634": { "start": 345652, "end": 345680, "type": "event_list" },
+                "trigger_list_054650": { "start": 345680, "end": 345743, "type": "trigger_list" },
+                "event_list_05468F": { "start": 345743, "end": 345827, "type": "event_list" },
+                "trigger_list_0546E3": { "start": 345827, "end": 345932, "type": "trigger_list" },
+                "event_list_05474C": { "start": 345932, "end": 345960, "type": "event_list" },
+                "trigger_list_054768": { "start": 345960, "end": 346009, "type": "trigger_list" },
+                "event_list_054799": { "start": 346009, "end": 346030, "type": "event_list" },
+                "trigger_list_0547AE": { "start": 346030, "end": 346051, "type": "trigger_list" },
+                "event_list_0547C3": { "start": 346051, "end": 346079, "type": "event_list" },
+                "trigger_list_0547DF": { "start": 346079, "end": 346093, "type": "trigger_list" },
+                "event_list_0547ED": { "start": 346093, "end": 346114, "type": "event_list" },
+                "trigger_list_054802": { "start": 346114, "end": 346198, "type": "trigger_list" },
+                "event_list_054856": { "start": 346198, "end": 346268, "type": "event_list" },
+                "trigger_list_05489C": { "start": 346268, "end": 346366, "type": "trigger_list" },
+                "event_list_0548FE": { "start": 346366, "end": 346478, "type": "event_list" },
+                "trigger_list_05496E": { "start": 346478, "end": 346639, "type": "trigger_list" },
+                "event_list_054A0F": { "start": 346639, "end": 346940, "type": "event_list" },
+                "trigger_list_054B3C": { "start": 346940, "end": 346947, "type": "trigger_list" },
+                "event_list_054B43": { "start": 346947, "end": 347234, "type": "event_list" },
+                "trigger_list_054C62": { "start": 347234, "end": 347486, "type": "trigger_list" },
+                "event_list_054D5E": { "start": 347486, "end": 348452, "type": "event_list" },
+                "trigger_list_055124": { "start": 348452, "end": 349369, "type": "trigger_list" },
+                "event_list_0554B9": { "start": 349369, "end": 349565, "type": "event_list" },
+                "words_05557D": { "start": 349565, "end": 349945, "type": "Word" }
+            }
+        },
+        "tile_steps_and_moves": {
+            "parts": {
+                "tile_steps_table_0556F9": { "start": 349945, "end": 349996, "type": "data_pointer" },
+                "tile_steps_05572C": { "start": 349996, "end": 350000, "type": "Word" },
+                "tile_steps_055730": { "start": 350000, "end": 350004, "type": "Word" },
+                "tile_steps_055734": { "start": 350004, "end": 350008, "type": "Word" },
+                "tile_steps_055738": { "start": 350008, "end": 350012, "type": "Word" },
+                "tile_steps_05573C": { "start": 350012, "end": 350016, "type": "Word" },
+                "tile_steps_055740": { "start": 350016, "end": 350020, "type": "Word" },
+                "tile_steps_055744": { "start": 350020, "end": 350024, "type": "Word" },
+                "tile_steps_055748": { "start": 350024, "end": 350028, "type": "Word" },
+                "tile_steps_05574C": { "start": 350028, "end": 350032, "type": "Word" },
+                "tile_steps_055750": { "start": 350032, "end": 350036, "type": "Word" },
+                "tile_steps_055754": { "start": 350036, "end": 350040, "type": "Word" },
+                "tile_steps_055758": { "start": 350040, "end": 350044, "type": "Word" },
+                "tile_steps_05575C": { "start": 350044, "end": 350048, "type": "Word" },
+                "tile_steps_table_055760": { "start": 350048, "end": 350240, "type": "data_pointer" },
+                "words_055820": { "start": 350240, "end": 350244, "type": "Word" },
+                "tile_steps_055824": { "start": 350244, "end": 350248, "type": "Word" },
+                "tile_steps_055828": { "start": 350248, "end": 350252, "type": "Word" },
+                "tile_steps_05582C": { "start": 350252, "end": 350256, "type": "Word" },
+                "tile_steps_055830": { "start": 350256, "end": 350260, "type": "Word" },
+                "tile_steps_055834": { "start": 350260, "end": 350264, "type": "Word" },
+                "tile_steps_055838": { "start": 350264, "end": 350268, "type": "Word" },
+                "tile_steps_05583C": { "start": 350268, "end": 350272, "type": "Word" },
+                "tile_words_055840": { "start": 350272, "end": 350288, "type": "Word" },
+                "tile_words_055850": { "start": 350288, "end": 350304, "type": "Word" },
+                "tile_words_055860": { "start": 350304, "end": 350320, "type": "Word" },
+                "tile_words_055870": { "start": 350320, "end": 350336, "type": "Word" },
+                "tile_words_055880": { "start": 350336, "end": 350352, "type": "Word" },
+                "tile_steps_table_055890": { "start": 350352, "end": 350376, "type": "data_pointer" },
+                "tile_steps_0558A8": { "start": 350376, "end": 350384, "type": "Word" },
+                "tile_steps_0558B0": { "start": 350384, "end": 350392, "type": "Word" },
+                "tile_steps_0558B8": { "start": 350392, "end": 350400, "type": "Word" },
+                "tile_steps_table_0558C0": { "start": 350400, "end": 350424, "type": "data_pointer" },
+                "tile_steps_0558D8": { "start": 350424, "end": 350432, "type": "Word" },
+                "tile_steps_0558E0": { "start": 350432, "end": 350440, "type": "Word" },
+                "tile_steps_0558E8": { "start": 350440, "end": 350448, "type": "Word" },
+                "tile_steps_table_0558F0": { "start": 350448, "end": 350454, "type": "data_pointer" },
+                "words_0558F6": { "start": 350454, "end": 350456, "type": "Word" },
+                "tile_steps_0558F8": { "start": 350456, "end": 350464, "type": "Word" },
+                "tile_steps_055900": { "start": 350464, "end": 350472, "type": "Word" },
+                "words_055908": { "start": 350472, "end": 350474, "type": "Word" },
+                "move_scripts_table_05590A": { "start": 350474, "end": 350522, "type": "@move_script" },
+                "move_script_05593A": { "start": 350522, "end": 350866, "type": "move_script" },
+                "move_scripts_table_055A92": { "start": 350866, "end": 350914, "type": "@move_script" },
+                "move_script_055AC2": { "start": 350914, "end": 351158, "type": "move_script" },
+                "move_scripts_table_055BB6": { "start": 351158, "end": 351206, "type": "@move_script" },
+                "move_script_055BE6": { "start": 351206, "end": 351440, "type": "move_script" },
+                "tiles_055CD0": { "start": 351440, "end": 351500, "type": "Word" },
+                "bytes_055D0C": { "start": 351500, "end": 351521, "type": "Byte" },
+                "tile_flags_055D21": { "start": 351521, "end": 351537, "type": "tile_flag" },
+                "tile_steps_table_055D31": { "start": 351537, "end": 351567, "type": "data_pointer" },
+                "tile_steps_055D4F": { "start": 351567, "end": 351571, "type": "Word" },
+                "tile_steps_055D53": { "start": 351571, "end": 351575, "type": "Word" },
+                "tile_steps_055D57": { "start": 351575, "end": 351579, "type": "Word" },
+                "tile_steps_055D5B": { "start": 351579, "end": 351583, "type": "Word" },
+                "tile_steps_055D5F": { "start": 351583, "end": 351587, "type": "Word" },
+                "tile_steps_055D63": { "start": 351587, "end": 351591, "type": "Word" },
+                "bytes_055D67": { "start": 351591, "end": 351592, "type": "Byte" },
+                "words_055D68": { "start": 351592, "end": 351616, "type": "Word" },
+                "words_055D80": { "start": 351616, "end": 351624, "type": "Word" },
+                "words_055D88": { "start": 351624, "end": 351632, "type": "Word" },
+                "tiles_055D90": { "start": 351632, "end": 351670, "type": "Word" },
+                "tile_blocks_055DB6": { "start": 351670, "end": 351690, "type": "tile_block" },
+                "words_055DCA": { "start": 351690, "end": 351754, "type": "Word" },
+                "tile_swap_words_055E0A": { "start": 351754, "end": 351766, "type": "Word" },
+                "tile_swaps_055E16": { "start": 351766, "end": 351887, "type": "tile_swap" },
+                "tile_swap_list_055E8F": { "start": 351887, "end": 352127, "type": "tile_swap_list" },
+                "event_list_055F7F": { "start": 352127, "end": 352274, "type": "event_list" },
+                "trigger_list_056012": { "start": 352274, "end": 352281, "type": "trigger_list" },
+                "event_list_056019": { "start": 352281, "end": 352309, "type": "event_list" },
+                "scene_changes_056035": { "start": 352309, "end": 352330, "type": "scene_change" }
+            }
+        },
+        "spawn_list_data": {
+            "parts": {
+                "spawn_list_05604A": { "start": 352330, "end": 359350, "type": "spawn_list" },
+                "spawn_list_057BB6": { "start": 359350, "end": 359368, "type": "spawn_list" },
+                "spawn_list_057BC8": { "start": 359368, "end": 359722, "type": "spawn_list" }
+            }
+        },
+        "map_entry_data": {
+            "movable": true,
+            "parts": {
+                "map_entries_060000": { "start": 393216, "end": 410443, "type": "map_entry" }
+            }
+        },
+        "room_headers": {
+            "parts": {
+                "palette_list_06434B": { "start": 410443, "end": 410451, "type": "palette_list" },
+                "room_header_064353": { "start": 410451, "end": 410506, "type": "room_header" },
+                "palette_list_06438A": { "start": 410506, "end": 410514, "type": "palette_list" },
+                "room_header_064392": { "start": 410514, "end": 410789, "type": "room_header" },
+                "palette_list_0644A5": { "start": 410789, "end": 410813, "type": "palette_list" },
+                "room_header_0644BD": { "start": 410813, "end": 411253, "type": "room_header" },
+                "palette_list_064675": { "start": 411253, "end": 411261, "type": "palette_list" },
+                "room_header_06467D": { "start": 411261, "end": 411811, "type": "room_header" },
+                "palette_list_0648A3": { "start": 411811, "end": 411819, "type": "palette_list" },
+                "room_header_0648AB": { "start": 411819, "end": 412149, "type": "room_header" },
+                "palette_list_0649F5": { "start": 412149, "end": 412157, "type": "palette_list" },
+                "room_header_0649FD": { "start": 412157, "end": 412597, "type": "room_header" },
+                "palette_list_064BB5": { "start": 412597, "end": 412621, "type": "palette_list" },
+                "room_header_064BCD": { "start": 412621, "end": 412951, "type": "room_header" },
+                "palette_list_064D17": { "start": 412951, "end": 412975, "type": "palette_list" },
+                "room_header_064D2F": { "start": 412975, "end": 413140, "type": "room_header" },
+                "palette_list_064DD4": { "start": 413140, "end": 413148, "type": "palette_list" },
+                "room_header_064DDC": { "start": 413148, "end": 413203, "type": "room_header" },
+                "palette_list_064E13": { "start": 413203, "end": 413211, "type": "palette_list" },
+                "room_header_064E1B": { "start": 413211, "end": 413266, "type": "room_header" },
+                "palette_list_064E52": { "start": 413266, "end": 413274, "type": "palette_list" },
+                "room_header_064E5A": { "start": 413274, "end": 413329, "type": "room_header" },
+                "palette_list_064E91": { "start": 413329, "end": 413337, "type": "palette_list" },
+                "room_header_064E99": { "start": 413337, "end": 413392, "type": "room_header" },
+                "palette_list_064ED0": { "start": 413392, "end": 413400, "type": "palette_list" },
+                "room_header_064ED8": { "start": 413400, "end": 413455, "type": "room_header" },
+                "palette_list_064F0F": { "start": 413455, "end": 413463, "type": "palette_list" },
+                "room_header_064F17": { "start": 413463, "end": 413518, "type": "room_header" },
+                "palette_list_064F4E": { "start": 413518, "end": 413534, "type": "palette_list" },
+                "room_header_064F5E": { "start": 413534, "end": 413699, "type": "room_header" },
+                "palette_list_065003": { "start": 413699, "end": 413707, "type": "palette_list" },
+                "room_header_06500B": { "start": 413707, "end": 413872, "type": "room_header" },
+                "palette_list_0650B0": { "start": 413872, "end": 413880, "type": "palette_list" },
+                "room_header_0650B8": { "start": 413880, "end": 413935, "type": "room_header" },
+                "mode7_screen_0650EF": { "start": 413935, "end": 413946, "type": "mode7_screen" },
+                "palette_list_0650FA": { "start": 413946, "end": 413962, "type": "palette_list" },
+                "room_header_06510A": { "start": 413962, "end": 414017, "type": "room_header" },
+                "map_entries_065141": { "start": 414017, "end": 414914, "type": "map_entry" },
+                "return_point_rooms_0654C2": { "start": 414914, "end": 414916, "type": "Byte" },
+                "return_points_0654C4": { "start": 414916, "end": 415306, "type": "return_point" },
+                "tile_anim_06564A": { "start": 415306, "end": 415321, "type": "tile_anim" },
+                "tile_upload_065659": { "start": 415321, "end": 415331, "type": "tile_upload" },
+                "tile_anim_065663": { "start": 415331, "end": 415436, "type": "tile_anim" },
+                "tile_upload_0656CC": { "start": 415436, "end": 415496, "type": "tile_upload" },
+                "tile_anim_065708": { "start": 415496, "end": 415541, "type": "tile_anim" },
+                "tile_upload_065735": { "start": 415541, "end": 415596, "type": "tile_upload" },
+                "tile_anim_06576C": { "start": 415596, "end": 415710, "type": "tile_anim" },
+                "tile_upload_0657DE": { "start": 415710, "end": 415760, "type": "tile_upload" },
+                "tile_anim_065810": { "start": 415760, "end": 416027, "type": "tile_anim" },
+                "tile_upload_06591B": { "start": 416027, "end": 416127, "type": "tile_upload" },
+                "tile_anim_06597F": { "start": 416127, "end": 416175, "type": "tile_anim" },
+                "tile_upload_0659AF": { "start": 416175, "end": 416185, "type": "tile_upload" },
+                "tile_anim_0659B9": { "start": 416185, "end": 416194, "type": "tile_anim" },
+                "binary_0659C2": { "start": 416194, "end": 416197, "type": "Binary" },
+                "tile_upload_0659C5": { "start": 416197, "end": 416207, "type": "tile_upload" },
+                "tile_anim_0659CF": { "start": 416207, "end": 416255, "type": "tile_anim" },
+                "tile_upload_0659FF": { "start": 416255, "end": 416315, "type": "tile_upload" },
+                "tile_anim_065A3B": { "start": 416315, "end": 416324, "type": "tile_anim" },
+                "binary_065A44": { "start": 416324, "end": 416327, "type": "Binary" },
+                "tile_upload_065A47": { "start": 416327, "end": 416337, "type": "tile_upload" },
+                "tile_anim_065A51": { "start": 416337, "end": 416352, "type": "tile_anim" },
+                "tile_upload_065A60": { "start": 416352, "end": 416362, "type": "tile_upload" },
+                "tile_anim_065A6A": { "start": 416362, "end": 416383, "type": "tile_anim" },
+                "tile_upload_065A7F": { "start": 416383, "end": 416398, "type": "tile_upload" },
+                "tile_anim_065A8E": { "start": 416398, "end": 416413, "type": "tile_anim" },
+                "tile_upload_065A9D": { "start": 416413, "end": 416423, "type": "tile_upload" },
+                "tile_anim_065AA7": { "start": 416423, "end": 416453, "type": "tile_anim" },
+                "tile_upload_065AC5": { "start": 416453, "end": 416483, "type": "tile_upload" },
+                "tile_anim_065AE3": { "start": 416483, "end": 416504, "type": "tile_anim" },
+                "tile_upload_065AF8": { "start": 416504, "end": 416519, "type": "tile_upload" },
+                "tile_anim_065B07": { "start": 416519, "end": 416534, "type": "tile_anim" },
+                "tile_upload_065B16": { "start": 416534, "end": 416544, "type": "tile_upload" },
+                "tile_anim_065B20": { "start": 416544, "end": 416592, "type": "tile_anim" },
+                "tile_upload_065B50": { "start": 416592, "end": 416652, "type": "tile_upload" },
+                "tile_anim_065B8C": { "start": 416652, "end": 416703, "type": "tile_anim" },
+                "tile_upload_065BBF": { "start": 416703, "end": 416753, "type": "tile_upload" },
+                "room_header_065BF1": { "start": 416753, "end": 416808, "type": "room_header" },
+                "palette_list_065C28": { "start": 416808, "end": 416816, "type": "palette_list" },
+                "room_header_065C30": { "start": 416816, "end": 416871, "type": "room_header" },
+                "palette_list_065C67": { "start": 416871, "end": 416879, "type": "palette_list" },
+                "room_header_065C6F": { "start": 416879, "end": 416934, "type": "room_header" },
+                "palette_list_065CA6": { "start": 416934, "end": 416942, "type": "palette_list" },
+                "binary_065CAE": { "start": 416942, "end": 416976, "type": "Binary" },
+                "tile_anim_065CD0": { "start": 416976, "end": 417012, "type": "tile_anim" },
+                "tile_upload_065CF4": { "start": 417012, "end": 417022, "type": "tile_upload" },
+                "door_list_065CFE": { "start": 417022, "end": 417406, "type": "door_list" },
+                "map_entries_065E7E": { "start": 417406, "end": 417452, "type": "map_entry" },
+                "room_header_065EAC": { "start": 417452, "end": 417507, "type": "room_header" },
+                "palette_list_065EE3": { "start": 417507, "end": 417515, "type": "palette_list" },
+                "map_entry_065EEB": { "start": 417515, "end": 417538, "type": "map_entry" },
+                "palette_list_065F02": { "start": 417538, "end": 417546, "type": "palette_list" },
+                "room_header_065F0A": { "start": 417546, "end": 417601, "type": "room_header" },
+                "map_entry_065F41": { "start": 417601, "end": 417624, "type": "map_entry" }
+            }
+        },
+        "icon_palettes": {
+            "movable": true,
+            "parts": {
+                "icon_palettes_082000": { "start": 532480, "end": 532736, "type": "Binary" },
+                "icon_palettes_082100": { "start": 532736, "end": 532992, "type": "Binary" },
+                "icon_palettes_082200": { "start": 532992, "end": 533152, "type": "Binary" },
+                "icon_palettes_0822A0": { "start": 533152, "end": 533248, "type": "Binary" },
+                "icon_palettes_082300": { "start": 533248, "end": 533344, "type": "Binary" },
+                "icon_palettes_082360": { "start": 533344, "end": 533408, "type": "Binary" },
+                "icon_palettes_0823A0": { "start": 533408, "end": 533472, "type": "Binary" },
+                "icon_palettes_0823E0": { "start": 533472, "end": 533504, "type": "Binary" },
+                "icon_palettes_082400": { "start": 533504, "end": 533760, "type": "Binary" },
+                "icon_palettes_082500": { "start": 533760, "end": 534016, "type": "Binary" }
+            }
+        },
+        "move_speeds": {
+            "parts": {
+                "speed_table_141525": { "start": 1316133, "end": 1316645, "type": "speed_table" },
+                "speed_table_141725": { "start": 1316645, "end": 1317157, "type": "speed_table" },
+                "speed_table_141925": { "start": 1317157, "end": 1319333, "type": "speed_table" },
+                "speed_table_1421A5": { "start": 1319333, "end": 1319397, "type": "speed_table" },
+                "move_loop_1421E5": { "start": 1319397, "end": 1319525, "type": "move_loop" }
+            }
+        },
+        "move_paths": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "move_table_142265": { "start": 1319525, "end": 1319549, "type": "data_pointer" },
+                "move_paths_14227D": { "start": 1319549, "end": 1319741, "type": "@path" },
+                "move_paths_14233D": { "start": 1319741, "end": 1319933, "type": "@path" },
+                "move_paths_1423FD": { "start": 1319933, "end": 1320125, "type": "@path" },
+                "move_paths_1424BD": { "start": 1320125, "end": 1320317, "type": "@path" },
+                "move_paths_14257D": { "start": 1320317, "end": 1320509, "type": "@path" },
+                "move_paths_14263D": { "start": 1320509, "end": 1320701, "type": "@path" },
+                "move_paths_1426FD": { "start": 1320701, "end": 1320893, "type": "@path" },
+                "move_paths_1427BD": { "start": 1320893, "end": 1321085, "type": "@path" },
+                "path_14287D": { "start": 1321085, "end": 1324920, "type": "path" },
+                "Sound13Every256": { "start": 1324920, "end": 1325019, "type": "Code" }
+            }
+        },
+        "status_display_tiles": {
+            "movable": true,
+            "parts": {
+                "status_display_tiles_150000": { "start": 1376256, "end": 1376512, "type": "Word" }
+            }
+        },
+        "directories": {
+            "movable": true,
+            "parts": {
+                "item_directory_170000": { "start": 1507328, "end": 1507460, "type": "data_pointer" },
+                "enemy_stat_table_170084": { "start": 1507460, "end": 1507703, "type": "@enemy_stats" },
+                "items_table_170177": { "start": 1507703, "end": 1507826, "type": "@item" },
+                "accessories_table_1701F2": { "start": 1507826, "end": 1507856, "type": "@equipment" },
+                "keys_table_170210": { "start": 1507856, "end": 1508048, "type": "@key_item" },
+                "jades_table_1702D0": { "start": 1508048, "end": 1508168, "type": "@item" },
+                "weapons_table_170348": { "start": 1508168, "end": 1508261, "type": "@equipment" },
+                "armor_table_1703A5": { "start": 1508261, "end": 1508291, "type": "@equipment" },
+                "helmets_table_1703C3": { "start": 1508291, "end": 1508321, "type": "@equipment" },
+                "shields_table_1703E1": { "start": 1508321, "end": 1508351, "type": "@equipment" },
+                "magic_table_1703FF": { "start": 1508351, "end": 1508444, "type": "@magic" },
+                "dictionary_table_17045C": { "start": 1508444, "end": 1508780, "type": "@Text!" },
+                "arena_match_table_1705AC": { "start": 1508780, "end": 1508936, "type": "@arena_match" },
+                "bytes_170648": { "start": 1508936, "end": 1508952, "type": "Byte" },
+                "arena_names_170658": { "start": 1508952, "end": 1508988, "type": "@Text!" },
+                "arena_moves_table_17067C": { "start": 1508988, "end": 1509024, "type": "data_pointer" }
+            }
+        }
+    },
+    "platinum": {
+        "falling_objects": {
+            "scene": "platinum_4",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "SpawnType5ATileChange": { "start": 111922, "end": 112034, "type": "Code" },
+                "frame_def_01B5A2": { "start": 112034, "end": 112268, "type": "frame_def" },
+                "anim_def_01B68C": { "start": 112268, "end": 112273, "type": "anim_def" },
+                "anim_def_01B691": { "start": 112273, "end": 112278, "type": "anim_def" },
+                "anim_def_01B696": { "start": 112278, "end": 112283, "type": "anim_def" },
+                "anim_def_01B69B": { "start": 112283, "end": 112288, "type": "anim_def" },
+                "anim_def_01B6A0": { "start": 112288, "end": 112329, "type": "anim_def" },
+                "SpawnType5BFallingObject": { "start": 112329, "end": 113125, "type": "Code" }
+            }
+        },
+        "event_3b": {
+            "scene": "platinum_4",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event3B": { "start": 164812, "end": 164868, "type": "Code" }
+            }
+        },
+        "magnet_sphere": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_147CA8": { "start": 1342632, "end": 1342684, "type": "frame_def" },
+                "anim_def_147CDC": { "start": 1342684, "end": 1342689, "type": "anim_def" },
+                "anim_def_147CE1": { "start": 1342689, "end": 1342694, "type": "anim_def" },
+                "SpawnMagnetSphere": { "start": 1342694, "end": 1343176, "type": "Code" },
+                "tile_box_147EC8": { "start": 1343176, "end": 1343192, "type": "tile_box" },
+                "box_147ED8": { "start": 1343192, "end": 1343200, "type": "box" }
+            }
+        },
+        "boss_platinum_shrine": {
+            "scene": "platinum_boss",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "code_14A7F6": { "start": 1353718, "end": 1354207, "type": "Code" },
+                "frame_def_14A9DF": { "start": 1354207, "end": 1355244, "type": "frame_def" },
+                "anim_def_14ADEC": { "start": 1355244, "end": 1355277, "type": "anim_def" },
+                "anim_def_14AE0D": { "start": 1355277, "end": 1355322, "type": "anim_def" },
+                "BossPlatinumShrineSpawn1": { "start": 1355322, "end": 1356284, "type": "Code" },
+                "tile_box_14B1FC": { "start": 1356284, "end": 1356300, "type": "tile_box" },
+                "box_14B20C": { "start": 1356300, "end": 1356316, "type": "box" },
+                "box_14B21C": { "start": 1356316, "end": 1356324, "type": "box" },
+                "box_14B224": { "start": 1356324, "end": 1356332, "type": "box" },
+                "box_14B22C": { "start": 1356332, "end": 1356340, "type": "box" },
+                "code_table_14B234": { "start": 1356340, "end": 1356348, "type": "&Code" },
+                "words_14B23C": { "start": 1356348, "end": 1356352, "type": "Word" },
+                "words_14B240": { "start": 1356352, "end": 1356364, "type": "Word" },
+                "code_14B24C": { "start": 1356364, "end": 1356635, "type": "Code" },
+                "pointer_table_14B35B": { "start": 1356635, "end": 1356647, "type": "@box" },
+                "code_14B367": { "start": 1356647, "end": 1357287, "type": "Code" },
+                "frame_def_14B5E7": { "start": 1357287, "end": 1357350, "type": "frame_def" },
+                "anim_def_14B626": { "start": 1357350, "end": 1357367, "type": "anim_def" },
+                "anim_def_14B637": { "start": 1357367, "end": 1357380, "type": "anim_def" },
+                "anim_def_14B644": { "start": 1357380, "end": 1357385, "type": "anim_def" },
+                "BossPlatinumShrineSpawn2": { "start": 1357385, "end": 1357989, "type": "Code" },
+                "frame_def_14B8A5": { "start": 1357989, "end": 1358399, "type": "frame_def" },
+                "anim_def_14BA3F": { "start": 1358399, "end": 1358404, "type": "anim_def" },
+                "anim_def_14BA44": { "start": 1358404, "end": 1358469, "type": "anim_def" },
+                "anim_def_14BA85": { "start": 1358469, "end": 1358474, "type": "anim_def" },
+                "anim_def_14BA8A": { "start": 1358474, "end": 1358483, "type": "anim_def" },
+                "BossPlatinumShrineSpawn3": { "start": 1358483, "end": 1359280, "type": "Code" },
+                "words_14BDB0": { "start": 1359280, "end": 1359292, "type": "Word" },
+                "words_14BDBC": { "start": 1359292, "end": 1359304, "type": "Word" },
+                "code_14BDC8": { "start": 1359304, "end": 1359633, "type": "Code" },
+                "frame_def_14BF11": { "start": 1359633, "end": 1360351, "type": "frame_def" },
+                "anim_def_14C1DF": { "start": 1360351, "end": 1360356, "type": "anim_def" },
+                "anim_def_14C1E4": { "start": 1360356, "end": 1360457, "type": "anim_def" },
+                "anim_def_14C249": { "start": 1360457, "end": 1360474, "type": "anim_def" },
+                "BossPlatinumShrineSpawn4": { "start": 1360474, "end": 1361278, "type": "Code" },
+                "tile_box_14C57E": { "start": 1361278, "end": 1361294, "type": "tile_box" },
+                "box_14C58E": { "start": 1361294, "end": 1361302, "type": "box" },
+                "box_14C596": { "start": 1361302, "end": 1361310, "type": "box" },
+                "box_14C59E": { "start": 1361310, "end": 1361318, "type": "box" },
+                "box_14C5A6": { "start": 1361318, "end": 1361326, "type": "box" },
+                "box_14C5AE": { "start": 1361326, "end": 1361334, "type": "box" },
+                "box_14C5B6": { "start": 1361334, "end": 1361342, "type": "box" },
+                "tile_box_14C5BE": { "start": 1361342, "end": 1361358, "type": "tile_box" },
+                "words_14C5CE": { "start": 1361358, "end": 1361370, "type": "Word" },
+                "words_14C5DA": { "start": 1361370, "end": 1361382, "type": "Word" },
+                "BossPlatinumShrineBlockSwap": { "start": 1361382, "end": 1362807, "type": "Code" },
+                "boss_end_14CB77": { "start": 1362807, "end": 1362835, "type": "boss_end" },
+                "box_14CB93": { "start": 1362835, "end": 1362843, "type": "box" },
+                "words_14CB9B": { "start": 1362843, "end": 1362845, "type": "Word" },
+                "words_14CB9D": { "start": 1362845, "end": 1362859, "type": "Word" },
+                "BossPlatinumShrineRun": { "start": 1362859, "end": 1363409, "type": "Code" }
+            }
+        }
+    },
+    "events": {
+        "inns_and_saving": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "TextFn01Pause": { "start": 138196, "end": 139415, "type": "Code" }
+            }
+        },
+        "shop_buy_trade_sell": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "ShopListBuild": { "start": 139415, "end": 140067, "type": "Code" },
+                "menu_022323": { "start": 140067, "end": 140083, "type": "menu_4" },
+                "menu_022323_handlers": { "start": 140083, "end": 140095, "type": "@Code" },
+                "code_02233F": { "start": 140095, "end": 140321, "type": "Code" },
+                "code_table_022421": { "start": 140321, "end": 140324, "type": "@Code" },
+                "code_022424": { "start": 140324, "end": 142374, "type": "Code" },
+                "code_table_022C26": { "start": 142374, "end": 142377, "type": "@Code" },
+                "code_022C29": { "start": 142377, "end": 143233, "type": "Code" },
+                "code_table_022F81": { "start": 143233, "end": 143236, "type": "@Code" },
+                "code_022F84": { "start": 143236, "end": 144135, "type": "Code" }
+            }
+        },
+        "shop_buy_sell": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "TextFn1FShopItems1": { "start": 144135, "end": 144570, "type": "Code" },
+                "menu_0234BA": { "start": 144570, "end": 144583, "type": "menu_3" },
+                "menu_0234BA_handlers": { "start": 144583, "end": 144592, "type": "@Code" },
+                "ShopBuySellChoseSell": { "start": 144592, "end": 145213, "type": "Code" },
+                "code_table_02373D": { "start": 145213, "end": 145216, "type": "@Code" },
+                "code_023740": { "start": 145216, "end": 146058, "type": "Code" },
+                "code_table_023A8A": { "start": 146058, "end": 146061, "type": "@Code" },
+                "code_023A8D": { "start": 146061, "end": 146484, "type": "Code" }
+            }
+        },
+        "shop_buy": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "ShopListBuildMagic": { "start": 146484, "end": 147034, "type": "Code" },
+                "menu_023E5A": { "start": 147034, "end": 147044, "type": "menu_2" },
+                "menu_023E5A_handlers": { "start": 147044, "end": 147050, "type": "@Code" },
+                "code_023E6A": { "start": 147050, "end": 147514, "type": "Code" },
+                "code_table_02403A": { "start": 147514, "end": 147517, "type": "@Code" },
+                "code_02403D": { "start": 147517, "end": 147942, "type": "Code" }
+            }
+        },
+        "shop_jades": {
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "ShopListBuildJades": { "start": 147942, "end": 148496, "type": "Code" },
+                "menu_024410": { "start": 148496, "end": 148509, "type": "menu_3" },
+                "menu_024410_handlers": { "start": 148509, "end": 148518, "type": "@Code" },
+                "ShopJadesChoseSell": { "start": 148518, "end": 149127, "type": "Code" },
+                "code_table_024687": { "start": 149127, "end": 149130, "type": "@Code" },
+                "code_02468A": { "start": 149130, "end": 149947, "type": "Code" },
+                "code_table_0249BB": { "start": 149947, "end": 149950, "type": "@Code" },
+                "code_0249BE": { "start": 149950, "end": 150481, "type": "Code" }
+            }
+        },
+        "text_events": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_026147": { "start": 155975, "end": 156451, "type": "frame_def" },
+                "anim_def_026323": { "start": 156451, "end": 156708, "type": "anim_def" },
+                "anim_def_026424": { "start": 156708, "end": 156749, "type": "anim_def" },
+                "anim_def_02644D": { "start": 156749, "end": 156758, "type": "anim_def" },
+                "anim_def_026456": { "start": 156758, "end": 156767, "type": "anim_def" },
+                "TextFn4D": { "start": 156767, "end": 157349, "type": "Code" },
+                "frame_def_0266A5": { "start": 157349, "end": 157592, "type": "frame_def" },
+                "anim_def_026798": { "start": 157592, "end": 157605, "type": "anim_def" },
+                "anim_def_0267A5": { "start": 157605, "end": 157642, "type": "anim_def" },
+                "anim_def_0267CA": { "start": 157642, "end": 157651, "type": "anim_def" },
+                "frame_def_0267D3": { "start": 157651, "end": 158413, "type": "frame_def" },
+                "anim_def_026ACD": { "start": 158413, "end": 158670, "type": "anim_def" },
+                "anim_def_026BCE": { "start": 158670, "end": 158711, "type": "anim_def" },
+                "anim_def_026BF7": { "start": 158711, "end": 158744, "type": "anim_def" },
+                "anim_def_026C18": { "start": 158744, "end": 158753, "type": "anim_def" },
+                "anim_def_026C21": { "start": 158753, "end": 158762, "type": "anim_def" },
+                "TextFn4EWarpGate": { "start": 158762, "end": 161543, "type": "Code" }
+            }
+        },
+        "triggers": {
+            "index": 3840,
+            "parts": {
+                "TriggerFindAt": { "start": 161543, "end": 161976, "type": "Code" },
+                "frame_def_0278B8": { "start": 161976, "end": 162179, "type": "frame_def" },
+                "anim_def_027983": { "start": 162179, "end": 162212, "type": "anim_def" },
+                "DoorCheckObject": { "start": 162212, "end": 162612, "type": "Code" },
+                "bytes_027B34": { "start": 162612, "end": 162616, "type": "Byte" },
+                "Trigger02Text": { "start": 162616, "end": 163703, "type": "Code" }
+            }
+        },
+        "events_0a_0b_22_23": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event0A": { "start": 164868, "end": 166082, "type": "Code" }
+            }
+        },
+        "event_0c": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event0C": { "start": 166082, "end": 166529, "type": "Code" }
+            }
+        },
+        "events_0d_0f_1a": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event0D": { "start": 166529, "end": 167086, "type": "Code" }
+            }
+        },
+        "events_18_33": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event18": { "start": 167086, "end": 167862, "type": "Code" }
+            }
+        },
+        "event_26": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event26": { "start": 167862, "end": 168054, "type": "Code" }
+            }
+        },
+        "event_29": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event29": { "start": 168174, "end": 168406, "type": "Code" }
+            }
+        },
+        "events_2b_34": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event2B": { "start": 168813, "end": 169092, "type": "Code" },
+                "words_029484": { "start": 169092, "end": 169156, "type": "Word" },
+                "Event34": { "start": 169156, "end": 169400, "type": "Code" },
+                "words_0295B8": { "start": 169400, "end": 169432, "type": "Word" }
+            }
+        },
+        "events_24_to_3e": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event24": { "start": 169654, "end": 169891, "type": "Code" }
+            }
+        },
+        "events_07_31": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Events0731Vanish": { "start": 1325019, "end": 1325057, "type": "Code" },
+                "frame_def_143801": { "start": 1325057, "end": 1325098, "type": "frame_def" },
+                "anim_def_14382A": { "start": 1325098, "end": 1325103, "type": "anim_def" },
+                "Event31": { "start": 1325103, "end": 1325332, "type": "Code" },
+                "frame_def_143914": { "start": 1325332, "end": 1325353, "type": "frame_def" },
+                "anim_def_143929": { "start": 1325353, "end": 1325358, "type": "anim_def" },
+                "frame_def_14392E": { "start": 1325358, "end": 1325399, "type": "frame_def" },
+                "anim_def_143957": { "start": 1325399, "end": 1325404, "type": "anim_def" },
+                "frame_def_14395C": { "start": 1325404, "end": 1325445, "type": "frame_def" },
+                "anim_def_143985": { "start": 1325445, "end": 1325450, "type": "anim_def" },
+                "frame_def_14398A": { "start": 1325450, "end": 1325491, "type": "frame_def" },
+                "anim_def_1439B3": { "start": 1325491, "end": 1325496, "type": "anim_def" },
+                "Event07": { "start": 1325496, "end": 1325522, "type": "Code" },
+                "object_looks_1439D2": { "start": 1325522, "end": 1325571, "type": "object_look" },
+                "Event07Object": { "start": 1325571, "end": 1326251, "type": "Code" },
+                "words_143CAB": { "start": 1326251, "end": 1326253, "type": "Word" },
+                "words_143CAD": { "start": 1326253, "end": 1326267, "type": "Word" },
+                "words_143CBB": { "start": 1326267, "end": 1326283, "type": "Word" },
+                "frame_def_143CCB": { "start": 1326283, "end": 1326314, "type": "frame_def" }
+            }
+        },
+        "event_08": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_143CEA": { "start": 1326314, "end": 1326376, "type": "frame_def" },
+                "anim_def_143D28": { "start": 1326376, "end": 1326393, "type": "anim_def" },
+                "anim_def_143D39": { "start": 1326393, "end": 1326410, "type": "anim_def" },
+                "anim_def_143D4A": { "start": 1326410, "end": 1326415, "type": "anim_def" },
+                "Event08": { "start": 1326415, "end": 1327141, "type": "Code" },
+                "words_144025": { "start": 1327141, "end": 1327157, "type": "Word" },
+                "words_144035": { "start": 1327157, "end": 1327173, "type": "Word" }
+            }
+        },
+        "event_10": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event10": { "start": 1327173, "end": 1327966, "type": "Code" },
+                "words_14435E": { "start": 1327966, "end": 1327982, "type": "Word" },
+                "words_14436E": { "start": 1327982, "end": 1327998, "type": "Word" }
+            }
+        },
+        "event_11": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event11": { "start": 1327998, "end": 1328906, "type": "Code" },
+                "words_14470A": { "start": 1328906, "end": 1328922, "type": "Word" },
+                "words_14471A": { "start": 1328922, "end": 1328938, "type": "Word" },
+                "words_14472A": { "start": 1328938, "end": 1328954, "type": "Word" }
+            }
+        },
+        "events_09_20": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_14473A": { "start": 1328954, "end": 1328975, "type": "frame_def" },
+                "anim_def_14474F": { "start": 1328975, "end": 1328980, "type": "anim_def" },
+                "Event09": { "start": 1328980, "end": 1329605, "type": "Code" }
+            }
+        },
+        "event_1f": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_144C07": { "start": 1330183, "end": 1330225, "type": "frame_def" },
+                "anim_def_144C31": { "start": 1330225, "end": 1330234, "type": "anim_def" },
+                "anim_def_144C3A": { "start": 1330234, "end": 1330239, "type": "anim_def" },
+                "Event1F": { "start": 1330239, "end": 1331066, "type": "Code" },
+                "words_144F7A": { "start": 1331066, "end": 1331082, "type": "Word" },
+                "words_144F8A": { "start": 1331082, "end": 1331098, "type": "Word" },
+                "words_144F9A": { "start": 1331098, "end": 1331114, "type": "Word" },
+                "words_144FAA": { "start": 1331114, "end": 1331130, "type": "Word" }
+            }
+        },
+        "chests": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_145E22": { "start": 1334818, "end": 1334860, "type": "frame_def" },
+                "anim_def_145E4C": { "start": 1334860, "end": 1334865, "type": "anim_def" },
+                "anim_def_145E51": { "start": 1334865, "end": 1334870, "type": "anim_def" },
+                "Event01Chest": { "start": 1334870, "end": 1335732, "type": "Code" }
+            }
+        },
+        "event_0e": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_1461B4": { "start": 1335732, "end": 1335825, "type": "frame_def" },
+                "anim_def_146211": { "start": 1335825, "end": 1335838, "type": "anim_def" },
+                "anim_def_14621E": { "start": 1335838, "end": 1335843, "type": "anim_def" },
+                "Event0E": { "start": 1335843, "end": 1336331, "type": "Code" }
+            }
+        },
+        "event_1d": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event1D": { "start": 1337067, "end": 1337182, "type": "Code" },
+                "bytes_14675E": { "start": 1337182, "end": 1337186, "type": "Byte" },
+                "Event1DStep1": { "start": 1337186, "end": 1337298, "type": "Code" }
+            }
+        }
+    },
+    "toronto": {
+        "arena_betting": {
+            "scene": "arena",
+            "movable": true,
+            "index": 1152,
+            "parts": {
+                "TextFn31ArenaBetResult": { "start": 151778, "end": 153000, "type": "Code" },
+                "menu_0255A8": { "start": 153000, "end": 153013, "type": "menu_3" },
+                "menu_0255A8_handlers": { "start": 153013, "end": 153016, "type": "@Code" },
+                "code_0255B8": { "start": 153016, "end": 153313, "type": "Code" },
+                "code_table_0256E1": { "start": 153313, "end": 153316, "type": "@Code" },
+                "ArenaStakeInput": { "start": 153316, "end": 155975, "type": "Code" }
+            }
+        },
+        "arena_fighters": {
+            "scene": "arena",
+            "index": 3840,
+            "parts": {
+                "SpawnArenaPigDrummerA": { "start": 1368344, "end": 1368950, "type": "Code" },
+                "tile_box_14E376": { "start": 1368950, "end": 1368966, "type": "tile_box" },
+                "box_14E386": { "start": 1368966, "end": 1368974, "type": "box" },
+                "box_14E38E": { "start": 1368974, "end": 1368982, "type": "box" },
+                "anim_table_14E396": { "start": 1368982, "end": 1368990, "type": "&anim_def$C3" },
+                "anim_table_14E39E": { "start": 1368990, "end": 1368998, "type": "&anim_def$C3" },
+                "box_14E3A6": { "start": 1368998, "end": 1369006, "type": "box" },
+                "SpawnArenaKnifeFighterA": { "start": 1369006, "end": 1369662, "type": "Code" },
+                "tile_box_14E63E": { "start": 1369662, "end": 1369678, "type": "tile_box" },
+                "box_14E64E": { "start": 1369678, "end": 1369694, "type": "box" },
+                "anim_table_14E65E": { "start": 1369694, "end": 1369702, "type": "&anim_def$C3" },
+                "anim_table_14E666": { "start": 1369702, "end": 1369710, "type": "&anim_def$C3" },
+                "box_14E66E": { "start": 1369710, "end": 1369742, "type": "box" },
+                "box_14E68E": { "start": 1369742, "end": 1369774, "type": "box" },
+                "SpawnArenaHunchbackA": { "start": 1369774, "end": 1370430, "type": "Code" },
+                "tile_box_14E93E": { "start": 1370430, "end": 1370446, "type": "tile_box" },
+                "box_14E94E": { "start": 1370446, "end": 1370454, "type": "box" },
+                "anim_table_14E956": { "start": 1370454, "end": 1370462, "type": "&anim_def$C3" },
+                "anim_table_14E95E": { "start": 1370462, "end": 1370470, "type": "&anim_def$C3" },
+                "box_14E966": { "start": 1370470, "end": 1370502, "type": "box" },
+                "box_14E986": { "start": 1370502, "end": 1370534, "type": "box" },
+                "SpawnArenaGhostWarriorA": { "start": 1370534, "end": 1371190, "type": "Code" },
+                "tile_box_14EC36": { "start": 1371190, "end": 1371206, "type": "tile_box" },
+                "box_14EC46": { "start": 1371206, "end": 1371222, "type": "box" },
+                "anim_table_14EC56": { "start": 1371222, "end": 1371230, "type": "&anim_def$C3" },
+                "anim_table_14EC5E": { "start": 1371230, "end": 1371238, "type": "&anim_def$C3" },
+                "box_14EC66": { "start": 1371238, "end": 1371270, "type": "box" },
+                "box_14EC86": { "start": 1371270, "end": 1371302, "type": "box" },
+                "SpawnArenaMaceSwingerA": { "start": 1371302, "end": 1371958, "type": "Code" },
+                "tile_box_14EF36": { "start": 1371958, "end": 1371974, "type": "tile_box" },
+                "box_14EF46": { "start": 1371974, "end": 1371982, "type": "box" },
+                "anim_table_14EF4E": { "start": 1371982, "end": 1371990, "type": "&anim_def$C3" },
+                "anim_table_14EF56": { "start": 1371990, "end": 1371998, "type": "&anim_def$C3" },
+                "box_14EF5E": { "start": 1371998, "end": 1372030, "type": "box" },
+                "box_14EF7E": { "start": 1372030, "end": 1372062, "type": "box" },
+                "SpawnArenaArmoredGiantA": { "start": 1372062, "end": 1373076, "type": "Code" },
+                "tile_box_14F394": { "start": 1373076, "end": 1373092, "type": "tile_box" },
+                "box_14F3A4": { "start": 1373092, "end": 1373124, "type": "box" },
+                "box_14F3C4": { "start": 1373124, "end": 1373132, "type": "box" },
+                "anim_table_14F3CC": { "start": 1373132, "end": 1373140, "type": "&anim_def$C3" },
+                "anim_table_14F3D4": { "start": 1373140, "end": 1373148, "type": "&anim_def$C3" },
+                "anim_table_14F3DC": { "start": 1373148, "end": 1373156, "type": "&anim_def$C3" },
+                "box_14F3E4": { "start": 1373156, "end": 1373188, "type": "box" },
+                "box_14F404": { "start": 1373188, "end": 1373220, "type": "box" }
+            }
+        }
+    },
+    "castle": {
+        "event_13": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event13": { "start": 163920, "end": 164812, "type": "Code" }
+            }
+        },
+        "trigger_2d": {
+            "scene": "castle_2",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Trigger2D": { "start": 169432, "end": 169654, "type": "Code" }
+            }
+        },
+        "giant_skeleton": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_03537F": { "start": 217983, "end": 219045, "type": "frame_def" },
+                "anim_def_0357A5": { "start": 219045, "end": 219201, "type": "anim_def" },
+                "anim_def_035841": { "start": 219201, "end": 219230, "type": "anim_def" },
+                "SpawnGiantSkeleton": { "start": 219230, "end": 219946, "type": "Code" },
+                "tile_box_035B2A": { "start": 219946, "end": 219962, "type": "tile_box" },
+                "box_035B3A": { "start": 219962, "end": 219970, "type": "box" },
+                "anim_table_035B42": { "start": 219970, "end": 219978, "type": "&anim_def$C3" },
+                "anim_table_035B4A": { "start": 219978, "end": 219986, "type": "&anim_def$C3" },
+                "box_035B52": { "start": 219986, "end": 220018, "type": "box" },
+                "box_035B72": { "start": 220018, "end": 220050, "type": "box" }
+            }
+        },
+        "pig_drummer_2": {
+            "index": 3840,
+            "parts": {
+                "SpawnPigDrummer2": { "start": 236675, "end": 237199, "type": "Code" },
+                "tile_box_039E8F": { "start": 237199, "end": 237215, "type": "tile_box" },
+                "box_039E9F": { "start": 237215, "end": 237223, "type": "box" },
+                "box_039EA7": { "start": 237223, "end": 237231, "type": "box" },
+                "anim_table_039EAF": { "start": 237231, "end": 237239, "type": "&anim_def$C3" },
+                "anim_table_039EB7": { "start": 237239, "end": 237263, "type": "&anim_def$C3" },
+                "box_039ECF": { "start": 237263, "end": 237279, "type": "box" },
+                "box_039EDF": { "start": 237279, "end": 237287, "type": "box" }
+            }
+        },
+        "event_14": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event14": { "start": 1331130, "end": 1331817, "type": "Code" },
+                "words_145269": { "start": 1331817, "end": 1331833, "type": "Word" },
+                "words_145279": { "start": 1331833, "end": 1331849, "type": "Word" }
+            }
+        },
+        "event_15": {
+            "scene": "castle_2",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event15": { "start": 1331849, "end": 1332884, "type": "Code" },
+                "words_145694": { "start": 1332884, "end": 1332892, "type": "Word" },
+                "words_14569C": { "start": 1332892, "end": 1332908, "type": "Word" },
+                "words_1456AC": { "start": 1332908, "end": 1332924, "type": "Word" },
+                "frame_def_1456BC": { "start": 1332924, "end": 1332966, "type": "frame_def" },
+                "anim_def_1456E6": { "start": 1332966, "end": 1332971, "type": "anim_def" },
+                "anim_def_1456EB": { "start": 1332971, "end": 1332980, "type": "anim_def" }
+            }
+        },
+        "event_12": {
+            "scene": "castle_1",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event12": { "start": 1332980, "end": 1333573, "type": "Code" },
+                "words_145945": { "start": 1333573, "end": 1333589, "type": "Word" },
+                "words_145955": { "start": 1333589, "end": 1333605, "type": "Word" },
+                "bytes_145965": { "start": 1333605, "end": 1333609, "type": "Byte" }
+            }
+        },
+        "events_1b_1c": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event1B": { "start": 1333609, "end": 1333700, "type": "Code" },
+                "frame_def_1459C4": { "start": 1333700, "end": 1333793, "type": "frame_def" },
+                "anim_def_145A21": { "start": 1333793, "end": 1333798, "type": "anim_def" },
+                "anim_def_145A26": { "start": 1333798, "end": 1333815, "type": "anim_def" },
+                "Event1C": { "start": 1333815, "end": 1334044, "type": "Code" }
+            }
+        },
+        "boss_child_2c": {
+            "scene": "castle_boss",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_14870F": { "start": 1345295, "end": 1345470, "type": "frame_def" },
+                "anim_def_1487BE": { "start": 1345470, "end": 1345496, "type": "anim_def" },
+                "SpawnType2C": { "start": 1345496, "end": 1345699, "type": "Code" },
+                "tile_box_1488A3": { "start": 1345699, "end": 1345715, "type": "tile_box" }
+            }
+        },
+        "pig_drummer_3": {
+            "index": 3840,
+            "parts": {
+                "SpawnPigDrummer3": { "start": 1345715, "end": 1346197, "type": "Code" },
+                "tile_box_148A95": { "start": 1346197, "end": 1346213, "type": "tile_box" },
+                "box_148AA5": { "start": 1346213, "end": 1346221, "type": "box" },
+                "box_148AAD": { "start": 1346221, "end": 1346229, "type": "box" },
+                "anim_table_148AB5": { "start": 1346229, "end": 1346237, "type": "&anim_def$C3" },
+                "anim_table_148ABD": { "start": 1346237, "end": 1346245, "type": "&anim_def$C3" },
+                "box_148AC5": { "start": 1346245, "end": 1346277, "type": "box" }
+            }
+        },
+        "boss_ice_castle": {
+            "scene": "castle_boss",
+            "index": 3840,
+            "parts": {
+                "frame_def_149569": { "start": 1348969, "end": 1349109, "type": "frame_def" },
+                "anim_def_1495F5": { "start": 1349109, "end": 1349130, "type": "anim_def" },
+                "SpawnType3B": { "start": 1349130, "end": 1351218, "type": "Code" },
+                "box_149E32": { "start": 1351218, "end": 1351226, "type": "box" },
+                "box_149E3A": { "start": 1351226, "end": 1351234, "type": "box" },
+                "speeds_149E42": { "start": 1351234, "end": 1351236, "type": "&speed_table$D4" },
+                "player_steps_149E44": { "start": 1351236, "end": 1351276, "type": "player_step" },
+                "box_149E6C": { "start": 1351276, "end": 1351284, "type": "box" },
+                "boss_end_149E74": { "start": 1351284, "end": 1351312, "type": "boss_end" },
+                "binary_149E90": { "start": 1351312, "end": 1351315, "type": "Binary" },
+                "tile_frames_149E93": { "start": 1351315, "end": 1351494, "type": "tile_frames" },
+                "tile_frames_149F46": { "start": 1351494, "end": 1351541, "type": "tile_frames" },
+                "binary_149F75": { "start": 1351541, "end": 1351544, "type": "Binary" },
+                "tile_frames_149F78": { "start": 1351544, "end": 1351723, "type": "tile_frames" },
+                "tile_frames_14A02B": { "start": 1351723, "end": 1351742, "type": "tile_frames" },
+                "binary_14A03E": { "start": 1351742, "end": 1351745, "type": "Binary" },
+                "tile_frames_14A041": { "start": 1351745, "end": 1351900, "type": "tile_frames" },
+                "tile_frames_14A0DC": { "start": 1351900, "end": 1351927, "type": "tile_frames" },
+                "binary_14A0F7": { "start": 1351927, "end": 1351930, "type": "Binary" },
+                "tile_frames_14A0FA": { "start": 1351930, "end": 1352021, "type": "tile_frames" },
+                "tile_frames_14A155": { "start": 1352021, "end": 1352112, "type": "tile_frames" },
+                "tile_frames_14A1B0": { "start": 1352112, "end": 1352139, "type": "tile_frames" },
+                "binary_14A1CB": { "start": 1352139, "end": 1352142, "type": "Binary" },
+                "tile_pieces_14A1CE": { "start": 1352142, "end": 1353718, "type": "tile_pieces" }
+            }
+        },
+        "enemy_54": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_14F424": { "start": 1373220, "end": 1373350, "type": "frame_def" },
+                "anim_def_14F4A6": { "start": 1373350, "end": 1373367, "type": "anim_def" },
+                "anim_def_14F4B7": { "start": 1373367, "end": 1373372, "type": "anim_def" },
+                "SpawnType54": { "start": 1373372, "end": 1373858, "type": "Code" },
+                "box_14F6A2": { "start": 1373858, "end": 1373866, "type": "box" },
+                "box_14F6AA": { "start": 1373866, "end": 1373874, "type": "box" },
+                "box_14F6B2": { "start": 1373874, "end": 1373882, "type": "box" }
+            }
+        }
+    },
+    "droog": {
+        "event_28": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event28": { "start": 168054, "end": 168174, "type": "Code" }
+            }
+        },
+        "event_2a": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event2A": { "start": 168406, "end": 168745, "type": "Code" },
+                "words_029329": { "start": 168745, "end": 168813, "type": "Word" }
+            }
+        },
+        "stone_head": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_03B828": { "start": 243752, "end": 243920, "type": "frame_def" },
+                "anim_def_03B8D0": { "start": 243920, "end": 243960, "type": "anim_def" },
+                "SpawnStoneHead": { "start": 243960, "end": 244542, "type": "Code" },
+                "tile_box_03BB3E": { "start": 244542, "end": 244558, "type": "tile_box" },
+                "tile_box_03BB4E": { "start": 244558, "end": 244574, "type": "tile_box" },
+                "box_03BB5E": { "start": 244574, "end": 244582, "type": "box" },
+                "box_03BB66": { "start": 244582, "end": 244590, "type": "box" },
+                "anim_table_03BB6E": { "start": 244590, "end": 244606, "type": "&anim_def$C3" },
+                "words_03BB7E": { "start": 244606, "end": 244638, "type": "Word" }
+            }
+        },
+        "bomb_skull": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_03BB9E": { "start": 244638, "end": 245295, "type": "frame_def" },
+                "anim_def_03BE2F": { "start": 245295, "end": 245352, "type": "anim_def" },
+                "anim_def_03BE68": { "start": 245352, "end": 245377, "type": "anim_def" },
+                "anim_def_03BE81": { "start": 245377, "end": 245422, "type": "anim_def" },
+                "SpawnBombSkull": { "start": 245422, "end": 246030, "type": "Code" },
+                "box_03C10E": { "start": 246030, "end": 246038, "type": "box" },
+                "box_03C116": { "start": 246038, "end": 246046, "type": "box" },
+                "tile_box_03C11E": { "start": 246046, "end": 246062, "type": "tile_box" },
+                "box_03C12E": { "start": 246062, "end": 246070, "type": "box" },
+                "box_03C136": { "start": 246070, "end": 246078, "type": "box" },
+                "anim_table_03C13E": { "start": 246078, "end": 246086, "type": "&anim_def$C3" }
+            }
+        },
+        "event_27": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_145B1C": { "start": 1334044, "end": 1334050, "type": "frame_def" },
+                "anim_def_145B22": { "start": 1334050, "end": 1334055, "type": "anim_def" },
+                "Event27": { "start": 1334055, "end": 1334377, "type": "Code" },
+                "frame_def_145C69": { "start": 1334377, "end": 1334446, "type": "frame_def" },
+                "anim_def_145CAE": { "start": 1334446, "end": 1334463, "type": "anim_def" },
+                "Event27GfxShare": { "start": 1334463, "end": 1334774, "type": "Code" },
+                "box_145DF6": { "start": 1334774, "end": 1334782, "type": "box" },
+                "words_145DFE": { "start": 1334782, "end": 1334818, "type": "Word" }
+            }
+        },
+        "dragon": {
+            "scene": "dragon",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_14CDD1": { "start": 1363409, "end": 1365895, "type": "frame_def" },
+                "anim_def_14D787": { "start": 1365895, "end": 1365900, "type": "anim_def" },
+                "anim_def_14D78C": { "start": 1365900, "end": 1365925, "type": "anim_def" },
+                "anim_def_14D7A5": { "start": 1365925, "end": 1365950, "type": "anim_def" },
+                "anim_def_14D7BE": { "start": 1365950, "end": 1365955, "type": "anim_def" },
+                "anim_def_14D7C3": { "start": 1365955, "end": 1366172, "type": "anim_def" },
+                "anim_def_14D89C": { "start": 1366172, "end": 1366177, "type": "anim_def" },
+                "Event39": { "start": 1366177, "end": 1367705, "type": "Code" },
+                "tile_frames_14DE99": { "start": 1367705, "end": 1367784, "type": "tile_frames" },
+                "tile_pieces_14DEE8": { "start": 1367784, "end": 1368106, "type": "tile_pieces" },
+                "DragonStep8Object": { "start": 1368106, "end": 1368344, "type": "Code" }
+            }
+        }
+    },
+    "actors": {
+        "enemy_drops": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "drops_02E6F7": { "start": 190199, "end": 190865, "type": "drop" },
+                "frame_def_02E991": { "start": 190865, "end": 190916, "type": "frame_def" },
+                "anim_def_02E9C4": { "start": 190916, "end": 190937, "type": "anim_def" },
+                "frame_def_02E9D9": { "start": 190937, "end": 191011, "type": "frame_def" },
+                "anim_def_02EA23": { "start": 191011, "end": 191048, "type": "anim_def" },
+                "frame_def_02EA48": { "start": 191048, "end": 191087, "type": "frame_def" },
+                "anim_def_02EA6F": { "start": 191087, "end": 191116, "type": "anim_def" },
+                "frame_def_02EA8C": { "start": 191116, "end": 191181, "type": "frame_def" },
+                "anim_def_02EACD": { "start": 191181, "end": 191218, "type": "anim_def" },
+                "frame_def_02EAF2": { "start": 191218, "end": 191283, "type": "frame_def" },
+                "anim_def_02EB33": { "start": 191283, "end": 191320, "type": "anim_def" },
+                "frame_def_02EB58": { "start": 191320, "end": 191385, "type": "frame_def" },
+                "anim_def_02EB99": { "start": 191385, "end": 191422, "type": "anim_def" },
+                "frame_def_02EBBE": { "start": 191422, "end": 191487, "type": "frame_def" },
+                "anim_def_02EBFF": { "start": 191487, "end": 191524, "type": "anim_def" },
+                "frame_def_02EC24": { "start": 191524, "end": 191589, "type": "frame_def" },
+                "anim_def_02EC65": { "start": 191589, "end": 191626, "type": "anim_def" },
+                "frame_def_02EC8A": { "start": 191626, "end": 191691, "type": "frame_def" },
+                "anim_def_02ECCB": { "start": 191691, "end": 191728, "type": "anim_def" },
+                "frame_def_02ECF0": { "start": 191728, "end": 191793, "type": "frame_def" },
+                "anim_def_02ED31": { "start": 191793, "end": 191830, "type": "anim_def" },
+                "frame_def_02ED56": { "start": 191830, "end": 191926, "type": "frame_def" },
+                "anim_def_02EDB6": { "start": 191926, "end": 191971, "type": "anim_def" },
+                "frame_def_02EDE3": { "start": 191971, "end": 192087, "type": "frame_def" },
+                "anim_def_02EE57": { "start": 192087, "end": 192132, "type": "anim_def" },
+                "frame_def_02EE84": { "start": 192132, "end": 192243, "type": "frame_def" },
+                "anim_def_02EEF3": { "start": 192243, "end": 192288, "type": "anim_def" },
+                "frame_def_02EF20": { "start": 192288, "end": 192342, "type": "frame_def" },
+                "anim_def_02EF56": { "start": 192342, "end": 192387, "type": "anim_def" },
+                "frame_def_02EF83": { "start": 192387, "end": 192441, "type": "frame_def" },
+                "anim_def_02EFB9": { "start": 192441, "end": 192703, "type": "anim_def" },
+                "frame_def_02F0BF": { "start": 192703, "end": 192709, "type": "frame_def" },
+                "anim_def_02F0C5": { "start": 192709, "end": 192714, "type": "anim_def" },
+                "frame_def_02F0CA": { "start": 192714, "end": 192738, "type": "frame_def" },
+                "anim_def_02F0E2": { "start": 192738, "end": 192755, "type": "anim_def" },
+                "EnemyRemove": { "start": 192755, "end": 194065, "type": "Code" },
+                "gold_anims_02F611": { "start": 194065, "end": 194200, "type": "gold_anim" },
+                "EnemyDropsStep4": { "start": 194200, "end": 195737, "type": "Code" },
+                "words_02FC99": { "start": 195737, "end": 195753, "type": "Word" }
+            }
+        },
+        "enemy_01": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_033998": { "start": 211352, "end": 211684, "type": "frame_def" },
+                "anim_def_033AE4": { "start": 211684, "end": 211754, "type": "anim_def" },
+                "frame_def_033B2A": { "start": 211754, "end": 211800, "type": "frame_def" },
+                "anim_def_033B58": { "start": 211800, "end": 211825, "type": "anim_def" },
+                "SpawnType01": { "start": 211825, "end": 212164, "type": "Code" },
+                "tile_box_033CC4": { "start": 212164, "end": 212180, "type": "tile_box" },
+                "box_033CD4": { "start": 212180, "end": 212188, "type": "box" },
+                "box_033CDC": { "start": 212188, "end": 212196, "type": "box" }
+            }
+        },
+        "mouse": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_033CE4": { "start": 212196, "end": 212268, "type": "frame_def" },
+                "anim_def_033D2C": { "start": 212268, "end": 212340, "type": "anim_def" },
+                "SpawnMouse2": { "start": 212340, "end": 212776, "type": "Code" },
+                "tile_box_033F28": { "start": 212776, "end": 212792, "type": "tile_box" },
+                "box_033F38": { "start": 212792, "end": 212808, "type": "box" },
+                "anim_table_033F48": { "start": 212808, "end": 212816, "type": "&anim_def$C3" },
+                "anim_table_033F50": { "start": 212816, "end": 212824, "type": "&anim_def$C3" }
+            }
+        },
+        "blue_bat": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_034712": { "start": 214802, "end": 215320, "type": "frame_def" },
+                "anim_def_034918": { "start": 215320, "end": 215516, "type": "anim_def" },
+                "SpawnBlueBat": { "start": 215516, "end": 215745, "type": "Code" },
+                "tile_box_034AC1": { "start": 215745, "end": 215761, "type": "tile_box" },
+                "box_034AD1": { "start": 215761, "end": 215769, "type": "box" },
+                "anim_table_034AD9": { "start": 215769, "end": 215777, "type": "&anim_def$C3" }
+            }
+        },
+        "fire_ball": {
+            "index": 3840,
+            "parts": {
+                "frame_def_034AE1": { "start": 215777, "end": 215882, "type": "frame_def" },
+                "anim_def_034B4A": { "start": 215882, "end": 215915, "type": "anim_def" },
+                "SpawnFireBall": { "start": 215915, "end": 216128, "type": "Code" },
+                "tile_box_034C40": { "start": 216128, "end": 216144, "type": "tile_box" },
+                "box_034C50": { "start": 216144, "end": 216152, "type": "box" },
+                "frame_def_034C58": { "start": 216152, "end": 216170, "type": "frame_def" },
+                "anim_def_034C6A": { "start": 216170, "end": 216183, "type": "anim_def" },
+                "anim_def_034C77": { "start": 216183, "end": 216188, "type": "anim_def" },
+                "FireBallSpawn": { "start": 216188, "end": 216655, "type": "Code" },
+                "tile_box_034E4F": { "start": 216655, "end": 216671, "type": "tile_box" },
+                "box_034E5F": { "start": 216671, "end": 216687, "type": "box" },
+                "frame_def_034E6F": { "start": 216687, "end": 217191, "type": "frame_def" },
+                "anim_def_035067": { "start": 217191, "end": 217347, "type": "anim_def" }
+            }
+        },
+        "pig_drummer": {
+            "index": 3840,
+            "parts": {
+                "frame_def_036180": { "start": 221568, "end": 222738, "type": "frame_def" },
+                "anim_def_036612": { "start": 222738, "end": 223026, "type": "anim_def" },
+                "SpawnPigDrummer": { "start": 223026, "end": 223697, "type": "Code" },
+                "tile_box_0369D1": { "start": 223697, "end": 223713, "type": "tile_box" },
+                "box_0369E1": { "start": 223713, "end": 223721, "type": "box" },
+                "box_0369E9": { "start": 223721, "end": 223729, "type": "box" },
+                "anim_table_0369F1": { "start": 223729, "end": 223737, "type": "&anim_def$C3" },
+                "anim_table_0369F9": { "start": 223737, "end": 223745, "type": "&anim_def$C3" },
+                "anim_table_036A01": { "start": 223745, "end": 223753, "type": "&anim_def$C3" },
+                "anim_table_036A09": { "start": 223753, "end": 223761, "type": "&anim_def$C3" },
+                "frame_def_036A11": { "start": 223761, "end": 223792, "type": "frame_def" }
+            }
+        },
+        "woodnor": {
+            "index": 3840,
+            "parts": {
+                "frame_def_036A30": { "start": 223792, "end": 224873, "type": "frame_def" },
+                "anim_def_036E69": { "start": 224873, "end": 225061, "type": "anim_def" },
+                "SpawnWoodnor2": { "start": 225061, "end": 225260, "type": "Code" },
+                "box_036FEC": { "start": 225260, "end": 225268, "type": "box" },
+                "box_036FF4": { "start": 225268, "end": 225276, "type": "box" },
+                "SpawnWoodnor": { "start": 225276, "end": 226032, "type": "Code" },
+                "tile_box_0372F0": { "start": 226032, "end": 226048, "type": "tile_box" },
+                "tile_box_037300": { "start": 226048, "end": 226064, "type": "tile_box" },
+                "box_037310": { "start": 226064, "end": 226072, "type": "box" },
+                "anim_table_037318": { "start": 226072, "end": 226080, "type": "&anim_def$C3" },
+                "anim_table_037320": { "start": 226080, "end": 226088, "type": "&anim_def$C3" },
+                "anim_table_037328": { "start": 226088, "end": 226096, "type": "&anim_def$C2" },
+                "box_037330": { "start": 226096, "end": 226104, "type": "box" },
+                "box_037338": { "start": 226104, "end": 226112, "type": "box" },
+                "words_037340": { "start": 226112, "end": 226128, "type": "Word" },
+                "box_037350": { "start": 226128, "end": 226160, "type": "box" }
+            }
+        },
+        "armored_giant": {
+            "index": 3840,
+            "parts": {
+                "frame_def_037370": { "start": 226160, "end": 226999, "type": "frame_def" },
+                "anim_def_0376B7": { "start": 226999, "end": 227143, "type": "anim_def" },
+                "SpawnArmoredGiant": { "start": 227143, "end": 227917, "type": "Code" },
+                "tile_box_037A4D": { "start": 227917, "end": 227933, "type": "tile_box" },
+                "box_037A5D": { "start": 227933, "end": 227965, "type": "box" },
+                "box_037A7D": { "start": 227965, "end": 227973, "type": "box" },
+                "anim_table_037A85": { "start": 227973, "end": 227981, "type": "&anim_def$C3" },
+                "anim_table_037A8D": { "start": 227981, "end": 227989, "type": "&anim_def$C3" },
+                "anim_table_037A95": { "start": 227989, "end": 227997, "type": "&anim_def$C3" },
+                "box_037A9D": { "start": 227997, "end": 228029, "type": "box" },
+                "box_037ABD": { "start": 228029, "end": 228061, "type": "box" }
+            }
+        },
+        "enemy_1a": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_037ADD": { "start": 228061, "end": 228508, "type": "frame_def" },
+                "anim_def_037C9C": { "start": 228508, "end": 228628, "type": "anim_def" },
+                "SpawnType1A": { "start": 228628, "end": 229088, "type": "Code" },
+                "tile_box_037EE0": { "start": 229088, "end": 229104, "type": "tile_box" },
+                "box_037EF0": { "start": 229104, "end": 229136, "type": "box" },
+                "box_037F10": { "start": 229136, "end": 229144, "type": "box" },
+                "anim_table_037F18": { "start": 229144, "end": 229152, "type": "&anim_def$C3" },
+                "anim_table_037F20": { "start": 229152, "end": 229160, "type": "&anim_def$C3" },
+                "box_037F28": { "start": 229160, "end": 229168, "type": "box" }
+            }
+        },
+        "enemy_1f": {
+            "index": 3840,
+            "parts": {
+                "frame_def_038CF3": { "start": 232691, "end": 232967, "type": "frame_def" },
+                "anim_def_038E07": { "start": 232967, "end": 233087, "type": "anim_def" },
+                "SpawnType1F": { "start": 233087, "end": 233595, "type": "Code" },
+                "tile_box_03907B": { "start": 233595, "end": 233611, "type": "tile_box" },
+                "box_03908B": { "start": 233611, "end": 233619, "type": "box" },
+                "anim_table_039093": { "start": 233619, "end": 233627, "type": "&anim_def$C3" },
+                "anim_table_03909B": { "start": 233627, "end": 233635, "type": "&anim_def$C3" },
+                "box_0390A3": { "start": 233635, "end": 233667, "type": "box" },
+                "box_0390C3": { "start": 233667, "end": 233699, "type": "box" }
+            }
+        },
+        "hunchback": {
+            "index": 3840,
+            "parts": {
+                "frame_def_0390E3": { "start": 233699, "end": 234343, "type": "frame_def" },
+                "anim_def_039367": { "start": 234343, "end": 234483, "type": "anim_def" },
+                "SpawnHunchback2": { "start": 234483, "end": 234682, "type": "Code" },
+                "box_0394BA": { "start": 234682, "end": 234690, "type": "box" },
+                "box_0394C2": { "start": 234690, "end": 234698, "type": "box" },
+                "SpawnHunchback": { "start": 234698, "end": 235215, "type": "Code" },
+                "tile_box_0396CF": { "start": 235215, "end": 235231, "type": "tile_box" },
+                "box_0396DF": { "start": 235231, "end": 235239, "type": "box" },
+                "anim_table_0396E7": { "start": 235239, "end": 235247, "type": "&anim_def$C3" },
+                "anim_table_0396EF": { "start": 235247, "end": 235255, "type": "&anim_def$C3" },
+                "box_0396F7": { "start": 235255, "end": 235287, "type": "box" },
+                "box_039717": { "start": 235287, "end": 235319, "type": "box" }
+            }
+        },
+        "ghost_warrior": {
+            "index": 3840,
+            "parts": {
+                "frame_def_039737": { "start": 235319, "end": 235923, "type": "frame_def" },
+                "anim_def_039993": { "start": 235923, "end": 236063, "type": "anim_def" },
+                "SpawnGhostWarrior": { "start": 236063, "end": 236571, "type": "Code" },
+                "tile_box_039C1B": { "start": 236571, "end": 236587, "type": "tile_box" },
+                "box_039C2B": { "start": 236587, "end": 236595, "type": "box" },
+                "anim_table_039C33": { "start": 236595, "end": 236603, "type": "&anim_def$C3" },
+                "anim_table_039C3B": { "start": 236603, "end": 236611, "type": "&anim_def$C3" },
+                "box_039C43": { "start": 236611, "end": 236643, "type": "box" },
+                "box_039C63": { "start": 236643, "end": 236675, "type": "box" }
+            }
+        },
+        "skeleton": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_039EE7": { "start": 237287, "end": 238022, "type": "frame_def" },
+                "anim_def_03A1C6": { "start": 238022, "end": 238142, "type": "anim_def" },
+                "anim_def_03A23E": { "start": 238142, "end": 238263, "type": "anim_def" },
+                "SpawnSkeleton": { "start": 238263, "end": 239035, "type": "Code" },
+                "tile_box_03A5BB": { "start": 239035, "end": 239051, "type": "tile_box" },
+                "box_03A5CB": { "start": 239051, "end": 239059, "type": "box" },
+                "anim_table_03A5D3": { "start": 239059, "end": 239067, "type": "&anim_def$C3" },
+                "anim_table_03A5DB": { "start": 239067, "end": 239075, "type": "&anim_def$C3" },
+                "anim_table_03A5E3": { "start": 239075, "end": 239083, "type": "&anim_def$C3" },
+                "box_03A5EB": { "start": 239083, "end": 239115, "type": "box" },
+                "box_03A60B": { "start": 239115, "end": 239147, "type": "box" },
+                "frame_def_03A62B": { "start": 239147, "end": 239246, "type": "frame_def" }
+            }
+        },
+        "mace_swinger": {
+            "index": 3840,
+            "parts": {
+                "frame_def_03A68E": { "start": 239246, "end": 240715, "type": "frame_def" },
+                "anim_def_03AC4B": { "start": 240715, "end": 240983, "type": "anim_def" },
+                "SpawnMaceSwinger2": { "start": 240983, "end": 241182, "type": "Code" },
+                "box_03AE1E": { "start": 241182, "end": 241190, "type": "box" },
+                "box_03AE26": { "start": 241190, "end": 241198, "type": "box" },
+                "SpawnMaceSwinger": { "start": 241198, "end": 241758, "type": "Code" },
+                "tile_box_03B05E": { "start": 241758, "end": 241774, "type": "tile_box" },
+                "box_03B06E": { "start": 241774, "end": 241782, "type": "box" },
+                "anim_table_03B076": { "start": 241782, "end": 241790, "type": "&anim_def$C3" },
+                "anim_table_03B07E": { "start": 241790, "end": 241798, "type": "&anim_def$C3" },
+                "box_03B086": { "start": 241798, "end": 241830, "type": "box" },
+                "box_03B0A6": { "start": 241830, "end": 241862, "type": "box" }
+            }
+        },
+        "stone_statue": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_03B404": { "start": 242692, "end": 242736, "type": "frame_def" },
+                "anim_def_03B430": { "start": 242736, "end": 242741, "type": "anim_def" },
+                "anim_def_03B435": { "start": 242741, "end": 242756, "type": "anim_def" },
+                "SpawnStoneStatue": { "start": 242756, "end": 243692, "type": "Code" },
+                "tile_box_03B7EC": { "start": 243692, "end": 243708, "type": "tile_box" },
+                "box_03B7FC": { "start": 243708, "end": 243716, "type": "box" },
+                "box_03B804": { "start": 243716, "end": 243724, "type": "box" },
+                "words_03B80C": { "start": 243724, "end": 243740, "type": "Word" },
+                "words_03B81C": { "start": 243740, "end": 243746, "type": "Word" },
+                "anim_table_03B822": { "start": 243746, "end": 243752, "type": "&anim_def$C3" }
+            }
+        },
+        "persons": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "PersonSpawn": { "start": 1337298, "end": 1338559, "type": "Code" },
+                "words_146CBF": { "start": 1338559, "end": 1338575, "type": "Word" },
+                "PersonsCellsAt": { "start": 1338575, "end": 1338673, "type": "Code" },
+                "words_146D31": { "start": 1338673, "end": 1338689, "type": "Word" },
+                "PersonsStep2": { "start": 1338689, "end": 1339423, "type": "Code" }
+            }
+        },
+        "scorpion": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_1476A0": { "start": 1341088, "end": 1341542, "type": "frame_def" },
+                "anim_def_147866": { "start": 1341542, "end": 1341682, "type": "anim_def" },
+                "SpawnScorpion": { "start": 1341682, "end": 1342456, "type": "Code" },
+                "tile_box_147BF8": { "start": 1342456, "end": 1342472, "type": "tile_box" },
+                "tile_box_147C08": { "start": 1342472, "end": 1342488, "type": "tile_box" },
+                "box_147C18": { "start": 1342488, "end": 1342496, "type": "box" },
+                "box_147C20": { "start": 1342496, "end": 1342536, "type": "box" },
+                "anim_table_147C48": { "start": 1342536, "end": 1342544, "type": "&anim_def$D4" },
+                "anim_table_147C50": { "start": 1342544, "end": 1342552, "type": "&anim_def$D4" },
+                "box_147C58": { "start": 1342552, "end": 1342560, "type": "box" },
+                "box_147C60": { "start": 1342560, "end": 1342568, "type": "box" },
+                "words_147C68": { "start": 1342568, "end": 1342584, "type": "Word" },
+                "box_147C78": { "start": 1342584, "end": 1342616, "type": "box" },
+                "words_147C98": { "start": 1342616, "end": 1342632, "type": "Word" }
+            }
+        }
+    },
+    "tower": {
+        "eye": {
+            "scene": "tower_2",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_033F58": { "start": 212824, "end": 212952, "type": "frame_def" },
+                "anim_def_033FD8": { "start": 212952, "end": 213013, "type": "anim_def" },
+                "anim_def_034015": { "start": 213013, "end": 213074, "type": "anim_def" },
+                "anim_def_034052": { "start": 213074, "end": 213087, "type": "anim_def" },
+                "anim_def_03405F": { "start": 213087, "end": 213092, "type": "anim_def" },
+                "anim_def_034064": { "start": 213092, "end": 213129, "type": "anim_def" },
+                "anim_def_034089": { "start": 213129, "end": 213134, "type": "anim_def" },
+                "frame_def_03408E": { "start": 213134, "end": 213140, "type": "frame_def" },
+                "anim_def_034094": { "start": 213140, "end": 213145, "type": "anim_def" },
+                "SpawnEye": { "start": 213145, "end": 214171, "type": "Code" },
+                "tile_box_03449B": { "start": 214171, "end": 214187, "type": "tile_box" },
+                "box_0344AB": { "start": 214187, "end": 214203, "type": "box" },
+                "box_0344BB": { "start": 214203, "end": 214211, "type": "box" },
+                "box_0344C3": { "start": 214211, "end": 214219, "type": "box" },
+                "words_0344CB": { "start": 214219, "end": 214251, "type": "Word" }
+            }
+        },
+        "skull": {
+            "scene": "tower_1",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_0344EB": { "start": 214251, "end": 214285, "type": "frame_def" },
+                "anim_def_03450D": { "start": 214285, "end": 214294, "type": "anim_def" },
+                "anim_def_034516": { "start": 214294, "end": 214299, "type": "anim_def" },
+                "anim_def_03451B": { "start": 214299, "end": 214304, "type": "anim_def" },
+                "SpawnSkull": { "start": 214304, "end": 214778, "type": "Code" },
+                "tile_box_0346FA": { "start": 214778, "end": 214794, "type": "tile_box" },
+                "box_03470A": { "start": 214794, "end": 214802, "type": "box" }
+            }
+        },
+        "boss_tower_of_light": {
+            "scene": "tower_boss",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "SpawnBossTowerOfLight": { "start": 246086, "end": 246557, "type": "Code" },
+                "bytes_03C31D": { "start": 246557, "end": 246559, "type": "Byte" },
+                "bytes_03C31F": { "start": 246559, "end": 246562, "type": "Byte" },
+                "BossTowerOfLightHpStage": { "start": 246562, "end": 246884, "type": "Code" },
+                "frame_def_03C464": { "start": 246884, "end": 247014, "type": "frame_def" },
+                "anim_def_03C4E6": { "start": 247014, "end": 247039, "type": "anim_def" },
+                "BossEndSounds": { "start": 247039, "end": 247633, "type": "Code" },
+                "words_03C751": { "start": 247633, "end": 247635, "type": "Word" },
+                "words_03C753": { "start": 247635, "end": 247649, "type": "Word" },
+                "tile_box_03C761": { "start": 247649, "end": 247665, "type": "tile_box" },
+                "box_03C771": { "start": 247665, "end": 247673, "type": "box" },
+                "box_03C779": { "start": 247673, "end": 247681, "type": "box" },
+                "boss_end_03C781": { "start": 247681, "end": 247695, "type": "boss_end" },
+                "tile_pieces_table_03C78F": { "start": 247695, "end": 247719, "type": "@tile_pieces" },
+                "tile_pieces_03C7A7": { "start": 247719, "end": 247823, "type": "tile_pieces" },
+                "BossTilesAnimate": { "start": 247823, "end": 247889, "type": "Code" }
+            }
+        },
+        "event_17": {
+            "scene": "tower_3",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "Event17": { "start": 1336331, "end": 1336417, "type": "Code" },
+                "box_146461": { "start": 1336417, "end": 1336425, "type": "box" },
+                "Event17GfxShare": { "start": 1336425, "end": 1336841, "type": "Code" },
+                "bytes_146609": { "start": 1336841, "end": 1336883, "type": "Byte" },
+                "ArenaFighterSpawn": { "start": 1336883, "end": 1337019, "type": "Code" },
+                "pointer_table_1466BB": { "start": 1337019, "end": 1337067, "type": "@anim_def" }
+            }
+        }
+    },
+    "worm": {
+        "giant_beetle": {
+            "scene": "worm",
+            "index": 3840,
+            "parts": {
+                "SpawnGiantBeetle": { "start": 217347, "end": 217935, "type": "Code" },
+                "tile_box_03534F": { "start": 217935, "end": 217951, "type": "tile_box" },
+                "box_03535F": { "start": 217951, "end": 217959, "type": "box" },
+                "anim_table_035367": { "start": 217959, "end": 217967, "type": "&anim_def$C3" },
+                "anim_table_03536F": { "start": 217967, "end": 217975, "type": "&anim_def$C3" },
+                "anim_table_035377": { "start": 217975, "end": 217983, "type": "&anim_def$C3" }
+            }
+        }
+    },
+    "ruins": {
+        "drag_queen": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_035B92": { "start": 220050, "end": 220243, "type": "frame_def" },
+                "anim_def_035C53": { "start": 220243, "end": 220279, "type": "anim_def" },
+                "SpawnDragQueen": { "start": 220279, "end": 221483, "type": "Code" },
+                "box_03612B": { "start": 221483, "end": 221491, "type": "box" },
+                "box_036133": { "start": 221491, "end": 221499, "type": "box" },
+                "box_03613B": { "start": 221499, "end": 221507, "type": "box" },
+                "tile_box_036143": { "start": 221507, "end": 221523, "type": "tile_box" },
+                "box_036153": { "start": 221523, "end": 221531, "type": "box" },
+                "box_03615B": { "start": 221531, "end": 221539, "type": "box" },
+                "anim_table_036163": { "start": 221539, "end": 221543, "type": "&anim_def$C3" },
+                "anim_table_036167": { "start": 221543, "end": 221547, "type": "&anim_def$C3" },
+                "frame_def_03616B": { "start": 221547, "end": 221568, "type": "frame_def" }
+            }
+        },
+        "tetsujin": {
+            "index": 3840,
+            "parts": {
+                "frame_def_038281": { "start": 230017, "end": 230457, "type": "frame_def" },
+                "anim_def_038439": { "start": 230457, "end": 230577, "type": "anim_def" },
+                "frame_def_0384B1": { "start": 230577, "end": 230589, "type": "frame_def" },
+                "anim_def_0384BD": { "start": 230589, "end": 230599, "type": "anim_def" },
+                "SpawnTetsujin": { "start": 230599, "end": 231497, "type": "Code" },
+                "tile_box_038849": { "start": 231497, "end": 231513, "type": "tile_box" },
+                "tile_box_038859": { "start": 231513, "end": 231529, "type": "tile_box" },
+                "box_038869": { "start": 231529, "end": 231537, "type": "box" },
+                "anim_table_038871": { "start": 231537, "end": 231545, "type": "&anim_def$C3" },
+                "anim_table_038879": { "start": 231545, "end": 231553, "type": "&anim_def$C3" },
+                "anim_table_038881": { "start": 231553, "end": 231561, "type": "&anim_def$C3" },
+                "box_038889": { "start": 231561, "end": 231569, "type": "box" },
+                "box_038891": { "start": 231569, "end": 231577, "type": "box" },
+                "words_038899": { "start": 231577, "end": 231593, "type": "Word" },
+                "box_0388A9": { "start": 231593, "end": 231625, "type": "box" },
+                "words_0388C9": { "start": 231625, "end": 231641, "type": "Word" }
+            }
+        },
+        "mimic_chest": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_0388D9": { "start": 231641, "end": 231736, "type": "frame_def" },
+                "anim_def_038938": { "start": 231736, "end": 231741, "type": "anim_def" },
+                "anim_def_03893D": { "start": 231741, "end": 231750, "type": "anim_def" },
+                "anim_def_038946": { "start": 231750, "end": 231755, "type": "anim_def" },
+                "anim_def_03894B": { "start": 231755, "end": 231764, "type": "anim_def" },
+                "anim_def_038954": { "start": 231764, "end": 231769, "type": "anim_def" },
+                "SpawnMimicChest": { "start": 231769, "end": 232595, "type": "Code" },
+                "box_038C93": { "start": 232595, "end": 232603, "type": "box" },
+                "box_038C9B": { "start": 232603, "end": 232611, "type": "box" },
+                "tile_box_038CA3": { "start": 232611, "end": 232627, "type": "tile_box" },
+                "box_038CB3": { "start": 232627, "end": 232635, "type": "box" },
+                "words_038CBB": { "start": 232635, "end": 232691, "type": "Word" }
+            }
+        },
+        "round_spinner": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_03B0C6": { "start": 241862, "end": 241946, "type": "frame_def" },
+                "anim_def_03B11A": { "start": 241946, "end": 241963, "type": "anim_def" },
+                "anim_def_03B12B": { "start": 241963, "end": 241980, "type": "anim_def" },
+                "SpawnRoundSpinner": { "start": 241980, "end": 242644, "type": "Code" },
+                "tile_box_03B3D4": { "start": 242644, "end": 242660, "type": "tile_box" },
+                "box_03B3E4": { "start": 242660, "end": 242676, "type": "box" },
+                "box_03B3F4": { "start": 242676, "end": 242684, "type": "box" },
+                "box_03B3FC": { "start": 242684, "end": 242692, "type": "box" }
+            }
+        },
+        "event_1e": {
+            "scene": "ruins_1",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_1449C5": { "start": 1329605, "end": 1329647, "type": "frame_def" },
+                "anim_def_1449EF": { "start": 1329647, "end": 1329656, "type": "anim_def" },
+                "anim_def_1449F8": { "start": 1329656, "end": 1329661, "type": "anim_def" },
+                "Event1E": { "start": 1329661, "end": 1330151, "type": "Code" },
+                "words_144BE7": { "start": 1330151, "end": 1330167, "type": "Word" },
+                "words_144BF7": { "start": 1330167, "end": 1330183, "type": "Word" }
+            }
+        },
+        "laser_turret": {
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_1482A1": { "start": 1344161, "end": 1344203, "type": "frame_def" },
+                "anim_def_1482CB": { "start": 1344203, "end": 1344213, "type": "anim_def" },
+                "SpawnLaserTurretB": { "start": 1344213, "end": 1345159, "type": "Code" },
+                "tile_box_148687": { "start": 1345159, "end": 1345175, "type": "tile_box" },
+                "tile_box_148697": { "start": 1345175, "end": 1345191, "type": "tile_box" },
+                "box_1486A7": { "start": 1345191, "end": 1345199, "type": "box" },
+                "anim_table_1486AF": { "start": 1345199, "end": 1345203, "type": "&anim_def$D4" },
+                "pointer_table_1486B3": { "start": 1345203, "end": 1345215, "type": "@anim_def" },
+                "words_1486BF": { "start": 1345215, "end": 1345231, "type": "Word" },
+                "words_1486CF": { "start": 1345231, "end": 1345247, "type": "Word" },
+                "box_1486DF": { "start": 1345247, "end": 1345279, "type": "box" },
+                "words_1486FF": { "start": 1345279, "end": 1345295, "type": "Word" }
+            }
+        },
+        "boss_abell_ruins": {
+            "scene": "ruins_boss",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "tile_frames_148AE5": { "start": 1346277, "end": 1346382, "type": "tile_frames" },
+                "tile_frames_148B4E": { "start": 1346382, "end": 1346409, "type": "tile_frames" },
+                "tile_pieces_148B69": { "start": 1346409, "end": 1346739, "type": "tile_pieces" },
+                "SpawnBossAbellRuins": { "start": 1346739, "end": 1347331, "type": "Code" },
+                "bytes_148F03": { "start": 1347331, "end": 1347333, "type": "Byte" },
+                "BossAbellRuinsSetPlayer0E": { "start": 1347333, "end": 1347984, "type": "Code" },
+                "words_149190": { "start": 1347984, "end": 1347998, "type": "Word" },
+                "BossAbellRuinsSpawnStep5": { "start": 1347998, "end": 1348818, "type": "Code" },
+                "words_1494D2": { "start": 1348818, "end": 1348830, "type": "Word" },
+                "code_1494DE": { "start": 1348830, "end": 1348891, "type": "Code" },
+                "tile_frames_table_14951B": { "start": 1348891, "end": 1348897, "type": "&tile_frames$D4" },
+                "box_149521": { "start": 1348897, "end": 1348905, "type": "box" },
+                "box_149529": { "start": 1348905, "end": 1348913, "type": "box" },
+                "tile_box_149531": { "start": 1348913, "end": 1348929, "type": "tile_box" },
+                "tile_box_149541": { "start": 1348929, "end": 1348945, "type": "tile_box" },
+                "box_149551": { "start": 1348945, "end": 1348953, "type": "box" },
+                "box_149559": { "start": 1348953, "end": 1348969, "type": "box" }
+            }
+        }
+    },
+    "fields": {
+        "harpy": {
+            "scene": "field_5",
+            "index": 3840,
+            "parts": {
+                "frame_def_037F30": { "start": 229168, "end": 229298, "type": "frame_def" },
+                "anim_def_037FB2": { "start": 229298, "end": 229319, "type": "anim_def" },
+                "SpawnHarpy": { "start": 229319, "end": 229375, "type": "Code" },
+                "binary_037FFF": { "start": 229375, "end": 229376, "type": "Binary" }
+            }
+        },
+        "harpy_038000": {
+            "scene": "field_5",
+            "index": 3840,
+            "parts": {
+                "jsl_target_038000": { "start": 229376, "end": 229379, "type": "@Code" },
+                "code_038003": { "start": 229379, "end": 229977, "type": "Code" },
+                "box_038259": { "start": 229977, "end": 229985, "type": "box" },
+                "box_038261": { "start": 229985, "end": 229993, "type": "box" },
+                "box_038269": { "start": 229993, "end": 230001, "type": "box" },
+                "tile_box_038271": { "start": 230001, "end": 230017, "type": "tile_box" }
+            }
+        },
+        "sand_worm": {
+            "scene": "desert",
+            "movable": true,
+            "index": 3840,
+            "parts": {
+                "frame_def_14701F": { "start": 1339423, "end": 1339799, "type": "frame_def" },
+                "anim_def_147197": { "start": 1339799, "end": 1339940, "type": "anim_def" },
+                "anim_def_147224": { "start": 1339940, "end": 1339957, "type": "anim_def" },
+                "anim_def_147235": { "start": 1339957, "end": 1339974, "type": "anim_def" },
+                "SpawnSandWorm": { "start": 1339974, "end": 1340186, "type": "Code" },
+                "box_14731A": { "start": 1340186, "end": 1340202, "type": "box" },
+                "words_14732A": { "start": 1340202, "end": 1340234, "type": "Word" },
+                "SandWormSpawnPart": { "start": 1340234, "end": 1340982, "type": "Code" },
+                "tile_box_147636": { "start": 1340982, "end": 1340998, "type": "tile_box" },
+                "box_147646": { "start": 1340998, "end": 1341006, "type": "box" },
+                "box_14764E": { "start": 1341006, "end": 1341038, "type": "box" },
+                "anim_table_14766E": { "start": 1341038, "end": 1341046, "type": "&anim_def$D4" },
+                "box_147676": { "start": 1341046, "end": 1341054, "type": "box" },
+                "box_14767E": { "start": 1341054, "end": 1341062, "type": "box" },
+                "frame_def_147686": { "start": 1341062, "end": 1341088, "type": "frame_def" }
+            }
+        },
+        "tornado": {
+            "scene": "desert",
+            "index": 3840,
+            "parts": {
+                "frame_def_147EE0": { "start": 1343200, "end": 1343284, "type": "frame_def" },
+                "anim_def_147F34": { "start": 1343284, "end": 1343301, "type": "anim_def" },
+                "SpawnTornado": { "start": 1343301, "end": 1343473, "type": "Code" }
+            }
+        },
+        "tornado_b": {
+            "scene": "desert",
+            "index": 3840,
+            "parts": {
+                "code_147FF1": { "start": 1343473, "end": 1343487, "type": "Code" },
+                "binary_147FF0": { "start": 1343487, "end": 1343488, "type": "Binary" }
+            }
+        },
+        "tornado_b_148000": {
+            "scene": "desert",
+            "index": 3840,
+            "parts": {
+                "jsl_target_148000": { "start": 1343488, "end": 1343491, "type": "@Code" },
+                "code_148003": { "start": 1343491, "end": 1343608, "type": "Code" },
+                "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
+                "speeds_148080": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
+                "code_148088": { "start": 1343624, "end": 1343784, "type": "Code" },
+                "speeds_148128": { "start": 1343784, "end": 1343816, "type": "&speed_table$D4" },
+                "TornadoObjectChild": { "start": 1343816, "end": 1344161, "type": "Code" }
+            }
+        }
+    },
+    "texts": {
+        "dialogue_a": {
+            "parts": {
+                "text_1706A0": { "start": 1509024, "end": 1540060, "type": "Text" }
+            }
+        },
+        "dialogue_b": {
+            "parts": {
+                "text_177FDC": { "start": 1540060, "end": 1540096, "type": "Text" }
+            }
+        },
+        "dialogue_b_178000": {
+            "parts": {
+                "text_178000": { "start": 1540096, "end": 1559577, "type": "Text" }
+            }
+        },
+        "room_and_event_texts": {
+            "parts": {
+                "text_17CC19": { "start": 1559577, "end": 1563427, "type": "Text" }
+            }
+        },
+        "item_texts": {
+            "parts": {
+                "unused_text_17DB23": { "start": 1563427, "end": 1568092, "type": "Text" }
+            }
+        },
+        "menu_texts_a": {
+            "parts": {
+                "about_spike_boots": { "start": 1568092, "end": 1568691, "type": "Text" },
+                "unused_text_17EFB3": { "start": 1568691, "end": 1568707, "type": "Text!" }
+            }
+        },
+        "names": {
+            "parts": {
+                "name_remeer": { "start": 1568707, "end": 1569239, "type": "Text!" }
+            }
+        },
+        "menu_texts_b": {
+            "parts": {
+                "word_status": { "start": 1569239, "end": 1570101, "type": "Text!" }
+            }
+        }
+    }
+}

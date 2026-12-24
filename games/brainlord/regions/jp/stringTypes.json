@@ -1,0 +1,96 @@
+{
+  "Text": {
+    "delimiter": "`",
+    "dictionaryOrder": "leftToRight",
+    "layers": [
+      {
+        "map": [
+          "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "H", "P", "M", null, "G", "L",
+          ")", "ろ", "、", "わ", "ォ", "っ", "ー", ".", "►", "/", "゜", "゛", "▲", "V", "E", " ",
+          "ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ", "コ", "サ", "シ", "ス", "セ", "ソ", "タ",
+          "チ", "ツ", "テ", "ト", "ナ", "ニ", "ヌ", "ネ", "ノ", "ハ", "ヒ", "フ", "ヘ", "ホ", "マ", "ミ",
+          "ム", "メ", "モ", "ヤ", "ユ", "ヨ", "ラ", "リ", "ル", "レ", "ロ", "ワ", "を", "ン", "ァ", "ィ",
+          "ゃ", "ェ", "ん", "ッ", "ャ", "ュ", "ョ", "あ", "い", "う", "え", "お", "か", "き", "く", "け",
+          "こ", "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と", "な", "に", "ぬ", "ね", "の",
+          "は", "ひ", "ふ", "へ", "ほ", "ま", "み", "む", "め", "も", "や", "ゆ", "よ", "ら", "り", "る",
+          "れ", "。", null, "ヲ", "?", "!", "ゅ", "ょ", null, null, null, null, null, null, null, null,
+          null, null, null, null, null, null, null, "ガ", "ギ", "グ", "ゲ", "ゴ", "ザ", "ジ", "ズ", "ゼ",
+          "ゾ", "ダ", "ヂ", "ヅ", "デ", "ド", "バ", "ビ", "ブ", "ベ", "ボ", "パ", "ピ", "プ", "ペ", "ポ",
+          "が", "ぎ", "ぐ", "げ", "ご", "ざ", "じ", "ず", "ぜ", "ぞ", "だ", "ぢ", "づ", "で", "ど", "ば",
+          "び", "ぶ", "べ", "ぼ", "ぱ", "ぴ", "ぷ", "ぺ", "ぽ"
+        ]
+      }
+    ],
+    "commands": {
+      "HL":  { "id": 130, "types": [] },
+      "NAM": { "id": 136, "types": [] },
+      "TX4": { "id": 137, "types": [] },
+      "TX1": { "id": 139, "types": [] },
+      "TX2": { "id": 140, "types": [] },
+      "TX3": { "id": 141, "types": [] },
+      "MIR": { "id": 242, "types": [] },
+      "BTN": { "id": 243, "types": [] },
+      "FN":  { "id": 246, "types": [ "Byte" ], "subTypes": {
+        "78":  [ "Byte", "Word", "Byte", "Word" ],
+        "88":  [ "Byte", "Word", "Address" ],
+        "98":  [ "Byte", "Word", "Address" ],
+        "99":  [ "Byte", "Word", "Byte", "Word" ],
+        "106": [ "Byte", "Address" ],
+        "111": [ "Byte", "Address" ]
+      }, "subNames": {
+        "1": "Pause", "2": "EndText", "3": "CloseBox", "4": "Nothing", "5": "TypingSoundStop", "6": "TypingSoundStart",
+        "8": "InnArcs", "9": "InnToronto", "10": "Sound3A", "15": "Save", "16": "SaveReturnArcs", "17": "LeaveRoom",
+        "19": "NameFairy", "21": "ShopWeapons1", "22": "ShopWeapons2", "23": "ShopWeapons3", "24": "ShopWeapons4", "25": "ShopWeapons5",
+        "26": "ShopArmor1", "27": "ShopArmor2", "28": "ShopArmor3", "29": "ShopArmor4", "30": "ShopArmor5", "31": "ShopItems1",
+        "32": "ShopItems2", "33": "ShopItems3", "34": "ShopItems4", "35": "ShopItems5", "36": "ShopMagic1", "37": "ShopMagic2",
+        "38": "ShopMagic3", "39": "ShopMagic4", "40": "ShopMagic5", "41": "ShopJades1", "42": "ShopJades2", "43": "ShopJades3",
+        "44": "ShopJades4", "45": "ShopJades5", "46": "ArenaFight", "47": "ArenaMatch", "48": "ArenaFightResult", "49": "ArenaBetResult",
+        "50": "GiveStop", "51": "TakeDragonScale", "52": "TakeSilverPlaque", "53": "GiveSapphire", "54": "TakeSapphire", "55": "GiveXRayGlasses",
+        "56": "Poison", "57": "GiveIce", "58": "GivePhaser", "59": "RestoreHp", "60": "GiveLifeJade", "63": "TakeKey3F",
+        "64": "Music", "65": "BoxPlaceNormal", "66": "GoldWindowOpen", "67": "GoldWindowClose", "68": "BoxPlaceLower", "69": "WithoutBox",
+        "70": "ReturnPointSet", "78": "WarpGate", "79": "PersonVanish", "80": "PersonWalkUp", "81": "PersonWalkRight", "82": "PersonWalkDown",
+        "83": "PersonWalkLeft", "84": "PersonFaceUp", "85": "PersonFaceRight", "86": "PersonFaceDown", "87": "PersonFaceLeft", "88": "PersonListRun",
+        "89": "PersonListNew", "90": "PlayerWalkUp", "91": "PlayerWalkRight", "92": "PlayerWalkDown", "93": "PlayerWalkLeft", "94": "PlayerFaceUp",
+        "95": "PlayerFaceRight", "96": "PlayerFaceDown", "97": "PlayerFaceLeft", "98": "PlayerListRun", "99": "PlayerMoveBy", "100": "CameraLock",
+        "101": "CameraUnlock", "102": "PlayerListNew", "103": "PlayerWait16", "104": "PlayerCameraLock", "105": "PlayerCameraUnlock", "106": "SceneChange",
+        "107": "PersonLookUp", "108": "PersonLookRight", "109": "PersonLookDown", "110": "PersonLookLeft", "111": "SpawnPerson", "112": "PlayerVanish",
+        "113": "PlayerWait64", "114": "PlayerRunUp", "115": "PlayerRunRight", "116": "PlayerRunDown", "117": "PlayerRunLeft", "118": "PersonRunUp",
+        "119": "PersonRunRight", "120": "PersonRunDown", "121": "PersonRunLeft"
+      } },
+      "END": { "id": 247, "types": [], "halt": true },
+      "N":   { "id": 249, "types": [] },
+      "WAI": { "id": 250, "types": [] },
+      "IFN": { "id": 251, "types": [ "Word", "Address" ] },
+      "IF":  { "id": 252, "types": [ "Word", "Address" ] },
+      "CLR": { "id": 253, "types": [ "Word" ] },
+      "SET": { "id": 254, "types": [ "Word" ] },
+      "JMP": { "id": 255, "types": [ "Address" ] }
+    },
+    "dictionaries": {
+      "macros": {
+        "base": 201,
+        "entries": [
+          "  ", "は ", "つけた", "って", "った", "てい", "いる", "に ",
+          "が ", "の ", "ない", "[HL]バーニス", "[HL]カシアン", "を ", "そう", "で ",
+          "して", "から", "です", "[HL]こおりの", "[HL]の", "[HL]ドラゴン", "[HL]フェリス", "カギ",
+          "この", "[HL]レイン[HL]", "...", "[HL]ひかりの", "じゃ", "[HL]ドルーガ", "ある", "よう",
+          "かい", "んだ", "も ", " [HL]"
+        ]
+      },
+      "kanji": {
+        "command": 245,
+        "commandName": "GFX",
+        "entries": [
+          "北", "南", "町", "城", "東", "西", "神", "悪", "長", "妖", "精", "魔", "法", "女", "王", "国",
+          "飛", "空", "泉", "大", "古", "地", "下", "都", "火", "旅", "人", "水", "村", "子", "供", "話",
+          "屋", "年", "科", "学", "兵", "器", "者", "日", "間", "武", "山", "海", "道", "前", "文", "明",
+          "塔", "時", "代", "攻", "撃", "力", "御", "戦", "士", "様", "支", "配", "気", "私", "防", "具",
+          "自", "分", "目", "見", "物", "酒", "行", "手", "入", "争", "方", "向", "洞", "窟", "語", "中",
+          "生", "一", "仲", "死", "来", "闘", "隊", "男", "立", "強", "思", "部", "口", "名", "何", "足",
+          "世", "界", "番", "使", "―", "邪", "底", "研", "究", "室", "場", "動", "体", "剣", "金", "上",
+          "宿", "ぁ", "宝", "石", "所", "家", "技", "今"
+        ]
+      }
+    }
+  }
+}

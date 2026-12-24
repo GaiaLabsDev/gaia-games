@@ -1,0 +1,10 @@
+{
+  "name": "@gaialabs/rs1-baserom",
+  "version": "0.2.0",
+  "description": "Map of Romancing Sa-Ga for GaiaLabs, as data. Contains no ROM.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/GaiaLabsDev/gaia-games.git", "directory": "games/rs1" },
+  "publishConfig": { "access": "public" },
+  "keywords": ["rom-hacking", "snes", "romancing-saga"]
+}
