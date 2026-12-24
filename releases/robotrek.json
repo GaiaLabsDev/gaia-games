@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "game": "robotrek",
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "folder": "2f8aa30f2162baffcc70ba470789e8c431d30e76",
+  "core": {
+    "version": "1.0.17",
+    "build": "77299d8d186cd624ddeff26ce15d9d2db2750dcb"
+  },
+  "regions": {
+    "us": {
+      "rom": "e315830e71cc6da91234813f70835d26802c0ea1",
+      "result": "pass"
+    },
+    "jp": {
+      "rom": "af9bcfaa13d2cdbed7d946fcb68e7028210a2489",
+      "result": "unfinished"
+    }
+  }
+}
