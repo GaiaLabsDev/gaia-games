@@ -11,7 +11,6 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
-const allowCode = process.argv.includes('--allow-code');
 const [command, id, regionName] = args;
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
@@ -28,7 +27,7 @@ if (!core.loadGameFolder) {
 const sha1 = data => createHash('sha1').update(data).digest('hex');
 
 async function open(game, region) {
-    const loaded = await core.loadGameFolder(join(root, 'games', game), region, { allowCode });
+    const loaded = await core.loadGameFolder(join(root, 'games', game), region, { allowCode: true });   // the user's own checkout, like this script
     return { ...loaded, ...core.gameWorkspace(loaded.folder, region) };
 }
 

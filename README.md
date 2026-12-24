@@ -28,11 +28,11 @@ games/<id>/
 
 All addresses are ROM file offsets in decimal. Files that would be empty are left out. [schema/v1](schema/v1) describes every file.
 
-**Regions.** A region with `"extends": "eu"` starts from the `config`, `structs`, `stringTypes`, `fileTypes`, `groups`, `mnemonics` and `copdef` of that region, and its own files replace single entries. `"own": ["copdef"]` names files that it does not take over. Everything that depends on the addresses of one ROM is never taken over: `blocks`, `files`, `names`, `labels`, `overrides`, `rewrites`, `types`, `transforms`, notes and patches, and in `config` the vectors, `entryPoints` and `allowCrossBank`.
+**Regions.** A region with `"extends": "eu"` starts from the `config`, `structs`, `stringTypes`, `fileTypes`, `groups`, `mnemonics` and `copdef` of that region, and its own files replace single entries. Block and part notes are shared the same way, because they go by name; names made from an address, such as `code_0080DF`, are left out. `"own": ["copdef"]` names files that it does not take over. Everything that depends on the addresses of one ROM is never taken over: `blocks`, `files`, `names`, `labels`, `overrides`, `rewrites`, `types`, `transforms`, comments and patches, and in `config` the vectors, `entryPoints` and `allowCrossBank`.
 
 **Renames.** `aliases.json` maps old names to new ones per version, so that mods written for an older map can be updated. Renames since the last version are under `unreleased`.
 
-**Code.** A folder with code is only loaded with `--allow-code`, because loading it runs the code.
+**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
 
 ## Work on a game
 
@@ -85,7 +85,9 @@ local/terranigma/
 
 Only our own descriptions of the ROM. Never: ROMs, saves, extracted or rebuilt files, string tables, screenshots, converted audio, archives, copied guides or wiki pages, `.env.local`. `npm run check` enforces this by file name and content, before each commit (step 3) and on GitHub.
 
-It cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
+Docs and notes may name extracted files, such as `system/boot.asm`. Say that the reader has to extract them: they exist only in `local/`.
+
+The check cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
 
 ## License
 

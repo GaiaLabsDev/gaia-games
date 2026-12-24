@@ -116,6 +116,7 @@ function gameProblems(game, read, paths) {
     for (const path of paths) {
         const region = path.match(new RegExp(`^${game}/(?:regions|notes|patches)/([^/]+)/`))?.[1];
         if (region && !regions.includes(region)) problems.push(`${path}: '${region}' is not a region of game.json`);
+        if (path.startsWith(`${game}/types/`) && /\b(?:from|import)\s*\(?\s*['"](?!\.\.?\/)|\brequire\s*\(/.test(read(path))) problems.push(`${path}: may import only files of types/, because the package has no dependencies and also runs in a browser`);
         if (path.startsWith(`${game}/types/`) && !manifest.code) problems.push(`${path}: code is only allowed when game.json declares it`);
     }
     if ([...paths].some(p => p.startsWith(`${game}/patches/`)) && !paths.has(`${game}/patches/LICENSE`)) bad('patches', 'needs its own LICENSE (MIT-0)');
