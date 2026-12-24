@@ -49,14 +49,14 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 Needs Node 22.18 or later.
 
-1. `npm install`
-2. Link the tools. Game folders need `@gaialabs/core` 1.0.16 or later; until it is on npm, clone and build [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository and link them (Windows; elsewhere use `ln -s`). Repeat this after each `npm install`, which removes the links.
+1. `npm install`. This also installs [gaia-core](https://github.com/Azarem/gaia-core), so `extract`, `test`, `rebuild` and `compare` work.
+2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-core](https://github.com/Azarem/gaia-core) and [gaia-analysis](https://github.com/Azarem/gaia-analysis) next to this repository, run `npm install` and `npm run build` in both, and link them here:
 
    ```powershell
-   New-Item -ItemType Directory -Force node_modules\@gaialabs
-   New-Item -ItemType Junction -Path node_modules\@gaialabs\core -Target ..\gaia-core
-   New-Item -ItemType Junction -Path node_modules\@gaialabs\analysis -Target ..\gaia-analysis
+   npm install --no-save --no-package-lock ../gaia-core ../gaia-analysis
    ```
+
+   To test with your own gaia-core, link it. A release always needs the one from npm.
 
 3. Turn on the check before each commit: `git config core.hooksPath .githooks`
 4. Create `.env.local` with the paths of your ROMs (without a copier header):

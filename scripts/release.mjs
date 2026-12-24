@@ -49,7 +49,7 @@ export function nextVersion(version, step) {
 
 /** The versions on npm, or [] for a package that npm does not know */
 function npmVersions(name) {
-    const run = npm(['view', name, 'versions', '--json']);
+    const run = npm(['view', name, 'versions', '--json', '--prefer-online']);
     if (run.status === 0) { const versions = JSON.parse(run.stdout); return Array.isArray(versions) ? versions : [versions]; }
     if (/E404/.test(run.stdout + run.stderr)) return [];
     throw new Error(`npm view ${name} failed: ${run.stderr.trim()}`);
@@ -59,7 +59,7 @@ function npmVersions(name) {
 function installCore(version, into) {
     if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`'${version}' is not a version`);
     writeFileSync(join(into, 'package.json'), '{"private":true}');
-    const run = npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', `${CORE}@${version}`], { cwd: into });
+    const run = npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-online', `${CORE}@${version}`], { cwd: into });
     if (run.status !== 0) throw new Error(`${CORE} ${version} cannot be installed from npm`);
     return join(into, 'node_modules', CORE, 'dist');
 }
