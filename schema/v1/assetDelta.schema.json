@@ -3,11 +3,36 @@
   "$id": "gaia-games:v1/assetDelta",
   "title": "*.delta.json in patches/",
   "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
-  "description": "A file of a patch that is not assembly: copies from files the user extracted from their own ROM, plus the new bytes. Without sources it is entirely new.",
+  "description": "An edited graphic, palette, map or sprite map of a patch: copies from files the user extracted from their own ROM, plus the new bytes. With `sprite`, the bytes are a sprite map and the file is its assembly. Without sources it is entirely new.",
   "type": "object",
   "properties": {
     "format": {
       "const": 1
+    },
+    "sprite": {
+      "const": true
+    },
+    "bank": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{2}$"
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^;[^\\n]*$"
+      }
+    },
+    "names": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^\\d+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Za-z_]\\w*$"
+      }
     },
     "size": {
       "type": "integer",

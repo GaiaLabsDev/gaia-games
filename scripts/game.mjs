@@ -18,6 +18,7 @@ import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const [command, id, regionName] = args;
+const resultsFile = process.argv.find(a => a.startsWith('--results='))?.slice('--results='.length);   // for release.mjs
 const fromCommit = process.argv.find(a => a.startsWith('--from='))?.slice('--from='.length);
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
@@ -92,8 +93,9 @@ function pack(game) {
     const edited = join(game.localDir, 'patches', game.region);
     if (!existsSync(edited)) throw new Error(`there is no folder ${edited} with files to pack`);
     core.assertExtractComplete(game.extractedDir, `npm run extract ${game.manifest.id} ${game.region}`);
-    for (const { file, size, added } of core.packPatchAssets(edited, game.extractedDir, join(game.folder, 'patches', game.region))) {
-        console.log(`patches/${game.region}/${file}: ${added} new bytes of ${size}`);
+    for (const { file, size, added, comments } of core.packPatchAssets(edited, game.extractedDir, join(game.folder, 'patches', game.region))) {
+        console.log(`patches/${game.region}/${file}: ${added === undefined ? 'as text' : `${added} new bytes of ${size}`}`);
+        if (comments) console.log(`  its ${comments} comment(s) between the sprite data are not kept: put them at the top of the file`);
     }
 }
 
@@ -187,6 +189,7 @@ async function testAll() {
     }
     console.log('');
     for (const [game, region, state, detail] of results) console.log(`${state.padEnd(11)} ${game} ${region}  ${detail}`);
+    if (resultsFile) writeFileSync(resultsFile, JSON.stringify(results.map(([game, region, state]) => ({ game, region, state }))));
     return results.some(r => r[2] === 'PASS' || r[2] === 'UNFINISHED') && !results.some(r => r[2] === 'FAIL');
 }
 

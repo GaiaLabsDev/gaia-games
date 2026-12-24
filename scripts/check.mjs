@@ -19,7 +19,7 @@ const REGION = '[a-z0-9][a-z0-9-]*';
 /** Every path that may be in the repository */
 const allowed = [
     /^(README|AGENTS|CLAUDE)\.md$/, /^LICENSE$/, /^\.(gitignore|gitattributes|ignore)$/, /^package(-lock)?\.json$/,
-    /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
+    /^schema\/v\d+\/[\w-]+\.schema\.json$/, /^releases\/[a-z0-9-]+\.json$/, /^scripts\/[\w-]+\.mjs$/, /^test\/[\w.-]+\.test\.mjs$/,
     /^\.github\/workflows\/[\w-]+\.yml$/, /^\.githooks\/[\w-]+$/,
     new RegExp(`^${GAME}/(game\\.json|package\\.json|LICENSE|(README|NOTICE|AGENTS|CHANGELOG)\\.md)$`),
     new RegExp(`^${GAME}/regions/${REGION}/([A-Za-z]+|names/bank[0-9A-F]{2})\\.json$`),

@@ -37,11 +37,11 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 **Renames.** `aliases.json` maps old names to new ones per version, so that mods written for an older map can be updated. Renames since the last version are under `unreleased`.
 
-**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps, sprites and any other file of a patch. [How it works](https://github.com/Azarem/gaia-core/blob/main/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
+**Graphics in patches.** An edited font is mostly the font of the game, so it is never stored as it is. The repository holds a delta, `gfx_fonts.bin.delta.json`: which ranges to copy from the files you extracted from your own ROM, and the bytes that are new. A brand-new graphic has no source, and its delta holds all of it. This works for graphics, palettes, maps and any other binary file. Assembly that holds only sprite data is compared as binary too, so renamed labels or new notes in the map never break it. Other assembly is stored as text. [How it works](https://github.com/Azarem/gaia-core/blob/main/docs/rom-mapping/17-game-folders.md#graphics-in-patches).
 
 1. `npm run rebuild <game> <region>` puts the finished files into `local/<game>/unpacked/<region>/`.
 2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
-3. `npm run pack <game> <region>` writes the deltas. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
+3. `npm run pack <game> <region>` writes the deltas, and copies assembly with code as it is. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
 
 **Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
 
@@ -78,6 +78,8 @@ Needs Node 22.18 or later.
 | `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks from a JSON spec; same options |
+| `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
+| `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders |
 
 `names`, `merge`, `blocks` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
@@ -88,7 +90,7 @@ The asm is not in this repository, so a pull request shows changes to the map, n
 
 1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless `game.json` calls the region unfinished.
 2. Change the map with `names`, `merge` or `blocks`, or build another gaia-core.
-3. `npm run compare iog us` does all of that again and lists the changed, renamed, new and removed files, how many labels are new, gone or moved, whether the built ROM changed, and the test result. All lines are in `local/iog/truth/us.diff`.
+3. `npm run compare iog us` does all of that again (it reads the ROM twice: once for the asm you see, once in memory for the exact asm that the byte-exact test needs) and lists the changed, renamed, new and removed files, how many labels are new, gone or moved, whether the built ROM changed, and the test result. All lines are in `local/iog/truth/us.diff`.
 4. `npm run accept iog us` makes it the new truth. It refuses if something changed since you compared.
 
 Changed the map before accepting anything? `npm run accept iog us -- --from=origin/dev` builds the truth from the map at that commit, with the gaia-core you have now. For a change to gaia-core, accept with the old build first.
@@ -111,6 +113,19 @@ local/terranigma/
 - Search tools that follow `.ignore` (ripgrep and most AI agents) still find it.
 - **Git does not back it up, and `git clean -fdx` deletes it.** To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`.
 - When a finding is certain, move it into the map with `names`, `merge` or `blocks`, in your own words and with its source.
+
+## Release a game
+
+Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
+
+1. Commit your work on `dev`. If you like, describe it under `## Unreleased` in `games/<game>/CHANGELOG.md`; otherwise the commits are listed.
+2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a finished region does not pass, nothing changes.
+3. Push `dev` and open a pull request to `main`. The "Publish" check lists what will be published.
+4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag follows within a day.
+
+The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. Regions marked `unfinished` may fail; the changelog says so. The report is a record and not proof, so only maintainers make releases.
+
+**Once per package** (maintainers): publish the first version by hand with `npm publish` in `games/<game>/`, then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish`. npm drops the connection if nothing is published within two days, so do it right before a release.
 
 ## What may be here
 
