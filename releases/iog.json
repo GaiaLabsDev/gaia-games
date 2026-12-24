@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "game": "iog",
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "folder": "de928ab9a78693625856c521d198ef06670425d5",
+  "core": {
+    "version": "1.0.17",
+    "build": "77299d8d186cd624ddeff26ce15d9d2db2750dcb"
+  },
+  "regions": {
+    "us": {
+      "rom": "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3",
+      "result": "pass"
+    },
+    "jp": {
+      "rom": "01bd54e220d5208433ecfdf0b9fa1a08b2260a89",
+      "result": "unfinished"
+    }
+  }
+}
