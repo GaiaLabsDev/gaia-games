@@ -8,6 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PAGE = 0x8000;
+const FUNDING = ['https://github.com/sponsors/GaiaLabsDev', 'https://www.patreon.com/GaiaLabs', 'https://ko-fi.com/gaialabs'];
 const VECTORS = {
     vectorFFE0: 0xe0, vectorFFE2: 0xe2, nativeCop: 0xe4, nativeBrk: 0xe6, nativeAbort: 0xe8, nativeNmi: 0xea, vectorFFEC: 0xec, nativeIrq: 0xee,
     vectorFFF0: 0xf0, vectorFFF2: 0xf2, emulationCop: 0xf4, vectorFFF6: 0xf6, emulationAbort: 0xf8, emulationNmi: 0xfa, emulationReset: 0xfc, emulationBrk: 0xfe,
@@ -57,9 +58,9 @@ export function newGame(root, id, region, rom) {
             name: `@gaialabs/${id}-baserom`, version: '0.1.0', description: `Map of ${title} for GaiaLabs, as data. Contains no ROM.`, license: 'SEE LICENSE IN NOTICE.md',
             files: ['game.json', 'regions', 'notes', 'patches', 'types', 'NOTICE.md'],
             repository: { type: 'git', url: 'git+https://github.com/GaiaLabsDev/gaia-games.git', directory: `games/${id}` },
-            publishConfig: { access: 'public' }, keywords: ['rom-hacking', 'snes'],
+            funding: FUNDING, publishConfig: { access: 'public' }, keywords: ['rom-hacking', 'snes'],
         }),
-        'README.md': `# ${title}\n\nMap of **${title}** for GaiaLabs: what every known address of the ROM holds. The mapping has just begun.\n\nYou need your own ROM, without a 512-byte copier header.\n\n| | \`${region}\` |\n|---|---|\n| Layout | ${config.memoryMode}ROM ${config.cpuMode}ROM, ${rom.length / 1024} KiB |\n| SHA-1 | \`${sha1}\` |\n`,
+        'README.md': `# ${title}\n\nMap of **${title}** for GaiaLabs: what every known address of the ROM holds. The mapping has just begun.\n\nYou need your own ROM, without a 512-byte copier header.\n\n| | \`${region}\` |\n|---|---|\n| Layout | ${config.memoryMode}ROM ${config.cpuMode}ROM, ${rom.length / 1024} KiB |\n| SHA-1 | \`${sha1}\` |\n\n## Support\n\nGaiaLabs is free. If you would like to help it along: [GitHub Sponsors](${FUNDING[0]}), [Patreon](${FUNDING[1]}) or [Ko-fi](${FUNDING[2]}).\n`,
         'NOTICE.md': `# Notices for ${title}\n\n## GaiaLabs' own work\n\nThe mapping in this folder (addresses, types, names, notes, documentation) is GaiaLabs' own work, under the MIT License in [LICENSE](LICENSE).\n\nThese licenses cover only GaiaLabs' own work.\n\n## The game\n\n${title}, with its code, text, graphics, music, names and trademarks, belongs to its rights holders. No license to them is given here. Short names from the game, such as place names, appear only to identify what an address holds.\n\nThis folder contains no ROM and nothing extracted from one. You need your own copy of the game. GaiaLabs is not affiliated with or endorsed by the rights holders.\n\n## Third-party notices\n\nNone. No third-party work is included.\n`,
         [`regions/${region}/config.json`]: json(config),
         [`regions/${region}/blocks.json`]: binaryBlocks(rom.length, header),

@@ -144,6 +144,10 @@ Docs and notes may name extracted files, such as `system/boot.asm`. Say that the
 
 The check cannot recognize everything, such as a paragraph copied from a guide. That stays your responsibility.
 
+## Support
+
+GaiaLabs is free. If you would like to help it along: [GitHub Sponsors](https://github.com/sponsors/GaiaLabsDev), [Patreon](https://www.patreon.com/GaiaLabs) or [Ko-fi](https://ko-fi.com/gaialabs).
+
 ## License
 
 [MIT](LICENSE) for GaiaLabs' own work; patches are under MIT No Attribution. Game content belongs to its rights holders and is not covered. Each game has a `NOTICE.md` with the details.

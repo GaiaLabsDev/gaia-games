@@ -1,6 +1,6 @@
 # Romancing SaGa
 
-Map of **Romancing SaGa** (Super Famicom, Japan, Rev 1) for [GaiaLabs](https://github.com/sponsors/Azarem): what every known address of the ROM holds. Published on npm as `@gaialabs/rs1-baserom`.
+Map of **Romancing SaGa** (Super Famicom, Japan, Rev 1) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/rs1-baserom`.
 
 You need your own ROM, without a 512-byte copier header.
 
@@ -22,3 +22,7 @@ The map started from [ViewtifulSlayer/rs1-baserom](https://github.com/ViewtifulS
 The pages name extracted files (`extracted/…`). They exist only on your computer, in `local/rs1/extracted/jp/`, after `npm run extract rs1 jp`. Plans, scripts and results that some pages name (`plans/`, `scripts/`, `artifacts/`) are from the original mapping work and not part of this repository.
 
 How to extract, test and work on the map: [README of this repository](../../README.md).
+
+## Support
+
+GaiaLabs is free. If you would like to help it along: [GitHub Sponsors](https://github.com/sponsors/GaiaLabsDev), [Patreon](https://www.patreon.com/GaiaLabs) or [Ko-fi](https://ko-fi.com/gaialabs).
