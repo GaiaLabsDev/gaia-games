@@ -123,11 +123,11 @@ snail-pie dinner dream, and the post-kidnapping Kara/Lilly departure sequence.
 | `$049862` | `$049DAB` | 1,354 | `sc06_lola` | Will's grandmother — welcome/singing scene, synchronized panic run, gives melody item `#09` + teaches Lola's Melody (sets `#35`); triggers dinner transition (`#3E`) |
 | `$049DAC` | `$04A1D6` | 1,067 | `sc06_kara` | Princess Kara — enters with Hamlet, long intro conversation, inspects house; reacts to soldier invasion, reveals identity as Edward's daughter; sets `#1B` when taken away |
 | `$04A1D7` | `$04A35F` | 393 | `sc06_hamlet` | Kara's pig — room-wrecking intro, nudges Will via position trigger into Kara cutscene (sets `#01`), panics during soldier invasion; says "oink oink" |
-| `$04A360` | `$04A42E` | 207 | `sc06_main_soldier` | Edward Castle soldier — enters when `#04` set, walks in, demands "Princess! I've been looking for you!"; sets `#07` |
+| `$04A360` | `$04A42E` | 207 | `sc06_main_soldier` | Edward Castle soldier — enters when `#04` set, walks in, demands the princess he has been looking for; sets `#07` |
 | `$04A42F` | `$04A460` | 50 | `sc06_actor_04A42F` | Secondary soldier — background patrol during invasion; no dialogue, gates on `#04`/`#08` |
 | `$04A461` | `$04A5AE` | 334 | `sc06_monologue` | Invisible scene controller — triggers snail-pie dinner dream and "next morning" narration; sets `#1C`/`#1D`, fires map transitions |
 | `$04A5AF` | `$04AAF8` | 1,354 | `sc06_kara_return` | Kara's return after kidnapping — Jackal-mark discovery, Lilly introduction, party assembly, yes/no departure to Itory (`#26`); spawns door blocker `e_sc06_actor_04AF48` |
-| `$04AAF9` | `$04AF47` | 1,103 | `sc06_lily` | Lilly of Itory — arrives post-kidnapping, explains the hidden village, argues with Kara, "ready to go?" yes/no departure handler |
+| `$04AAF9` | `$04AF47` | 1,103 | `sc06_lily` | Lilly of Itory — arrives post-kidnapping, explains the hidden village, argues with Kara, asks whether they are ready to go, yes/no departure handler |
 | `$04AF48` | `$04AFB1` | 106 | `e_sc06_actor_04AF48` | Door blocker code — spawned by `sc06_kara_return`; places solid tiles at exit, A-button hint until `#25` |
 
 **Subtotal:** 10 actors (9 actor-def + 1 Code), 7,481 bytes
@@ -145,7 +145,7 @@ news. The `sc02_entry` controller gates the cave exit during active scenes.
 | `$04B051` | `$04B061` | 17 | `e_sc02_actor_04B051` | Pushable statue object — spawned by Seth; used for Will's telekinesis demo during psychic-power scene |
 | `$04B062` | `$04B454` | 1,011 | `sc02_lance` | Lance — hosts card game, spawns `sc02_card`, orchestrates four-card trick; reacts to psychic demo; post-story dialogue branches |
 | `$04B455` | `$04B8B0` | 1,116 | `sc02_seth` | Seth — spawns pushable statue, coordinates psychic power explanation ("face statue, push L/R"), delivers sixth-sense lecture (sets `#0A`) |
-| `$04B8B1` | `$04BC64` | 948 | `sc02_erik` | Erik — bursts in with "Princess ran away!" news (sets `#16`/`#04`), drives opening cave cutscene with music change; reacts to psychic demo |
+| `$04B8B1` | `$04BC64` | 948 | `sc02_erik` | Erik — bursts in with news that the princess ran away (sets `#16`/`#04`), drives opening cave cutscene with music change; reacts to psychic demo |
 | `$04BE38` | `$04BF8F` | 344 | `sc02_entry` | Invisible cave entry controller — first-visit "second home" narration (`#15`); blocks south exit with Lance's line when `#04` set |
 
 **Subtotal:** 6 actors (4 actor-def + 1 card + 1 Code), 3,595 bytes
@@ -176,10 +176,10 @@ and Kara's rescue path opens.
 | `$04C61A` | `$04C7AD` | 404 | `ec0A_throne_guards` | Two actors: guard1 steps aside after `#0A`; **guard2 is the arrest controller** — triggers "Ma'am!" cutscene (sets `#0B`), spawns player-nudge thinkers, fades screen, `QueueMapChange` to prison (`#0B`), sets `#21` |
 | `$04C7AE` | `$04C7FB` | 78 | `ec0A_bed_maid` | Bedroom maid — gossips about a newly hired hunter |
 | `$04C7FC` | `$04C8AF` | 180 | `ec0A_stair_maid` | Stair maid — warns about Edward; after `#21` urges Will to smuggle Kara out |
-| `$04C8B0` | `$04C8E5` | 54 | `ec0A_shy_guard` | Shy guard — awkwardly confesses love ("I… I love… you…"); paired with caring maid |
+| `$04C8B0` | `$04C8E5` | 54 | `ec0A_shy_guard` | Shy guard — awkwardly confesses love (he says that he loves her); paired with caring maid |
 | `$04C8E6` | `$04C946` | 97 | `ec0A_caring_maid` | Caring maid — responds warmly to shy guard's confession; decorative character pair |
 | `$04C947` | `$04CB59` | 531 | `ec0A_kara_guard` | Princess-room door guard — triple-solid blocking, Kara blackmails him ("old nickname"); escort mode (`#19`); sleeps after `#21` |
-| `$04CB5A` | `$04D0D2` | 1,401 | `ec0A_kara` | **Kara** — first meeting ("Who is it?"), plea to be rescued (sets `#19`), post-escape escort via `EscortFollowPathTracker`; requires item `#0A` (roast) to leave; sets `#22`/`#0119` on castle exit |
+| `$04CB5A` | `$04D0D2` | 1,401 | `ec0A_kara` | **Kara** — first meeting (she asks who is there), plea to be rescued (sets `#19`), post-escape escort via `EscortFollowPathTracker`; requires item `#0A` (roast) to leave; sets `#22`/`#0119` on castle exit |
 | `$04D0D3` | `$04D19C` | 202 | `ec0A_barrel_roast` | Cellar barrel — gives yak roast item `#0A` needed for Kara's escape (sets `#46`); inventory-full fallback |
 | `$04D19D` | `$04D201` | 101 | `ec0A_prison_guard` | Underground prison entrance guard — blocks "innocent" visitors; despawns after `#21` |
 
@@ -199,7 +199,7 @@ set a flag byte and die, gating the cell actor's later phases.
 | `$04D202` | `$04DB11` | 2,320 | `ec0B_cell` | **Prison cell master controller** — opening monologue, timed bread drop from guard, evening flute vision (father's voice), Hamlet delivers prison key (item `#02`, sets `#23`), wall gem spawn; gates on `#02`/`#03`/`#04` (door/moss/ball examined). Largest actor in bank |
 | `$04DB12` | `$04DB49` | 56 | `ec0B_door` | Locked cell door — one-shot "It's locked…" interaction; sets `#02` and dies |
 | `$04DB4A` | `$04DBD8` | 143 | `ec0B_moss` | Wall moss — philosophical reflection on prisoners finding hope in life; sets `#03` and dies |
-| `$04DBD9` | `$04DC18` | 64 | `ec0B_ball` | Chained iron ball — "Someone was chained to this ball…"; sets `#04` and dies |
+| `$04DBD9` | `$04DC18` | 64 | `ec0B_ball` | Chained iron ball — someone was chained to the ball; sets `#04` and dies |
 | `$04DC19` | `$04DC91` | 121 | `ec0B_guard` | Fellow prisoner (not a guard) — proud, refuses help; collision opens via `#42`/`#43` flags for escape progression |
 
 **Subtotal:** 5 actors, 2,704 bytes

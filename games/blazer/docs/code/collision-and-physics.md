@@ -252,7 +252,7 @@ A script that moves with these commands must also do its own wall test. The ice 
 2. a wall (or the flag clearing) ends the slide and releases the pad;
 3. otherwise `Cop2F` shifts the hero 2 pixels in the direction.
 
-So the slide is not an engine feature: it is a script that uses the same tile commands as a monster, and moves with a position command that has no collision of its own. It matches the walkthrough (chapter 5): you slide forward until you hit something, the Mushroom Shoes stop it on level ice, and "once on the ice you'll automatically go south" (the direction is that of the hero's walking animation when he reaches the marker, so "south" follows from how he steps onto the ice; inferred).
+So the slide is not an engine feature: it is a script that uses the same tile commands as a monster, and moves with a position command that has no collision of its own. It matches the walkthrough (chapter 5): you slide forward until you hit something, the Mushroom Shoes stop it on level ice, and on the ice you go south without a key press (the direction is that of the hero's walking animation when he reaches the marker, so "south" follows from how he steps onto the ice; inferred).
 
 ### Other direct writers
 
@@ -269,9 +269,9 @@ Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the w
 | Place | Records | Push | Walkthrough |
 |-------|---------|------|-------------|
 | Grass Valley, Underground Castle and Leo's Paintings (`gv_multi_area_actors`) | 35 in 7 lists | 1 pixel per frame in the direction of the belt (`$0001` right or down, `$FFFF` left or up) | Conveyor belts, "carpet-style conveyor belts" (chapter 2) |
-| Mountain of Souls, icy slopes (`ms_multi_area_actors`) | 9 in 4 lists | `dy = +1`, south | "You will still slip on the slopes" (the Mushroom Shoes do not help, chapter 5) |
-| Seabed of St. Elles (`se_seabed_of_st_elles_actors`) | 2 | `dx = −4`, west: tiles `$32`-`$7B` × `$0B`-`$16` and `$7B`-`$7D` × `$0E`-`$16` | "A powerful water current ... push you westward ... you can only slow it by holding Right" (chapter 4) |
-| Airship deck of Magridd's Castle (`mc_airship_dock_actors`) | 8 | `dy = +1`, south | "the wind on the ship will be pushing you back", "the wind pushes you down quickly" (chapter 7) |
+| Mountain of Souls, icy slopes (`ms_multi_area_actors`) | 9 in 4 lists | `dy = +1`, south | the hero still slides on slopes (the Mushroom Shoes do not help, chapter 5) |
+| Seabed of St. Elles (`se_seabed_of_st_elles_actors`) | 2 | `dx = −4`, west: tiles `$32`-`$7B` × `$0B`-`$16` and `$7B`-`$7D` × `$0E`-`$16` | a strong current pushes the hero to the west, and holding Right only slows it (chapter 4) |
+| Airship deck of Magridd's Castle (`mc_airship_dock_actors`) | 8 | `dy = +1`, south | the wind on the ship pushes the hero back, and quickly down (chapter 7) |
 
 ### How the push is applied
 
@@ -279,7 +279,7 @@ Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the w
 
 `FinishPlayerMove` then swaps: it saves the hero's velocity, puts the push in `$04` / `$06`, calls `MoveActorWithTileCollision` so that walls clip the push, stores the clipped result back in `push_dx` / `push_dy`, adds it to the position and restores the velocity. A push is therefore a second, separate move on top of the walk, with the full wall test; a conveyor never carries the hero through a wall, and there is no corner slide under a push.
 
-For the current this gives the walkthrough's behaviour by arithmetic: standing still the hero moves −4 per frame; holding Right adds the walk step, which the engine reads as 2 pixels per frame (static reading, OQ-I032-15), for a net of −2. The conveyor belt does the same at 1 pixel per frame: "you can recross it, but it'll be rather slow" is a walk of 2 against a push of 1.
+For the current this gives the walkthrough's behaviour by arithmetic: standing still the hero moves −4 per frame; holding Right adds the walk step, which the engine reads as 2 pixels per frame (static reading, OQ-I032-15), for a net of −2. The conveyor belt does the same at 1 pixel per frame: crossing it slowly against its direction, as the walkthrough describes, is a walk of 2 against a push of 1.
 
 ### Corner slide
 
@@ -323,13 +323,13 @@ Four commands compare positions rather than tiles; they are not collision, but s
 
 | Walkthrough | ROM reading | Result |
 |-------------|-------------|--------|
-| 02 Grass Valley: conveyor belts, "carpet-style conveyor belts", "you can recross it, but it'll be rather slow" | `gv_obj_push_zone_setup_01AFFD`, 35 records of 1 pixel per frame | Agrees. |
-| 04 St. Elles: a current pushes you west, "you can only slow it by holding Right" | two records of `dx = −4` in `se_seabed_of_st_elles_actors`; walk step 2 | Agrees (the walk step is OQ-I032-15). |
-| 05 Mountain of Souls: slide until you hit something; Mushroom Shoes stop it on level ice; "once on the ice, you'll automatically go south" | `ms_obj_ice_slide_022007`, `Cop19` on item `$22`, `Cop2F` 2 pixels per frame, wall test per tile | Agrees. |
-| 05: "icy inclines ... still cause you to slip" and the shoes do not help on An Ice Hill | `ms_multi_area_actors` push records, `dy = +1`, no item test | Agrees. |
-| 07 Magridd's Castle: the wind on the ship pushes you back; "the wind pushes you down quickly" | `mc_deck_push_zones_027019`, 8 records of `dy = +1` | Agrees: "back" is south. |
+| 02 Grass Valley: conveyor belts, "carpet-style conveyor belts", which can be crossed slowly against their direction | `gv_obj_push_zone_setup_01AFFD`, 35 records of 1 pixel per frame | Agrees. |
+| 04 St. Elles: a current pushes you west, holding Right only slows it | two records of `dx = −4` in `se_seabed_of_st_elles_actors`; walk step 2 | Agrees (the walk step is OQ-I032-15). |
+| 05 Mountain of Souls: slide until you hit something; Mushroom Shoes stop it on level ice; on the ice you go south without a key press | `ms_obj_ice_slide_022007`, `Cop19` on item `$22`, `Cop2F` 2 pixels per frame, wall test per tile | Agrees. |
+| 05: the hero still slips on icy slopes and the shoes do not help on An Ice Hill | `ms_multi_area_actors` push records, `dy = +1`, no item test | Agrees. |
+| 07 Magridd's Castle: the wind on the ship pushes you back; and quickly down | `mc_deck_push_zones_027019`, 8 records of `dy = +1` | Agrees: "back" is south. |
 | items: Ice Armor protects from the fiery floors in Lostside; Elemental Mail prevents spike damage | `IsPlayerOnMetatile` callers and their item guards (`$0A`, `$0F`) | Agrees. |
-| 07: "flip RAM address 0x008A24 to DD, or use the Game Genie code 2264-6FD4" for walk-through-walls | `$00:8A24` is the high byte of the operand of `LDA $0016, X` at the top of `StepActorMotion`; `$DD` there makes the instruction read a word at `$DD16 + X` instead of the flags; whether that word has bit `$1000` clear (which would switch tile collision off for every actor) is not checked here. The Game Genie code, decoded in the standard SNES way, gives address `$04:8222`, value `$DD`, which is not `$00:8A24` | **DISCREPANCY** (OQ-I047-5): the address agrees with the code, the Game Genie code does not decode to it; and `$00:8A24` is a ROM address, not RAM. |
+| 07: RAM address 0x008A24 = DD, or the Game Genie code 2264-6FD4 for walk-through-walls | `$00:8A24` is the high byte of the operand of `LDA $0016, X` at the top of `StepActorMotion`; `$DD` there makes the instruction read a word at `$DD16 + X` instead of the flags; whether that word has bit `$1000` clear (which would switch tile collision off for every actor) is not checked here. The Game Genie code, decoded in the standard SNES way, gives address `$04:8222`, value `$DD`, which is not `$00:8A24` | **DISCREPANCY** (OQ-I047-5): the address agrees with the code, the Game Genie code does not decode to it; and `$00:8A24` is a ROM address, not RAM. |
 
 ---
 

@@ -301,11 +301,11 @@ A lair monster's death goes through `FinishEnemyDeath` and `NotifyLairOfDeath` (
 
 | Game term in this document | Walkthrough | Result |
 |---|---|---|
-| Monster Lair, the lair opens and a green switch appears | `01-in-the-beginning.md`: "Monster Lair", "green switch"; `04-st-elles.md`: "trigger the switch beneath their lair" | Consistent with `SealLair` (tile `$FE`) and the `lair_state` counter. |
-| A lair that sends monsters one at a time | `04-st-elles.md`: "Defeat the Apes as they come one by one and use their lair's switch to spawn a northbound bridge." | Consistent with `RunLairRespawn` (one monster alive, a new one when it dies). |
-| A lair that sends a group | `06-dr-leos-lab.md`: "the Toy Soldiers from the nearby monster lair will all pop out in a single group against the trees" | Consistent with `RunLairFormation` or `RunLairSpawnAll`; which script that lair uses was not checked. |
-| A lair that waits until the hero is close | `05-mountain-of-souls.md`: a lair with Cave Bats that "won't give them up until you're very close" | Consistent with `RunLairProximity`; the record was not matched to the scene. |
-| Lair monsters that wander off are not replaced until the area is entered again | `04-st-elles.md`: "these Jellyfish have an odd tendency to go off-screen, never to be seen again. Just return to the Seabed Sanctuary and return here" | Consistent with the pool being wiped at every scene load and the lair actor being rebuilt from `lair_state` with its full count; nothing in the scene replaces a monster that left (and `RespawnOrKillActor` does not, OQ-I044-6). |
+| Monster Lair, the lair opens and a green switch appears | `01-in-the-beginning.md`: "Monster Lair", "green switch"; `04-st-elles.md`: the switch is under the lair | Consistent with `SealLair` (tile `$FE`) and the `lair_state` counter. |
+| A lair that sends monsters one at a time | `04-st-elles.md`: Apes come one at a time, and the switch of their lair makes a bridge to the north | Consistent with `RunLairRespawn` (one monster alive, a new one when it dies). |
+| A lair that sends a group | `06-dr-leos-lab.md`: the Toy Soldiers of a lair come out together | Consistent with `RunLairFormation` or `RunLairSpawnAll`; which script that lair uses was not checked. |
+| A lair that waits until the hero is close | `05-mountain-of-souls.md`: a lair with Cave Bats that let them out only when the hero is very close | Consistent with `RunLairProximity`; the record was not matched to the scene. |
+| Lair monsters that wander off are not replaced until the area is entered again | `04-st-elles.md`: Jellyfish can leave the screen for good; leaving the area and coming back restores them | Consistent with the pool being wiped at every scene load and the lair actor being rebuilt from `lair_state` with its full count; nothing in the scene replaces a monster that left (and `RespawnOrKillActor` does not, OQ-I044-6). |
 
 No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 

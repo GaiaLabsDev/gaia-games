@@ -339,7 +339,7 @@ The routine writes `$F2` to `APUIO0` before it prints the location name, and `$0
 
 ### The restaurant dog (`gw_npc_dog_restaurant_01B98D`)
 
-*When:* the player picks Yes at the dog's menu (talk handler `code_01BA28`). *Sees:* after "Great! Let me tell you our special of the day ..." the music stops, the dog says "You!" with long pauses (`text_delay` is set to 5 for them), and after "I'm just kidding! Please don't be offended." the music is back. *Why:* the joke needs silence.
+*When:* the player picks Yes at the dog's menu (talk handler `code_01BA28`). *Sees:* after the dog announces its special of the day the music stops, the dog says "You!" with long pauses (`text_delay` is set to 5 for them), and after it admits the joke the music is back. *Why:* the joke needs silence.
 
 The handler writes the word 0 to `APUIO0` before the pauses and the word 1 after the second text. By the table above, 0 is a song number different from the current one: `PlaySong` with 0 keys off the music voices and sets `$04` = 0, which freezes the sequence, and the later 1 differs from the stored 0, so `PlaySong` starts song 1 again from its first phrase: the tune restarts from the beginning, it is not resumed (OQ-I056-2 for the runtime check; this answers the static half of OQ-I035-3).
 
@@ -371,10 +371,10 @@ The order is: boot actor prints its text, one frame, `UploadSpcDriver` (engine t
 
 | Game term in this document | Walkthrough | Result |
 |---|---|---|
-| Title music before the file selection | `01-in-the-beginning.md`: "After hearing the epic title screen music, you can press the Start Button" | Consistent: the title scene has a music record (track `$10`); which tune sounds "epic" is not checkable from the ROM. |
-| The singer and the "alternate music" | `07-king-magridds-castle.md`: "speak with the singer and opt to hand over the Harp String. While you enjoy the alternate music" | Consistent with `mc_npc_singer_theater_play_0245B3` (`COP [31] #12`: a fade and a new track after the Harp string is handed over). |
-| The dog and its joke | `03-greenwood.md`: "the special happens to be a delicious... mouth-watering... scrumptious... SOUL BLAZER! The canine admits it was a joke" | Consistent with `code_01BA28` (the pauses of the joke, `APUIO0` 0 then 1). The walkthrough does not mention the music dropping out. |
-| Pause with Start | `01-in-the-beginning.md`: "can be found by pressing the Start Button" | The pause code (`HandlePauseBanner`) is the one that sends `$F2` and `$01`; the walkthrough says nothing about the music. |
+| Title music before the file selection | `01-in-the-beginning.md`: Start leads on from the title screen with its music | Consistent: the title scene has a music record (track `$10`); which tune sounds "epic" is not checkable from the ROM. |
+| The singer and the "alternate music" | `07-king-magridds-castle.md`: give the singer the Harp String to hear the alternate music | Consistent with `mc_npc_singer_theater_play_0245B3` (`COP [31] #12`: a fade and a new track after the Harp string is handed over). |
+| The dog and its joke | `03-greenwood.md`: the dog announces the special of the day and then admits that it was a joke | Consistent with `code_01BA28` (the pauses of the joke, `APUIO0` 0 then 1). The walkthrough does not mention the music dropping out. |
+| Pause with Start | `01-in-the-beginning.md`: the lairs left are shown with Start | The pause code (`HandlePauseBanner`) is the one that sends `$F2` and `$01`; the walkthrough says nothing about the music. |
 
 No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 

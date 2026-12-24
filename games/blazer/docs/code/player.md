@@ -187,7 +187,7 @@ The table has 44 rows (one per animation) of 6 `&` handler words, `$00:9B2B`. Ev
 | left | `$02 $08 $09 $10 $11 $22 $26 $27` | `$22` | `$09` | `$08` / `$26` | `$10` | `$11` | `$02` / `$27` |
 | right | `$03 $0A $0B $12 $13 $23 $24 $25` | `$23` | `$0A` / `$25` | `$0B` | `$13` | `$12` | `$03` / `$24` |
 
-Hold L or R and the hero keeps his facing while he moves in another direction: that is the crab-walk of the walkthrough ("press and hold the L or R Button to basically move sideways", chapter 2, `02-grass-valley.md`). Without L or R a direction key turns him that way.
+Hold L or R and the hero keeps his facing while he moves in another direction: that is the crab-walk of the walkthrough (hold L or R to walk sideways, chapter 2, `02-grass-valley.md`). Without L or R a direction key turns him that way.
 
 ### The 28 pose handlers
 
@@ -266,7 +266,7 @@ The hero's script reaches it through `ChoosePlayerAction` (the filter forces tha
 
 ### `RunSoulOrb` and `RunSoulOrbController`
 
-`RunSoulOrb` hides itself (`$16` bit `$2000`) while `return_active` is set or `souls_flags` is 0. When a soul exists it shows the orb, spawns `RunSoulOrbController` (`COP 85`), selects `EffectAnims` (`COP A8`, table `$0E:8000`) and loops animation 8 × `$10` forever. A soul received after the scene started restarts the orb at map position (0, 0) (OQ-I032-4). The walkthrough says the Soul of Magician "also ends up being the little orb of light surrounding you" (`items.md`).
+`RunSoulOrb` hides itself (`$16` bit `$2000`) while `return_active` is set or `souls_flags` is 0. When a soul exists it shows the orb, spawns `RunSoulOrbController` (`COP 85`), selects `EffectAnims` (`COP A8`, table `$0E:8000`) and loops animation 8 × `$10` forever. A soul received after the scene started restarts the orb at map position (0, 0) (OQ-I032-4). The walkthrough says the Soul of Magician also becomes the small orb of light around the hero (`items.md`).
 
 `RunSoulOrbController` runs every frame, also in sub-frames, right after the orb, and moves an invisible steering point: it calls `DispatchSpellCast` first (carry set: skip the rest this frame); the d-pad moves the point 2 px per axis per frame whether or not the hero can move; a pull toward the hero adds 1 px, or 2 px at a distance of `$50` or more to the right or below, `$60` to the left and `$40` above. The orb actor (the `$3C` link) gets the point plus (sine ÷ 4, cosine ÷ 4) from `SineTable` and `SineTableTail` at index (`soul_orbit_phase` × 2) and `$FF`: a circle of radius 31 pixels, 128 phases per turn. The player can park the orb in front of an enemy; the spells start where the orb is. `DestroyHazardsNearOrb` (the Soul of Shield sweep) is in `engine_player_death_and_actor_helpers.asm` and is outside this document.
 
@@ -336,7 +336,7 @@ Runs at the end of `InitSceneState` and after the equipment menu closes (the tai
 
 | Walkthrough | ROM reading | Result |
 |-------------|-------------|--------|
-| 02 Grass Valley: "press and hold the L or R Button to basically move sideways" | L or R held takes the table, which keeps the facing (`ChoosePlayerAction`, `PlayerActionTable`) | Agrees. |
+| 02 Grass Valley: hold L or R to walk sideways | L or R held takes the table, which keeps the facing (`ChoosePlayerAction`, `PlayerActionTable`) | Agrees. |
 | `items.md`: weapon levels | `WeaponMinLevelBcd` 01, 05, 11, 15, 16, 19, 22, 24; the gate clears B, never L or R | Agrees (thrusts need no level). |
 | `level-up.md`: level cap 50; max HP + 2 per level (8 at level 1, 100 at level 47); EXP max 99,999,999 | `WatchForLevelUp` (`$32`, `+2`, cap `$64`), `AddExp` | Agrees. |
 | `level-up.md`: EXP rows 100, 280, 18 = 83,000, 19 = 115,000 | `LevelExpThresholds` rows 1, 2, 18, 19 | Agrees (all 49 rows). |
@@ -347,7 +347,7 @@ Runs at the end of `InitSceneState` and after the equipment menu closes (the tai
 | `magic.md`: one Tornado at a time | `spell_active_count` lock for all spells | Agrees, wider than stated (OQ-I032-7). |
 | `08-world-of-evil.md`: Phoenix needs the Soul Blade and Soul Armor, 2 Gems; `level-up.md`: Level 24 for the Soul Blade | `PayPhoenixCost` (`$08`, `$10`, `$18`, 2 Gems); `WeaponMinLevelBcd` 24 | Agrees. |
 | `items.md`: Medical Herb heals fully at zero; Strange Bottle keeps the Gems | `CheckPlayerDeath` | Agrees; the Magic Bell also keeps them, which the walkthrough does not say (OQ-I006-1). |
-| `items.md`: Soul of Magician "also ends up being the little orb of light" | `RunSoulOrb` shows the orb for any `souls_flags` bit | Agrees (any soul, not only the Magician's; OQ-I032-4 for the restart). |
+| `items.md`: Soul of Magician also becomes the small orb of light | `RunSoulOrb` shows the orb for any `souls_flags` bit | Agrees (any soul, not only the Magician's; OQ-I032-4 for the restart). |
 | Status screen "Defense" | ROM prints "Defence" (`StatusScreenText`) | Spelling differs; prose uses the walkthrough (OQ-I048-5). |
 
 ---

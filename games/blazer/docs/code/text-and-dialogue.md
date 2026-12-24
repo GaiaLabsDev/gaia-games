@@ -198,7 +198,7 @@ The menu renderer prints `0E`-`12` as glyphs; whether any menu string contains t
 
 **When** every string byte of `$80` or more. **What the player sees**: a common word ("the ", "and ", "because ") followed by one blank. **Why**: dialogue repeats a few hundred words, so each is stored once in `Dictionary` and costs one byte in the string.
 
-`ExpandDictionaryWord` (menu) and `ExpandDialogueWord` (dialogue, with a tick per character) print entry (byte `& $7F`) of 12 bytes, padded with zero bytes, then a blank. Entries `$00`-`$15` are capitalised (`$01` is "A"), `$16`-`$7F` are lower case (`$17` is "a"); the fragments "s", "m", "t" and "-ll" (`$57`, `$46`, `$65`, `$3F`) complete contractions: the extract shows "I m just kidding" (a blank and the fragment "m"), and whether that blank is drawn as an apostrophe is OQ-I012-10. The extract shows dictionary words already expanded into plain text; the dictionary bytes cannot be seen in the `.asm`. Two entries differ from the walkthrough: `$06` is "Deathtole" (OQ-I010-2) and `$0C` is "Liesa" (OQ-I004-5), both DISCREPANCY rows.
+`ExpandDictionaryWord` (menu) and `ExpandDialogueWord` (dialogue, with a tick per character) print entry (byte `& $7F`) of 12 bytes, padded with zero bytes, then a blank. Entries `$00`-`$15` are capitalised (`$01` is "A"), `$16`-`$7F` are lower case (`$17` is "a"); the fragments "s", "m", "t" and "-ll" (`$57`, `$46`, `$65`, `$3F`) complete contractions: the extract shows a contraction written as "I m" (a blank and the fragment "m"), and whether that blank is drawn as an apostrophe is OQ-I012-10. The extract shows dictionary words already expanded into plain text; the dictionary bytes cannot be seen in the `.asm`. Two entries differ from the walkthrough: `$06` is "Deathtole" (OQ-I010-2) and `$0C` is "Liesa" (OQ-I004-5), both DISCREPANCY rows.
 
 ### List strings
 
@@ -312,14 +312,14 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 | Step | Script | What happens |
 |------|--------|--------------|
-| 1 | `COP [01] &asciistring_01BA6B` | `[10]` opens the standard box; "This is a restaurant-", `[N]`, the `[::]` marker, "Would you like to see the menu?" and `[END]` |
+| 1 | `COP [01] &asciistring_01BA6B` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
 | 2 | `COP [1A] &ChoiceYesNoText, #02, &code_01BA64` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `code_01BA64` |
-| 3 | No: `COP [01] &asciistring_01BA8F` | "Come on! At least take a look-" continues in the open box, then `[JMP:&asciistring_01BA6B+M]` repeats the question from the marker, and the script loops to step 2 |
-| 4 | Yes: `COP [01] &asciistring_01BAAA` | "Great! Let me tell you our special of the day-------", then `[0E:78]` pauses 120 frames |
+| 3 | No: `COP [01] &asciistring_01BA8F` | a second invitation continues in the open box, then `[JMP:&asciistring_01BA6B+M]` repeats the question from the marker, and the script loops to step 2 |
+| 4 | Yes: `COP [01] &asciistring_01BAAA` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
 | 5 | `APUIO0` = 0, save `text_delay`, set it to 5 | the music handshake port is written around the punch line (OQ-I035-3) |
 | 6 | `COP [01] &asciistring_01BAD8` | `[10]` starts a new page: "You!", `[0E:78]` pause |
-| 7 | restore `text_delay`, `COP [01] &asciistring_01BAE1` | "I m just kidding! Please don t be offended-", `[FIN]` waits for a key |
-| 8 | `APUIO0` = 1, `COP [01] &asciistring_01BB03` | `[0E:8]`, `[10]` new page: "This restaurant is famous for delicious food and fruit drinks!", then `[JMP:&asciistring_01EC46]`: wait for a key, erase the box |
+| 7 | restore `text_delay`, `COP [01] &asciistring_01BAE1` | the dog admits the joke, `[FIN]` waits for a key |
+| 8 | `APUIO0` = 1, `COP [01] &asciistring_01BB03` | `[0E:8]`, `[10]` new page: a line about the food and drinks, then `[JMP:&asciistring_01EC46]`: wait for a key, erase the box |
 
 Three of the machinery's rules show here: a string that starts with `[10]` clears the box and begins a new page, a string that does not carries on in the line after the last one, and the box is closed by the shared tail, not by the script. The first page has three lines (a fourth line would still fit); the "Great!" string then adds a fourth and the following `[N]` is the one that scrolls (derived, OQ-I052-1).
 
@@ -354,7 +354,7 @@ The layout rule of the five strings: every window starts in column 4 and its bot
 | 2 right | (x + `$10`, y − 8) | |
 | 3 left | (x, y − 8) | |
 
-`FindTalkableActorAt` walks the actors from `actor_list_tail` through the `$3E` links and accepts the first one with `$16` bit `$0040` whose box holds the point (x is the left edge, y the bottom edge). `ActivateTalkTarget` then needs `$30`,X (the script address that `Cop17_SetOwnParam` stored; 0 means nothing to say) and calls it through an RTL frame: it pushes bank `$02` and `ReturnFromTalk` − 1, then the script bank (byte +`$D` of the actor's meta entry) and `$30`,X − 1, so the script's final `RTL` returns to the talk code and the script runs with X = its slot like any other. An actor with `$16` bit `$0008` goes through `TalkFacingPlayer` first: it copies the whole 64-byte slot to `$1A1E`, turns the NPC toward the hero with `ChooseFacingAnim` (the animation groups are six long; the facing adds 0, 1 or 2 and flips the sprite for the sides), runs the script, and `RestoreTalkedActor` copies the slot back so the NPC returns to the pose it had. The walkthrough names the button: "speak with him (B Button)" (01-in-the-beginning.md); the same button swings the sword, and how the two are kept apart is OQ-I052-2.
+`FindTalkableActorAt` walks the actors from `actor_list_tail` through the `$3E` links and accepts the first one with `$16` bit `$0040` whose box holds the point (x is the left edge, y the bottom edge). `ActivateTalkTarget` then needs `$30`,X (the script address that `Cop17_SetOwnParam` stored; 0 means nothing to say) and calls it through an RTL frame: it pushes bank `$02` and `ReturnFromTalk` − 1, then the script bank (byte +`$D` of the actor's meta entry) and `$30`,X − 1, so the script's final `RTL` returns to the talk code and the script runs with X = its slot like any other. An actor with `$16` bit `$0008` goes through `TalkFacingPlayer` first: it copies the whole 64-byte slot to `$1A1E`, turns the NPC toward the hero with `ChooseFacingAnim` (the animation groups are six long; the facing adds 0, 1 or 2 and flips the sprite for the sides), runs the script, and `RestoreTalkedActor` copies the slot back so the NPC returns to the pose it had. The walkthrough names the button: B talks to a person (01-in-the-beginning.md); the same button swings the sword, and how the two are kept apart is OQ-I052-2.
 
 ### Chest and lair messages
 
@@ -364,7 +364,7 @@ The layout rule of the five strings: every window starts in column 4 and its bot
 
 ### Name entry
 
-**When** once, from `gv_up_above_actors_and_name_entry`, after the Master says you should have a name, through `Cop3A_EnterPlayerName`. **What the player sees**: "Please enter your name-", a 26 × 19 window with the letters A-Z, a-z, digits and a few signs, the name so far with eight placeholders and a cursor; the D-pad moves the cursor, B types the letter, Y deletes, Start finishes. The walkthrough: "You will then get to pick a name for yourself" (01-in-the-beginning.md). **Why** one blocking routine: the COP script just continues when it returns.
+**When** once, from `gv_up_above_actors_and_name_entry`, after the Master says you should have a name, through `Cop3A_EnterPlayerName`. **What the player sees**: "Please enter your name-", a 26 × 19 window with the letters A-Z, a-z, digits and a few signs, the name so far with eight placeholders and a cursor; the D-pad moves the cursor, B types the letter, Y deletes, Start finishes. The walkthrough: the player then chooses a name (01-in-the-beginning.md). **Why** one blocking routine: the COP script just continues when it returns.
 
 `RunNameEntryScreen` is plain BG3 text drawn with `PrintTextString` from three strings, `NameEntryFrameText` (prompt, window, name line, placeholders), `NameEntryGridText` (the letter grid) and `NameEntryCloseText` (erases the window); every change repaints both of the first two, which also erases the old cursor. The cursor is a byte offset in X (the letter is the tile at X + 2) with `name_cursor_col` (`$0441`) and `name_cursor_row` (`$0443`). The grid is 13 columns by five rows; the last row holds the digits, a hyphen, a backspace tile (`$24`) and an accept tile (`$23`), which B also activates. Characters go into the buffer `$1B92`-`$1B99` (8 characters, terminated with 0 at the next byte, OQ-I010-13); the buffer is not pre-filled, and an empty name is ignored by Start. Cursor moves play sound `$07`, a typed letter `$18`. It works with the NMI on or off (`WaitFrameReadButtons`), and the name is later printed by `[02:2]`.
 
@@ -386,11 +386,11 @@ Three banner strings live beside the location table and are only listed here: `L
 
 | Term | ROM | Walkthrough | Result |
 |------|-----|-------------|--------|
-| Pick a name | `Cop3A_EnterPlayerName`, no default name in the buffer | "pick a name for yourself ... no default name" | agrees |
-| Talk with B | `DispatchFieldButtons` → `RunTalkInteraction` | "speak with him (B Button)" | agrees |
+| Pick a name | `Cop3A_EnterPlayerName`, no default name in the buffer | the player chooses a name, and there is no default | agrees |
+| Talk with B | `DispatchFieldButtons` → `RunTalkInteraction` | B talks to a person | agrees |
 | Lair count | `LairCounterText` on the pause banner | Start Button shows the number of Monster Lairs | agrees |
 | HP bar | `DrawGaugeBar`: fifty units, ten HP per colour, white at the top | the same (level-up.md) | agrees |
-| Restaurant dog | `gw_npc_dog_restaurant_01B98D`: menu, "special", "You!", "I m just kidding" | a restaurant; the special is Soul Blazer himself; a joke | agrees |
+| Restaurant dog | `gw_npc_dog_restaurant_01B98D`: menu, "special", "You!", and the line that admits the joke | a restaurant; the special is Soul Blazer himself; a joke | agrees |
 | Gems in text | `ChestGemsFoundText` prints "GEMs" | "GEMs" in chapters 05, 06 and 08 | agrees (this document writes "Gems" for the currency, as the rest of `docs/code/` does) |
 | Deathtoll | dictionary entry `$06` "Deathtole" (OQ-I010-2) | "Deathtoll" | DISCREPANCY, carried |
 | Lisa | dictionary entry `$0C` "Liesa" (OQ-I004-5) | "Lisa" | DISCREPANCY, carried |

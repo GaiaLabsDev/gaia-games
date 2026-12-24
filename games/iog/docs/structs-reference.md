@@ -169,7 +169,7 @@ Variable-length thinker definition: 2-byte header + inline code. Combines the fo
 
 **Layout:** `[Byte, Byte, Code]`
 
-**Usage:** Per-frame background processors: HDMA effects, palette cycling, parallax scrolling, ambient effects, boot logo sequences. Data Crystal: "Flag #$0004 in the header means execute-after-actors if set, before-actors if clear."
+**Usage:** Per-frame background processors: HDMA effects, palette cycling, parallax scrolling, ambient effects, boot logo sequences. Data Crystal: flag `#$0004` in the header sets the order: executed after the actors if set, before them if clear.
 
 **Files:** ~40+ thinker definitions
 
@@ -195,7 +195,7 @@ Scene spawn-table entry for standard actors (non-enemy). Child of `enemy-spawn` 
 **Layout:** `[Byte, Byte, Byte, @actor-def]`  
 **Parent:** `enemy-spawn` (discriminator `0` — determined by `statsIndex` being absent/zero, not by a flags nibble)
 
-**Usage:** Part of `scene-event` in the scene actor table. Every scene's spawn list uses these entries for non-enemy actors. The `param` byte has dual semantics: odd values encode an actor-specific parameter (e.g., "contents of this Dark Space"), while even values provide sprite OAM override bits.
+**Usage:** Part of `scene-event` in the scene actor table. Every scene's spawn list uses these entries for non-enemy actors. The `param` byte has dual semantics: odd values encode an actor-specific parameter (e.g., what this Dark Space offers), while even values provide sprite OAM override bits.
 
 ---
 
@@ -203,7 +203,7 @@ Scene spawn-table entry for standard actors (non-enemy). Child of `enemy-spawn` 
 
 ### enemy-spawn
 
-Scene spawn-table entry for enemy actors with extra combat parameters. Distinguished from `actor-spawn` by having a non-zero `statsIndex` (Data Crystal: "Actors not involved in combat should have StatsIndex=0, in which case MonsterId and DeathActionIndex are omitted").
+Scene spawn-table entry for enemy actors with extra combat parameters. Distinguished from `actor-spawn` by having a non-zero `statsIndex` (Data Crystal: actors that do not fight should have StatsIndex 0, and then MonsterId and DeathActionIndex are left out).
 
 
 | Field | Type       | Offset | Name           | Description                                                                                                                    |
@@ -239,7 +239,7 @@ Scene thinker spawn entry: thinker-specific parameter + pointer to thinker defin
 **Layout:** `[Byte, @thinker-def]`  
 **Delimiter:** `255`
 
-**Usage:** Scene thinker lists in the thinker table. Each scene can have 0–5 thinkers. Data Crystal: "Param is a thinker-specific parameter, e.g. 'palette bundle index'." For palette cycling thinkers, this value becomes the bundle index passed to COP `$37`/`$38`.
+**Usage:** Scene thinker lists in the thinker table. Each scene can have 0–5 thinkers. Data Crystal: the parameter depends on the thinker, for example the index of a palette bundle. For palette cycling thinkers, this value becomes the bundle index passed to COP `$37`/`$38`.
 
 **blocks.json:** `scene_thinkers` (typed `&thinker-spawn`)
 
@@ -249,7 +249,7 @@ Scene thinker spawn entry: thinker-specific parameter + pointer to thinker defin
 
 ### scene-event
 
-Composite scene event definition: actor/enemy spawn list + map name text. Data Crystal: "The actor list ends with $FF, followed by the name of the map (if any), followed by $CA."
+Composite scene event definition: actor/enemy spawn list + map name text. Data Crystal: `$FF` ends the actor list; then come the name of the map, if it has one, and `$CA`.
 
 
 | Field | Type        | Name    | Description                                                                                         |
@@ -333,7 +333,7 @@ Discriminators `$01`, `$07`–`$0D`, `$0F`, `$12`, `$16` all dispatch to `SceneC
 
 ### scene-meta
 
-Top-level scene metadata definition: scene ID + command stream. Data Crystal: "The format of a map's entry in the table is `db MapNum : db $00` followed by one or more header cards."
+Top-level scene metadata definition: scene ID + command stream. Data Crystal: an entry is `db MapNum : db $00` and at least one header card.
 
 
 | Field | Type   | Name     | Description                                                  |
@@ -354,7 +354,7 @@ Top-level scene metadata definition: scene ID + command stream. Data Crystal: "T
 
 ### display-mode
 
-Display mode preset selector (discriminator 2). Selects a `display-preset` entry by index. Data Crystal: "Indexes pointers to PPU register settings at $818000."
+Display mode preset selector (discriminator 2). Selects a `display-preset` entry by index. Data Crystal: the index of PPU register settings at `$818000`.
 
 
 | Field | Type | Offset | Name        | Description                                                            |
@@ -372,7 +372,7 @@ Display mode preset selector (discriminator 2). Selects a `display-preset` entry
 
 ### bitmap
 
-VRAM character data upload command (discriminator 3). Data Crystal: "Load VRAM character data. Writes to VRAM after decompressing (if needed) to $7E7000."
+VRAM character data upload command (discriminator 3). Data Crystal: loads character data into VRAM, unpacked through `$7E7000` where needed.
 
 
 | Field | Type    | Offset | Name       | Description                                                                                                                   |
@@ -388,7 +388,7 @@ VRAM character data upload command (discriminator 3). Data Crystal: "Load VRAM c
 
 **Usage in scene_meta.asm:** 319 instances
 
-**Notes:** Data Crystal: "The base VRAM word-address is $2000 (byte-address $4000) if IsSprites=0, or $4000 (byte-address $8000) if IsSprites=1." All three parameter bytes (srcOffset, sizeW, destOffset) are left-shifted before use. If the data has `$0000` for its compressed size header, it is treated as uncompressed and the sizeW byte is used.
+**Notes:** Data Crystal: the VRAM base is word address `$2000` (byte `$4000`) for IsSprites = 0, and `$4000` (byte `$8000`) for IsSprites = 1. All three parameter bytes (srcOffset, sizeW, destOffset) are left-shifted before use. If the data has `$0000` for its compressed size header, it is treated as uncompressed and the sizeW byte is used.
 
 ---
 
@@ -396,7 +396,7 @@ VRAM character data upload command (discriminator 3). Data Crystal: "Load VRAM c
 
 ### palette
 
-Palette upload to CGRAM buffer (discriminator 4). Data Crystal: "Load CGRAM data. Writes to the CGRAM buffer at $7F0A00."
+Palette upload to CGRAM buffer (discriminator 4). Data Crystal: loads colours into the CGRAM buffer at `$7F0A00`.
 
 
 | Field | Type    | Offset | Name       | Description                                                                  |
@@ -419,7 +419,7 @@ Palette upload to CGRAM buffer (discriminator 4). Data Crystal: "Load CGRAM data
 
 ### tileset
 
-BG metatile mapping load command (discriminator 5). Data Crystal: "Load BG metatile mappings, which join four 8×8 px VRAM characters as a 16×16 px metatile."
+BG metatile mapping load command (discriminator 5). Data Crystal: loads the BG metatiles; each joins four characters of 8×8 px to 16×16 px.
 
 
 | Field | Type    | Offset | Name       | Description                                                                                                                              |
@@ -435,7 +435,7 @@ BG metatile mapping load command (discriminator 5). Data Crystal: "Load BG metat
 
 **Usage in scene_meta.asm:** 300 instances
 
-**Notes:** Data Crystal: "Only 8 bits of the VRAM addresses are used; the four high bits in each tile set its collision type." Measured (B1 collision census, all 223 map scenes): the collision flag is bit 9 (`$0200`) of each of the four tilemap words of a 2 × 2 metatile; `BuildMetatileFlagTable` collects the four bits into one nibble of the flag table (first tile in bit 0) and clears bit 9 in the word, so a collision cell is a mask of the four 8 × 8 quadrants, not a 4-bit type per tile (see [wram-memory-map.md §4.10](wram-memory-map.md)). Card `$05` for each layer must precede card `$06` (tilemap) for that layer. Card `$03` (bitmap) with isSprites=0 must precede this command to set up VRAM and the decompression buffer.
+**Notes:** Data Crystal: 8 bits of each VRAM address count, and the high four bits of the tiles make up the collision type. Measured (B1 collision census, all 223 map scenes): the collision flag is bit 9 (`$0200`) of each of the four tilemap words of a 2 × 2 metatile; `BuildMetatileFlagTable` collects the four bits into one nibble of the flag table (first tile in bit 0) and clears bit 9 in the word, so a collision cell is a mask of the four 8 × 8 quadrants, not a 4-bit type per tile (see [wram-memory-map.md §4.10](wram-memory-map.md)). Card `$05` for each layer must precede card `$06` (tilemap) for that layer. Card `$03` (bitmap) with isSprites=0 must precede this command to set up VRAM and the decompression buffer.
 
 ---
 
@@ -443,7 +443,7 @@ BG metatile mapping load command (discriminator 5). Data Crystal: "Load BG metat
 
 ### tilemap
 
-Metatile tilemap load for a BG layer (discriminator 6). Data Crystal: "Load metatile tilemap."
+Metatile tilemap load for a BG layer (discriminator 6). Data Crystal: loads a tilemap of metatiles.
 
 
 | Field | Type    | Offset | Name  | Description                                                                                                     |
@@ -462,7 +462,7 @@ Metatile tilemap load for a BG layer (discriminator 6). Data Crystal: "Load meta
 
 ### spritemap
 
-Metasprite / spriteset / sprite tile connectivity data load (discriminator 16). Data Crystal: "Load metasprite / spriteset / sprite tile connectivity data. Data is written to $7E4000."
+Metasprite / spriteset / sprite tile connectivity data load (discriminator 16). Data Crystal: loads the data that connects sprite tiles (metasprites, sprite sets) to `$7E4000`.
 
 
 | Field | Type    | Offset | Name  | Description                                                                     |
@@ -482,7 +482,7 @@ Metasprite / spriteset / sprite tile connectivity data load (discriminator 16). 
 
 ### music
 
-SPC music track load command (discriminator 17). Data Crystal: "Load music."
+SPC music track load command (discriminator 17). Data Crystal: loads music.
 
 
 | Field | Type    | Offset | Name      | Description                                                                                                                                         |
@@ -496,7 +496,7 @@ SPC music track load command (discriminator 17). Data Crystal: "Load music."
 
 **Usage in scene_meta.asm:** 234 instances
 
-**Notes:** Data Crystal: "If $7E06F6 is nonzero and not equal to RoomGroup, this card does nothing, and any pre-existing music continues without interruption; the Gold Ship uses this to preserve music between outside and inside. $7E06F6 is zeroed after this card is read." Music data (card `$11`) is always uncompressed.
+**Notes:** Data Crystal: the card does nothing while `$7E06F6` is neither zero nor RoomGroup, so the music goes on, as between the outside and inside of the Gold Ship. Reading the card clears `$7E06F6`. Music data (card `$11`) is always uncompressed.
 
 ---
 
@@ -1128,7 +1128,7 @@ Character body form → sprite resource mapping.
 
 ### palette-bundle
 
-Palette animation sequence header (6 bytes per entry). Data Crystal: "The indexed pointers in bank $16 point to palette bundle headers, which contain 6 bytes for every sequence in the bundle." A **bundle group** contains one or more of these headers, terminated by `numPalettes = $00`. 128 bundle groups are indexed from the pointer table at `$168000`.
+Palette animation sequence header (6 bytes per entry). Data Crystal: the pointers in bank `$16` lead to bundle headers, with 6 bytes for each sequence of the bundle. A **bundle group** contains one or more of these headers, terminated by `numPalettes = $00`. 128 bundle groups are indexed from the pointer table at `$168000`.
 
 
 | Field | Type  | Offset | Name              | Description                                                                                                                |
@@ -1176,7 +1176,7 @@ Palette animation sequence header (6 bytes per entry). Data Crystal: "The indexe
 
 **COLDATA special case:** When `cgramTargetWord = $00` and `numBytesMinusOne = $02`, the engine writes 3-byte COLDATA (`$2132`) component values instead of CGRAM staging. Data bytes use SNES COLDATA bit layout (bits 7–5 = component select). Used for backdrop/color-math fades.
 
-**Palette overlap:** Data Crystal: "Palette source data within a bundle can overlap. This is a common design for e.g. wave or flame effects, where a small number of colors are rolled cyclically through CGRAM."
+**Palette overlap:** Data Crystal: the source colours of a bundle can overlap. Waves and flames often do this to roll a few colours through CGRAM.
 
 **Usage:** Drives per-frame palette cycling for ambient effects (water shimmer, fire flicker, crystal glow, lava, transparency fades). A thinker-type actor usually handles palette bundles. Common handlers: `$80B519` (run first sequence once, then die) and `$80B520` (run first sequence repeatedly forever). Thinkers are efficiently spawned via `COP $3B` with `Param` = palette bundle index.
 

@@ -324,7 +324,7 @@ Sound IDs ($06, $15, $1D, $1E, $20, $21, $23, $29) are used throughout but may b
 | `enemy_stats_table+$158` | `$AD48` | `lda #$AD48 : jsr SR_InitVitals` | Minis, Shields |
 | `enemy_stats_table+$15C` | `$AD4C` | `lda #$AD4C : jsr SR_InitVitals` | Final Core |
 
-The patch even notes: *"HP/STR/DEF/DP entry for the Final Core. Unused (and nonfunctional) in the vanilla code"* and writes new values to `$81AD4C`: `db $14,$24,$7F,$00` (HP=20, STR=36, DEF=127, DP=0).
+The patch even notes: the entry is for the Final Core, unused and without function in the original code and writes new values to `$81AD4C`: `db $14,$24,$7F,$00` (HP=20, STR=36, DEF=127, DP=0).
 
 **The phase structure matches:**
 - Vanilla: Core P1 → Bits die → Core P2 → VRAM transition → Final Core P3
@@ -340,7 +340,7 @@ The patch uses `if 0` blocks to explicitly disable vanilla code and replace it. 
 
 1. **Brain scroll-on** (lines 3116–3139): The entire initial camera scroll sequence is wrapped in `if 0`. The patch instead jumps directly to the hover phase because it integrates the boss into the existing Dark Gaia fight sequence — the camera is already positioned.
 
-2. **Core P1 collision enabling** (lines 1523–1537): The vanilla code that enables collision on Launchers and Bits is commented out. The patch author writes: *"I'm disabling that, to save badly needed processing time."*
+2. **Core P1 collision enabling** (lines 1523–1537): The vanilla code that enables collision on Launchers and Bits is commented out. The patch author writes: he turned it off to save processing time.
 
 3. **Final Core movement AI** (lines 1740–1778): The vanilla random-walk targeting is wrapped in `if 0` and replaced with a custom `SR_FindPlayerAvoidanceCoordinates` subroutine.
 
