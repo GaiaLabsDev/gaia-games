@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "game": "terranigma",
+  "version": "0.2.0",
+  "date": "2026-12-24",
+  "folder": "287af6f180939106074df56c4ad814f75161dacf",
+  "core": {
+    "version": "1.0.16",
+    "build": "90c75482a10902f1af22c95e5ee731c4dacce313"
+  },
+  "regions": {
+    "eu": {
+      "rom": "911239b4b21106ae4a284454d345c55554985525",
+      "result": "pass"
+    },
+    "jp": {
+      "rom": "f787672e766a43a73d9bd310fcb3c2cac024b227",
+      "result": "pass"
+    }
+  }
+}
