@@ -5811,7 +5811,10 @@
                 "code_19C216": { "start": 1688086, "end": 1688150, "type": "Code" },
                 "binary_19C256": { "start": 1688150, "end": 1688184, "type": "Code" },
                 "code_19C278": { "start": 1688184, "end": 1688238, "type": "Code" },
-                "binary_19C2AE": { "start": 1688238, "end": 1703936, "type": "Binary" }
+                "binary_19C2AE": { "start": 1688238, "end": 1688368, "type": "&layer_mode" },
+                "binary_19C330": { "start": 1688368, "end": 1688378, "type": "Binary" },
+                "binary_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
+                "binary_19C57A": { "start": 1688954, "end": 1703936, "type": "Binary" }
             }
         },
         "chunk_1A0000": {
