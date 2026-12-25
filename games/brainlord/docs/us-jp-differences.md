@@ -95,3 +95,6 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 A byte alignment of the two ROMs (2026-12-22) lined them up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. The first Japanese map was carried over from the US one along these runs, and its byte-exact test passes (SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`). That carried-over map is not verified by hand yet: from 2026-12-25 the Japanese region grows alongside the US one, and every block is checked against the Japanese code itself, also where it equals the US block.
 
 The code differences come from comparing the two listings. The balance tables come from the item and enemy records, all of which were compared.
+
+- Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`); not yet seen in play.
+

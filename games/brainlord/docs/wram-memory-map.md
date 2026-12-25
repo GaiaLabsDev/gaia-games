@@ -275,7 +275,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0F2E` | `obj_step_set` | 1 | object +`$2E`: step set | `MoveScriptStep` |
 | `$0F2F` | `obj_move_dir` | 1 | object +`$2F`: direction and repeat count | `MoveScriptStep` |
 | `$0F34` | `obj_enemy_id` | 1 | object +`$34`: enemy id | `EnemyInit` |
-| `$0F38` | `obj_status` | 1 | object +`$38`: status: bit 1 half speed, bit 2 stopped | `enemy_common` |
+| `$0F38` | `obj_status` | 1 | object +`$38`: status: bit 1 half speed (the Slow spell), bit 2 stopped (the Stop spell). `EnemyHitByMagicQuiet` ORs in the spell object's +`$36` (`SpellSlow` `$02`, `SpellStop` `$04`); `ObjectSetSpeedAt` halves or zeroes the speed, `EnemySlowAnim` slows the animation; the spell clears its bit when it ends (`SpellOnTargetStart`, `SpellsStep4`). In US the bosses of the Abell Ruins and the Platinum Shrine clear both bits before each move, so the two spells do not hold on them; JP does that only once in the Platinum Shrine boss (see `us-jp-differences.md`) | `enemy_common` |
 | `$0F3E` | `obj_sounds` | 1 | object +`$3E`: sounds: high nibble hit, low nibble death | `EnemyLoadStats` |
 | `$0F42` | `obj_hp` | 2 | object +`$42`: hit points | `EnemyLoadStats` |
 | `$0F44` | `obj_hp_max` | 2 | object +`$44`: most hit points | `EnemyLoadStats` |
