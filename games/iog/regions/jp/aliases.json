@@ -2550,6 +2550,7 @@
     "native_mode_cop_008007": "CopVector",
     "native_mode_irq_00800F": "IrqVector",
     "native_mode_nmi_00800B": "NmiVector",
+    "overworld_names": "world_map_scene_names",
     "overworld_options": "world_map_options",
     "overworld_routes": "world_map_route_table",
     "palette_bundle_1685F7": "palette_bundle_will_normal",
