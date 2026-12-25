@@ -175,7 +175,7 @@
     "26411": "PlayerFall",
     "26487": "PlayerFalling",
     "26587": "PlayerFallingStep",
-    "26676": "PlayerActionsStep9",
+    "26676": "PlayerFallWaitStep",
     "26717": "PlayerActionsStep10",
     "27006": "PlayerActionsStep11",
     "27138": "PlayerShieldRaise",

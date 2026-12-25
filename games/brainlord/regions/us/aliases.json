@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "PlayerActionsStep9": "PlayerFallWaitStep",
     "PlayerAnimByDirection10": "PlayerJumpFallAnim",
     "PlayerAnimByDirection2": "AttackBareHandsBoomerangAnim",
     "PlayerAnimByDirection3": "AttackSwordAnim",
