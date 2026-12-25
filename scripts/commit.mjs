@@ -1,0 +1,131 @@
+// Commits the work on one game, and nothing else. Agents and people use this instead of `git add` and `git commit`.
+//
+//   npm run commit <game> -- "<message>" ["<paragraph>" ...]    each further text is a paragraph, such as Co-Authored-By
+//   npm run commit <game> -- --file=<message.txt>
+//
+// 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
+//    Every step must pass. In a region that game.json calls unfinished, a step may fail only if it also failed at the
+//    last commit made with this command: what once worked must keep working.
+// 2. Commits games/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
+//    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
+//    this path, and holds the lock of the index meanwhile. When another agent holds it, this waits.
+// 3. Commits local/<game>/ with the same message, when that is a Git repository of its own.
+//
+// It never pushes, and refuses to commit on main.
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { localDir } from './local.mjs';
+import { toolBuilds, toolState } from './tools.mjs';
+
+const STATE = 'last-commit.json';
+const wait = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+function git(cwd, args, { input, tries = 1 } = {}) {
+    for (let n = 1; ; n++) {
+        const run = spawnSync('git', args, { cwd, input, encoding: 'utf-8', maxBuffer: 1 << 28 });
+        if (run.status === 0) return run.stdout;
+        const why = `${run.stdout ?? ''}${run.stderr ?? ''}`.trim();
+        // Another agent is staging or committing: its lock is gone in a few seconds
+        if (n < tries && /index\.lock|cannot lock ref|Unable to create .*\.lock/.test(why)) { wait(500); continue; }
+        throw new Error(`git ${args[0]} failed: ${why}`);
+    }
+}
+
+/** What the last commit made with this command recorded in local/<game>/, or null */
+export function lastCommit(root, id) {
+    const path = join(localDir(root, id), STATE);
+    if (!existsSync(path)) return null;
+    try { return JSON.parse(readFileSync(path, 'utf-8')); } catch { return null; }
+}
+
+/** Why this gate result must not be committed: [] when it may */
+export function gateProblems(gate, manifest, before) {
+    const problems = gate.check ? [] : ['npm run check fails'];
+    if (!Object.keys(gate.regions).length) problems.push('no region was tested');
+    for (const [region, steps] of Object.entries(gate.regions)) for (const [step, passed] of Object.entries(steps)) {
+        if (passed) continue;
+        if (!manifest.regions[region].unfinished) problems.push(`${region}: ${step} fails`);
+        else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit`);
+    }
+    return problems;
+}
+
+/** A hash of everything Git sees below a path as it is on disk */
+function fingerprint(root, path) {
+    const hash = createHash('sha1');
+    for (const file of git(root, ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', path]).split('\0').filter(Boolean).sort()) {
+        hash.update(file).update('\0');
+        if (existsSync(join(root, file))) hash.update(readFileSync(join(root, file)));
+    }
+    return hash.digest('hex');
+}
+
+/** Commits games/<id>/ and nothing else. Returns the commit, or null when nothing changed. */
+export function commitGame(root, id, message, { tries = 240 } = {}) {
+    const path = `games/${id}`;
+    if (!git(root, ['status', '--porcelain', '--', path]).trim()) return null;
+    try {
+        git(root, ['add', '--all', '--', path], { tries });   // for new files: `commit --only` knows only what the index knows
+        git(root, ['commit', '--quiet', '--only', '--file=-', '--', path], { input: message, tries });
+    } catch (error) {
+        try { git(root, ['reset', '--quiet', '--', path], { tries }); } catch { /* the first error says more */ }
+        throw error;
+    }
+    const commit = git(root, ['log', '-1', '--format=%H', '--', path]).trim();
+    const other = git(root, ['show', '--format=', '--name-only', '-z', commit]).split('\0').filter(f => f && !f.startsWith(`${path}/`));
+    if (other.length) throw new Error(`commit ${commit.slice(0, 7)} also holds ${other.length} file(s) outside ${path}, such as ${other[0]}: stop and tell User`);
+    return commit;
+}
+
+function runGate(root, id) {
+    const dir = mkdtempSync(join(tmpdir(), 'gaia-gate-')), json = join(dir, 'gate.json');
+    try {
+        spawnSync(process.execPath, [join(root, 'scripts/gate.mjs'), id, '--no-compare', `--json=${json}`], { cwd: root, stdio: 'inherit' });
+        if (!existsSync(json)) throw new Error('the gate did not finish');
+        return JSON.parse(readFileSync(json, 'utf-8'));
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+export function commit(root, id, message, { gate = runGate, log = console.log } = {}) {
+    const path = `games/${id}`, manifest = JSON.parse(readFileSync(join(root, path, 'game.json'), 'utf-8'));
+    const branch = git(root, ['branch', '--show-current']).trim();
+    if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
+    const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
+    let made = null;
+    if (git(root, ['status', '--porcelain', '--', path]).trim()) {
+        const before = fingerprint(root, path), last = lastCommit(root, id), tools = toolBuilds(toolState(root));
+        const result = gate(root, id), problems = gateProblems(result, manifest, last);
+        if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
+        if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
+        made = commitGame(root, id, message);
+        mkdirSync(local, { recursive: true });
+        // A region that was not tested this time (no ROM) keeps what is known about it
+        writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, regions: { ...last?.regions, ...result.regions } }, null, 2) + '\n');
+        log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
+    } else log(`${path}: nothing to commit`);
+    if (versioned && git(local, ['status', '--porcelain']).trim()) {
+        git(local, ['add', '--all'], { tries: 20 });
+        git(local, ['commit', '--quiet', '--file=-'], { input: message, tries: 20 });
+        log(`Committed local/${id}: ${git(local, ['rev-parse', '--short', 'HEAD']).trim()}`);
+    } else if (!versioned) log(`local/${id} has no history: npm run local ${id} -- --init`);
+    const mine = git(root, ['status', '--porcelain', '--', path]).trim();
+    if (mine) log(`Left over in ${path}:\n${mine}`);
+    return made;
+}
+
+if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
+    const root = resolve(import.meta.dirname, '..');
+    if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
+    try {
+        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file='));
+        const [id, ...texts] = args.filter(a => !a.startsWith('--'));
+        if (unknown) throw new Error(`unknown option ${unknown}`);
+        const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
+        if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
+        commit(root, id, message);
+    } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
+}
