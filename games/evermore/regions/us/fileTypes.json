@@ -1,0 +1,16 @@
+{
+  "Assembly": {
+    "extension": "asm",
+    "type": "Assembly",
+    "isBlock": true
+  },
+  "Patch": {
+    "extension": "patch.asm",
+    "type": "Patch",
+    "isPatch": true
+  },
+  "Unknown": {
+    "extension": "unk",
+    "type": "Binary"
+  }
+}
