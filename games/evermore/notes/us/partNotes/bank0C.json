@@ -1,0 +1,5 @@
+{
+    "script_opcode_table": "Handler addresses for script opcodes $00-$C2, bank $8C. Opcodes without a handler point at ScriptOpUnused or one of the STP bytes before it, which stop the CPU.",
+    "ScriptOpUnused": "STP: an opcode without a handler stops the CPU.",
+    "ScriptRun": "Runs a script from the record at Y: takes the 3-byte script address from Y+0..2 into scriptPtr and sets Y+3 to 2. Each step reads one opcode byte at scriptPtr, advances the pointer and calls the handler from script_opcode_table. A handler returns with carry set to go on with the next opcode, carry clear to stop. On stop the pointer is written back to the record at $7E, unless its bank and high byte are 0. Seen in the emulator running scripts in bank $92."
+}

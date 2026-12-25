@@ -1,5 +1,6 @@
 {
     "114": "hdmaEnableShadow",
+    "130": "scriptPtr",
     "139": "mapHeaderPtr",
     "256": "frameCounter",
     "258": "frameCounter+2",

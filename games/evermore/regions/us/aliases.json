@@ -1,7 +1,11 @@
 {
   "unreleased": {
+    "binary_0CE8BD": "script_opcode_table",
     "code_008021": "Reset",
     "code_00823A": "NmiHandler",
-    "code_0084EA": "IrqHandler"
+    "code_0084EA": "IrqHandler",
+    "code_0CD096": "ScriptRun",
+    "code_0CE8BC": "ScriptOpUnused",
+    "loc_0CD0A6": "ScriptRunNextOp"
   }
 }
