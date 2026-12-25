@@ -78,6 +78,22 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
 - An address below `$8000` in a 2-byte pointer or a short `JSR`/`JMP` comes out of gaia-core as a plain number, because it could be RAM. The parts name their bank (`&anim_def$C3`) and the 18 short calls have an entry in `labels.json`, so both are references now.
 - `sound_upload` must run in a bank that shows the hardware registers (`$00`–`$3F`, `$80`–`$BF`). The interrupt code must stay where the vectors reach it, in bank `$00`.
 
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `MainLoop` | Waits for the NMI's bit in `$A5`, then runs the frame in the order above |
+| `MainLoopObjects` | Step 4 (a place inside `MainLoop`): reads the joypad, then runs the fixed slots from `$0400` and the object lists, each through the handler in its first three bytes (`JumpIndirect82`) |
+| `MainLoopEndFrame` | Clears `$A5` and goes back to `MainLoop` |
+| `WriteScrollRegisters` | Scroll of layers 1-3 and the Mode 7 matrix, from their copies in RAM |
+| `DmaCgramBuffer`, `DmaOamBuffer` | Colors (`$7E:2800`, `$200` bytes) and sprites (`$7E:2000`, `$220` bytes), by DMA |
+| `CommitVramDmaQueue` | Hands the sprite sheets queued in this frame (`$0300`) to the next vertical blank (`$0318`); not while the game is paused, so the last sheets stay |
+| `RunVramDmaQueue` | Sends the committed sprite sheets, 1 KB each (`DmaVramQueueEntry`) |
+| `UploadTileBlock` | Sends the block of animated or moving tiles described at `$0330`–`$033A` |
+| `VramWordPush`, `VramWordQueueRun` | Queue a single tilemap word, and write up to 6 of them a frame |
+| `VBlankQueuePush`, `VBlankQueueRunOne` | Queue a routine with its arguments for the vertical blank, and run one of them a frame |
+| `HdmaTableSwap` | Once a frame: takes over the HDMA channels set up for the next frame and points the writers at the other set of tables |
+
 ## See also
 
 - [actor-system.md](actor-system.md): the objects run by the loop
