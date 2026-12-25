@@ -2,5 +2,12 @@
     "32800": "Reset",
     "33338": "NmiHandler",
     "34026": "IrqHandler",
-    "38654": "SpriteTileUnpack"
+    "34188": "FrameWait",
+    "34199": "PadPressedClear",
+    "34203": "RandomNext",
+    "34264": "ScreenBlank",
+    "34298": "CgramUpload",
+    "34384": "VramUpload",
+    "38654": "SpriteTileUnpack",
+    "45599": "NumberToText"
 }

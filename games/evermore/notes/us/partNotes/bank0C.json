@@ -25,6 +25,7 @@
     "ResourceUnpackRing": "Mode 3: unpacks with a 4 KB ring buffer at $7F:A000-$AFFF (format not yet traced).",
     "script_opcode_table": "Handlers of the script opcodes $00-$C2, by opcode. Names of opcodes that did not run in the warp sweep follow the instruction list of SoEScriptDumper (black-sliver), checked against the handler where marked in the plan; several opcodes share one handler ($10/$14, $11/$15, $18/$1C, $19/$1D, $30-$32, $38/$3A, $39/$3B, $48-$4B).",
     "ScriptEvalExpr": "Evaluates the expression that follows in the script (constants, flag tests, reads of gameFlags and scriptTempVars, script arguments) and returns its value in A.",
+    "ScriptEvalExprToY": "Reads an expression operand of the event script (ScriptEvalExpr) and leaves its value in $4C and Y.",
     "ScriptOpBranch": "Opcode $04: jumps by the signed 16-bit offset that follows.",
     "ScriptOpBranchBack": "Opcode $05: jumps back by the 8-bit offset that follows.",
     "ScriptOpBranchIf": "Opcode $08: evaluates an expression; when it is not 0, jumps by the 16-bit offset that follows, else skips the offset.",

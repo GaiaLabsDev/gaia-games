@@ -55,7 +55,14 @@
     "code_008021": "Reset",
     "code_00823A": "NmiHandler",
     "code_0084EA": "IrqHandler",
+    "code_00858C": "FrameWait",
+    "code_008597": "PadPressedClear",
+    "code_00859B": "RandomNext",
+    "code_0085D8": "ScreenBlank",
+    "code_0085FA": "CgramUpload",
+    "code_008650": "VramUpload",
     "code_0096FE": "SpriteTileUnpack",
+    "code_00B21F": "NumberToText",
     "code_0C801F": "SoundUploadDriver",
     "code_0C805B": "SpcUploadFromTable",
     "code_0C810E": "SpcUpload",
@@ -124,8 +131,12 @@
     "code_0CE8B1": "ScriptOpResetGame",
     "code_0CE8BC": "ScriptOpUnused",
     "code_0CEA43": "ScriptEvalExpr",
+    "code_0CEC8E": "ScriptEvalExprToY",
     "code_0F8398": "BoyStatsUpdate",
     "code_0F857D": "DogStatsUpdate",
+    "code_1080CE": "ObjectScriptStartRun",
+    "code_1080D2": "ObjectScriptRun",
+    "code_10817B": "ObjectScriptStart",
     "loc_0CD0A6": "ScriptRunNextOp"
   }
 }

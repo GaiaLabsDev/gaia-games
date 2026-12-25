@@ -102,5 +102,6 @@
     "846001": "ScriptOpResetGame",
     "846012": "ScriptOpUnused",
     "846013": "script_opcode_table",
-    "846403": "ScriptEvalExpr"
+    "846403": "ScriptEvalExpr",
+    "846990": "ScriptEvalExprToY"
 }
