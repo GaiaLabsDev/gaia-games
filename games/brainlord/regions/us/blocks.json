@@ -183,7 +183,7 @@
                 "TextFnNothing": { "start": 181823, "end": 182571, "type": "Code" },
                 "menu_02C92B": { "start": 182571, "end": 182581, "type": "menu_2" },
                 "code_02C935": { "start": 182581, "end": 186782, "type": "Code" },
-                "binary_02D99E": { "start": 186782, "end": 187294, "type": "Binary" },
+                "text_fill_tiles": { "start": 186782, "end": 187294, "type": "Binary" },
                 "code_table_02DB9E": { "start": 187294, "end": 187318, "type": "@Code" },
                 "code_02DBB6": { "start": 187318, "end": 188127, "type": "Code" },
                 "words_02DEDF": { "start": 188127, "end": 188195, "type": "Word" },
@@ -257,7 +257,7 @@
                 "SoundDriverInit": { "start": 571392, "end": 571464, "type": "Code" },
                 "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
-                "binary_08B9E9": { "start": 571881, "end": 572011, "type": "Binary" },
+                "sound_ids": { "start": 571881, "end": 572011, "type": "Binary" },
                 "code_08BA6B": { "start": 572011, "end": 572012, "type": "Code" },
                 "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
             }
@@ -1027,11 +1027,6 @@
         }
     },
     "unknown": {
-        "raw_00C863": {
-            "parts": {
-                "binary_00C863": { "start": 51299, "end": 63232, "type": "Binary" }
-            }
-        },
         "raw_012000": {
             "parts": {
                 "binary_012000": { "start": 73728, "end": 74752, "type": "Binary" }
@@ -1042,69 +1037,9 @@
                 "binary_014400": { "start": 82944, "end": 86016, "type": "Binary" }
             }
         },
-        "raw_01953D": {
-            "parts": {
-                "binary_01953D": { "start": 103741, "end": 106496, "type": "Binary" }
-            }
-        },
-        "raw_01F900": {
-            "parts": {
-                "binary_01F900": { "start": 129280, "end": 131072, "type": "Binary" }
-            }
-        },
-        "raw_02FE7A": {
-            "parts": {
-                "binary_02FE7A": { "start": 196218, "end": 196608, "type": "Binary" }
-            }
-        },
-        "raw_03EE3C": {
-            "parts": {
-                "binary_03EE3C": { "start": 257596, "end": 262144, "type": "Binary" }
-            }
-        },
-        "raw_057D1B": {
-            "parts": {
-                "binary_057D1B": { "start": 359707, "end": 360448, "type": "Binary" }
-            }
-        },
-        "raw_0678A0": {
-            "parts": {
-                "binary_0678A0": { "start": 424096, "end": 425984, "type": "Binary" }
-            }
-        },
-        "raw_08F9F0": {
-            "parts": {
-                "binary_08F9F0": { "start": 588272, "end": 589824, "type": "Binary" }
-            }
-        },
         "raw_0BD800": {
             "parts": {
                 "binary_0BD800": { "start": 776192, "end": 777216, "type": "Binary" }
-            }
-        },
-        "raw_10FE34": {
-            "parts": {
-                "binary_10FE34": { "start": 1113652, "end": 1114112, "type": "Binary" }
-            }
-        },
-        "raw_12FCAD": {
-            "parts": {
-                "binary_12FCAD": { "start": 1244333, "end": 1245184, "type": "Binary" }
-            }
-        },
-        "raw_14F7F4": {
-            "parts": {
-                "binary_14F7F4": { "start": 1374196, "end": 1376256, "type": "Binary" }
-            }
-        },
-        "raw_15F64B": {
-            "parts": {
-                "binary_15F64B": { "start": 1439307, "end": 1441792, "type": "Binary" }
-            }
-        },
-        "raw_16F881": {
-            "parts": {
-                "binary_16F881": { "start": 1505409, "end": 1507328, "type": "Binary" }
             }
         }
     },

@@ -155,15 +155,9 @@
             }
         },
         "room_music": {
+            "crossPage": true,
             "parts": {
-                "MusicStopIfChanged": { "start": 163703, "end": 163838, "type": "Code" },
-                "binary_027F72": { "start": 163838, "end": 163840, "type": "Binary" }
-            }
-        },
-        "room_music_028000": {
-            "parts": {
-                "binary_027F74": { "start": 163840, "end": 163842, "type": "Binary" },
-                "code_028002": { "start": 163842, "end": 163920, "type": "Code" }
+                "MusicStopIfChanged": { "start": 163703, "end": 163920, "type": "Code" }
             }
         },
         "status_display": {
@@ -197,7 +191,7 @@
                 "TextFnNothing": { "start": 181554, "end": 182302, "type": "Code" },
                 "menu_02C81E": { "start": 182302, "end": 182312, "type": "menu_2" },
                 "code_02C828": { "start": 182312, "end": 186636, "type": "Code" },
-                "binary_02D90C": { "start": 186636, "end": 187148, "type": "Binary" },
+                "text_fill_tiles": { "start": 186636, "end": 187148, "type": "Binary" },
                 "code_table_02DB0C": { "start": 187148, "end": 187172, "type": "@Code" },
                 "code_02DB24": { "start": 187172, "end": 187981, "type": "Code" },
                 "words_02DE4D": { "start": 187981, "end": 188045, "type": "Word" },
@@ -271,7 +265,7 @@
                 "SoundDriverInit": { "start": 571392, "end": 571464, "type": "Code" },
                 "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
-                "binary_08B9E9": { "start": 571881, "end": 572011, "type": "Binary" },
+                "sound_ids": { "start": 571881, "end": 572011, "type": "Binary" },
                 "code_08BA6B": { "start": 572011, "end": 572012, "type": "Code" },
                 "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
             }
@@ -587,17 +581,11 @@
             }
         },
         "player_collision": {
+            "crossPage": true,
             "index": 2176,
             "indexY": 3840,
             "parts": {
-                "PlayerCellUnderTest": { "start": 32488, "end": 32768, "type": "Code" }
-            }
-        },
-        "player_collision_008000": {
-            "index": 2176,
-            "indexY": 3840,
-            "parts": {
-                "code_008000": { "start": 32768, "end": 33077, "type": "Code" },
+                "PlayerCellUnderTest": { "start": 32488, "end": 33077, "type": "Code" },
                 "bytes_008135": { "start": 33077, "end": 33093, "type": "Byte" },
                 "kind_rows_008145": { "start": 33093, "end": 33237, "type": "kind_row" },
                 "PlayerCellsTest": { "start": 33237, "end": 38323, "type": "Code" },
@@ -1040,11 +1028,6 @@
         }
     },
     "unknown": {
-        "raw_00C73C": {
-            "parts": {
-                "binary_00C73C": { "start": 51004, "end": 63232, "type": "Binary" }
-            }
-        },
         "raw_012000": {
             "parts": {
                 "binary_012000": { "start": 73728, "end": 74752, "type": "Binary" }
@@ -1055,79 +1038,9 @@
                 "binary_014400": { "start": 82944, "end": 86016, "type": "Binary" }
             }
         },
-        "raw_01953D": {
-            "parts": {
-                "binary_01953D": { "start": 103741, "end": 106496, "type": "Binary" }
-            }
-        },
-        "raw_01FFAD": {
-            "parts": {
-                "binary_01FFAD": { "start": 130989, "end": 131072, "type": "Binary" }
-            }
-        },
-        "raw_02FDE4": {
-            "parts": {
-                "binary_02FDE4": { "start": 196068, "end": 196608, "type": "Binary" }
-            }
-        },
-        "raw_03EE3C": {
-            "parts": {
-                "binary_03EE3C": { "start": 257596, "end": 262144, "type": "Binary" }
-            }
-        },
-        "raw_057D2A": {
-            "parts": {
-                "binary_057D2A": { "start": 359722, "end": 360448, "type": "Binary" }
-            }
-        },
-        "raw_065F58": {
-            "parts": {
-                "binary_065F58": { "start": 417624, "end": 425984, "type": "Binary" }
-            }
-        },
-        "raw_08AB72": {
-            "parts": {
-                "binary_08AB72": { "start": 568178, "end": 571392, "type": "Binary" }
-            }
-        },
-        "raw_08DEB8": {
-            "parts": {
-                "binary_08DEB8": { "start": 581304, "end": 589824, "type": "Binary" }
-            }
-        },
         "raw_0BD800": {
             "parts": {
                 "binary_0BD800": { "start": 776192, "end": 777216, "type": "Binary" }
-            }
-        },
-        "raw_10F5D9": {
-            "parts": {
-                "binary_10F5D9": { "start": 1111513, "end": 1114112, "type": "Binary" }
-            }
-        },
-        "raw_12F400": {
-            "parts": {
-                "binary_12F400": { "start": 1242112, "end": 1245184, "type": "Binary" }
-            }
-        },
-        "raw_14F782": {
-            "parts": {
-                "binary_14F782": { "start": 1374082, "end": 1376256, "type": "Binary" }
-            }
-        },
-        "raw_15F64B": {
-            "parts": {
-                "binary_15F64B": { "start": 1439307, "end": 1441792, "type": "Binary" }
-            }
-        },
-        "raw_16F85D": {
-            "parts": {
-                "binary_16F85D": { "start": 1505373, "end": 1507328, "type": "Binary" }
-            }
-        },
-        "raw_17F535": {
-            "parts": {
-                "binary_17F535": { "start": 1570101, "end": 1572864, "type": "Binary" }
             }
         }
     },
@@ -2781,21 +2694,13 @@
     },
     "fields": {
         "harpy": {
+            "crossPage": true,
             "scene": "field_5",
             "index": 3840,
             "parts": {
                 "frame_def_037F30": { "start": 229168, "end": 229298, "type": "frame_def" },
                 "anim_def_037FB2": { "start": 229298, "end": 229319, "type": "anim_def" },
-                "SpawnHarpy": { "start": 229319, "end": 229375, "type": "Code" },
-                "binary_037FFF": { "start": 229375, "end": 229376, "type": "Binary" }
-            }
-        },
-        "harpy_038000": {
-            "scene": "field_5",
-            "index": 3840,
-            "parts": {
-                "jsl_target_038000": { "start": 229376, "end": 229379, "type": "@Code" },
-                "code_038003": { "start": 229379, "end": 229977, "type": "Code" },
+                "SpawnHarpy": { "start": 229319, "end": 229977, "type": "Code" },
                 "box_038259": { "start": 229977, "end": 229985, "type": "box" },
                 "box_038261": { "start": 229985, "end": 229993, "type": "box" },
                 "box_038269": { "start": 229993, "end": 230001, "type": "box" },
@@ -2834,19 +2739,11 @@
             }
         },
         "tornado_b": {
+            "crossPage": true,
             "scene": "desert",
             "index": 3840,
             "parts": {
-                "code_147FF1": { "start": 1343473, "end": 1343487, "type": "Code" },
-                "binary_147FF0": { "start": 1343487, "end": 1343488, "type": "Binary" }
-            }
-        },
-        "tornado_b_148000": {
-            "scene": "desert",
-            "index": 3840,
-            "parts": {
-                "jsl_target_148000": { "start": 1343488, "end": 1343491, "type": "@Code" },
-                "code_148003": { "start": 1343491, "end": 1343608, "type": "Code" },
+                "code_147FF1": { "start": 1343473, "end": 1343608, "type": "Code" },
                 "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
                 "speeds_148080": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
                 "code_148088": { "start": 1343624, "end": 1343784, "type": "Code" },
@@ -2857,6 +2754,7 @@
     },
     "texts": {
         "dialogue_a": {
+            "movable": true,
             "parts": {
                 "text_1706A0": { "start": 1509024, "end": 1540060, "type": "Text" }
             }
@@ -2872,27 +2770,32 @@
             }
         },
         "room_and_event_texts": {
+            "movable": true,
             "parts": {
                 "text_17CC19": { "start": 1559577, "end": 1563427, "type": "Text" }
             }
         },
         "item_texts": {
+            "movable": true,
             "parts": {
                 "unused_text_17DB23": { "start": 1563427, "end": 1568092, "type": "Text" }
             }
         },
         "menu_texts_a": {
+            "movable": true,
             "parts": {
                 "about_spike_boots": { "start": 1568092, "end": 1568691, "type": "Text" },
                 "unused_text_17EFB3": { "start": 1568691, "end": 1568707, "type": "Text!" }
             }
         },
         "names": {
+            "movable": true,
             "parts": {
                 "name_remeer": { "start": 1568707, "end": 1569239, "type": "Text!" }
             }
         },
         "menu_texts_b": {
+            "movable": true,
             "parts": {
                 "word_status": { "start": 1569239, "end": 1570101, "type": "Text!" }
             }

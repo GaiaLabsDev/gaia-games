@@ -1,6 +1,6 @@
 # WRAM memory map
 
-Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–`$3F`). `regions/us/mnemonics.json` is made from the rows that have a name: `node scripts/analysis/make-mnemonics.mjs`. A name is given only where the code that writes and reads the address shows what it is; the last column names that code.
+Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–`$3F`). `regions/us/mnemonics.json` holds the rows that have a name. A name is given only where the code that writes and reads the address shows what it is; the last column names that code.
 
 ## Direct page
 

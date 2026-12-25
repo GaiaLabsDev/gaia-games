@@ -426,6 +426,7 @@
     "StatusDisplayTilesCopy": "Copies status_display_tiles_150000 to $7E:A700 and queues the upload to $5F80.",
     "StatusDisplayTilesCopyVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by StatusDisplayTilesCopy.",
     "TableColumnFill": "Writes $72 to every 18th byte at arg_ptr1, 16 times ($120 bytes).",
+    "text_fill_tiles": "512 bytes of the word $FF00: 2bpp tiles whose every pixel has colour 1. Sent by DMA channel 4 to video memory $4B00 and $4F00 (UploadTextBlocks, code_02DE6E: $1F0 and $1B0 bytes).",
     "text_routines_02C49B": "Routines of the text code [F6:n], long pointers.",
     "TextCallRoutine": "Code $F6: calls an entry of text_routines_02C49B.",
     "TextCallRoutineStart": "Keeps the text place in $03D9-$03DA, starts a new text and stops the typing sound.",

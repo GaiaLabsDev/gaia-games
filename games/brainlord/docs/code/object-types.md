@@ -4,7 +4,7 @@ A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names 
 
 Evidence marks used below:
 
-- **S**: spawned in the emulator and seen on screen (screenshots in `plans/mapping/mesen2-results/raw/types/`).
+- **S**: spawned in the emulator and seen on screen (screenshots in `local/brainlord/plans/mapping/mesen2-results/raw/types/`).
 - **G**: the gold value in the ROM equals the one in the walkthrough (reference-tables.md).
 - **R**: identified by the room it stands in or by the text shown there.
 - Names in *italics* are descriptions of ours; the guides do not name that object.
@@ -54,9 +54,9 @@ Sprite tiles are not loaded per room. Each frame of an animation names the one s
 | +3 | bits 6–7: flips; bit 5: fixed tile and palette, the piece names no sheet; bit 0: OAM size bit |
 | +4 | bits 2–7: sheet number; sheet address = graphics pointer (object +`$1A`) + number × `$400`; bits 0–1 always 0 |
 
-671 animations and 1,931 frames are typed (3,113 steps). `scripts/analysis/find-animations.mjs` finds them by format. Checks: no two records overlap; bits 0–1 of the sheet byte are 0 in every piece; all 52 animation pointers known from the code and the drop table are among them. The count bytes are plain data: after adding a step or a piece, the count must be raised by hand.
+671 animations and 1,931 frames are typed (3,113 steps). `local/brainlord/scripts/analysis/find-animations.mjs` finds them by format. Checks: no two records overlap; bits 0–1 of the sheet byte are 0 in every piece; all 52 animation pointers known from the code and the drop table are among them. The count bytes are plain data: after adding a step or a piece, the count must be raised by hand.
 
-The graphics are 50 files, `spritegfx_<address>` (`BitmapRaw`). Six enemy graphics starts land inside a room graphics window instead and appear as `<area>_gfx+offset` or `shared_gfx_<address>+offset`. Files start where the code points and run to the next start, so a file can still hold more than one object. `scripts/analysis/sprite-graphics-refs.mjs` lists each start with the enemy, drop or routine that uses it; `render-tiles.mjs` draws any range.
+The graphics are 50 files, `spritegfx_<address>` (`BitmapRaw`). Six enemy graphics starts land inside a room graphics window instead and appear as `<area>_gfx+offset` or `shared_gfx_<address>+offset`. Files start where the code points and run to the next start, so a file can still hold more than one object. `local/brainlord/scripts/analysis/sprite-graphics-refs.mjs` lists each start with the enemy, drop or routine that uses it; `render-tiles.mjs` draws any range.
 
 ## Types in the map lists
 
@@ -144,7 +144,7 @@ The game's own names of the twelve fighters, the matches and the payouts: [shops
 | `44` / `45` | Mace swinger, two colours | 148 / 152 | 11 / 12 | 2000 / 2400 |
 | `46` / `47` | Armored giant, silver / gold | 180 / 185 | 12 / 10 | 3400 / 4000 |
 
-The HP and attack columns of the first table can be printed again with `scripts/analysis/object-type-table.mjs`.
+The HP and attack columns of the first table can be printed again with `local/brainlord/scripts/analysis/object-type-table.mjs`.
 
 ## Looks of the people
 

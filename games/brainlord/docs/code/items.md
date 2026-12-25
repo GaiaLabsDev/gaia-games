@@ -1,6 +1,6 @@
 # Items, equipment, jades and magic
 
-All item data hangs off one directory of 44 long pointers, `item_directory_060000` (`$C6:0000`). `scripts/analysis/item-tables.mjs` prints every record with its name, description and price as text.
+All item data hangs off one directory of 44 long pointers, `item_directory_060000` (`$C6:0000`). `local/brainlord/scripts/analysis/item-tables.mjs` prints every record with its name, description and price as text.
 
 Where items are sold: [shops-and-arena.md](shops-and-arena.md).
 

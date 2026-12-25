@@ -587,6 +587,7 @@
     "184198": "TextUploadLower",
     "184229": "TextUploadUpper",
     "186539": "UploadTextBlocks",
+    "186782": "text_fill_tiles",
     "188203": "TextDrawTiles",
     "188240": "TextCopyBytes",
     "188259": "TextCopy",

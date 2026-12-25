@@ -17,7 +17,7 @@ You need your own ROM, without a 512-byte copier header.
 - [docs/README.md](docs/README.md): the documentation: code, areas, event flags, RAM, differences between the regions
 - [NOTICE.md](NOTICE.md): licenses, and what belongs to the rights holders
 
-The pages name extracted files (`extracted/…`). They exist only on your computer, in `local/brainlord/extracted/us/`, after `npm run extract brainlord us`. Plans, scripts and results that some pages name (`plans/`, `scripts/`, `artifacts/`) are from the original mapping work and not part of this repository.
+The pages name extracted files (`extracted/…`). They exist only on your computer, in `local/brainlord/extracted/us/`, after `npm run extract brainlord us`. Plans, scripts and results that some pages name (`local/brainlord/plans/`, `local/brainlord/scripts/`) belong to the mapping work: Git ignores `local/`, so they are not part of this repository.
 
 How to extract, test and work on the map: [README of this repository](../../README.md).
 

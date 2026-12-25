@@ -46,6 +46,7 @@
     "RoomLoadSub": "Called only by RoomLoad.",
     "RoomLoadSub3": "Called only by RoomLoad.",
     "RoomLoadSub3Object": "Object spawned by RoomLoadSub3.",
+    "sound_ids": "Byte n is n, for n = 0 to $81. SoundRingPushSound reads byte X and puts it into the command ring, so a sound number is sent as it is.",
     "SoundCallCommand15": "Sends sound call $15.",
     "SoundCallCommand16": "Sends sound call $16.",
     "SoundCallCommand17": "Sends sound call $17.",

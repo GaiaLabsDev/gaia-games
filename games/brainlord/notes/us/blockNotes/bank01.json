@@ -16,8 +16,6 @@
     "palettes": "Palette queue and palette fades.\n$C1:BE96-$C1:C452: 15 routines, 2 data parts.\n\nUsed from other blocks:\n- DmaCgramBuffer: interrupts_and_main_loop\n- PalettesSetBg: scene_loading\n- PalettesUpdate: interrupts_and_main_loop\n\nSee docs/code/room-loading.md, docs/code/text.md.",
     "raw_012000": "Raw bytes, no reader known.\n$C1:2000-$C1:23FF: 1 data part.",
     "raw_014400": "Raw bytes, no reader known.\n$C1:4400-$C1:4FFF: 1 data part.",
-    "raw_01953D": "Raw bytes, no reader known.\n$C1:953D-$C1:9FFF: 1 data part.",
-    "raw_01F900": "Raw bytes, no reader known.\n$C1:F900-$C1:FFFF: 1 data part.",
     "shop_lists": "Goods per shop, with flags.\n$C1:83C2-$C1:8A01: 25 data parts.\n\nSee docs/code/shops-and-arena.md.",
     "sprite_animation": "Animation steps, sprite graphics, OAM.\n$C1:C453-$C1:D748: 44 routines, 3 data parts.\n\nUsed from other blocks (8 of 26, most used first):\n- AnimStart: 63 blocks\n- SpriteUploadFull: 36 blocks\n- Anim2Start: 30 blocks\n- AnimDrawNoUpload: 29 blocks\n- SpritePaletteAlloc: 25 blocks\n- Anim2Draw: 24 blocks\n- AnimStartNoUpload: 21 blocks\n- PaletteSet: 21 blocks\n\nSee docs/code/main-loop.md, docs/code/object-types.md.",
     "title_screen": "Title screen frames and code, shared with events 3C and 3D.\n$C1:A000-$C1:A9C3: 11 routines, 41 data parts.\n\nUsed from other blocks:\n- TileAnimPause: 4 blocks\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",

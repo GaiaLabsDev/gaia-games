@@ -79,7 +79,7 @@ Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM 
 | Staff roll | `$D0:0000`, 2,139 bytes | `$C1:BE96`, 1,709 bytes |
 | Dictionary | 39 entries | 36 entries |
 
-1,609 Japanese texts have a US partner (`plans/mapping/specs/p13-text-pairs.json`: US address, Japanese address). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
+1,609 Japanese texts have a US partner (`local/brainlord/plans/mapping/specs/p13-text-pairs.json`: US address, Japanese address). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
 
 ## Data
 
@@ -90,6 +90,6 @@ Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM 
 
 ## How this was found
 
-`scripts/analysis/jp-crosswalk.mjs` lines the two ROMs up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. `port-to-jp.mjs` then carries blocks, files, names and overrides over. `bash scripts/analysis/regenerate-jp.sh` runs all of it and rebuilds the Japanese ROM: SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`, the same as a rebuild of the ROM as plain bytes.
+A byte alignment of the two ROMs (2026-12-22) lined them up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. The first Japanese map was carried over from the US one along these runs, and its byte-exact test passes (SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`). That carried-over map is not verified by hand yet: from 2026-12-25 the Japanese region grows alongside the US one, and every block is checked against the Japanese code itself, also where it equals the US block.
 
 The code differences come from comparing the two listings. The balance tables come from the item and enemy records, all of which were compared.

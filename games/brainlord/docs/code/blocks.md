@@ -1,13 +1,13 @@
 # Code and data blocks
 
-Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list comes from `plans/mapping/specs/p9-blocks.json`; `regenerate-blocks.sh` cuts the ROM at these addresses. This page is printed by `scripts/analysis/blocks-doc.mjs`.
+Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is `regions/us/blocks.json`; it changes only through `blocks`, and this page is kept in step by hand.
 
-- The borders are places that no private reference crosses (`scripts/analysis/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
+- The borders are places that no private reference crosses (`local/brainlord/scripts/analysis/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
 - Blocks are contiguous and stay at their original address, so the split does not change the ROM. Three blocks run over the end of a 32 KB page (`player_helpers`, `triggers`, `harpy`): they are marked `crossPage` and keep their place when the rest moves.
 - A block is in an area's group when only rooms of that area use it, and has a scene when only one room does. "Type" is the object type of [object-types.md](object-types.md), "event" and "trigger" are the numbers of [room-loading.md](room-loading.md).
 - Names say what the code was read to do. Numbered names (`event_0c`, `enemy_1f`) are not identified further.
 
-130 of 184 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). `scripts/analysis/find-movable.mjs` decides this from the listing and prints the reason for each pinned block:
+133 of 174 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). The reason for each pinned block, read from the listing:
 
 - **vectors**, **mirror**: the interrupt code and the two sound blocks need a certain bank;
 - **raw**: bytes no code is known to read;
@@ -45,6 +45,9 @@ Engine: boot, scenes, object lists, palettes, video, sound, text
 | `$C2:E3CF` | 958 | `new_game_and_flags` | yes |  | new game values, FlagSet, FlagClear, FlagTest |
 | `$C2:FD3F` | 315 | `sound_queue` | yes |  | SoundQueuePush and the queue |
 | `$C4:8000` | 2468 | `sound_upload` |  |  | upload to the sound CPU |
+| `$C4:89A4` | 4634 | `sound_tables` | yes |  | header, sets, instruments and sample table of the sound package |
+| `$C6:BDFC` | 618 | `sound_effects` | yes |  | table of the sound effects |
+| `$C6:D3B6` | 258 | `sound_songs` | yes |  | table of the songs |
 | `$C8:B800` | 2048 | `sound_manager` |  |  | sound uploads and sound CPU commands |
 | `$C8:C000` | 2141 | `scene_loading` | yes |  | loads a room or a Mode 7 picture |
 | `$C8:C85D` | 2767 | `map_scroll` | yes |  | camera and map drawing |
@@ -109,22 +112,9 @@ Bytes without a known reader
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C0:C863` | 11933 | `raw_00C863` |  |  | raw bytes, no reader known |
 | `$C1:2000` | 1024 | `raw_012000` |  |  | raw bytes, no reader known |
 | `$C1:4400` | 3072 | `raw_014400` |  |  | raw bytes, no reader known |
-| `$C1:953D` | 2755 | `raw_01953D` |  |  | raw bytes, no reader known |
-| `$C1:F900` | 1792 | `raw_01F900` |  |  | raw bytes, no reader known |
-| `$C2:FE7A` | 390 | `raw_02FE7A` |  |  | raw bytes, no reader known |
-| `$C3:EE3C` | 4548 | `raw_03EE3C` |  |  | raw bytes, no reader known |
-| `$C5:7D1B` | 741 | `raw_057D1B` |  |  | raw bytes, no reader known |
-| `$C6:78A0` | 1888 | `raw_0678A0` |  |  | raw bytes, no reader known |
-| `$C8:F9F0` | 1552 | `raw_08F9F0` |  |  | raw bytes, no reader known |
 | `$CB:D800` | 1024 | `raw_0BD800` |  |  | raw bytes, no reader known |
-| `$D0:FE34` | 460 | `raw_10FE34` |  |  | raw bytes, no reader known |
-| `$D2:FCAD` | 851 | `raw_12FCAD` |  |  | raw bytes, no reader known |
-| `$D4:F7F4` | 2060 | `raw_14F7F4` |  |  | raw bytes, no reader known |
-| `$D5:F64B` | 2485 | `raw_15F64B` |  |  | raw bytes, no reader known |
-| `$D6:F881` | 1919 | `raw_16F881` |  |  | raw bytes, no reader known |
 
 ## tables
 

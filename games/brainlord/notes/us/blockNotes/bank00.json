@@ -16,6 +16,5 @@
     "player_hit_boxes": "PlayerBodyBoxSet, PlayerShieldBoxSet (X = the player).\n$C0:BB77-$C0:BC0E: 2 routines.\n\nUsed from other blocks:\n- PlayerBodyBoxSet: player_actions, player_magic, player_weapons\n- PlayerShieldBoxSet: player_actions\n\nSee docs/code/actor-system.md, docs/code/text.md.",
     "player_magic": "Starts the spell object; table by magic id in spell_table_006D06.\n$C0:6BE6-$C0:7045: 9 routines, 2 data parts.\n\nUsed from other blocks:\n- PlayerMagicRelease: player_actions\n- code_006E02: player_actions\n\nSee docs/code/text.md.",
     "player_weapons": "Attack routine per weapon id, table weapon_attack_table_0072EB.\n$C0:7046-$C0:7E1D: 28 routines, 1 data part.\n\nUsed from other blocks:\n- code_007046: player_actions\n- code_007198: player_actions\n\nSee docs/code/text.md.",
-    "raw_00C863": "Raw bytes, no reader known.\n$C0:C863-$C0:F6FF: 1 data part.",
     "title_sequence": "Attract demo and Mode 7 picture, title sequence steps, their frames.\n$C0:0000-$C0:0D7D: 26 routines, 12 data parts.\n\nSee docs/code/object-types.md, docs/code/main-loop.md."
 }

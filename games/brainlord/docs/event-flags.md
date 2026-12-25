@@ -18,7 +18,7 @@ One bit array at `$7E:8158`. `FlagSet`, `FlagClear` and `FlagTest` (result in ca
 
 ## Story flags
 
-What sets the flag, in the order of the numbers. Basis: the text or routine named in the table below; the people and scenes come from `scripts/analysis/place-catalog.mjs --flags` (walkthrough/places.md). Read from the ROM, not checked in play. "Seen" means the text was shown once.
+What sets the flag, in the order of the numbers. Basis: the text or routine named in the table below; the people and scenes come from the place list in `local/brainlord/walkthrough/places.md`. Read from the ROM, not checked in play. "Seen" means the text was shown once.
 
 | Flag | Set when |
 |---|---|
@@ -64,7 +64,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 <!-- generated -->
 ## Every fixed number
 
-Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code computes (the ranges above) are not listed one by one.
+183 numbers. Numbers that the code computes (the ranges above) are not listed one by one.
 
 | Flag | Set by | Cleared by | Tested by |
 |---|---|---|---|

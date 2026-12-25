@@ -17,7 +17,7 @@ In the original ROM all sound data is one package from `$C4:89A4` to `$C8:AB71`.
 
 To play a song, `SoundSongSetFind` looks for a set (of 31) that has the song in its third list. If the loaded set does not have it, the whole set is sent to the sound chip: only the instruments, samples, effects and songs it names.
 
-`node --env-file=.env.local scripts/analysis/sound-package.mjs` prints the package; `--list` shows every piece. The pieces fill the range without a gap, except one zero byte after the driver.
+`node --env-file=.env.local local/brainlord/scripts/analysis/sound-package.mjs` prints the package; `--list` shows every piece. The pieces fill the range without a gap, except one zero byte after the driver.
 
 ## Files
 
@@ -52,7 +52,7 @@ Replace the file; it may have another size. The rebuild places it anywhere in an
 - A set's size word counts the bytes after it: change it with the lists.
 - Adding an entry means adding it to its table and raising the table's count.
 
-Checked: the free build (`pinnedLayout` off) moves every table and file, and the sound chip's memory after the title song is loaded matches the pinned build in every byte that does not change from run to run.
+Checked: the normal build (no `pinnedLayout` since 2026-12-25) moves every table and file, and the sound chip's memory after the title song is loaded matches the pinned build in every byte that does not change from run to run.
 
 ## Who asks for a song
 

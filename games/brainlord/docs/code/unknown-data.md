@@ -4,25 +4,26 @@ What is still `Binary` in `regions/us/blocks.json` without a known purpose, or t
 
 ## Free space
 
-Only zeros; the code never reads it. Room for additions.
+Only zeros; the code never reads it. Room for additions. The ranges between blocks belong to no block: the byte-exact test writes them as they were, and the normal build packs other data into them.
 
-| Address | Bytes | Block |
+| Address | Bytes | Where |
 |---|---|---|
-| `$C0:C863` | 11,933 | `raw_00C863` |
-| `$C1:953D` | 2,755 | `raw_01953D` |
-| `$C1:F900` | 1,792 | `raw_01F900` |
-| `$C2:FE7A` | 390 | `raw_02FE7A` |
-| `$C3:EE3C` | 4,548 | `raw_03EE3C` |
-| `$C5:7D1B` | 741 | `raw_057D1B` |
-| `$C6:78A0` | 1,888 | `raw_0678A0` |
-| `$C8:BA6C` | 1,428 | `sound_manager` |
-| `$C8:F9F0` | 1,552 | `raw_08F9F0` |
-| `$D0:FE34` | 460 | `raw_10FE34` |
-| `$D2:FCAD` | 851 | `raw_12FCAD` |
-| `$D4:F7F4` | 2,060 | `raw_14F7F4` |
-| `$D5:F64B` | 2,485 | `raw_15F64B` |
-| `$D6:F881` | 1,919 | `raw_16F881` |
-| `$D7:FACA` | 1,334 | `dialogue_b` |
+| `$C0:C863` | 11,933 | between blocks |
+| `$C1:953D` | 2,755 | between blocks |
+| `$C1:F900` | 1,792 | between blocks |
+| `$C2:FE7A` | 390 | between blocks |
+| `$C3:EE3C` | 4,548 | between blocks |
+| `$C5:7D1B` | 741 | between blocks |
+| `$C6:78A0` | 1,888 | between blocks |
+| `$C8:AB72` | 3,214 | between blocks |
+| `$C8:BA6C` | 1,428 | in `sound_manager` |
+| `$C8:F9F0` | 1,552 | between blocks |
+| `$D0:FE34` | 460 | between blocks |
+| `$D2:FCAD` | 851 | between blocks |
+| `$D4:F7F4` | 2,060 | between blocks |
+| `$D5:F64B` | 2,485 | between blocks |
+| `$D6:F881` | 1,919 | between blocks |
+| `$D7:FACA` | 1,334 | in `dialogue_b` |
 
 ## Data without a reader
 
@@ -44,4 +45,4 @@ No instruction with this address was found, and no logged play read it.
 
 Zeros behind the end of a list (`$C1:ADA9`, `$D4:9ECC`, `$D4:9FB1`, `$D4:A07A`, `$D4:A133`, `$D4:A207`), `$C0:058C`, `$C6:6079` and `$C6:60FB`.
 
-`$C0:7FFF`, `$C2:7FFF` and `$C3:7FFF` hold the first byte of an instruction whose other bytes stand in the next 32 KB page. `$C0:8000` and `$C2:8000` are the rest of it. A part cannot cross a page, so these stay bytes.
+The instructions that cross a 32 KB page (`$C0:7FFF`, `$C2:7FFF`, `$C3:7FFF`) are code: their blocks are `crossPage`.

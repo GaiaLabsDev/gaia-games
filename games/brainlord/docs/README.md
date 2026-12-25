@@ -1,6 +1,6 @@
 # Brain Lord documentation
 
-> Paths under `extracted/` are files that exist only on your computer, in `local/brainlord/extracted/us/`, after `npm run extract brainlord us`. Pages also name plans, scripts and results of the original mapping work (`plans/`, `scripts/`, `artifacts/`, `mesen2-…`); they are not part of this repository.
+> Paths under `extracted/` are files that exist only on your computer, in `local/brainlord/extracted/us/`, after `npm run extract brainlord us`. Pages also name plans, scripts and results of the mapping work under `local/brainlord/` (`plans/`, `scripts/`, `walkthrough/`, Mesen2 results in `plans/mapping/mesen2-results/`). Git ignores `local/`, so they are not part of this repository: they live on the computer of whoever does the mapping. Commands that run a script start in the root of gaia-games.
 
 What the mapping of the US ROM found out. Everything here was read from the code and data of the ROM or checked in the emulator, unless a page names a guide as its source. Things that are not known are marked as such.
 
