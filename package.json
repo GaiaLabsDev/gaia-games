@@ -29,7 +29,7 @@
     "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json"
   },
   "devDependencies": {
-    "@gaialabs/core": "1.0.17",
+    "@gaialabs/core": "1.0.19",
     "ajv": "8.20.0"
   }
 }
