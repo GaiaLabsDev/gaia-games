@@ -12,6 +12,8 @@ How the names were chosen:
 - The boss scenes follow "Boss 1", "Boss 2", "Boss 3", "Dragon" and "Boss 5".
 - `start`, `cutscene_065` and `cutscene_house` are set by code only. `start` is used at power-on and new game (`$C0:0331`, `$C0:0C2F`); its exact role is open.
 
+In the map, each header is labeled `<scene>_room`; a palette list, event list, trigger list or spawn list that only one scene uses is `<scene>_palettes`, `_events`, `_triggers` or `_spawns`.
+
 The files of a room (`regions/us/files.json`, `extracted/<area>/<scene>`) are sorted the same way: under a scene if only that scene, or headers on the same map, use them; under the area if several scenes do; under `system` with the name `shared_…` if several areas do. Scenes entered only by code do not count. `map` is the main layer, `map_layer2` the second one. The four `cellprops` files of the boss scenes are not used by any header; they are placed with the tile set they follow.
 
 "Leads to" lists the scenes named by the exit records of the lists its entries use, most frequent first. Entries often share a list, so not every exit can be reached from every scene.
