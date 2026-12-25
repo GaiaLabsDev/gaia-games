@@ -5,6 +5,7 @@
     "BossAbellRuinsPartCheck": "For the object in +$62: at HP 0 the boss goes on with BossAbellRuinsPartDeathWait (A = $FF); otherwise Z is set when that object's handler is $8E5E.",
     "BossAbellRuinsPartRoll": "Handler step; set by code_149250. The same as US with the JP addresses of its box and animations, and without the US cancelling of Slow and Stop (status bits 1 and 2) before DirectionTo16.",
     "BossAbellRuinsSuck": "Handler step; set by BossAbellRuinsSuckStart. JP moves with the speed table $1825 (US $1974), starts the tile list tile_frames_148AE5 (US tile_frames_148AF4) and does not cancel Slow and Stop (status bits 1 and 2).",
+    "BossAbellRuinsWalk": "After the start delay +$64: walks towards the player (BossAbellRuinsMove) with the body tile animation (BossAbellRuinsTileCycle); after $280 rounds (US $140) starts boss_abell_ruins_walk_tile_frames and BossAbellRuinsSuckStart.",
     "BossPlatinumShrineFlee": "While +$66 counts down: moves away from the player with the speed table $1825. US cancels Slow and Stop first (status bits 1 and 2) and uses the speed table $1834.",
     "BossPlatinumShrineMove": "Moves in the 4-way direction +$68 with the speed table $1825 (standing still at HP 0); clears +$6A when it runs into something. US cancels Slow and Stop (status bits 1 and 2) before each move and uses the speed table $1834.",
     "BossPlatinumShrineRandomTurn2": "Picks a new direction (+$60) and a random run length (+$63), with the speed table $1925 (US $1934). JP does not cancel Slow and Stop (status bits 1 and 2), as US does.",

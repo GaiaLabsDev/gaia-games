@@ -449,6 +449,14 @@
     "1569222": "name_iron_bear",
     "1569231": "name_king_bull",
     "1569239": "word_status",
+    "1569245": "word_items",
+    "1569250": "word_magic",
+    "1569263": "word_hp",
+    "1569269": "word_power",
+    "1569274": "word_guard",
     "1569297": "word_yes",
-    "1569301": "word_no"
+    "1569301": "word_no",
+    "1569310": "word_free",
+    "1569415": "word_poison",
+    "1569419": "word_paralysis"
 }
