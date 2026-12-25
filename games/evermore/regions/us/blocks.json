@@ -74,7 +74,13 @@
         },
         "chunk_040000": {
             "parts": {
-                "binary_040000": { "start": 262144, "end": 294912, "type": "Binary" }
+                "binary_040000": { "start": 262144, "end": 285961, "type": "Binary" },
+                "formula_names": { "start": 285961, "end": 286031, "type": "&Text$C4" },
+                "binary_045D4F": { "start": 286031, "end": 286033, "type": "Binary" },
+                "formula_descriptions": { "start": 286033, "end": 286103, "type": "&Text$C4" },
+                "binary_045D97": { "start": 286103, "end": 286894, "type": "Binary" },
+                "names_0460AE": { "start": 286894, "end": 292892, "type": "Text" },
+                "binary_04781C": { "start": 292892, "end": 294912, "type": "Binary" }
             }
         },
         "chunk_048000": {
@@ -216,7 +222,9 @@
                 "code_0CB05F": { "start": 831583, "end": 832158, "type": "Code" },
                 "binary_0CB29E": { "start": 832158, "end": 832859, "type": "Binary" },
                 "code_0CB55B": { "start": 832859, "end": 833005, "type": "Code" },
-                "binary_0CB5ED": { "start": 833005, "end": 836600, "type": "Binary" },
+                "binary_0CB5ED": { "start": 833005, "end": 834560, "type": "Binary" },
+                "goods_names": { "start": 834560, "end": 834626, "type": "&Text$C4" },
+                "binary_0CBC42": { "start": 834626, "end": 836600, "type": "Binary" },
                 "code_0CC3F8": { "start": 836600, "end": 837129, "type": "Code" },
                 "binary_0CC609": { "start": 837129, "end": 837323, "type": "Binary" },
                 "code_0CC6CB": { "start": 837323, "end": 838720, "type": "Code" },
