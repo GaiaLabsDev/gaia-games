@@ -405,7 +405,7 @@ Actors in this bank pull in shared includes from the engine:
 - `hidden_red_jewel` — includes `HiddenRedJewelInventoryFull` (“inventory full”) jumped to by NPC gift scripts (e.g. `sc01_fisherman`, `ec0A_right_guard`), not a jewel fanfare
 - `oneshot_palette_flash_*` — palette flash effects used by prison and barrier-reveal actors
 - `oam_digit_compose` — digit display for `it1B_trial` countdown timer
-- `table_0EE000` / `table_0EDA00` — metasprite tables referenced by prison and spirit actors
+- `spriteset_pickups_effects` / `spriteset_npc_props` — metasprite tables referenced by prison and spirit actors
 
 ### 4.5 Narrative Flow
 

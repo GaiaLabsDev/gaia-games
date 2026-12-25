@@ -2,11 +2,11 @@
     "system": {
         "chunk_008000": {
             "parts": {
-                "emulation_mode_reset_008000": { "start": 32768, "end": 32775, "type": "Code" },
-                "native_mode_cop_008007": { "start": 32775, "end": 32779, "type": "Code" },
-                "native_mode_nmi_00800B": { "start": 32779, "end": 32783, "type": "Code" },
-                "native_mode_irq_00800F": { "start": 32783, "end": 34652, "type": "Code" },
-                "code_00875C": { "start": 34652, "end": 47867, "type": "Code" }
+                "ResetVector": { "start": 32768, "end": 32775, "type": "Code" },
+                "CopVector": { "start": 32775, "end": 32779, "type": "Code" },
+                "NmiVector": { "start": 32779, "end": 32783, "type": "Code" },
+                "IrqVector": { "start": 32783, "end": 34652, "type": "Code" },
+                "GenHdmaSine": { "start": 34652, "end": 47867, "type": "Code" }
             }
         },
         "table_018000": {
@@ -19,24 +19,24 @@
                 "scene_warps": { "start": 98844, "end": 108870, "type": "&warp_def" }
             }
         },
-        "table_01A946": {
+        "forced_walk_pan_table": {
             "parts": {
-                "table_01A946": { "start": 108870, "end": 109254, "type": "&Binary" }
+                "forced_walk_pan_table": { "start": 108870, "end": 109254, "type": "&Binary" }
             }
         },
-        "reward_table": {
+        "enemy_clear_reward_table": {
             "parts": {
-                "reward_table": { "start": 109254, "end": 109510, "type": "Byte" }
+                "enemy_clear_reward_table": { "start": 109254, "end": 109510, "type": "Byte" }
             }
         },
-        "dir_sprite_table": {
+        "walk_step_table": {
             "parts": {
-                "dir_sprite_table": { "start": 109510, "end": 109528, "type": "direction-velocity" }
+                "walk_step_table": { "start": 109510, "end": 109528, "type": "direction-velocity" }
             }
         },
-        "stats_table": {
+        "enemy_stats_table": {
             "parts": {
-                "stats_table": { "start": 109528, "end": 109968, "type": "enemy-stats" }
+                "enemy_stats_table": { "start": 109528, "end": 109968, "type": "enemy-stats" }
             }
         },
         "table_01AD90": {
@@ -49,15 +49,15 @@
                 "table_01B06E": { "start": 110702, "end": 115564, "type": "&delta-node" }
             }
         },
-        "binary_01C36C": {
+        "math_lookup_tables": {
             "parts": {
-                "binary_01C36C": { "start": 115564, "end": 115773, "type": "Byte" },
-                "binary_01C43D": { "start": 115773, "end": 115837, "type": "Byte" },
+                "slope_curve_table": { "start": 115564, "end": 115773, "type": "Byte" },
+                "sine_table_8bit": { "start": 115773, "end": 115837, "type": "Byte" },
                 "signed_cosine_table_8bit": { "start": 115837, "end": 116093, "type": "Byte" },
-                "binary_01C57D": { "start": 116093, "end": 116349, "type": "Word" },
+                "sine_table_16bit": { "start": 116093, "end": 116349, "type": "Word" },
                 "cosine_table_16bit": { "start": 116349, "end": 116605, "type": "Word" },
                 "neg_sine_halfwave_16bit": { "start": 116605, "end": 117117, "type": "Word" },
-                "binary_01C97D": { "start": 117117, "end": 117373, "type": "Word" }
+                "cosine_table_16bit_tail": { "start": 117117, "end": 117373, "type": "Word" }
             }
         },
         "string_templates": {
@@ -80,11 +80,11 @@
                 "event_block_table": { "start": 119799, "end": 121063, "type": "event-block-def" }
             }
         },
-        "hdma_channel_config": {
+        "hdma_ramp_tables": {
             "parts": {
                 "hdma_channel_config": { "start": 121063, "end": 121127, "type": "Byte" },
                 "hdma_entry_stride_by_mode": { "start": 121127, "end": 121140, "type": "Byte" },
-                "array_01D934": { "start": 121140, "end": 121242, "type": "ramp-motion" }
+                "ramp_motion_curves": { "start": 121140, "end": 121242, "type": "ramp-motion" }
             }
         },
         "body_table": {
@@ -113,10 +113,10 @@
             "parts": {
                 "code_038000": { "start": 229376, "end": 230350, "type": "Code" },
                 "word_0383CE": { "start": 230350, "end": 230408, "type": "Word" },
-                "code_038408": { "start": 230408, "end": 231080, "type": "Code" },
+                "ItemUseDispatch": { "start": 230408, "end": 231080, "type": "Code" },
                 "code_0386A8": { "start": 231080, "end": 231755, "type": "Code" },
                 "dialogstring_03894B": { "start": 231755, "end": 231777, "type": "DialogString" },
-                "code_038961": { "start": 231777, "end": 240319, "type": "Code" }
+                "UseItem_WindFlute_Effect": { "start": 231777, "end": 240319, "type": "Code" }
             }
         },
         "chunk_058000": {
@@ -150,9 +150,9 @@
                 "actor_def_0A8000": { "start": 688128, "end": 720734, "type": "actor_def" }
             }
         },
-        "table_0EE000": {
+        "spriteset_pickups_effects": {
             "parts": {
-                "table_0EE000": { "start": 974848, "end": 982479, "type": "&sprite_set" }
+                "spriteset_pickups_effects": { "start": 974848, "end": 982479, "type": "&sprite_set" }
             }
         },
         "chunk_0B8000": {
@@ -160,9 +160,9 @@
                 "actor_def_0B8000": { "start": 753664, "end": 785001, "type": "actor-def" }
             }
         },
-        "parallax_thinker": {
+        "scanline_band_hdma_thinker": {
             "parts": {
-                "parallax_thinker": { "start": 47867, "end": 48638, "type": "thinker-def" }
+                "scanline_band_hdma_thinker": { "start": 47867, "end": 48638, "type": "thinker-def" }
             }
         },
         "scene_actors": {
@@ -182,11 +182,11 @@
                 "scene_meta": { "start": 884736, "end": 896977, "type": "scene-meta" }
             }
         },
-        "overworld_routes": {
+        "world_map_route_table": {
             "scene": "world_map",
             "movable": true,
             "parts": {
-                "overworld_routes": { "start": 240319, "end": 241436, "type": "&route-step" }
+                "world_map_route_table": { "start": 240319, "end": 241436, "type": "&route-step" }
             }
         },
         "overworld_names": {
@@ -207,8 +207,8 @@
             }
         },
         "palette_bundles": { "start": 1474560, "end": 1496414, "type": "&palette-bundle" },
-        "table_0EDA00": { "start": 973312, "end": 974144, "type": "&sprite_set" },
-        "table_108000": { "start": 1081344, "end": 1085191, "type": "&sprite_set" },
+        "spriteset_npc_props": { "start": 973312, "end": 974144, "type": "&sprite_set" },
+        "inventory_spritemap": { "start": 1081344, "end": 1085191, "type": "&sprite_set" },
         "inventory_bg3_scroll_hdma": { "start": 48638, "end": 48669, "type": "thinker-def", "scene": "inventory", "movable": true },
         "diary_menu_window_dma": { "start": 48671, "end": 48903, "type": "thinker-def", "scene": "diary_menu", "movable": true },
         "spriteset_aura": { "start": 1544192, "end": 1544618, "type": "&sprite-set" },
@@ -252,7 +252,7 @@
             "scene": "south_cape",
             "movable": true,
             "parts": {
-                "h_sc01_actor_048004": { "start": 294916, "end": 295080, "type": "actor_def" }
+                "sc01_seagull": { "start": 294916, "end": 295080, "type": "actor_def" }
             }
         },
         "sc01_girl1": {
@@ -462,7 +462,7 @@
             "scene": "wills_house",
             "movable": true,
             "parts": {
-                "h_sc06_actor_04A1C2": { "start": 303554, "end": 303604, "type": "actor_def" }
+                "sc06_wills_pet": { "start": 303554, "end": 303604, "type": "actor_def" }
             }
         },
         "sc06_monologue": {
@@ -578,7 +578,7 @@
             "scene": "edward_castle",
             "movable": true,
             "parts": {
-                "h_ec0A_actor_04C0EE": { "start": 311534, "end": 311538, "type": "actor_def" }
+                "ec0A_null_actor": { "start": 311534, "end": 311538, "type": "actor_def" }
             }
         },
         "ec0A_edwina": {
@@ -752,7 +752,7 @@
         "ec_actor_04FCFB": {
             "movable": true,
             "parts": {
-                "h_ec_actor_04FCFB": { "start": 326907, "end": 327014, "type": "actor_def" }
+                "ec_proximity_door_toggle": { "start": 326907, "end": 327014, "type": "actor_def" }
             }
         }
     },
@@ -930,7 +930,7 @@
             "scene": "stone_lord_plates",
             "movable": true,
             "parts": {
-                "h_ir1F_actor_09C489": { "start": 360611, "end": 360652, "type": "actor_def" }
+                "ir1F_plate_gate_opener": { "start": 360611, "end": 360652, "type": "actor_def" }
             }
         },
         "ir1E_actor_09C4B2": {
@@ -944,14 +944,14 @@
             "scene": "larai_cliff_back",
             "movable": true,
             "parts": {
-                "h_ir1E_actor_09C54D": { "start": 360807, "end": 360829, "type": "actor_def" }
+                "ir1E_cliff_mantel_a": { "start": 360807, "end": 360829, "type": "actor_def" }
             }
         },
         "ir1E_actor_09C563": {
             "scene": "larai_cliff_back",
             "movable": true,
             "parts": {
-                "h_ir1E_actor_09C563": { "start": 360829, "end": 360851, "type": "actor_def" }
+                "ir1E_cliff_mantel_b": { "start": 360829, "end": 360851, "type": "actor_def" }
             }
         },
         "ir1D_wind_melody": {

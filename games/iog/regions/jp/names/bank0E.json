@@ -1,4 +1,7 @@
 {
+    "950424": "freedan_anim_00_idle_south",
+    "950430": "freedan_anim_01_idle_north",
+    "950436": "freedan_anim_02_idle_west",
     "950442": "freedan_anim_03_idle_east",
     "950448": "freedan_anim_04",
     "950454": "freedan_anim_05",
@@ -72,6 +75,7 @@
     "951942": "freedan_anim_49_wall_attack_north",
     "951976": "freedan_anim_4A",
     "951982": "freedan_anim_4B",
+    "973312": "spriteset_npc_props",
     "973334": "npc_props_00_door_open",
     "973340": "npc_props_01_door_closed",
     "973346": "npc_props_02_bones",
@@ -83,6 +87,7 @@
     "973406": "npc_props_08_campfire",
     "973424": "npc_props_09",
     "973430": "npc_props_0A_kara",
+    "974848": "spriteset_pickups_effects",
     "974974": "pickups_effects_00_red_jewel",
     "974980": "pickups_effects_01_death_flash",
     "975054": "pickups_effects_04_gem1",

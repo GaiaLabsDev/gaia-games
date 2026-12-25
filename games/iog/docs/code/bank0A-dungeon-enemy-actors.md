@@ -407,7 +407,7 @@ late-midgame dungeon with mechanized enemies. The Viper boss fight alone takes
 | `sg4D_dynapede` | 758 | **Dynapede** — Centipede-like enemy with two sprite variants (`sg4D_dynapede` sprite `#25`, `sg4D_dynapede2` sprite `#23`). `$0080` on `$12`, `SetDeathCallback`. Navigates along solid tiles via player-relative branching and RNG, extensive `BranchIfSolid*`/`BranchIfSolidOffset` maze-following. Horizontal lunge: `StageSpriteMoveX` frame `#28`, toggles `$4000` on `$12`. Vertical lunge: frames `#26`/`#27` with `StageForceMoveY`. **Death**: orientation-dependent anim from lookup table `byte_0AC79A` indexed by sprite ID; spawns up to 7 gravity-driven body-part projectiles with varied X velocity; sound `$0E0E`; `StandardEnemyDefeatHandler`. |
 | `sg4E_nitropede` | 1,214 | **Nitropede** — Explosive palette `#04` upgrade of Dynapede. Inherits pathfinding with extra RNG branches. New **vertical nitro boost**: detects open space via multiple `BranchIfSolidOffset` checks at Y=`#$FC`/`#$04`, plays frames `#2F`→`#30`, `$0300` on `$10` (invuln/ghost), `StageSpriteLoopMoveY`, recovery frame `#39`. **Multi-phase death**: flashes → body burst → 7 fire fragments with RNG spread → fragments hit ground, become scorch marks (frame `#31` loop) or die on solid collision. Sound `$0505`. |
 | `sg4E_plasma_snake` | 352 | **Plasma Snake** — Three-segment chain enemy (head + 2 tail pieces spawned at init). Two map variants: variant 0 = faster (`StageSpriteLoopMoveXY` speed `#12,#11`), variant 1 = slower (`#02,#01`). Head patrols along walls in closed loop via `BranchIfSolidOffset` corner checks. Tail segments copy head's movement state each frame, chain `$24` links. Environment hazard — damage via `$02` flag contact. No hit/death callbacks. |
-| `sg_actors_0ADA52` | 230 | **Directional Burst Debris** — Shared projectile/shrapnel library (8 entry points) spawned by Cyber body segments. Each plays metasprite explosion (`table_0EE000`), force-moves in a specific direction with flips, loops until wall hit (`$10` bit `$4000`), then dies. Directions: vertical drop, diagonal up-right (×2 w/ flips), right (×2 w/ flips), diagonal down-right (×2 w/ flips), down. Also referenced by `pyCC_mystic_ball`. |
+| `sg_actors_0ADA52` | 230 | **Directional Burst Debris** — Shared projectile/shrapnel library (8 entry points) spawned by Cyber body segments. Each plays metasprite explosion (`spriteset_pickups_effects`), force-moves in a specific direction with flips, loops until wall hit (`$10` bit `$4000`), then dies. Directions: vertical drop, diagonal up-right (×2 w/ flips), right (×2 w/ flips), diagonal down-right (×2 w/ flips), down. Also referenced by `pyCC_mystic_ball`. |
 
 #### Viper Boss Fight (2,974 bytes)
 
@@ -598,7 +598,7 @@ Many actors in this bank reference shared engine code:
 - `StandardEnemyDefeatHandler` — standard defeat animation/reward
 - `sE6_gaia` — Dark Space form-change system (bosses only)
 - `enemy_stats_table` — HP/ATK/DEF/EXP lookup
-- `table_0EE000` — metasprite frame definitions
+- `spriteset_pickups_effects` — metasprite frame definitions
 - `smooth_follow` — homing projectile/follower system
 - `SetPlayerIgnoreContactFlag` — player actor `$10` bit `$0200` for combat skip after boss defeat (shared within this bank)
 - `ActorMidpointCalc` — chain/tail midpoint following (shared within this bank)

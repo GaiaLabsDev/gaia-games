@@ -712,7 +712,7 @@ Staging stores frame in `$28`, optional loop `$7F0016`, movement indices in `$7F
 #### `$88` — `SetMetasprite`
 - **Handler:** `cop_handler_88_009F8F`
 - **Params:** `@&sprite_set` (Word + bank) → `$7F0006/$08`.
-- **Usage:** Point at a different spritesheet before staging frames (breakable walls load `table_0EE000`, then `$80`/`$89`).
+- **Usage:** Point at a different spritesheet before staging frames (breakable walls load `spriteset_pickups_effects`, then `$80`/`$89`).
 
 #### `$89` — `AnimOnce`
 - **Handler:** `cop_handler_89_009FAA`

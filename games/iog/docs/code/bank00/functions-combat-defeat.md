@@ -312,7 +312,7 @@ Also called directly from some enemy actor scripts (not only through `StandardEn
 ### Description
 
 Enemy drop spawner with fixed-type entries plus an HP-tier weighted picker. Each handler:
-1. Sets up a metasprite from `spriteset_pickups_effects` (the extracted label for the table formerly called `table_0EE000`)
+1. Sets up a metasprite from `spriteset_pickups_effects` (the extracted label for the table formerly called `spriteset_pickups_effects`)
 2. Spawns a friendly pickup actor (`$10` bit `$0020`) at the death position via `SpawnListAppend`
 3. Writes the item id to `$chatPtr,X` for `InteractionDamage_NPCChat` → `GiveItemToPlayer`
 4. Runs a shimmer/blink animation, then dies (`collect_handler_gem` only nudges gems toward the player)
