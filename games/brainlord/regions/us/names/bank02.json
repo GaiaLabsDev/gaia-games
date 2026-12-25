@@ -585,6 +585,8 @@
     "175256": "ItemWindowRowsUpload",
     "175429": "WindowSaveRows0And3",
     "175546": "WindowRows0And3Upload",
+    "175647": "item_cursor_corner_tiles",
+    "175655": "item_cursor_blank_tiles",
     "175663": "item_grid_cell_places",
     "175711": "ArenaStakeDrawSub",
     "175904": "MenuDrawScrollArrows",
