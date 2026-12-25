@@ -17,12 +17,12 @@
   "nativeCop": 34910,
   "nativeBrk": 34911,
   "nativeAbort": 65535,
-  "nativeNmi": 33338,
+  "nativeNmi": "NmiHandler",
   "vectorFFEC": 32800,
-  "nativeIrq": 34026,
+  "nativeIrq": "IrqHandler",
   "emulationCop": 65535,
   "emulationAbort": 65280,
-  "emulationNmi": 33338,
-  "emulationReset": 32800,
-  "emulationBrk": 34026
+  "emulationNmi": "NmiHandler",
+  "emulationReset": "Reset",
+  "emulationBrk": "IrqHandler"
 }

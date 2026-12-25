@@ -1,0 +1,7 @@
+{
+  "unreleased": {
+    "code_008021": "Reset",
+    "code_00823A": "NmiHandler",
+    "code_0084EA": "IrqHandler"
+  }
+}

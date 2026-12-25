@@ -1,0 +1,5 @@
+{
+    "32800": "Reset",
+    "33338": "NmiHandler",
+    "34026": "IrqHandler"
+}
