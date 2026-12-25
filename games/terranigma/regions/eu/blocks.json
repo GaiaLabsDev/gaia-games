@@ -2734,7 +2734,8 @@
                 "binary_0DBC5B": { "start": 900187, "end": 900291, "type": "Word" },
                 "binary_0DBCC3": { "start": 900291, "end": 900293, "type": "Word" },
                 "binary_0DBCC5": { "start": 900293, "end": 900489, "type": "&Binary" },
-                "binary_0DBD89": { "start": 900489, "end": 902992, "type": "Binary" },
+                "binary_0DBD89": { "start": 900489, "end": 902909, "type": "Binary" },
+                "binary_0DC6FD": { "start": 902909, "end": 902992, "type": "Binary" },
                 "binary_0DC750": { "start": 902992, "end": 903073, "type": "Code" },
                 "binary_0DC7A1": { "start": 903073, "end": 917504, "type": "Binary" }
             }
