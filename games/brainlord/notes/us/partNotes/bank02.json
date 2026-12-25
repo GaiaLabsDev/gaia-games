@@ -2,7 +2,7 @@
     "AheadTouchesObject": "Carry set when the point in front of the object is within 8 pixels of object Y.",
     "ArenaBetAgainAnswer": "On yes, \"Hey, hey! It's a good card.\" and the scene change to the next match; otherwise closes the gold window.",
     "ArenaBetAgainAsk": "Asks \"Bet on the next card?\".",
-    "ArenaBetPay": "Entry of code_table_02576D: the stake is (tens digit +$52 × 10 + units digit +$50) × 10 G; GoldPayAndShow pays it (ArenaBetShortStart when the gold is short), then ArenaPayoutFind.",
+    "ArenaBetPay": "Entry of arena_bet_pay_handlers: the stake is (tens digit +$52 × 10 + units digit +$50) × 10 G; GoldPayAndShow pays it (ArenaBetShortStart when the gold is short), then ArenaPayoutFind.",
     "ArenaBetResultText": "After a bet: adds the winnings to the gold and runs the result text, then ArenaBetAgainAsk.",
     "ArenaBetShortText": "When the gold does not cover the stake (ArenaBetShortStart): \"The minimum is 100 G. How much do you want to bet?\" again, then ArenaBetShortTextBack.",
     "ArenaBetShortTextBack": "Runs the text, then goes back to the menu before (MenuBack).",
