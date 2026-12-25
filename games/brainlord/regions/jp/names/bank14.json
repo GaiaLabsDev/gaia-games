@@ -13,6 +13,8 @@
     "1311480": "SaveSlotAddress",
     "1311529": "SaveSlotsUsed",
     "1311573": "SaveSlotInput",
+    "1311820": "save_slot_bits",
+    "1311822": "save_slot_move_bits",
     "1311826": "SaveSlotInput2",
     "1312077": "TitleSeqEnixLogoObject",
     "1312342": "SaveDataButtonWait",

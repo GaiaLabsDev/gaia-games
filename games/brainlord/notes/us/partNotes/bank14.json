@@ -354,6 +354,8 @@
     "SandWormSpawnPart": "Spawns SandWormSpawnPartObject sharing the object's record, stats, direction and flags, with it in +$52.",
     "SandWormSpawnPartObject": "Object spawned by SandWormSpawnPart.",
     "SandWormStepUnused": "Not called. Despawns far away (SandWormParent64Dec), uploads, then wanders (EnemyWander4).",
+    "save_slot_bits": "Bit of each save slot (0, 1) in the used-file bits that SaveSlotsUsed puts in $72.",
+    "save_slot_move_bits": "Two bytes per save slot: the used-file bits that let the cursor move with Up, then with Down; with none of them set in $72 the cursor stays.",
     "SaveCopyCheck": "Tests the copy at [$8B]: no mark at all = never used, gets the mark, carry clear; damaged mark or wrong checksum = emptied, carry set; otherwise carry clear.",
     "SaveCopyConfirmed": "Copies the file and its second copy.",
     "SaveCopyQuit": "Back out of copying.",

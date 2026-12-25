@@ -923,6 +923,8 @@
     "words_055DCA": "door_drop_ids",
     "words_101119": "jade_beside_player_offsets",
     "words_10111D": "jade_beside_player_offsets_vram",
+    "words_14044C": "save_slot_bits",
+    "words_14044E": "save_slot_move_bits",
     "words_144025": "event08_push_speeds",
     "words_144035": "event08_push_steps",
     "words_14435E": "event10_push_speeds",
