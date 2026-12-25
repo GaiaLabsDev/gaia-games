@@ -71,6 +71,7 @@
     "168481": "SpcSendHeader",
     "168540": "SpcIplHandshake",
     "168598": "SpcSendRecord",
+    "168657": "spc_sound_engine",
     "171632": "UploadCgramPalette",
     "171691": "UploadOamTable",
     "171730": "InitSystemVariables",

@@ -4,7 +4,7 @@ Comparison of the Quintet N-SPC sound-engine program embedded in the US and JP b
 
 | | US | JP |
 |---|---|---|
-| Source label | `spc_sound_engine` — `extracted/system/engine/spc_transfer.asm:328` | `spc_0292D1` — `extracted-jp/system/chunk_028000.asm:3101` |
+| Source label | `spc_sound_engine` — `extracted/system/engine/spc_transfer.asm:328` | `spc_sound_engine` — `extracted-jp/system/chunk_028000.asm:3101` |
 | ROM offset (headerless) | 168464 (blob 3026 bytes) | 168657 (blob 2975 bytes) |
 | ARAM payload | `$0400–$0FC9` (3018 bytes) | `$0400–$0F96` (2967 bytes) |
 | Entry point | `$0400` | `$0400` |
@@ -425,7 +425,7 @@ Conclusions:
 ## 11. Side findings
 
 - **`docs/audio/spc-engine.md`** lists every handler address one higher than the table value (e.g. `$E0` → `$089E`; the table holds `$089D`). The SPC700 `RET` does not add 1, so the table values are correct.
-- **`regions/jp/blocks.json`**: part `spc_0292D1` spans 168657–176276 (7620 bytes), but the engine is only 2975 bytes (ends at 171632). The extractor emits 65816 code (`UploadCgramPalette` …) in the remainder of that span. For parity with the US part (168464–171490), the JP end could be tightened to 171632.
+- **`regions/jp/blocks.json`**: part `spc_sound_engine` spans 168657–171632, the 2975 bytes of the engine; the 65816 code after it (from `UploadCgramPalette`) is its own Code part since 2026-12-25.
 - **US `OpHandlerTable`** contains four zero entries (`$FB–$FE`).
 - The US disassembly in spc-disassembly.md was **regenerated** with the rewritten `scripts/disasm-spc700.mjs` (corrected SPC700 operand order/format, symbolic labels, I/O register comments). Its content differs from the previous version throughout; review the diff before committing.
 

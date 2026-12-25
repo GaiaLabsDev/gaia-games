@@ -2849,6 +2849,7 @@
     "screen_pos_02F3FD": "StatusCursorPositions",
     "screen_pos_02F6F2": "GridColumnPositions",
     "screen_pos_02F7C8": "SlotPositionTable",
+    "spc_0292D1": "spc_sound_engine",
     "sprite_group_14C0DC": "sprite_group_adrift_wave_0",
     "sprite_group_14C0F0": "sprite_group_adrift_wave_1",
     "sprite_group_14C104": "sprite_group_adrift_wave_2",
