@@ -1,0 +1,3 @@
+{
+    "asciistring_024F30": "JP only: this line has no [JMP] at its end, so the text engine reads on into the next string, and the game shows \"あーあ また はずれちゃったな\" after it (seen in GaiaMesen). A script bug of the JP version: its US twin in mc_castle_actors ('Hey, you already have one.') ends with its own JMP. The other five 'already have a herb' lines of JP end properly. [>] marks the open end."
+}

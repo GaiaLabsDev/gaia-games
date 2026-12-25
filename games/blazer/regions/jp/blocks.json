@@ -734,7 +734,7 @@
                 "code_024D81": { "start": 150913, "end": 150920, "type": "Code" },
                 "code_024D88": { "start": 150920, "end": 151161, "type": "Binary" },
                 "code_024E79": { "start": 151161, "end": 151168, "type": "Code" },
-                "code_024E80": { "start": 151168, "end": 151400, "type": "Binary" },
+                "code_024E80": { "start": 151168, "end": 151400, "type": "Code" },
                 "code_024F68": { "start": 151400, "end": 151406, "type": "Code" },
                 "binary_024F6E": { "start": 151406, "end": 151530, "type": "Binary" },
                 "code_024FEA": { "start": 151530, "end": 151537, "type": "Code" },
