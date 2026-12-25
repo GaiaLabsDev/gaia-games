@@ -1,0 +1,3 @@
+{
+    "map_tile_table": "6,688 pointers of 3 bytes to the 16x16 map tiles, one per tile id (MapTileDraw reads it at id x 3). Entries 0-2079 point into upper halves of banks $80-$AF, the rest into lower halves of $C3-$EF: the tiles fill gaps all over the ROM. Four entries (285, 489, 548, 621) point at $80:FFE0-$80:FFF6, inside the vectors. Still Binary: a pointer label needs a typed target, and the tile format is not settled."
+}
