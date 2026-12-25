@@ -1,3 +1,5 @@
+# dev is tested with the gaia-core of gaia-kit's dev branch, which is what the mapping agents run. main, and pull requests
+# into it, are tested with the published gaia-core of package.json, as in publish.yml and release-check.yml.
 name: Check
 on:
   push:
@@ -13,5 +15,16 @@ jobs:
         with:
           node-version: 24
       - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+      # base_ref is the target of a pull request, and empty for a push.
+      # The clone is outside this repository, because `npm run check` looks at every file in it.
+      - name: Use gaia-core from gaia-kit dev
+        if: (github.base_ref || github.ref_name) == 'dev'
+        run: |
+          kit="$RUNNER_TEMP/gaia-kit"
+          git clone --depth 1 --branch dev https://github.com/GaiaLabsDev/gaia-kit.git "$kit"
+          git -C "$kit" log -1 --oneline
+          npm --prefix "$kit" install --ignore-scripts --no-package-lock --no-audit --no-fund
+          npm --prefix "$kit" run build --workspace packages/core
+          npm install --no-save --ignore-scripts --no-package-lock --no-audit --no-fund "$kit/packages/core"
       - run: npm run check
       - run: npm run test:check
