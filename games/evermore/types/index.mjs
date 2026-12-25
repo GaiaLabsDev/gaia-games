@@ -191,10 +191,19 @@ function namePointer() {
     };
 }
 
+/** Number24: a 3-byte number, little-endian (experience totals) */
+const number24 = {
+    size: 3,
+    read: (rom, position) => rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16,
+    write: () => { throw new Error('Number24 holds a number, not a label'); },
+    encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
+};
+
 /** The member types of the game */
 export default () => ({
     ScriptPointer: scriptPointer(),
     PointerHigh: mirrorPointer(0x80),
     PointerLow: mirrorPointer(0xC0),
     NamePointer: namePointer(),
+    Number24: number24,
 });

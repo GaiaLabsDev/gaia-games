@@ -60,5 +60,10 @@
             "Word",
             "Word"
         ]
+    },
+    "ExpTotal": {
+        "types": [
+            "Number24"
+        ]
     }
 }

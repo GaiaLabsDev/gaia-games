@@ -1,6 +1,8 @@
 {
   "unreleased": {
     "binary_0152BE": "goat_taunt_lines",
+    "binary_0C8BD0": "boy_exp_table",
+    "binary_0C8CFC": "dog_exp_table",
     "binary_0C98A1": "resource_mode_table",
     "binary_0CD483": "ScriptOpBranchIfMoneyAtLeastExpr",
     "binary_0CD491": "ScriptOpBranchIfMoneyAtLeast",
