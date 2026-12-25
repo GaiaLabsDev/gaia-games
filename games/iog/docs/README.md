@@ -74,4 +74,4 @@ extract → edit .asm / patches → rebuild → test in Mesen2
 
 - **Extract:** `npm run extract` (or `npm run extract:lt` for line-tracked output with ROM addresses)
 - **Rebuild:** `npm run rebuild`
-- **Assembler syntax:** See `gaia-knowledge/curated/gaialabs/assembler-syntax.md` for `$&` / `$@` label conventions
+- **Assembler syntax:** [patch guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/patch-development.md#address-references), for `$&` / `$@` label conventions

@@ -52,7 +52,7 @@ Comprehensive audit of the audio pipeline: what is fully implemented, partially 
 
 - [SPC Transfer Protocol](../code/bank02/spc-transfer.md) — 65C816 ↔ SPC700 upload protocol
 - [COP Audio Family](../cop/families/audio.md) — COP handlers for music/SFX script commands
-- gaia-knowledge audio corpus — Knowledge base entries for SNES audio hardware
+- SNES audio hardware: [SPC700 reference](https://wiki.superfamicom.org/spc700-reference), [APU registers](https://snes.nesdev.org/wiki/APU_register_table)
 
 ## Quick Reference
 

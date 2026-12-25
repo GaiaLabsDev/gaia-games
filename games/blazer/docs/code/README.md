@@ -512,5 +512,5 @@ See [spc-interface.md](spc-interface.md) and [audio/spc-engine.md](../audio/spc-
 | `plans/doc-audit/README.md` | How the documents were audited |
 | `plans/extracted-audit/questions/` | The open questions (OQ ids) cited by the documents |
 | gaia-kit `packages/analysis/AGENTS.md` | How notes, comments and names change (`npm run merge`, `npm run names`) |
-| `gaia-knowledge/curated/gaialabs/code-bank-documentation.md` | The structure rules these documents follow |
+| [Guide 19, Code pages](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/19-code-pages.md) | The structure rules these documents follow |
 | [65C816 Opcodes (Bruce Clark)](https://6502.org/tutorials/65c816opcodes.html) | CPU reference |

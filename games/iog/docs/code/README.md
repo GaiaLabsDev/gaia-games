@@ -566,7 +566,7 @@ $0D:FFFF  │   256-entry scene asset manifest                    │
 | `JSR $&label` | 2 bytes | Intra-bank subroutine call |
 | `JSL $@label` | 3 bytes | Inter-bank long call |
 
-> Full syntax reference: `gaia-knowledge/curated/gaialabs/assembler-syntax.md`
+> Full syntax reference: [patch guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/patch-development.md#address-references)
 
 ### COP Actor Entrancy
 

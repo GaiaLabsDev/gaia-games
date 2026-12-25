@@ -212,10 +212,10 @@ Tier 1 applies to cached loaders (`SceneCmd_LoadBgTiles` modes 0–1, metatile/l
 | `$02845B` | SceneCmd_Label | Command `$14` is a minimal no-operation handler. |
 | `$02845D` | SceneCmd_LoadBgTiles | Command `$03` is the multi-mode BG tile loader — the most complex graphics command in the scene script. |
 | `$028552` | SceneDmaTileShim | A 3-byte entry shim consisting of `PHP` followed by `BRA DmaTileStripToVram`. |
-| `$028555` | CheckInterleavedFlag | Tests `layerPriorityFlag` (`$06EE`) bit `$0800`; if set, branches to `InterleaveTilesPriority` instead of `DmaTileStripToVram`. |
+| `$028555` | CheckInterleavedFlag | Tests `layerPriorityFlag` (`$06EE`) bit `$0800`; if set, branches to `InterleaveTilesPriority` (Mode 7 tiles) instead of `DmaTileStripToVram`. |
 | `$028560` | DmaTileStripToVram | DMAs a tile strip from the current source pointer (`$3E`/`$40`) to VRAM. |
-| `$028592` | Load4bppPage | Loads a full 4bpp tile page (4096 bytes) to VRAM address `$2000`. |
-| `$0285DB` | DeinterleavePlanarTiles | Converts interleaved 2bpp+2bpp planar tile data to SNES 4bpp format. |
+| `$028592` | Load4bppPage | Writes 16,384 bytes to the high bytes of VRAM from word address `$2000`, one byte per word. |
+| `$0285DB` | DeinterleavePlanarTiles | Converts 256 planar 4bpp tiles to Mode 7 pixels (one byte per pixel) and uploads them. |
 | `$02868C` | BuildAttributeTable | Builds a 256-byte palette-to-attribute lookup table at `$7E:2800` from tilemap metadata at `$7E:2000`. |
 | `$0286C3` | SceneCmd_LoadPalette | Command `$04` loads palette colours from ROM into the palette buffer at `$7F:0A00`. |
 | `$028712` | SceneCmd_LoadMetatileSets | Command `$05` loads metatile sets for layer 0 and/or layer 1 from a single compressed blob into WRAM and builds the metatile flag table. |
@@ -224,7 +224,7 @@ Tier 1 applies to cached loaders (`SceneCmd_LoadBgTiles` modes 0–1, metatile/l
 | `$0288B5` | HandleEmptyGeometry | Handles the case where the geometry size word read from the source stream is zero — meaning no compressed tileset follows inline. |
 | `$028914` | WriteMapBounds | Writes map width and height from `$00`/`$02` into the bounds arrays at `$0692,X` and `$0696,X`, then DMAs the first map row from the current source pointer via `DmaRomToWram`. |
 | `$028926` | DmaLowVramTileset | Uploads a tileset to low VRAM at address `$2000` using byte-write mode, required for Mode 0 BG tile uploads. |
-| `$02897D` | RenderPaletteTiles | Converts palette-indexed map data at `$7E:A000` into SNES 4bpp tile format at `$7E:B000`, then DMAs 4096 bytes to VRAM address `$0000`. |
+| `$02897D` | RenderPaletteTiles | Expands the metatile map at `$7E:A000` to the 128×128 Mode 7 tilemap and uploads it. |
 | `$028A6D` | SceneCmd_ConfigDisplay | Command `$02` configures the SNES PPU for a scene by reading a 1-byte index into `display_preset_table` — a preset table of display register values. |
 | `$028B69` | SceneCmd_Skip3 | Command `$0E` is a placeholder NOP that advances the script index by 3 bytes. |
 | `$028BE4` | SceneCmd_LoadSpriteTiles | Command `$10` loads sprite tile graphics to OBJ VRAM. |
@@ -466,7 +466,7 @@ DMAs a tile strip from the current source pointer (`$3E`/`$40`) to VRAM. Compute
 
 ### Load4bppPage
 
-Loads a full 4bpp tile page (4096 bytes) to VRAM address `$2000`. If the source size word is non-zero, decompresses to `$7E:7000` first; otherwise uses raw data at the source pointer. Uses **byte-mode** DMA (`$DMAP0 = $00`, `$BBAD0 = $19`) rather than word mode, which is required for Mode 7 tile uploads. Called from `SceneCmd_LoadBgTiles` mode 2 and from the full-graphics path via `DmaLowVramTileset`.
+Writes 16,384 bytes to VRAM from word address `$2000`, into the high byte of each word. In Mode 7 the high bytes hold the pixels, and word `$2000` is the start of tile 128. If the source size word is non-zero, decompresses to `$7E:7000` first; otherwise uses raw data at the source pointer. Uses **byte-mode** DMA (`$DMAP0 = $00`, `$BBAD0 = $19`). It converts nothing, despite "4bpp" in its name. Called from `SceneCmd_LoadBgTiles` mode 2 and from the full-graphics path via `DmaLowVramTileset`.
 
 **Algorithm:**
 
@@ -474,7 +474,7 @@ Loads a full 4bpp tile page (4096 bytes) to VRAM address `$2000`. If the source 
 |------|--------|
 | 1 | Read size word; if non-zero → decompress to `$7E:7000` |
 | 2 | Set VRAM address to `$2000` |
-| 3 | Byte-mode DMA 4096 bytes from source to VRAM |
+| 3 | Byte-mode DMA 16,384 bytes from source to VRAM |
 | 4 | Return |
 
 **Variables:**
@@ -495,25 +495,30 @@ Loads a full 4bpp tile page (4096 bytes) to VRAM address `$2000`. If the source 
 
 ### DeinterleavePlanarTiles
 
-Converts interleaved 2bpp+2bpp planar tile data to SNES 4bpp format. The entry label decompresses data to `$7E:7000`; the main loop in `InterleaveTilesPriority` reads 16×2-byte rows from the decompressed buffer, interleaves bitplanes via rotate/or operations, and writes 8 bytes per tile row to `$7E:A000`. After processing 8192 source bytes (4096 output bytes), byte-mode DMA uploads the result to VRAM address `$0000` with `$VMAIN = $80` (increment high word). `BuildAttributeTable` is called first to prepare palette attribute mapping.
+First of the two steps that fill VRAM for Mode 7: the **pixels**. (The second is [`RenderPaletteTiles`](#renderpalettetiles), the tilemap.) In Mode 7 the first 16,384 words of VRAM hold both: the high byte of each word is a pixel, the low byte a tilemap entry. Tile N has its 64 pixels at the words from N × 64.
+
+**[ASM]** The entry label decompresses to `$7E:7000` and falls into `InterleaveTilesPriority`, which turns 256 planar 4bpp tiles (32 bytes each) into one byte per pixel (64 bytes each). Each pixel is the 4-bit color plus the palette of its tile in bits 4–6, from the table of `BuildAttributeTable`: Mode 7 tilemap entries have no palette bits, so the palette has to be in the pixels. Neither routine deals with priority or writes 4bpp tiles, despite their names.
 
 **Algorithm:**
 
 | Step | Action |
 |------|--------|
-| 1 | Decompress to `$7E:7000` |
-| 2 | `BuildAttributeTable` — map palette indices |
-| 3 | For each 16-byte source row: interleave 8 bitplane pairs → 8 output bytes |
-| 4 | Repeat until 8192 bytes processed |
-| 5 | Byte-mode DMA `$7E:A000` → VRAM `$0000` |
+| 1 | Clear five source-cache slots, decompress to `$7E:7000` |
+| 2 | `BuildAttributeTable`: palette of each tile |
+| 3 | For each row of a tile, read planes 0–3 (`+$00`, `+$01`, `+$10`, `+$11`) and write 8 pixel bytes to `$7E:A000` |
+| 4 | Repeat for 8,192 source bytes: 16,384 bytes of output |
+| 5 | Byte-mode DMA of 16,384 bytes to `$2119` (high bytes) from VRAM word `$0000`, `VMAIN = $80` |
+
+**Adding tiles in a patch:** this step runs only for the tiles of cache slot `$066C`, and writes all 256 tiles. Tiles that a second `SceneCmd_LoadBgTiles` loads for slot `$066F` are not converted. Convert them yourself after this step, and upload only their range, to word N × 64.
 
 **Variables:**
 
 | Location | Direction | Role |
 |----------|-----------|------|
-| `$7E:7000` | In | Decompressed planar input |
-| `$7E:A000` | Out | Interleaved 4bpp output |
-| `$06EE` | In | Bit `$0800` triggers this path |
+| `$7E:7000` | In | Decompressed 4bpp tiles, 8,192 bytes |
+| `$7E:2800` | In | Palette of each tile, from `BuildAttributeTable` |
+| `$7E:A000` | Out | Pixels, 16,384 bytes |
+| `$06EE` | In | Bit `$0800` (as a word: bit 3 of `$06EF`) selects this path |
 
 **Cross-References:**
 
@@ -525,7 +530,7 @@ Converts interleaved 2bpp+2bpp planar tile data to SNES 4bpp format. The entry l
 
 ### BuildAttributeTable
 
-Builds a 256-byte palette-to-attribute lookup table at `$7E:2800` from tilemap metadata at `$7E:2000`. First zeroes 256 bytes at `$2800`, then for each word in the tilemap buffer (`$2000`–`$27FF`), extracts the palette index (bits 10–12), scales by 4, and stores at the corresponding attribute table offset. This table is used by `DeinterleavePlanarTiles` and `RenderPaletteTiles` to map palette-indexed tile data to SNES attribute format during Mode 7 palette rendering.
+Builds a table at `$7E:2800` with one byte for each of the 256 tiles: its palette, in bits 4–6. Zeroes the table, then goes through the 1,024 tile entries of the metatile definitions (`$7E:2000`–`$27FF`), takes the palette (bits 10–12 of the entry) and stores it at the entry's tile number. If entries use one tile with different palettes, the last one counts. Only `InterleaveTilesPriority` uses the table, to put the palette into the Mode 7 pixels.
 
 **Algorithm:**
 
@@ -540,7 +545,7 @@ Builds a 256-byte palette-to-attribute lookup table at `$7E:2800` from tilemap m
 
 | Location | Direction | Role |
 |----------|-----------|------|
-| `$7E:2000` | In | Tilemap metadata source |
+| `$7E:2000` | In | Metatile definitions (tile number and attributes) |
 | `$7E:2800` | Out | 256-byte attribute table |
 
 **Cross-References:**
@@ -548,7 +553,6 @@ Builds a 256-byte palette-to-attribute lookup table at `$7E:2800` from tilemap m
 | Symbol | Relationship |
 |--------|--------------|
 | `DeinterleavePlanarTiles` | Caller |
-| `RenderPaletteTiles` | Uses same attribute concept |
 | `BuildMetatileFlagTable` | Related attribute manipulation |
 
 #### Tilemap Loading
@@ -713,33 +717,33 @@ Uploads a tileset to low VRAM at address `$2000` using byte-write mode, required
 
 ### RenderPaletteTiles
 
-Converts palette-indexed map data at `$7E:A000` into SNES 4bpp tile format at `$7E:B000`, then DMAs 4096 bytes to VRAM address `$0000`. Used when `scrollModeFlags` (`$06EF`) bit `$08` is set. Zeroes `$7E:B000`, iterates map at `$7E:A000` using metatile words at `$7E:2000`, assembles 4bpp rows to `$7E:B000`, byte-mode DMA 4096 bytes to VRAM `$0000`. Called from `ClearSceneState` in `scene_lifecycle.asm` (not a separate bank `$03` chunk file).
+Second step for Mode 7: the **tilemap** (see [`DeinterleavePlanarTiles`](#deinterleaveplanartiles) for the pixels). `ClearSceneState` in `scene_lifecycle.asm` calls it after the scene script, instead of `CameraFullRefresh`, when `scrollModeFlags` (`$06EF`) bit `$08` is set. Mode 7 has one map of 128×128 tiles in the low bytes of VRAM, so the whole layer map is expanded at once, not streamed while scrolling.
 
 **Algorithm:**
 
 | Step | Action |
 |------|--------|
-| 1 | Zero `$7E:B000`–`$7E:B000+$4000` |
-| 2 | For each map row (0..width): for each column (0..4) |
-| 3 | Read palette index from `$A000`; lookup `$2000,Y` tile data |
-| 4 | Write 4 bitplanes to `$B000,X` (offset `$00`, `$80` per plane) |
-| 5 | Byte-mode DMA `$7E:B000` → VRAM `$0000` |
+| 1 | Zero 16,384 bytes at `$7E:B000` |
+| 2 | For each map page (`$0697` rows of pages, at most 4, times `$0693` columns), read 16×16 metatile numbers from `$7E:A000` |
+| 3 | For each metatile, take the four tile numbers (bytes 0, 2, 4, 6) of its 8-byte definition at `$7E:2000` |
+| 4 | Write them as a 2×2 square to `$B000`: `+$00`, `+$01`, `+$80`, `+$81` (a row is 128 bytes) |
+| 5 | Byte-mode DMA of 16,384 bytes to `$2118` (low bytes) from VRAM word `$0000`, `VMAIN = $00`; then `VMAIN = $80` again |
 
 **Variables:**
 
 | Location | Direction | Role |
 |----------|-----------|------|
-| `$0693`/`$0697` | In | Map width/height |
-| `$7E:A000` | In | Palette-indexed map |
-| `$7E:2000` | In | Tile definition lookup |
-| `$7E:B000` | Out | SNES 4bpp output |
+| `$0693`/`$0697` | In | Map width and height in pages of 16×16 metatiles |
+| `$7E:A000` | In | Layer map: metatile numbers |
+| `$7E:2000` | In | Metatile definitions |
+| `$7E:B000` | Out | Mode 7 tilemap, 16,384 bytes |
 
 **Cross-References:**
 
 | Symbol | Relationship |
 |--------|--------------|
 | `scene_lifecycle.asm` | Post-`SceneScriptMain` caller |
-| `BuildAttributeTable` | Related attribute mapping |
+| `DeinterleavePlanarTiles` | First step: the pixels |
 | `SceneCmd_ConfigDisplay` | Sets Mode 7 flag `$06EF` bit `$08` |
 
 ### SceneCmd_ConfigDisplay

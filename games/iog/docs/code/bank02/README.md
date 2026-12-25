@@ -564,7 +564,7 @@ The 29 bank 02 ASM files, grouped by directory under `extracted/` (engine, playe
 
 - **[COP System Overview](../../cop/README.md)** — full list of COP opcodes used in actor code
 - **Actor Organization** — how actors are structured across the ROM
-- **Assembler Syntax** — `$&` / `$@` label rules (in the sibling `gaia-knowledge` repo)
+- **Assembler Syntax** — `$&` / `$@` label rules: [patch guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/patch-development.md#address-references)
 - **`regions/us/blocks.json`** — block/part structure definitions
 - **`regions/us/names/bank02.json`** — 546 named addresses in bank 02
 - **`regions/us/overrides.json`** — per-address register state corrections
