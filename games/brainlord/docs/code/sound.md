@@ -17,7 +17,7 @@ In the original ROM all sound data is one package from `$C4:89A4` to `$C8:AB71`.
 
 To play a song, `SoundSongSetFind` looks for a set (of 31) that has the song in its third list. If the loaded set does not have it, the whole set is sent to the sound chip: only the instruments, samples, effects and songs it names.
 
-`node --env-file=.env.local local/brainlord/scripts/analysis/sound-package.mjs` prints the package; `--list` shows every piece. The pieces fill the range without a gap, except one zero byte after the driver.
+`npm run local brainlord sound-package.mjs` prints the package; `--list` shows every piece. The pieces fill the range without a gap, except one zero byte after the driver.
 
 ## Files
 

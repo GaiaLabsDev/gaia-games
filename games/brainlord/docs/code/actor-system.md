@@ -32,7 +32,7 @@ There is no script interpreter for events, people or cutscenes. The CPU code has
 
 ## Fields
 
-In the listing the fields have the names of the first slot of the list, `$0F00` (`$D_obj_x, X` is +`$21`); in the player's own code the names of the player's slot `$0880` (`$D_player_x, X`). Which slot a file's X stands for is set per block in `local/brainlord/plans/mapping/specs/p9-blocks.json` (`index`).
+In the listing the fields have the names of the first slot of the list, `$0F00` (`$D_obj_x, X` is +`$21`); in the player's own code the names of the player's slot `$0880` (`$D_player_x, X`). Which slot a file's X stands for is set per block in `regions/us/blocks.json` (`index`).
 
 | Offset | Meaning |
 |---|---|

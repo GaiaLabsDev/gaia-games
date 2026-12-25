@@ -2,7 +2,7 @@
 
 Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is `regions/us/blocks.json`; it changes only through `blocks`, and this page is kept in step by hand.
 
-- The borders are places that no private reference crosses (`local/brainlord/scripts/analysis/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
+- The borders are places that no private reference crosses (`local/brainlord/scripts/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
 - Blocks are contiguous and stay at their original address, so the split does not change the ROM. Three blocks run over the end of a 32 KB page (`player_helpers`, `triggers`, `harpy`): they are marked `crossPage` and keep their place when the rest moves.
 - A block is in an area's group when only rooms of that area use it, and has a scene when only one room does. "Type" is the object type of [object-types.md](object-types.md), "event" and "trigger" are the numbers of [room-loading.md](room-loading.md).
 - Names say what the code was read to do. Numbered names (`event_0c`, `enemy_1f`) are not identified further.

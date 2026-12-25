@@ -81,7 +81,7 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 | Staff roll | `$D0:0000`, 2,139 bytes | `$C1:BE96`, 1,709 bytes |
 | Dictionary | 39 entries | 36 entries |
 
-1,609 Japanese texts have a US partner (`local/brainlord/plans/mapping/specs/p13-text-pairs.json`: US address, Japanese address). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
+1,609 Japanese texts have a US partner (paired by a script of the first pass; the list is not kept). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
 
 ## Data
 

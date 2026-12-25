@@ -1,6 +1,6 @@
 # Areas and scenes
 
-The game has no room id. It has 64 room headers ([room-loading.md](code/room-loading.md)), and 793 map entries that lead into them; one scene here is one header. The id is the position of the header in the ROM, counted from 1. This file, `regions/us/groups.json` and `regions/us/scenes.json` were first written by a script; they are now changed by hand, through `blocks`.
+The game has no room id. It has 64 room headers ([room-loading.md](code/room-loading.md)), and 793 map entries that lead into them; one scene here is one header. The id is the position of the header in the ROM, counted from 1. This file and `regions/us/groups.json` were first written by a script; `groups.json` now changes only through `blocks` and `json`.
 
 How the names were chosen:
 

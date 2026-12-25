@@ -6,7 +6,7 @@ Texts are read byte by byte from the pointer at `$03D4` (`TextStep` and the bloc
 
 | Byte | Meaning | Written as |
 |---|---|---|
-| `$00`–`$81`, `$83`–`$87` | a character, drawn from the font at `$C7:4000` (`TextDrawChar`; print it with `local/brainlord/scripts/analysis/text-glyphs.mjs`) | the character, or `[0A]` for one without a letter of its own |
+| `$00`–`$81`, `$83`–`$87` | a character, drawn from the font at `$C7:4000` (`TextDrawChar`; print it with `local/brainlord/scripts/text-glyphs.mjs`) | the character, or `[0A]` for one without a letter of its own |
 | `$82` | switches `$03E0` between 0 and 1; used in pairs around words (looks like the highlight) | `[HL]` |
 | `$88`–`$8F`, `$F0`, `$F1` | a word put together at run time in bank `$7E` (names, numbers) | `[NAM]` for `$88` (player), `[TX4]` for `$89`, `[TX1]` for `$8B`, `[TX2]` for `$8C`, `[TX3]` for `$8D`; the others are not used in texts and stay bytes |
 | `$90`–`$C8` | dictionary entries of one character and a second mark | the byte |
@@ -41,13 +41,13 @@ The status display has its own copies of some characters (`H P M`, a blank, `G L
 
 ## Dictionary
 
-Pointer table at `$C6:045C`, entry = byte − `$88`. `local/brainlord/scripts/analysis/text-dictionary.mjs` prints it; the 39 words agree with `regions/us/stringTypes.json`.
+Pointer table at `$C6:045C`, entry = byte − `$88`. `local/brainlord/scripts/text-dictionary.mjs` prints it; the 39 words agree with `regions/us/stringTypes.json`.
 
 The game's texts were compressed from left to right: "Cheese" is `Che` + `es` + `e`. `"dictionaryOrder": "leftToRight"` in `regions/us/stringTypes.json` makes the rebuild do the same, so all typed texts are shown as plain text.
 
-Names the game stores without dictionary words (characters, fairies, places, arena fighters: 47 texts) have the type `Text!` and end with `!`: they are written as they are. `typeFor` in `local/brainlord/scripts/analysis/text-codec.mjs` picks the type.
+Names the game stores without dictionary words (characters, fairies, places, arena fighters: 47 texts) have the type `Text!` and end with `!`: they are written as they are. `typeFor` in `local/brainlord/scripts/text-codec.mjs` picks the type.
 
-`node local/brainlord/scripts/analysis/check-string-sizes.mjs` finds texts that would not assemble to their own size.
+`npm run local brainlord check-string-sizes.mjs` finds texts that would not assemble to their own size.
 
 ## Where the texts are
 
@@ -58,7 +58,7 @@ Names the game stores without dictionary words (characters, fairies, places, are
 | `$D2:0527`–`$D2:08AC` | menu texts (labels `word_…`, `ask_…` by their content), then the words of the dictionary |
 | `$D2:030D` and on, and the item texts | names and descriptions ([items.md](items.md)) |
 
-The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/analysis/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
+The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
 
 Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `text_171040`, `text_17B8BC`): unused, or reached in a way it does not look for.
 
@@ -75,7 +75,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 
 ## Menus
 
-`local/brainlord/scripts/analysis/find-menus.mjs` lists the 26 menus with their lines. A menu is one or two parts in the listing:
+`local/brainlord/scripts/find-menus.mjs` lists the 26 menus with their lines. A menu is one or two parts in the listing:
 
 | Part | Content |
 |---|---|
@@ -90,7 +90,7 @@ Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). 
 
 ## Japanese ROM
 
-`regions/jp/stringTypes.json` holds the Japanese characters, read from the font at `$C7:4000` (`local/brainlord/scripts/analysis/render-font.mjs` draws it). The codes are the same as in the US ROM, with these differences:
+`regions/jp/stringTypes.json` holds the Japanese characters, read from the font at `$C7:4000` (`local/brainlord/scripts/render-font.mjs` draws it). The codes are the same as in the US ROM, with these differences:
 
 | | Japanese ROM |
 |---|---|
@@ -99,7 +99,7 @@ Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). 
 | Dictionary | pointer table at `$D7:045C`, 36 words from `$C9` |
 | `[GFX:n]` | a kanji from `$C7:6200`, 120 of them; shown as the kanji |
 
-`REGION=jp node --env-file=.env.local local/brainlord/scripts/analysis/check-jp-text.mjs` reads `$D7:06A0`–`$D7:F40D`: 1,677 texts, all encode back to their own bytes, 8 of them (menu texts) only as `Text!`. What else differs is in [us-jp-differences.md](../us-jp-differences.md).
+`REGION=jp npm run local brainlord check-jp-text.mjs` reads `$D7:06A0`–`$D7:F40D`: 1,677 texts, all encode back to their own bytes, 8 of them (menu texts) only as `Text!`. What else differs is in [us-jp-differences.md](../us-jp-differences.md).
 
 ## Routines with operands of their own
 

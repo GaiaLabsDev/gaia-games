@@ -1,6 +1,6 @@
 # Room loading (map entry records and room headers)
 
-Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis scripts: `local/brainlord/scripts/analysis/walk-map-entries.mjs`, `local/brainlord/scripts/analysis/decode-room-maps.mjs`.
+Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis script: `local/brainlord/scripts/walk-map-entries.mjs` (the room maps themselves are extracted unpacked, see [compression.md](compression.md)).
 
 ## Scene change
 
@@ -160,7 +160,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 
 ## Uploads
 
-`local/brainlord/scripts/analysis/upload-routines.mjs` lists the routines that write video memory, palettes, sprites or sound ports; `fixed-pointers.mjs <bank>` lists the fixed addresses the code loads. Apart from the RLE room maps, every source in ROM is copied raw, so no known graphics are compressed. One 1 KB piece, `$CB:D800`–`DBFF`, still has no known loader.
+`local/brainlord/scripts/upload-routines.mjs` lists the routines that write video memory, palettes, sprites or sound ports; `fixed-pointers.mjs <bank>` lists the fixed addresses the code loads. Apart from the RLE room maps, every source in ROM is copied raw, so no known graphics are compressed. One 1 KB piece, `$CB:D800`–`DBFF`, still has no known loader.
 
 | Routine | What it copies |
 |---|---|

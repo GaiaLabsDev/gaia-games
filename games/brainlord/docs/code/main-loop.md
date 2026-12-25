@@ -61,7 +61,17 @@ A ROM bank can be read through several mirrors. The game uses `$C0`–`$D7` near
 
 Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*label` (a word). They follow the label when it moves. Blocks that may move are marked `movable`; [blocks.md](blocks.md) lists them and why the others stay. What decides it:
 
-- Where the code picks an address from a table of 2-byte pointers, the bank names one of the things in the table. All of them must stay in one bank. These places are listed in `local/brainlord/plans/mapping/specs/p14-bank-numbers.json` (entries without `word`).
+- Where the code picks an address from a table of 2-byte pointers, the bank names one of the things in the table. All of them must stay in one bank. The places, found in the first pass by reading where each bank number is loaded (not checked again since):
+
+  | Bank of | What the code picks | Read at |
+  |---|---|---|
+  | `$C1:7286` | the enemy record of an object (object +`$18`) | `ArenaOpponentRandom`, `EnemyGoldAdd`, `EnemyDropsGold`, `$C2:F648` |
+  | `$C5:136D` | the load event or trigger record of an object (object +`$16`) | `Event1BDeleteIfFlag`, `ChestsStep2`, `Event1DObject`, `Event1DStep2`, `$D4:38DD`, `$D4:5F2D`, `$D4:628D`, `$D4:62FC` |
+  | `$D4:1534` | a speed table | `ObjectSetSpeedAt`, `$C3:1566`, `$C3:1A97`, `$C3:81F6`, `$D0:141D`, `$D4:9CAE` |
+  | `$C2:0511`, `$C3:6634`, `$C3:76EA`, `$C3:84BD`, `$C3:8E07`, `$C3:939A`, `$C3:9993`, `$C3:AC4B` | an animation from a table | `WoodnorSpawnShotObject`, `PigDrummer3AnimByDirection`, `ArenaFightersAnimByDirection1`–`6`, `SpellAnimByDirection` |
+  | `$D0:1010`, `$D0:19EC`, `$D1:0000` | an animation list, an animation, graphics | `$D0:14C2`–`$D0:14F0` |
+  | `$D4:8AF4` | a tile list | `$D4:8F68` |
+  | `PlayerStart` | compared with an object's handler | `$D4:55FF` |
 - Five DMA uploads load the low and high byte of their source as plain numbers (`$C8:C770`, `$C1:C820`, `$C2:D989`, `$C2:DE93`, `$C2:DECA`). Only their bank follows the label. Two of the sources are in blocks (`binary_01C83A` in `sprite_animation`, `text_fill_tiles` in `text_engine`), so these two blocks stay.
 - An address below `$8000` in a 2-byte pointer or a short `JSR`/`JMP` comes out of gaia-core as a plain number, because it could be RAM. The parts name their bank (`&anim_def$C3`) and the 18 short calls have an entry in `labels.json`, so both are references now.
 - `sound_upload` must run in a bank that shows the hardware registers (`$00`–`$3F`, `$80`–`$BF`). The interrupt code must stay where the vectors reach it, in bank `$00`.
