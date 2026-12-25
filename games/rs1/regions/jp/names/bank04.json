@@ -260,7 +260,7 @@
     "323228": "TwoPhasePaletteOpBFirstPass_Entry",
     "323232": "TwoPhasePaletteOpBFirstPass",
     "323284": "TransferToVram",
-    "323365": "data_09EF25",
+    "323365": "TransferToVram_AfterMove",
     "323394": "TransferToVram_Exit",
     "323406": "InitTileBuffer_Entry",
     "323410": "InitTileBuffer",

@@ -762,13 +762,13 @@
                 "BitRangeMask": { "start": 83448, "end": 83685, "type": "Code" },
                 "data_02C6E5": { "start": 83685, "end": 83845, "type": "Byte" },
                 "MemFill_Far": { "start": 83845, "end": 84023, "type": "Code" },
-                "data_02C837": { "start": 84023, "end": 84052, "type": "Byte" },
+                "MemCopy_AfterMove": { "start": 84023, "end": 84052, "type": "Code" },
                 "StackFrameExit4": { "start": 84052, "end": 84065, "type": "Code" },
                 "MemCopyBackward_Far": { "start": 84065, "end": 84069, "type": "Code" },
                 "MemCopyBackward": { "start": 84069, "end": 84162, "type": "Code" },
-                "data_02C8C2": { "start": 84162, "end": 84191, "type": "Byte" },
+                "MemCopyBackward_AfterMove": { "start": 84162, "end": 84191, "type": "Code" },
                 "MemCopyBackward_Done": { "start": 84191, "end": 84285, "type": "Code" },
-                "data_02C93D": { "start": 84285, "end": 84314, "type": "Byte" },
+                "MemCopyFar_AfterMove": { "start": 84285, "end": 84314, "type": "Code" },
                 "MemCopyFar_Done": { "start": 84314, "end": 84364, "type": "Code" },
                 "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
                 "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" },
@@ -1058,7 +1058,7 @@
             "scene": "display_objects",
             "parts": {
                 "TransferToVram": { "start": 323284, "end": 323365, "type": "Code" },
-                "data_09EF25": { "start": 323365, "end": 323394, "type": "Byte" },
+                "TransferToVram_AfterMove": { "start": 323365, "end": 323394, "type": "Code" },
                 "TransferToVram_Exit": { "start": 323394, "end": 323406, "type": "Code" }
             }
         },

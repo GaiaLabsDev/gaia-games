@@ -6,7 +6,7 @@ reachable code and none matches a file format, so each is typed as a plain `Byte
 kept in the block where it sits. The reason column says why nothing better fits; a later reader or a live probe
 can retype any of them with `npm run blocks`.
 
-74 parts, 27000 bytes.
+70 parts, 26884 bytes. Four 29-byte parts of this list (data_02C837, data_02C8C2, data_02C93D, data_09EF25) turned out to be code that a block move returns to: the emulator code/data log of 2026-12-25 ran two of them, and the other two have the same bytes and are reached the same way; they are now MemCopy_AfterMove, MemCopyBackward_AfterMove, MemCopyFar_AfterMove and TransferToVram_AfterMove.
 
 | Part | Block | Where | Bytes | Entropy | Type | Why | Earlier note |
 |---|---|---|---:|---:|---|---|---|
@@ -54,10 +54,6 @@ can retype any of them with `npm run blocks`.
 | `data_02CBDE` | system/runtime_library | $02:CBDE | 36 | 0.37 | Byte | the code builds a pointer to it (runtime_library), but its layout is not known |  |
 | `palette_mono` | system/palette_slots | $09:DF43 | 32 | 0.40 | Byte | the code builds a pointer to it (palette_slots), but its layout is not known |  |
 | `event_tail_ramp_f450` | system/unread_tables_after_items | $1D:F450 | 32 | 5.00 | Byte | fragment between code or script records, not reached by the decoded code | Bank-$1D $F450-$F46F (32 B): byte ramp 00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,84,88,8C,90,94,98,9C,A0,A4,A8,AC,B0,B4,B8,BC. Verified script readers under active bank $1D: $84C1 reads $F450+$13:B1 (byte) and $ |
-| `data_02C837` | system/runtime_library | $02:C837 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_02C8C2` | system/runtime_library | $02:C8C2 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_02C93D` | system/runtime_library | $02:C93D | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_09EF25` | system/vram_transfers | $09:EF25 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EEB27` | system/display_objects | $1E:EB27 | 25 | 1.76 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF921` | system/display_objects | $1E:F921 | 24 | 3.60 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF59C` | system/display_objects | $1E:F59C | 23 | 4.26 | Byte | fragment between code or script records, not reached by the decoded code |  |
