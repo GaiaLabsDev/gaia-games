@@ -1070,24 +1070,14 @@
         "ec11_voice": {
             "scene": "aqueduct_doorway",
             "parts": {
-                "h_ec11_voice": { "start": 325410, "end": 326007, "type": "actor-def" },
+                "h_ec11_voice": { "start": 325410, "end": 325480, "type": "actor-def" },
                 "code_04F977": { "start": 326007, "end": 326026, "type": "Code" }
             }
         },
-        "ec12_actor_04F98A": {
-            "scene": "aqueduct_back",
-            "movable": true,
-            "parts": {
-                "ec12_aqueduct_enemy": { "start": 326026, "end": 326108, "type": "actor-def" }
-            }
-        },
-        "ec12_actor_04F9DC": {
-            "scene": "aqueduct_back",
-            "movable": true,
-            "parts": {
-                "ec12_aqueduct_dark_space": { "start": 326108, "end": 326145, "type": "actor-def" }
-            }
-        },
+        "ec11_button_voice": { "start": 325480, "end": 325697, "type": "actor-def", "scene": "aqueduct_doorway" },
+        "ec11_countdown": { "start": 325697, "end": 326007, "type": "actor-def", "scene": "aqueduct_doorway" },
+        "ec12_aqueduct_enemy": { "start": 326026, "end": 326108, "type": "actor-def", "scene": "aqueduct_back", "movable": true },
+        "ec12_aqueduct_dark_space": { "start": 326108, "end": 326145, "type": "actor-def", "scene": "aqueduct_back", "movable": true },
         "ec13_lily": {
             "scene": "aqueduct_exit",
             "movable": true,
@@ -1203,13 +1193,7 @@
                 "it19_inca_statue_a": { "start": 322294, "end": 322414, "type": "actor-def" }
             }
         },
-        "it19_actor_04EB6E": {
-            "scene": "itory_cave",
-            "movable": true,
-            "parts": {
-                "it19_breakable_wall": { "start": 322414, "end": 322530, "type": "actor-def" }
-            }
-        },
+        "it19_breakable_wall": { "start": 322414, "end": 322530, "type": "actor-def", "scene": "itory_cave", "movable": true },
         "it1A_lily": {
             "scene": "moon_tribe_camp",
             "movable": true,
