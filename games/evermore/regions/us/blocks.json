@@ -751,7 +751,10 @@
         },
         "chunk_128000": {
             "parts": {
-                "binary_128000": { "start": 1212416, "end": 1245184, "type": "Binary" }
+                "script_area_header": { "start": 1212416, "end": 1213076, "type": "Binary" },
+                "map_script_table": { "start": 1213076, "end": 1218827, "type": "ScriptRef" },
+                "global_script_table": { "start": 1218827, "end": 1220108, "type": "ScriptRef" },
+                "binary_129E0C": { "start": 1220108, "end": 1245184, "type": "Binary" }
             }
         },
         "chunk_130000": {

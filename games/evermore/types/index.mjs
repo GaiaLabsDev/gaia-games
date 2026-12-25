@@ -1,5 +1,5 @@
 /**
- * Code of the Secret of Evermore map: its compression codec (game.json `code`). A plain ES module without imports, so
+ * Code of the Secret of Evermore map: its member types and its compression codec (game.json `code`). A plain ES module without imports, so
  * that it also runs in a browser.
  *
  * EvermoreResource is the format that ResourceLoad ($8C:988D) reads:
@@ -106,3 +106,39 @@ export const compression = {
     // the game reads every resource through its header, so there is no form without one
     EvermoreResource: () => ({ alwaysPacked: true, expand, compact }),
 };
+
+/**
+ * ScriptPointer: the 3-byte pointer of the event script tables (`!label`). Scripts lie in the upper halves of the banks
+ * from $D2 on: bits 0-14 are the offset in the half, bits 15-23 count upper halves from $D2:8000. Only pinned builds
+ * write that count.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function scriptPointer() {
+    const START = 0x128000;
+    const decode = value => START + (value & 0x7FFF) + ((value & 0xFF8000) << 1);
+    const encode = (location, position) => {
+        const delta = location - START;
+        const value = (delta >> 16) << 15 | delta & 0x7FFF;
+        if (delta < 0 || !(location & 0x8000) || value > 0xFFFFFF || decode(value) !== location) {
+            throw new Error(`No script pointer at ${position.toString(16)} can reach ${location.toString(16)}`);
+        }
+        return value;
+    };
+    return {
+        size: 3,
+        target: 'Binary',
+        read(rom, position) {
+            return { target: decode(rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16) };
+        },
+        write(target, position, context) {
+            // Only a pinned build keeps the scripts where the game's count reaches them; other builds write the CPU
+            // address, for a VM that is patched to read it
+            const value = context.pinned ? encode(target.location, position) : context.address(target.location);
+            return [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF];
+        },
+    };
+}
+
+/** The member types of the game */
+export default () => ({ ScriptPointer: scriptPointer() });
