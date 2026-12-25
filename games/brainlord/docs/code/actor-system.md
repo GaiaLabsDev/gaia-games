@@ -60,7 +60,7 @@ In the listing the fields have the names of the first slot of the list, `$0F00` 
 | +`$6E` | flags; `$4000` = enemy (cleared at death), `$8000` = its turn of this frame is still to come (set on every enemy before the list runs, cleared after its handler) |
 | +`$70` | properties of the cell it stands on |
 | +`$71` | which cell properties stop it |
-| +`$7A` | speed table, bank `$D4` |
+| +`$7A` | speed table, bank `$D4`. `EnemyLoadStats` writes enemy stats +5 to +`$7C`; that byte is 0 in all 80 records, and no enemy code reads it. People and the laser turret use +`$7A`–+`$7C` for their own values (an animation pointer, a direction) |
 | +`$7D` | tile box, 3 bytes |
 
 +`$50` and above, where not listed, belong to the handler: the same offset means different things in different objects.
@@ -84,7 +84,6 @@ The spawn handler of the type calls `EnemyInit` with the enemy id. It takes the 
 ## Not known
 
 - the exact order of fields the individual handlers keep above +`$50`
-- +`$7C`, filled from enemy stats +5
 
 ## See also
 
