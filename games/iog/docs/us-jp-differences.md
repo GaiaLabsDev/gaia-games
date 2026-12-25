@@ -92,8 +92,18 @@ differences:
     (no `RemoveItem ( #1A )`).
   - `ec0F_king_bat` and `ec0F_sub_bat1`–`4`: JP removes them at spawn when flag word `$0105` is set.
   - `btF4_neo_male_vampire`: JP spawns no extra child at the end (US `SpawnAfterFlags`).
-  - `btF4_neo_female_vampire` and `mu67_female_vampire`: the first header byte is `$00` in JP (`$16` and `$17` in
-    US); the JP `mu67_female_vampire` also clears `enemiesRemaining` and `enemiesRemainingBcd`.
+  - `btF4_neo_female_vampire`: the first header byte is `$00` in JP (`$16` in US).
+  - `mu67_male_vampire`: JP does not spawn the colour window setup at the start; header `$00, $00, $00` (US
+    `$00, $00, $01`).
+  - `mu67_female_vampire`: JP also sets a hit callback and keeps its start position; header `$14, $00, $00` (US
+    `$17, $00, $01`).
+  - `ir29_castoth`: JP sets a hit callback and spawns its second part after a wait; US clears `$00F0`/`$00F2`.
+  - `btF2_neo_castoth`: sprite priority `$20` (US `$30`).
+  - `dm3D_flayzer3`: the second walk loop checks for a wall to the south (US: north).
+  - `gs2A_shira`: JP sets up no window and no flag `$0E` before the dialog.
+  - `mu67_bomb`, `sp58_red_eye`: other sprite frames, and the bomb's child spawns 8 pixels further left.
+  - `awB7_sliding_gate`: one tile check fewer.
+  - `sE5_epilogue`, `sE9_mansion_intro`: the same events; US sets the colour math itself, JP sets the screen layers.
 - **Frame and NMI.**
   - `UpdateFrameRender` in JP writes the OAM end mark itself.
   - `NmiHandler` in JP skips the ad hoc VRAM DMA while display mode bits 1 or 2 are set.
@@ -117,5 +127,5 @@ differences:
 The JP map has the US block structure for banks `$00`, `$02` and `$03`, and the actor and thinker data parts of banks
 `$04`–`$0B`: each cut at its JP twin and named as in US. JP has 619 blocks where US has 864; 142 JP actor
 headers had no US twin by spawn slot. Of these, 100 now have their US name: 74 with the same header and code (only
-addresses differ), 26 checked one by one, scene by scene. 33 keep generated names: generic one-line defs shared by
-several US actors, and JP actors with no US counterpart.
+addresses differ), 26 checked one by one, scene by scene; 20 more by their spawn tile, each read against its twin.
+13 keep generated names: generic one-line defs shared by several US actors, and JP actors with no US counterpart.

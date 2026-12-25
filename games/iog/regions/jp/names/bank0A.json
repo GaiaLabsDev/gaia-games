@@ -38,6 +38,8 @@
     "694274": "ir21_splop",
     "694480": "ir21_whirligig",
     "694743": "ir21_frozen_whirligig",
+    "694763": "btF2_neo_castoth",
+    "695057": "ir29_castoth",
     "697009": "SetPlayerIgnoreContactFlag",
     "697066": "EnemyPositionSnap",
     "697152": "EnemyInitBasic",
@@ -57,6 +59,7 @@
     "698555": "dm3D_breakable_wall",
     "698656": "dm3D_flayzer",
     "698710": "dm3D_flayzer2",
+    "698774": "dm3D_flayzer3",
     "700097": "dm3D_grundit",
     "700287": "dm3D_eye_stalker1",
     "700324": "sE9_eye_stalker2",
@@ -80,6 +83,7 @@
     "708618": "sg55_viper",
     "711111": "unused_window_config",
     "711396": "btEA_conveyor_controller",
+    "711725": "mu5F_cyclops",
     "711830": "mu5F_cyclops2",
     "712957": "mu5F_flasher",
     "713451": "sp5C_slipper",
@@ -92,6 +96,7 @@
     "716630": "av70_ramskull",
     "716767": "btF4_neo_male_vampire",
     "716836": "btF4_neo_female_vampire",
-    "716927": "mu67_female_vampire",
+    "716927": "mu67_male_vampire",
+    "718482": "mu67_female_vampire",
     "720689": "unused_random_position_noref"
 }

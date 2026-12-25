@@ -26,6 +26,7 @@
     "563060": "awB2_slider_glide_trigger",
     "563078": "awB3_ledge_jump_trigger",
     "563158": "awB4_snake_pit_entry",
+    "563291": "awB7_sliding_gate",
     "563381": "awBC_blinding_light",
     "563515": "awBF_spirit_guide",
     "564526": "awBC_bouncing_crystal",
@@ -265,6 +266,7 @@
     "585559": "FireflyParticleFrameLoop",
     "585574": "DarkSpaceRestoreControl",
     "585628": "sEA_solid_arm",
+    "586887": "sE9_mansion_intro",
     "586989": "idle_sprite_display",
     "586992": "IdleSpriteDisplayInit"
 }
