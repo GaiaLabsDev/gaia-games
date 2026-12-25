@@ -361,6 +361,7 @@
     "SandWormStepUnused": "Not called. Despawns far away (SandWormParent64Dec), uploads, then wanders (EnemyWander4).",
     "save_erased_both_menu": "Window with the texts word_memory1erased and word_memory2erased.",
     "save_erased_one_menu": "Window with the text word_memory2erased.",
+    "save_file_addresses": "Addresses of the save files: file 1, file 2 and the second copy of each.",
     "save_menu_handlers": "Handlers of the file menu on the title screen: Continue, Beginning (new game), Erase, Copy.",
     "save_slot_bits": "Bit of each save slot (0, 1) in the used-file bits that SaveSlotsUsed puts in $72.",
     "save_slot_move_bits": "Two bytes per save slot: the used-file bits that let the cursor move with Up, then with Down; with none of them set in $72 the cursor stays.",
@@ -479,6 +480,5 @@
     "TornadoObjectChild": "Object spawned by TornadoObject.",
     "TornadoPull": "Main handler: drawn on top and pulls the player in (TornadoBPullPlayer).",
     "Type2CObject": "Object spawned by Type2C.",
-    "Type3BStart": "Object spawned by SpawnType3B, SpawnBossIceCastle.",
-    "words_14032C": "Addresses of the save files: file 1, file 2 and the second copy of each."
+    "Type3BStart": "Object spawned by SpawnType3B, SpawnBossIceCastle."
 }

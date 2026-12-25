@@ -314,6 +314,7 @@
     "38706": "pad_direction_bits",
     "38722": "morning_star_side_bits",
     "38726": "morning_star_swing_side_bits",
+    "38734": "pad_directions",
     "38750": "dir_speeds_0100",
     "38786": "dir_speeds_0080",
     "38822": "knockback_speeds",

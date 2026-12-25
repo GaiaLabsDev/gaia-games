@@ -126,7 +126,7 @@
                 "PaletteSlotsReset": { "start": 115795, "end": 115879, "type": "Code" },
                 "bytes_01C4A7": { "start": 115879, "end": 115887, "type": "Byte" },
                 "PaletteSet": { "start": 115887, "end": 116554, "type": "Code" },
-                "words_01C74A": { "start": 116554, "end": 116586, "type": "Word" },
+                "anim_slot_vram_addresses": { "start": 116554, "end": 116586, "type": "Word" },
                 "AnimStartNoUpload": { "start": 116586, "end": 116794, "type": "Code" },
                 "sprite_buffer_init": { "start": 116794, "end": 116795, "type": "Binary" },
                 "SpriteLayer2ListInit": { "start": 116795, "end": 120649, "type": "Code" }
@@ -145,7 +145,7 @@
                 "ScrollEffectsNothing": { "start": 131072, "end": 131990, "type": "Code" },
                 "hdma_wave_builders": { "start": 131990, "end": 132002, "type": "@Code" },
                 "HdmaWaveInPart1": { "start": 132002, "end": 132299, "type": "Code" },
-                "words_0204CB": { "start": 132299, "end": 132363, "type": "Word" }
+                "bg1_wave_offsets": { "start": 132299, "end": 132363, "type": "Word" }
             }
         },
         "room_music": {
@@ -187,8 +187,8 @@
                 "text_fill_tiles": { "start": 186782, "end": 187294, "type": "Word" },
                 "text_scroll_steps": { "start": 187294, "end": 187318, "type": "@Code" },
                 "TextScroll2To1Top": { "start": 187318, "end": 188127, "type": "Code" },
-                "words_02DEDF": { "start": 188127, "end": 188195, "type": "Word" },
-                "words_02DF23": { "start": 188195, "end": 188203, "type": "Word" },
+                "text_char_tile_offsets": { "start": 188127, "end": 188195, "type": "Word" },
+                "text_char_row_offsets": { "start": 188195, "end": 188203, "type": "Word" },
                 "TextDrawTiles": { "start": 188203, "end": 188375, "type": "Code" }
             }
         },
@@ -275,10 +275,10 @@
             "index": 3840,
             "parts": {
                 "MapEdgeLeftDraw": { "start": 575581, "end": 576441, "type": "Code" },
-                "words_08CBB9": { "start": 576441, "end": 576481, "type": "Word" },
-                "words_08CBE1": { "start": 576481, "end": 576521, "type": "Word" },
-                "words_08CC09": { "start": 576521, "end": 576561, "type": "Word" },
-                "words_08CC31": { "start": 576561, "end": 576601, "type": "Word" },
+                "map_random_cells1_offsets": { "start": 576441, "end": 576481, "type": "Word" },
+                "map_random_cells2_offsets": { "start": 576481, "end": 576521, "type": "Word" },
+                "map_random_cells3_offsets": { "start": 576521, "end": 576561, "type": "Word" },
+                "map_random_cells4_offsets": { "start": 576561, "end": 576601, "type": "Word" },
                 "binary_08CC59": { "start": 576601, "end": 576605, "type": "Binary" },
                 "MapRandomCellChange": { "start": 576605, "end": 578348, "type": "Code" }
             }
@@ -305,7 +305,7 @@
             "parts": {
                 "bytes_140000": { "start": 1310720, "end": 1310728, "type": "Byte" },
                 "TitleSeqMenuObject": { "start": 1310728, "end": 1311532, "type": "Code" },
-                "words_14032C": { "start": 1311532, "end": 1311544, "type": "Word" },
+                "save_file_addresses": { "start": 1311532, "end": 1311544, "type": "Word" },
                 "SaveSlotsUsed": { "start": 1311544, "end": 1311835, "type": "Code" },
                 "save_slot_bits": { "start": 1311835, "end": 1311837, "type": "Word" },
                 "save_slot_move_bits": { "start": 1311837, "end": 1311841, "type": "Word" },
@@ -598,7 +598,7 @@
                 "pad_direction_bits": { "start": 39001, "end": 39017, "type": "Byte" },
                 "morning_star_side_bits": { "start": 39017, "end": 39021, "type": "Byte" },
                 "morning_star_swing_side_bits": { "start": 39021, "end": 39029, "type": "Byte" },
-                "words_009875": { "start": 39029, "end": 39045, "type": "Word" },
+                "pad_directions": { "start": 39029, "end": 39045, "type": "Word" },
                 "dir_speeds_0100": { "start": 39045, "end": 39081, "type": "Word" },
                 "dir_speeds_0080": { "start": 39081, "end": 39117, "type": "Word" },
                 "knockback_speeds": { "start": 39117, "end": 39153, "type": "Word" },
@@ -779,7 +779,7 @@
                 "box_031B13": { "start": 203539, "end": 203547, "type": "box" },
                 "speeds_031B1B": { "start": 203547, "end": 203553, "type": "&speed_table$D4" },
                 "JadeLightSpeedTo": { "start": 203553, "end": 203597, "type": "Code" },
-                "words_031B4D": { "start": 203597, "end": 203613, "type": "Word" }
+                "jade_light_speeds": { "start": 203597, "end": 203613, "type": "Word" }
             }
         },
         "spells": {
@@ -2501,7 +2501,7 @@
                 "box_0344AB": { "start": 214187, "end": 214203, "type": "box" },
                 "box_0344BB": { "start": 214203, "end": 214211, "type": "box" },
                 "box_0344C3": { "start": 214211, "end": 214219, "type": "box" },
-                "words_0344CB": { "start": 214219, "end": 214251, "type": "Word" }
+                "eye_hop_speeds": { "start": 214219, "end": 214251, "type": "Word" }
             }
         },
         "skull": {

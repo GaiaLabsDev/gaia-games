@@ -184,7 +184,7 @@
     "GoldWindowClose": "Closes the gold window.",
     "GoldWindowOpen": "Window 0 and the gold.",
     "hdma_wave_builders": "The four routines that build an HDMA wave table, by which of the four parts holds the wave: entry 0 part 4 up to entry 3 part 1. ScrollEffectsWave runs one of them each frame.",
-    "HdmaBg1Wave": "Not called. Builds HDMA tables of BG1 x scroll that wave by line (words_0204CB, moved by the frame counter and the y scroll).",
+    "HdmaBg1Wave": "Not called. Builds HDMA tables of BG1 x scroll that wave by line (bg1_wave_offsets, moved by the frame counter and the y scroll).",
     "HdmaTable0Add": "Adds one entry for the line count $72 to the HDMA table of channel 0 and leaves $82 at its data; bit 7 of the count = a value for each line.",
     "HdmaTable1Add": "Adds the line count $72 and a value to the HDMA table of channel 1 and enables the channel.",
     "HdmaTable2Add": "Adds the line count $72 and a value to the HDMA table of channel 2 and enables the channel.",
@@ -483,6 +483,8 @@
     "StatusDisplayTilesCopy": "Copies status_display_tiles_150000 to $7E:A700 and queues the upload to $5F80.",
     "StatusDisplayTilesCopyVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by StatusDisplayTilesCopy.",
     "TableColumnFill": "Writes $72 to every 18th byte at arg_ptr1, 16 times ($120 bytes).",
+    "text_char_row_offsets": "Video memory offset by text line.",
+    "text_char_tile_offsets": "Video memory offset by text column.",
     "text_fill_tiles": "512 bytes of the word $FF00: 2bpp tiles whose every pixel has colour 1. Sent by DMA channel 4 to video memory $4B00 and $4F00 (UploadTextBlocks, TextScrollClearLast: $1F0 and $1B0 bytes).",
     "text_routines_02C49B": "Routines of the text code [F6:n], long pointers.",
     "text_scroll_steps": "The steps of the text box scroll, one VBlank job each: the four text lines are at video memory $4800, $4900, $4A00, $4B00 (upper halves) and $4C00-$4F00 (lower halves).",
@@ -720,7 +722,5 @@
     "WindowUploadAtVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by WindowUploadAt, WindowCloseAt.",
     "WindowUploadNow": "The window of this object without the opening effect.",
     "WindowUploadNowRows": "Copies and uploads the window a row at a time.",
-    "words_02DEDF": "Video memory offset by text column.",
-    "words_02DF23": "Video memory offset by text line.",
     "XRayWindowOpen": "Window of the X-Ray Glasses (ItemXRayGlassesStep): saves what is behind window $0D and draws the frame of window $0F."
 }

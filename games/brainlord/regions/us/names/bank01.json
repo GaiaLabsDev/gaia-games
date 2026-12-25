@@ -289,6 +289,7 @@
     "116421": "SpriteUploadFull",
     "116428": "AnimReturnCarry",
     "116430": "AnimStart",
+    "116554": "anim_slot_vram_addresses",
     "116586": "AnimStartNoUpload",
     "116616": "Anim2Start",
     "116646": "Anim2StartUnused",

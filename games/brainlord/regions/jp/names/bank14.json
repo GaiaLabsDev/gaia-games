@@ -11,6 +11,7 @@
     "1311408": "SaveSlotClear",
     "1311468": "CopyBytesDown",
     "1311480": "SaveSlotAddress",
+    "1311517": "save_file_addresses",
     "1311529": "SaveSlotsUsed",
     "1311573": "SaveSlotInput",
     "1311820": "save_slot_bits",
