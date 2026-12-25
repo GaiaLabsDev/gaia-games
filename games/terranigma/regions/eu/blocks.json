@@ -475,7 +475,7 @@
         "chunk_018000": {
             "parts": {
                 "binary_018000": { "start": 98304, "end": 100524, "type": "Binary" },
-                "binary_0188AC": { "start": 100524, "end": 131072, "type": "Binary" }
+                "binary_0188AC": { "start": 100524, "end": 131072, "type": "scene_area" }
             }
         },
         "chunk_020000": {
