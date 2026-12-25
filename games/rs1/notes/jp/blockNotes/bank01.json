@@ -30,6 +30,7 @@
     "opening_sequence": "Jump table of bank $03 at $03:8000-$8014 (title, opening, ending, the scene before the last battle, HDMA starts), then the opening run: OpeningRun and OpeningSequence.",
     "palette_presets": "Palette ops on the map layer palette (mapLayerPalette): load a preset, upload, upload in one colour, rotate, save and restore.",
     "runtime_library": "Helpers of the compiled C code of banks $02 and $09: memory fill, copy, search and replace, bit masks, square root, and RandomBelow with random_table.",
+    "scene_tables": "Data of the opening and ending scenes: the opening script, the colour script of Scene1, the scene object templates, the ending's OAM script, slide offsets, sprite tiles and the start values of the scrolling bands.",
     "sprite_canvas": "Sprite buffers, object slots, sprite chains and the sprite canvas cache: a frame is measured, drawn into a canvas and placed as a chain of sprites.",
     "sprite_descriptors": "Sprite descriptor slots (8 at spriteDescriptorSlots), sprite palette presets, the reset of the sprite system, and the sine table.",
     "sprite_far_calls": "FrameDisplayUpdate and the far stubs into the bank $09 sprite, palette and display object code, with a few small helpers between them.",

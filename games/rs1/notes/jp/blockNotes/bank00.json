@@ -48,6 +48,7 @@
     "save_slots": "Saving and loading. SaveGame packs the 6 party records and $17 more from $030A into one of 4 SRAM slots of $A00 bytes at $70:0000; LoadGame unpacks a slot and checks its marker and checksum (SaveSlotChecksum).",
     "scene_launch": "After the title: GameStartContinue (system stream 9, the continue menu) and SystemStreamBLoop (stream $0A, a new game) go on to the field, a text stream or back to the title, by $16B8. Also the text screen reset, the map screen entry and bank $00 entries for code in other banks.",
     "screen_setup": "Text system commands that switch screens: the menu screen on and off (MenuScreenSetup: BG mode 1, the font in VRAM), the world map, save and load, and the font uploads.",
+    "system_stream_table": "The index of the system text streams (system_stream_index, 4 bytes per stream, read by RunSystemTextStream; ClearOamShadow also uses its first bytes as a fill pattern) and the build stamp that TextSys_BuildStamp prints.",
     "text_cmd_character_info": "Text commands that print names and values of the party and the world: area, member, monster, item and equipment names, sex and hand, HP; and commands that redraw or clear the text layer and sprites.",
     "text_cmd_cursor_boxes": "Text commands that move the text cursor, set variables, and draw boxes and dialog frames on the menu layer at $7F:4B50.",
     "text_cmd_flags_inventory": "Text commands that test and set flags, pick a party member, and change the inventory and equipment (equip, unequip, store and remove items), plus the value editor commands.",

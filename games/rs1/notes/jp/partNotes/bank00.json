@@ -17,7 +17,7 @@
     "BoxRowDraw": "Box drawing on the menu layer $7F:4B50: BoxRowDraw writes a left tile, $1F - 2 middle tiles $0C35 and the right tile; DialogFrameRow writes $0C3B, 3 x 3 tiles from A and $0C3C; TileWriteNext writes one tile and counts A up; LayerRowDown moves X one row down.",
     "ChoiceSlotAdd": "Records the window cursor (column + $1A, row + $1B) as menu entry number $1616 in the table at $7F:0608 (2 bytes per entry, see ChoiceSlotIndex) and counts the entry.",
     "ChoiceSlotIndex": "Sets X to A x 2, plus $80 when $8C is set: the offset of a menu entry in the table at $7F:0608.",
-    "ClearOamShadow": "Fills the OAM shadow $1A00-$1BFF from map_screen.system_stream_index (a pattern of 4 bytes repeated by MVN), clears $1C00-$1C1F, copies the result to the two OAM buffers $7F:0708 and $7F:0928 and clears $12F4. Name from the mapping (read).",
+    "ClearOamShadow": "Fills the OAM shadow $1A00-$1BFF from system_stream_table.system_stream_index (a pattern of 4 bytes repeated by MVN), clears $1C00-$1C1F, copies the result to the two OAM buffers $7F:0708 and $7F:0928 and clears $12F4. Name from the mapping (read).",
     "CloseAllWindows": "Closes both text windows: CloseAllWindowsCore clears $1600 and $1620 and resets the window HDMA table at $7F:0000. Name from the mapping (read).",
     "CloseAllWindows_FarJump": "Long entry (JSL) to CloseAllWindows_Far for code in other banks: the title screen and the opening scenes close every window through it.",
     "ColorDarkenStep": "Lowers each of the three 5-bit components of the colour in A by one (components already at zero stay at zero).",
