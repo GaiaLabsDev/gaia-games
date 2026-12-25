@@ -5841,7 +5841,9 @@
                 "binary_19C57A": { "start": 1688954, "end": 1693785, "type": "Binary" },
                 "binary_19D859": { "start": 1693785, "end": 1696005, "type": "&Binary" },
                 "binary_19E105": { "start": 1696005, "end": 1697031, "type": "Binary" },
-                "binary_19E507": { "start": 1697031, "end": 1703936, "type": "Binary" }
+                "binary_19E507": { "start": 1697031, "end": 1698017, "type": "scene_setup_ref" },
+                "binary_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
+                "binary_19EA76": { "start": 1698422, "end": 1703936, "type": "Binary" }
             }
         },
         "chunk_1A0000": {
