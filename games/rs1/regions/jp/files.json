@@ -1757,7 +1757,8 @@
       "spc_driver": {
         "start": 132610,
         "end": 149327,
-        "type": "SpcProgram"
+        "type": "SpcProgram",
+        "sameBank": "audio_tables"
       },
       "audio_seq_00": {
         "start": 152256,

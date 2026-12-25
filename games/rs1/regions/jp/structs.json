@@ -8,9 +8,7 @@
   "tileset": {
     "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ]
   },
-  "audio-pointer": {
-    "types": [ "Word", "Byte" ]
-  },
+  "audio-pointer": {"types":["AudioPointer"]},
   "map-header": {
     "types": [ "&Binary", "&Binary", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ]
   },

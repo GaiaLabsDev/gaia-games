@@ -45,7 +45,7 @@ A song start (after SoundCommandReturn, which is also the common exit) works lik
 - otherwise the song playing is kept in soundSavedSong (unless its number is $80 and up), the new number goes to the driver, and the song's sequence is sent: audio_sequence_pointers gives a 3-byte pointer per song (number times 3); the sequence starts with its length (2 bytes) and its bytes go out two at a time, to SPC address $2000 by the look of the transfer command;
 - then the samples the song needs are listed from audio_table_c980 into samplesNeeded ($17E0). SoundSampleSlotsUpdate drops samples that are loaded but no longer needed (driver command 7), SoundSamplesUpload sends the missing ones from audio_sample_pointers (driver command 3), and SoundSampleDirUpload sends the sample directory (driver command 2). The loaded samples are tracked by slot: sampleSlotIds, sampleSlotAddress and sampleSlotSize.
 
-SoundRomPointersMap turns a 3-byte table pointer into the bank and address to read; sequences and sample sets can run across a bank end (see [file-notes.md](file-notes.md)).
+SoundRomPointersMap turns a 3-byte table pointer into the bank and address to read: a value below $050000 is a CPU address (bank $04), and a value from $050000 up is the file offset plus $28000, which reaches the upper halves of banks $05-$09 only. The module type AudioPointer (types/index.mjs) writes both forms and fails the build for a file placed past file offset 0x50000; sequences and sample sets can run across a bank end (see [file-notes.md](file-notes.md)).
 
 ## Routines
 
