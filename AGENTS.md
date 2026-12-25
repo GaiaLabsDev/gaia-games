@@ -19,7 +19,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 ## Your folders
 
-`games/<game>/` and `local/<game>/`. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others.
+`games/<game>/` and `local/<game>/`. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours.
 
 ## When something is missing or wrong
 
@@ -28,7 +28,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 | A question about the game | Look in the ROM, the emulator and cited sources. Still open: a neutral name, an open question in the plan, go on |
 | A tool that lacks something | Test your premise first (below). Then the hand-edit list, or a request; park the item, go on |
 | A tool that misbehaves, or a warning you cannot explain | Write a request with the command, the spec, what you expected and what happened. Do not work around it. Park what depends on it, go on |
-| Tools that changed (`npm start` says so) | Read what is new, run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
+| Tools that changed (`npm start` says so) | Read what is new (`npm start` prints it from `CHANGES.md`), run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
 | A name or note that is wrong or thin, in a block you work on | Fix it. What you cannot settle now goes into `local/<game>/plans/revisit.md`: the label, what is doubtful, what would settle it |
 | A step that fails the gate | Repair it, or take back your own change with the same commands. Never loosen a check |
 
@@ -36,13 +36,26 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 **The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
 
-**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them:
+**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Its status tag follows the id; write `{open}`, or none:
 
 ```markdown
-- [ ] R3 `blocks`: cut a part inside a chain
+- [ ] R3 {open} `blocks`: cut a part inside a chain
   Case: iog jp, `code_0A1B2C`. Tested: raw bytes, the US twin, a dry run (`local/iog/specs/r3.json`).
   Blocks: plan item 14. Smallest change that would do: ...
 ```
+
+A tool agent answers in the entry: it changes the tag and adds `Kit (<date>, <status>):` lines under your text, and changes nothing else in `local/<game>/`. That is the one exception to "Your folders". The tags:
+
+| Tag | Means | You |
+|---|---|---|
+| `{open}` | Not looked at yet | Wait, the item stays parked |
+| `{accepted}` | A tool agent will build it | Wait |
+| `{needs-user}` | User must decide; the `Kit` line holds the question | Wait |
+| `{declined}` | Not needed: the `Kit` line says what to run instead | Try it. It works: tick `[x]`, unpark. It does not: write why under the entry, set `{open}` |
+| `{built <branch> <commit>}` | Built, waiting for User to merge | Wait |
+| `{released <commit>}` | In the tools you run | Retest |
+
+**When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: tick `[x]` and unpark the plan item. It does not: write what you saw under the entry, set `{open}`, and go on. Only you tick `[x]` on your own requests.
 
 ## Stop and ask User only when
 
