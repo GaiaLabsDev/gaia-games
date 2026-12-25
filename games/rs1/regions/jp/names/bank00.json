@@ -833,7 +833,7 @@
     "49322": "FieldCmd_Sound",
     "49348": "FieldCmd_Kind0to3",
     "49407": "FieldCmd_Event",
-    "49434": "FieldCmd_Tint",
+    "49434": "FieldCmd_EventReload",
     "49463": "FieldReloadAfterEvent",
     "49508": "FieldMapReload",
     "49581": "FieldEventStart",
