@@ -61,7 +61,7 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 
 ## Menus and system
 
-- **Sound setting.** The Japanese settings menu has a third line, サウンド, for stereo or mono. The US menu ends after two lines. Its routine is still in the US ROM (`code_001D3A`), but no menu names it.
+- **Sound setting.** The Japanese settings menu has a third line, サウンド, for stereo or mono. The US menu ends after two lines. Its routine is still in the US ROM (`MenuSoundModeOpen`), but no menu names it.
 - **Selling equipment.** The US shops with a trade-in refuse an equipped item without a price ("I can't buy that…", `code_022345` to `code_02239C`). The Japanese ROM has no such check.
 - **Name entry.** The letter grid holds Latin letters instead of kana, with other layout tables. The US code also skips the input right after the grid is drawn (`$03A0`).
 - **Status display.** The US ROM has one more copy routine to VRAM, `PlayerStartSubVram`; the Japanese ROM uses `GoldDrawStatusVram` there.
