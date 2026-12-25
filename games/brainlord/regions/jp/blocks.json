@@ -2452,7 +2452,7 @@
                 "person_corner_offsets": { "start": 1338559, "end": 1338575, "type": "Word" },
                 "PersonsCellsAt": { "start": 1338575, "end": 1338673, "type": "Code" },
                 "person_step_offsets": { "start": 1338673, "end": 1338689, "type": "Word" },
-                "PersonsStep2": { "start": 1338689, "end": 1339423, "type": "Code" }
+                "PersonTalkTextStart": { "start": 1338689, "end": 1339423, "type": "Code" }
             }
         },
         "scorpion": {

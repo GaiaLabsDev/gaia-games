@@ -593,7 +593,7 @@
     "TextFn4EWarpGateObjectChild": "Object spawned by TextFn4EWarpGateObject, TextEventsStep7, TextEventsStep8.",
     "TextFn4FPersonVanish": "Movement list: blinks for 64 frames, then the person is deleted.",
     "TextFn50PersonWalkUp": "Movement list: one step of 64 frames.",
-    "TextFn51PersonFind": "Finds the person in PersonsStep3 whose +$5D is $78.",
+    "TextFn51PersonFind": "Finds the person in PersonTalkTurnBack whose +$5D is $78.",
     "TextFn51PersonWalkRight": "Movement list: one step of 64 frames.",
     "TextFn52PersonWalkDown": "Movement list: one step of 64 frames.",
     "TextFn53PersonWalkLeft": "Movement list: one step of 64 frames.",
