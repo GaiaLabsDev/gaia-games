@@ -519,5 +519,6 @@
     "65066": "JoypadUpdate",
     "65118": "JoypadEdges",
     "65148": "JoypadUpdateSub",
-    "65166": "init_register_pairs"
+    "65166": "init_ppu_register_pairs",
+    "65291": "init_cpu_register_pairs"
 }

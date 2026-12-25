@@ -572,6 +572,7 @@
     "170602": "ArenaHpDrawVram",
     "170659": "MagicCostSetSub",
     "170909": "MagicCostSetSubVram",
+    "170992": "magic_bar_tiles",
     "171074": "MagicBarDraw",
     "171231": "MagicBarFill",
     "171273": "StatusClearBar",

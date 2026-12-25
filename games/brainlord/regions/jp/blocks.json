@@ -49,8 +49,8 @@
                 "native_irq_00F701": { "start": 63233, "end": 63306, "type": "Code" },
                 "native_nmi_00F74A": { "start": 63306, "end": 63482, "type": "Code" },
                 "emulation_reset_00F7FA": { "start": 63482, "end": 65166, "type": "Code" },
-                "init_register_pairs": { "start": 65166, "end": 65291, "type": "Byte" },
-                "bytes_00FF0B": { "start": 65291, "end": 65320, "type": "Byte" },
+                "init_ppu_register_pairs": { "start": 65166, "end": 65291, "type": "Byte" },
+                "init_cpu_register_pairs": { "start": 65291, "end": 65320, "type": "Byte" },
                 "binary_00FF28": { "start": 65320, "end": 65456, "type": "Binary" }
             }
         },
@@ -166,7 +166,7 @@
             "index": 3840,
             "parts": {
                 "ArenaMatchStartSub2": { "start": 169891, "end": 170992, "type": "Code" },
-                "bytes_029BF0": { "start": 170992, "end": 171074, "type": "Byte" },
+                "magic_bar_tiles": { "start": 170992, "end": 171074, "type": "Byte" },
                 "MagicBarDraw": { "start": 171074, "end": 172019, "type": "Code" }
             }
         },
@@ -304,7 +304,7 @@
             "movable": true,
             "index": 1152,
             "parts": {
-                "bytes_140000": { "start": 1310720, "end": 1310728, "type": "Byte" },
+                "save_game_mark": { "start": 1310720, "end": 1310728, "type": "Byte" },
                 "TitleSeqMenuObject": { "start": 1310728, "end": 1311517, "type": "Code" },
                 "save_file_addresses": { "start": 1311517, "end": 1311529, "type": "Word" },
                 "SaveSlotsUsed": { "start": 1311529, "end": 1311820, "type": "Code" },

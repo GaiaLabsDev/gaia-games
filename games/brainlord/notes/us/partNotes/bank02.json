@@ -243,6 +243,7 @@
     "JoypadClearButStart": "Clears the buttons, START stays.",
     "KeysDefault": "Standard button assignment.",
     "ListLoadRecords": "Copies the 6-byte records to spawn_list_copy as 7-byte records.",
+    "magic_bar_tiles": "Tile numbers that MagicBarDraw takes to draw the magic bar (up to $50 units).",
     "MagicAdd": "Adds magic $72 to $0910; carry set = has it or no room.",
     "MagicBarDraw": "Draws the bar from player +$46 and +$47.",
     "MagicBarFill": "Fills the bar with tile $220D up to arg_ptr4 and queues the upload.",
