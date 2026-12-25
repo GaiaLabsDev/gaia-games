@@ -30,6 +30,7 @@
     "3276": "GameSceneSpawnObjects",
     "3438": "ObjectEmpty",
     "3439": "ObjectSlotsInit",
+    "3676": "window_slide_step",
     "3783": "MenuFieldWatch",
     "3921": "MenuFieldResume",
     "4154": "MenuTalkText",

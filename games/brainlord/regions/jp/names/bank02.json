@@ -629,6 +629,7 @@
     "181760": "TextSetFlag",
     "181942": "TextYesNo",
     "182296": "TextYesNoSub",
+    "182302": "menu_yes_no",
     "182312": "TextStepCodes2",
     "182645": "TextNewLine",
     "182700": "TextHighlight",

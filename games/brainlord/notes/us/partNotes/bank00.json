@@ -435,5 +435,6 @@
     "VramWordQueueRun": "Writes up to 6 queued words.",
     "WarpArrivalShake": "Set by RoomLoadObject after a warp: locks the joypad and shakes the screen, weaker each step, then deletes the objects of list 2.",
     "weapon_attack_table_0072EB": "Attack routine by weapon id, long pointers.",
+    "window_slide_step": "8: the lines per frame by which a menu window slides in or out (bg3_window_offset_y).",
     "WriteScrollRegisters": "BG1-3 scroll and mode 7 matrix/centre from WRAM shadows."
 }

@@ -25,7 +25,7 @@
                 "GameSceneLoad": { "start": 3158, "end": 3631, "type": "Code" },
                 "object_handlers_000E2F": { "start": 3631, "end": 3652, "type": "@Code" },
                 "object_handlers_000E44": { "start": 3652, "end": 3676, "type": "@Code" },
-                "word_000E5C": { "start": 3676, "end": 3678, "type": "Word" },
+                "window_slide_step": { "start": 3676, "end": 3678, "type": "Word" },
                 "text_table_000E5E": { "start": 3678, "end": 3783, "type": "@Text" }
             }
         },
@@ -189,7 +189,7 @@
             "parts": {
                 "text_routines_02C38E": { "start": 181134, "end": 181554, "type": "@Code" },
                 "TextFnNothing": { "start": 181554, "end": 182302, "type": "Code" },
-                "menu_02C81E": { "start": 182302, "end": 182312, "type": "menu_2" },
+                "menu_yes_no": { "start": 182302, "end": 182312, "type": "menu_2" },
                 "TextStepCodes2": { "start": 182312, "end": 186636, "type": "Code" },
                 "text_fill_tiles": { "start": 186636, "end": 187148, "type": "Binary" },
                 "text_scroll_steps": { "start": 187148, "end": 187172, "type": "@Code" },
@@ -1309,7 +1309,7 @@
                 "move_script_055BE6": { "start": 351206, "end": 351440, "type": "move_script" },
                 "tiles_055CD0": { "start": 351440, "end": 351500, "type": "Word" },
                 "bytes_055D0C": { "start": 351500, "end": 351521, "type": "Byte" },
-                "tile_flags_055D21": { "start": 351521, "end": 351537, "type": "tile_flag" },
+                "event19_flag_steps": { "start": 351521, "end": 351537, "type": "tile_flag" },
                 "tile_steps_table_055D31": { "start": 351537, "end": 351567, "type": "data_pointer" },
                 "tile_steps_055D4F": { "start": 351567, "end": 351571, "type": "Word" },
                 "tile_steps_055D53": { "start": 351571, "end": 351575, "type": "Word" },
@@ -1323,7 +1323,7 @@
                 "words_055D88": { "start": 351624, "end": 351632, "type": "Word" },
                 "tiles_055D90": { "start": 351632, "end": 351670, "type": "Word" },
                 "tile_blocks_055DB6": { "start": 351670, "end": 351690, "type": "tile_block" },
-                "words_055DCA": { "start": 351690, "end": 351754, "type": "Word" },
+                "door_drop_ids": { "start": 351690, "end": 351754, "type": "Word" },
                 "tile_swap_spawn_words": { "start": 351754, "end": 351766, "type": "Word" },
                 "tile_swaps": { "start": 351766, "end": 351887, "type": "tile_swap" },
                 "tile_swap_list_055E8F": { "start": 351887, "end": 352127, "type": "tile_swap_list" },

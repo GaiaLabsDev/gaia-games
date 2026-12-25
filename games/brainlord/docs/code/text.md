@@ -28,7 +28,7 @@ A jump to `$C6:6E84` is ignored.
 
 ## The Yes/No box
 
-With flag 0, `$FB` and `$FC` first open the box "Yes / No" (`TextYesNo`, `menu_02C92B`) and wait. The answer is flag 0 itself: set for Yes, clear for No. The box starts on Yes; the cancel button counts as No. Then the usual flag test follows:
+With flag 0, `$FB` and `$FC` first open the box "Yes / No" (`TextYesNo`, `menu_yes_no`) and wait. The answer is flag 0 itself: set for Yes, clear for No. The box starts on Yes; the cancel button counts as No. Then the usual flag test follows:
 
 | Code | Goes to the address on |
 |---|---|
