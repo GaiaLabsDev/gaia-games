@@ -4,7 +4,7 @@
     "audio_table_c980": "$04:C980-$04:D2BF: read by the sound service as LDA $C980,Y (word lists of small ids, e.g. 01 00 17 00 10 00 13 00); layout not decoded.",
     "data_04C74F": "$04:C74F-$04:C7FF between the end of the SPC driver upload blocks and the audio pointer tables; no reader found.",
     "SoundCommand": "Runs the sound command at $1700-$1703 (D = $1700): $00 nothing; $80 and up are sent to the driver as they are (SoundCommandSend; $F0/$F1 also save the current song in $09-$0B); 1 starts song $1701 (its sequence from audio_sequence_pointers, its samples uploaded first when needed); $70 restarts the saved song. A song number of $80 and up goes out raw (SoundCommandSendRaw).",
-    "SoundCommandFar": "4-byte thunk, `JSR $8139` (rs1-baserom RUNBOOK.md, Script CALL targets)",
+    "SoundCommandFar": "Long entry (JSL) to SoundCommand: the title, menus, field and battle send the sound command at soundCommand through it.",
     "SoundCommandSend": "Writes $1701-$1703 to APUIO1-3 and the command to APUIO0, waits for the echo, then clears the ports and $1700.",
     "SoundDriverUpload": "Sends spc_driver to the SPC700 with the IPL handshake ($BBAA, then blocks of address and bytes). When the driver is already there (marker $4800 at $1760 and $F0 at $1700) it only clears the sound state at $1700-$17FF and $1F20-$1FFF.",
     "SoundSamplesUpload": "Uploads the samples the song needs (list at $17E0) from audio_sample_pointers (3 bytes each) to the driver (command 3); SoundSampleSlotsUpdate first drops samples no longer used (command 7) and SoundSampleDirUpload sends the sample directory (command 2). SoundRomPointersMap turns the 3-byte pointers into bank and address for reading.",
