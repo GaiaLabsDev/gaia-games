@@ -1,1 +1,1 @@
-{"screen_layers": {"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte"]}}
+{"screen_layers": {"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte"]}, "ppu_setup": {"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Word","Word","Word","Word"]}}

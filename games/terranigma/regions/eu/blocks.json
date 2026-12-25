@@ -1113,7 +1113,7 @@
                 "code_068BC6": { "start": 428998, "end": 429009, "type": "Code" },
                 "binary_068BD1": { "start": 429009, "end": 429079, "type": "Binary" },
                 "MapMetaCmd08": { "start": 429079, "end": 429659, "type": "Code" },
-                "binary_068E5B": { "start": 429659, "end": 429723, "type": "Binary" },
+                "binary_068E5B": { "start": 429659, "end": 429723, "type": "ppu_setup" },
                 "MapMetaCmd04": { "start": 429723, "end": 429767, "type": "Code" },
                 "binary_068EC7": { "start": 429767, "end": 429777, "type": "Code" },
                 "code_068ED1": { "start": 429777, "end": 429805, "type": "Code" },
