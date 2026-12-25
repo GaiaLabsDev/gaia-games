@@ -141,7 +141,7 @@
         },
         "chunk_0B8000": {
             "parts": {
-                "actor_def_0B8000": { "start": 753664, "end": 785001, "type": "actor-def" }
+                "actor_def_0B8000": { "start": 753664, "end": 776331, "type": "actor-def" }
             }
         },
         "scanline_band_hdma_thinker": {
@@ -584,7 +584,25 @@
         "spriteset_transform_poses": { "start": 1032192, "end": 1043845, "type": "&sprite-set" },
         "spriteset_freedan_fx": { "start": 1548288, "end": 1549554, "type": "&sprite-set" },
         "spriteset_shadow_fx": { "start": 1552384, "end": 1553318, "type": "&sprite-set" },
-        "spriteset_shadow_aura_body": { "start": 1556480, "end": 1557571, "type": "&sprite-set" }
+        "spriteset_shadow_aura_body": { "start": 1556480, "end": 1557571, "type": "&sprite-set" },
+        "sFA_diary_menu": {
+            "scene": "diary_menu",
+            "parts": {
+                "sFA_diary_menu": { "start": 776767, "end": 776893, "type": "actor-def" },
+                "DiaryMainMenuEntry": { "start": 776893, "end": 777772, "type": "Code" },
+                "DiarySndBtnTab": { "start": 777772, "end": 778159, "type": "Code" },
+                "ReadSramSettings": { "start": 778159, "end": 780614, "type": "Code" },
+                "DiaryCursorApplyMove": { "start": 780614, "end": 780729, "type": "Code" },
+                "DiaryDrawCursorHighlight": { "start": 780729, "end": 780769, "type": "Code" },
+                "DiaryClearCursor": { "start": 780769, "end": 780803, "type": "Code" },
+                "DiaryClearAllCursors": { "start": 780803, "end": 780868, "type": "Code" },
+                "diary_cursor_menu_table": { "start": 780868, "end": 781610, "type": "&Word" },
+                "DiaryJoypadFilter_noref": { "start": 781610, "end": 781709, "type": "Code" },
+                "FormatBcdNumber": { "start": 781709, "end": 781912, "type": "Code" },
+                "DiaryMenuVBlankHandler": { "start": 781912, "end": 782246, "type": "Code" },
+                "sE7_space_bg_scroll": { "start": 782246, "end": 785001, "type": "thinker-def" }
+            }
+        }
     },
     "south_cape": {
         "sc01_smoke": {
@@ -1315,7 +1333,9 @@
             "parts": {
                 "Mode7PerspectiveAlt": { "start": 239824, "end": 240319, "type": "Code" }
             }
-        }
+        },
+        "unused_debug_mode": { "start": 776331, "end": 776430, "type": "actor-def" },
+        "unused_debug_input_test": { "start": 776430, "end": 776767, "type": "actor-def" }
     },
     "functions": {
         "DeathPaletteFadeThinker": { "start": 46686, "end": 47867, "type": "Code" },
