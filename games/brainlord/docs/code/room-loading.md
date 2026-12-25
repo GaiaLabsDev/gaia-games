@@ -214,6 +214,23 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 
 The 47 distinct room graphics pointers merge into 13 ranges, one or more per bank (`$CA:0000`–`$CA:D400`, `$CB:0000`–`$CB:8000`, `$CB:9800`–`$CB:D800`, `$CC:0000`–`$CC:6000`, `$CC:9C00`–`$CC:DC00`, `$CD:0000`–`$CD:8000`, `$CD:F000`–`$CE:0000` (wraps to `$CD:0000`), `$CE:3000`–`$CE:E400`, `$CF:0000`–`$CF:8000`, `$D0:1A34`–`$D0:DA34`, `$D1:0000`–`$D1:6000`, `$D2:08AD`–`$D2:68AD`, `$D2:BCAD`–`$D2:FCAD`). A DMA source does not cross a bank: the window at `$CD:F000` continues at `$CD:0000`.
 
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `GameSceneRun` | Slot `$0400` while a room is shown; when `$03AC` is set it hands over to `GameSceneReload` |
+| `GameSceneLoad` | Clears the scene state and the queues, spawns the objects of the scene, then `GameSceneRun` again |
+| `SceneChangeFromRecord` | An exit object: copies the map entry pointer at record +4 to `$03A8` and sets `$03AC` |
+| `FallSceneChangeStart` | The player falls through a hole: stops the tile animation and fades out to the entry in `map_entry_fall` |
+| `RoomLoad` | Loads the room of the map entry in this order: screen off and old lists cleared, the four graphics files, layer 2 unpacked and drawn, layer 1 unpacked, palettes, the init routine (+36), the animated tiles (+39), the second routine (+42), the cell timers, the load events, the spawn list, layer 1 drawn, the song |
+| `UploadRoomGraphics` | The four graphics files of 8 KB named at room header +18 |
+| `RoomDrawBg1`, `RoomDrawBg2` | Draw the 24 × 24 cells of layer 1 around the camera, and the 32 × 32 cells of layer 2 |
+| `RoomEventsRun` | Calls the handler of every load event of the room (`event_handlers_0511C4`); an event may replace parts of what was loaded |
+| `SpawnListLoad` | Copies the spawn list to `$7E:81D8`, inserting a run-time flag byte before each id |
+| `TileAnimStart`, `TileAnimRun` | Start the room's list of animated tiles and run it: one upload a frame, or a command |
+| `RoomBufferRoutinesStart` | Room header +48, used by no room: copies `$800` bytes to `$7E:9800` and starts an object with the rest of the record |
+| `MapDrawBlock` | Draws one 2 × 2 block of layer 1 through the word queue: how events, triggers, items and a boss change a cell during play |
+
 ## See also
 
 - [actor-system.md](actor-system.md): the objects spawned
