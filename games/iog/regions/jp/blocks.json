@@ -110,22 +110,22 @@
         },
         "chunk_068000": {
             "parts": {
-                "actor_def_068000": { "start": 425984, "end": 448608, "type": "actor-def" }
+                "sp58_missed_flight": { "start": 425984, "end": 448608, "type": "actor-def" }
             }
         },
         "chunk_078000": {
             "parts": {
-                "actor_def_078000": { "start": 491520, "end": 517151, "type": "actor-def" }
+                "wa78_intro": { "start": 491520, "end": 517151, "type": "actor-def" }
             }
         },
         "chunk_088000": {
             "parts": {
-                "actor_def_088000": { "start": 557056, "end": 587012, "type": "actor-def" }
+                "nvAC_bones": { "start": 557056, "end": 587012, "type": "actor-def" }
             }
         },
         "chunk_098000": {
             "parts": {
-                "actor_def_098000": { "start": 622592, "end": 634433, "type": "actor-def" },
+                "btE3_dao_travel_spirit": { "start": 622592, "end": 634433, "type": "actor-def" },
                 "dialogstring_09AE41": { "start": 634433, "end": 645328, "type": "DialogString" }
             }
         },
@@ -1078,14 +1078,14 @@
             "scene": "aqueduct_back",
             "movable": true,
             "parts": {
-                "h_ec12_actor_04F98A": { "start": 326026, "end": 326108, "type": "actor-def" }
+                "ec12_aqueduct_enemy": { "start": 326026, "end": 326108, "type": "actor-def" }
             }
         },
         "ec12_actor_04F9DC": {
             "scene": "aqueduct_back",
             "movable": true,
             "parts": {
-                "h_ec12_actor_04F9DC": { "start": 326108, "end": 326145, "type": "actor-def" }
+                "ec12_aqueduct_dark_space": { "start": 326108, "end": 326145, "type": "actor-def" }
             }
         },
         "ec13_lily": {
@@ -1207,7 +1207,7 @@
             "scene": "itory_cave",
             "movable": true,
             "parts": {
-                "h_it19_actor_04EB6E": { "start": 322414, "end": 322530, "type": "actor-def" }
+                "it19_breakable_wall": { "start": 322414, "end": 322530, "type": "actor-def" }
             }
         },
         "it1A_lily": {
