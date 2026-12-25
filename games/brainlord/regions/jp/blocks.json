@@ -1798,8 +1798,8 @@
                 "anim_def_143D39": { "start": 1326393, "end": 1326410, "type": "anim_def" },
                 "anim_def_143D4A": { "start": 1326410, "end": 1326415, "type": "anim_def" },
                 "Event08": { "start": 1326415, "end": 1327141, "type": "Code" },
-                "words_144025": { "start": 1327141, "end": 1327157, "type": "Word" },
-                "words_144035": { "start": 1327157, "end": 1327173, "type": "Word" }
+                "event08_push_speeds": { "start": 1327141, "end": 1327157, "type": "Word" },
+                "event08_push_steps": { "start": 1327157, "end": 1327173, "type": "Word" }
             }
         },
         "event_10": {
@@ -1807,8 +1807,8 @@
             "index": 3840,
             "parts": {
                 "Event10": { "start": 1327173, "end": 1327966, "type": "Code" },
-                "words_14435E": { "start": 1327966, "end": 1327982, "type": "Word" },
-                "words_14436E": { "start": 1327982, "end": 1327998, "type": "Word" }
+                "event10_push_speeds": { "start": 1327966, "end": 1327982, "type": "Word" },
+                "event10_push_steps": { "start": 1327982, "end": 1327998, "type": "Word" }
             }
         },
         "event_11": {
@@ -1817,8 +1817,8 @@
             "parts": {
                 "Event11": { "start": 1327998, "end": 1328906, "type": "Code" },
                 "words_14470A": { "start": 1328906, "end": 1328922, "type": "Word" },
-                "words_14471A": { "start": 1328922, "end": 1328938, "type": "Word" },
-                "words_14472A": { "start": 1328938, "end": 1328954, "type": "Word" }
+                "event11_push_speeds": { "start": 1328922, "end": 1328938, "type": "Word" },
+                "event11_push_steps": { "start": 1328938, "end": 1328954, "type": "Word" }
             }
         },
         "events_09_20": {
@@ -1989,8 +1989,8 @@
             "index": 3840,
             "parts": {
                 "Event14": { "start": 1331130, "end": 1331817, "type": "Code" },
-                "words_145269": { "start": 1331817, "end": 1331833, "type": "Word" },
-                "words_145279": { "start": 1331833, "end": 1331849, "type": "Word" }
+                "event14_push_speeds": { "start": 1331817, "end": 1331833, "type": "Word" },
+                "event14_push_steps": { "start": 1331833, "end": 1331849, "type": "Word" }
             }
         },
         "event_15": {
