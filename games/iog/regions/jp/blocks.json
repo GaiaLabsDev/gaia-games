@@ -113,11 +113,6 @@
                 "sp58_missed_flight": { "start": 425984, "end": 448608, "type": "actor-def" }
             }
         },
-        "chunk_078000": {
-            "parts": {
-                "wa78_intro": { "start": 491520, "end": 517151, "type": "actor-def" }
-            }
-        },
         "chunk_088000": {
             "parts": {
                 "nvAC_bones": { "start": 557056, "end": 587012, "type": "actor-def" }
@@ -1496,5 +1491,88 @@
         "na4B_lily": { "start": 390456, "end": 390939, "type": "actor-def", "scene": "nazca" },
         "na4B_erik": { "start": 390939, "end": 391192, "type": "actor-def", "scene": "nazca" },
         "na4B_spirit": { "start": 391192, "end": 391297, "type": "actor-def", "scene": "nazca" }
+    },
+    "watermia": {
+        "wa78_intro": { "start": 491520, "end": 491939, "type": "actor-def", "scene": "watermia" },
+        "wa78_lance_camera_pan": { "start": 491939, "end": 492135, "type": "actor-def" },
+        "wa78_centipede_man": { "start": 492135, "end": 492449, "type": "actor-def", "scene": "watermia" },
+        "wa78_moving_woman": { "start": 492449, "end": 492632, "type": "actor-def", "scene": "watermia" },
+        "wa78_water_kid": { "start": 492632, "end": 492742, "type": "actor-def", "scene": "watermia" },
+        "wa78_men": { "start": 492742, "end": 493724, "type": "actor-def", "scene": "watermia" },
+        "wa78_women": { "start": 493724, "end": 494275, "type": "actor-def", "scene": "watermia" },
+        "wa78_children": { "start": 494275, "end": 494665, "type": "actor-def", "scene": "watermia" },
+        "wa7D_glass_opponent": { "start": 494665, "end": 495204, "type": "actor-def", "scene": "glass_players_house" },
+        "wa78_glass_game": { "start": 495204, "end": 497843, "type": "actor-def", "scene": "watermia" },
+        "wa78_kruk": { "start": 497843, "end": 497886, "type": "actor-def", "scene": "watermia" },
+        "wa78_prize_kruk": { "start": 497886, "end": 497982, "type": "actor-def", "scene": "watermia" },
+        "wa78_flower": { "start": 497982, "end": 498003, "type": "actor-def", "scene": "watermia" },
+        "wa78_lily_pad": { "start": 498003, "end": 498015, "type": "actor-def", "scene": "watermia" },
+        "wa78_full_pad": { "start": 498015, "end": 498124, "type": "actor-def", "scene": "watermia" },
+        "wa78_diary": { "start": 498124, "end": 498609, "type": "actor-def", "scene": "watermia" },
+        "wa78_moving_pad": {
+            "scene": "watermia",
+            "parts": {
+                "dialogstring_079BB1": { "start": 498609, "end": 498989, "type": "Code" },
+                "wa78_moving_pad": { "start": 498989, "end": 499227, "type": "actor-def" }
+            }
+        },
+        "wa78_crazy_man": { "start": 499227, "end": 499331, "type": "actor-def", "scene": "watermia" },
+        "wa7B_competitor_left": { "start": 499331, "end": 499425, "type": "actor-def", "scene": "gambling_house" },
+        "wa7B_competitor_right": { "start": 499425, "end": 499515, "type": "actor-def", "scene": "gambling_house" },
+        "wa79_neil": { "start": 499515, "end": 500179, "type": "actor-def", "scene": "lukes_house" },
+        "wa79_erik": { "start": 500179, "end": 500451, "type": "actor-def", "scene": "lukes_house" },
+        "wa79_kara": { "start": 500451, "end": 501250, "type": "actor-def", "scene": "lukes_house" },
+        "wa79_lily": { "start": 501250, "end": 501891, "type": "actor-def", "scene": "lukes_house" },
+        "wa7A_lance": { "start": 501891, "end": 502241, "type": "actor-def", "scene": "lances_fathers_house" },
+        "wa79_lance": { "start": 502241, "end": 503051, "type": "actor-def", "scene": "lukes_house" },
+        "wa7F_lance": { "start": 503051, "end": 503557, "type": "actor-def", "scene": "lance_lily_exchange" },
+        "wa7F_lily": { "start": 503557, "end": 504037, "type": "actor-def", "scene": "lance_lily_exchange" },
+        "wa7A_lances_father": { "start": 504037, "end": 504402, "type": "actor-def", "scene": "lances_fathers_house" }
+    },
+    "great_wall": {
+        "gw82_trail_intro": { "start": 504402, "end": 504517, "type": "actor-def", "scene": "wall_entrance" },
+        "gw82_necklace_stone": { "start": 504517, "end": 504725, "type": "actor-def" },
+        "gw83_lily": { "start": 504725, "end": 506325, "type": "actor-def", "scene": "wall_dive" },
+        "gw85_retractable_gate": { "start": 506325, "end": 506372, "type": "actor-def", "scene": "wall_rampway" },
+        "gw85_short_switch_spear": { "start": 506372, "end": 506419, "type": "actor-def", "scene": "wall_rampway" },
+        "gw85_long_switch_spear": { "start": 506419, "end": 506466, "type": "actor-def", "scene": "wall_rampway" },
+        "gw85_multi_switch_spear": { "start": 506466, "end": 506513, "type": "actor-def", "scene": "wall_rampway" },
+        "gw83_switch": { "start": 506513, "end": 506581, "type": "actor-def", "scene": "wall_dive" },
+        "gw88_tomb_dark_space": { "start": 506581, "end": 506639, "type": "actor-def", "scene": "wall_tomb" },
+        "gw85_spin_dash_gate": { "start": 517113, "end": 517151, "type": "actor-def", "scene": "wall_rampway" }
+    },
+    "euro": {
+        "eu91_intro": { "start": 506639, "end": 507180, "type": "actor-def", "scene": "euro" },
+        "eu91_merchant_counter": { "start": 507180, "end": 507693, "type": "actor-def", "scene": "euro" },
+        "eu91_crate": { "start": 507693, "end": 507725, "type": "actor-def", "scene": "euro" },
+        "eu91_merchant": { "start": 507725, "end": 508112, "type": "actor-def", "scene": "euro" },
+        "eu91_men1": { "start": 508112, "end": 508870, "type": "actor-def" },
+        "eu91_women1": { "start": 508870, "end": 509309, "type": "actor-def" },
+        "eu91_men2": { "start": 509309, "end": 509647, "type": "actor-def" },
+        "eu91_women2": { "start": 509647, "end": 509977, "type": "actor-def" },
+        "eu97_clerk1": { "start": 509977, "end": 510137, "type": "actor-def", "scene": "flea_market" },
+        "eu97_clerk2": { "start": 510137, "end": 510337, "type": "actor-def", "scene": "flea_market" },
+        "eu97_life_medicine": { "start": 510337, "end": 510550, "type": "actor-def", "scene": "flea_market" },
+        "eu97_dark_medicine": { "start": 510550, "end": 510830, "type": "actor-def", "scene": "flea_market" },
+        "eu94_employee": { "start": 510830, "end": 511118, "type": "actor-def", "scene": "rolek_office" },
+        "eu91_peeking_man": { "start": 511118, "end": 511190, "type": "actor-def", "scene": "euro" },
+        "eu9D_slaves": { "start": 511190, "end": 511551, "type": "actor-def", "scene": "dark_chapel" },
+        "eu9D_bones": { "start": 511551, "end": 511578, "type": "actor-def", "scene": "dark_chapel" },
+        "eu91_shop_queue": { "start": 511578, "end": 512452, "type": "actor-def", "scene": "euro" },
+        "eu91_shop_door": { "start": 512452, "end": 512470, "type": "actor-def", "scene": "euro" },
+        "eu92_rofsky": { "start": 512470, "end": 512877, "type": "actor-def", "scene": "geezer_central" },
+        "eu92_erasquez": { "start": 512877, "end": 513366, "type": "actor-def", "scene": "geezer_central" },
+        "eu96_kara": { "start": 513366, "end": 513655, "type": "actor-def", "scene": "guest_room" },
+        "eu96_erik": { "start": 513655, "end": 513780, "type": "actor-def", "scene": "guest_room" },
+        "eu96_neil": { "start": 513780, "end": 514746, "type": "actor-def", "scene": "guest_room" },
+        "eu95_ann": { "start": 514746, "end": 515405, "type": "actor-def", "scene": "rolek_mansion" },
+        "eu95_neils_father": { "start": 515405, "end": 515652, "type": "actor-def", "scene": "rolek_mansion" },
+        "eu95_neils_mother": { "start": 515652, "end": 515798, "type": "actor-def", "scene": "rolek_mansion" },
+        "eu95_neil": { "start": 515798, "end": 516152, "type": "actor-def", "scene": "rolek_mansion" },
+        "eu93_found": { "start": 516152, "end": 516253, "type": "actor-def", "scene": "power_house" },
+        "eu9D_altar": { "start": 516253, "end": 516400, "type": "actor-def", "scene": "dark_chapel" },
+        "eu9A_friezer": { "start": 516400, "end": 516518, "type": "actor-def", "scene": "friezers_house" },
+        "eu9A_max": { "start": 516518, "end": 516619, "type": "actor-def", "scene": "friezers_house" },
+        "eu9A_rudy": { "start": 516619, "end": 517113, "type": "actor-def", "scene": "friezers_house" }
     }
 }

@@ -591,6 +591,7 @@
     "byte_00B1CE": "bitmasks_bit_position",
     "byte_02F677": "BitMaskTable",
     "byte_03CE2E": "BitMaskTable_Wram",
+    "chunk_078000": "wa78_intro",
     "code_008013": "IrqHandler",
     "code_008014": "SystemInit",
     "code_008122": "UpdateFrameDialogue",
