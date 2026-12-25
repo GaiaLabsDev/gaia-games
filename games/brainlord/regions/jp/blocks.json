@@ -1460,10 +1460,10 @@
         },
         "move_speeds": {
             "parts": {
-                "speed_table_141525": { "start": 1316133, "end": 1316645, "type": "speed_table" },
+                "speeds_none": { "start": 1316133, "end": 1316645, "type": "speed_table" },
                 "chase_speeds": { "start": 1316645, "end": 1317157, "type": "speed_table" },
-                "speed_table_141925": { "start": 1317157, "end": 1319333, "type": "speed_table" },
-                "speed_table_1421A5": { "start": 1319333, "end": 1319397, "type": "speed_table" },
+                "speeds_0200": { "start": 1317157, "end": 1319333, "type": "speed_table" },
+                "speeds_1000": { "start": 1319333, "end": 1319397, "type": "speed_table" },
                 "move_loop_1421E5": { "start": 1319397, "end": 1319525, "type": "move_loop" }
             }
         },

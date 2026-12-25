@@ -449,6 +449,7 @@
     "SpawnType2C": "Object type $2C.",
     "SpawnType3B": "Object type $3B.",
     "SpawnType54": "Object type $54.",
+    "speeds_none": "16 zero vectors: no movement.",
     "TitleSeqEnixLogoObject": "Object started by TitleSeqEnixLogo (in $menu_handler).",
     "TitleSeqMenuObject": "Object started by TitleSeqMenu (in $menu_handler).",
     "TornadoBApproach": "No caller found. While the player is outside tornado_b_near_box it steers on the +$62 timer (BossIceCastleTargetInBoxes, tornado_b_steer_speeds); inside, it sets +$68 of the object in +$64 to $FFFF and goes on with TornadoBSteer.",
