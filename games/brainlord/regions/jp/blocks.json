@@ -1800,9 +1800,9 @@
             "index": 3840,
             "parts": {
                 "frame_def_143CEA": { "start": 1326314, "end": 1326376, "type": "frame_def" },
-                "anim_def_143D28": { "start": 1326376, "end": 1326393, "type": "anim_def" },
-                "anim_def_143D39": { "start": 1326393, "end": 1326410, "type": "anim_def" },
-                "anim_def_143D4A": { "start": 1326410, "end": 1326415, "type": "anim_def" },
+                "push_block_shake_vertical_anim": { "start": 1326376, "end": 1326393, "type": "anim_def" },
+                "push_block_shake_horizontal_anim": { "start": 1326393, "end": 1326410, "type": "anim_def" },
+                "push_block_anim": { "start": 1326410, "end": 1326415, "type": "anim_def" },
                 "Event08": { "start": 1326415, "end": 1327141, "type": "Code" },
                 "event08_push_speeds": { "start": 1327141, "end": 1327157, "type": "Word" },
                 "event08_push_steps": { "start": 1327157, "end": 1327173, "type": "Word" }
