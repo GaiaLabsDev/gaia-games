@@ -68,7 +68,7 @@
     "181876": "the next byte of the text",
     "181878": "$FF: go on at another text",
     "181891": "12 steps with the box closed",
-    "181910": "closes the dialogue box (window at windows_02A319+$3C) for a moment",
+    "181910": "closes the dialogue box (window at window_defs+$3C) for a moment",
     "182029": "$FE: set a flag",
     "182037": "flag number, 2 bytes",
     "182045": "past the number; the code byte itself follows with TextSkip1",

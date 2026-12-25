@@ -551,6 +551,7 @@
     "172083": "GoldDrawStatus",
     "172275": "GoldDrawWindow",
     "172440": "GoldDrawStatusVram",
+    "172556": "window_defs",
     "172856": "MenuDrawItems",
     "173022": "MenuDrawList",
     "173086": "MenuDrawListRows",

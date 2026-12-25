@@ -260,7 +260,7 @@
     "JadeObjectsTargetCheck": "When the target in +$62 is not the player and not an enemy any more, makes the player the target.",
     "JadeObjectsTargetClearBit3": "Clears bit 3 of the flags of the target in +$62, unless it is the player.",
     "JadeObjectsTargetInBoxes": "Tests the object in +$30 against box_03161D and box_031625.",
-    "JadeObjectsTargetLost": "When the target in +$30 is not an enemy, or the player is not in box_1019A0 around it: sets bit 1 of +$35 and goes to JadeAngerWait (carry set).",
+    "JadeObjectsTargetLost": "When the target in +$30 is not an enemy, or the player is not in jade_near_player_box around it: sets bit 1 of +$35 and goes to JadeAngerWait (carry set).",
     "JadePower": "Jade 4.",
     "JadeSlot1Start": "Starts the jade object of jade_1.",
     "JadeSlot2Start": "Starts the jade object of jade_2.",

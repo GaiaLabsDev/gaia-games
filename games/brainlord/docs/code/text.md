@@ -82,7 +82,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 | `menu_…` (`menu_N` for N lines) | bytes from one line to the next, address of the first line in the tilemap copy in bank `$7E`, then one text pointer per line; `$7E:43xx` is a line put together at run time |
 | `menu_…_handlers` | code for each line, where the menu has such a table (13 menus) |
 
-`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `windows_02A319` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
+`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `window_defs` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
 
 One menu (`menu_01DDB8`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
 

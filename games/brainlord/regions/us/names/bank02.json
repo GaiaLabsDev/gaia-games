@@ -554,6 +554,7 @@
     "172415": "GoldDrawWindow",
     "172580": "GoldDrawStatusVram",
     "172696": "PlayerStartSubVram",
+    "172825": "window_defs",
     "173125": "MenuDrawItems",
     "173291": "MenuDrawList",
     "173355": "MenuDrawListRows",

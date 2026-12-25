@@ -27,6 +27,8 @@
     "PlayerWeaponsStep9Anim": "AttackMorningStarSwingBackAnim",
     "binary_02D99E": "text_fill_tiles",
     "binary_08B9E9": "sound_ids",
+    "box_1019A0": "jade_near_player_box",
+    "box_table_009C68": "attack_boxes",
     "code_0008E6": "TitleSequenceStep8Object",
     "code_001246": "MenuParentAnswer5",
     "code_0012A4": "MenuParentAnswer3",
@@ -351,6 +353,12 @@
     "pointer_table_009BC6": "morning_star_out_shield_anims",
     "pointer_table_009BD2": "morning_star_swing_shield_anims",
     "pointer_table_009BDE": "morning_star_back_shield_anims",
-    "pointer_table_009BEA": "morning_star_swing_back_shield_anims"
+    "pointer_table_009BEA": "morning_star_swing_back_shield_anims",
+    "return_points_065B7B": "return_point_table",
+    "text_06700B": "text_name_ok",
+    "tile_swaps_055E07": "tile_swaps",
+    "windows_02A319": "window_defs",
+    "words_0099E2": "cell_ahead_offsets",
+    "words_055D71": "random_cell_pairs"
   }
 }

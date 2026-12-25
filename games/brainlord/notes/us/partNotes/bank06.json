@@ -9,7 +9,7 @@
     "jades_table_0602D0": "Record by jade id.",
     "keys_table_060210": "Record by key item id.",
     "magic_table_0603FF": "Record by magic id.",
-    "return_points_065B7B": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
+    "return_point_table": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
     "shields_table_0603E1": "Record by shield id.",
     "weapons_table_060348": "Record by weapon id."
 }

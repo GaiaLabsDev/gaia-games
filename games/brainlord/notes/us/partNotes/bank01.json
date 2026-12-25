@@ -70,7 +70,7 @@
     "DebugMenuLevel": "Page Level.",
     "DebugMenuLevelStep": "Next step of DebugMenuLevel.",
     "DebugMenuMemory": "Page Memory: shows memory from the address debug_memory_address.",
-    "DebugMenuMemoryCloseBack": "Clears the memory address, closes the memory window (windows_02A319+122) and goes back.",
+    "DebugMenuMemoryCloseBack": "Clears the memory address, closes the memory window (window_defs+122) and goes back.",
     "DebugMenuMemoryCloseLeave2": "Closes the memory window and leaves (MenuLeave2).",
     "DebugMenuMemoryObject": "Object started by DebugMenuMemory (in $0800).",
     "DebugMenuMemoryStep": "Next step of DebugMenuMemory.",

@@ -150,7 +150,7 @@ Commands 4, 5 and 9 to 14 exist in the code (`$03A4`, `$03B8`–`$03BA`) but no 
 
 ## Return points and place names
 
-`return_points_065B7B`: 65 records of a map entry and a name. `PlayerReturn` halves the gold and enters the map entry of record `$037E`; this is probably what happens after a defeat (not checked in play). The names are the game's own: Arcs, House, Tower1–4, Field 2, Ruins1–4, Field 3, Toronto, Desert, Castle1–4, Field 5, Droog1–4, Worm, Platinum1–4, Fairy, Weapon 1, Arena, Weapon 2, Boss 1–3, Dragon (twice), Boss 5, Restaurant. The last 26 records have empty names and lead to House. There is no "Boss 4": that record is one of the two called Dragon.
+`return_point_table`: 65 records of a map entry and a name. `PlayerReturn` halves the gold and enters the map entry of record `$037E`; this is probably what happens after a defeat (not checked in play). The names are the game's own: Arcs, House, Tower1–4, Field 2, Ruins1–4, Field 3, Toronto, Desert, Castle1–4, Field 5, Droog1–4, Worm, Platinum1–4, Fairy, Weapon 1, Arena, Weapon 2, Boss 1–3, Dragon (twice), Boss 5, Restaurant. The last 26 records have empty names and lead to House. There is no "Boss 4": that record is one of the two called Dragon.
 
 The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold); the numbers are the two bytes at `$C6:5B79`.
 

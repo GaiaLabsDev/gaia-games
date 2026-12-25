@@ -42,4 +42,4 @@ If the first copy is damaged and the second one is good, the second is copied ov
 
 ## Defeat and loading
 
-`SaveLoad` takes the file back into memory and enters the map entry of the return point (`return_points_065B7B`, 65 records). `PlayerReturn` does the same after a defeat, and halves the gold.
+`SaveLoad` takes the file back into memory and enters the map entry of the return point (`return_point_table`, 65 records). `PlayerReturn` does the same after a defeat, and halves the gold.

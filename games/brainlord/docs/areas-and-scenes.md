@@ -4,7 +4,7 @@ The game has no room id. It has 64 room headers ([room-loading.md](code/room-loa
 
 How the names were chosen:
 
-- 39 arrival points carry a name in the ROM (`return_points_065B7B`), shown here with their tile position. Scenes follow these names.
+- 39 arrival points carry a name in the ROM (`return_point_table`), shown here with their tile position. Scenes follow these names.
 - A header without a name of its own belongs to the area whose map it shares; `_b`, `_c`, `_d` mark further headers on the same map (what sets them apart is not worked out for each).
 - `arcs` and `toronto` are the town maps: they carry no name, but their exits lead to the interiors that hold "Arcs" and "Toronto" (the return points of the inns) and to the fields, as in the guides.
 - The names Tower of Light, Abell Ruins, Ice Castle, Droog Volcano and Platinum Shrine come from the guides. The floors agree with them: Tower 4, Ice Castle 6 with its boss on the sixth.
