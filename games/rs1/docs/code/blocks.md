@@ -191,7 +191,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `display_object_movement` | $09:EB41-$09:EED3 | 915 | 1 (1 code) | Moves, positions, animation tick. |
 | `vram_transfers` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Direct transfers. |
 | `tile_objects` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Objects built from tiles, face sprites. |
-| `display_object_lookup_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The display object lookup: display_object_lookup, its buckets, blocks and words. |
+| `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
 | `display_unread_data` | $1E:8408-$1E:A207 | 7680 | 2 | bank1e_8408_data and bank1e_20a3_zero: no reader found yet. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
 | `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 4 | display_object_records (read by RecordDispatch) and display_object_descriptor_table (read by CreateDisplayObject), with the unread bytes between them. |

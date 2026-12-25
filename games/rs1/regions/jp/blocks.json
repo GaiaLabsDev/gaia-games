@@ -1262,13 +1262,13 @@
                 "event_tail_status_text": { "start": 982832, "end": 983021, "type": "Byte" }
             }
         },
-        "display_object_lookup_tables": {
+        "formation_tables": {
             "scene": "display_objects",
             "parts": {
-                "display_object_lookup": { "start": 983040, "end": 983048, "type": "Byte" },
-                "display_object_lookup_buckets": { "start": 983048, "end": 983080, "type": "Word" },
-                "display_object_lookup_blocks": { "start": 983080, "end": 983816, "type": "display-object-lookup-block" },
-                "display_object_lookup_words": { "start": 983816, "end": 984072, "type": "Word" }
+                "formation_roll_thresholds": { "start": 983040, "end": 983048, "type": "Byte" },
+                "formation_value_thresholds": { "start": 983048, "end": 983080, "type": "Word" },
+                "formation_groups": { "start": 983080, "end": 983816, "type": "display-object-lookup-block" },
+                "formation_fixed": { "start": 983816, "end": 984072, "type": "Word" }
             }
         },
         "display_unread_data": {

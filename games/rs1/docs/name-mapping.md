@@ -417,7 +417,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `event_tail_records_fac0` | 0x0EFAC0 | `unread_tables_after_items` | = |
 | `event_tail_status_text` | 0x0EFF30 | `unread_tables_after_items` | battle_status_words |
 | `event_tail_zero_ffed` | 0x0EFFED | `unread_tables_after_items` | event_tail_padding_2 |
-| `display_object_lookup` | 0x0F0000 | `display_object_lookup_tables` | = |
+| `formation_roll_thresholds` | 0x0F0000 | `formation_tables` | = |
 | `bank1e_8408_data` | 0x0F0408 | `display_unread_data` | data_1e_8408, open |
 | `bank1e_20a3_zero` | 0x0F20A3 | `display_unread_data` | data_1e_padding_1 |
 | `character_table` | 0x0F2208 | `character_templates` | character_templates |
@@ -451,10 +451,10 @@ The 28 table ids of the original:
 | `template-names` | 0x0E6140 | `template_names` | `character_template_names` |
 | `area-names` | 0x0E6D40 | `area_names` | `area_names` |
 | `command-pool-boundary` | 0x0E261E | `command_pool_boundary` | `text_stream_pointers` |
-| `display-object-lookup-thresholds` | 0x0F0000 | `display_object_lookup` | `display_object_class_limits` |
-| `display-object-lookup-buckets` | 0x0F0008 | `display_object_lookup_buckets` | `display_object_bucket_offsets` |
-| `display-object-lookup-blocks` | 0x0F0028 | `display_object_lookup_blocks` | `display_object_lookup_blocks` |
-| `display-object-lookup-words` | 0x0F0308 | `display_object_lookup_words` | `display_object_lookup_words` |
+| `display-object-lookup-thresholds` | 0x0F0000 | `formation_roll_thresholds` | `display_object_class_limits` |
+| `display-object-lookup-buckets` | 0x0F0008 | `formation_value_thresholds` | `display_object_bucket_offsets` |
+| `display-object-lookup-blocks` | 0x0F0028 | `formation_groups` | `formation_groups` |
+| `display-object-lookup-words` | 0x0F0308 | `formation_fixed` | `formation_fixed` |
 | `display-object-attr` | 0x0F3208 | `display_object_aux_views` | `display_object_attr` |
 | `display-object-descriptor` | 0x0F4678 | `display_object_descriptor_table` | `display_object_descriptor` |
 | `display-object-byte-map` | 0x0F32E8 |  | `display_object_byte_map` |
