@@ -458,5 +458,6 @@
     "1569301": "word_no",
     "1569310": "word_free",
     "1569415": "word_poison",
-    "1569419": "word_paralysis"
+    "1569419": "word_paralysis",
+    "1569549": "digit_cursor_text"
 }
