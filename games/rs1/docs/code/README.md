@@ -1,0 +1,42 @@
+# RS1 code
+
+Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains how its code works, one page per system. For each block's range and note see [blocks.md](blocks.md); for RAM see [ram-map.md](../ram/ram-map.md). Claims on these pages are read from the code (confirmed) unless they say inferred or open.
+
+## The systems
+
+| System | Page | Blocks |
+|---|---|---|
+| Text scripts: the interpreter behind dialogue, menus and many screens | [text-scripts.md](text-scripts.md) | text_script_engine, text_script_dispatch, text_glyph_draw, message_window, window_hdma, the `text_cmd_*` blocks |
+| Main loop, boot, NMI and IRQ | not written yet | engine_boot, engine_vblank_nmi, engine_frame_wait, engine_joypad, engine_ppu_setup |
+| Event scripts | not written yet | event_interpreter, event_expressions, event_scripts |
+| Menus | not written yet | menu_choice, item_menu, formation_screen, party_roster, screen_setup, name_entry_screen |
+| Field | not written yet | the `system/field` code blocks |
+| Battle menus | not written yet | battle_command_menu, battle_spell_menu, battle_target_select |
+| Display engine (banks $02 and $09) | not written yet | the `system/display_objects` code blocks, runtime_library |
+| Sound | not written yet | audio_service |
+| Saving | not written yet | save_slots |
+| Opening, title and ending | not written yet | opening_scenes, title_screen, ending_scenes, ending_screen |
+
+## Banks
+
+| Bank | Holds |
+|---|---|
+| $00 | Boot, NMI, the frame wait, text scripts, menus, event interpreter, battle menus, world map decoder and map screen |
+| $01 | The field: walking, map building, NPCs, field commands and screen effects |
+| $02 | The display engine, part 1 (compiled C): display scripts and their ops, formation grid, actor slots, sprite canvas |
+| $03 | Title, opening and ending |
+| $04 | Sound (audio_service) |
+| $09 | The display engine, part 2 (compiled C): sprites, palettes, windows, transfer queue, scroll |
+| $0A-$1F | Data: graphics, palettes, map streams ($16-$17), text pools ($1A-$1C), event scripts ($1D), tables ($1E) |
+
+The main code runs with D = $1200 and DB = $00; the bank $01 field code with D = $1800. The display engine of banks $02 and $09 runs with DB = $7F and its own direct page, the stack frame of each routine. Its variables live at $7F:8020 and up ([ram-map.md](../ram/ram-map.md), "Display engine RAM").
+
+## How the systems connect
+
+The title starts the game through a system text stream (GameStartContinue: stream 9, the continue menu; SystemStreamBLoop: stream $0A, a new game). From then on the field main loop runs each frame. Field commands ($15F0) start text streams, events and map changes. A text stream can run field commands (bytes $04-$0F) and system commands that open menus, the world map, save and load, and the battle menus. Event scripts call into the display engine with `ev_call` (DisplayStart, DisplayQueueRun, FormationStepRun).
+
+## Other pages
+
+- [blocks.md](blocks.md): every block by scene, with range and note.
+- [unknown-data.md](unknown-data.md): data with no reader found yet.
+- [file-notes.md](file-notes.md): notes on the asset files.
