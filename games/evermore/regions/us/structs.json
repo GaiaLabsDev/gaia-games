@@ -94,5 +94,16 @@
         "types": [
             "Word"
         ]
+    },
+    "FormulaScript": {
+        "types": [
+            "LongPointer",
+            "Byte"
+        ]
+    },
+    "FormulaScriptRef": {
+        "types": [
+            "&FormulaScript$C4"
+        ]
     }
 }

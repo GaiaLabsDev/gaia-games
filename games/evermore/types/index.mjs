@@ -191,6 +191,28 @@ function namePointer() {
     };
 }
 
+/**
+ * LongPointer: a 3-byte pointer to data in the lower half of a bank $C0-$FF, read as a file offset.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function longPointer() {
+    return {
+        size: 3,
+        target: 'Binary',
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
+            if (value < 0xC00000) return value;
+            return { target: value & 0x3FFFFF };
+        },
+        write(target) {
+            const location = target.location;
+            return [location & 0xFF, location >> 8 & 0xFF, (location >> 16 | 0xC0) & 0xFF];
+        },
+        encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
+    };
+}
+
 /** Number24: a 3-byte number, little-endian (experience totals) */
 const number24 = {
     size: 3,
@@ -206,4 +228,5 @@ export default () => ({
     PointerLow: mirrorPointer(0xC0),
     NamePointer: namePointer(),
     Number24: number24,
+    LongPointer: longPointer(),
 });
