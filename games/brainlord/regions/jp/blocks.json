@@ -230,9 +230,9 @@
             "parts": {
                 "SoundCall": { "start": 294912, "end": 294914, "type": "Code" },
                 "binary_048002": { "start": 294914, "end": 294930, "type": "Binary" },
-                "code_048012": { "start": 294930, "end": 294961, "type": "Code" },
+                "SoundCallDispatch": { "start": 294930, "end": 294961, "type": "Code" },
                 "sound_call_table_048031": { "start": 294961, "end": 295015, "type": "&Code" },
-                "code_048067": { "start": 295015, "end": 297380, "type": "Code" }
+                "SoundFn00Reset": { "start": 295015, "end": 297380, "type": "Code" }
             }
         },
         "sound_tables": {
@@ -266,7 +266,7 @@
                 "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
                 "sound_ids": { "start": 571881, "end": 572011, "type": "Binary" },
-                "code_08BA6B": { "start": 572011, "end": 572012, "type": "Code" },
+                "SoundDriverNothing3": { "start": 572011, "end": 572012, "type": "Code" },
                 "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
             }
         },
@@ -970,7 +970,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "code_0215FC": { "start": 136700, "end": 136911, "type": "Code" },
+                "ObjectInWayAhead": { "start": 136700, "end": 136911, "type": "Code" },
                 "words_0216CF": { "start": 136911, "end": 136927, "type": "Word" },
                 "words_0216DF": { "start": 136927, "end": 136943, "type": "Word" },
                 "ObjectIsNear": { "start": 136943, "end": 137169, "type": "Code" },
@@ -1568,7 +1568,7 @@
                 "words_14B240": { "start": 1356352, "end": 1356364, "type": "Word" },
                 "code_14B24C": { "start": 1356364, "end": 1356635, "type": "Code" },
                 "pointer_table_14B35B": { "start": 1356635, "end": 1356647, "type": "@box" },
-                "code_14B367": { "start": 1356647, "end": 1357287, "type": "Code" },
+                "BossPlatinumShrineTimer": { "start": 1356647, "end": 1357287, "type": "Code" },
                 "frame_def_14B5E7": { "start": 1357287, "end": 1357350, "type": "frame_def" },
                 "anim_def_14B626": { "start": 1357350, "end": 1357367, "type": "anim_def" },
                 "anim_def_14B637": { "start": 1357367, "end": 1357380, "type": "anim_def" },
@@ -2746,7 +2746,7 @@
                 "code_147FF1": { "start": 1343473, "end": 1343608, "type": "Code" },
                 "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
                 "speeds_148080": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
-                "code_148088": { "start": 1343624, "end": 1343784, "type": "Code" },
+                "TornadoBPullPlayer": { "start": 1343624, "end": 1343784, "type": "Code" },
                 "speeds_148128": { "start": 1343784, "end": 1343816, "type": "&speed_table$D4" },
                 "TornadoObjectChild": { "start": 1343816, "end": 1344161, "type": "Code" }
             }

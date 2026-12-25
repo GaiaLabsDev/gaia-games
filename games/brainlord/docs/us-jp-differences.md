@@ -57,6 +57,8 @@ Helmets, shields and the other armor are the same. The enemy records are at the 
 
 Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM and to `$0280` in the Japanese one. The code of the Abell Ruins and Platinum Shrine bosses clears bits 1 and 2 of the object's +`$38` in several more places in the US ROM. What that changes in the fight is not known.
 
+Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuinsMoveBump` and `BossPlatinumShrineMove` first clear bits 1 and 2 of the object status; the Japanese routines do not. `BossPlatinumShrineMove` also uses the speed table `$1834` in the US game and `$1825` in the Japanese one.
+
 ## Menus and system
 
 - **Sound setting.** The Japanese settings menu has a third line, サウンド, for stereo or mono. The US menu ends after two lines. Its routine is still in the US ROM (`code_001D3A`), but no menu names it.

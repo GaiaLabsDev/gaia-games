@@ -191,6 +191,8 @@
     "32962": "PlayerCellUnderTestSub",
     "33237": "PlayerCellsTest",
     "33349": "PlayerCellCountByDirection",
+    "33386": "PlayerChargeMoveBounce",
+    "33643": "PlayerCornersKind7DownFar",
     "33647": "PlayerCornersKind7Down",
     "33666": "PlayerCornersKind7",
     "33982": "PlayerCornersKind7Sub",

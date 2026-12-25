@@ -222,9 +222,9 @@
             "parts": {
                 "SoundCall": { "start": 294912, "end": 294914, "type": "Code" },
                 "binary_048002": { "start": 294914, "end": 294930, "type": "Binary" },
-                "code_048012": { "start": 294930, "end": 294961, "type": "Code" },
+                "SoundCallDispatch": { "start": 294930, "end": 294961, "type": "Code" },
                 "sound_call_table_048031": { "start": 294961, "end": 295015, "type": "&Code" },
-                "code_048067": { "start": 295015, "end": 297380, "type": "Code" }
+                "SoundFn00Reset": { "start": 295015, "end": 297380, "type": "Code" }
             }
         },
         "sound_tables": {
@@ -258,7 +258,7 @@
                 "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
                 "sound_ids": { "start": 571881, "end": 572011, "type": "Binary" },
-                "code_08BA6B": { "start": 572011, "end": 572012, "type": "Code" },
+                "SoundDriverNothing3": { "start": 572011, "end": 572012, "type": "Code" },
                 "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
             }
         },
