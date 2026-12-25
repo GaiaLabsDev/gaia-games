@@ -1,0 +1,3 @@
+{
+    "ActorSpawnListTail": "Called at the $FF that ends a spawn list: stores the address of the bytes after it in $7F0806 and starts an actor running $05:8008, which reads them."
+}

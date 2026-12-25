@@ -8,6 +8,7 @@
     "33705": "CopReturn8",
     "33714": "CopHandlerTable",
     "62449": "ActorsSpawnMap",
+    "62636": "ActorSpawnListTail",
     "62698": "ActorSpawnRecord",
     "64078": "ActorLoadGraphics",
     "64101": "ActorUnpackFirst",

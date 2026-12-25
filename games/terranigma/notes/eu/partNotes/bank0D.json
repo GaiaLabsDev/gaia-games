@@ -1,0 +1,3 @@
+{
+    "SceneAreaFind": "Walks the area list of scene $0480 (SceneAreaLists) and returns carry clear, X on the scene_area record, when $0962/$0964 lie inside one of its boxes; carry set when none does or the scene has no list."
+}

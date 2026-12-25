@@ -1,0 +1,3 @@
+{
+    "SceneAreaLists": "1110 pointers, one per scene index ($0480), to lists of scene_area ended by $FF; 0 for a scene without areas. Read by SceneAreaFind."
+}
