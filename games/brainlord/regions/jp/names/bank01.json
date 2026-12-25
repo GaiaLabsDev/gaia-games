@@ -396,7 +396,7 @@
     "126915": "DebugTaskOff",
     "126937": "DebugTaskOnObject",
     "127007": "DebugMenuCloseBack5",
-    "127025": "DebugMenuStep1",
+    "127025": "DebugTaskDraw",
     "127484": "DebugMenuWriteTile12",
     "127505": "DebugMenuNumberDraw",
     "127563": "DebugMenuEscape",
@@ -417,7 +417,7 @@
     "128231": "DebugMenuMemoryStep",
     "128337": "DebugMenuMemoryObject",
     "128368": "DebugMenuCloseBack6",
-    "128386": "DebugMenuStep2",
+    "128386": "DebugMemoryDraw",
     "128610": "DebugMenuHexDigits",
     "128673": "DebugMenuDigitPairDraw",
     "128718": "debug_warp_list"
