@@ -124,6 +124,7 @@
     "MapRegionUnlocked": "Returns not-zero when bit A of storyFlags is set (A = 0 is always allowed).",
     "MapRowBuildA": "Builds one 32-tile map row into a buffer from the map at $81, starting at tile ($AE, Y). $04 bit 6 picks one of two versions. What tells the A and B builders apart (which BG layer each one fills) is an open question.",
     "MapRowTileA0": "Writes one tile of a map row into the row buffer at $7E:A000 (VRAM entry from $7E:A800; bit 7 of the map byte, or $D9 outside the map, adds the priority bit $2000 to tile $E6). These eight routines are the per-tile writers of MapRowBuildA/B and MapColumnBuildA/B; 0 and 1 are the two versions picked by $04 bit 6.",
+    "MapScreen_Load": "Opens region A (low 4 bits; saved in worldMapNumber) on the map screen: MapScreenInit, skips regions not unlocked yet (MapScreenSkipLocked), draws it and opens the window.",
     "MapScreen_Load_Bank00": "Bank $00 entries for other banks: set the data bank to 0 and D to $1200, call the routine and return with RTL. Same for NumberPopupsShow_Bank00, LabelPopupsShow_Bank00 and StatusIconsInit_Bank00.",
     "MapScreenBorderRandomRow": "Writes 24 random tiles ($C0 plus a RandomRange value from $24 to $29) to VRAM, part of the map screen border; MapScreenBorderRow writes a fixed row from $00:EE80.",
     "MapScreenEntryAdd": "Adds an entry to the list at $7F:2B50 (8 bytes each, index $34): first and last sprite ($31 range), the field command (Y) and the values in $38 and $3A.",

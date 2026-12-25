@@ -36,7 +36,7 @@
     "map_load": "Entering a map (field command kinds 5-8): with the screen off it loads the map and sets the BG mode and the colour math of the map.",
     "map_npc_loader": "Loads a map record from bank18_pointer_table when a map is entered: the tileset and the NPC entries, which are then placed on the map.",
     "map_rows_columns": "Turns 32 map tiles of a row or column into VRAM entries in a buffer, for the scrolling of the field (one new row or column each time the view moves a tile).",
-    "map_screen": "Module (Phase 9, scripts/import/code-modules.mjs): MapScreen_Load and the country/town name writers.",
+    "map_screen": "The map screen: opened with Select to look at a region (MapScreenView), or from a field command as a destination picker (MapScreenSelect). Draws the region map, its side panel and the country and town names.",
     "map_screen_labels": "The labels of the map screen: country and town names, the sprites that mark places, and the list of entries the player can pick (at $7F:2B50).",
     "menu_choice": "Menus run from text streams: entries, the blinking cursor and its moves, scrolling lists, picks and cancels (results in $1614), and the stack of choices. Also the sprite copy of the formation edit (FormationPickSprites).",
     "menu_helpers": "Small helpers of the menus: wait for a button while the field keeps running, sounds $80, $81 and $83, one frame wait, and RecordsClearAll (clears $0000-$11FF, called from TextSys_SetSex).",

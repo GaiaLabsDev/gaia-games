@@ -11,9 +11,9 @@ Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains ho
 | Event scripts | [event-scripts.md](event-scripts.md) | event_interpreter, event_expressions, event_scripts |
 | Menus | [menus.md](menus.md) | menu_choice, item_menu, formation_screen, party_roster, screen_setup, name_entry_screen |
 | Field | [field.md](field.md) | the `system/field` code blocks |
-| Battle menus | not written yet | battle_command_menu, battle_spell_menu, battle_target_select |
+| Battle menus | [battle-menus.md](battle-menus.md) | battle_command_menu, battle_spell_menu, battle_target_select |
 | Display engine (banks $02 and $09) | [display-engine.md](display-engine.md) | the `system/display_objects` code blocks, runtime_library |
-| Sound | not written yet | audio_service |
+| Sound | [sound.md](sound.md) | audio_service |
 | Saving | not written yet | save_slots |
 | Opening, title and ending | not written yet | opening_scenes, title_screen, ending_scenes, ending_screen |
 

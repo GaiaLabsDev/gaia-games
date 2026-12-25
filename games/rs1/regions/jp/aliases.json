@@ -2,6 +2,7 @@
   "unreleased": {
     "EventOp_03_CallScript": "EventOp_03_CallCode",
     "FieldCmd_Tint": "FieldCmd_EventReload",
+    "code_020175": "SoundCommandReturn",
     "display_object_lookup": "formation_roll_thresholds",
     "display_object_lookup_blocks": "formation_groups",
     "display_object_lookup_buckets": "formation_value_thresholds",
