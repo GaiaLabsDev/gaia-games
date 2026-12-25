@@ -68,12 +68,12 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 
 | Flag | Set by | Cleared by | Tested by |
 |---|---|---|---|
-| 0 (`$000`) | `TextYesNo` | – | `text_1700C0`, `text_170125`, `text_17059E`, `text_1705D9` and 48 more |
+| 0 (`$000`) | `TextYesNo` | – | `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_sell_offer`, `text_trade_shop_lower_offer`, `text_trade_shop_trade_shop_pays` and 48 more |
 | 1 (`$001`) | – | `BaseFlagsSet` | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 11 more |
 | 2 (`$002`) | `BaseFlagsSet` | – | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 67 more |
-| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_1704E4`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
+| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_trade_shop_buy_intro`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
-| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_171759` | `text_name_ok`, `text_06702D` |
+| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_06702D` |
 | 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonFlag6Wait` |
 | 8 (`$008`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 9 (`$009`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
@@ -89,9 +89,9 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 19 (`$013`) | – | – | `text_172EC1`, `text_1746B7`, `text_174CCC` |
 | 20 (`$014`) | `event_list_051374` | – | `text_17241B`, `text_17245B`, `text_172473`, `text_1725B8` and 2 more |
 | 21 (`$015`) | `text_177823` | – | `text_177512`, `text_1777AC`, `text_177803`, `text_177823` |
-| 22 (`$016`) | `text_171071`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
+| 22 (`$016`) | `text_inn_morning_record_ask`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
-| 24 (`$018`) | `BossIceCastleObject` | – | `castle_boss_events`, `text_171071`, `text_172EC1`, `text_1736E3` and 23 more |
+| 24 (`$018`) | `BossIceCastleObject` | – | `castle_boss_events`, `text_inn_morning_record_ask`, `text_172EC1`, `text_1736E3` and 23 more |
 | 25 (`$019`) | `text_1742A4` | – | `text_17405D`, `text_177A19` |
 | 27 (`$01B`) | `text_170F8C` | `text_inn_welcome` | – |
 | 28 (`$01C`) | `text_170F8C` | – | `text_170F8C` |
@@ -99,7 +99,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 30 (`$01E`) | `BossTowerOfLightPlayerHold` | – | – |
 | 31 (`$01F`) | `text_1742A4`, `BossAbellRuinsDeath` | `text_172E5E`, `text_177AFB` | `text_1729BF`, `text_172A31` |
 | 32 (`$020`) | `text_171AF6`, `text_1742A4` | `text_177AFB` | `text_172E52`, `text_172E5E` |
-| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_list_0188C2`, `shop_list_018902`, `text_171071`, `text_174CCC` and 3 more |
+| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_list_0188C2`, `shop_list_018902`, `text_inn_morning_record_ask`, `text_174CCC` and 3 more |
 | 34 (`$022`) | – | `PlayerDie` | `TextFn31ArenaBetResultObject`, `ArenaBetResultText`, `ArenaMatchEnd`, `TextFn30ArenaFightResultObject` and 1 more |
 | 35 (`$023`) | `text_17DDE0` | – | `text_17DDE0` |
 | 36 (`$024`) | `text_171AF6`, `text_17AFAB` | `text_1742A4` | `text_179259`, `text_17AC6A`, `text_17AF4A`, `text_17AF75` |
@@ -148,7 +148,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 80 (`$050`) | `text_17ED74` | – | `text_17ED74` |
 | 81 (`$051`) | `text_17F0AD` | – | `toronto_events`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
 | 82 (`$052`) | `text_17F0AD` | `text_178D85` | `text_178D85`, `text_178E33`, `text_178E62`, `text_178EBD` |
-| 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_17136E`, `text_171387` and 9 more |
+| 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_shop_buy_which`, `text_shop_buy_price_ask` and 9 more |
 | 84 (`$054`) | `text_170C95` | `text_1707B5`, `text_170C0E` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
 | 85 (`$055`) | `text_17F757` | – | `text_17F757`, `text_17F972`, `text_17FA2B` |
 | 86 (`$056`) | `text_17DDE0` | `text_17DCD9`, `text_17EAE5` | `text_17DCD9` |
@@ -158,7 +158,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 90 (`$05A`) | `text_17EAE5` | – | `text_177BCF`, `text_177C95`, `text_177D04`, `text_179153` and 4 more |
 | 91 (`$05B`) | `text_177DE1`, `text_17E129`, `text_17F0AD` | `text_177E9D`, `text_178776`, `text_178D85` | `event_list_054D81` |
 | 92 (`$05C`) | `text_17E4BF` | – | `text_17E4BF` |
-| 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_170092`, `text_1700C0`, `text_1700E5`, `text_170106` and 6 more |
+| 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_shop_buy_sell_buy_intro`, `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_no_money`, `text_shop_buy_sell_sell_intro` and 6 more |
 | 94 (`$05E`) | `text_17E770` | – | `text_17E770` |
 | 95 (`$05F`) | `text_anti_magic_field_ahead` | – | `text_anti_magic_field_ahead`, `text_anti_magic_field_left` |
 | 96 (`$060`) | `text_176C06` | – | `text_17627F`, `text_17636C`, `text_176C06` |
@@ -182,7 +182,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 114 (`$072`) | `text_17EAE5`, `text_17EBAA` | – | `text_17EBAA` |
 | 115 (`$073`) | `text_17EAE5`, `text_17EC5A` | – | `text_17EC5A` |
 | 116 (`$074`) | `text_17EAE5`, `text_17ECCA` | – | `text_17ECCA` |
-| 117 (`$075`) | `text_17037D` | `text_170465` | `text_17079A` |
+| 117 (`$075`) | `text_17037D` | `text_170465` | `text_trade_shop_goodbye` |
 | 118 (`$076`) | `text_17F82B`, `text_17F903` | – | – |
 | 119 (`$077`) | `text_0668F1` | – | – |
 | 120 (`$078`) | `text_173474` | `text_173BF3`, `text_173C2C`, `text_173C50` | `text_173BF3` |

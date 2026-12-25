@@ -280,7 +280,7 @@
     "Events0731BlockPushWait": "A block the player can push, as Event15BlockPushWait: drawn while on screen, shaking when pushed; slides when the spot beyond is free.",
     "Events0731CellTestKeepPos": "Runs the cell test ObjectCornersCellTest and puts the object's position back.",
     "Events0731GfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
-    "Events0731SavePointText": "Starts the text \"Record your progress...\" (text_1711F5) as player action 1, then waits again.",
+    "Events0731SavePointText": "Starts the text \"Record your progress...\" (text_save_point_recorded) as player action 1, then waits again.",
     "Events0731SavePointWait": "A save point: drawn while on screen; when the player acts on it (PlayerReachesObject) sets the return point from record +3 and goes on with Events0731SavePointText.",
     "Events0731Vanish": "32 frames, then deletes itself.",
     "Events0920GfxShare1": "Loads its sprite sheet, or deletes itself when there is no room.",
