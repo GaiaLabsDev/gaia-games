@@ -56,7 +56,8 @@
                 "fileTypes",
                 "groups",
                 "mnemonics",
-                "copdef"
+                "copdef",
+                "records"
               ]
             },
             "uniqueItems": true,

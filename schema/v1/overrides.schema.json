@@ -31,6 +31,16 @@
         "minimum": 0,
         "maximum": 65535,
         "description": "Direct page register, for direct page names"
+      },
+      "recordX": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "description": "The record of records.json that X points at here"
+      },
+      "recordY": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "description": "The record of records.json that Y points at here"
       }
     },
     "required": [],
