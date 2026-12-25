@@ -1,6 +1,6 @@
 {
     "compression": "QuintetLZ",
-    "uncompress": true,
+    "uncompress": false,
   "keepPacked": true,
     "memoryMode": "Hi",
     "cpuMode": "Fast",

@@ -1,9 +1,19 @@
 {
+    "690723": "ec0E_barrier2",
+    "690778": "ec0E_barrier3",
+    "690833": "ec0E_barrier4",
     "697066": "EnemyPositionSnap",
     "697183": "ActorMidpointCalc",
     "697218": "EnemyDefeatDispatch",
+    "697251": "EnemyDefeatDispatch_NotLast",
     "697271": "EnemyDefeatDispatch_CountKill",
+    "697339": "DefeatFieldRevealBookkeeping",
     "697379": "DefeatFieldRevealReturn",
+    "697400": "dm41_actor_0AA4F5",
+    "697423": "dm41_actor_0AA50C",
+    "697787": "dm43_elevator_stop_y",
+    "697820": "dm43_elevator_stop_x",
     "711111": "unused_window_config",
+    "714115": "sp5C_ceiling_skuddle",
     "720689": "unused_random_position_noref"
 }

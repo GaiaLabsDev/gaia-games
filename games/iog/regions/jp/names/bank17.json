@@ -1,0 +1,20 @@
+{
+    "1540110": "dark_friar_00_cast_flash",
+    "1540148": "dark_friar_01_trail1",
+    "1540162": "dark_friar_02_trail2",
+    "1540176": "dark_friar_03_trail3",
+    "1540194": "dark_friar_04_fragment",
+    "1540212": "dark_friar_05_follower_a",
+    "1540230": "dark_friar_06_follower_b",
+    "1544198": "aura_anim_00_spark_in",
+    "1544216": "aura_anim_01_grow",
+    "1544234": "aura_anim_02_orbit",
+    "1560592": "projectile_launch_south",
+    "1560606": "projectile_launch_north",
+    "1560620": "projectile_launch_west",
+    "1560634": "projectile_launch_east",
+    "1560648": "projectile_travel_south",
+    "1560654": "projectile_travel_north",
+    "1560660": "projectile_travel_west",
+    "1560666": "projectile_travel_east"
+}
