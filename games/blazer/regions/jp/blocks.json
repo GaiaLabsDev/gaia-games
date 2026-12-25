@@ -360,7 +360,7 @@
                 "loc_012075": { "start": 73845, "end": 74323, "type": "Code" },
                 "binary_012253": { "start": 74323, "end": 74333, "type": "Word" },
                 "RunChoiceMenu": { "start": 74333, "end": 75448, "type": "Code" },
-                "code_0126B8": { "start": 75448, "end": 75576, "type": "Binary" },
+                "code_0126B8": { "start": 75448, "end": 75576, "type": "Code" },
                 "code_012738": { "start": 75576, "end": 78003, "type": "Code" },
                 "SignExtendByte": { "start": 78003, "end": 78019, "type": "Code" },
                 "ArithmeticShiftRight": { "start": 78019, "end": 78026, "type": "Code" },
