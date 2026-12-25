@@ -22,7 +22,7 @@ A scene change is requested by writing a 24-bit pointer to a **map entry record*
 | +11 | 3 | `$018E` | object spawn list, bank `$C5` (280 distinct), read by `SpawnListLoad` (see Spawn lists) |
 | +14 | 3 | `$B6` | tile-trigger list, bank `$C5` (41 distinct): 7-byte records ending with `$FFFF`; word 0 = tile position (compared with `$76 & $FEFC`), byte 2 = type, an index into the handler table `$C5:1287` (3-byte code pointers; types 0–51 seen) (`TriggerFindStep`, `TriggerFindType`) |
 | +17 | 3 | `$B9` | room-load event list, bank `$C5` (328 distinct): 7-byte records ending with `$FFFF`; byte 2 = type, an index into the handler table `$C5:11C4` (types 0–62 seen), each handler called with X = `$0880` at load (`RoomEventsRun`) |
-| +20 | 1 | `$03B3`–`$03B6` | flags: bit 0 no magic (the charge does not start, `PlayerMagicCharge`; all 42 entries of `castle_3` and `castle_3_b`); bit 1 stored in `$03B3`, never read; bit 2 the X-Ray Glasses (item `$11`, "See a floor of the Dungeon") answer "You can't use it here!" (`code_009E5E`; towns, fields and houses); bit 3 changes how the cells that push the player work (`PlayerPushCell`): with it, the push only centres them on the cell. Not set in 11 entries |
+| +20 | 1 | `$03B3`–`$03B6` | flags: bit 0 no magic (the charge does not start, `PlayerMagicCharge`; all 42 entries of `castle_3` and `castle_3_b`); bit 1 stored in `$03B3`, never read; bit 2 the X-Ray Glasses (item `$11`, "See a floor of the Dungeon") answer "You can't use it here!" (`ItemUse`; towns, fields and houses); bit 3 changes how the cells that push the player work (`PlayerPushCell`): with it, the push only centres them on the cell. Not set in 11 entries |
 | +21 | 2 | `$038F` | music track; `$FFFF` = keep the current one (`MusicPlay` plays it) |
 
 ## Room header (55 bytes, bank `$C6`)
@@ -116,7 +116,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 
 ## Spawn lists
 
-`SpawnListLoad` copies the list at `$018E` to WRAM `$7E:81D8` and inserts a run-time byte before the last one (7 bytes per record there). `code_021960` then looks at every record against the camera (`$0152`, `$0158`, in 16-pixel tiles) and spawns the ones in view.
+`SpawnListLoad` copies the list at `$018E` to WRAM `$7E:81D8` and inserts a run-time byte before the last one (7 bytes per record there). `ListLoadRecords` then looks at every record against the camera (`$0152`, `$0158`, in 16-pixel tiles) and spawns the ones in view.
 
 | Offset | Meaning | Evidence |
 |---|---|---|
@@ -201,7 +201,7 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 
 `$7E:4180` holds 16 slots of 8 bytes, one per palette of the screen (0–7 background, 8–15 sprites): palette id, speed, threshold, change flag (bit 0), offset in the buffer at `$7E:2800`. `PaletteSet` fills a slot. While the flag is set, `PalettesUpdate` works on it:
 
-- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `binary_01C403`.
+- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `bytes_01C403`.
 - At the end (`PaletteCopy`), the palette is copied as it is. If `$D1` is not zero, all colors except those of slots 0 and 1 are inverted.
 
 `DmaCgramBuffer` sends the buffer to the screen. No other palette data was found; there are no tables for color cycling. `$C1:2000` and `$C1:4400` hold the same 1 KB list of rising tile numbers; nothing that reads it is known.

@@ -96,7 +96,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$01B1` | `hdma_enable_next` | 1 | channels for the next frame, cleared when taken | `HdmaTableSwap` |
 | `$01B4` | `hdma_enable` | 1 | value written to `HDMAEN` | `HdmaTableSwap` |
 | `$01B5` | `hdma_tables_fixed` | 1 | not 0: the tables are not swapped each frame and `HdmaTable0Add` does not end the table | `HdmaTableSwap`, `ScrollEffectsHdmaChannels` |
-| `$01B8` | `debug_unlocked` | 1 | `$56` = the debug menu can be opened | `code_01DC54` |
+| `$01B8` | `debug_unlocked` | 1 | `$56` = the debug menu can be opened | `DebugFrameInput` |
 | `$01B9` | `debug_time` | 1 | switched by the debug page Time | `DebugTimeOn`, `DebugTimeOff` |
 | `$01BC` | `debug_slow` | 1 | switched by the debug page Slow | `DebugSlowOn`, `DebugSlowOff` |
 | `$01BD` | `debug_set` | 1 | switched by the debug page Set | `DebugSetOn`, `DebugSetOff` |
@@ -133,7 +133,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `native_nmi_00F74A` |
 | `$0379` | `play_time_minutes` | 1 | | `native_nmi_00F74A` |
 | `$037A` | `play_time_hours` | 1 | goes back to 0 at 99 | `native_nmi_00F74A` |
-| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `code_00C15B`, `MenuFieldWatch` |
+| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `FadeInAfterUploadsStep`, `MenuFieldWatch` |
 | `$037C` | `save_slot` | 2 | file in use, 0 or 1 | `SaveLoad`, `SaveGame` |
 | `$037E` | `return_point` | 1 | number of the return point used after a defeat | `PlayerReturn` |
 | `$037F` | `return_fade_in_text` | 1 | copied to `after_fade_in` when the player is brought back to a return point | `PlayerReturn` |
@@ -144,7 +144,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$038A` | `object2_free_write` | 2 | | `ObjectDeleteList2` |
 | `$038C` | `music_current` | 2 | music word that plays, `$FFFF` = none | `Event30MusicIfFlag`, `RoomLoad` |
 | `$038F` | `music_next` | 2 | music word that was asked for | `MusicStopIfChanged`, `RoomLoad` |
-| `$0392` | `demo_number` | 1 | which of the three title demos comes next | `code_000B66` |
+| `$0392` | `demo_number` | 1 | which of the three title demos comes next | `TitleSeqAttractDemo` |
 | `$0393` | `title_start_allowed` | 1 | set once the Push Start screen has run its time; then Start also works during the demo | `TitleSeqPushStartTest`, `TitleStartPressed` |
 | `$0394` | `pause_a` | 1 | pause counters. While one is set most objects stand still; `pause_a` also stops the display queue | `MainLoopObjects` |
 | `$0395` | `pause_a_change` | 1 | added to it at the end of the frame | `MainLoopObjects` |
@@ -152,16 +152,16 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0397` | `pause_b_change` | 1 | | `MainLoopObjects` |
 | `$0398` | `effect_count` | 1 | effects that exist | `ObjectInitEffect`, `EffectDelete` |
 | `$0399` | `arrival_direction` | 1 | map entry +0: the way the player faces on arrival, 0 up, 1 right, 2 down, 3 left | `RoomLoad`, `PlayerStart` |
-| `$039B` | `object_count` | 1 | objects in the first list | `code_00C2CE`, `MainLoopObjects` |
+| `$039B` | `object_count` | 1 | objects in the first list | `ObjectSpawn`, `MainLoopObjects` |
 | `$039C` | `object_deleted_count` | 1 | subtracted from it once per frame | `MainLoopObjects` |
-| `$039D` | `object2_count` | 1 | objects in the second list | `code_00C591`, `MainLoopObjects` |
+| `$039D` | `object2_count` | 1 | objects in the second list | `ObjectSpawnList2`, `MainLoopObjects` |
 | `$039E` | `object2_deleted_count` | 1 | | `MainLoopObjects` |
 | `$039F` | `hp_shown` | 1 | HP the meter was last drawn for | `PlayerAndCompanionsRun`, `HpDraw` |
-| `$03A0` | `vblank_queue_wait` | 1 | set to 1 after a window was sent; goes back to 0 when the display queue has been empty | `VBlankQueueRun`, `ArenaMatchStart` |
+| `$03A0` | `vblank_queue_wait` | 1 | set to 1 by the menus, shops and `ArenaMatchStart` after a window was sent; `VBlankQueueRunOne` lowers it when it finds the display queue empty | `VBlankQueueRunOne`, menu and shop windows, `ArenaMatchStart` |
 | `$03A1` | `dark_room` | 1 | not 0: layer 2 darkens the room and is moved so that its bright spot follows the Jade of Light | `RoomDarkStart`, `JadeLightBg2Follow` |
 | `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `Event28`, `MapRandomCellAt` |
-| `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `code_006076`, `PlayerFall` |
-| `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `code_08DD89`, `PlayerCellUnderTestSub` |
+| `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `PlayerControl`, `PlayerFall` |
+| `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `TileAnimRun`, `PlayerCellUnderTestSub` |
 | `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `FallSceneChangeStart` |
 | `$03A7` | `map_entry_fall_bank` | 1 | bank of `map_entry_fall` | `FallSceneChangeStart` |
 | `$03A8` | `map_entry_next` | 3 | pointer to the map entry to load | `RoomLoad` |
@@ -183,7 +183,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03C3` | `ts_shadow` | 1 | written with `TS`, never read | `Mode7ScreenLoad` |
 | `$03C4` | `inidisp_shadow` | 1 | brightness, bit 7 = screen off | `MainLoop`, `ScreenOffWait` |
 | `$03C5` | `fade_step` | 1 | signed step for the brightness, 0 = no fade | `FadeStep` |
-| `$03C7` | `joy1_raw` | 2 | controller as read; the demos write their recording here | `ReadJoypad1`, `code_000B66` |
+| `$03C7` | `joy1_raw` | 2 | controller as read; the demos write their recording here | `ReadJoypad1`, `TitleSeqAttractDemo` |
 | `$03C8` | `joy1_raw_high` | 1 | high byte of `joy1_raw` | `ReadJoypad1` |
 | `$03C9` | `joy1_raw_pressed` | 2 | | `ReadJoypad1` |
 | `$03CB` | `cgwsel_shadow` | 1 | written with `CGWSEL`, never read | `Mode7ScreenLoad` |
@@ -195,7 +195,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03D2` | `person_list_length` | 1 | bytes in the movement list of a person at `$7E:8058` | `TextFn59PersonListNew` |
 | `$03D3` | `player_list_length` | 1 | bytes in the movement list of the player at `$7E:8078` | `TextFn66PlayerListNew` |
 | `$03D4` | `text_pointer` | 3 | next character of the text | `TextStep` |
-| `$03D5` | `text_pointer_high` | 1 | second byte of `text_pointer`; written together with the bank | `code_146EE3` |
+| `$03D5` | `text_pointer_high` | 1 | second byte of `text_pointer`; written together with the bank | `PersonTalkStartStep` |
 | `$03D6` | `text_pointer_bank` | 1 | bank of `text_pointer` | `TextStep` |
 | `$03D7` | `text_column` | 1 | | `TextCharAddress` |
 | `$03D8` | `text_line` | 1 | 0–3 | `TextCharAddress`, `TextNewLine` |
@@ -210,8 +210,8 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `Event37`, `PlayerAndCompanionsRun` |
 | `$046A` | `camera_lock` | 2 | not 0: the camera does not follow the player | `PlayerCameraFollow` |
 | `$0470` | `attract_mode` | 2 | title sequence object (slot 0) +`$70`: `$FFFF` on the title screen and during the attract demo; then the buttons are not read, `Random` gives 0 and the inns do nothing | `TitleSeqToDemo`, `TitleSeqAttractDemo` |
-| `$0474` | `player_step_x` | 2 | added once to the position of the player | `code_005CB8` |
-| `$0476` | `player_step_y` | 2 |  | `code_005CB8` |
+| `$0474` | `player_step_x` | 2 | added once to the position of the player | `PlayerStart` |
+| `$0476` | `player_step_y` | 2 |  | `PlayerStart` |
 | `$0480` | `menu_handler` | 3 | menu slot +`$00` (first menu slot; `$nn, X` in menu code is named here): handler | [menus.md](code/menus.md) |
 | `$04B0` | `menu_window` | 3 | menu slot +`$30`: window record | `MenuInit` |
 | `$04B3` | `menu_answer` | 1 | menu slot +`$33`: answer of the menu opened from here: 0 = went back, 2 = this menu ends too, 4 = as set by `MenuLeave4` | `MenuBack`, `MenuLeave2`, `MenuLeave4` |
@@ -236,7 +236,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$08D1` | `magic_count` | 1 | field +`$51`: magics owned | `MagicAdd` |
 | `$08DC` | `player_condition` | 2 | field +`$5C`: bit 15 poisoned, 14 numbed (cured by the two herbs), 13 defense doubled, 12 attack doubled | `PlayerAttackPower`, `PlayerDefensePower` |
 | `$08E2` | `player_direction` | 1 | field +`$62`: bits 0–1 = up, right, down, left | `PlayerReachesObject` |
-| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `code_143E12` |
+| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `Event08BlockPushWait` |
 | `$08E7` | `player_push_flags` | 1 | field +`$67`: bit 0 = keep `player_push_x` and `player_push_y` for the next frame | `PlayerAndCompanionsRun` |
 | `$08E8` | `player_carrier` | 2 | field +`$68`: slot of the object the player stands on | `PlayerAndCompanionsRun` |
 | `$08EA` | `player_push_x` | 2 | field +`$6A`: speed given to the player by that object or a push | `PlayerAndCompanionsRun` |
