@@ -9,8 +9,9 @@
  *   then       mode 0: the data; mode 3 (ResourceUnpackRing): a bit stream, most significant bit first
  *
  *   1          a literal: the next 8 bits
- *   0          the next 16 bits W: P = W >> 4, length (W & 15) + 2 (2 to 17); P = 0 ends the stream; otherwise copy
- *              from ring index P - 1
+ *   0          the next 12 bits are P. P = 0 ends the stream: the game reads 16 bits there, but the 4 after P are not
+ *              part of the stream (the bytes after the end are those of the next resource). Otherwise 4 bits of
+ *              length - 2 (2 to 17) follow, and the copy starts at ring index P - 1
  *
  * Every output byte also goes into a 4 KB ring ($7F:A000-$AFFF), written from index 0 and wrapping. The game does not
  * clear the ring: a copy from a place this stream has not written yet reads what an earlier load left. `expand` reads
@@ -48,11 +49,10 @@ function expand(src, at = 0, length = src.length - at) {
             out.push(b); ring[r] = b; r = r + 1 & RING - 1;
             continue;
         }
-        const w = readBits(16);
-        const p = w >> 4;
+        const p = readBits(12);
         if (!p) break;
         let s = p - 1;
-        for (let n = (w & 15) + 2; n > 0; n--) {
+        for (let n = readBits(4) + 2; n > 0; n--) {
             const b = ring[s]; s = s + 1 & RING - 1;
             out.push(b); ring[r] = b; r = r + 1 & RING - 1;
         }
@@ -96,7 +96,7 @@ function compact(data, at = 0, length = data.length - at) {
         }
     }
     put(0, 1);
-    put(0, 16);
+    put(0, 12);
     if (bits) put(0, 8 - bits);
     return Uint8Array.from(out);
 }
