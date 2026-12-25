@@ -224,8 +224,10 @@
   "Cop1A": {
     "id": 26,
     "parts": [
-      "&Code"
-    ]
+      "Byte",
+      "&Binary"
+    ],
+    "halt": true
   },
   "Cop1B": {
     "id": 27,
