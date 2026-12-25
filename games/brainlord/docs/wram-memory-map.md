@@ -71,7 +71,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$017C` | `button_enter` | 2 | | `ButtonsFromKeys` |
 | `$017E` | `button_cancel` | 2 | | `ButtonsFromKeys` |
 | `$0180` | `button_enter_cancel` | 2 | both together | `ButtonsFromKeys` |
-| `$0182` | `key_attack` | 1 | choice in the key menu: 0 A, 1 B, 2 X, 3 Y (`words_001BFC`); starts as B | `KeysDefault` |
+| `$0182` | `key_attack` | 1 | choice in the key menu: 0 A, 1 B, 2 X, 3 Y (`key_button_bits`); starts as B | `KeysDefault` |
 | `$0183` | `key_jump` | 1 | starts as A | `KeysDefault` |
 | `$0184` | `key_defense` | 1 | starts as Y | `KeysDefault` |
 | `$0186` | `key_enter` | 1 | starts as B | `KeysDefault` |

@@ -343,7 +343,7 @@
                 "setting_addresses_001A42": { "start": 6722, "end": 6740, "type": "Address" },
                 "menu_leave2_set_handlers": { "start": 6740, "end": 6743, "type": "@Code" },
                 "MenuLeave2Set": { "start": 6743, "end": 6869, "type": "Code" },
-                "words_001AD5": { "start": 6869, "end": 6877, "type": "Word" },
+                "key_button_bits": { "start": 6869, "end": 6877, "type": "Word" },
                 "MenuMainKeysDraw": { "start": 6877, "end": 7183, "type": "Code" },
                 "bytes_001C0F": { "start": 7183, "end": 7187, "type": "Byte" },
                 "MenuSoundModeOpen": { "start": 7187, "end": 7331, "type": "Code" },
@@ -440,7 +440,7 @@
                 "IconsDraw": { "start": 179647, "end": 180314, "type": "Code" },
                 "icon_window_copies16": { "start": 180314, "end": 180538, "type": "window_copy" },
                 "MenuDrawEntryName": { "start": 180538, "end": 181126, "type": "Code" },
-                "words_02C386": { "start": 181126, "end": 181134, "type": "Word" }
+                "flag_bit_masks": { "start": 181126, "end": 181134, "type": "Word" }
             }
         },
         "save_menu": {
@@ -693,7 +693,7 @@
                 "PowerCapsuleEffect": { "start": 45487, "end": 46879, "type": "Code" },
                 "words_00B71F": { "start": 46879, "end": 46919, "type": "Word" },
                 "ItemEffectsUploadA800": { "start": 46919, "end": 47321, "type": "Code" },
-                "words_00B8D9": { "start": 47321, "end": 47337, "type": "Word" },
+                "item_effect_bit_masks": { "start": 47321, "end": 47337, "type": "Word" },
                 "ItemDrink": { "start": 47337, "end": 47696, "type": "Code" }
             }
         },
@@ -980,9 +980,9 @@
                 "ahead_point_offsets8": { "start": 136911, "end": 136927, "type": "Word" },
                 "ahead_point_offsets4": { "start": 136927, "end": 136943, "type": "Word" },
                 "ObjectIsNear": { "start": 136943, "end": 137169, "type": "Code" },
-                "words_0217D1": { "start": 137169, "end": 137185, "type": "Word" },
+                "reach_offsets": { "start": 137169, "end": 137185, "type": "Word" },
                 "BehindTouchesObject": { "start": 137185, "end": 137301, "type": "Code" },
-                "words_021855": { "start": 137301, "end": 137317, "type": "Word" }
+                "ahead_offsets": { "start": 137301, "end": 137317, "type": "Word" }
             }
         },
         "spawn_lists": {
@@ -999,10 +999,10 @@
                 "EnemyLoadStats": { "start": 203613, "end": 203764, "type": "Code" },
                 "tile_box_031BF4": { "start": 203764, "end": 203780, "type": "tile_box" },
                 "ObjectKnockbackSpeed": { "start": 203780, "end": 203828, "type": "Code" },
-                "words_031C34": { "start": 203828, "end": 203860, "type": "Word" },
+                "object_knockback_speeds": { "start": 203828, "end": 203860, "type": "Word" },
                 "ObjectsWithinRange": { "start": 203860, "end": 204154, "type": "Code" },
-                "words_031D7A": { "start": 204154, "end": 204186, "type": "Word" },
-                "words_031D9A": { "start": 204186, "end": 204194, "type": "Word" },
+                "direction_turn_ranges": { "start": 204154, "end": 204186, "type": "Word" },
+                "direction_turn_bits": { "start": 204186, "end": 204194, "type": "Word" },
                 "DirectionTo16": { "start": 204194, "end": 205001, "type": "Code" },
                 "objects_by_direction_0320C9": { "start": 205001, "end": 205049, "type": "@move_loop" },
                 "MoveScriptStart": { "start": 205049, "end": 205671, "type": "Code" },
@@ -1014,7 +1014,7 @@
                 "enemy_death_sounds_032C92": { "start": 208018, "end": 208035, "type": "Byte" },
                 "enemy_hit_sounds_032CA3": { "start": 208035, "end": 208053, "type": "Byte" },
                 "EnemyDeathSound": { "start": 208053, "end": 208307, "type": "Code" },
-                "words_032DB3": { "start": 208307, "end": 208819, "type": "Word" },
+                "sine_table": { "start": 208307, "end": 208819, "type": "Word" },
                 "SineTimes": { "start": 208819, "end": 209976, "type": "Code" },
                 "arena_move_routines": { "start": 209976, "end": 210080, "type": "code_slot" },
                 "ObjectField62Is257": { "start": 210080, "end": 210596, "type": "Code" }

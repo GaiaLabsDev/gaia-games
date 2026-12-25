@@ -303,6 +303,7 @@
     "Multiply16": "$76 = $72 x $74, low word.",
     "Multiply8": "$72,$76 = $9A x $74.",
     "NumbEffect": "Shown on the player while player_condition bit 14 is set.",
+    "object_knockback_speeds": "Knockback speeds X and Y by direction, 1/256 pixels per frame.",
     "ObjectAccelerate": "Adds +$2C to the speed +$2E and that to +$2A.",
     "ObjectAddX": "Adds $72 (1/256 pixel) to the X position +$20.",
     "ObjectAddY": "Adds $72 (1/256 pixel) to the Y position +$23.",
@@ -561,6 +562,5 @@
     "WoodnorStart": "Object spawned by SpawnWoodnor, SpawnWoodnor3.",
     "WoodnorStartIfPlayerInBox": "When the player is in box_037330 or box_037338: goes on to WoodnorShoot, facing the player.",
     "WoodnorWaitForPlayer": "The Woodnor2 kind: stands still, only hurting on touch, until the player comes into its boxes (WoodnorStart).",
-    "WoodnorWander": "Wanders in eight directions (EnemyWander8), turning its animation with the direction. When the player is in its boxes it shoots (WoodnorShoot).",
-    "words_031C34": "Knockback speeds X and Y by direction, 1/256 pixels per frame."
+    "WoodnorWander": "Wanders in eight directions (EnemyWander8), turning its animation with the direction. When the player is in its boxes it shoots (WoodnorShoot)."
 }
