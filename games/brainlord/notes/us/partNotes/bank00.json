@@ -274,6 +274,7 @@
     "PlayerCellUnderTest": "Kind of the cell under the player; kind 8 pushes the player.",
     "PlayerCellUnderTestSub": "Called only by PlayerCellUnderTest.",
     "PlayerCellUnderTestSubObject": "Object spawned by PlayerCellUnderTestSub. Also set by PlayerCellUnderTestSubObject.",
+    "PlayerChargeMoveBounce": "Called while magic is charged (loc_006F9B): moves the player on trial. Near an object with flag $40 it clears the speeds (+$26, +$28, +$8C, +$8E). Otherwise, when a corner at ±7 pixels lies on a cell with bit $10 and not $80, it clears the speed and reverses the push speed +$8C/+$8E. The position is put back in both cases.",
     "PlayerCornersKind7": "Tests the four corners (7 pixels out) for cells of kind 7.",
     "PlayerCornersKind7Down": "As PlayerCornersKind7 with the direction set to 8 for the test.",
     "PlayerCornersKind7DownFar": "JML to PlayerCornersKind7Down, for the long calls of PlayerActions.",

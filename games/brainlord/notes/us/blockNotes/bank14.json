@@ -13,7 +13,7 @@
     "event_11": "Load event 11.\n$D4:438D-$D4:4748: 5 routines, 3 data parts.\n\nUsed from other blocks:\n- Event11: room_handlers\n\nSee docs/code/text.md.",
     "event_12": "Load event 12.\n$D4:5703-$D4:5977: 4 routines, 3 data parts.\n\nUsed from other blocks:\n- Event12: room_handlers\n\nSee docs/code/text.md.",
     "event_14": "Load event 14.\n$D4:4FC9-$D4:5297: 6 routines, 2 data parts.\n\nUsed from other blocks:\n- Event14: room_handlers\n- code_14502C: event_13\n\nSee docs/code/text.md.",
-    "event_15": "Load event 15.\n$D4:5298-$D4:5702: 8 routines, 7 data parts.\n\nUsed from other blocks:\n- Event15: room_handlers\n- code_1455F1: event_14\n- code_145668: event_14\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
+    "event_15": "Load event 15.\n$D4:5298-$D4:5702: 8 routines, 7 data parts.\n\nUsed from other blocks:\n- Event15: room_handlers\n- ObjectHitBySwordSwing: event_14\n- code_145668: event_14\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
     "event_17": "Load event 17.\n$D4:641A-$D4:66F9: 8 routines, 3 data parts.\n\nUsed from other blocks:\n- ArenaFighterSpawn: arena_betting\n- Event17: room_handlers\n\nSee docs/code/text.md, docs/code/actor-system.md.",
     "event_1d": "Load event 1D.\n$D4:66FA-$D4:67E0: 4 routines, 1 data part.\n\nUsed from other blocks:\n- Event1D: room_handlers\n\nSee docs/code/text.md.",
     "event_1e": "Load event 1E.\n$D4:49D4-$D4:4C15: 2 routines, 6 data parts.\n\nUsed from other blocks:\n- Event1E: room_handlers\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
@@ -34,6 +34,6 @@
     "save_menu": "Continue, Beginning, Erase, Copy.\n$D4:06AE-$D4:1314: 48 routines, 21 data parts.\n\nSee docs/code/text.md, docs/code/menus.md.",
     "scorpion": "Types 08, 2D.\n$D4:76AF-$D4:7CB6: 9 routines, 38 data parts.\n\nUsed from other blocks:\n- SpawnScorpion: object_type_table\n- SpawnScorpion2: object_type_table\n\nSee docs/code/object-types.md, docs/code/actor-system.md.",
     "tornado": "Type 0D.\n$D4:7EEF-$D4:7FFF: 3 routines, 5 data parts.\n\nUsed from other blocks:\n- SpawnTornado: object_type_table\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
-    "tornado_b": "Type 0D, second half.\n$D4:8000-$D4:82AF: 6 routines, 3 data parts.\n\nUsed from other blocks:\n- code_148097: tornado\n\nSee docs/code/text.md, docs/code/actor-system.md.",
+    "tornado_b": "Type 0D, second half.\n$D4:8000-$D4:82AF: 6 routines, 3 data parts.\n\nUsed from other blocks:\n- TornadoBPullPlayer: tornado\n\nSee docs/code/text.md, docs/code/actor-system.md.",
     "weapon_object_14f72c": "Object started by the attack with weapon id 12.\n$D4:F72C-$D4:F7F3: 2 routines, 3 data parts.\n\nSee docs/code/text.md."
 }

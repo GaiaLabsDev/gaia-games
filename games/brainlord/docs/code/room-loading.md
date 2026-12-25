@@ -177,7 +177,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 
 Item icons are 2-bit, 16 × 16 pixels: 8 sheets `icongfx_070000`–`073000`, listed in `icon_gfx_table_02BE9C`. `icon_palette_table_02BEB4` lists their palette numbers (`icon_palettes_082200`–`082500`, one byte per tile) in the same order. Bits 8–11 of an icon number pick the sheet, the low byte the icon (`IconsUpload`).
 
-`gfx_10DA34` is 9 KB that `TitleSeqStartObject` sends in 9 blocks for the title sequence (`TitleSeqStart`). `staff_roll_100000` is the text of the staff roll, read by `Event3AStaffRollObject2` of load event `3A` (`cutscene_house`), plain ASCII with `.` at `[` and `,` at `\`; `[5E][5F][5F][7B]` after `[5D]` is probably "©1994".
+`gfx_10DA34` is 9 KB that `TitleSeqStartObject` sends in 9 blocks for the title sequence (`TitleSeqStart`). `staff_roll_100000` is the text of the staff roll, read by `Event3AStaffRollObject2` of load event `3A` (`cutscene_house`), plain ASCII with `.` at `[` and `,` at `\`; its font (`cutscene_house_gfx`, one character per 32 bytes, character = byte − `$40`) also has composite glyphs: `$5D` ©, `$5E` 1, `$5F` 9, `$7B` 4 (written `©¹⁹⁹⁴` in `StaffText`, so that they do not clash with the digits at `$30`).
 
 `warp_list_01F021` lists 757 map entries for the debug menu's Warp (`DebugWarp`, number in `$01C6`).
 

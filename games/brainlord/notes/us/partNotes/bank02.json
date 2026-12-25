@@ -214,6 +214,7 @@
     "ItemPageWindowOpen": "Window with the items of one page.",
     "ItemRecordFind": "Item word in A -> record pointer in $97 by category table and id (docs/code/items.md).",
     "ItemUnequipCategory": "Clears the equipped bit of all items of the category.",
+    "ItemWindowRowsUpload": "Sends the window of windows_02A319+64 to the BG3 map at $5C00 row by row; for rows 5 and 9 of the countdown it saves rows 0 and 3 and queues code_02ADBA in the VBlank queue. Used by the item cursor draws.",
     "JadeFlagsSet": "Flags 600 + jade for each jade owned.",
     "JadeLightBg2Follow": "In a dark room, moves BG2 so the light follows the object.",
     "JadeNameFind": "Name of jade A from its record at $7E:4200, pointer in $85.",

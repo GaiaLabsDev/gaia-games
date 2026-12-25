@@ -53,4 +53,16 @@ Which room each other list belongs to needs the dialogue text.
 | 4 | `40` | Dk.Hirai | 10 | `46` | Iron Bear |
 | 5 | `41` | Chocoff | 11 | `47` | King Bull |
 
-`$C6:067C` points to one table of 301 bytes per fighter (`arena_moves_…`, found by `ArenaMovesFind` from the object type − `$3C`): three groups of 100 move numbers and a last byte `$81` + fighter. `ArenaMoveChoose` takes one of the 100 at random (`Random` with 100), so each number's share of a group is its chance in percent. The first group gives the opening move (`ArenaFighterInit`), the second the move when the opponent comes within reach and no delay of 0 to 4 turns is left (`ArenaMoveStep`), the third the move after a move ends (`ArenaMoveChoose2`, called by the move routines and by move `$0C`). The move number indexes the 26 routines of `code_table_033438`; the tables use only `$00`–`$0A`: group 1 `$00` (and `$01` for two fighters), group 2 `$04`/`$05`, group 3 `$06`–`$09` (and `$0A` for one fighter). What each move routine does is not read yet.
+`$C6:067C` points to one table of 301 bytes per fighter (`arena_moves_…`, found by `ArenaMovesFind` from the object type − `$3C`): three groups of 100 move numbers and a last byte `$81` + fighter. `ArenaMoveChoose` takes one of the 100 at random (`Random` with 100), so each number's share of a group is its chance in percent. The first group gives the opening move (`ArenaFighterInit`), the second the move when the opponent comes within reach and no delay of 0 to 4 turns is left (`ArenaMoveStep`), the third the move after a move ends (`ArenaMoveChoose2`, called by the move routines and by move `$0C`). `code_table_033438` holds 13 moves: a routine run every frame for moves 0–`$0C`, then the start routine of each (`ArenaMoveRun` calls entry + 13). The tables use only `$00`–`$0A`: group 1 `$00` (and `$01` for two fighters), group 2 `$04`/`$05`, group 3 `$06`–`$09` (and `$0A` for one fighter).
+
+| Move | What the fighter does |
+|---|---|
+| `00` | walks down a fixed distance (`ArenaMoveWalkDown`) |
+| `01`, `06` | walks towards the opponent, aiming again now and then (`ArenaMoveChase`) |
+| `02` | faces the opponent; three animation runs, each with sound `$14`, then move `0B` (`ArenaMoveFace3`) |
+| `03`, `08` | walks in a random direction until it bumps into something or `$C0` frames pass (`ArenaMoveWander`) |
+| `04`, `09` | walks away from the opponent, as long (`ArenaMoveFlee`) |
+| `05`, `07` | faces the opponent; one animation run with sound `$14`, then move `0B` (`ArenaMoveFace1`) |
+| `0A` | holds still `$40` frames (`ArenaMoveHold`) |
+| `0B` | holds still for a random time (`ArenaMoveHoldRandom`) |
+| `0C` | picks the next move at once |
