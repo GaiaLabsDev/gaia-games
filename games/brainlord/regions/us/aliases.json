@@ -1,5 +1,16 @@
 {
   "unreleased": {
+    "ItemEffectsStep1": "ItemWarpGateListInput",
+    "ItemEffectsStep10": "ItemXRayGlassesTextStart",
+    "ItemEffectsStep11": "ItemXRayGlassesText",
+    "ItemEffectsStep2": "ItemWarpGateWait",
+    "ItemEffectsStep3": "ItemWarpGateShake",
+    "ItemEffectsStep4": "WarpArrivalShake",
+    "ItemEffectsStep5": "ItemEffectAnimThenDelete",
+    "ItemEffectsStep6": "ItemXRayGlassesSoundWait",
+    "ItemEffectsStep7": "ItemXRayGlassesMapDraw",
+    "ItemEffectsStep8": "ItemXRayGlassesMapInput",
+    "ItemEffectsStep9": "ItemXRayGlassesWindowRestore",
     "PlayerActionsStep9": "PlayerFallWaitStep",
     "PlayerAnimByDirection10": "PlayerJumpFallAnim",
     "PlayerAnimByDirection2": "AttackBareHandsBoomerangAnim",

@@ -126,7 +126,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$036A` | `bg2_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036C` | `bg3_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuMainStep1`, `code_001097` |
-| `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemEffectsStep3` |
+| `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemWarpGateShake` |
 | `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `Event13Step4` |
 | `$0374` | `gold` | 3 | at most 9,999,999 | `GoldAdd`, `GoldPay` |
 | `$0376` | `gold_high` | 1 | third byte of `gold` | `GoldAdd`, `GoldPay` |
