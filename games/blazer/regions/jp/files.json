@@ -3,7 +3,60 @@
         "": {
             "bmp_029009": {"start":167945,"end":177779,"type":"Bitmap","compressed":true},
             "bmp_02B673": {"start":177779,"end":194163,"type":"Bitmap"},
-            "music_02F673": {"start":194163,"end":196584,"type":"Music"}
+            "music_02F673": {"start":194163,"end":196584,"type":"Music"},
+            "graphics_04B000": {"start":307200,"end":315392,"type":"Bitmap"},
+            "graphics_04D000": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
+            "graphics_054000": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
+            "graphics_05C000": {"start":376832,"end":379489,"type":"Bitmap","compressed":true},
+            "spritemap_07A462": {"start":500834,"end":503764,"type":"Spritemap","compressed":true},
+            "graphics_090000": {"start":589824,"end":596318,"type":"Bitmap","compressed":true},
+            "music_0D8000": {"start":884736,"end":886606,"type":"Music"},
+            "graphics_05B2EA": {"start":373482,"end":376773,"type":"Bitmap","compressed":true},
+            "graphics_07B000": {"start":503808,"end":512000,"type":"Bitmap"},
+            "palette_0F70A6": {"start":1011878,"end":1011974,"type":"Palette"},
+            "graphics_0899FA": {"start":563706,"end":570330,"type":"Bitmap","compressed":true},
+            "graphics_09195E": {"start":596318,"end":602570,"type":"Bitmap","compressed":true},
+            "music_0B91E6": {"start":758246,"end":762285,"type":"Music"},
+            "graphics_0AD6C6": {"start":710342,"end":715780,"type":"Bitmap","compressed":true},
+            "graphics_0B1501": {"start":726273,"end":731594,"type":"Bitmap","compressed":true},
+            "music_0C74E2": {"start":816354,"end":819146,"type":"Music"},
+            "spritemap_0D0000": {"start":851968,"end":854421,"type":"Spritemap","compressed":true},
+            "tileset_0EDDE2": {"start":974306,"end":975253,"type":"Tileset","compressed":true},
+            "palette_07D000": {"start":512000,"end":512256,"type":"Palette"},
+            "graphics_09AEF1": {"start":634609,"end":640574,"type":"Bitmap","compressed":true},
+            "graphics_0A2CCC": {"start":666828,"end":672488,"type":"Bitmap","compressed":true},
+            "music_0AEC04": {"start":715780,"end":720781,"type":"Music"},
+            "spritemap_0D95BC": {"start":890300,"end":892118,"type":"Spritemap","compressed":true},
+            "tileset_0E8000": {"start":950272,"end":951571,"type":"Tileset","compressed":true},
+            "palette_0F7106": {"start":1011974,"end":1012070,"type":"Palette"},
+            "graphics_094A23": {"start":608803,"end":614966,"type":"Bitmap","compressed":true},
+            "graphics_0A42E8": {"start":672488,"end":678123,"type":"Bitmap","compressed":true},
+            "graphics_0BDE5D": {"start":777821,"end":781575,"type":"Bitmap","compressed":true},
+            "music_0B52E8": {"start":742120,"end":747290,"type":"Music"},
+            "music_0CC80B": {"start":837643,"end":840136,"type":"Music"},
+            "spritemap_0DA3EC": {"start":893932,"end":895716,"type":"Spritemap","compressed":true},
+            "tileset_0EE885": {"start":977029,"end":977865,"type":"Tileset","compressed":true},
+            "graphics_0A6EE4": {"start":683748,"end":688040,"type":"Bitmap","compressed":true},
+            "graphics_09F3A3": {"start":652195,"end":655330,"type":"Bitmap","compressed":true},
+            "music_0CD1C8": {"start":840136,"end":842629,"type":"Music"},
+            "spritemap_0DAAE4": {"start":895716,"end":897496,"type":"Spritemap","compressed":true},
+            "music_0DB8AA": {"start":899242,"end":900985,"type":"Music"},
+            "spritemap_0EA2C1": {"start":959169,"end":960409,"type":"Spritemap","compressed":true},
+            "palette_0F7406": {"start":1012742,"end":1012838,"type":"Palette"},
+            "music_0D59C7": {"start":874951,"end":877097,"type":"Music"},
+            "tileset_0EB121": {"start":962849,"end":964062,"type":"Tileset","compressed":true},
+            "music_0F6FC5": {"start":1011653,"end":1011766,"type":"Music"},
+            "tileset_0DD97B": {"start":907643,"end":909276,"type":"Tileset","compressed":true},
+            "spritemap_0E46D7": {"start":935639,"end":937086,"type":"Spritemap","compressed":true},
+            "music_0D6A31": {"start":879153,"end":881195,"type":"Music"},
+            "palette_0F7586": {"start":1013126,"end":1013222,"type":"Palette"},
+            "spritemap_0D722B": {"start":881195,"end":883216,"type":"Spritemap","compressed":true},
+            "tileset_0EC87E": {"start":968830,"end":969980,"type":"Tileset","compressed":true},
+            "tileset_0ED5DC": {"start":972252,"end":973330,"type":"Tileset","compressed":true},
+            "palette_0F75E6": {"start":1013222,"end":1013318,"type":"Palette"},
+            "palette_0F7646": {"start":1013318,"end":1013414,"type":"Palette"},
+            "palette_0F7706": {"start":1013510,"end":1013606,"type":"Palette"},
+            "palette_0F7766": {"start":1013606,"end":1013702,"type":"Palette"}
         }
     },
     "sfx": {
@@ -41,6 +94,482 @@
             "sfx1E": { "start": 277334, "end": 278533, "type": "Sound", "chain": "sfx" },
             "sfx1F": { "start": 278533, "end": 284187, "type": "Sound", "chain": "sfx" },
             "sfx20": { "start": 284187, "end": 284270, "type": "Sound", "chain": "sfx" }
+        }
+    },
+    "lostside_marsh": {
+        "water_shrine_3": {
+            "tilemap_047FE2": {"start":294882,"end":294912,"type":"Tilemap","compressed":true},
+            "tilemap_0DEC82": {"start":912514,"end":914129,"type":"Tilemap","compressed":true}
+        },
+        "statue_tomb": {
+            "graphics_06B800": {"start":440320,"end":447605,"type":"Bitmap","compressed":true},
+            "tilemap_057EEF": {"start":360175,"end":360436,"type":"Tilemap","compressed":true},
+            "spritemap_0C5142": {"start":807234,"end":810410,"type":"Spritemap","compressed":true},
+            "palette_0F73A6": {"start":1012646,"end":1012742,"type":"Palette"}
+        },
+        "": {
+            "graphics_088000": {"start":557056,"end":563706,"type":"Bitmap","compressed":true},
+            "graphics_06D475": {"start":447605,"end":454876,"type":"Bitmap","compressed":true},
+            "tilemap_07AFD4": {"start":503764,"end":503801,"type":"Tilemap","compressed":true},
+            "graphics_03670F": {"start":222991,"end":229335,"type":"Bitmap","compressed":true},
+            "spritemap_0D2528": {"start":861480,"end":863778,"type":"Spritemap","compressed":true},
+            "palette_0F72E6": {"start":1012454,"end":1012550,"type":"Palette"},
+            "palette_0F7346": {"start":1012550,"end":1012646,"type":"Palette"},
+            "tileset_0DBF79": {"start":900985,"end":902702,"type":"Tileset","compressed":true},
+            "spritemap_0EAC60": {"start":961632,"end":962849,"type":"Spritemap","compressed":true}
+        },
+        "marsh": {
+            "tileset_048200": {"start":295424,"end":296952,"type":"Tileset","compressed":true},
+            "tilemap_0D0995": {"start":854421,"end":856803,"type":"Tilemap","compressed":true},
+            "graphics_07D100": {"start":512256,"end":519140,"type":"Bitmap","compressed":true},
+            "music_0D3FFB": {"start":868347,"end":870585,"type":"Music"},
+            "palette_0F44EE": {"start":1000686,"end":1000910,"type":"Palette"}
+        },
+        "fire_shrine_1": {
+            "tilemap_0F143B": {"start":988219,"end":988822,"type":"Tilemap","compressed":true},
+            "tilemap_0C7FCA": {"start":819146,"end":819194,"type":"Tilemap","compressed":true},
+            "palette_0F46AE": {"start":1001134,"end":1001358,"type":"Palette"}
+        },
+        "fire_shrine_3": {
+            "tilemap_0E063E": {"start":919102,"end":920663,"type":"Tilemap","compressed":true}
+        },
+        "water_shrine_2": {
+            "tilemap_0EE52D": {"start":976173,"end":977029,"type":"Tilemap","compressed":true}
+        },
+        "light_shrine_2": {
+            "tilemap_0EEF07": {"start":978695,"end":979488,"type":"Tilemap","compressed":true},
+            "tilemap_0E5D04": {"start":941316,"end":942686,"type":"Tilemap","compressed":true}
+        },
+        "water_shrine_1": {
+            "tilemap_0F0A6D": {"start":985709,"end":986350,"type":"Tilemap","compressed":true},
+            "palette_0F45CE": {"start":1000910,"end":1001134,"type":"Palette"}
+        },
+        "light_shrine_1": {
+            "tilemap_0E6CFB": {"start":945403,"end":946729,"type":"Tilemap","compressed":true},
+            "palette_0F478E": {"start":1001358,"end":1001582,"type":"Palette"}
+        },
+        "fire_shrine_2": {
+            "tilemap_0EDA12": {"start":973330,"end":974306,"type":"Tilemap","compressed":true}
+        }
+    },
+    "woods_of_greenwood": {
+        "woods": {
+            "graphics_03070F": {"start":198415,"end":206607,"type":"Bitmap"},
+            "graphics_07EBE4": {"start":519140,"end":524154,"type":"Bitmap","compressed":true},
+            "tilemap_0F2F06": {"start":995078,"end":995459,"type":"Tilemap","compressed":true},
+            "palette_0F7286": {"start":1012358,"end":1012454,"type":"Palette"},
+            "tileset_0E4C7E": {"start":937086,"end":938521,"type":"Tileset","compressed":true},
+            "palette_0F424E": {"start":1000014,"end":1000238,"type":"Palette"},
+            "spritemap_0E625E": {"start":942686,"end":944054,"type":"Spritemap","compressed":true}
+        },
+        "squirrel_exchanger": {
+            "tilemap_0F6BA1": {"start":1010593,"end":1010738,"type":"Tilemap","compressed":true}
+        },
+        "squirrels_house": {
+            "tilemap_0AFF8D": {"start":720781,"end":720895,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "tilemap_0CDB85": {"start":842629,"end":845097,"type":"Tilemap","compressed":true},
+            "tilemap_0F335E": {"start":996190,"end":996553,"type":"Tilemap","compressed":true},
+            "palette_0F440E": {"start":1000462,"end":1000686,"type":"Palette"}
+        },
+        "moles_hole": {
+            "palette_0F432E": {"start":1000238,"end":1000462,"type":"Palette"}
+        }
+    },
+    "leos_laboratory": {
+        "laboratory_1": {
+            "graphics_048C00": {"start":297984,"end":306176,"type":"Bitmap"},
+            "tilemap_0F6C32": {"start":1010738,"end":1010883,"type":"Tilemap","compressed":true},
+            "tileset_0DE631": {"start":910897,"end":912514,"type":"Tileset","compressed":true},
+            "palette_0F582E": {"start":1005614,"end":1005838,"type":"Palette"}
+        },
+        "attic": {
+            "tilemap_06FFB5": {"start":458677,"end":458745,"type":"Tilemap","compressed":true}
+        },
+        "mice_nest": {
+            "tilemap_0F6F4C": {"start":1011532,"end":1011653,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "tilemap_0E7229": {"start":946729,"end":948054,"type":"Tilemap","compressed":true}
+        },
+        "laboratory_2": {
+            "tilemap_0ED16C": {"start":971116,"end":972252,"type":"Tilemap","compressed":true}
+        }
+    },
+    "st_elles_coast": {
+        "blester": {
+            "tilemap_04F3A0": {"start":324512,"end":327648,"type":"Tilemap","compressed":true},
+            "tilemap_037FD7": {"start":229335,"end":229374,"type":"Tilemap","compressed":true}
+        },
+        "southerta": {
+            "music_0BA1AD": {"start":762285,"end":766239,"type":"Music"},
+            "graphics_03470F": {"start":214799,"end":222991,"type":"Bitmap"},
+            "graphics_075BAE": {"start":482222,"end":489161,"type":"Bitmap","compressed":true},
+            "tilemap_0C1C79": {"start":793721,"end":797189,"type":"Tilemap","compressed":true},
+            "spritemap_0CE529": {"start":845097,"end":847559,"type":"Spritemap","compressed":true},
+            "palette_0F74C6": {"start":1012934,"end":1013030,"type":"Palette"},
+            "palette_0F4B0E": {"start":1002254,"end":1002478,"type":"Palette"}
+        },
+        "rockbird_reef": {
+            "tilemap_0CB434": {"start":832564,"end":835114,"type":"Tilemap","compressed":true},
+            "palette_0F4BEE": {"start":1002478,"end":1002702,"type":"Palette"}
+        },
+        "": {
+            "tileset_0E8513": {"start":951571,"end":952851,"type":"Tileset","compressed":true},
+            "tileset_0B7A76": {"start":752246,"end":753631,"type":"Tileset","compressed":true}
+        },
+        "durean": {
+            "tilemap_0D2E22": {"start":863778,"end":866070,"type":"Tilemap","compressed":true},
+            "palette_0F4CCE": {"start":1002702,"end":1002926,"type":"Palette"}
+        }
+    },
+    "castle_of_magridd": {
+        "castle": {
+            "graphics_050CC8": {"start":330952,"end":339144,"type":"Bitmap"},
+            "tilemap_0931CA": {"start":602570,"end":608803,"type":"Tilemap","compressed":true},
+            "tileset_0E126B": {"start":922219,"end":923773,"type":"Tileset","compressed":true},
+            "tilemap_0E9406": {"start":955398,"end":956660,"type":"Tilemap","compressed":true},
+            "palette_0F5BAE": {"start":1006510,"end":1006734,"type":"Palette"}
+        }
+    },
+    "seabed_of_st_elles": {
+        "secret_cave_2": {
+            "tilemap_0F3756": {"start":997206,"end":997491,"type":"Tilemap","compressed":true}
+        },
+        "seabed_1": {
+            "graphics_05941C": {"start":365596,"end":373482,"type":"Bitmap","compressed":true},
+            "tilemap_05BFC5": {"start":376773,"end":376825,"type":"Tilemap","compressed":true},
+            "tilemap_0C0EA7": {"start":790183,"end":793721,"type":"Tilemap","compressed":true},
+            "graphics_0A58EB": {"start":678123,"end":683748,"type":"Bitmap","compressed":true},
+            "spritemap_0E1E7F": {"start":925311,"end":926793,"type":"Spritemap","compressed":true},
+            "palette_0F7466": {"start":1012838,"end":1012934,"type":"Palette"},
+            "tileset_0DF918": {"start":915736,"end":917337,"type":"Tileset","compressed":true},
+            "palette_0F4A2E": {"start":1002030,"end":1002254,"type":"Palette"}
+        },
+        "": {
+            "tilemap_06F0DC": {"start":454876,"end":458677,"type":"Tilemap","compressed":true}
+        },
+        "secret_cave_1": {
+            "tilemap_0F3083": {"start":995459,"end":995825,"type":"Tilemap","compressed":true}
+        }
+    },
+    "deathtolls_shrine": {
+        "shrine": {
+            "graphics_0609F6": {"start":395766,"end":403225,"type":"Bitmap","compressed":true},
+            "graphics_09DD0D": {"start":646413,"end":652195,"type":"Bitmap","compressed":true},
+            "tileset_0BFBAE": {"start":785326,"end":786427,"type":"Tileset","compressed":true},
+            "tilemap_0F3618": {"start":996888,"end":997206,"type":"Tilemap","compressed":true},
+            "palette_0F646E": {"start":1008750,"end":1008974,"type":"Palette"}
+        },
+        "battle": {
+            "music_0C0000": {"start":786432,"end":790183,"type":"Music"}
+        }
+    },
+    "leos_paintings": {
+        "paintings_1": {
+            "graphics_0706EF": {"start":460527,"end":467792,"type":"Bitmap","compressed":true},
+            "graphics_086A99": {"start":551577,"end":557023,"type":"Bitmap","compressed":true},
+            "palette_0F7166": {"start":1012070,"end":1012166,"type":"Palette"},
+            "spritemap_0E8A13": {"start":952851,"end":954126,"type":"Spritemap","compressed":true},
+            "tilemap_0F11D8": {"start":987608,"end":988219,"type":"Tilemap","compressed":true},
+            "palette_0F3DEE": {"start":998894,"end":999118,"type":"Palette"},
+            "tilemap_0F68BD": {"start":1009853,"end":1010055,"type":"Tilemap","compressed":true}
+        },
+        "metal_mantis": {
+            "spritemap_09977A": {"start":628602,"end":634609,"type":"Spritemap","compressed":true},
+            "graphics_08E730": {"start":583472,"end":589806,"type":"Bitmap","compressed":true},
+            "palette_0F71C6": {"start":1012166,"end":1012262,"type":"Palette"}
+        },
+        "paintings_4": {
+            "tilemap_0F18EF": {"start":989423,"end":990013,"type":"Tilemap","compressed":true}
+        },
+        "paintings_3": {
+            "tilemap_0F1B3D": {"start":990013,"end":990600,"type":"Tilemap","compressed":true}
+        },
+        "paintings_2": {
+            "tilemap_0F0F67": {"start":986983,"end":987608,"type":"Tilemap","compressed":true}
+        },
+        "tulips_dream": {
+            "tilemap_0F7036": {"start":1011766,"end":1011878,"type":"Tilemap","compressed":true}
+        }
+    },
+    "laboratory_dungeon": {
+        "basement_1": {
+            "graphics_085049": {"start":544841,"end":551577,"type":"Bitmap","compressed":true},
+            "graphics_0A95F0": {"start":693744,"end":699322,"type":"Bitmap","compressed":true},
+            "tilemap_0E0000": {"start":917504,"end":919102,"type":"Tilemap","compressed":true},
+            "music_0BC061": {"start":770145,"end":774050,"type":"Music"},
+            "tileset_0E2449": {"start":926793,"end":928271,"type":"Tileset","compressed":true},
+            "spritemap_0DD317": {"start":906007,"end":907643,"type":"Spritemap","compressed":true},
+            "palette_0F590E": {"start":1005838,"end":1006062,"type":"Palette"},
+            "tilemap_0F6709": {"start":1009417,"end":1009636,"type":"Tilemap","compressed":true},
+            "palette_0F77C6": {"start":1013702,"end":1013798,"type":"Palette"}
+        },
+        "tin_doll": {
+            "graphics_0A1678": {"start":661112,"end":666828,"type":"Bitmap","compressed":true},
+            "spritemap_0D12E3": {"start":856803,"end":859173,"type":"Spritemap","compressed":true},
+            "tilemap_0F234F": {"start":992079,"end":992524,"type":"Tilemap","compressed":true},
+            "palette_0F7826": {"start":1013798,"end":1013894,"type":"Palette"}
+        },
+        "power_plant": {
+            "tilemap_0776C9": {"start":489161,"end":491497,"type":"Tilemap","compressed":true},
+            "tilemap_0F250C": {"start":992524,"end":992967,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "tilemap_0F1F93": {"start":991123,"end":991633,"type":"Tilemap","compressed":true},
+            "tilemap_0DDFDC": {"start":909276,"end":910897,"type":"Tilemap","compressed":true}
+        }
+    },
+    "mountain_of_souls_dungeon": {
+        "poseidon": {
+            "tilemap_0A7FA8": {"start":688040,"end":688116,"type":"Tilemap","compressed":true},
+            "palette_0F53CE": {"start":1004494,"end":1004718,"type":"Palette"}
+        },
+        "": {
+            "graphics_073F93": {"start":475027,"end":482222,"type":"Bitmap","compressed":true},
+            "tilemap_0F3973": {"start":997747,"end":997996,"type":"Tilemap","compressed":true},
+            "tilemap_0D3716": {"start":866070,"end":868347,"type":"Tilemap","compressed":true},
+            "tileset_0E3B59": {"start":932697,"end":934169,"type":"Tileset","compressed":true},
+            "tilemap_0ECCFC": {"start":969980,"end":971116,"type":"Tilemap","compressed":true},
+            "palette_0F520E": {"start":1004046,"end":1004270,"type":"Palette"}
+        },
+        "passage_to_lune": {
+            "tilemap_0DB1D8": {"start":897496,"end":899242,"type":"Tilemap","compressed":true},
+            "palette_0F52EE": {"start":1004270,"end":1004494,"type":"Palette"}
+        },
+        "north_slope": {
+            "tilemap_0DF2D1": {"start":914129,"end":915736,"type":"Tilemap","compressed":true},
+            "palette_0F512E": {"start":1003822,"end":1004046,"type":"Palette"},
+            "tilemap_0F7B26": {"start":1014566,"end":1014661,"type":"Tilemap","compressed":true}
+        }
+    },
+    "underground_castle": {
+        "west": {
+            "tileset_0D7A10": {"start":883216,"end":884715,"type":"Tileset","compressed":true},
+            "tilemap_0C697D": {"start":813437,"end":816354,"type":"Tilemap","compressed":true},
+            "music_052CC8": {"start":339144,"end":343759,"type":"Music"},
+            "tilemap_0F2191": {"start":991633,"end":992079,"type":"Tilemap","compressed":true},
+            "palette_0F3D0E": {"start":998670,"end":998894,"type":"Palette"}
+        },
+        "": {
+            "tilemap_0D48B9": {"start":870585,"end":872771,"type":"Tilemap","compressed":true}
+        }
+    },
+    "ghost_ship": {
+        "ship": {
+            "graphics_098000": {"start":622592,"end":628602,"type":"Bitmap","compressed":true},
+            "graphics_062719": {"start":403225,"end":410660,"type":"Bitmap","compressed":true},
+            "tilemap_0F02BD": {"start":983741,"end":984413,"type":"Tilemap","compressed":true},
+            "tileset_0E98F4": {"start":956660,"end":957916,"type":"Tileset","compressed":true},
+            "palette_0F7526": {"start":1013030,"end":1013126,"type":"Palette"},
+            "palette_0F4E8E": {"start":1003150,"end":1003374,"type":"Palette"}
+        }
+    },
+    "soul_of_mountain_house": {
+        "house": {
+            "tilemap_0B0000": {"start":720896,"end":726273,"type":"Tilemap","compressed":true},
+            "graphics_04566E": {"start":284270,"end":292462,"type":"Bitmap"},
+            "tileset_0E57A7": {"start":939943,"end":941316,"type":"Tileset","compressed":true},
+            "palette_0F504E": {"start":1003598,"end":1003822,"type":"Palette"}
+        }
+    },
+    "up_above": {
+        "grass_valley_shrine": {
+            "music_0C8000": {"start":819200,"end":822113,"type":"Music"},
+            "palette_0F3B4E": {"start":998222,"end":998446,"type":"Palette"},
+            "tilemap_0F6ED1": {"start":1011409,"end":1011532,"type":"Tilemap","compressed":true},
+            "tilemap_0F67E4": {"start":1009636,"end":1009853,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "palette_04FFE0": {"start":327648,"end":327680,"type":"Palette"},
+            "tileset_0E9DDC": {"start":957916,"end":959169,"type":"Tileset","compressed":true}
+        },
+        "unnamed_0f": {
+            "graphics_072350": {"start":467792,"end":475027,"type":"Bitmap","compressed":true},
+            "palette_0F3873": {"start":997491,"end":997747,"type":"Palette"},
+            "graphics_096236": {"start":614966,"end":621071,"type":"Bitmap","compressed":true},
+            "tilemap_0F1D88": {"start":990600,"end":991123,"type":"Tilemap","compressed":true},
+            "spritemap_0CEEC7": {"start":847559,"end":850020,"type":"Spritemap","compressed":true},
+            "tilemap_0EF84A": {"start":981066,"end":981823,"type":"Tilemap","compressed":true},
+            "tileset_0E4119": {"start":934169,"end":935639,"type":"Tileset","compressed":true},
+            "palette_0F3FAE": {"start":999342,"end":999566,"type":"Palette"},
+            "tileset_0EBA97": {"start":965271,"end":966466,"type":"Tileset","compressed":true}
+        },
+        "unnamed_11": {
+            "music_0CA01D": {"start":827421,"end":830010,"type":"Music"},
+            "palette_087FDF": {"start":557023,"end":557055,"type":"Palette"},
+            "tilemap_0F6E55": {"start":1011285,"end":1011409,"type":"Tilemap","compressed":true},
+            "tilemap_0F662C": {"start":1009196,"end":1009417,"type":"Tilemap","compressed":true}
+        },
+        "unnamed_10": {
+            "music_0BCFA2": {"start":774050,"end":777821,"type":"Music"},
+            "graphics_0D1C25": {"start":859173,"end":861480,"type":"Bitmap","compressed":true},
+            "palette_07FF7A": {"start":524154,"end":524282,"type":"Palette"},
+            "spritemap_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true},
+            "spritemap_0D6229": {"start":877097,"end":879153,"type":"Spritemap","compressed":true}
+        },
+        "trial_room": {
+            "tilemap_0F6D4D": {"start":1011021,"end":1011157,"type":"Tilemap","compressed":true},
+            "palette_0F3ECE": {"start":999118,"end":999342,"type":"Palette"}
+        },
+        "greenwood_shrine": {
+            "palette_0F416E": {"start":999790,"end":1000014,"type":"Palette"}
+        },
+        "st_elles_shrine": {
+            "palette_0F486E": {"start":1001582,"end":1001806,"type":"Palette"}
+        },
+        "soul_sanctuary": {
+            "palette_0F4F6E": {"start":1003374,"end":1003598,"type":"Palette"}
+        },
+        "laboratory_shrine": {
+            "palette_0F574E": {"start":1005390,"end":1005614,"type":"Palette"}
+        },
+        "magridd_castle_shrine": {
+            "palette_0F5ACE": {"start":1006286,"end":1006510,"type":"Palette"}
+        },
+        "evil_world_shrine": {
+            "palette_0F61CE": {"start":1008078,"end":1008302,"type":"Palette"}
+        }
+    },
+    "airship_dock": {
+        "dock": {
+            "tilemap_0EFB3F": {"start":981823,"end":982542,"type":"Tilemap","compressed":true},
+            "graphics_08CD9C": {"start":576924,"end":583472,"type":"Bitmap","compressed":true},
+            "tilemap_0F1696": {"start":988822,"end":989423,"type":"Tilemap","compressed":true},
+            "tileset_0CF864": {"start":850020,"end":851923,"type":"Tileset","compressed":true},
+            "palette_0F600E": {"start":1007630,"end":1007854,"type":"Palette"}
+        },
+        "": {
+            "tilemap_04766E": {"start":292462,"end":294882,"type":"Tilemap","compressed":true},
+            "palette_0F60EE": {"start":1007854,"end":1008078,"type":"Palette"}
+        },
+        "deck": {
+            "graphics_0B29CA": {"start":731594,"end":736887,"type":"Bitmap","compressed":true},
+            "spritemap_0E2A0F": {"start":928271,"end":929748,"type":"Spritemap","compressed":true}
+        }
+    },
+    "seabed_sanctuary": {
+        "sanctuary": {
+            "graphics_03270F": {"start":206607,"end":214799,"type":"Bitmap"},
+            "tilemap_04DEE3": {"start":319203,"end":323566,"type":"Tilemap","compressed":true},
+            "tilemap_0F055D": {"start":984413,"end":985067,"type":"Tilemap","compressed":true},
+            "tileset_0E5219": {"start":938521,"end":939943,"type":"Tileset","compressed":true},
+            "palette_0F494E": {"start":1001806,"end":1002030,"type":"Palette"}
+        }
+    },
+    "snow_mountain": {
+        "summit": {
+            "graphics_05CA61": {"start":379489,"end":387349,"type":"Bitmap","compressed":true},
+            "tilemap_0E187D": {"start":923773,"end":925311,"type":"Tilemap","compressed":true},
+            "tileset_0DC62E": {"start":902702,"end":904359,"type":"Tileset","compressed":true},
+            "palette_0F54AE": {"start":1004718,"end":1004942,"type":"Palette"}
+        },
+        "laynole_ice_field": {
+            "tilemap_0D8E93": {"start":888467,"end":890300,"type":"Tilemap","compressed":true},
+            "palette_0F566E": {"start":1005166,"end":1005390,"type":"Palette"},
+            "tilemap_0F654E": {"start":1008974,"end":1009196,"type":"Tilemap","compressed":true}
+        },
+        "ice_hill": {
+            "tilemap_0F6987": {"start":1010055,"end":1010241,"type":"Tilemap","compressed":true},
+            "tilemap_0EB5DE": {"start":964062,"end":965271,"type":"Tilemap","compressed":true},
+            "palette_0F558E": {"start":1004942,"end":1005166,"type":"Palette"}
+        }
+    },
+    "castle_towers": {
+        "left_tower_2": {
+            "tilemap_0EFE0E": {"start":982542,"end":982996,"type":"Tilemap","compressed":true},
+            "tilemap_0F07EB": {"start":985067,"end":985709,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "tileset_0E0C57": {"start":920663,"end":922219,"type":"Tileset","compressed":true}
+        },
+        "prison": {
+            "tilemap_0F0000": {"start":983040,"end":983741,"type":"Tilemap","compressed":true}
+        },
+        "dock_corridor": {
+            "tilemap_067FD5": {"start":425941,"end":425984,"type":"Tilemap","compressed":true},
+            "tilemap_0EF220": {"start":979488,"end":980277,"type":"Tilemap","compressed":true}
+        },
+        "right_tower_2": {
+            "tilemap_067DBA": {"start":425402,"end":425941,"type":"Tilemap","compressed":true},
+            "tilemap_0F2BE8": {"start":994280,"end":994693,"type":"Tilemap","compressed":true}
+        },
+        "right_tower_1": {
+            "tilemap_0F31F1": {"start":995825,"end":996190,"type":"Tilemap","compressed":true},
+            "tilemap_0F2880": {"start":993408,"end":993846,"type":"Tilemap","compressed":true}
+        },
+        "right_tower_3": {
+            "tilemap_0F26C7": {"start":992967,"end":993408,"type":"Tilemap","compressed":true}
+        },
+        "left_tower_1": {
+            "tilemap_0F2A36": {"start":993846,"end":994280,"type":"Tilemap","compressed":true}
+        }
+    },
+    "evil_world": {
+        "world_of_evil_1": {
+            "graphics_05E915": {"start":387349,"end":393192,"type":"Bitmap","compressed":true},
+            "graphics_066124": {"start":418084,"end":425402,"type":"Bitmap","compressed":true},
+            "music_0BED07": {"start":781575,"end":785326,"type":"Music"},
+            "spritemap_0C5DAA": {"start":810410,"end":813437,"type":"Spritemap","compressed":true},
+            "tileset_0E7756": {"start":948054,"end":949377,"type":"Tileset","compressed":true},
+            "tilemap_0EBF42": {"start":966466,"end":967656,"type":"Tilemap","compressed":true}
+        },
+        "dazzling_space": {
+            "tilemap_0F2D85": {"start":994693,"end":995078,"type":"Tilemap","compressed":true},
+            "tilemap_0E7C81": {"start":949377,"end":950248,"type":"Tilemap","compressed":true},
+            "palette_0F638E": {"start":1008526,"end":1008750,"type":"Palette"}
+        },
+        "": {
+            "tilemap_0EEBC9": {"start":977865,"end":978695,"type":"Tilemap","compressed":true},
+            "palette_0F62AE": {"start":1008302,"end":1008526,"type":"Palette"}
+        },
+        "world_of_evil_2": {
+            "tilemap_0EF535": {"start":980277,"end":981066,"type":"Tilemap","compressed":true}
+        }
+    },
+    "town_models": {
+        "model_1": {
+            "graphics_08B3DA": {"start":570330,"end":576924,"type":"Bitmap","compressed":true},
+            "graphics_0B3E77": {"start":736887,"end":742120,"type":"Bitmap","compressed":true},
+            "tileset_0EA799": {"start":960409,"end":961632,"type":"Tileset","compressed":true},
+            "tilemap_0D5143": {"start":872771,"end":874951,"type":"Tilemap","compressed":true},
+            "spritemap_0DCCA7": {"start":904359,"end":906007,"type":"Spritemap","compressed":true},
+            "palette_0F59EE": {"start":1006062,"end":1006286,"type":"Palette"}
+        },
+        "model_2": {
+            "tilemap_0CBE2A": {"start":835114,"end":837643,"type":"Tilemap","compressed":true}
+        }
+    },
+    "grass_valley_village": {
+        "childs_secret_passage": {
+            "tilemap_0F6AF3": {"start":1010419,"end":1010593,"type":"Tilemap","compressed":true}
+        },
+        "highlands": {
+            "tilemap_09C63E": {"start":640574,"end":646413,"type":"Tilemap","compressed":true},
+            "tilemap_0F34C9": {"start":996553,"end":996888,"type":"Tilemap","compressed":true},
+            "palette_0F3C2E": {"start":998446,"end":998670,"type":"Palette"},
+            "tileset_0E2FD4": {"start":929748,"end":931224,"type":"Tileset","compressed":true}
+        },
+        "chiefs_room": {
+            "tilemap_0F6CC3": {"start":1010883,"end":1011021,"type":"Tilemap","compressed":true}
+        },
+        "treasure_room": {
+            "tilemap_0F6DD5": {"start":1011157,"end":1011285,"type":"Tilemap","compressed":true}
+        }
+    },
+    "castle_dungeon": {
+        "basement_1": {
+            "tilemap_0EE195": {"start":975253,"end":976173,"type":"Tilemap","compressed":true},
+            "tilemap_0EC3E8": {"start":967656,"end":968830,"type":"Tilemap","compressed":true}
+        },
+        "": {
+            "tilemap_0D9CD6": {"start":892118,"end":893932,"type":"Tilemap","compressed":true},
+            "tilemap_0E3598": {"start":931224,"end":932697,"type":"Tilemap","compressed":true}
+        },
+        "torture_chamber": {
+            "tilemap_0E67B6": {"start":944054,"end":945403,"type":"Tilemap","compressed":true},
+            "palette_0F5C8E": {"start":1006734,"end":1006958,"type":"Palette"}
         }
     }
 }
