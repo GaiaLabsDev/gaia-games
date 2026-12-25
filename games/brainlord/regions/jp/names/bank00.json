@@ -9,6 +9,7 @@
     "1055": "TitleSeqStartHeld",
     "1068": "TitleStartPressed",
     "1086": "TitleSeqPushStartTest",
+    "1135": "title_logo_zoom_scales",
     "1169": "TitleSeqLogoZoom",
     "1289": "TitleSeqLogoZoomEnd",
     "1342": "TitleSeqLogoFadeWait",

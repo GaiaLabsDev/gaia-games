@@ -74,7 +74,7 @@
     "182045": "past the number; the code byte itself follows with TextSkip1",
     "183043": "$F6: the routine runs until it sets the state to 2",
     "183074": "routine number x 3",
-    "183101": "pointer from text_routines_02C49B",
+    "183101": "pointer from text_call_routines",
     "183113": "called every frame, its return says if it is done",
     "183219": "$88 and up are words of the dictionary",
     "183229": "number x 3",

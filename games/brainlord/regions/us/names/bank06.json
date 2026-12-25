@@ -1,6 +1,8 @@
 {
+    "394239": "magic_records_by_id",
     "394824": "arena_opponents",
     "394876": "arena_moves_table",
+    "394912": "map_entry_list",
     "395004": "map_entry_fall_default",
     "412139": "start_palettes",
     "412147": "start_room",
@@ -74,6 +76,7 @@
     "415513": "arena_room",
     "415650": "cutscene_065_palettes",
     "415658": "cutscene_065_room",
+    "415713": "new_game_map_entries",
     "416635": "return_point_table",
     "418472": "tower_boss_room",
     "418527": "tower_boss_palettes",

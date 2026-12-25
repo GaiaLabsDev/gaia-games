@@ -32,7 +32,7 @@ Which room each other list belongs to needs the dialogue text.
 
 ## The table of text routines
 
-`text_routines_02C49B`: 140 long code pointers. Unused numbers point to the shared empty routine `$C2:C63F`. The routines from `$C2:1BDA` to `$C2:77..` are inns, shops, the arena and events; most were never run in a logged play and are decoded from this table and the menu tables (`JSL $C0:153C`, handler list in `$88`).
+`text_call_routines`: 140 long code pointers. Unused numbers point to the shared empty routine `$C2:C63F`. The routines from `$C2:1BDA` to `$C2:77..` are inns, shops, the arena and events; most were never run in a logged play and are decoded from this table and the menu tables (`JSL $C0:153C`, handler list in `$88`).
 
 ## The arena
 

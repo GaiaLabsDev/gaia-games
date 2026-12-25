@@ -1,4 +1,5 @@
 {
+    "393216": "map_entry_list",
     "393308": "map_entry_fall_default",
     "410443": "start_palettes",
     "410451": "start_room",
@@ -72,6 +73,7 @@
     "413817": "arena_room",
     "413954": "cutscene_065_palettes",
     "413962": "cutscene_065_room",
+    "414017": "new_game_map_entries",
     "414916": "return_point_table",
     "416753": "tower_boss_room",
     "416808": "tower_boss_palettes",

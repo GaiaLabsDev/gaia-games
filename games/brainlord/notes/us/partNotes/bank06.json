@@ -9,7 +9,7 @@
     "items_table_060177": "Record by item id.",
     "jades_table_0602D0": "Record by jade id.",
     "keys_table_060210": "Record by key item id.",
-    "magic_table_0603FF": "Record by magic id.",
+    "magic_records_by_id": "Record by magic id.",
     "map_entry_fall_default": "The fall entry (+5) of about 170 map entries, its own included; a room whose holes lead elsewhere names another entry or a trigger of type $21.",
     "return_point_table": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
     "shields_table_0603E1": "Record by shield id.",
