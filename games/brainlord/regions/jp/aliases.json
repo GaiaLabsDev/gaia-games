@@ -346,6 +346,8 @@
     "PlayerWeaponsStep8Box": "AttackMorningStarSwingBox",
     "PlayerWeaponsStep9": "AttackMorningStarSwingBackStep",
     "PlayerWeaponsStep9Anim": "AttackMorningStarSwingBackAnim",
+    "RoomLoadSub3": "RoomBufferRoutinesStart",
+    "RoomLoadSub3Object": "RoomBufferRoutinesObject",
     "RoomMusicSceneFadeOut": "FallSceneChangeStart",
     "SandWormStep1": "SandWormEmerge",
     "SandWormStep2": "SandWormSink",
