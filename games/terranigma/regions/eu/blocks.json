@@ -5863,8 +5863,11 @@
             }
         },
         "chunk_1A0000": {
+            "origin": "chunk_1A0000",
             "parts": {
-                "binary_1A0000": { "start": 1703936, "end": 1706976, "type": "Binary" },
+                "binary_1A0000": { "start": 1703936, "end": 1704450, "type": "&Binary" },
+                "binary_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
+                "binary_1A09E0": { "start": 1706464, "end": 1706976, "type": "Binary" },
                 "binary_1A5D06": { "start": 1727750, "end": 1728000, "type": "Binary" }
             }
         },
