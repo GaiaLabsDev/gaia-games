@@ -281,6 +281,7 @@
     "MaceSwingerSpriteUpload": "On a new frame lowers sheets_queued (carry clear), otherwise uploads the sprite.",
     "MaceSwingerStart": "Object spawned by SpawnMaceSwinger, SpawnMaceSwinger3.",
     "MaceSwingerWaitForPlayer": "Waits, uploading its sprite, until the player is in its boxes (MaceSwingerPlayerInBoxes), then MaceSwingerStart. Its box box_03B06E hurts the player meanwhile.",
+    "magic_shot_anims": "Animation of the shot by player direction (0 up, 1 right, 2 down, 3 left), 4 bytes each; SpellMagicShotObject reads it with the speed and start-offset tables. magic_shield_anims, lightning_anims, ice_anims and phaser_anims are the same for their spells.",
     "MagicAttackSet": "Attack +$48 and wall mask +$71 from the record of magic A.",
     "MimicChestClosedWait": "A closed chest: when the player comes into its boxes (MimicChestPlayerInBoxes) it opens (anim_def_03893D) to hop at the player (+$52 = 1).",
     "MimicChestClosing": "After a landing: plays the closing to its end. After the hop at the player (+$52 set) it opens again two frames later to hop back (MimicChestReopenDelay); otherwise it waits closed.",
