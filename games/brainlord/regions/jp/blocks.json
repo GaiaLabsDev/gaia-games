@@ -1330,7 +1330,7 @@
                 "event_list_055F7F": { "start": 352127, "end": 352274, "type": "event_list" },
                 "trigger_list_056012": { "start": 352274, "end": 352281, "type": "trigger_list" },
                 "event_list_056019": { "start": 352281, "end": 352309, "type": "event_list" },
-                "scene_changes_056035": { "start": 352309, "end": 352330, "type": "scene_change" }
+                "cutscene_scene_changes": { "start": 352309, "end": 352330, "type": "scene_change" }
             }
         },
         "spawn_list_data": {

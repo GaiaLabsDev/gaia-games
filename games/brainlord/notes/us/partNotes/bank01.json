@@ -132,7 +132,7 @@
     "Event3AStaffRoll": "Load event type $3A.",
     "Event3AStaffRollBgWait": "Waits $880 frames, then for good: counts frames in +$66, scrolls BG2 down one line every 8 frames until +$6A is set, then after $200 more frames sets palettes 0 and 8; and scrolls BG3 up one line every 4 frames down to $1EF.",
     "Event3AStaffRollCharVram": "VBlank job: writes tile $76 with attribute $3D at the BG1 map address $74.",
-    "Event3AStaffRollEnd": "After $20 frames starts the scene change scene_changes_056026+E, clears push flag bit 1, $08D2-$08D6 and player_condition, and deletes itself.",
+    "Event3AStaffRollEnd": "After $20 frames starts the scene change cutscene_scene_changes+E, clears push flag bit 1, $08D2-$08D6 and player_condition, and deletes itself.",
     "Event3AStaffRollObject": "Object spawned by Event3AStaffRoll.",
     "Event3AStaffRollObject2": "Object spawned by Event3AStaffRoll.",
     "Event3AStaffRollObject3": "Object spawned by Event3AStaffRoll.",
