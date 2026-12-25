@@ -28,6 +28,7 @@
     "EventExecute_Entry_31": "Sub-op $1F (table entry 1F): ends an expression. No pending operator ($164D = 0): stores the value $164E-$1650, 1 to 3 bytes by the kind in $164C, at $1649 in bank $164B; operator $1E stores it in bank $7F. Any other operator compares $164E with $1655 (EventCompare24): $0C/$0F/$10/$13/$14 on equal, $0E/$10 on greater, $0D/$0F on less go straight to the next op; otherwise EventSubopDispatch runs first.",
     "EventExecuteWithOperand": "Decodes the operand, copies it to the current value $164E-$1650 and runs the dispatch.",
     "EventMultiply": "Multiplies the 24-bit value at $69 by the 16-bit value at $6C with the hardware multiplier, one byte pair at a time; the product goes to $74-$79.",
+    "EventOp_03_CallCode": "Event op 3 (ev_call): reads a word address and a bank byte, writes JSL to them and RTS into RAM at $16B2 (eventCallStub), and calls it with all registers saved.",
     "EventOp_0B_MirrorLowToHigh": "Event op $0B: the next byte is a pointer in page $13; copies the $80 bytes at $7F:0000 + that word to $7F:0080 + the same word.",
     "EventOperandRandom": "Operand kind: the next script byte is the upper bound of a random number (RandomRangeCore from 0), stored as the operand value in $1651-$1653.",
     "EventOperandRead": "Reads $22 bytes (1 to 3) from [$69] into the operand $1651-$1653; for 3 or more the word at [$69] is first taken as the address (indirect). The inner label loc_006499 reads a 16-bit immediate.",

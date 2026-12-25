@@ -982,7 +982,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DFAB | `EventOp_06_ReturnScript` | same | `EventOp_Return` | read |
 | $DFBB | (not in the original index) |  | `EventReturnPop` | probable |
 | $DFC6 | `EventOp_02_JumpScript` | same | `EventOp_Goto` | read |
-| $DFD4 | `EventOp_03_CallScript` | same | `EventOp_CallCode` | read |
+| $DFD4 | `EventOp_03_CallScript` | `EventOp_03_CallCode` | `EventOp_CallCode` | read |
 | $E007 | `Bank00_Thunk_E007` | `EventStep_Far` | `EventStep_Far` | read |
 | $E00A | `EventOp_04_SetOperandBank` | same | `EventOp_SetBank` | read |
 | $E058 | `EventExecute_Entry_31` | same | `EventExpr_Store` | read |

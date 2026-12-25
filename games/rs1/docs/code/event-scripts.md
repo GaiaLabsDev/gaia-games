@@ -1,0 +1,70 @@
+# Event scripts
+
+[RS1 code](README.md). A small byte-code language in bank $1D that sets and tests game variables, branches, calls other scripts and calls 65816 routines, among them the display engine.
+
+Blocks: event_interpreter, event_expressions, event_scripts.
+
+## Overview
+
+EventScriptRun starts event script A: it reads the script's address from event_scripts.event_script_table (one word per script, bank $1D) into eventPc and runs it until an op byte with the low 5 bits $1F. Three places start scripts: the field commands of kinds 9, $0A and $0C (FieldCmd_Event, through EventScriptRun_Bank00), which run the script numbered by the high byte of the command word $15F0, the text command $1E (TextCmd_Event), and the jump table entry EventScriptRun_Jump. The table at $1D:8000 holds 13 scripts and a zero word; event_script_secondary_table follows it at $1D:801C, so script numbers from $0E on read the second table (inferred from the layout: EventScriptRun does not check the number).
+
+Each op byte carries the op in its low 5 bits and a size or operand kind in its top 3 bits. Variables are addressed by one byte in page $13 (work RAM $13xx) or by a word in the bank set with `ev_bank`. Ops 0 and $0A copy a value into a variable and then evaluate an expression (event_expressions); the others change the flow.
+
+```mermaid
+flowchart LR
+  Run[EventScriptRun] --> Step[EventInterpreter_Step]
+  Step -->|op 0, 1, $0A| Expr[EventExecute_Dispatch: sub-ops in event_op_handlers]
+  Step -->|op 2, 5, 6, 9| Flow[jump, call, return]
+  Step -->|op 3| Native[JSL through the stub at $16B2]
+  Step -->|op 7, 8| IncDec[raise or lower a variable]
+  Step -->|op $1F| End[return to the caller]
+  Expr --> Step
+  Flow --> Step
+  Native --> Step
+  IncDec --> Step
+```
+
+## Ops
+
+The op table is data_00DDCF in event_interpreter. The script names are the struct names in `regions/jp/structs.json`; a suffix `_1` to `_7` gives the top 3 bits of the op byte (`ev_copy_3` is op $0A with 3 in the top bits).
+
+| Op | Script name | What it does |
+|---|---|---|
+| $00 | `ev_set` | Sets the variable at $13xx (1 to 3 bytes, or indirect for kinds 3-4, or with its own bank for kind 5 and up), then evaluates the expression that follows (EventInterpreter_CopyOpcode) |
+| $01 | `ev_setc` | Like $00, but sets $164D first, so the expression runs as a condition (EventOp_01_SetExecuteFlag) |
+| $02 | `ev_goto` | Jumps to a script address in bank $1D |
+| $03 | `ev_call` | Calls a 65816 routine: writes `JSL address` and `RTS` into RAM at $16B2 and calls it, keeping all registers (EventOp_03_CallCode). 75 calls in the scripts: popups, the display engine starts, field commands, sound, SoftReset |
+| $04 | `ev_bank` | Sets the bank of the variables addressed by words ($1648) |
+| $05 | `ev_jsr` | Calls a script: pushes eventPc on the script stack at $165A ($1658 points at its top) and jumps |
+| $06 | `ev_return` | Returns from a script call |
+| $07, $08 | `ev_inc`, `ev_dec` | Raise or lower a variable of 1 to 3 bytes by one, with carry (EventInterpreter_IncrementOpcode) |
+| $09 | `ev_jtable` | Calls the script whose address is in the word variable $13xx named by the op byte (read as $1D:13xx, the work RAM mirror) |
+| $0A | `ev_copy` | Copies a value into a variable in bank $7F, then evaluates the expression |
+| $0B, $0C | `ev_mirror_up`, `ev_mirror_down` | Copies $80 bytes from $7F:0000 + word to $7F:0080 + word, or back |
+| $1F | `ev_end` | Ends the script |
+
+## Expressions
+
+After ops 0, 1 and $0A the interpreter runs sub-ops through event_op_handlers (EventExecute_Dispatch) until sub-op $1F. A sub-op takes an operand: a constant, a variable, or a random number below a bound (EventOperandRandom). The operations are compare, add and subtract, multiply (EventMultiply, with the hardware multiplier) and divide (EventDivide16). When a condition is false, EventSubopSkip skips the rest of the condition list without running it.
+
+## Routines
+
+| Routine | Block | What it does |
+|---|---|---|
+| EventScriptRun | event_interpreter | Starts script A from event_script_table and runs it to the end |
+| EventInterpreter_Step | event_interpreter | Reads the next op and jumps to its handler |
+| EventExecute_Dispatch | event_interpreter | Runs the sub-op of an expression |
+| EventOp_03_CallCode | event_interpreter | Calls a 65816 routine through the stub at $16B2 |
+| EventOperandRead | event_expressions | Reads a 1 to 3 byte operand, directly or through an address |
+| EventSubopSkip | event_expressions | Skips the sub-ops of a condition that does not run |
+
+## Open
+
+- What each script does in the game. The scripts of event_script_table carry neutral names (`event_script_*_overlay`, `event_script_unreferenced_*`), listed in `local/rs1/plans/revisit.md`; reading them is phase 7.
+- Field commands $09xx and $0Axx start scripts 9 and $0A, so the names `event_script_unreferenced_9` and `_10` are wrong in their word "unreferenced" (inferred from FieldCmd_Event; whether maps use these commands is open).
+
+## See also
+
+- [text-scripts.md](text-scripts.md): text command $1E starts an event script.
+- [main-loop.md](main-loop.md): the field loop, whose commands start event scripts.
+- [README.md](README.md).

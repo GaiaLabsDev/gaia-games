@@ -506,7 +506,7 @@
     "24430": "EventOp_05_CallScriptLocal",
     "24491": "EventOp_06_ReturnScript",
     "24518": "EventOp_02_JumpScript",
-    "24532": "EventOp_03_CallScript",
+    "24532": "EventOp_03_CallCode",
     "24583": "EventStep_Far",
     "24586": "EventOp_04_SetOperandBank",
     "24600": "event_op_handlers",

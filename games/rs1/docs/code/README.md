@@ -8,7 +8,7 @@ Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains ho
 |---|---|---|
 | Text scripts: the interpreter behind dialogue, menus and many screens | [text-scripts.md](text-scripts.md) | text_script_engine, text_script_dispatch, text_glyph_draw, message_window, window_hdma, the `text_cmd_*` blocks |
 | Main loop, boot, NMI and IRQ | [main-loop.md](main-loop.md) | engine_boot, engine_vblank_nmi, engine_frame_wait, engine_joypad, engine_ppu_setup, scene_launch, field_main_loop |
-| Event scripts | not written yet | event_interpreter, event_expressions, event_scripts |
+| Event scripts | [event-scripts.md](event-scripts.md) | event_interpreter, event_expressions, event_scripts |
 | Menus | not written yet | menu_choice, item_menu, formation_screen, party_roster, screen_setup, name_entry_screen |
 | Field | not written yet | the `system/field` code blocks |
 | Battle menus | not written yet | battle_command_menu, battle_spell_menu, battle_target_select |
