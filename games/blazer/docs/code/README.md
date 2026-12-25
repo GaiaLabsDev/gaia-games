@@ -23,7 +23,7 @@ Soul Blazer (US) is a 1 MiB LoROM cartridge with 8 KB of battery RAM. The source
 | Names, notes, comments | 2,765 names, 135 block notes, 1,684 part notes, 1,401 inline comments |
 | SHA-1 of the rebuilt ROM | `040a408a1f2b5fd4e759c3bcd789321df0b8f18a` (1,081,344 bytes) |
 
-Addresses in these documents are **source-ROM addresses**: LoROM, bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank. The rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`); the two are never compared.
+Addresses in these documents are **source-ROM addresses**: LoROM, bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank. The rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`); the two are never compared.
 
 ---
 
@@ -483,7 +483,7 @@ See [spc-interface.md](spc-interface.md) and [audio/spc-engine.md](../audio/spc-
 
 ## `blocks.json` structure
 
-`regions/us/blocks.json` maps group → block → part. A part has `start`, `end` and `type`; the extractor scaffolds anything between the known parts. The names are in [`regions/us/names/`](../../regions/us/names) (16 files by file offset ÷ 65536), register-state corrections in [`regions/us/overrides.json`](../../regions/us/overrides.json), COP operand formats in [`regions/us/copdef.json`](../../regions/us/copdef.json), and per-block regex replacements applied at extraction in `regions/us/transforms.json`.
+`regions/us/blocks.json` maps group → block → part. A part has `start`, `end` and `type`; the extractor scaffolds anything between the known parts. The names are in [`regions/us/names/`](../../regions/us/names) (16 files by file offset ÷ 65536), register-state corrections in [`regions/us/overrides.json`](../../regions/us/overrides.json), COP operand formats in [`regions/us/copdef.json`](../../regions/us/copdef.json).
 
 ```json
 "engine_boot_main_loop": {
@@ -511,6 +511,6 @@ See [spc-interface.md](spc-interface.md) and [audio/spc-engine.md](../audio/spc-
 | `plans/mapping/mapping-action-plan.md` | The mapping conventions and the pinned-block rules |
 | `plans/doc-audit/README.md` | How the documents were audited |
 | `plans/extracted-audit/questions/` | The open questions (OQ ids) cited by the documents |
-| `gaia-core/docs/notes-and-comments.md` | How notes, comments and names change (`npm run merge`, `npm run names`) |
+| gaia-kit `packages/analysis/AGENTS.md` | How notes, comments and names change (`npm run merge`, `npm run names`) |
 | `gaia-knowledge/curated/gaialabs/code-bank-documentation.md` | The structure rules these documents follow |
 | [65C816 Opcodes (Bruce Clark)](https://6502.org/tutorials/65c816opcodes.html) | CPU reference |

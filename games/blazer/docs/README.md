@@ -1,6 +1,6 @@
 # Soul Blazer baserom documentation
 
-> Paths under `extracted/` are files that exist only on your computer, in `local/blazer/extracted/us/`, after `npm run extract blazer us`. Pages also name plans, scripts and results of the original mapping work (`plans/`, `scripts/`, `artifacts/`, `mesen2-…`); they are not part of this repository.
+> Paths under `extracted/` are files that exist only on your computer, in `local/blazer/extracted/us/`, after `npm run extract blazer us`. Pages also name plans, scripts and results of the original mapping work (`plans/`, `scripts/`, `artifacts/`, `mesen2-…`); they are not part of this repository and exist only in `local/blazer/`.
 
 Start with the code hub: [code/README.md](code/README.md) is the map of the ROM (banks, files, include layers, call chains) and links every topic document.
 
@@ -45,4 +45,4 @@ One page per world: its areas and scenes, actor files, roster, enemies, boss and
 
 Work records live in `plans/mapping/` (the five-pass mapping plan), `plans/doc-audit/` (the documentation audit) and `plans/extracted-audit/` (specs, results and
 open questions of the documentation pass). Notes and comments are changed only with `npm run merge`, names only with
-`npm run names` (see `gaia-core/docs/notes-and-comments.md`).
+`npm run names` (see gaia-kit `packages/analysis/AGENTS.md`).

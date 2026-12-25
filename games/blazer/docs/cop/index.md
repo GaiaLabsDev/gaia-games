@@ -9,7 +9,7 @@ stack frame, the exit chain, the waiting idioms, the position conventions, the h
 
 Sources: `extracted/system/cop_dispatch.asm` (dispatcher and tables), `extracted/cop_handlers/*.asm` (five files grouped by
 family: flow and flags, items and stats, conditions, actor fields and animation, tiles and spawn), `regions/us/copdef.json`. Every claim below was read from those files. The numbers in `{}` are the
-line-tracking file offsets (`npm run extract:lt`) of the handler's first instruction. LoROM: SNES `00:xxxx` is
+line-tracking file offsets (`npm run extract blazer us`, always tagged) of the handler's first instruction. LoROM: SNES `00:xxxx` is
 `xxxx` in bank 0, file offset = `(bank << 15) | (xxxx & 0x7FFF)`.
 
 Names: the handlers are named `Cop<ID>_<Verb...>`. The verb part is a reading of the handler code; where the
