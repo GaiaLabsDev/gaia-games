@@ -25,6 +25,20 @@
         "minimum": 0,
         "maximum": 255,
         "description": "Data bank"
+      },
+      "returnM": {
+        "enum": [
+          0,
+          1
+        ],
+        "description": "At a routine's entry: the accumulator size it returns with, set after every JSR/JSL to it"
+      },
+      "returnX": {
+        "enum": [
+          0,
+          1
+        ],
+        "description": "At a routine's entry: the index size it returns with, set after every JSR/JSL to it"
       }
     },
     "required": [],

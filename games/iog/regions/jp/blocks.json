@@ -53,10 +53,10 @@
             "parts": {
                 "binary_01C36C": { "start": 115564, "end": 115773, "type": "Byte" },
                 "binary_01C43D": { "start": 115773, "end": 115837, "type": "Byte" },
-                "binary_01C47D": { "start": 115837, "end": 116093, "type": "Byte" },
+                "signed_cosine_table_8bit": { "start": 115837, "end": 116093, "type": "Byte" },
                 "binary_01C57D": { "start": 116093, "end": 116349, "type": "Word" },
-                "binary_01C67D": { "start": 116349, "end": 116605, "type": "Word" },
-                "binary_01C77D": { "start": 116605, "end": 117117, "type": "Word" },
+                "cosine_table_16bit": { "start": 116349, "end": 116605, "type": "Word" },
+                "neg_sine_halfwave_16bit": { "start": 116605, "end": 117117, "type": "Word" },
                 "binary_01C97D": { "start": 117117, "end": 117373, "type": "Word" }
             }
         },
@@ -75,15 +75,15 @@
                 "parallax_table": { "start": 117745, "end": 119799, "type": "&Binary" }
             }
         },
-        "array_01D3F7": {
+        "event_block_table": {
             "parts": {
-                "array_01D3F7": { "start": 119799, "end": 121063, "type": "event-block-def" }
+                "event_block_table": { "start": 119799, "end": 121063, "type": "event-block-def" }
             }
         },
-        "binary_01D8E7": {
+        "hdma_channel_config": {
             "parts": {
-                "binary_01D8E7": { "start": 121063, "end": 121127, "type": "Byte" },
-                "binary_01D927": { "start": 121127, "end": 121140, "type": "Byte" },
+                "hdma_channel_config": { "start": 121063, "end": 121127, "type": "Byte" },
+                "hdma_entry_stride_by_mode": { "start": 121127, "end": 121140, "type": "Byte" },
                 "array_01D934": { "start": 121140, "end": 121242, "type": "ramp-motion" }
             }
         },
@@ -226,7 +226,19 @@
         "spriteset_will_abilities": { "start": 1015808, "end": 1020133, "type": "&sprite-set" },
         "spriteset_shadow": { "start": 1343488, "end": 1355931, "type": "&sprite-set" },
         "spriteset_will": { "start": 1409024, "end": 1426465, "type": "&sprite-set" },
-        "system_strings": { "start": 121345, "end": 125394, "type": "ConsoleString" }
+        "system_strings": {
+            "parts": {
+                "system_strings": { "start": 121345, "end": 121442, "type": "ConsoleString" },
+                "item_name_table": { "start": 121442, "end": 122185, "type": "&ConsoleString" },
+                "non_discardable_item_bits": { "start": 122185, "end": 122193, "type": "Binary" },
+                "item_description_table": { "start": 122193, "end": 123648, "type": "&ConsoleString" },
+                "ability_name_table": { "start": 123648, "end": 123759, "type": "&ConsoleString" },
+                "ability_description_table": { "start": 123759, "end": 124000, "type": "&ConsoleString" },
+                "character_name_table": { "start": 124000, "end": 124383, "type": "&ConsoleString" },
+                "misc_ui_strings": { "start": 124383, "end": 124832, "type": "&ConsoleString" },
+                "item_pickup_text_table": { "start": 124832, "end": 125394, "type": "&DialogString" }
+            }
+        }
     },
     "south_cape": {
         "sc01_smoke": {

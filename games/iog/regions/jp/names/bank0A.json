@@ -1,0 +1,9 @@
+{
+    "697066": "EnemyPositionSnap",
+    "697183": "ActorMidpointCalc",
+    "697218": "EnemyDefeatDispatch",
+    "697271": "EnemyDefeatDispatch_CountKill",
+    "697379": "DefeatFieldRevealReturn",
+    "711111": "unused_window_config",
+    "720689": "unused_random_position_noref"
+}

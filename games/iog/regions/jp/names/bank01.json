@@ -1,0 +1,8 @@
+{
+    "115837": "signed_cosine_table_8bit",
+    "116349": "cosine_table_16bit",
+    "116605": "neg_sine_halfwave_16bit",
+    "119799": "event_block_table",
+    "121063": "hdma_channel_config",
+    "121127": "hdma_entry_stride_by_mode"
+}
