@@ -80,7 +80,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 10 (`$00A`) | `text_171FC9` | – | `text_171F4C` |
 | 11 (`$00B`) | `BossTowerOfLightPlayerHold` | – | `event_list_051A58`, `text_170C95`, `text_173943`, `text_173A36` and 9 more |
 | 12 (`$00C`) | `text_1744F9` | `text_174609` | `text_173230`, `text_174442` |
-| 13 (`$00D`) | `text_174609` | – | `SpawnMouse2`, `event_list_054A7F`, `text_173043`, `text_174442` and 1 more |
+| 13 (`$00D`) | `text_174609` | – | `SpawnMouse2`, `arcs_interiors_b_events`, `text_173043`, `text_174442` and 1 more |
 | 14 (`$00E`) | `BossAbellRuinsDeath` | – | `event_list_052580`, `shop_list_018502`, `text_170214`, `text_171434` and 12 more |
 | 15 (`$00F`) | `text_17687E` | – | `text_17687E` |
 | 16 (`$010`) | `text_174801` | – | `text_170214`, `text_1746B7`, `text_1749A7`, `text_174E09` |
@@ -91,7 +91,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 21 (`$015`) | `text_177823` | – | `text_177512`, `text_1777AC`, `text_177803`, `text_177823` |
 | 22 (`$016`) | `text_171071`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
-| 24 (`$018`) | `BossIceCastleObject` | – | `event_list_0534DE`, `text_171071`, `text_172EC1`, `text_1736E3` and 23 more |
+| 24 (`$018`) | `BossIceCastleObject` | – | `castle_boss_events`, `text_171071`, `text_172EC1`, `text_1736E3` and 23 more |
 | 25 (`$019`) | `text_1742A4` | – | `text_17405D`, `text_177A19` |
 | 27 (`$01B`) | `text_170F8C` | `text_inn_welcome` | – |
 | 28 (`$01C`) | `text_170F8C` | – | `text_170F8C` |
@@ -146,7 +146,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 78 (`$04E`) | `text_17C146` | – | `text_1734E3`, `text_1750BD`, `text_175291`, `text_1753BE` and 2 more |
 | 79 (`$04F`) | `text_175A23` | – | `text_175291`, `text_1757D9`, `text_17BF59`, `text_17ED74` |
 | 80 (`$050`) | `text_17ED74` | – | `text_17ED74` |
-| 81 (`$051`) | `text_17F0AD` | – | `event_list_0548F7`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
+| 81 (`$051`) | `text_17F0AD` | – | `toronto_events`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
 | 82 (`$052`) | `text_17F0AD` | `text_178D85` | `text_178D85`, `text_178E33`, `text_178E62`, `text_178EBD` |
 | 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_17136E`, `text_171387` and 9 more |
 | 84 (`$054`) | `text_170C95` | `text_1707B5`, `text_170C0E` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
@@ -167,11 +167,11 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 99 (`$063`) | `text_176E78` | – | `text_176C06`, `text_176D96` |
 | 100 (`$064`) | `text_176D3C` | `text_176F56`, `text_177052` | `text_176D96` |
 | 101 (`$065`) | `text_176E78` | `text_176F56`, `text_177052` | `text_176ED7`, `text_176FA8` |
-| 102 (`$066`) | `event_list_0548F7` | – | `text_170C0E`, `text_174B79` |
+| 102 (`$066`) | `toronto_events` | – | `text_170C0E`, `text_174B79` |
 | 103 (`$067`) | `text_176B35` | – | `text_176AAF` |
-| 104 (`$068`) | `BossPlatinumShrineSpawnPair` | – | `event_list_054244`, `SpawnBossPlatinumShrine` |
-| 105 (`$069`) | `text_17F0AD` | – | `event_list_0548F7` |
-| 106 (`$06A`) | `text_178D85` | – | `event_list_0548F7` |
+| 104 (`$068`) | `BossPlatinumShrineSpawnPair` | – | `platinum_boss_events`, `SpawnBossPlatinumShrine` |
+| 105 (`$069`) | `text_17F0AD` | – | `toronto_events` |
+| 106 (`$06A`) | `text_178D85` | – | `toronto_events` |
 | 107 (`$06B`) | `text_17CA0E` | – | `text_17C9B9` |
 | 108 (`$06C`) | `text_17CE0E` | – | `text_17CDB9` |
 | 109 (`$06D`) | `text_17BBEA` | – | `text_17BCA7` |
