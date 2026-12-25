@@ -120,7 +120,7 @@
         },
         "chunk_0A8000": {
             "parts": {
-                "actor_def_0A8000": { "start": 688128, "end": 720734, "type": "actor-def" }
+                "actor_def_0A8000": { "start": 688128, "end": 690148, "type": "actor-def" }
             }
         },
         "spriteset_pickups_effects": {
@@ -1097,7 +1097,12 @@
         },
         "ec_proximity_door_toggle": { "start": 326907, "end": 327014, "type": "actor-def", "movable": true },
         "ec0E_lily": { "start": 632253, "end": 632552, "type": "actor-def", "scene": "aqueduct_lockway" },
-        "ec11_aqueduct_gate_sprite": { "start": 632552, "end": 632598, "type": "actor-def", "scene": "aqueduct_doorway" }
+        "ec11_aqueduct_gate_sprite": { "start": 632552, "end": 632598, "type": "actor-def", "scene": "aqueduct_doorway" },
+        "ec0F_spear": { "start": 690148, "end": 690262, "type": "actor-def", "scene": "aqueduct_hall" },
+        "ec0E_statue": { "start": 690262, "end": 690342, "type": "actor-def", "scene": "aqueduct_lockway" },
+        "ec0E_switch": { "start": 690497, "end": 690561, "type": "actor-def", "scene": "aqueduct_lockway" },
+        "ec0F_rusty_switch": { "start": 690561, "end": 690674, "type": "actor-def", "scene": "aqueduct_hall" },
+        "ec0E_barrier": { "start": 690674, "end": 697009, "type": "actor-def", "scene": "aqueduct_lockway" }
     },
     "itory": {
         "it18_warning_man": {
@@ -1323,7 +1328,9 @@
             }
         },
         "ir29_transform": { "start": 363391, "end": 363801, "type": "actor-def", "scene": "castoth_lair" },
-        "ir1D_monologue": { "start": 392662, "end": 392839, "type": "actor-def", "scene": "larai_cliff" }
+        "ir1D_monologue": { "start": 392662, "end": 392839, "type": "actor-def", "scene": "larai_cliff" },
+        "ir26_statue": { "start": 690342, "end": 690414, "type": "actor-def", "scene": "inca_treasure_room" },
+        "ir20_statue": { "start": 690414, "end": 690497, "type": "actor-def", "scene": "inca_secret_hallway" }
     },
     "unused": {
         "SceneTransPaletteThinker_unused": { "start": 46547, "end": 46686, "type": "Code" },
@@ -1332,6 +1339,7 @@
                 "Mode7PerspectiveAlt": { "start": 239824, "end": 240319, "type": "Code" }
             }
         },
+        "unused_random_position_noref": { "start": 720689, "end": 720734, "type": "Code" },
         "unused_debug_mode": { "start": 776331, "end": 776430, "type": "actor-def" },
         "unused_debug_input_test": { "start": 776430, "end": 776767, "type": "actor-def" }
     },
@@ -1347,7 +1355,12 @@
             }
         },
         "StopPlayerOnDeath": { "start": 62631, "end": 62653, "type": "Code" },
-        "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62851, "type": "Code" }
+        "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62851, "type": "Code" },
+        "SetPlayerIgnoreContactFlag": { "start": 697009, "end": 697066, "type": "Code" },
+        "EnemyPositionSnap": { "start": 697066, "end": 697152, "type": "Code" },
+        "EnemyInitBasic": { "start": 697152, "end": 697183, "type": "Code" },
+        "ActorMidpointCalc": { "start": 697183, "end": 697218, "type": "Code" },
+        "EnemyDefeatDispatch": { "start": 697218, "end": 697577, "type": "Code" }
     },
     "actors": {
         "player_transition_handlers": {
@@ -1386,7 +1399,19 @@
         },
         "sg54_pressure_switch": { "start": 392232, "end": 392266, "type": "actor-def", "scene": "garden_west_underside" },
         "sg4D_jump_handler": { "start": 392266, "end": 392607, "type": "actor-def" },
-        "sg51_statue": { "start": 392607, "end": 392662, "type": "actor-def", "scene": "garden_southwest" }
+        "sg51_statue": { "start": 392607, "end": 392662, "type": "actor-def", "scene": "garden_southwest" },
+        "sg4E_nitropede": {
+            "parts": {
+                "sg4E_nitropede1": { "start": 706274, "end": 706299, "type": "actor-def" },
+                "sg4E_nitropede2": { "start": 706299, "end": 707488, "type": "actor-def" }
+            }
+        },
+        "sg4E_plasma_snake": {
+            "parts": {
+                "sg51_plasma_snake1": { "start": 707488, "end": 707840, "type": "actor-def" }
+            }
+        },
+        "sg55_mystic_statue": { "start": 707840, "end": 720689, "type": "actor-def", "scene": "viper_lair" }
     },
     "angkor_wat": {
         "future_vision_cutscene": {
@@ -1509,7 +1534,9 @@
         "dm3F_elevator_door": { "start": 384246, "end": 384352, "type": "actor-def", "scene": "mine_main" },
         "dm3F_elevator_sign": { "start": 384352, "end": 384463, "type": "actor-def", "scene": "mine_main" },
         "dm40_trapped_slave": { "start": 384463, "end": 384827, "type": "actor-def", "scene": "mine_collapsed_tunnel" },
-        "dm3E_intro": { "start": 392839, "end": 393144, "type": "actor-def", "scene": "mine_entrance" }
+        "dm3E_intro": { "start": 392839, "end": 393144, "type": "actor-def", "scene": "mine_entrance" },
+        "dm43_elevator": { "start": 697577, "end": 697849, "type": "actor-def", "scene": "mine_elevator" },
+        "dm3F_laborer": { "start": 697849, "end": 706274, "type": "actor-def", "scene": "mine_main" }
     },
     "nazca": {
         "na49_neil": { "start": 384827, "end": 385985, "type": "actor-def", "scene": "neils_cottage" },
