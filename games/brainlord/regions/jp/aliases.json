@@ -826,6 +826,7 @@
     "dialogue_b_178000": "dialogue_b",
     "direction_rows_00986A": "direction_turn_rows",
     "door_list_065E78": "door_list_empty",
+    "hdma_wave_table_020396": "hdma_wave_builders",
     "icon_gfx_table_02BD8F": "icon_gfx_table",
     "icon_palette_table_02BDA7": "icon_palette_table",
     "item_use_table_00A0B1": "item_use_table",
