@@ -79,6 +79,7 @@
     "code_020440": "HdmaBg1Wave",
     "code_02083A": "PlayerShotFree",
     "code_0215FC": "ObjectInWayAhead",
+    "code_021A66": "ObjectInLine",
     "code_021ACD": "RandomWordKeepXY",
     "code_021B20": "SpawnListsNothing",
     "code_021B73": "NumberToTextPadded",
