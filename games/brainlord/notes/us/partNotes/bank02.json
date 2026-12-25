@@ -391,7 +391,7 @@
     "ShopBuyTradeSellCloseLeave2": "Answer 2: closes the item window and leaves (MenuLeave2).",
     "ShopBuyTradeSellCloseLeave4": "Answer 4: closes the item window and leaves (MenuLeave4).",
     "ShopBuyTradeSellItemChosen": "Handler for the chosen inventory slot ($0100 + 2 × +$39): an empty slot leaves; for an item of type 4 it looks at the equipped one; then it writes the offer text.",
-    "ShopBuyTradeSellItemInfo": "Writes the item name and its Endurance Power (text_endurance_power) and the other item texts of Step11.",
+    "ShopBuyTradeSellItemInfo": "Writes the item name and its Endurance Power (text_endurance_power), and the other item texts (code_023172).",
     "ShopBuyTradeSellItemWindowClose": "Ends the grid input ($0880, answer 0), closes the item window (window_defs+64) and goes on with the next step.",
     "ShopBuyTradeSellSellIntro": "Runs \"I don't buy cheap stuff. What do you want to sell?\", then opens the item page.",
     "ShopBuyTradeSellSellOffer": "\"I'll buy X for Y G.\" for the chosen item.",
