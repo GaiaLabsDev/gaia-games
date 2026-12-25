@@ -25,6 +25,12 @@
         "minimum": 0,
         "maximum": 255,
         "description": "Data bank"
+      },
+      "D": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535,
+        "description": "Direct page register, for direct page names"
       }
     },
     "required": [],
