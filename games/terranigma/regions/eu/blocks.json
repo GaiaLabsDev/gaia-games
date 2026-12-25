@@ -474,7 +474,8 @@
         },
         "chunk_018000": {
             "parts": {
-                "binary_018000": { "start": 98304, "end": 131072, "type": "Binary" }
+                "binary_018000": { "start": 98304, "end": 100524, "type": "Binary" },
+                "binary_0188AC": { "start": 100524, "end": 131072, "type": "Binary" }
             }
         },
         "chunk_020000": {
@@ -5901,7 +5902,7 @@
         },
         "chunk_1D8000": {
             "parts": {
-                "binary_1D8000": { "start": 1933312, "end": 1935072, "type": "Binary" },
+                "binary_1D8000": { "start": 1933312, "end": 1935072, "type": "Word" },
                 "binary_1DA6E0": { "start": 1943264, "end": 1965024, "type": "Binary" },
                 "binary_1DFFFA": { "start": 1966074, "end": 1966080, "type": "Binary" }
             }
