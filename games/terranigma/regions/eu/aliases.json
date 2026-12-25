@@ -4,6 +4,7 @@
     "binary_028000": "ActorSpawnLists02",
     "binary_038000": "ActorSpawnLists03",
     "binary_0D9407": "ActorSpriteBanks",
+    "binary_0DB92A": "LevelStats",
     "binary_0DBCC3": "EnemyDataPointers",
     "binary_0DBD89": "EnemyData",
     "binary_19CE26": "SceneObjects",
