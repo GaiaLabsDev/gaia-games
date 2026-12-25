@@ -1066,7 +1066,9 @@
                 "code_05F9F7": { "start": 391671, "end": 392088, "type": "Code" },
                 "IrqHandler": { "start": 392088, "end": 392089, "type": "Binary" },
                 "BrkHandler": { "start": 392089, "end": 392441, "type": "Code" },
-                "binary_05FCF9": { "start": 392441, "end": 393216, "type": "Code" }
+                "binary_05FCF9": { "start": 392441, "end": 392634, "type": "Code" },
+                "binary_05FDBA": { "start": 392634, "end": 392722, "type": "screen_layers" },
+                "binary_05FE12": { "start": 392722, "end": 393216, "type": "Binary" }
             }
         },
         "chunk_060000": {
