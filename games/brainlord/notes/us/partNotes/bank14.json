@@ -441,6 +441,7 @@
     "SaveSlotInput2": "Up and down between the save slots, for copy and erase.",
     "SaveSlotsUsed": "Bit 0 and 1 of $72 = file 1, 2 is there.",
     "SaveWriteSlot": "Collects the values to save and writes the file.",
+    "scorpion_boxes": "Entry 0: the body box. Entries 1-4: the box on anim step 1 of the attack, by direction (+$60: up, right, down, left).",
     "ScorpionAnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "ScorpionFrame1": "Every frame: far away, jades, drawing, hits.",
     "ScorpionFrame2": "Every frame: far away, jades, drawing, hits.",
