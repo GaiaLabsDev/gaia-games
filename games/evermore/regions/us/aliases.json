@@ -147,6 +147,11 @@
     "code_1080CE": "ObjectScriptStartRun",
     "code_1080D2": "ObjectScriptRun",
     "code_10817B": "ObjectScriptStart",
+    "code_10835A": "ObjOpWaitFrames",
+    "code_10836C": "ObjOpWait",
+    "code_10837C": "ObjOpWaitRandom",
+    "code_10877D": "ObjOpRestart",
+    "code_10878A": "ObjOpNop",
     "code_109815": "MapTileFlagsAt",
     "code_10D34C": "PaletteBlend",
     "loc_0CD0A6": "ScriptRunNextOp"

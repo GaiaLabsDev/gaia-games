@@ -3,6 +3,11 @@
     "1081550": "ObjectScriptStartRun",
     "1081554": "ObjectScriptRun",
     "1081723": "ObjectScriptStart",
+    "1082202": "ObjOpWaitFrames",
+    "1082220": "ObjOpWait",
+    "1082236": "ObjOpWaitRandom",
+    "1083261": "ObjOpRestart",
+    "1083274": "ObjOpNop",
     "1087509": "MapTileFlagsAt",
     "1102668": "PaletteBlend"
 }
