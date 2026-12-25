@@ -5,6 +5,18 @@
     "binary_0C8000": "SoundUploadLoader",
     "binary_0C8BD0": "boy_exp_table",
     "binary_0C8CFC": "dog_exp_table",
+    "binary_0C8E25": "boy_evade_curve",
+    "binary_0C8F03": "boy_hit_rate_curve",
+    "binary_0C8FE1": "dog_evade_curve",
+    "binary_0C90BF": "dog_hit_rate_curve",
+    "binary_0C919D": "boy_hp_curve",
+    "binary_0C927B": "boy_defense_curve",
+    "binary_0C9359": "boy_attack_curve",
+    "binary_0C9437": "boy_magic_defense_curve",
+    "binary_0C9515": "dog_hp_curve",
+    "binary_0C95F3": "dog_defense_curve",
+    "binary_0C96D1": "dog_attack_curve",
+    "binary_0C97AF": "dog_magic_defense_curve",
     "binary_0C98A1": "resource_mode_table",
     "binary_0CD483": "ScriptOpBranchIfMoneyAtLeastExpr",
     "binary_0CD491": "ScriptOpBranchIfMoneyAtLeast",
@@ -105,6 +117,8 @@
     "code_0CE8B1": "ScriptOpResetGame",
     "code_0CE8BC": "ScriptOpUnused",
     "code_0CEA43": "ScriptEvalExpr",
+    "code_0F8398": "BoyStatsUpdate",
+    "code_0F857D": "DogStatsUpdate",
     "loc_0CD0A6": "ScriptRunNextOp"
   }
 }

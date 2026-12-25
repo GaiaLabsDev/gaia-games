@@ -70,5 +70,10 @@
         "types": [
             "Address"
         ]
+    },
+    "StatValue": {
+        "types": [
+            "Word"
+        ]
     }
 }
