@@ -79,13 +79,17 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
+| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `compare`, `check`, one line each. Without a region: every region whose ROM is set |
+| `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
+| `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
-| `npm run names`, `merge`, `blocks` | Change names, notes and blocks from a JSON spec; same options |
+| `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
+| `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders |
 
-`names`, `merge`, `blocks` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+`names`, `merge`, `blocks`, `census` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
 
 ### See what a change does to the asm
 
@@ -120,7 +124,7 @@ local/terranigma/
 ```
 
 - Search tools that follow `.ignore` (ripgrep and most AI agents) still find it.
-- **Git does not back it up, and `git clean -fdx` deletes it.** To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`.
+- **Git does not back it up, and `git clean -fdx` deletes it**, unless the folder of a game is a Git repository of its own (`npm run local <game> -- --init`; `npm run new` does it): Git leaves those alone. That is history, not a backup on another disk. To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`; scripts that build their paths from `GAIA_LOCAL_DIR` (run them with `npm run local`) follow it.
 - When a finding is certain, move it into the map with `names`, `merge` or `blocks`, in your own words and with its source.
 
 ## Release a game

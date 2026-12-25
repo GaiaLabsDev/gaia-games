@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { initLocal } from './local.mjs';
 
 const PAGE = 0x8000;
 const FUNDING = ['https://github.com/sponsors/GaiaLabsDev', 'https://www.patreon.com/GaiaLabs', 'https://ko-fi.com/gaialabs'];
@@ -82,7 +83,8 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         const variable = `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase(), path = process.env[variable];
         if (id && region && !path) throw new Error(`set ${variable} in .env.local to the path of your ROM`);
         const { title, header, lost } = newGame(root, id, region, path ? readFileSync(path) : Buffer.alloc(0));
-        console.log(`Created games/${id}. Next:\n  npm test ${id} ${region}\n  Replace "${title}", the title in the ROM, with the proper one in game.json, package.json, README.md and NOTICE.md\n  Add the game to the table in README.md`);
+        const local = initLocal(root, id) ? `\nlocal/${id}/ is a Git repository of its own for your plans and scripts (no remote).` : '';
+        console.log(`Created games/${id}.${local} Next:\n  npm test ${id} ${region}\n  Replace "${title}", the title in the ROM, with the proper one in game.json, package.json, README.md and NOTICE.md\n  Add the game to the table in README.md`);
         if (lost) console.log(`\nNote: gaia-core cannot keep the 16 bytes before the header of this ROM yet (at ${header}): it writes zeros. The test will differ in them and in the checksum, so game.json marks the region as unfinished.`);
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }
 }

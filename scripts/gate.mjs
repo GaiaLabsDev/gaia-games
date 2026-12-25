@@ -1,0 +1,65 @@
+// The gate after a mapping step, in one command:
+//
+//   npm run gate <game> [<region>] [-- --no-compare]
+//
+// For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
+// build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
+// the repository: `npm run check`. Prints one line per step, the output of a step only when it fails, and the
+// compare report. Exits with 1 when a step fails. A region that game.json calls unfinished may fail its test.
+import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { localDir } from './local.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
+const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const [id, only] = args;
+const noCompare = process.argv.includes('--no-compare');
+
+const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
+function step(label, argv, { show = null, skip = null } = {}) {
+    const started = Date.now();
+    const run = spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+    const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
+    const ok = run.status === 0;
+    const why = !ok && skip ? skip(out) : null;
+    if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
+    console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s`);
+    if (!ok) console.log(out.split(/\r?\n/).filter(l => l.trim() && !/^Page [0-9A-F]+ matched|^\s+[0-9A-F]{6}: /.test(l)).slice(-25).map(l => `      ${l}`).join('\n'));
+    else if (show) { const report = show(out); if (report) console.log(report); }
+    return ok;
+}
+
+try {
+    const gameJson = join(root, 'games', id ?? '', 'game.json');
+    if (!id || !existsSync(gameJson)) throw new Error('usage: npm run gate <game> [<region>] [-- --no-compare]');
+    const manifest = JSON.parse(readFileSync(gameJson, 'utf-8'));
+    const variable = region => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
+    const regions = only ? [only] : Object.keys(manifest.regions).filter(r => process.env[variable(r)]);
+    if (only && !manifest.regions[only]) throw new Error(`${only} is not a region of ${id}`);
+    if (!regions.length) throw new Error(`no ROM of ${id} is set in .env.local`);
+    let ok = true;
+    for (const region of regions) {
+        const unfinished = manifest.regions[region].unfinished === true;
+        console.log(`\n${id} ${region}${unfinished ? ' (unfinished)' : ''}`);
+        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region]);
+        if (!tested && !unfinished) ok = false;
+        ok = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
+        // a region with no code yet has no address tags: nothing to check
+        ok = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null }) && ok;
+        ok = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`]) && ok;
+        if (noCompare) continue;
+        if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
+        ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
+            show: out => { const i = out.indexOf('against the accepted extract'); return i < 0 ? null : out.slice(out.lastIndexOf('\n', i) + 1).trimEnd().split(/\r?\n/).map(l => `      ${l}`).join('\n'); },
+        }) && ok;
+    }
+    console.log('');
+    ok = step('npm run check', ['scripts/check.mjs'], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
+    console.log(ok ? '\nGate: passed' : '\nGate: FAILED');
+    if (!ok) process.exitCode = 1;
+} catch (error) {
+    console.error(`Error: ${error.message}`);
+    process.exitCode = 1;
+}

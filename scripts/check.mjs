@@ -129,6 +129,17 @@ function gameProblems(game, read, paths) {
     return problems;
 }
 
+/** Not errors, but worth a look: a region that owns a file (`own`) it does not have reads none of it. */
+export function gameWarnings(game, read, paths) {
+    let manifest;
+    try { manifest = JSON.parse(read(`${game}/game.json`)); } catch { return []; }
+    const warnings = [];
+    for (const [region, r] of Object.entries(manifest.regions ?? {})) for (const file of r.own ?? []) {
+        if (!paths.has(`${game}/regions/${region}/${file}.json`)) warnings.push(`${game}/regions/${region}: owns ${file} but has no ${file}.json, so it has none (and does not take that of '${r.extends}')`);
+    }
+    return warnings;
+}
+
 /** What npm would publish. Its `files` list can bring in files that Git ignores. */
 function packedFiles(root, game) {
     const run = spawnSync('npm pack --dry-run --json --ignore-scripts', { cwd: join(root, game), encoding: 'utf-8', shell: true });
@@ -174,13 +185,15 @@ export function checkRepository(root, { staged = false } = {}) {
         if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
     }
     for (const game of games) problems.push(...gameProblems(game, text, paths));
-    return { problems, files: paths.size, games, tracked: tracked.size };
+    const warnings = games.flatMap(game => gameWarnings(game, text, paths));
+    return { problems, warnings, files: paths.size, games, tracked: tracked.size };
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const staged = process.argv.includes('--staged');
-    const { problems, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged });
+    const { problems, warnings, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged });
     for (const p of problems) console.error(`  X ${p}`);
+    for (const w of warnings) console.log(`  ! ${w}`);
     console.log(problems.length ? `Check: ${problems.length} problem(s)` : `Check: OK (${files} files, ${games.length} game(s)${staged ? ', staged content' : ''})`);
     if (problems.length) process.exitCode = 1;
 }
