@@ -29,7 +29,7 @@ Only zeros; the code never reads it. Room for additions. The ranges between bloc
 
 ## Data without a reader
 
-No instruction with this address was found, and no logged play read it.
+No instruction with this address was found, and no logged play read it. A Mesen2 read watch on 2026-12-25 (US, from power-on through the title, intro, first town, menus and 20,000 frames of random play; its control on `$CA`–`$CB` counted 49,152 reads) saw no read of `$C1:2000`, `$C1:4400` or `$CB:D800`. Later areas were not played.
 
 | Address | Bytes | What it looks like |
 |---|---|---|
