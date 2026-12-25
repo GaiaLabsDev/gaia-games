@@ -1621,13 +1621,13 @@
                 "ShopListBuild": { "start": 139421, "end": 140073, "type": "Code" },
                 "menu_022329": { "start": 140073, "end": 140089, "type": "menu_4" },
                 "menu_022329_handlers": { "start": 140089, "end": 140101, "type": "@Code" },
-                "code_022345": { "start": 140101, "end": 140446, "type": "Code" },
+                "ShopBuyTradeSellCantBuy": { "start": 140101, "end": 140446, "type": "Code" },
                 "code_table_02249E": { "start": 140446, "end": 140449, "type": "@Code" },
-                "code_0224A1": { "start": 140449, "end": 142499, "type": "Code" },
+                "ShopBuyTradeSellItemChosen": { "start": 140449, "end": 142499, "type": "Code" },
                 "code_table_022CA3": { "start": 142499, "end": 142502, "type": "@Code" },
-                "code_022CA6": { "start": 142502, "end": 143358, "type": "Code" },
+                "ShopBuyTradeSellCantBuy2": { "start": 142502, "end": 143358, "type": "Code" },
                 "code_table_022FFE": { "start": 143358, "end": 143361, "type": "@Code" },
-                "code_023001": { "start": 143361, "end": 144260, "type": "Code" }
+                "ShopBuyTradeSellItemInfo": { "start": 143361, "end": 144260, "type": "Code" }
             }
         },
         "shop_buy_sell": {
@@ -1639,9 +1639,9 @@
                 "menu_023537_handlers": { "start": 144708, "end": 144717, "type": "@Code" },
                 "ShopBuySellChoseSell": { "start": 144717, "end": 145338, "type": "Code" },
                 "code_table_0237BA": { "start": 145338, "end": 145341, "type": "@Code" },
-                "code_0237BD": { "start": 145341, "end": 146183, "type": "Code" },
+                "ShopBuySellPriceOffer": { "start": 145341, "end": 146183, "type": "Code" },
                 "code_table_023B07": { "start": 146183, "end": 146186, "type": "@Code" },
-                "code_023B0A": { "start": 146186, "end": 146609, "type": "Code" }
+                "ShopBuySellLowerOffer": { "start": 146186, "end": 146609, "type": "Code" }
             }
         },
         "shop_buy": {
@@ -1651,9 +1651,9 @@
                 "ShopListBuildMagic": { "start": 146609, "end": 147159, "type": "Code" },
                 "menu_023ED7": { "start": 147159, "end": 147169, "type": "menu_2" },
                 "menu_023ED7_handlers": { "start": 147169, "end": 147175, "type": "@Code" },
-                "code_023EE7": { "start": 147175, "end": 147639, "type": "Code" },
+                "ShopBuyCloseCancel": { "start": 147175, "end": 147639, "type": "Code" },
                 "code_table_0240B7": { "start": 147639, "end": 147642, "type": "@Code" },
-                "code_0240BA": { "start": 147642, "end": 148067, "type": "Code" }
+                "ShopBuyPriceOffer": { "start": 147642, "end": 148067, "type": "Code" }
             }
         },
         "shop_jades": {
@@ -1665,9 +1665,9 @@
                 "menu_02448D_handlers": { "start": 148634, "end": 148643, "type": "@Code" },
                 "ShopJadesChoseSell": { "start": 148643, "end": 149252, "type": "Code" },
                 "code_table_024704": { "start": 149252, "end": 149255, "type": "@Code" },
-                "code_024707": { "start": 149255, "end": 150072, "type": "Code" },
+                "ShopJadesPriceOffer": { "start": 149255, "end": 150072, "type": "Code" },
                 "code_table_024A38": { "start": 150072, "end": 150075, "type": "@Code" },
-                "code_024A3B": { "start": 150075, "end": 150606, "type": "Code" }
+                "ShopJadesStep6Next": { "start": 150075, "end": 150606, "type": "Code" }
             }
         },
         "text_events": {
