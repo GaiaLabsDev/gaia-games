@@ -1228,7 +1228,7 @@
         },
         "room_events": {
             "parts": {
-                "event_list_05136D": { "start": 332653, "end": 334508, "type": "event_list" },
+                "event_list_empty": { "start": 332653, "end": 334508, "type": "event_list" },
                 "tower_1_triggers": { "start": 334508, "end": 335488, "type": "trigger_list" },
                 "event_list_051E80": { "start": 335488, "end": 337504, "type": "event_list" },
                 "trigger_list_052660": { "start": 337504, "end": 338652, "type": "trigger_list" },

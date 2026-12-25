@@ -902,6 +902,7 @@
     "direction_rows_009991": "direction_turn_rows",
     "door_list_06652F": "door_list_empty",
     "drops_02E78D": "drop_records",
+    "event_list_05136D": "event_list_empty",
     "event_list_051710": "tower_3_b_events",
     "event_list_05245A": "ruins_3_c_events",
     "event_list_052FF2": "castle_3_c_events",
