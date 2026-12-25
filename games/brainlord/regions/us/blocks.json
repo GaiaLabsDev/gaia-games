@@ -447,7 +447,7 @@
             "parts": {
                 "SaveMenuStart": { "start": 1312430, "end": 1312789, "type": "Code" },
                 "windows_140815": { "start": 1312789, "end": 1312839, "type": "window" },
-                "code_table_140847": { "start": 1312839, "end": 1312851, "type": "@Code" },
+                "save_menu_handlers": { "start": 1312839, "end": 1312851, "type": "@Code" },
                 "code_table_140853": { "start": 1312851, "end": 1312854, "type": "@Code" },
                 "code_table_140856": { "start": 1312854, "end": 1312860, "type": "@Code" },
                 "menu_14085C": { "start": 1312860, "end": 1312870, "type": "menu_2" },
@@ -1002,14 +1002,14 @@
                 "box_032367": { "start": 205671, "end": 205679, "type": "box" },
                 "WallFollowStep": { "start": 205679, "end": 205961, "type": "Code" },
                 "words_032489": { "start": 205961, "end": 206001, "type": "Word" },
-                "code_table_0324B1": { "start": 206001, "end": 206017, "type": "code_slot" },
+                "wall_follow_routines": { "start": 206001, "end": 206017, "type": "code_slot" },
                 "ObjectMoveTest": { "start": 206017, "end": 208018, "type": "Code" },
                 "enemy_death_sounds_032C92": { "start": 208018, "end": 208035, "type": "Byte" },
                 "enemy_hit_sounds_032CA3": { "start": 208035, "end": 208053, "type": "Byte" },
                 "EnemyDeathSound": { "start": 208053, "end": 208307, "type": "Code" },
                 "words_032DB3": { "start": 208307, "end": 208819, "type": "Word" },
                 "SineTimes": { "start": 208819, "end": 209976, "type": "Code" },
-                "code_table_033438": { "start": 209976, "end": 210080, "type": "code_slot" },
+                "arena_move_routines": { "start": 209976, "end": 210080, "type": "code_slot" },
                 "ObjectField62Is257": { "start": 210080, "end": 210596, "type": "Code" }
             }
         },
