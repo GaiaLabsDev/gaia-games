@@ -1561,8 +1561,8 @@
             "parts": {
                 "BossPlatinumShrinePhase1Start": { "start": 1353778, "end": 1354276, "type": "Code" },
                 "frame_def_14AA24": { "start": 1354276, "end": 1355313, "type": "frame_def" },
-                "anim_def_14AE31": { "start": 1355313, "end": 1355346, "type": "anim_def" },
-                "anim_def_14AE52": { "start": 1355346, "end": 1355391, "type": "anim_def" },
+                "boss_platinum_shrine_chain_anim": { "start": 1355313, "end": 1355346, "type": "anim_def" },
+                "boss_platinum_shrine_chain_swing_anim": { "start": 1355346, "end": 1355391, "type": "anim_def" },
                 "BossPlatinumShrineSpawnUpper": { "start": 1355391, "end": 1356353, "type": "Code" },
                 "platinum_boss_tile_box": { "start": 1356353, "end": 1356369, "type": "tile_box" },
                 "box_14B251": { "start": 1356369, "end": 1356385, "type": "box" },

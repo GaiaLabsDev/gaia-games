@@ -895,6 +895,8 @@
     "anim_def_1478F0": "scorpion_attack_up_anim",
     "anim_def_147F43": "tornado_anim",
     "anim_def_149631": "boss_ice_castle_anim",
+    "anim_def_14AE31": "boss_platinum_shrine_chain_anim",
+    "anim_def_14AE52": "boss_platinum_shrine_chain_swing_anim",
     "anim_def_14D7F9": "dragon_rest_anim",
     "anim_def_14D7FE": "dragon_raise_head_anim",
     "anim_def_14D817": "dragon_lower_head_anim",

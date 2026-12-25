@@ -420,6 +420,8 @@
     "1354074": "BossPlatinumShrinePhase1Change",
     "1354176": "BossPlatinumShrineWalk",
     "1354231": "BossPlatinumShrineRandomTurn",
+    "1355313": "boss_platinum_shrine_chain_anim",
+    "1355346": "boss_platinum_shrine_chain_swing_anim",
     "1355391": "BossPlatinumShrineSpawnUpper",
     "1355427": "BossPlatinumShrineUpperGfxAlloc",
     "1355517": "BossPlatinumShrineUpperAnim1",
