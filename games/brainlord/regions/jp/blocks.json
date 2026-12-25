@@ -329,7 +329,7 @@
             "movable": true,
             "index": 1152,
             "parts": {
-                "MenuMainStep1": { "start": 3783, "end": 5402, "type": "Code" },
+                "MenuFieldWatch": { "start": 3783, "end": 5402, "type": "Code" },
                 "menu_00151A": { "start": 5402, "end": 5421, "type": "menu_5" },
                 "menu_00151A_handlers": { "start": 5421, "end": 5439, "type": "@Code" },
                 "MenuReturn": { "start": 5439, "end": 5837, "type": "Code" },

@@ -125,7 +125,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0368` | `bg2_scroll_x` | 2 | | `WriteScrollRegisters` |
 | `$036A` | `bg2_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036C` | `bg3_scroll_y` | 2 | | `WriteScrollRegisters` |
-| `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuMainStep1`, `code_001097` |
+| `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuFieldWatch`, `code_001097` |
 | `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemWarpGateShake` |
 | `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `Event13Step4` |
 | `$0374` | `gold` | 3 | at most 9,999,999 | `GoldAdd`, `GoldPay` |
@@ -133,7 +133,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `native_nmi_00F74A` |
 | `$0379` | `play_time_minutes` | 1 | | `native_nmi_00F74A` |
 | `$037A` | `play_time_hours` | 1 | goes back to 0 at 99 | `native_nmi_00F74A` |
-| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `code_00C15B`, `MenuMainStep1` |
+| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `code_00C15B`, `MenuFieldWatch` |
 | `$037C` | `save_slot` | 2 | file in use, 0 or 1 | `SaveLoad`, `SaveGame` |
 | `$037E` | `return_point` | 1 | number of the return point used after a defeat | `PlayerReturn` |
 | `$037F` | `return_fade_in_text` | 1 | copied to `after_fade_in` when the player is brought back to a return point | `PlayerReturn` |
@@ -168,11 +168,11 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03AA` | `map_entry_next_bank` | 1 | bank of `map_entry_next` | `SceneChangeFromRecord` |
 | `$03AB` | `return_point_here` | 1 | return point of this place; saving and staying at an inn use it | `SaveGame`, `TextFn08InnArcs` |
 | `$03AC` | `scene_reload` | 1 | not 0: load the room of `map_entry_next` | `GameSceneReload` |
-| `$03AE` | `text_box_low` | 1 | not 0: the dialogue box stands 32 lines lower | `TextFn44BoxPlaceLower`, `MenuMainStep1` |
+| `$03AE` | `text_box_low` | 1 | not 0: the dialogue box stands 32 lines lower | `TextFn44BoxPlaceLower`, `MenuFieldWatch` |
 | `$03AF` | `scroll_effect_on` | 1 | set by `Event36Object` and load event `$24`; no reader found | `Event36Object` |
 | `$03B0` | `room_no_cell_timers2` | 1 | room header +51 bit 0: `CellTimersStart2` is not run | `RoomLoad`, `SpellPhaserCellChange` |
 | `$03B2` | `room_no_cell_timers1` | 1 | room header +51 bit 2: `CellTimersStart1` is not run | `RoomLoad`, `SpellIceCellChange` |
-| `$03B3` | `room_no_warp_gate` | 1 | room header +20 bit 1: the Warp Gate cannot be used, and the main menu has 4 entries, not 5 | `ItemUse`, `MenuMainStep4` |
+| `$03B3` | `room_no_warp_gate` | 1 | room header +20 bit 1: the Warp Gate cannot be used, and the main menu has 4 entries, not 5 | `ItemUse`, `MenuMainOpen` |
 | `$03B4` | `room_no_magic` | 1 | room header +20 bit 0: no magic here | `PlayerMagicCharge` |
 | `$03B5` | `room_no_xray_glasses` | 1 | room header +20 bit 2: the X-Ray Glasses cannot be used | `ItemUse` |
 | `$03B6` | `room_push_cells` | 1 | room header +20 bit 3: pushing cells works as in `PlayerPushFromCell` | `PlayerCellUnderTest` |
