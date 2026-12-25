@@ -673,7 +673,7 @@
             "parts": {
                 "ItemWarpGate": { "start": 41761, "end": 42027, "type": "Code" },
                 "code_table_00A42B": { "start": 42027, "end": 42030, "type": "@Code" },
-                "code_00A42E": { "start": 42030, "end": 43478, "type": "Code" },
+                "ItemWarpGateChosen": { "start": 42030, "end": 43478, "type": "Code" },
                 "code_table_00A9D6": { "start": 43478, "end": 43481, "type": "@Code" },
                 "ItemDebugWarpGateList": { "start": 43481, "end": 43619, "type": "Code" },
                 "frame_def_00AA63": { "start": 43619, "end": 43800, "type": "frame_def" },
@@ -1883,7 +1883,7 @@
                 "TextFn31ArenaBetResult": { "start": 151778, "end": 153000, "type": "Code" },
                 "menu_0255A8": { "start": 153000, "end": 153013, "type": "menu_3" },
                 "menu_0255A8_handlers": { "start": 153013, "end": 153016, "type": "@Code" },
-                "code_0255B8": { "start": 153016, "end": 153313, "type": "Code" },
+                "ArenaBettingAskBet": { "start": 153016, "end": 153313, "type": "Code" },
                 "code_table_0256E1": { "start": 153313, "end": 153316, "type": "@Code" },
                 "ArenaStakeInput": { "start": 153316, "end": 155975, "type": "Code" }
             }
