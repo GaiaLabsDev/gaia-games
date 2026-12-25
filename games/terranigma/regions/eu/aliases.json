@@ -1,0 +1,26 @@
+{
+  "unreleased": {
+    "code_00F3F1": "ActorsSpawnMap",
+    "code_00F4EA": "ActorSpawnRecord",
+    "code_00FA4E": "ActorLoadGraphics",
+    "code_00FA65": "ActorUnpackFirst",
+    "code_00FB5A": "ActorUnpackSecond",
+    "code_00FCD2": "ActorUploadVram",
+    "code_0683BE": "LzUnpack",
+    "code_0684B9": "LzUnpackRamOrVram",
+    "code_0684E1": "LzUnpackVram",
+    "code_0686ED": "MapMetaRun",
+    "code_06876E": "MapMetaCmd80",
+    "code_068903": "MapMetaCmd40",
+    "code_068930": "MapMetaCmd20",
+    "code_068A7D": "MapMetaCmd10",
+    "code_068C17": "MapMetaCmd08",
+    "code_068E9B": "MapMetaCmd04",
+    "code_068F37": "MapMetaCmd02",
+    "code_068FAA": "MapMetaCmd01",
+    "code_069005": "MapMetaReadByte",
+    "code_069010": "MapMetaStart",
+    "code_06902C": "MapMetaGoto",
+    "code_0690E7": "MapMetaReadPointer"
+  }
+}

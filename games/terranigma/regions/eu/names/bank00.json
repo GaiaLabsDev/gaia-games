@@ -6,5 +6,11 @@
     "33687": "CopReturn4",
     "33696": "CopReturn5",
     "33705": "CopReturn8",
-    "33714": "CopHandlerTable"
+    "33714": "CopHandlerTable",
+    "62449": "ActorsSpawnMap",
+    "62698": "ActorSpawnRecord",
+    "64078": "ActorLoadGraphics",
+    "64101": "ActorUnpackFirst",
+    "64346": "ActorUnpackSecond",
+    "64722": "ActorUploadVram"
 }
