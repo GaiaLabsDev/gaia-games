@@ -84,7 +84,12 @@
         },
         "chunk_040000": {
             "parts": {
-                "binary_040000": { "start": 262144, "end": 285178, "type": "Binary" },
+                "binary_040000": { "start": 262144, "end": 276596, "type": "Binary" },
+                "weapon_table": { "start": 276596, "end": 276628, "type": "WeaponRef" },
+                "armor_table": { "start": 276628, "end": 276710, "type": "ArmorRef" },
+                "weapon_data": { "start": 276710, "end": 277250, "type": "Weapon" },
+                "armor_data": { "start": 277250, "end": 277650, "type": "Armor" },
+                "binary_043C92": { "start": 277650, "end": 285178, "type": "Binary" },
                 "weapon_descriptions": { "start": 285178, "end": 285202, "type": "&Text$C4" },
                 "binary_045A12": { "start": 285202, "end": 285596, "type": "Binary" },
                 "alchemy_level_progress": { "start": 285596, "end": 285605, "type": "AlchemyLevelValue" },

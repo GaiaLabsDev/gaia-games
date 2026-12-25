@@ -2,6 +2,10 @@
   "unreleased": {
     "binary_0152BE": "goat_taunt_lines",
     "binary_019903": "music_table",
+    "binary_043874": "weapon_table",
+    "binary_043894": "armor_table",
+    "binary_0438E6": "weapon_data",
+    "binary_043B02": "armor_data",
     "binary_045B9C": "alchemy_level_progress",
     "binary_045BA5": "alchemy_level_multiplier",
     "binary_045E6B": "formula_power",

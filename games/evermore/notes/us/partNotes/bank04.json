@@ -1,10 +1,14 @@
 {
     "alchemy_level_multiplier": "A multiplier for formula strength by formula level 0-9, used with formula_power (and by healing formulas). From the Casual Run notes; reader not traced.",
     "alchemy_level_progress": "Progress points a formula gains per cast, by its level 0-8 (10 at level 0 down to 1); at 100 points the level goes up, level 9 gains nothing. From the Casual Run notes; the reader in bank $D1 has not run in the emulator yet.",
+    "armor_data": "40 armour pieces of 10 bytes: +$00 defense, +$02 the same value again (meaning not known), +$04 name, +$06 $60AD in every record (not known), +$08 a number that goes up by 2, from $A0.",
+    "armor_table": "Pointers to armor_data by armour number × 2; entry 0 (none) is 0. 40 pieces: 12 body armours, 12 helmets, 12 arm pieces, then 4 dog collars.",
     "attack_and_ingredient_names": "45 names: formulas and enemy attacks first, then the 22 ingredients in reverse alphabetical order and the Atlas Amulet. Reader not traced yet.",
     "formula_descriptions": "One-line descriptions of the 35 alchemy formulas, in the order of formula_names.",
     "formula_names": "Names of the 35 alchemy formulas, in alphabetical order.",
     "formula_power": "A strength word for each of the 35 formulas, in the order of formula_names (index = formula number × 2). From the Casual Run notes; reader not traced.",
     "names_0460AE": "Names and descriptions in plain text: currencies, weapons, armour, formulas, ingredients, goods, charms, and texts of the debug and credits screens.",
-    "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names."
+    "weapon_data": "15 weapons of 36 bytes, in the order swords, axes, spears, then the three bazooka shells: +$00 attack power, +$02 name, +$04 and +$06 not known, +$08 eleven words of offsets in bank $C4 (not traced), +$1E a number that goes up by 2 per weapon, from $28; +$20, +$22 zero. The name pointers lead to the weapon names in bank $C4.",
+    "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names.",
+    "weapon_table": "Pointers to weapon_data by weapon number × 2; entry 0 (no weapon) is 0."
 }
