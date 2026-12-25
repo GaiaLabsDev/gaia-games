@@ -87,7 +87,7 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 
 - The table `new_game_map_entries` has one entry more in the US ROM; the title leads to another entry.
 - `$C5:484F` holds one more empty trigger list in the Japanese ROM.
-- `tiles_055CC9` has four tile numbers more in the Japanese ROM.
+- `cell_collapse_tiles` has four tile numbers more in the Japanese ROM.
 - `toronto_metatiles` is 32 bytes and `castle_6_map` 4 bytes smaller in the Japanese ROM. What the bytes change on the map was not looked at.
 
 ## How this was found

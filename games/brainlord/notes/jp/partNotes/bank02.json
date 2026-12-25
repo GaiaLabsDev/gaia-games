@@ -1,6 +1,6 @@
 {
     "ArenaMatchStartSub2": "Called only by ArenaMatchStart. JP draws with GoldDrawStatusVram where US has PlayerStartSubVram.",
-    "CellCollapse": "Changes a cell of type $4E under the player step by step. JP: the step lists start at tiles_055CD0, and the one of the Platinum Shrine boss room at +$1E (US +$16).",
+    "CellCollapse": "Changes a cell of type $4E under the player step by step. JP: the step lists start at cell_collapse_tiles, and the one of the Platinum Shrine boss room at +$1E (US +$16).",
     "GoldDrawStatusVram": "VBlank job (VBlankQueuePush) that writes 8 words from [arg_ptr2] to VRAM at $74, queued by GoldDrawStatus, GoldDrawWindow, and in JP also by ArenaMatchStartSub2 and PlayerStartSub (US has PlayerStartSubVram for those, with 9 words).",
     "IsArenaEntry": "Carry set when the map entry is $C6:403D or $C6:4054 (the arena).",
     "NameEntryGridInput": "Handler step; set by NameEntryTextStartStep. Unlike US, JP does not wait for $vblank_queue_wait to clear first.",

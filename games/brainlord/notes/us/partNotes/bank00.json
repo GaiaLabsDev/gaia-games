@@ -160,6 +160,7 @@
     "jump_shield_anims": "Shield animation by direction (0 up, 1 right, 2 down, 3 left) for the jump, read by PlayerShieldByDirection8 after the player's jump animation (jump_anims).",
     "JumpIndirect82": "JML [arg_ptr1]: object handler call.",
     "JumpIndirect85": "JML [arg_ptr2].",
+    "key_button_glyphs": "Character code of the button drawn for a key setting 0-3 (MenuMainKeysDraw, once for each action).",
     "kind7_accel": "Added to the player's speed (+$8C, +$8E) each frame by direction when a corner stands on a cell of kind 7; the speed then slows by 4 a frame and stays within $180. ±$14 straight, ±8 diagonal.",
     "kind7_accel_strong": "As kind7_accel when $08D6 is 4: ±$30 and ±$18, slowing by $12 a frame.",
     "knockback_speeds": "Four records of 8 bytes, one per direction (taken as the opposite of the player's direction): the X and Y speed of the player's knockback (PlayerKnockback, PlayerShieldKnockback, PlayerShieldTest), then two words these readers do not use.",
