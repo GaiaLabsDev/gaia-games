@@ -4,6 +4,7 @@
     "goods_descriptions": "Descriptions of 20 goods, the last six the placeholder 'Rare Item'. Reader not traced yet.",
     "goods_names": "Names of the 33 goods (trade goods, charms, key items), read by the inventory list at $8C:BDDB with the bank set to $C4.",
     "MapTileDraw": "Draws map tile A to VRAM at $2E through map_tile_table. The first byte of a tile picks its form: bit 7 set goes to $8C:C9C0; otherwise bit 6 and the low 6 bits choose between a DMA fill and copied data (not fully traced).",
+    "MusicLoad": "Sends music number A (1-70) to the sound CPU from music_table, unless it is the one already loaded ($0E4B); 0 does nothing.",
     "resource_mode_table": "Handlers of the resource modes 0-7. Modes 1 and 2 point at STP bytes, modes 5 and 6 are 0: none of them is used.",
     "ResourceCopy": "Mode 0: copies the size in $34 (rounded up to words) from after the header to [$3A].",
     "ResourceLoad": "Loads the resource at [$36] to [$3A]. Its first byte is the mode, an index into resource_mode_table; the word after it goes to $34 (the size for mode 0). Jumps to the mode's handler with Y = 3.",

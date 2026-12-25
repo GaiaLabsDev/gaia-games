@@ -65,5 +65,10 @@
         "types": [
             "Number24"
         ]
+    },
+    "SongRef": {
+        "types": [
+            "Address"
+        ]
     }
 }

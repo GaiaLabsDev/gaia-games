@@ -1,3 +1,5 @@
 {
-    "goat_taunt_lines": "16 strings in capitals, each line twice. No reader found yet."
+    "binary_0198FA": "Byte +6 is the number of music entries after entry 0 (70); MusicLoad and code_0C828F read it.",
+    "goat_taunt_lines": "16 strings in capitals, each line twice. No reader found yet.",
+    "music_table": "71 long pointers to sound data in banks $8A-$8B. Entry 0 is sent once with the driver (SoundUploadDriver); entries 1-70 are the music that MusicLoad sends by number. The data format is not known yet."
 }

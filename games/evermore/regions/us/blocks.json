@@ -55,7 +55,10 @@
         },
         "chunk_018000": {
             "parts": {
-                "binary_0198C4": { "start": 104644, "end": 131072, "type": "Binary" }
+                "binary_0198C4": { "start": 104644, "end": 104698, "type": "Binary" },
+                "binary_0198FA": { "start": 104698, "end": 104707, "type": "Binary" },
+                "music_table": { "start": 104707, "end": 104920, "type": "SongRef" },
+                "binary_0199D8": { "start": 104920, "end": 131072, "type": "Binary" }
             }
         },
         "chunk_020000": {
@@ -160,7 +163,66 @@
         },
         "chunk_0A8000": {
             "parts": {
-                "binary_0A8000": { "start": 688128, "end": 720896, "type": "Binary" }
+                "binary_0A8000": { "start": 688128, "end": 698302, "type": "Binary" },
+                "binary_0AA7BE": { "start": 698302, "end": 701153, "type": "Binary" },
+                "binary_0AB2E1": { "start": 701153, "end": 701393, "type": "Binary" },
+                "binary_0AB3D1": { "start": 701393, "end": 701654, "type": "Binary" },
+                "binary_0AB4D6": { "start": 701654, "end": 701950, "type": "Binary" },
+                "binary_0AB5FE": { "start": 701950, "end": 702274, "type": "Binary" },
+                "binary_0AB742": { "start": 702274, "end": 702528, "type": "Binary" },
+                "binary_0AB840": { "start": 702528, "end": 702880, "type": "Binary" },
+                "binary_0AB9A0": { "start": 702880, "end": 703358, "type": "Binary" },
+                "binary_0ABB7E": { "start": 703358, "end": 703836, "type": "Binary" },
+                "binary_0ABD5C": { "start": 703836, "end": 704342, "type": "Binary" },
+                "binary_0ABF56": { "start": 704342, "end": 704729, "type": "Binary" },
+                "binary_0AC0D9": { "start": 704729, "end": 705095, "type": "Binary" },
+                "binary_0AC247": { "start": 705095, "end": 705433, "type": "Binary" },
+                "binary_0AC399": { "start": 705433, "end": 705729, "type": "Binary" },
+                "binary_0AC4C1": { "start": 705729, "end": 705997, "type": "Binary" },
+                "binary_0AC5CD": { "start": 705997, "end": 706363, "type": "Binary" },
+                "binary_0AC73B": { "start": 706363, "end": 706701, "type": "Binary" },
+                "binary_0AC88D": { "start": 706701, "end": 707221, "type": "Binary" },
+                "binary_0ACA95": { "start": 707221, "end": 707510, "type": "Binary" },
+                "binary_0ACBB6": { "start": 707510, "end": 708030, "type": "Binary" },
+                "binary_0ACDBE": { "start": 708030, "end": 708312, "type": "Binary" },
+                "binary_0ACED8": { "start": 708312, "end": 708860, "type": "Binary" },
+                "binary_0AD0FC": { "start": 708860, "end": 709380, "type": "Binary" },
+                "binary_0AD304": { "start": 709380, "end": 709662, "type": "Binary" },
+                "binary_0AD41E": { "start": 709662, "end": 709776, "type": "Binary" },
+                "binary_0AD490": { "start": 709776, "end": 710240, "type": "Binary" },
+                "binary_0AD660": { "start": 710240, "end": 710480, "type": "Binary" },
+                "binary_0AD750": { "start": 710480, "end": 710636, "type": "Binary" },
+                "binary_0AD7EC": { "start": 710636, "end": 711051, "type": "Binary" },
+                "binary_0AD98B": { "start": 711051, "end": 711375, "type": "Binary" },
+                "binary_0ADACF": { "start": 711375, "end": 711706, "type": "Binary" },
+                "binary_0ADC1A": { "start": 711706, "end": 712247, "type": "Binary" },
+                "binary_0ADE37": { "start": 712247, "end": 712501, "type": "Binary" },
+                "binary_0ADF35": { "start": 712501, "end": 712615, "type": "Binary" },
+                "binary_0ADFA7": { "start": 712615, "end": 713135, "type": "Binary" },
+                "binary_0AE1AF": { "start": 713135, "end": 713417, "type": "Binary" },
+                "binary_0AE2C9": { "start": 713417, "end": 713727, "type": "Binary" },
+                "binary_0AE3FF": { "start": 713727, "end": 714037, "type": "Binary" },
+                "binary_0AE535": { "start": 714037, "end": 714445, "type": "Binary" },
+                "binary_0AE6CD": { "start": 714445, "end": 714629, "type": "Binary" },
+                "binary_0AE785": { "start": 714629, "end": 714806, "type": "Binary" },
+                "binary_0AE836": { "start": 714806, "end": 715158, "type": "Binary" },
+                "binary_0AE996": { "start": 715158, "end": 715461, "type": "Binary" },
+                "binary_0AEAC5": { "start": 715461, "end": 715785, "type": "Binary" },
+                "binary_0AEC09": { "start": 715785, "end": 716039, "type": "Binary" },
+                "binary_0AED07": { "start": 716039, "end": 716335, "type": "Binary" },
+                "binary_0AEE2F": { "start": 716335, "end": 716904, "type": "Binary" },
+                "binary_0AF068": { "start": 716904, "end": 717186, "type": "Binary" },
+                "binary_0AF182": { "start": 717186, "end": 717468, "type": "Binary" },
+                "binary_0AF29C": { "start": 717468, "end": 717792, "type": "Binary" },
+                "binary_0AF3E0": { "start": 717792, "end": 718053, "type": "Binary" },
+                "binary_0AF4E5": { "start": 718053, "end": 718335, "type": "Binary" },
+                "binary_0AF5FF": { "start": 718335, "end": 718799, "type": "Binary" },
+                "binary_0AF7CF": { "start": 718799, "end": 719179, "type": "Binary" },
+                "binary_0AF94B": { "start": 719179, "end": 719545, "type": "Binary" },
+                "binary_0AFAB9": { "start": 719545, "end": 719897, "type": "Binary" },
+                "binary_0AFC19": { "start": 719897, "end": 720165, "type": "Binary" },
+                "binary_0AFD25": { "start": 720165, "end": 720517, "type": "Binary" },
+                "binary_0AFE85": { "start": 720517, "end": 720896, "type": "Binary" }
             }
         },
         "chunk_0B0000": {
@@ -170,7 +232,19 @@
         },
         "chunk_0B8000": {
             "parts": {
-                "binary_0B8000": { "start": 753664, "end": 786432, "type": "Binary" }
+                "binary_0B8000": { "start": 753664, "end": 753798, "type": "Binary" },
+                "binary_0B8086": { "start": 753798, "end": 754220, "type": "Binary" },
+                "binary_0B822C": { "start": 754220, "end": 754670, "type": "Binary" },
+                "binary_0B83EE": { "start": 754670, "end": 754966, "type": "Binary" },
+                "binary_0B8516": { "start": 754966, "end": 755388, "type": "Binary" },
+                "binary_0B86BC": { "start": 755388, "end": 755838, "type": "Binary" },
+                "binary_0B887E": { "start": 755838, "end": 755945, "type": "Binary" },
+                "binary_0B88E9": { "start": 755945, "end": 756066, "type": "Binary" },
+                "binary_0B8962": { "start": 756066, "end": 756292, "type": "Binary" },
+                "binary_0B8A44": { "start": 756292, "end": 756588, "type": "Binary" },
+                "binary_0B8B6C": { "start": 756588, "end": 757066, "type": "Binary" },
+                "binary_0B8D4A": { "start": 757066, "end": 757390, "type": "Binary" },
+                "binary_0B8E8E": { "start": 757390, "end": 786432, "type": "Binary" }
             }
         },
         "chunk_0C0000": {
