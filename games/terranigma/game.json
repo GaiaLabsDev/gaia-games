@@ -4,6 +4,7 @@
   "title": "Terranigma",
   "version": "0.2.0",
   "minCore": "1.0.16",
+  "code": "types/index.mjs",
   "regions": {
     "eu": {
       "title": "Terranigma (Europe)",

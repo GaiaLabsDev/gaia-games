@@ -1,6 +1,7 @@
 {
   "compression": null,
   "uncompress": true,
+  "keepPacked": true,
   "memoryMode": "Hi",
   "cpuMode": "Fast",
   "chipset": 2,

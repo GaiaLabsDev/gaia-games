@@ -1,0 +1,317 @@
+{
+  "Text": {
+    "delimiter": "`",
+    "layers": [
+      {
+        "base": 32,
+        "map": [
+          " ",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "ü",
+          "ä",
+          "Ä",
+          "ö",
+          "Ö"
+        ]
+      },
+      {
+        "base": 65,
+        "map": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z",
+          "Ü"
+        ]
+      },
+      {
+        "base": 95,
+        "map": [
+          "ß",
+          "?",
+          "(",
+          ")",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "!",
+          ",",
+          ":",
+          "→",
+          "←",
+          "↑",
+          "↓",
+          "“",
+          "”",
+          "'"
+        ]
+      },
+      {
+        "base": 121,
+        "map": [
+          "%",
+          "Ô",
+          "+",
+          "-",
+          "/",
+          "&",
+          "."
+        ]
+      }
+    ],
+    "commands": {
+      "CmdC0": {
+        "id": 192,
+        "types": []
+      },
+      "CmdC1": {
+        "id": 193,
+        "types": []
+      },
+      "CmdC2": {
+        "id": 194,
+        "types": [
+          "Word",
+          "Word"
+        ]
+      },
+      "CmdC3": {
+        "id": 195,
+        "types": [
+          "Word"
+        ]
+      },
+      "CmdC4": {
+        "id": 196,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdC5": {
+        "id": 197,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdC6": {
+        "id": 198,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdC7": {
+        "id": 199,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdC8": {
+        "id": 200,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdC9": {
+        "id": 201,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdCA": {
+        "id": 202,
+        "types": [
+          "Byte",
+          "Word"
+        ]
+      },
+      "Goto": {
+        "id": 203,
+        "types": [
+          "Word"
+        ],
+        "halt": true
+      },
+      "Call": {
+        "id": 204,
+        "types": [
+          "Word",
+          "Byte"
+        ]
+      },
+      "CmdCD": {
+        "id": 205,
+        "types": [
+          "Word"
+        ]
+      },
+      "Switch": {
+        "id": 206,
+        "types": [
+          "Word",
+          "Word"
+        ]
+      },
+      "N": {
+        "id": 207,
+        "types": [],
+        "newline": true
+      },
+      "CmdD0": {
+        "id": 208,
+        "types": []
+      },
+      "CmdD1": {
+        "id": 209,
+        "types": []
+      },
+      "Name": {
+        "id": 210,
+        "types": [
+          "Byte"
+        ]
+      },
+      "EndWait": {
+        "id": 211,
+        "types": [],
+        "halt": true
+      },
+      "End": {
+        "id": 212,
+        "types": [],
+        "halt": true
+      },
+      "CmdD5": {
+        "id": 213,
+        "types": []
+      },
+      "Wait": {
+        "id": 214,
+        "types": []
+      },
+      "EndNow": {
+        "id": 215,
+        "types": [],
+        "halt": true
+      },
+      "CmdD8": {
+        "id": 216,
+        "types": [
+          "Word"
+        ]
+      },
+      "CmdD9": {
+        "id": 217,
+        "types": [
+          "Byte"
+        ]
+      },
+      "CmdDA": {
+        "id": 218,
+        "types": []
+      },
+      "CmdDB": {
+        "id": 219,
+        "types": []
+      },
+      "CmdDC": {
+        "id": 220,
+        "types": []
+      },
+      "CmdDD": {
+        "id": 221,
+        "types": [
+          "Word",
+          "Word"
+        ]
+      },
+      "CmdDE": {
+        "id": 222,
+        "types": [
+          "Word"
+        ]
+      },
+      "CmdDF": {
+        "id": 223,
+        "types": []
+      },
+      "CmdE3": {
+        "id": 227,
+        "types": [
+          "Word"
+        ]
+      },
+      "DictE4": {
+        "id": 228,
+        "types": [
+          "Byte"
+        ]
+      },
+      "DictE5": {
+        "id": 229,
+        "types": [
+          "Byte"
+        ]
+      },
+      "DictE6": {
+        "id": 230,
+        "types": [
+          "Byte"
+        ]
+      }
+    }
+  }
+}

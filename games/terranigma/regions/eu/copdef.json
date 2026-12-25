@@ -230,7 +230,7 @@
   "Cop1B": {
     "id": 27,
     "parts": [
-      "Word"
+      "&Text"
     ]
   },
   "Cop1C": {
@@ -243,7 +243,7 @@
   "Cop1D": {
     "id": 29,
     "parts": [
-      "Word"
+      "&Text"
     ]
   },
   "Cop1E": {

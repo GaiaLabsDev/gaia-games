@@ -23,7 +23,8 @@
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
     "merge": "node node_modules/@gaialabs/analysis/dist/cli.mjs merge",
     "blocks": "node node_modules/@gaialabs/analysis/dist/cli.mjs blocks",
-    "census": "node node_modules/@gaialabs/analysis/dist/cli.mjs census"
+    "census": "node node_modules/@gaialabs/analysis/dist/cli.mjs census",
+    "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json"
   },
   "devDependencies": {
     "@gaialabs/core": "1.0.17",
