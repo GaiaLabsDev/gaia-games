@@ -369,7 +369,7 @@
     "SaveDataNameAccepted": "Erases the cursor, runs the text and closes the window, then SaveDataStartFade.",
     "SaveDataNameConfirm": "Draws the entry name (Remeer when +$74 is $F7) and asks \"Is the name … OK?\" (text_name_ok), then SaveDataNameAccepted.",
     "SaveDataNameEntryInput": "Input of the name: letters, delete, end; cancel asks to confirm the name (SaveDataNameConfirm).",
-    "SaveDataNameEntryOpen": "Opens the name entry of a new game (menu_02515B, window_defs+6E), then SaveDataNameEntryInput.",
+    "SaveDataNameEntryOpen": "Opens the name entry of a new game (name_entry_menu, window_defs+6E), then SaveDataNameEntryInput.",
     "SaveDataNothing": "RTL, the target of two branches.",
     "SaveDataReloadDelay": "After +$44 frames sets scene_reload to $FF and frees the menu slot.",
     "SaveDataReloadDelaySet": "+$44 = $10, then SaveDataReloadDelay.",

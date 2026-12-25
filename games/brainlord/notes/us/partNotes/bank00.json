@@ -252,7 +252,7 @@
     "MenuMainKeysDraw": "Draws the button set for each action (key_attack, key_jump and on).",
     "MenuMainMagicOpen": "Opens the window at window_defs+64 with the title word_magic, lists the entries from $0910 and uploads it.",
     "MenuMainNothing": "RTL, the target of several branches.",
-    "MenuMainOpen": "Opens the main menu (menu_001647) and goes on with MenuMainInput.",
+    "MenuMainOpen": "Opens the main menu (field_menu) and goes on with MenuMainInput.",
     "MenuMessageSpeed": "Config line for the message speed: opens the list of speeds.",
     "MenuMessageSpeedCloseBack": "Closes the window and goes on with MenuBack.",
     "MenuMessageSpeedSet": "Stores the chosen message speed.",

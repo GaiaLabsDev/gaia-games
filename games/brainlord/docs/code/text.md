@@ -86,7 +86,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 
 `MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `window_defs` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
 
-One menu (`menu_01DDB8`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
+One menu (`debug_main_menu`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
 
 Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). For others, such as "Option", "To whom" and "Is this OK?", the scripts find no pointer. The letters of the status display and the menus are the small font in `uigfx_080000` (`$C8:0000`).
 
