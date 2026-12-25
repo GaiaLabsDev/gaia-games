@@ -1325,7 +1325,7 @@
                 "code_07A87A": { "start": 501882, "end": 501901, "type": "Code" },
                 "binary_07A88D": { "start": 501901, "end": 501916, "type": "Code" },
                 "code_07A89C": { "start": 501916, "end": 501978, "type": "Code" },
-                "binary_07A8DA": { "start": 501978, "end": 502038, "type": "Binary" },
+                "binary_07A8DA": { "start": 501978, "end": 502038, "type": "hdma_line" },
                 "code_07A916": { "start": 502038, "end": 502050, "type": "Code" },
                 "binary_07A922": { "start": 502050, "end": 502060, "type": "Binary" },
                 "code_07A92C": { "start": 502060, "end": 502728, "type": "Code" },
