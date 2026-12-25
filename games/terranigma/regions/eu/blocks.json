@@ -146,7 +146,7 @@
                 "binary_00A10D": { "start": 41229, "end": 41331, "type": "Code" },
                 "binary_00A173": { "start": 41331, "end": 41346, "type": "Code" },
                 "code_00A182": { "start": 41346, "end": 41551, "type": "Code" },
-                "binary_00A24F": { "start": 41551, "end": 41611, "type": "Binary" },
+                "binary_00A24F": { "start": 41551, "end": 41611, "type": "Address" },
                 "code_00A28B": { "start": 41611, "end": 41689, "type": "Code" },
                 "binary_00A2D9": { "start": 41689, "end": 41699, "type": "Binary" },
                 "code_00A2E3": { "start": 41699, "end": 41730, "type": "Code" },
