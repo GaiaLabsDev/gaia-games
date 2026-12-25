@@ -1,9 +1,6 @@
 {
     "system": {
         "": {
-            "bmp_029009": {"start":167945,"end":177779,"type":"Bitmap","compressed":true},
-            "bmp_02B673": {"start":177779,"end":194163,"type":"Bitmap"},
-            "music_02F673": {"start":194163,"end":196584,"type":"Music"},
             "graphics_04B000": {"start":307200,"end":315392,"type":"Bitmap"},
             "graphics_04D000": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
             "graphics_054000": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
@@ -405,7 +402,8 @@
         "": {
             "palette_04FFE0": {"start":327648,"end":327680,"type":"Palette"},
             "tileset_0E9DDC": {"start":957916,"end":959169,"type":"Tileset","compressed":true},
-            "graphics_0AC156": {"start":704854,"end":710342,"type":"Bitmap","compressed":true}
+            "graphics_0AC156": {"start":704854,"end":710342,"type":"Bitmap","compressed":true},
+            "graphics_02B673": {"start":177779,"end":185971,"type":"Bitmap"}
         },
         "unnamed_0f": {
             "graphics_072350": {"start":467792,"end":475027,"type":"Bitmap","compressed":true},
@@ -416,7 +414,9 @@
             "tilemap_0EF84A": {"start":981066,"end":981823,"type":"Tilemap","compressed":true},
             "tileset_0E4119": {"start":934169,"end":935639,"type":"Tileset","compressed":true},
             "palette_0F3FAE": {"start":999342,"end":999566,"type":"Palette"},
-            "tileset_0EBA97": {"start":965271,"end":966466,"type":"Tileset","compressed":true}
+            "tileset_0EBA97": {"start":965271,"end":966466,"type":"Tileset","compressed":true},
+            "graphics_029009": {"start":167945,"end":177779,"type":"Bitmap","compressed":true},
+            "music_02F673": {"start":194163,"end":196584,"type":"Music"}
         },
         "unnamed_11": {
             "music_0CA01D": {"start":827421,"end":830010,"type":"Music"},
@@ -591,7 +591,8 @@
             "tilemap_09C63E": {"start":640574,"end":646413,"type":"Tilemap","compressed":true},
             "tilemap_0F34C9": {"start":996553,"end":996888,"type":"Tilemap","compressed":true},
             "palette_0F3C2E": {"start":998446,"end":998670,"type":"Palette"},
-            "tileset_0E2FD4": {"start":929748,"end":931224,"type":"Tileset","compressed":true}
+            "tileset_0E2FD4": {"start":929748,"end":931224,"type":"Tileset","compressed":true},
+            "graphics_02D673": {"start":185971,"end":194163,"type":"Bitmap"}
         },
         "chiefs_room": {
             "tilemap_0F6CC3": {"start":1010883,"end":1011021,"type":"Tilemap","compressed":true}
