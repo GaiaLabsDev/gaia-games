@@ -1567,7 +1567,7 @@
                 "words_14B285": { "start": 1356421, "end": 1356433, "type": "Word" },
                 "code_14B291": { "start": 1356433, "end": 1356704, "type": "Code" },
                 "pointer_table_14B3A0": { "start": 1356704, "end": 1356716, "type": "@box" },
-                "code_14B3AC": { "start": 1356716, "end": 1357374, "type": "Code" },
+                "BossPlatinumShrineTimer": { "start": 1356716, "end": 1357374, "type": "Code" },
                 "frame_def_14B63E": { "start": 1357374, "end": 1357437, "type": "frame_def" },
                 "anim_def_14B67D": { "start": 1357437, "end": 1357454, "type": "anim_def" },
                 "anim_def_14B68E": { "start": 1357454, "end": 1357467, "type": "anim_def" },

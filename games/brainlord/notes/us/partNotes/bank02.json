@@ -281,6 +281,7 @@
     "NumberToText": "Digits $74-$79 as a text at $7E:4340.",
     "NumberToTextPadded": "Digits $74-$79 (five) as a text at $7E:4340, blank digits kept, so the number stands right-aligned (NumberToText leaves them out).",
     "NumberToTextPadded6": "The same with the six digits $78-$7D (after NumberDigits8).",
+    "ObjectInLine": "Carry set when the object at Y is in line with X: within $10 pixels on one axis. A is then the direction from X to it: 0 up, 1 right, 2 down, 3 left. Used by event 10 and the laser turret.",
     "ObjectInWayAhead": "Carry set when the object at Y is within $12 pixels (each axis) of the point 8 pixels ahead of X in its direction +$62 (words_0216D5). An object with the handler Event1BDeleteIfFlag counts within $20 pixels of the point 4 pixels ahead (words_0216E5). Used by the walking persons.",
     "ObjectIsNear": "Object Y within 18 pixels of object X (32 for one type); carry set = yes.",
     "ObjectSetFromRecord": "Object Y from the event/trigger record at [$88]: tile position -> +$21/+$24, argument bytes 3 and 4 -> +$5C/+$5D.",

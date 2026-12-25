@@ -9,6 +9,7 @@
     "code_01E193": "DebugMenuFlagDraw",
     "code_01E716": "DebugJadeLevelSet",
     "code_021602": "ObjectInWayAhead",
+    "code_021A6C": "ObjectInLine",
     "code_021B79": "NumberToTextPadded",
     "code_021BA8": "NumberToTextPadded6",
     "code_024E44": "NameLetterChoose",
@@ -22,6 +23,14 @@
     "code_039DD6": "PigDrummer2Chase",
     "code_0484A2": "SoundDataNextBank",
     "code_08D35F": "SpellIceCellChange",
-    "code_08D5F4": "SpellPhaserCellChange"
+    "code_08D5F4": "SpellPhaserCellChange",
+    "code_14379E": "Sound2BAtTime",
+    "code_14849A": "LaserTurretBeam",
+    "code_148F3D": "BossAbellRuinsTileCycle",
+    "code_148F71": "BossAbellRuinsFrame",
+    "code_14939E": "BossAbellRuinsPartCheck",
+    "code_14B34D": "BossPlatinumShrineBodyBox",
+    "code_14B3AC": "BossPlatinumShrineTimer",
+    "code_14BF13": "BossPlatinumShrineMove"
   }
 }
