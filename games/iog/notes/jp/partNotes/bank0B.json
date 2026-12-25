@@ -1,0 +1,14 @@
+{
+    "DiaryCopySourceLoop": "JP: prints with COP PrintDialogString ($BF; US uses $6B), runs consolestring_01E780, calls a local routine after it, and B goes to a local cancel label.",
+    "DiaryCopyTab": "JP: with all three slots used it runs consolestring_01E780 and goes back to DiaryTabSelectLoop; it does not touch menuModeFlag or clear VRAM. Prints with COP PrintDialogString ($BF).",
+    "DiaryEraseSelectLoop": "JP: prints with COP PrintDialogString ($BF; US uses $6B), runs consolestring_01E780 and calls a local routine after it.",
+    "DiaryEraseSlotConfirm": "JP: does not set remapB = $4000 / remapY = 0 before DialogueOptions; its targets are the table that follows (code_list_0BE485). Prints with COP PrintDialogString ($BF).",
+    "DiaryRenderSlotStats": "JP: prints with COP PrintDialogString ($BF; US $6B). The pointer list dialogstring_list_0BE5C4 follows the routine.",
+    "DiarySndBtnOptionToggle": "JP: after a toggle it does not set $0380 in joypadHeld; prints with COP PrintDialogString ($BF).",
+    "DiarySndBtnSaveConfirm": "JP: prints with COP PrintDialogString ($BF), runs consolestring_01E780 and a local call after it.",
+    "DiarySndBtnSlotConfirm": "JP: prints with COP PrintDialogString ($BF), runs consolestring_01E780 and a local call after it.",
+    "DiarySndBtnTab": "JP: prints with COP PrintDialogString ($BF), runs consolestring_01E780 and a local call after it.",
+    "DiaryStartJourney": "JP: prints with COP PrintDialogString ($BF), runs consolestring_01E780 and a local call; the Up / Down / A / B poll follows here (SetEntryHereAndYield and four BranchIfPressed).",
+    "DiaryStartLoadConfirm": "JP: prints with COP PrintDialogString ($BF), runs consolestring_01E780 and a local call after it.",
+    "ReadSramSettings": "JP: takes the saved sound and button values as they are; US replaces a value of 2 or more with 0."
+}
