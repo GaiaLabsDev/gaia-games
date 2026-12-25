@@ -33,7 +33,7 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 | +3 | description pointer | description pointer | description pointer |
 | +6 | price, Word | price, Word | price, Word |
 | +8 | Byte, 0 in every record | weapons: attack; armor and helmets: defense; shields: hits taken | power, becomes the attack (+`$48`) of the spell object (`MagicAttackSet`) |
-| +9 | Byte, 1 in every record but the empty first one; no reader found | Byte, not known (`$1F`) | Byte, 0 in every record |
+| +9 | Byte, 1 in every record but the empty first one; no reader found | equipment `$1F`, keys 0, in every record; no reader found | Byte, 0 in every record |
 | +10 | optional pointer | | MP cost, copied to player +`$47` |
 | +11 | | | cell properties that stop the spell, copied to +`$71` |
 
