@@ -1,0 +1,7 @@
+{
+    "attack_and_ingredient_names": "45 names: formulas and enemy attacks first, then the 22 ingredients in reverse alphabetical order and the Atlas Amulet. Reader not traced yet.",
+    "formula_descriptions": "One-line descriptions of the 35 alchemy formulas, in the order of formula_names.",
+    "formula_names": "Names of the 35 alchemy formulas, in alphabetical order.",
+    "names_0460AE": "Names and descriptions in plain text: currencies, weapons, armour, formulas, ingredients, goods, charms, and texts of the debug and credits screens.",
+    "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names."
+}
