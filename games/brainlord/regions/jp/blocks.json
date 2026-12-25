@@ -732,7 +732,7 @@
                 "AttackBoomerangObject": { "start": 133002, "end": 133678, "type": "Code" },
                 "words_020A2E": { "start": 133678, "end": 133694, "type": "Word" },
                 "words_020A3E": { "start": 133694, "end": 133714, "type": "Word" },
-                "box_020A52": { "start": 133714, "end": 133722, "type": "box" },
+                "arrow_boomerang_box": { "start": 133714, "end": 133722, "type": "box" },
                 "Event18ObjectChildObject": { "start": 133722, "end": 133780, "type": "Code" }
             }
         },
@@ -764,7 +764,7 @@
                 "JadeAnger2": { "start": 201372, "end": 201481, "type": "Code" },
                 "pointer_table_031309": { "start": 201481, "end": 201577, "type": "@anim_def" },
                 "JadeAngerWaitStep": { "start": 201577, "end": 202253, "type": "Code" },
-                "box_03160D": { "start": 202253, "end": 202261, "type": "box" },
+                "jade_anger_attack_box": { "start": 202253, "end": 202261, "type": "box" },
                 "box_031615": { "start": 202261, "end": 202269, "type": "box" },
                 "box_03161D": { "start": 202269, "end": 202277, "type": "box" },
                 "box_031625": { "start": 202277, "end": 202285, "type": "box" },
@@ -1566,8 +1566,8 @@
                 "boss_platinum_shrine_chain_swing_anim": { "start": 1355277, "end": 1355322, "type": "anim_def" },
                 "BossPlatinumShrineSpawnUpper": { "start": 1355322, "end": 1356284, "type": "Code" },
                 "platinum_boss_tile_box": { "start": 1356284, "end": 1356300, "type": "tile_box" },
-                "box_14B20C": { "start": 1356300, "end": 1356316, "type": "box" },
-                "box_14B21C": { "start": 1356316, "end": 1356324, "type": "box" },
+                "boss_platinum_shrine_phase1_body_box": { "start": 1356300, "end": 1356316, "type": "box" },
+                "boss_platinum_shrine_phase3_body_box": { "start": 1356316, "end": 1356324, "type": "box" },
                 "box_14B224": { "start": 1356324, "end": 1356332, "type": "box" },
                 "boss_platinum_shrine_front_box": { "start": 1356332, "end": 1356340, "type": "box" },
                 "platinum_owner_explosions": { "start": 1356340, "end": 1356352, "type": "boss_explosions" },
@@ -1598,9 +1598,9 @@
                 "boss_platinum_shrine_phase2_box": { "start": 1361294, "end": 1361302, "type": "box" },
                 "box_14C596": { "start": 1361302, "end": 1361310, "type": "box" },
                 "box_14C59E": { "start": 1361310, "end": 1361318, "type": "box" },
-                "box_14C5A6": { "start": 1361318, "end": 1361326, "type": "box" },
+                "boss_platinum_shrine_left_box": { "start": 1361318, "end": 1361326, "type": "box" },
                 "box_14C5AE": { "start": 1361326, "end": 1361334, "type": "box" },
-                "box_14C5B6": { "start": 1361334, "end": 1361342, "type": "box" },
+                "boss_platinum_shrine_right_box": { "start": 1361334, "end": 1361342, "type": "box" },
                 "tile_box_14C5BE": { "start": 1361342, "end": 1361358, "type": "tile_box" },
                 "platinum_phase2_explosions": { "start": 1361358, "end": 1361370, "type": "boss_explosions" },
                 "platinum_boss_end_explosions": { "start": 1361370, "end": 1361382, "type": "boss_explosions" },
@@ -2499,7 +2499,7 @@
                 "anim_def_034094": { "start": 213140, "end": 213145, "type": "anim_def" },
                 "SpawnEye": { "start": 213145, "end": 214171, "type": "Code" },
                 "tile_box_03449B": { "start": 214171, "end": 214187, "type": "tile_box" },
-                "box_0344AB": { "start": 214187, "end": 214203, "type": "box" },
+                "eye_body_boxes": { "start": 214187, "end": 214203, "type": "box" },
                 "box_0344BB": { "start": 214203, "end": 214211, "type": "box" },
                 "box_0344C3": { "start": 214211, "end": 214219, "type": "box" },
                 "eye_hop_speeds": { "start": 214219, "end": 214251, "type": "Word" }
@@ -2579,11 +2579,11 @@
                 "anim_def_035C53": { "start": 220243, "end": 220279, "type": "anim_def" },
                 "SpawnDragQueen": { "start": 220279, "end": 221483, "type": "Code" },
                 "box_03612B": { "start": 221483, "end": 221491, "type": "box" },
-                "box_036133": { "start": 221491, "end": 221499, "type": "box" },
-                "box_03613B": { "start": 221499, "end": 221507, "type": "box" },
+                "drag_queen_twin_near_box": { "start": 221491, "end": 221499, "type": "box" },
+                "drag_queen_twin_far_box": { "start": 221499, "end": 221507, "type": "box" },
                 "tile_box_036143": { "start": 221507, "end": 221523, "type": "tile_box" },
                 "box_036153": { "start": 221523, "end": 221531, "type": "box" },
-                "box_03615B": { "start": 221531, "end": 221539, "type": "box" },
+                "drag_queen_twin_body_box": { "start": 221531, "end": 221539, "type": "box" },
                 "anim_table_036163": { "start": 221539, "end": 221543, "type": "&anim_def$C3" },
                 "anim_table_036167": { "start": 221543, "end": 221547, "type": "&anim_def$C3" },
                 "frame_def_03616B": { "start": 221547, "end": 221568, "type": "frame_def" }
@@ -2606,7 +2606,7 @@
                 "box_038889": { "start": 231561, "end": 231569, "type": "box" },
                 "box_038891": { "start": 231569, "end": 231577, "type": "box" },
                 "tetsujin_shot_start_offsets": { "start": 231577, "end": 231593, "type": "Word" },
-                "box_0388A9": { "start": 231593, "end": 231625, "type": "box" },
+                "tetsujin_shot_boxes": { "start": 231593, "end": 231625, "type": "box" },
                 "tetsujin_shot_speeds": { "start": 231625, "end": 231641, "type": "Word" }
             }
         },
@@ -2669,7 +2669,7 @@
                 "laser_turret_shot_anims": { "start": 1345203, "end": 1345215, "type": "@anim_def" },
                 "words_1486BF": { "start": 1345215, "end": 1345231, "type": "Word" },
                 "laser_turret_move_script": { "start": 1345231, "end": 1345247, "type": "Word" },
-                "box_1486DF": { "start": 1345247, "end": 1345279, "type": "box" },
+                "laser_turret_shot_boxes": { "start": 1345247, "end": 1345279, "type": "box" },
                 "laser_turret_shot_speeds": { "start": 1345279, "end": 1345295, "type": "Word" }
             }
         },
