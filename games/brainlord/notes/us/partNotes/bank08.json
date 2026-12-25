@@ -10,6 +10,8 @@
     "CellTimersStart2": "The second kind of it.",
     "CellTimersStart2Object": "Object spawned by CellTimersStart2.",
     "DoorCellDraw": "Draws cell arg_ptr1 at the BG1 map place of $76.",
+    "icon_palettes_082000": "The same layout, read by the status display (with offset $CE) when the low 7 bits of the shown number are 0.",
+    "icon_palettes_082100": "Palette number of each 8x8 tile of the icons, one byte a tile, 16 tiles a row: icon n (from 1) starts at ((n-1)&$78)*4 + ((n-1)&7)*2: eight icons share 32 bytes, their top tiles in the first 16 and their bottom tiles in the next 16. Read by the item window and the status display.",
     "MapCellAt": "Cell type at pixel position $74, $76.",
     "MapColumnDrawStep": "Object handler: draws two cells of a new column a frame, 24 cells in all, then deletes itself.",
     "MapDrawBlock": "Draws a 2 x 2 block of layer 1 through the word queue.",

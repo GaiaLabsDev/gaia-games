@@ -1446,16 +1446,16 @@
         "icon_palettes": {
             "movable": true,
             "parts": {
-                "icon_palettes_082000": { "start": 532480, "end": 532736, "type": "Binary" },
-                "icon_palettes_082100": { "start": 532736, "end": 532992, "type": "Binary" },
-                "icon_palettes_082200": { "start": 532992, "end": 533152, "type": "Binary" },
-                "icon_palettes_0822A0": { "start": 533152, "end": 533248, "type": "Binary" },
-                "icon_palettes_082300": { "start": 533248, "end": 533344, "type": "Binary" },
-                "icon_palettes_082360": { "start": 533344, "end": 533408, "type": "Binary" },
-                "icon_palettes_0823A0": { "start": 533408, "end": 533472, "type": "Binary" },
-                "icon_palettes_0823E0": { "start": 533472, "end": 533504, "type": "Binary" },
-                "icon_palettes_082400": { "start": 533504, "end": 533760, "type": "Binary" },
-                "icon_palettes_082500": { "start": 533760, "end": 534016, "type": "Binary" }
+                "icon_palettes_082000": { "start": 532480, "end": 532736, "type": "Byte" },
+                "icon_palettes_082100": { "start": 532736, "end": 532992, "type": "Byte" },
+                "icon_palettes_082200": { "start": 532992, "end": 533152, "type": "Byte" },
+                "icon_palettes_0822A0": { "start": 533152, "end": 533248, "type": "Byte" },
+                "icon_palettes_082300": { "start": 533248, "end": 533344, "type": "Byte" },
+                "icon_palettes_082360": { "start": 533344, "end": 533408, "type": "Byte" },
+                "icon_palettes_0823A0": { "start": 533408, "end": 533472, "type": "Byte" },
+                "icon_palettes_0823E0": { "start": 533472, "end": 533504, "type": "Byte" },
+                "icon_palettes_082400": { "start": 533504, "end": 533760, "type": "Byte" },
+                "icon_palettes_082500": { "start": 533760, "end": 534016, "type": "Byte" }
             }
         },
         "move_speeds": {
