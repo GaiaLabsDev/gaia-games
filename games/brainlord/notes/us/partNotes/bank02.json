@@ -42,7 +42,7 @@
     "AttackBoomerangObject": "Object started by AttackBoomerang (in [$D_arg_ptr1]).",
     "AttackBoomerangOut": "The thrown boomerang: once, a direction pressed sideways bends the throw (+$63, words_020A3E); runs the out move script with the attack box; at its end starts the curve (AttackBoomerangCurve), on a wall it turns back (AttackBoomerangBounceBack).",
     "AttackBoomerangReturn": "Flies back, turning towards the player each step (move script 6); caught within 8 pixels of the player.",
-    "AttackBowArrowFly": "The arrow: moves by its direction (words_02067B) with the attack box; ends off screen, when bit 7 of its palette id is set, or over a cell whose properties have bit $10 without $40 (PlayerShotSlotEmpty).",
+    "AttackBowArrowFly": "The arrow: moves by its direction (arrow_speeds) with the attack box; ends off screen, when bit 7 of its palette id is set, or over a cell whose properties have bit $10 without $40 (PlayerShotSlotEmpty).",
     "AttackBowObject": "Object started by AttackBow (in [$D_arg_ptr1]).",
     "AttackFireSwordSub2": "Called only by AttackFireSword.",
     "BagFullFlagSet": "Flag 67 = no free place in the item list.",
