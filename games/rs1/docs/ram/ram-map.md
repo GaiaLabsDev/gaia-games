@@ -281,3 +281,62 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18F6` | `$F6` | `fieldCommandRun` | Not 0 while a field command runs (FieldEventRun loops) |
 | `$18F7` | `$F7` | `fieldCommandDelay` | Frames before pendingFieldCommand |
 | `$18FE` | `$FE` | `mapExitCommand` | Field command of the map's exit (FieldButtonX) |
+
+## Display engine RAM at $7F:8020 (2026-12-25)
+
+Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`palette819A`, `unknown81A4`) have no known role yet.
+
+| Address | Name | Use |
+|---|---|---|
+| `$7F:8020` | `displayFlags` | 1 while a DisplayStart runs; bit 1 (set by the start scripts and display scripts) lets the IRQ write the BG scroll registers |
+| `$7F:8022` | `randomIndexA` | Index into random_table (RandomBelow) |
+| `$7F:8023` | `randomIndexB` | Index into random_table+$100 (RandomBelow) |
+| `$7F:8024` | `irqFrameCount` | Counted up by the IRQ frame handler, counted down by WaitIrqFrame |
+| `$7F:8026` | `irqEnableCount` | Calls of IrqEnable not yet matched by IrqDisable; the IRQ goes off at 0 |
+| `$7F:8028` | `displayUpdateLock` | Not 0 while OAM, the transfer queue or objects change; the IRQ then skips its uploads |
+| `$7F:802A` | `nmitimenShadow` | Copy of NMITIMEN |
+| `$7F:802C` | `actorSlotSelected` | Selected actor slot + 1, 0 for none |
+| `$7F:8030` | `formationChoice` | Formation chosen by FormationSelect |
+| `$7F:8080` | `heapMap` | Block map of the heap (HeapInit, HeapAllocBlocks) |
+| `$7F:8182` | `displayOpSpriteWindow` | Sprite window opened by DisplayObjectOp_OpenSpriteWindow |
+| `$7F:8184` | `inidispShadow` | INIDISP value; `$8185` (`inidispWritten`) holds the last one written |
+| `$7F:8186` | `coldataShadow` | COLDATA value; `$8187` (`coldataWritten`) holds the last one written |
+| `$7F:8188` | `bg1Scroll` | BG1 scroll record (+$04 X, +$06 Y) |
+| `$7F:8198` | `tilePatternBuffer` | $800 bytes, uploaded to VRAM $4000 |
+| `$7F:819A` | `palette819A` | Palette address (Palette819A_*) |
+| `$7F:819C` | `palette819C` | Palette address (Palette819C_*) |
+| `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
+| `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
+| `$7F:81A4` | `unknown81A4` | 1 when SetTileRowFlag gets 5, 6 or $0D |
+| `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
+| `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
+| `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |
+| `$7F:81CA` | `transferQueue` | $80 bytes, committed copies of the entries |
+| `$7F:81CC` | `transferQueueCount` | Entries waiting (CommitTransferEntry waits at 8) |
+| `$7F:81CE` | `transferReleased` | Entries already released (ReleaseTransferEntries) |
+| `$7F:81D0` | `transferFlushCount` | Entries sent by the last flush |
+| `$7F:81D2` | `actorSlots` | 6 pointers to display objects, +$0C count, +$0D direction |
+| `$7F:81E2` | `actorIdleCount` | Counter of ActorSlotsIdleStep |
+| `$7F:81E4` | `formationGrid` | 16 cells of $18 bytes (FormationGridAlloc) |
+| `$7F:81E6` | `startScript3Ran` | RunStartScript3 runs start_scripts_3 only while it is 0; RunStartScript2 clears it |
+| `$7F:81E8` | `spriteWindowRecords` | $20 bytes |
+| `$7F:81EA` | `spriteWindowNodes` | $180 bytes, $30 nodes of 8; `$81EC` (`spriteWindowNodeFree`) heads the free list |
+| `$7F:81EE` | `spriteRecords` | $800 bytes; `$81F2` (`spriteRecordsDirty`) is set when one changes |
+| `$7F:81F0` | `oamShadow` | $220 bytes, uploaded to OAM |
+| `$7F:81F4` | `paletteShadow` | $400 bytes, palettes of 32 bytes (PaletteAlloc) |
+| `$7F:81F6` | `displayObjectTable` | $1E0 bytes (InitDisplayObjectPool) |
+| `$7F:81F8` | `mapBuffer` | $800 bytes, the map layer tiles |
+| `$7F:81FA` | `windowViewSlots` | $50 bytes, 5 view slots of $10 (ViewSlotFind) |
+| `$7F:81FC` | `bg2Scroll` | BG2 scroll record (+$04 X, +$06 Y) |
+| `$7F:820C` | `mapLayerPalette` | Palette of the map layer; `$820E` (`mapLayerPaletteNumber`) its CGRAM number |
+| `$7F:820F` | `unknown820F` | Cleared by MapLayerInit |
+| `$7F:8210` | `bg2HofsShadow` | BG2HOFS; `$8212` (`bg2VofsShadow`) BG2VOFS |
+| `$7F:8214` | `mapPriorityLimit` | Map buffer address below which tiles get the priority bit |
+| `$7F:8216` | `objectSlots` | $800 bytes (ObjectSlotAllocCore) |
+| `$7F:8218` | `spriteChainNodes` | $280 bytes, $4F nodes of 8; `$821A` (`spriteChainFree`) heads the free list |
+| `$7F:821C` | `spriteDescriptorSlots` | 8 slots of 8 bytes, up to $825B |
+| `$7F:825C` | `objectPalette` | Sprite palette; `$825E` (`objectPaletteAlt`) the one a frame picks with bit 7 |
+| `$7F:8260` | `spriteCanvasCache` | $100 bytes |
+| `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
+
+`bg1Scroll`, `bg2Scroll`, `actorSlots` and `spriteDescriptorSlots` are loaded as constants (`LDX #$8188`), which the extraction still prints as numbers.

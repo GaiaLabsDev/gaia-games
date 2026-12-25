@@ -1,5 +1,5 @@
 {
-    "actor_slots": "The actor slots (6 slots at $7F:81D2, rows 0-2): select, frame step, grid cells and positions, creation, rows and row scripts.",
+    "actor_slots": "The actor slots (6 slots at actorSlots, rows 0-2): select, frame step, grid cells and positions, creation, rows and row scripts.",
     "battle_status_display": "Battle status display, entered at $03:B800: status icons, number and label popups and the popup palettes.",
     "display_object_actors": "Display script ops for actors: draw, hide, palettes, animation and the buffer commits.",
     "display_object_far_jumps": "Entry points of bank $02 at $02:8000-$805F, four bytes each: display engine start and stop, the IRQ wrapper, formation steps, the script queue and the actor slots.",
