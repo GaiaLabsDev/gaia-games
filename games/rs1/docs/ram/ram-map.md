@@ -339,4 +339,4 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8260` | `spriteCanvasCache` | $100 bytes |
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
-`bg1Scroll`, `bg2Scroll`, `actorSlots` and `spriteDescriptorSlots` are loaded as constants (`LDX #$8188`), which the extraction still prints as numbers.
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteDescriptorSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).

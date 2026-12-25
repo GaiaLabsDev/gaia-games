@@ -111,7 +111,7 @@
     "title_gap_bcb7": "$03:BCB7: no reader found.",
     "TitleCheckSaves": "Shows BG1 only and resets the scroll. If any of the three save slots in SRAM carries the $CDCD mark (at $70:09FE, $70:13FE, $70:1DFE), draws the two menu lines with the second highlighted; otherwise sets the last used slot ($70:1E00) to 0.",
     "TitleChoiceSet81": "Sets $59 to $81 and goes on with the title save check.",
-    "TitleFarJump_WindowHdma": "Bank $03 code span, $8000-$BC77. 88 indexed routines in 15 body runs cover 6,956 of 15,479 bytes (44.9%). No CDL coverage, so every boundary is static.\nrs1-baserom region `bank03_code` (code, partial): 0x18000..0x1BC77.",
+    "TitleFarJump_WindowHdma": "Bank $03 code span, $8000-$BC77. 88 indexed routines in 15 body runs cover 6,956 of 15,479 bytes (44.9%). No CDL coverage, so every boundary is static.",
     "TitleGradientStep": "Moves $16D8 up from 0 to $1F and down from $9F to $80 in turns and fills the HDMA table at $7F:0208 with a ramp from it (TitleGradientFill); TitleGradientHdmaInit writes the table header at $7F:0200.",
     "TitleLogoFadeStep": "Counts $53 down; every 16 frames writes title_palette_dd00 to CGRAM from color $40, masked so each component brightens one step. At the end shows BG1 and BG3 and sets the scroll phase $59 to $40.",
     "TitleMapUpload5100": "Writes $180 tilemap words from title_map_d400 to VRAM $5100, with palette bits cleared and priority set (AND #$C3FF, ORA #$2000). The title screen and the ending screen use it.",
