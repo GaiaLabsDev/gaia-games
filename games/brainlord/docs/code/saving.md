@@ -21,6 +21,7 @@ Two files, each stored twice, 2,048 bytes per copy:
 | +`$06` | 2 | `us` when the file is in use, 0 when it is empty |
 | +`$08` | 2 | checksum: the sum of all words from here to the end is 0 |
 | +`$0A` | 3 | play time: ticks, minutes, hours |
+| +`$0E` | 1 | `debug_unlocked`: `$56` lets the debug menu open ([menus.md](menus.md#the-field-menu)) |
 | +`$0F` | 1 | return point |
 | +`$10` | 4 | state of the random numbers |
 | +`$14` | 10 | name |

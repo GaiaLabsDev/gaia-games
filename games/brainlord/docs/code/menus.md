@@ -36,7 +36,7 @@ In the listing these fields have the names of the first menu slot, `$0480` (`$D_
 
 Using an item goes through `item_use_table`, one routine per item id.
 
-The debug menu is described in [text.md](text.md#menus). How to open it is not known.
+The debug menu is described in [text.md](text.md#menus). It is the sixth handler of the main menu (`DebugMenu`), which has only five lines. `MenuMainInput` reads the buttons through `MenuListInputDebug`, and `MenuItemsDebugCheck` jumps to that handler when `debug_unlocked` (`$01B8`) is `$56`, the menu is the first one and Select is held. The routine that would set `$56`, `DebugFrameInput` (Select pressed with Start and Select held), is never called. The only other way the byte changes is loading a save file, which takes it from file offset +`$0E` ([saving.md](saving.md#files)). So in the released game the debug menu opens only from a save file with `$56` there (read from the code, not tried in the emulator).
 
 ## See also
 
