@@ -2679,7 +2679,7 @@
                 "bytes_148F1B": { "start": 1347355, "end": 1347357, "type": "Byte" },
                 "BossAbellRuinsSetPlayer0E": { "start": 1347357, "end": 1348026, "type": "Code" },
                 "words_1491BA": { "start": 1348026, "end": 1348040, "type": "Word" },
-                "BossAbellRuinsSpawnStep5": { "start": 1348040, "end": 1348878, "type": "Code" },
+                "BossAbellRuinsPartSpawn": { "start": 1348040, "end": 1348878, "type": "Code" },
                 "words_14950E": { "start": 1348878, "end": 1348890, "type": "Word" },
                 "BossAbellRuinsEnemyInBox": { "start": 1348890, "end": 1348951, "type": "Code" },
                 "abell_boss_tile_lists": { "start": 1348951, "end": 1348957, "type": "&tile_frames$D4" },
