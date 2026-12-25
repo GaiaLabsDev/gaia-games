@@ -40,5 +40,60 @@
             "Word",
             "Word"
         ]
+    },
+    "unk6": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "unk7": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "unk16": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "unk17": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "unk12": {
+        "delimiter": 65535,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "&Binary"
+        ]
     }
 }
