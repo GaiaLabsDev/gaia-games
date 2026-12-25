@@ -1,0 +1,14 @@
+{
+    "BossAbellRuinsMove": "Moves in the move direction with collision, and every 16 frames turns toward the player. JP does not clear bits 1 and 2 of the status first, as US does.",
+    "BossAbellRuinsMoveBump": "Moves in direction +$60 (8-way speed) one axis at a time; when BossAbellRuinsBoxTest or a wall stops it, puts the position back, clears +$64 and plays sound $1C. JP does not clear bits 1 and 2 of the status first, as US does.",
+    "BossAbellRuinsMoveUnused": "Not called. Sets the screen place, turns towards the object $10 before this one and moves. US clears bits 1 and 2 of the status first; JP does not.",
+    "BossAbellRuinsStep3": "Handler step; set by BossAbellRuinsStep2. JP moves with the speed table $1825 (US $1974), starts the tile list tile_frames_148AE5 (US tile_frames_148AF4) and does not clear bits 1 and 2 of the status.",
+    "BossAbellRuinsStep6": "Handler step; set by code_149250. The same as US with the JP addresses of its box and animations, and without the clearing of bits 1 and 2 of the status before DirectionTo16.",
+    "BossPlatinumShrineFlee": "While +$66 counts down: moves away from the player with the speed table $1825. US clears bits 1 and 2 of the status first and uses the speed table $1834.",
+    "BossPlatinumShrineMove": "Moves in the 4-way direction +$68 with the speed table $1825 (standing still at HP 0); clears +$6A when it runs into something. US clears bits 1 and 2 of the status before each move and uses the speed table $1834.",
+    "BossPlatinumShrineRandomTurn2": "Picks a new direction (+$60) and a random run length (+$63), with the speed table $1925 (US $1934). JP does not clear bits 1 and 2 of the status, as US does.",
+    "BossPlatinumShrineWalk": "Walks in its direction until stopped or the run ends, then turns (BossPlatinumShrineRandomTurn). JP does not clear bits 1 and 2 of the status before the walk, as US does.",
+    "BossPlatinumShrineWalkPause": "Waits while +$64 counts; when the player stands in box_14C596 waits $40 frames. Otherwise walks in direction +$60 until +$62 of distance is used or it runs into something, then turns at random. JP does not clear bits 1 and 2 of the status before the walk, as US does.",
+    "SaveDataStep1": "Handler step; set by TitleSeqMenuObject. Opens the letter grid (name_entry.menu_0250CF in JP) and sets SaveDataStep4. US also sets $vblank_queue_wait to 1 after drawing the cursor; JP does not.",
+    "SaveDataStep4": "Handler step; set by SaveDataStep1. Unlike US, JP does not wait for $vblank_queue_wait to clear first."
+}
