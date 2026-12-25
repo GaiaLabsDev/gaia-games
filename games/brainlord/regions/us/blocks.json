@@ -171,7 +171,7 @@
                 "MenuDrawItems": { "start": 173125, "end": 175647, "type": "Code" },
                 "words_02AE1F": { "start": 175647, "end": 175655, "type": "Word" },
                 "code_table_02AE27": { "start": 175655, "end": 175663, "type": "&Code" },
-                "words_02AE2F": { "start": 175663, "end": 175711, "type": "Word" },
+                "item_grid_cell_places": { "start": 175663, "end": 175711, "type": "Address" },
                 "ArenaStakeDrawSub": { "start": 175711, "end": 177381, "type": "Code" },
                 "dialogue_box_tiles_02B4E5": { "start": 177381, "end": 177941, "type": "Word" }
             }
