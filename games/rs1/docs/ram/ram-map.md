@@ -352,5 +352,6 @@ Records in the display engine heap have no fixed address: the code reaches them 
 | `displayRecord` | `displayObjectArrayPtr` | $40, 64 nodes at displayObjectPool | inUse +$00, flags +$01, counter +$02, busy +$03, posX +$04, posY +$06, width +$08, height +$09, script +$0A, scriptBank +$0C, object +$10, objectSlot +$12, firstChild +$14, prev +$16, next +$18, field1A +$1A (role open), stackOffset +$1D, stack +$1E |
 | `spriteRecord` | `spriteRecords` | $10, in a $800-byte pool | flags +$00 (bits 6-7 flip, bit 1 size), posY +$01, posX +$02 (word, bit 8 in +$03), tile +$04, tileHigh +$05 (bit 0), palette +$06, oamIndex +$07, order +$08, priority +$09, inUse +$0A (UpdateOamShadow, RebuildOamShadow) |
 | `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); field10, field12, field14, field15, field18 mean different things per kind |
+| `objectSlot` | `objectSlots` | a sprite object (displayRecord.objectSlot) | inUse +$00, attr +$01 (flip bits 6-7), posX +$04, posY +$06, canvas +$10, chain +$12, pieceCount +$14, palette +$15, field16 +$16 (role open), originX +$1E, originY +$1F |
 
 Where the code reloads a pointer from its stack frame, overrides.json says what X or Y holds (`recordX`, `recordY`).

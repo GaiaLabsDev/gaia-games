@@ -3603,6 +3603,9 @@
     "66869": {
         "recordX": "displayRecord"
     },
+    "66876": {
+        "recordY": "objectSlot"
+    },
     "66882": {
         "recordX": "displayRecord"
     },
@@ -3918,6 +3921,9 @@
     "69602": {
         "recordY": "displayRecord"
     },
+    "69609": {
+        "recordX": "objectSlot"
+    },
     "69631": {
         "recordX": "displayRecord"
     },
@@ -3981,6 +3987,9 @@
     "70355": {
         "recordY": "displayRecord"
     },
+    "70358": {
+        "recordX": "objectSlot"
+    },
     "70364": {
         "recordX": "displayRecord"
     },
@@ -4009,6 +4018,9 @@
     "70457": {
         "recordY": "displayRecord"
     },
+    "70460": {
+        "recordX": "objectSlot"
+    },
     "70466": {
         "recordX": "displayRecord"
     },
@@ -4033,6 +4045,15 @@
     },
     "70574": {
         "recordX": "displayObject"
+    },
+    "70588": {
+        "recordX": "objectSlot"
+    },
+    "70602": {
+        "recordX": "objectSlot"
+    },
+    "70619": {
+        "recordX": "objectSlot"
     },
     "70625": {
         "recordX": "displayRecord"
@@ -4399,6 +4420,9 @@
     },
     "72014": {
         "recordY": "displayRecord"
+    },
+    "72017": {
+        "recordX": "objectSlot"
     },
     "72033": {
         "M": 0,
@@ -5026,6 +5050,9 @@
     "75223": {
         "recordY": "displayRecord"
     },
+    "75226": {
+        "recordX": "objectSlot"
+    },
     "75241": {
         "M": 0,
         "X": 0
@@ -5038,6 +5065,9 @@
     },
     "75265": {
         "recordY": "displayRecord"
+    },
+    "75268": {
+        "recordX": "objectSlot"
     },
     "75292": {
         "M": 0,
@@ -5058,6 +5088,9 @@
     "75433": {
         "recordY": "displayRecord"
     },
+    "75436": {
+        "recordX": "objectSlot"
+    },
     "75451": {
         "M": 0,
         "X": 0
@@ -5065,12 +5098,18 @@
     "75473": {
         "recordY": "displayRecord"
     },
+    "75476": {
+        "recordX": "objectSlot"
+    },
     "75491": {
         "M": 0,
         "X": 0
     },
     "75510": {
         "recordY": "displayRecord"
+    },
+    "75513": {
+        "recordX": "objectSlot"
     },
     "75528": {
         "M": 0,
@@ -5085,6 +5124,9 @@
     "75580": {
         "recordY": "displayRecord"
     },
+    "75583": {
+        "recordX": "objectSlot"
+    },
     "75599": {
         "M": 0,
         "X": 0
@@ -5097,6 +5139,9 @@
     },
     "75651": {
         "recordY": "displayRecord"
+    },
+    "75654": {
+        "recordX": "objectSlot"
     },
     "75670": {
         "M": 0,
@@ -5111,6 +5156,9 @@
     "75722": {
         "recordY": "displayRecord"
     },
+    "75725": {
+        "recordX": "objectSlot"
+    },
     "75741": {
         "M": 0,
         "X": 0
@@ -5123,6 +5171,9 @@
     },
     "75793": {
         "recordY": "displayRecord"
+    },
+    "75796": {
+        "recordX": "objectSlot"
     },
     "75812": {
         "M": 0,
@@ -5140,6 +5191,9 @@
     "75872": {
         "recordY": "displayRecord"
     },
+    "75875": {
+        "recordX": "objectSlot"
+    },
     "75891": {
         "M": 0,
         "X": 0
@@ -5155,6 +5209,9 @@
     },
     "75951": {
         "recordY": "displayRecord"
+    },
+    "75954": {
+        "recordX": "objectSlot"
     },
     "75970": {
         "M": 0,
@@ -5172,6 +5229,9 @@
     "76033": {
         "recordY": "displayRecord"
     },
+    "76036": {
+        "recordX": "objectSlot"
+    },
     "76052": {
         "M": 0,
         "X": 0
@@ -5187,6 +5247,9 @@
     },
     "76115": {
         "recordY": "displayRecord"
+    },
+    "76118": {
+        "recordX": "objectSlot"
     },
     "76134": {
         "M": 0,
@@ -6391,8 +6454,7 @@
         "X": 0
     },
     "92531": {
-        "M": 0,
-        "X": 0
+        "recordX": "objectSlot"
     },
     "92559": {
         "M": 0,
@@ -6435,23 +6497,37 @@
         "X": 0
     },
     "93465": {
-        "M": 0,
-        "X": 0
+        "recordX": "objectSlot"
+    },
+    "93497": {
+        "recordY": "objectSlot"
+    },
+    "93540": {
+        "recordX": "objectSlot"
+    },
+    "93553": {
+        "recordX": "objectSlot"
+    },
+    "93566": {
+        "recordX": "objectSlot"
+    },
+    "93608": {
+        "recordX": "objectSlot"
     },
     "93621": {
-        "M": 0,
-        "X": 0
+        "recordX": "objectSlot"
+    },
+    "93666": {
+        "recordX": "objectSlot"
     },
     "93763": {
-        "B": 127
+        "recordX": "objectSlot"
     },
     "93901": {
-        "M": 0,
-        "X": 0
+        "recordX": "objectSlot"
     },
     "94129": {
-        "M": 0,
-        "X": 0
+        "recordX": "objectSlot"
     },
     "94167": {
         "M": 0,

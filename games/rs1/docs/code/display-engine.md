@@ -78,7 +78,7 @@ DisplayEngineInitPools sets up, all from the heap: the transfer queue (8 entries
 ## Open
 
 - Which scenes of the game use the engine, and what the formation grid and actor slots show (probably the enemies and the party in battle).
-- The fields of the object slots and the per-kind fields of display objects are not named yet; display records, display objects (kind), sprite records, formation cells and window objects are (records.json, [ram-map.md](../ram/ram-map.md), "Records in RAM").
+- The per-kind fields of display objects are not named yet; display records, display objects (kind), object slots, sprite records, formation cells and window objects are (records.json, [ram-map.md](../ram/ram-map.md), "Records in RAM").
 
 ## See also
 
