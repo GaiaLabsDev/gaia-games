@@ -8,7 +8,7 @@
     "ResourceMode7": "Mode 7: not traced yet.",
     "ResourceModeNone": "Mode 4: returns at once.",
     "ResourceUnpackRing": "Mode 3: unpacks with a 4 KB ring buffer at $7F:A000-$AFFF (format not yet traced).",
-    "script_opcode_table": "Handler addresses for script opcodes $00-$C2, bank $8C. Opcodes without a handler point at ScriptOpUnused or one of the STP bytes before it, which stop the CPU.",
+    "script_opcode_table": "Handlers of the script opcodes $00-$C2, by opcode. Names of opcodes that did not run in the warp sweep follow the instruction list of SoEScriptDumper (black-sliver), checked against the handler where marked in the plan; several opcodes share one handler ($10/$14, $11/$15, $18/$1C, $19/$1D, $30-$32, $38/$3A, $39/$3B, $48-$4B).",
     "ScriptEvalExpr": "Evaluates the expression that follows in the script (constants, flag tests, reads of gameFlags and scriptTempVars, script arguments) and returns its value in A.",
     "ScriptOpBranch": "Opcode $04: jumps by the signed 16-bit offset that follows.",
     "ScriptOpBranchBack": "Opcode $05: jumps back by the 8-bit offset that follows.",
