@@ -81,7 +81,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$018E` | `room_spawn_list` | 3 | pointer to the spawn list | `RoomLoad`, `Event38SpawnListIfFlag` |
 | `$0191` | `room_door_list` | 3 | pointer to the door list | `DoorCheck` |
 | `$0194` | `player_no_damage` | 2 | while set, `HitPlayer` does nothing; cleared when the button lock ends | `HitPlayer`, `JoypadUpdate` |
-| `$0196` | `equipment_changed` | 1 | not 0: the weapon graphics and the values of the equipment are loaded again | `MenuItemEquip`, `code_01D322` |
+| `$0196` | `equipment_changed` | 1 | not 0: the weapon graphics and the values of the equipment are loaded again | `MenuItemEquip`, `PlayerAnimDraw` |
 | `$0197` | `m7a_shadow` | 2 | mode 7 matrix; `$0199` B, `$019B` C, `$019D` D | `WriteScrollRegisters` |
 | `$0199` | `m7b_shadow` | 2 | | `WriteScrollRegisters` |
 | `$019B` | `m7c_shadow` | 2 | | `WriteScrollRegisters` |

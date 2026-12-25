@@ -385,9 +385,9 @@
             "movable": true,
             "index": 1152,
             "parts": {
-                "code_01E2ED": { "start": 123629, "end": 123790, "type": "Code" },
+                "DebugFrameInput": { "start": 123629, "end": 123790, "type": "Code" },
                 "bytes_01E38E": { "start": 123790, "end": 123794, "type": "Byte" },
-                "code_01E392": { "start": 123794, "end": 123845, "type": "Code" },
+                "DebugTimeMeter": { "start": 123794, "end": 123845, "type": "Code" },
                 "bytes_01E3C5": { "start": 123845, "end": 123853, "type": "Byte" },
                 "DebugMenu": { "start": 123853, "end": 124005, "type": "Code" },
                 "menu_01E465": { "start": 124005, "end": 124042, "type": "menu_11" },

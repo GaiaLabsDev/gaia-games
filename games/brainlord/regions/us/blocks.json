@@ -384,9 +384,9 @@
             "movable": true,
             "index": 1152,
             "parts": {
-                "code_01DC40": { "start": 121920, "end": 122081, "type": "Code" },
+                "DebugFrameInput": { "start": 121920, "end": 122081, "type": "Code" },
                 "bytes_01DCE1": { "start": 122081, "end": 122085, "type": "Byte" },
-                "code_01DCE5": { "start": 122085, "end": 122136, "type": "Code" },
+                "DebugTimeMeter": { "start": 122085, "end": 122136, "type": "Code" },
                 "bytes_01DD18": { "start": 122136, "end": 122144, "type": "Byte" },
                 "DebugMenu": { "start": 122144, "end": 122296, "type": "Code" },
                 "menu_01DDB8": { "start": 122296, "end": 122333, "type": "menu_11" },
