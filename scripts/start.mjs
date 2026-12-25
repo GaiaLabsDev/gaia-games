@@ -10,14 +10,15 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
+import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
 const variable = (id, region) => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
 const git = (cwd, ...args) => { const run = spawnSync('git', args, { cwd, encoding: 'utf-8' }); return run.status === 0 ? run.stdout.trimEnd() : ''; };
 
-/** The open entries of a requests.md: lines that begin with "- [ ]" */
-export const openRequests = text => text.split(/\r?\n/).filter(l => /^- \[ \] /.test(l)).map(l => l.slice(6));
+/** The open entries of a requests.md: lines that begin with "- [ ]", without that mark */
+export const openRequests = text => parseRequests(text).filter(r => !r.done).map(r => r.text);
 
 /** [{ ok, text, fix }] of the setup, for one game or for all */
 export function setupChecks(root, ids, env = process.env) {
@@ -62,6 +63,8 @@ function state(root, id) {
     if (!last?.tools) console.log(`  Tools: no build recorded yet. Run the gate once before your first change: npm run gate ${id}`);
     else if (last.tools.core !== now.core || last.tools.analysis !== now.analysis) console.log(`  Tools CHANGED since the last commit here. Read what is new (git -C ../gaia-kit log --oneline -15 -- packages), and run the gate once before your first change: npm run gate ${id}`);
     else console.log('  Tools: the same as at the last commit');
+    const changes = toolChanges(root), fresh = newChanges(changes, last?.changes).slice(0, 10);
+    if (fresh.length) console.log(`\nNew in the tools since the last commit here (node_modules/@gaialabs/analysis/CHANGES.md)\n${fresh.map(c => `  ${c.heading}\n${c.body.split('\n').map(l => `    ${l}`).join('\n')}`).join('\n')}`);
 
     console.log('\nRead, in this order');
     console.log('  AGENTS.md                                            how to work here, and when to stop');
@@ -72,8 +75,10 @@ function state(root, id) {
     const found = existsSync(plans) ? readdirSync(plans, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && /plan\.md$|^revisit\.md$/.test(f.name)).map(f => show(join(f.parentPath, f.name))).sort() : [];
     for (const f of found) console.log(`  ${f.padEnd(52)} plan and state of the work`);
     if (!found.length) console.log(`  No plan yet: start ${show(plans)}/mapping-action-plan.md with the order of work of guide 04`);
-    const path = join(plans, 'requests.md'), open = existsSync(path) ? openRequests(readFileSync(path, 'utf-8')) : [];
-    if (open.length) console.log(`\nParked, waiting for User or the tools (${show(path)})\n${open.map(r => `  ${r}`).join('\n')}`);
+    const path = join(plans, 'requests.md'), requests = existsSync(path) ? parseRequests(readFileSync(path, 'utf-8')) : [];
+    const answered = answeredRequests(requests, changes, id), open = requests.filter(r => !r.done && !answered.some(a => a.request === r));
+    if (answered.length) console.log(`\nBuilt in the tools you run now: retest each with its Case, tick [x] in ${show(path)}, and unpark its plan item\n${answered.map(a => `  ${a.request.short} ${a.request.title}\n    ${a.change.heading}`).join('\n')}`);
+    if (open.length) console.log(`\nParked, waiting for User or the tools (${show(path)})\n${open.map(r => `  ${r.short ? `${r.short} ` : ''}{${[r.status, ...r.words].join(' ')}} ${r.title}`).join('\n')}`);
     console.log(`\nThen take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"`);
 }
 

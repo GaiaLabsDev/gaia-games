@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { localDir } from './local.mjs';
+import { toolChanges } from './requests.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 
 const STATE = 'last-commit.json';
@@ -104,7 +105,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
         made = commitGame(root, id, message);
         mkdirSync(local, { recursive: true });
         // A region that was not tested this time (no ROM) keeps what is known about it
-        writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, regions: { ...last?.regions, ...result.regions } }, null, 2) + '\n');
+        writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions } }, null, 2) + '\n');
         log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
     } else log(`${path}: nothing to commit`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) {
