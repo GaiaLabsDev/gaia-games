@@ -4,6 +4,8 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 
 **This repository contains no ROMs and nothing extracted from one.** You need your own copy of each game.
 
+> **AI agents:** read [AGENTS.md](AGENTS.md) and run `npm start <game>` before you do anything else.
+
 | Game | Folder | Regions |
 |---|---|---|
 | Brain Lord | [games/brainlord](games/brainlord) | USA, Japan |
@@ -68,10 +70,13 @@ Needs Node 22.18 or later.
 
    The names are `<GAME>_<REGION>_ROM`, with the folder names of the game and region: `IOG_US_ROM`, `RS1_JP_ROM`.
 
+`npm start <game>` then says whether the setup is complete.
+
 To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
 
 | Command | What it does |
 |---|---|
+| `npm start terranigma` | The first command of a session: checks the setup, says whether the tools changed, shows the state of the game and what to read |
 | `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary |
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
@@ -80,6 +85,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
+| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
@@ -87,7 +93,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
-| `npm run check` | Refuse files that must not be here, and validate the game folders |
+| `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
 
 `names`, `merge`, `blocks`, `census` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
 

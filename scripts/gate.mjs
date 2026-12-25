@@ -4,10 +4,11 @@
 //
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
-// the repository: `npm run check`. Prints one line per step, the output of a step when it fails, all its warnings when
+// the game: `npm run check <game>`. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
 // A region that game.json calls unfinished may fail its test: the line says "fail ... (unfinished region: allowed)".
-import { existsSync, readFileSync } from 'node:fs';
+// `npm run commit` runs it with --json=<file> and gets there which step passed in which region.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { localDir } from './local.mjs';
@@ -18,6 +19,8 @@ if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.l
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const [id, only] = args;
 const noCompare = process.argv.includes('--no-compare');
+const jsonFile = process.argv.find(a => a.startsWith('--json='))?.slice(7);
+const results = {};   // region -> step -> passed
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
@@ -60,11 +63,12 @@ try {
         const unfinished = manifest.regions[region].unfinished === true;
         console.log(`\n${id} ${region}${unfinished ? ' (unfinished)' : ''}`);
         const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { unfinished: out => /^UNFINISHED\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
+        const passed = results[region] = { test: tested };
         if (!tested && !unfinished) ok = false;
-        ok = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
+        ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
-        ok = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null }) && ok;
-        ok = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`]) && ok;
+        ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
+        ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
         ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
@@ -72,7 +76,9 @@ try {
         }) && ok;
     }
     console.log('');
-    ok = step('npm run check', ['scripts/check.mjs'], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
+    const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
+    ok = checked && ok;
+    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results }));
     console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
     if (!ok) process.exitCode = 1;
 } catch (error) {
