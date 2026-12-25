@@ -96,5 +96,5 @@ A byte alignment of the two ROMs (2026-12-22) lined them up. 1,479,710 of 1,572,
 
 The code differences come from comparing the two listings. The balance tables come from the item and enemy records, all of which were compared.
 
-- Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`); not yet seen in play.
+- Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`) and seen in Mesen2 (2026-12-25): with both bits set on the three Abell Ruins boss slots, US cleared them as soon as each slot started to move (main body after about 40 frames, its parts when their move step began); JP kept them for the whole 300 frames watched, through the same states.
 
