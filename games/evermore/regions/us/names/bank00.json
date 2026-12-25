@@ -8,7 +8,9 @@
     "34264": "ScreenBlank",
     "34298": "CgramUpload",
     "34384": "VramUpload",
+    "34872": "PadAutoRepeat",
     "34979": "sine_table",
     "38654": "SpriteTileUnpack",
+    "44636": "DiagonalFromSigns",
     "45599": "NumberToText"
 }

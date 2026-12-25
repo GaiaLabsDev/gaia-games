@@ -1,7 +1,9 @@
 {
     "CgramUpload": "Copies X bytes from the long address at $26 to CGRAM at the colour in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $1292 (7 bytes each, index $128E) for the NMI.",
+    "DiagonalFromSigns": "Returns a diagonal direction (2, 6, 10 or 14) from the signs of the words $02 and $04.",
     "FrameWait": "Waits until frameCounter changes (the next NMI), then runs code_008F85.",
     "NumberToText": "Writes the 32-bit number at $02-$05 as decimal text to [$22], with a comma every three digits and a 0 byte at the end; returns the end in X. Uses code_00B283 for the decimal digits.",
+    "PadAutoRepeat": "Takes the buttons in A and returns them only on the first frame of a press and then again every $0349 frames after a first wait of $0347 frames; returns 0 in between. $0345 holds the buttons held, $0343 the countdown.",
     "PadPressedClear": "Clears the bits in A from boyPadPressed, so that a press is used once.",
     "RandomNext": "Steps the random number generator: four words at $0133-$0139, each the sum of two others with the carry of a ROL. Returns the new $0133 in A.",
     "ScreenBlank": "Waits a frame, sets the NMI callback (code_00857F), turns on forced blank ($0106 = $8F) and waits another frame; clears $72.",
