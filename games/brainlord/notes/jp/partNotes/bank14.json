@@ -2,6 +2,7 @@
     "BossAbellRuinsMove": "Moves in the move direction with collision, and every 16 frames turns toward the player. JP does not cancel Slow and Stop first (status bits 1 and 2), as US does, so both spells hold on it in JP.",
     "BossAbellRuinsMoveBump": "Moves in direction +$60 (8-way speed) one axis at a time; when BossAbellRuinsBoxTest or a wall stops it, puts the position back, clears +$64 and plays sound $1C. JP does not cancel Slow and Stop first (status bits 1 and 2), as US does, so both spells hold on it in JP.",
     "BossAbellRuinsMoveUnused": "Not called. Sets the screen place, turns towards the object $10 before this one and moves. US cancels Slow and Stop first (status bits 1 and 2); JP does not.",
+    "BossAbellRuinsPartCheck": "For the object in +$62: at HP 0 the boss goes on with BossAbellRuinsStep7 (A = $FF); otherwise Z is set when that object's handler is $8E5E.",
     "BossAbellRuinsStep3": "Handler step; set by BossAbellRuinsStep2. JP moves with the speed table $1825 (US $1974), starts the tile list tile_frames_148AE5 (US tile_frames_148AF4) and does not cancel Slow and Stop (status bits 1 and 2).",
     "BossAbellRuinsStep6": "Handler step; set by code_149250. The same as US with the JP addresses of its box and animations, and without the US cancelling of Slow and Stop (status bits 1 and 2) before DirectionTo16.",
     "BossPlatinumShrineFlee": "While +$66 counts down: moves away from the player with the speed table $1825. US cancels Slow and Stop first (status bits 1 and 2) and uses the speed table $1834.",
@@ -9,6 +10,9 @@
     "BossPlatinumShrineRandomTurn2": "Picks a new direction (+$60) and a random run length (+$63), with the speed table $1925 (US $1934). JP does not cancel Slow and Stop (status bits 1 and 2), as US does.",
     "BossPlatinumShrineWalk": "Walks in its direction until stopped or the run ends, then turns (BossPlatinumShrineRandomTurn). JP does not cancel Slow and Stop (status bits 1 and 2) before the walk, as US does.",
     "BossPlatinumShrineWalkPause": "Waits while +$64 counts; when the player stands in box_14C596 waits $40 frames. Otherwise walks in direction +$60 until +$62 of distance is used or it runs into something, then turns at random. JP does not cancel Slow and Stop (status bits 1 and 2) before the walk, as US does.",
+    "LaserTurretShieldHit": "Unless the player's handler is $6E2E, tests the box for the direction against the raised shield.",
+    "MagnetSpherePullPlayer": "When the sphere is on screen: adds a speed towards the sphere (speed table $1725) to the player's push speed, which it first clears unless another object already pushed this frame (player_flags bit 6, which it then sets).",
+    "ObjectHitBySwordSwing": "Carry set when the player is in the sword swing (handler PlayerWeaponsStep11 at $C0:7ACF, +$52 = $12) and the object is within $10 pixels of the point in front of the player (offset from words_0098BB by player_direction).",
     "SaveDataStep1": "Handler step; set by TitleSeqMenuObject. Opens the letter grid (name_entry.menu_0250CF in JP) and sets SaveDataStep4. US also sets $vblank_queue_wait to 1 after drawing the cursor; JP does not.",
     "SaveDataStep4": "Handler step; set by SaveDataStep1. Unlike US, JP does not wait for $vblank_queue_wait to clear first."
 }
