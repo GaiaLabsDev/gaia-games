@@ -489,7 +489,7 @@
             "indexY": 3840,
             "parts": {
                 "frame_def_003307": { "start": 13063, "end": 13069, "type": "frame_def" },
-                "anim_def_00330D": { "start": 13069, "end": 13074, "type": "anim_def" },
+                "jump_shadow_anim": { "start": 13069, "end": 13074, "type": "anim_def" },
                 "frame_def_003312": { "start": 13074, "end": 14324, "type": "frame_def" },
                 "player_walk_up_anim": { "start": 14324, "end": 14540, "type": "anim_def" },
                 "frame_def_0038CC": { "start": 14540, "end": 15765, "type": "frame_def" },

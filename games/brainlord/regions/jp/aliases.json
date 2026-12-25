@@ -486,6 +486,7 @@
     "WoodnorFrame1": "WoodnorWander",
     "WoodnorFrame2": "WoodnorShoot",
     "WoodnorStep1": "WoodnorWaitForPlayer",
+    "anim_def_00330D": "jump_shadow_anim",
     "anim_def_0037F4": "player_walk_up_anim",
     "anim_def_003805": "player_sword_up_anim",
     "anim_def_00380A": "player_sword_mid_up_anim",
