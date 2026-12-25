@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "binary_0152BE": "goat_taunt_lines",
     "binary_0C98A1": "resource_mode_table",
     "binary_0CD483": "ScriptOpBranchIfMoneyAtLeastExpr",
     "binary_0CD491": "ScriptOpBranchIfMoneyAtLeast",
@@ -22,6 +23,7 @@
     "binary_0CE8BD": "script_opcode_table",
     "binary_11D000": "text_pointer_table",
     "binary_2C0000": "sprite_tile_directory",
+    "binary_2C8000": "map_debug_names",
     "binary_2E0000": "map_tile_table",
     "code_008021": "Reset",
     "code_00823A": "NmiHandler",

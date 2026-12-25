@@ -44,7 +44,9 @@
         },
         "chunk_010000": {
             "parts": {
-                "binary_010000": { "start": 65536, "end": 98304, "type": "Binary" }
+                "binary_010000": { "start": 65536, "end": 86718, "type": "Binary" },
+                "goat_taunt_lines": { "start": 86718, "end": 87042, "type": "Text" },
+                "binary_015402": { "start": 87042, "end": 98304, "type": "Binary" }
             }
         },
         "chunk_018000": {
@@ -1149,7 +1151,8 @@
         },
         "chunk_2C8000": {
             "parts": {
-                "binary_2C8000": { "start": 2916352, "end": 2918660, "type": "Binary" },
+                "map_debug_names": { "start": 2916352, "end": 2918625, "type": "Text" },
+                "binary_2C88E1": { "start": 2918625, "end": 2918660, "type": "Binary" },
                 "binary_2C8983": { "start": 2918787, "end": 2919618, "type": "Binary" },
                 "binary_2C911F": { "start": 2920735, "end": 2920786, "type": "Binary" },
                 "binary_2C9270": { "start": 2921072, "end": 2921730, "type": "Binary" },
