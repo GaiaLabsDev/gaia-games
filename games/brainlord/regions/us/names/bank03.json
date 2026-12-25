@@ -667,6 +667,7 @@
     "247269": "BossEndExplosionSpawnerSpawn",
     "247324": "BossEndExplosionSpawner",
     "247614": "BossTowerOfLightDrawUntilEnd",
+    "247681": "boss_tower_of_light_end",
     "247823": "BossTilesAnimate",
     "248063": "magic_shot_up_anim",
     "248080": "magic_shot_right_anim",
