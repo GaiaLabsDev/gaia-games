@@ -298,6 +298,8 @@
     "code_14C723": "BossPlatinumShrineTwinDelete",
     "code_14C818": "BossPlatinumShrinePhase3Start",
     "code_14F252": "ArenaFightersUploadTest",
-    "code_table_02DB0C": "text_scroll_steps"
+    "code_table_02DB0C": "text_scroll_steps",
+    "dialogue_b": "dialogue_a",
+    "dialogue_b_178000": "dialogue_b"
   }
 }

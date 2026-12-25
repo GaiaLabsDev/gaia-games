@@ -581,9 +581,9 @@
             }
         },
         "player_collision": {
-            "crossPage": true,
             "index": 2176,
             "indexY": 3840,
+            "crossPage": true,
             "parts": {
                 "PlayerCellUnderTest": { "start": 32488, "end": 33077, "type": "Code" },
                 "bytes_008135": { "start": 33077, "end": 33093, "type": "Byte" },
@@ -2694,9 +2694,9 @@
     },
     "fields": {
         "harpy": {
-            "crossPage": true,
             "scene": "field_5",
             "index": 3840,
+            "crossPage": true,
             "parts": {
                 "frame_def_037F30": { "start": 229168, "end": 229298, "type": "frame_def" },
                 "anim_def_037FB2": { "start": 229298, "end": 229319, "type": "anim_def" },
@@ -2739,9 +2739,9 @@
             }
         },
         "tornado_b": {
-            "crossPage": true,
             "scene": "desert",
             "index": 3840,
+            "crossPage": true,
             "parts": {
                 "TornadoBApproach": { "start": 1343473, "end": 1343608, "type": "Code" },
                 "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
@@ -2756,15 +2756,11 @@
         "dialogue_a": {
             "movable": true,
             "parts": {
-                "text_1706A0": { "start": 1509024, "end": 1540060, "type": "Text" }
-            }
-        },
-        "dialogue_b": {
-            "parts": {
+                "text_1706A0": { "start": 1509024, "end": 1540060, "type": "Text" },
                 "text_177FDC": { "start": 1540060, "end": 1540096, "type": "Text" }
             }
         },
-        "dialogue_b_178000": {
+        "dialogue_b": {
             "parts": {
                 "text_178000": { "start": 1540096, "end": 1559577, "type": "Text" }
             }

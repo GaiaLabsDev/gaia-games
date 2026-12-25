@@ -67,6 +67,7 @@
     "778901": "DiaryCopyTargetDownStore",
     "778941": "DiaryCopyExecute",
     "778954": "DiaryCopyExecuteTargetEmpty",
+    "779159": "DiaryEraseTab",
     "779162": "DiaryEraseSelectLoop",
     "779184": "DiaryEraseInputLoop",
     "779211": "DiaryEraseSlotUp",

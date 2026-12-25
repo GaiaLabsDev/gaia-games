@@ -832,6 +832,7 @@
     "59457": "FollowChaseApplyNNE",
     "59502": "FollowChaseApplyENE",
     "59520": "FollowChaseHeadESE",
+    "59540": "FollowChaseApplyESE",
     "59548": "FollowChaseHeadSSE",
     "59568": "FollowChaseApplySSE",
     "59589": "FollowChaseHeadSSW",
