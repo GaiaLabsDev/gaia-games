@@ -166,7 +166,7 @@
     "1335200": "ChestOpen",
     "1335464": "ChestItemTextBuild",
     "1335585": "ChestFullClose",
-    "1335604": "ChestsGfxShare2",
+    "1335604": "ChestOpenedGfxShare",
     "1335691": "ChestOpenIdle",
     "1335843": "Event0E",
     "1335869": "Event0EGfxShare",

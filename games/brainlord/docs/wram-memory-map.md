@@ -162,8 +162,8 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `Event28`, `MapRandomCellAt` |
 | `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `code_006076`, `PlayerFall` |
 | `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `code_08DD89`, `PlayerCellUnderTestSub` |
-| `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `RoomMusicSceneFadeOut` |
-| `$03A7` | `map_entry_fall_bank` | 1 | bank of `map_entry_fall` | `RoomMusicSceneFadeOut` |
+| `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `FallSceneChangeStart` |
+| `$03A7` | `map_entry_fall_bank` | 1 | bank of `map_entry_fall` | `FallSceneChangeStart` |
 | `$03A8` | `map_entry_next` | 3 | pointer to the map entry to load | `RoomLoad` |
 | `$03AA` | `map_entry_next_bank` | 1 | bank of `map_entry_next` | `SceneChangeFromRecord` |
 | `$03AB` | `return_point_here` | 1 | return point of this place; saving and staying at an inn use it | `SaveGame`, `TextFn08InnArcs` |

@@ -170,7 +170,7 @@
     "25479": "PlayerHpZeroTest",
     "25559": "PlayerCollapse",
     "25618": "PlayerDie",
-    "25769": "PlayerDieStep",
+    "25769": "PlayerDieFlash",
     "25825": "PlayerDeadWait",
     "25984": "PlayerReviveRest",
     "26116": "PlayerFall",

@@ -15,7 +15,7 @@ A scene change is requested by writing a 24-bit pointer to a **map entry record*
 | +0 | 1 | `$0399` `arrival_direction` | the way the player faces on arrival: 0 up, 1 right, 2 down, 3 left (`PlayerStart`; only 0–3 occur) |
 | +1 | 2 | `$0152`, `$0154` | start X |
 | +3 | 2 | `$0158`, `$015A` | start Y |
-| +5 | 3 | `$03A5` `map_entry_fall` | map entry to go to when the player falls through the floor (`PlayerFallingStep` → `RoomMusicSceneFadeOut`), unless a trigger of type `$21` at the player's cell gives its own (record +4); bank `$C6` (602 distinct) |
+| +5 | 3 | `$03A5` `map_entry_fall` | map entry to go to when the player falls through the floor (`PlayerFallingStep` → `FallSceneChangeStart`), unless a trigger of type `$21` at the player's cell gives its own (record +4); bank `$C6` (602 distinct) |
 | +8 | 3 | | room header pointer, bank `$C6` (64 distinct rooms) |
 | +11 | 3 | `$018E` | object spawn list, bank `$C5` (280 distinct), read by `SpawnListLoad` (see Spawn lists) |
 | +14 | 3 | `$B6` | tile-trigger list, bank `$C5` (41 distinct): 7-byte records ending with `$FFFF`; word 0 = tile position (compared with `$76 & $FEFC`), byte 2 = type, an index into the handler table `$C5:1287` (3-byte code pointers; types 0–51 seen) (`TriggerFindStep`, `TriggerFindType`) |

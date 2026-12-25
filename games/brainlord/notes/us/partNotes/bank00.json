@@ -326,7 +326,7 @@
     "PlayerDeadWait": "After PlayerDie: only keeps the camera on the player while the return point object takes the player back (Mesen2: to the inn, \"You barely escaped.\").",
     "PlayerDefensePower": "With illness, capsule and Foundation Jade.",
     "PlayerDie": "Starts the death animation. For the map entry $C6:46DD (the arena) it also clears flag 34 and does not go the way of a normal defeat.",
-    "PlayerDieStep": "Next step of PlayerDie.",
+    "PlayerDieFlash": "Set by PlayerDie (music $17, +$26 = $C0): the camera follows and the player is drawn flashing for $C0 frames; then the death object (PlayerDieStepObject in obj_handler) starts and the player waits (PlayerDeadWait).",
     "PlayerDirectionChange": "When the direction buttons changed (+$60 against +$61), turns the player by direction_turn_rows and starts the walk animation of the new direction.",
     "PlayerDropFall": "Falls from the top of the screen 8 pixels a frame with its shadow; on landing sound $3D, a screen shake (Event13LandShakeObject), one HP lost (none with player_no_damage) and a hit timer of $3F.",
     "PlayerDropWait": "Arrival from above (a fall into this room): the joypad stays locked; after $28 frames PlayerDropFall.",

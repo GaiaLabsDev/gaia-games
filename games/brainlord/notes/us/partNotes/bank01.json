@@ -60,7 +60,7 @@
     "DebugMenuFlagInput": "Reads the buttons on the flag line: enter, up and down by the step in +$60.",
     "DebugMenuFlagStep": "Next step of DebugMenuFlag.",
     "DebugMenuFlagUp": "Raises debug_flag by +$60, below $0400.",
-    "DebugMenuHexDigits": "Makes the two hex digit tiles of the byte in $73.",
+    "DebugMenuHexDigits": "Makes the four hex digit tiles of the word in $72-$73 ($74, $77, $76, $79; A-F as $E8 more than the digit).",
     "DebugMenuItems": "Page Items.",
     "DebugMenuItemsAdd": "Adds every item of the list at [arg_ptr3], up to a 0 word.",
     "DebugMenuItemsStep": "Next step of DebugMenuItems.",

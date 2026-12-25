@@ -448,7 +448,7 @@
     "163679": "TriggerStartSceneChange",
     "163716": "SceneChangeFromRecord",
     "163843": "MusicStopIfChanged",
-    "163868": "RoomMusicSceneFadeOut",
+    "163868": "FallSceneChangeStart",
     "163919": "SceneChangeFadeOut",
     "164034": "JoypadClearButStart",
     "164060": "Event13",
