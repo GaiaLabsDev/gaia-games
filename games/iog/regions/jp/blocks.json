@@ -92,9 +92,8 @@
         },
         "chunk_028000": {
             "parts": {
-                "code_028000": { "start": 163840, "end": 168657, "type": "Code" },
+                "code_028000": { "start": 163840, "end": 164133, "type": "Code" },
                 "spc_sound_engine": { "start": 168657, "end": 171632, "type": "Binary" },
-                "UploadCgramPalette": { "start": 171632, "end": 176276, "type": "Code" },
                 "DialogStringCommandTable": { "start": 176276, "end": 195821, "type": "&Code" }
             }
         },
@@ -463,7 +462,60 @@
             "parts": {
                 "ComputeFollowAngle": { "start": 61084, "end": 62631, "type": "Code" }
             }
-        }
+        },
+        "hardware_math": {
+            "scene": "engine",
+            "parts": {
+                "MulDivide": { "start": 164133, "end": 164192, "type": "Code" },
+                "Multiply8x8Unsigned": { "start": 164598, "end": 164757, "type": "Code" }
+            }
+        },
+        "vblank_joypad": {
+            "scene": "engine",
+            "parts": {
+                "VBlankPartial": { "start": 164192, "end": 164598, "type": "Code" }
+            }
+        },
+        "QuintetLzDecompress": { "start": 164757, "end": 165063, "type": "Code", "scene": "engine" },
+        "DmaWordToVram": { "start": 165063, "end": 165088, "type": "Code", "scene": "engine" },
+        "scene_script": {
+            "scene": "engine",
+            "parts": {
+                "SceneScriptMain": { "start": 165088, "end": 168271, "type": "Code" }
+            }
+        },
+        "spc_transfer": {
+            "scene": "engine",
+            "parts": {
+                "SpcLoadBuiltinEngine": { "start": 168271, "end": 168657, "type": "Code" }
+            }
+        },
+        "system_init": {
+            "scene": "engine",
+            "parts": {
+                "UploadCgramPalette": { "start": 171632, "end": 172425, "type": "Code" }
+            }
+        },
+        "DisplaySceneTitle": { "start": 172425, "end": 172569, "type": "Code", "scene": "engine" },
+        "event_blocks": {
+            "scene": "engine",
+            "parts": {
+                "ApplyAllEventBlocks": { "start": 172569, "end": 173581, "type": "Code" }
+            }
+        },
+        "warps_interaction": {
+            "scene": "engine",
+            "parts": {
+                "CheckWarpAndChest": { "start": 173581, "end": 175025, "type": "Code" }
+            }
+        },
+        "camera_tilemap": {
+            "scene": "engine",
+            "parts": {
+                "CameraFullRefresh": { "start": 175025, "end": 176223, "type": "Code" }
+            }
+        },
+        "DialogStringRenderer": { "start": 176223, "end": 176276, "type": "Code", "scene": "engine" }
     },
     "south_cape": {
         "sc01_smoke": {
