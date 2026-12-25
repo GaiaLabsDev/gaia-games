@@ -39,6 +39,19 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 
 `jade_stats`: Word EXP per level, byte start value of record +`$10` (`JadeRecordsInit`), byte added to record +`$10` at each level up (at most 99), one pointer.
 
+## Jade records in RAM
+
+`JadeRecordFind` gives the record of a jade at `$7E:4200`, 18 bytes each (ids from `$14` on count again from 0). `JadeStatsFind` gives its `jade_stats` in the ROM.
+
+| Offset | Value |
+|---|---|
+| +`$0A` | level: one more at each level up; its low 5 bits pick the animation of the Crimson, Lightning and Anger jades' attacks ([object-types.md](object-types.md)) |
+| +`$0B` | EXP, Word, at most 9999 |
+| +`$0E` | EXP since the last level, Word: at `jade_stats` +0 the jade goes up a level and the rest stays |
+| +`$10` | attack of the jade's attack objects: the start value of `jade_stats`, plus its +3 at each level up, at most 99 |
+
+When one of the two jades with the player (`$0A00`, `$0A80`) touches a drop whose spawn record has 4 at +3, that jade gets 50 EXP (`EnemyDropPickupWait`, `EnemyDropsJadeAdd50`; not during the attract mode). Reaching 9999 EXP is a level up too. A level up shows a text with the new level and sets the player action `$0207`.
+
 ## Characters and demo starts
 
 `character` (18 bytes), written to the player object at `$0880` by `NewGamePlayerInit`:
