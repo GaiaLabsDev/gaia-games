@@ -81,6 +81,24 @@ A `box` is four signed words around the object: left, right, top, bottom. `BoxTo
 
 The spawn handler of the type calls `EnemyInit` with the enemy id. It takes the graphics from `$C3:375E`, the palette from `$C3:3836` and calls `EnemyLoadStats`, which fills hit points, attack, wall mask, sounds and speed table from the stats record. All these tables are typed, so there is no separate actor definition record in the ROM: the handler table plus these three tables are the definition.
 
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `ObjectSpawn` | Takes a slot from the free ring, clears it, sets handler and priority and links it into the list by priority; priority 0 goes to `EffectSpawn` instead |
+| `ObjectSpawnList2`, `ObjectDeleteList2` | The same for the second list at `$7E:2A00` (16 slots) |
+| `ObjectDelete`, `ObjectUnlink` | Delete in two steps: the handler becomes `ObjectUnlink`, which on the next turn joins the neighbours and gives the slot back |
+| `EffectSpawn` | Takes the first of the five effect slots whose handler is still the free mark |
+| `ObjectFindByHandler`, `ObjectFindByFlags` | Search the list from `$0F00` for a handler, or for a bit of +`$6E` (leaving out object X) |
+| `ObjectSetSpeed4`, `ObjectSetSpeedAt` | Read the speed for a direction from the table at +`$7A`, halved by Slow and zero under Stop (+`$38`) |
+| `ObjectMoveCollide` | Moves the object by its speed and stops it at cells its wall mask forbids, testing the corners of the tile box |
+| `MoveScriptStart`, `MoveScriptStep` | Start a movement script with a step set, and move one step of it a frame |
+| `DirectionTo4`, `DirectionTo8`, `DirectionTo16` | Direction from object X to object Y |
+| `ObjectToScreen`, `ObjectScreenTest` | Position on the screen from the camera, and whether the object is on screen (with a margin of about 32 pixels) |
+| `BoxToWorld`, `HitPlayer` | Put a box around the object, and hit the player when it touches the player's body box |
+| `EnemyInit`, `EnemyLoadStats` | Set up an enemy from its id: graphics, palette, and hit points, attack, wall mask, sounds and speed table from its stats record |
+| `Random` | A random word from the seed `$A1`; 0 while `attract_mode` (`$0470`) is set |
+
 ## Not known
 
 - the exact order of fields the individual handlers keep above +`$50`
