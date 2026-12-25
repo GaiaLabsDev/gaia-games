@@ -6,7 +6,7 @@
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
 // the repository: `npm run check`. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
-// A region that game.json calls unfinished may fail its test.
+// A region that game.json calls unfinished may fail its test: the line says "fail ... (unfinished region: allowed)".
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
@@ -22,13 +22,16 @@ const noCompare = process.argv.includes('--no-compare');
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
 const shown = new Set();   // compare extracts and builds again, with the same warnings
-function step(label, argv, { show = null, skip = null } = {}) {
+function step(label, argv, { show = null, skip = null, unfinished = null } = {}) {
     const started = Date.now();
     const run = spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
     const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
     const ok = run.status === 0;
     const why = !ok && skip ? skip(out) : null;
     if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
+    // an unfinished region's test exits 0 when it fails: show it as failed, with its reason, without failing the gate
+    const failed = ok && unfinished ? unfinished(out) : null;
+    if (failed) { console.log(`fail  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s  (unfinished region: allowed)\n      ${failed}`); return false; }
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s`);
     if (!ok) console.log(out.split(/\r?\n/).filter(l => l.trim() && !/^Page [0-9A-F]+ matched|^\s+[0-9A-F]{6}: /.test(l)).slice(-25).map(l => `      ${l}`).join('\n'));
     else {
@@ -56,7 +59,7 @@ try {
         shown.clear();
         const unfinished = manifest.regions[region].unfinished === true;
         console.log(`\n${id} ${region}${unfinished ? ' (unfinished)' : ''}`);
-        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region]);
+        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { unfinished: out => /^UNFINISHED\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
         if (!tested && !unfinished) ok = false;
         ok = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
         // a region with no code yet has no address tags: nothing to check
