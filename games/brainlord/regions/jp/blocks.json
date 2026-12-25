@@ -313,7 +313,7 @@
                 "menu_140631": { "start": 1312305, "end": 1312312, "type": "menu_1" },
                 "menu_140638": { "start": 1312312, "end": 1312322, "type": "menu_2" },
                 "windows_140642": { "start": 1312322, "end": 1312342, "type": "window" },
-                "SaveDataStep5": { "start": 1312342, "end": 1312415, "type": "Code" }
+                "SaveDataButtonWait": { "start": 1312342, "end": 1312415, "type": "Code" }
             }
         },
         "return_points": {

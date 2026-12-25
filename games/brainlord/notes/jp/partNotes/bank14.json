@@ -13,6 +13,6 @@
     "LaserTurretShieldHit": "Unless the player's handler is $6E2E, tests the box for the direction against the raised shield.",
     "MagnetSpherePullPlayer": "When the sphere is on screen: adds a speed towards the sphere (speed table $1725) to the player's push speed, which it first clears unless another object already pushed this frame (player_flags bit 6, which it then sets).",
     "ObjectHitBySwordSwing": "Carry set when the player is in the sword swing (handler AttackSwordStep at $C0:7ACF, +$52 = $12) and the object is within $10 pixels of the point in front of the player (offset from cell_ahead_offsets by player_direction).",
-    "SaveDataStep1": "Handler step; set by TitleSeqMenuObject. Opens the letter grid (name_entry.menu_0250CF in JP) and sets SaveDataStep4. US also sets $vblank_queue_wait to 1 after drawing the cursor; JP does not.",
-    "SaveDataStep4": "Handler step; set by SaveDataStep1. Unlike US, JP does not wait for $vblank_queue_wait to clear first."
+    "SaveDataNameEntryInput": "Handler step; set by SaveDataNameEntryOpen. Unlike US, JP does not wait for $vblank_queue_wait to clear first.",
+    "SaveDataNameEntryOpen": "Handler step; set by TitleSeqMenuObject. Opens the letter grid (name_entry.menu_0250CF in JP) and sets SaveDataNameEntryInput. US also sets $vblank_queue_wait to 1 after drawing the cursor; JP does not."
 }
