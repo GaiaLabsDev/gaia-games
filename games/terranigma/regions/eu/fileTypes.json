@@ -10,5 +10,6 @@
     "PackedGraphics": {"extension":"lzg","type":"Bitmap","compressed":true,"compression":"TerranigmaLZ"},
     "Music": {"extension":"bgm","type":"Music"},
     "PackedBlocks": {"extension":"lzk","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedActor": {"extension":"lza","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
+    "PackedActor": {"extension":"lza","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
 }
