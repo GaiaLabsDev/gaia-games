@@ -86,7 +86,7 @@
                 "Event3C": { "start": 109547, "end": 109723, "type": "Code" },
                 "upload_steps_01AC9B": { "start": 109723, "end": 109993, "type": "upload_step" },
                 "binary_01ADA9": { "start": 109993, "end": 109996, "type": "Binary" },
-                "Event3CStep2": { "start": 109996, "end": 111073, "type": "Code" }
+                "Event3CUploadSteps": { "start": 109996, "end": 111073, "type": "Code" }
             }
         },
         "event_3a": {
@@ -1870,7 +1870,7 @@
             "parts": {
                 "Event1D": { "start": 1337067, "end": 1337182, "type": "Code" },
                 "bytes_14675E": { "start": 1337182, "end": 1337186, "type": "Byte" },
-                "Event1DStep1": { "start": 1337186, "end": 1337298, "type": "Code" }
+                "Event1DReadWait": { "start": 1337186, "end": 1337298, "type": "Code" }
             }
         }
     },
