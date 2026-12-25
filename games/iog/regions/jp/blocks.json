@@ -105,7 +105,7 @@
         },
         "chunk_058000": {
             "parts": {
-                "actor_def_058000": { "start": 363165, "end": 393144, "type": "actor-def" }
+                "actor_def_058000": { "start": 363165, "end": 363391, "type": "actor-def" }
             }
         },
         "chunk_068000": {
@@ -1309,7 +1309,9 @@
             "parts": {
                 "ir1C_lily": { "start": 361933, "end": 363165, "type": "actor-def" }
             }
-        }
+        },
+        "ir29_transform": { "start": 363391, "end": 363801, "type": "actor-def", "scene": "castoth_lair" },
+        "ir1D_monologue": { "start": 392662, "end": 392839, "type": "actor-def", "scene": "larai_cliff" }
     },
     "unused": {
         "SceneTransPaletteThinker_unused": { "start": 46547, "end": 46686, "type": "Code" },
@@ -1359,7 +1361,16 @@
             "parts": {
                 "GardenCrashCutscene": { "start": 236991, "end": 237327, "type": "actor-def" }
             }
-        }
+        },
+        "sg4C_spirits": {
+            "scene": "garden_main",
+            "parts": {
+                "sg4C_spirit1": { "start": 391297, "end": 392232, "type": "actor-def" }
+            }
+        },
+        "sg54_pressure_switch": { "start": 392232, "end": 392266, "type": "actor-def", "scene": "garden_west_underside" },
+        "sg4D_jump_handler": { "start": 392266, "end": 392607, "type": "actor-def" },
+        "sg51_statue": { "start": 392607, "end": 392662, "type": "actor-def", "scene": "garden_southwest" }
     },
     "angkor_wat": {
         "future_vision_cutscene": {
@@ -1378,5 +1389,112 @@
                 "Mode7PerspectiveInit": { "start": 239240, "end": 239824, "type": "thinker-def" }
             }
         }
+    },
+    "gold_ship": {
+        "gs2C_rain_spawner": { "start": 363801, "end": 363854, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_rain_particle": { "start": 363854, "end": 363864, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_descent": { "start": 363864, "end": 364055, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crew1": { "start": 364055, "end": 364119, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crew2": { "start": 364119, "end": 364240, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crew3": { "start": 364240, "end": 364365, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crew4": { "start": 364365, "end": 364434, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crew5": { "start": 364434, "end": 364499, "type": "actor-def", "scene": "ship_gold" },
+        "gs2C_crow_crew": { "start": 364499, "end": 364992, "type": "actor-def", "scene": "ship_gold" },
+        "gs2E_sleep": { "start": 364992, "end": 365349, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2E_crew0": { "start": 365349, "end": 365465, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2E_crew1": { "start": 365465, "end": 365640, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2E_crew2": { "start": 365640, "end": 365847, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2E_crew3": { "start": 365847, "end": 365911, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2E_queen": { "start": 365911, "end": 366156, "type": "actor-def", "scene": "ship_gold_interior" },
+        "gs2D_mummy": { "start": 366156, "end": 366280, "type": "actor-def", "scene": "ship_wreck_interior" },
+        "gs2B_bones": { "start": 366280, "end": 366360, "type": "actor-def", "scene": "ship_wreck" },
+        "gs2D_kara": { "start": 366360, "end": 366521, "type": "actor-def", "scene": "ship_wreck_interior" },
+        "gs2D_lily": { "start": 366521, "end": 367289, "type": "actor-def", "scene": "ship_wreck_interior" },
+        "gs2D_lance": { "start": 367289, "end": 368785, "type": "actor-def", "scene": "ship_wreck_interior" },
+        "gs2B_seth": { "start": 368785, "end": 368977, "type": "actor-def", "scene": "ship_wreck" },
+        "dc2F_adrift_fx": { "start": 368977, "end": 368998, "type": "actor-def", "scene": "adrift" },
+        "dc2F_adrift": { "start": 368998, "end": 373558, "type": "actor-def", "scene": "adrift" }
+    },
+    "freejia": {
+        "dc30_dog": { "start": 373558, "end": 373604, "type": "actor-def", "scene": "oakton" },
+        "dc30_kara": { "start": 373604, "end": 374804, "type": "actor-def", "scene": "oakton" },
+        "dc31_kara": { "start": 374804, "end": 374957, "type": "actor-def", "scene": "oakton_interior" },
+        "fr32_laborer_npc": { "start": 374957, "end": 375007, "type": "actor-def", "scene": "freejia" },
+        "fr32_kara": { "start": 375007, "end": 375361, "type": "actor-def", "scene": "freejia" },
+        "fr32_guide": { "start": 375361, "end": 375777, "type": "actor-def", "scene": "freejia" },
+        "fr32_idle_npc_a": { "start": 375777, "end": 375794, "type": "actor-def", "scene": "freejia" },
+        "fr32_walking_npc": { "start": 375794, "end": 375826, "type": "actor-def", "scene": "freejia" },
+        "fr32_idle_npc_b": { "start": 375826, "end": 375843, "type": "actor-def", "scene": "freejia" },
+        "fr32_kidnapper": { "start": 375843, "end": 376310, "type": "actor-def", "scene": "freejia" },
+        "fr32_slap": { "start": 376310, "end": 376485, "type": "actor-def", "scene": "freejia" },
+        "fr32_hotel_hint": { "start": 376485, "end": 376579, "type": "actor-def", "scene": "freejia" },
+        "fr32_creep": { "start": 376579, "end": 376772, "type": "actor-def", "scene": "freejia" },
+        "fr32_alley_guard": { "start": 376772, "end": 376899, "type": "actor-def", "scene": "freejia" },
+        "fr32_slaver1": { "start": 376899, "end": 376960, "type": "actor-def", "scene": "freejia" },
+        "fr32_slaver2": { "start": 376960, "end": 377398, "type": "actor-def", "scene": "freejia" },
+        "fr32_fragrance": { "start": 377398, "end": 377463, "type": "actor-def", "scene": "freejia" },
+        "fr38_ashamed": { "start": 377463, "end": 377520, "type": "actor-def", "scene": "adequacy_manor" },
+        "fr38_girlfriend": { "start": 377520, "end": 377614, "type": "actor-def", "scene": "adequacy_manor" },
+        "fr38_boyfriend": { "start": 377614, "end": 377713, "type": "actor-def", "scene": "adequacy_manor" },
+        "fr36_mother": { "start": 377713, "end": 377866, "type": "actor-def", "scene": "mothers_house" },
+        "fr3B_tornado": { "start": 377866, "end": 377950, "type": "actor-def", "scene": "messy_house" },
+        "fr3A_harborer": { "start": 377950, "end": 378067, "type": "actor-def", "scene": "harborer_house" },
+        "fr37_caution": { "start": 378067, "end": 378169, "type": "actor-def", "scene": "thorn_tower" },
+        "fr32_showman": { "start": 378169, "end": 378327, "type": "actor-def", "scene": "freejia" },
+        "fr32_honest_life": { "start": 378327, "end": 378405, "type": "actor-def", "scene": "freejia" },
+        "fr32_doomsday": { "start": 378405, "end": 378557, "type": "actor-def", "scene": "freejia" },
+        "fr3C_imas": { "start": 378557, "end": 378736, "type": "actor-def", "scene": "slave_market" },
+        "fr3C_remus": { "start": 378736, "end": 378956, "type": "actor-def", "scene": "slave_market" },
+        "fr3C_sam": { "start": 378956, "end": 379149, "type": "actor-def", "scene": "slave_market" },
+        "fr3C_slaver": { "start": 379149, "end": 379362, "type": "actor-def", "scene": "slave_market" },
+        "fr3C_man1": { "start": 379362, "end": 379471, "type": "actor-def", "scene": "slave_market" },
+        "fr3C_man2": { "start": 379471, "end": 379575, "type": "actor-def", "scene": "slave_market" },
+        "fr3A_sympathetic": { "start": 379575, "end": 379668, "type": "actor-def", "scene": "harborer_house" },
+        "fr35_slave1": { "start": 379668, "end": 379719, "type": "actor-def" },
+        "fr35_slave2": { "start": 379719, "end": 379795, "type": "actor-def" },
+        "fr35_slave3": { "start": 379795, "end": 379873, "type": "actor-def" },
+        "fr39_kara": { "start": 379873, "end": 380215, "type": "actor-def", "scene": "freejia_hotel" },
+        "fr39_lily": { "start": 380215, "end": 380649, "type": "actor-def", "scene": "freejia_hotel" },
+        "fr39_lance": { "start": 380649, "end": 381544, "type": "actor-def", "scene": "freejia_hotel" },
+        "fr39_erik": { "start": 381544, "end": 382084, "type": "actor-def", "scene": "freejia_hotel" },
+        "fr33_erik": { "start": 382084, "end": 382426, "type": "actor-def", "scene": "eriks_captivity" },
+        "fr32_bg_sprite_a": { "start": 382426, "end": 382438, "type": "actor-def", "scene": "freejia" },
+        "fr32_bg_sprite_b": { "start": 382438, "end": 382450, "type": "actor-def", "scene": "freejia" },
+        "fr32_bg_sprite_c": { "start": 382450, "end": 382466, "type": "actor-def", "scene": "freejia" },
+        "fr32_herb": { "start": 382466, "end": 382554, "type": "actor-def", "scene": "freejia" },
+        "fr32_hp_jewel": { "start": 382554, "end": 382611, "type": "actor-def", "scene": "freejia" },
+        "fr32_locked_door": { "start": 382611, "end": 382710, "type": "actor-def", "scene": "freejia" }
+    },
+    "diamond_mine": {
+        "dm3F_switch": { "start": 382710, "end": 382780, "type": "actor-def", "scene": "mine_main" },
+        "dm3F_mine_collapse_trigger": { "start": 382780, "end": 382820, "type": "actor-def", "scene": "mine_main" },
+        "dm47_imas": { "start": 382820, "end": 383021, "type": "actor-def", "scene": "mine_inner" },
+        "dm47_remus": { "start": 383021, "end": 383204, "type": "actor-def", "scene": "mine_inner" },
+        "dm47_sam": { "start": 383204, "end": 383839, "type": "actor-def", "scene": "mine_inner" },
+        "dm45_key": { "start": 383839, "end": 383963, "type": "actor-def", "scene": "mine_morgue" },
+        "dm44_cell_door": { "start": 383963, "end": 384210, "type": "actor-def", "scene": "mine_foyer" },
+        "dm40_hidden_dark_space": { "start": 384210, "end": 384246, "type": "actor-def", "scene": "mine_collapsed_tunnel" },
+        "dm3F_elevator_door": { "start": 384246, "end": 384352, "type": "actor-def", "scene": "mine_main" },
+        "dm3F_elevator_sign": { "start": 384352, "end": 384463, "type": "actor-def", "scene": "mine_main" },
+        "dm40_trapped_slave": { "start": 384463, "end": 384827, "type": "actor-def", "scene": "mine_collapsed_tunnel" },
+        "dm3E_intro": { "start": 392839, "end": 393144, "type": "actor-def", "scene": "mine_entrance" }
+    },
+    "nazca": {
+        "na49_neil": { "start": 384827, "end": 385985, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_lily": { "start": 385985, "end": 386675, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_kara": { "start": 386675, "end": 386967, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_lance": { "start": 386967, "end": 387267, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_erik": { "start": 387267, "end": 387370, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_tank": { "start": 387370, "end": 387555, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_wings": { "start": 387555, "end": 387738, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_telescope": { "start": 387738, "end": 387817, "type": "actor-def", "scene": "neils_cottage" },
+        "na49_camera": { "start": 387817, "end": 388046, "type": "actor-def", "scene": "neils_cottage" },
+        "na4B_buried_tile": { "start": 388046, "end": 388545, "type": "actor-def", "scene": "nazca" },
+        "na4B_neil": { "start": 388545, "end": 389637, "type": "actor-def", "scene": "nazca" },
+        "na4B_kara": { "start": 389637, "end": 390143, "type": "actor-def", "scene": "nazca" },
+        "na4B_lance": { "start": 390143, "end": 390456, "type": "actor-def", "scene": "nazca" },
+        "na4B_lily": { "start": 390456, "end": 390939, "type": "actor-def", "scene": "nazca" },
+        "na4B_erik": { "start": 390939, "end": 391192, "type": "actor-def", "scene": "nazca" },
+        "na4B_spirit": { "start": 391192, "end": 391297, "type": "actor-def", "scene": "nazca" }
     }
 }
