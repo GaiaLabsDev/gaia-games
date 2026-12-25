@@ -12,5 +12,11 @@
   "Unknown": {
     "extension": "unk",
     "type": "Binary"
+  },
+  "PackedResource": {
+    "extension": "res",
+    "type": "Binary",
+    "compressed": true,
+    "compression": "EvermoreResource"
   }
 }

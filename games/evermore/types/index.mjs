@@ -1,0 +1,108 @@
+/**
+ * Code of the Secret of Evermore map: its compression codec (game.json `code`). A plain ES module without imports, so
+ * that it also runs in a browser.
+ *
+ * EvermoreResource is the format that ResourceLoad ($8C:988D) reads:
+ *
+ *   byte 0     the mode: 0 stored, 3 packed (modes 1, 2, 5, 6 have no handler, 4 and 7 are other loaders)
+ *   word 1     the size of the output
+ *   then       mode 0: the data; mode 3 (ResourceUnpackRing): a bit stream, most significant bit first
+ *
+ *   1          a literal: the next 8 bits
+ *   0          the next 16 bits W: P = W >> 4, length (W & 15) + 2 (2 to 17); P = 0 ends the stream; otherwise copy
+ *              from ring index P - 1
+ *
+ * Every output byte also goes into a 4 KB ring ($7F:A000-$AFFF), written from index 0 and wrapping. The game does not
+ * clear the ring: a copy from a place this stream has not written yet reads what an earlier load left. `expand` reads
+ * it as zeros; `compact` never copies from there. `compact` always writes mode 3.
+ */
+
+const RING = 0x1000;
+const LIMIT = 0x40000;
+
+/** @param {Uint8Array} src @param {number} [at] @param {number} [length] @returns {Uint8Array} */
+function expand(src, at = 0, length = src.length - at) {
+    const stop = at + length;
+    const mode = src[at];
+    const size = src[at + 1] | src[at + 2] << 8;
+    if (mode === 0) {
+        if (at + 3 + size > stop) throw new Error(`EvermoreResource at ${at.toString(16)}: stored data runs past its end`);
+        return src.slice(at + 3, at + 3 + size);
+    }
+    if (mode !== 3) throw new Error(`EvermoreResource at ${at.toString(16)}: mode ${mode} is not a resource the codec knows`);
+    let pos = at + 3, bit = 0;
+    const readBit = () => {
+        if (pos >= stop) throw new Error(`EvermoreResource at ${at.toString(16)}: no end within ${length} bytes`);
+        const v = src[pos] >> (7 - bit) & 1;
+        if (++bit === 8) { bit = 0; pos++; }
+        return v;
+    };
+    const readBits = n => { let v = 0; for (let i = 0; i < n; i++) v = v << 1 | readBit(); return v; };
+    const ring = new Uint8Array(RING);
+    let r = 0;
+    const out = [];
+    for (;;) {
+        if (out.length > LIMIT) throw new Error(`EvermoreResource at ${at.toString(16)}: output passes ${LIMIT} bytes`);
+        if (readBit()) {
+            const b = readBits(8);
+            out.push(b); ring[r] = b; r = r + 1 & RING - 1;
+            continue;
+        }
+        const w = readBits(16);
+        const p = w >> 4;
+        if (!p) break;
+        let s = p - 1;
+        for (let n = (w & 15) + 2; n > 0; n--) {
+            const b = ring[s]; s = s + 1 & RING - 1;
+            out.push(b); ring[r] = b; r = r + 1 & RING - 1;
+        }
+    }
+    return Uint8Array.from(out);
+}
+
+/** @param {Uint8Array} data @param {number} [at] @param {number} [length] @returns {Uint8Array} */
+function compact(data, at = 0, length = data.length - at) {
+    const src = data.subarray(at, at + length);
+    if (src.length > 0xFFFF) throw new Error(`EvermoreResource: ${src.length} bytes do not fit the size word`);
+    const out = [3, src.length & 0xFF, src.length >> 8];
+    let acc = 0, bits = 0;
+    const put = (value, n) => {
+        for (let i = n - 1; i >= 0; i--) {
+            acc = acc << 1 | value >> i & 1;
+            if (++bits === 8) { out.push(acc); acc = 0; bits = 0; }
+        }
+    };
+    // Distances stay short of the ring size, so that a copy never reads a byte the same copy overwrites, and the
+    // source never is ring index $FFF, which P cannot name
+    const MAX_BACK = RING - 18;
+    let i = 0;
+    while (i < src.length) {
+        let best = 0, bestFrom = 0;
+        const from = Math.max(0, i - MAX_BACK);
+        for (let j = i - 1; j >= from; j--) {
+            if ((j & RING - 1) === RING - 1) continue;
+            let n = 0;
+            while (n < 17 && i + n < src.length && src[j + n] === src[i + n]) n++;
+            if (n > best) { best = n; bestFrom = j; if (n === 17) break; }
+        }
+        if (best >= 2) {
+            put(0, 1);
+            put(((bestFrom & RING - 1) + 1) << 4 | best - 2, 16);
+            i += best;
+        } else {
+            put(1, 1);
+            put(src[i], 8);
+            i++;
+        }
+    }
+    put(0, 1);
+    put(0, 16);
+    if (bits) put(0, 8 - bits);
+    return Uint8Array.from(out);
+}
+
+/** Compression codecs by name, for `compression` in config.json, files.json and fileTypes.json */
+export const compression = {
+    // the game reads every resource through its header, so there is no form without one
+    EvermoreResource: () => ({ alwaysPacked: true, expand, compact }),
+};

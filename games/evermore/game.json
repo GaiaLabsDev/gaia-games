@@ -4,6 +4,7 @@
   "title": "Secret of Evermore",
   "version": "0.1.0",
   "minCore": "1.0.16",
+  "code": "types/index.mjs",
   "regions": {
     "us": {
       "title": "Secret of Evermore (USA)",

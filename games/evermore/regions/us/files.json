@@ -1,0 +1,1266 @@
+{
+  "system": {
+    "": {
+      "res_051800": {
+        "start": 333824,
+        "end": 341978,
+        "type": "PackedResource"
+      },
+      "res_0537DC": {
+        "start": 341980,
+        "end": 349531,
+        "type": "PackedResource"
+      },
+      "res_055761": {
+        "start": 350049,
+        "end": 355259,
+        "type": "PackedResource"
+      },
+      "res_060100": {
+        "start": 393472,
+        "end": 399182,
+        "type": "PackedResource"
+      },
+      "res_0619ED": {
+        "start": 399853,
+        "end": 401492,
+        "type": "PackedResource"
+      },
+      "res_15D612": {
+        "start": 1431058,
+        "end": 1431073,
+        "type": "PackedResource"
+      },
+      "res_1C8140": {
+        "start": 1868096,
+        "end": 1868323,
+        "type": "PackedResource"
+      },
+      "res_1C9387": {
+        "start": 1872775,
+        "end": 1879910,
+        "type": "PackedResource"
+      },
+      "res_1CFAD5": {
+        "start": 1899221,
+        "end": 1900377,
+        "type": "PackedResource"
+      },
+      "res_1D81AC": {
+        "start": 1933740,
+        "end": 1934055,
+        "type": "PackedResource"
+      },
+      "res_1D9A72": {
+        "start": 1940082,
+        "end": 1947068,
+        "type": "PackedResource"
+      },
+      "res_1DBDE2": {
+        "start": 1949154,
+        "end": 1949523,
+        "type": "PackedResource"
+      },
+      "res_1DCF28": {
+        "start": 1953576,
+        "end": 1959941,
+        "type": "PackedResource"
+      },
+      "res_1DEAF5": {
+        "start": 1960693,
+        "end": 1960919,
+        "type": "PackedResource"
+      },
+      "res_1DF50D": {
+        "start": 1963277,
+        "end": 1965821,
+        "type": "PackedResource"
+      },
+      "res_1E4A18": {
+        "start": 1985048,
+        "end": 1985122,
+        "type": "PackedResource"
+      },
+      "res_1E80E9": {
+        "start": 1999081,
+        "end": 1999319,
+        "type": "PackedResource"
+      },
+      "res_1E9977": {
+        "start": 2005367,
+        "end": 2009679,
+        "type": "PackedResource"
+      },
+      "res_1EAD4F": {
+        "start": 2010447,
+        "end": 2010708,
+        "type": "PackedResource"
+      },
+      "res_1EBCE8": {
+        "start": 2014440,
+        "end": 2020123,
+        "type": "PackedResource"
+      },
+      "res_1ED943": {
+        "start": 2021699,
+        "end": 2021951,
+        "type": "PackedResource"
+      },
+      "res_1EE960": {
+        "start": 2025824,
+        "end": 2029187,
+        "type": "PackedResource"
+      },
+      "res_1F8247": {
+        "start": 2064967,
+        "end": 2065322,
+        "type": "PackedResource"
+      },
+      "res_1F9422": {
+        "start": 2069538,
+        "end": 2073485,
+        "type": "PackedResource"
+      },
+      "res_1FACAC": {
+        "start": 2075820,
+        "end": 2076078,
+        "type": "PackedResource"
+      },
+      "res_1FBA24": {
+        "start": 2079268,
+        "end": 2085068,
+        "type": "PackedResource"
+      },
+      "res_1FD790": {
+        "start": 2086800,
+        "end": 2087027,
+        "type": "PackedResource"
+      },
+      "res_1FE529": {
+        "start": 2090281,
+        "end": 2093048,
+        "type": "PackedResource"
+      },
+      "res_20824F": {
+        "start": 2130511,
+        "end": 2130760,
+        "type": "PackedResource"
+      },
+      "res_208D53": {
+        "start": 2133331,
+        "end": 2138045,
+        "type": "PackedResource"
+      },
+      "res_20AA17": {
+        "start": 2140695,
+        "end": 2140784,
+        "type": "PackedResource"
+      },
+      "res_20C4B3": {
+        "start": 2147507,
+        "end": 2149308,
+        "type": "PackedResource"
+      },
+      "res_20CDE5": {
+        "start": 2149861,
+        "end": 2150264,
+        "type": "PackedResource"
+      },
+      "res_20DA8E": {
+        "start": 2153102,
+        "end": 2157707,
+        "type": "PackedResource"
+      },
+      "res_20F189": {
+        "start": 2158985,
+        "end": 2159187,
+        "type": "PackedResource"
+      },
+      "res_20F662": {
+        "start": 2160226,
+        "end": 2162409,
+        "type": "PackedResource"
+      },
+      "res_2181A3": {
+        "start": 2195875,
+        "end": 2196269,
+        "type": "PackedResource"
+      },
+      "res_219275": {
+        "start": 2200181,
+        "end": 2203786,
+        "type": "PackedResource"
+      },
+      "res_21A482": {
+        "start": 2204802,
+        "end": 2205019,
+        "type": "PackedResource"
+      },
+      "res_21AF7C": {
+        "start": 2207612,
+        "end": 2210505,
+        "type": "PackedResource"
+      },
+      "res_21C70B": {
+        "start": 2213643,
+        "end": 2213862,
+        "type": "PackedResource"
+      },
+      "res_21D809": {
+        "start": 2217993,
+        "end": 2220256,
+        "type": "PackedResource"
+      },
+      "res_21E8D9": {
+        "start": 2222297,
+        "end": 2222587,
+        "type": "PackedResource"
+      },
+      "res_21F3AE": {
+        "start": 2225070,
+        "end": 2227218,
+        "type": "PackedResource"
+      },
+      "res_2280B6": {
+        "start": 2261174,
+        "end": 2261495,
+        "type": "PackedResource"
+      },
+      "res_2290BC": {
+        "start": 2265276,
+        "end": 2268747,
+        "type": "PackedResource"
+      },
+      "res_22A298": {
+        "start": 2269848,
+        "end": 2269975,
+        "type": "PackedResource"
+      },
+      "res_22B2F7": {
+        "start": 2274039,
+        "end": 2277220,
+        "type": "PackedResource"
+      },
+      "res_22C1B6": {
+        "start": 2277814,
+        "end": 2277953,
+        "type": "PackedResource"
+      },
+      "res_22D007": {
+        "start": 2281479,
+        "end": 2284649,
+        "type": "PackedResource"
+      },
+      "res_22E03E": {
+        "start": 2285630,
+        "end": 2286039,
+        "type": "PackedResource"
+      },
+      "res_22EC19": {
+        "start": 2288665,
+        "end": 2292216,
+        "type": "PackedResource"
+      },
+      "res_2381A7": {
+        "start": 2326951,
+        "end": 2326993,
+        "type": "PackedResource"
+      },
+      "res_238B72": {
+        "start": 2329458,
+        "end": 2332982,
+        "type": "PackedResource"
+      },
+      "res_239FE9": {
+        "start": 2334697,
+        "end": 2334945,
+        "type": "PackedResource"
+      },
+      "res_23AEB9": {
+        "start": 2338489,
+        "end": 2341817,
+        "type": "PackedResource"
+      },
+      "res_23BD88": {
+        "start": 2342280,
+        "end": 2342497,
+        "type": "PackedResource"
+      },
+      "res_23CB2C": {
+        "start": 2345772,
+        "end": 2348592,
+        "type": "PackedResource"
+      },
+      "res_23DA89": {
+        "start": 2349705,
+        "end": 2349914,
+        "type": "PackedResource"
+      },
+      "res_23DE88": {
+        "start": 2350728,
+        "end": 2352678,
+        "type": "PackedResource"
+      },
+      "res_23F53D": {
+        "start": 2356541,
+        "end": 2356552,
+        "type": "PackedResource"
+      },
+      "res_23F7BB": {
+        "start": 2357179,
+        "end": 2357388,
+        "type": "PackedResource"
+      },
+      "res_23FAA3": {
+        "start": 2357923,
+        "end": 2359018,
+        "type": "PackedResource"
+      },
+      "res_245490": {
+        "start": 2380944,
+        "end": 2381045,
+        "type": "PackedResource"
+      },
+      "res_2480B3": {
+        "start": 2392243,
+        "end": 2392469,
+        "type": "PackedResource"
+      },
+      "res_248D69": {
+        "start": 2395497,
+        "end": 2398968,
+        "type": "PackedResource"
+      },
+      "res_249E3D": {
+        "start": 2399805,
+        "end": 2400173,
+        "type": "PackedResource"
+      },
+      "res_24A735": {
+        "start": 2402101,
+        "end": 2405563,
+        "type": "PackedResource"
+      },
+      "res_24BA16": {
+        "start": 2406934,
+        "end": 2407163,
+        "type": "PackedResource"
+      },
+      "res_24C502": {
+        "start": 2409730,
+        "end": 2413139,
+        "type": "PackedResource"
+      },
+      "res_24D4CA": {
+        "start": 2413770,
+        "end": 2413893,
+        "type": "PackedResource"
+      },
+      "res_24DF25": {
+        "start": 2416421,
+        "end": 2419744,
+        "type": "PackedResource"
+      },
+      "res_24EEB2": {
+        "start": 2420402,
+        "end": 2420722,
+        "type": "PackedResource"
+      },
+      "res_24F691": {
+        "start": 2422417,
+        "end": 2424615,
+        "type": "PackedResource"
+      },
+      "res_25807D": {
+        "start": 2457725,
+        "end": 2457834,
+        "type": "PackedResource"
+      },
+      "res_258ED4": {
+        "start": 2461396,
+        "end": 2463907,
+        "type": "PackedResource"
+      },
+      "res_259AAC": {
+        "start": 2464428,
+        "end": 2464803,
+        "type": "PackedResource"
+      },
+      "res_25A474": {
+        "start": 2466932,
+        "end": 2469943,
+        "type": "PackedResource"
+      },
+      "res_25B490": {
+        "start": 2471056,
+        "end": 2471221,
+        "type": "PackedResource"
+      },
+      "res_25BD0C": {
+        "start": 2473228,
+        "end": 2476718,
+        "type": "PackedResource"
+      },
+      "res_25CE47": {
+        "start": 2477639,
+        "end": 2477801,
+        "type": "PackedResource"
+      },
+      "res_25DCD5": {
+        "start": 2481365,
+        "end": 2483745,
+        "type": "PackedResource"
+      },
+      "res_25E783": {
+        "start": 2484099,
+        "end": 2484331,
+        "type": "PackedResource"
+      },
+      "res_25F1D0": {
+        "start": 2486736,
+        "end": 2489432,
+        "type": "PackedResource"
+      },
+      "res_25FD77": {
+        "start": 2489719,
+        "end": 2489753,
+        "type": "PackedResource"
+      },
+      "res_25FDF6": {
+        "start": 2489846,
+        "end": 2490068,
+        "type": "PackedResource"
+      },
+      "res_268093": {
+        "start": 2523283,
+        "end": 2523529,
+        "type": "PackedResource"
+      },
+      "res_268CE8": {
+        "start": 2526440,
+        "end": 2528273,
+        "type": "PackedResource"
+      },
+      "res_2696F7": {
+        "start": 2529015,
+        "end": 2529178,
+        "type": "PackedResource"
+      },
+      "res_269FC1": {
+        "start": 2531265,
+        "end": 2534083,
+        "type": "PackedResource"
+      },
+      "res_26AC53": {
+        "start": 2534483,
+        "end": 2534808,
+        "type": "PackedResource"
+      },
+      "res_26B48A": {
+        "start": 2536586,
+        "end": 2539824,
+        "type": "PackedResource"
+      },
+      "res_26C22F": {
+        "start": 2540079,
+        "end": 2540372,
+        "type": "PackedResource"
+      },
+      "res_26CBE3": {
+        "start": 2542563,
+        "end": 2544654,
+        "type": "PackedResource"
+      },
+      "res_26D763": {
+        "start": 2545507,
+        "end": 2545786,
+        "type": "PackedResource"
+      },
+      "res_26DE7D": {
+        "start": 2547325,
+        "end": 2550214,
+        "type": "PackedResource"
+      },
+      "res_26EBA3": {
+        "start": 2550691,
+        "end": 2551017,
+        "type": "PackedResource"
+      },
+      "res_26F19B": {
+        "start": 2552219,
+        "end": 2554483,
+        "type": "PackedResource"
+      },
+      "res_275BCA": {
+        "start": 2579402,
+        "end": 2579454,
+        "type": "PackedResource"
+      },
+      "res_2780A7": {
+        "start": 2588839,
+        "end": 2589154,
+        "type": "PackedResource"
+      },
+      "res_278A40": {
+        "start": 2591296,
+        "end": 2593616,
+        "type": "PackedResource"
+      },
+      "res_279496": {
+        "start": 2593942,
+        "end": 2594212,
+        "type": "PackedResource"
+      },
+      "res_279B8F": {
+        "start": 2595727,
+        "end": 2598652,
+        "type": "PackedResource"
+      },
+      "res_27A883": {
+        "start": 2599043,
+        "end": 2599283,
+        "type": "PackedResource"
+      },
+      "res_27B1A8": {
+        "start": 2601384,
+        "end": 2603264,
+        "type": "PackedResource"
+      },
+      "res_27BC4B": {
+        "start": 2604107,
+        "end": 2604357,
+        "type": "PackedResource"
+      },
+      "res_27C383": {
+        "start": 2605955,
+        "end": 2607988,
+        "type": "PackedResource"
+      },
+      "res_27CF26": {
+        "start": 2608934,
+        "end": 2609256,
+        "type": "PackedResource"
+      },
+      "res_27D5B3": {
+        "start": 2610611,
+        "end": 2613412,
+        "type": "PackedResource"
+      },
+      "res_27E215": {
+        "start": 2613781,
+        "end": 2614042,
+        "type": "PackedResource"
+      },
+      "res_27E81C": {
+        "start": 2615324,
+        "end": 2618076,
+        "type": "PackedResource"
+      },
+      "res_27F3BF": {
+        "start": 2618303,
+        "end": 2618377,
+        "type": "PackedResource"
+      },
+      "res_27F8FE": {
+        "start": 2619646,
+        "end": 2621342,
+        "type": "PackedResource"
+      },
+      "res_28883A": {
+        "start": 2656314,
+        "end": 2658101,
+        "type": "PackedResource"
+      },
+      "res_2892D2": {
+        "start": 2659026,
+        "end": 2659301,
+        "type": "PackedResource"
+      },
+      "res_2899A8": {
+        "start": 2660776,
+        "end": 2662412,
+        "type": "PackedResource"
+      },
+      "res_28A35B": {
+        "start": 2663259,
+        "end": 2663401,
+        "type": "PackedResource"
+      },
+      "res_28A770": {
+        "start": 2664304,
+        "end": 2666449,
+        "type": "PackedResource"
+      },
+      "res_28B3CC": {
+        "start": 2667468,
+        "end": 2667840,
+        "type": "PackedResource"
+      },
+      "res_28BA0A": {
+        "start": 2669066,
+        "end": 2671485,
+        "type": "PackedResource"
+      },
+      "res_28C513": {
+        "start": 2671891,
+        "end": 2672182,
+        "type": "PackedResource"
+      },
+      "res_28CAAE": {
+        "start": 2673326,
+        "end": 2675671,
+        "type": "PackedResource"
+      },
+      "res_28D4F9": {
+        "start": 2675961,
+        "end": 2676228,
+        "type": "PackedResource"
+      },
+      "res_28D9D4": {
+        "start": 2677204,
+        "end": 2679747,
+        "type": "PackedResource"
+      },
+      "res_28E580": {
+        "start": 2680192,
+        "end": 2680334,
+        "type": "PackedResource"
+      },
+      "res_28EE1A": {
+        "start": 2682394,
+        "end": 2684294,
+        "type": "PackedResource"
+      },
+      "res_28F5DD": {
+        "start": 2684381,
+        "end": 2684596,
+        "type": "PackedResource"
+      },
+      "res_28F8F1": {
+        "start": 2685169,
+        "end": 2686669,
+        "type": "PackedResource"
+      },
+      "res_2950FD": {
+        "start": 2707709,
+        "end": 2707799,
+        "type": "PackedResource"
+      },
+      "res_2980C5": {
+        "start": 2719941,
+        "end": 2720182,
+        "type": "PackedResource"
+      },
+      "res_2985E6": {
+        "start": 2721254,
+        "end": 2723531,
+        "type": "PackedResource"
+      },
+      "res_2990A8": {
+        "start": 2724008,
+        "end": 2724329,
+        "type": "PackedResource"
+      },
+      "res_2996AB": {
+        "start": 2725547,
+        "end": 2727826,
+        "type": "PackedResource"
+      },
+      "res_29A0AE": {
+        "start": 2728110,
+        "end": 2728319,
+        "type": "PackedResource"
+      },
+      "res_29A5AA": {
+        "start": 2729386,
+        "end": 2731488,
+        "type": "PackedResource"
+      },
+      "res_29AFC9": {
+        "start": 2731977,
+        "end": 2732180,
+        "type": "PackedResource"
+      },
+      "res_29B518": {
+        "start": 2733336,
+        "end": 2735165,
+        "type": "PackedResource"
+      },
+      "res_29BE2A": {
+        "start": 2735658,
+        "end": 2735884,
+        "type": "PackedResource"
+      },
+      "res_29C1E3": {
+        "start": 2736611,
+        "end": 2738011,
+        "type": "PackedResource"
+      },
+      "res_29CFAF": {
+        "start": 2740143,
+        "end": 2742314,
+        "type": "PackedResource"
+      },
+      "res_29D88B": {
+        "start": 2742411,
+        "end": 2742470,
+        "type": "PackedResource"
+      },
+      "res_29DC83": {
+        "start": 2743427,
+        "end": 2745356,
+        "type": "PackedResource"
+      },
+      "res_29E567": {
+        "start": 2745703,
+        "end": 2745765,
+        "type": "PackedResource"
+      },
+      "res_29E9D9": {
+        "start": 2746841,
+        "end": 2748475,
+        "type": "PackedResource"
+      },
+      "res_29F2B7": {
+        "start": 2749111,
+        "end": 2749263,
+        "type": "PackedResource"
+      },
+      "res_29F68C": {
+        "start": 2750092,
+        "end": 2751270,
+        "type": "PackedResource"
+      },
+      "res_2A806E": {
+        "start": 2785390,
+        "end": 2785642,
+        "type": "PackedResource"
+      },
+      "res_2A84E7": {
+        "start": 2786535,
+        "end": 2788123,
+        "type": "PackedResource"
+      },
+      "res_2A8CD7": {
+        "start": 2788567,
+        "end": 2788810,
+        "type": "PackedResource"
+      },
+      "res_2A91BB": {
+        "start": 2789819,
+        "end": 2791337,
+        "type": "PackedResource"
+      },
+      "res_2A9FB7": {
+        "start": 2793399,
+        "end": 2794708,
+        "type": "PackedResource"
+      },
+      "res_2AA572": {
+        "start": 2794866,
+        "end": 2795045,
+        "type": "PackedResource"
+      },
+      "res_2AAA11": {
+        "start": 2796049,
+        "end": 2797744,
+        "type": "PackedResource"
+      },
+      "res_2AB14C": {
+        "start": 2797900,
+        "end": 2798064,
+        "type": "PackedResource"
+      },
+      "res_2AB750": {
+        "start": 2799440,
+        "end": 2800941,
+        "type": "PackedResource"
+      },
+      "res_2ABD5B": {
+        "start": 2800987,
+        "end": 2801106,
+        "type": "PackedResource"
+      },
+      "res_2AC0E7": {
+        "start": 2801895,
+        "end": 2803401,
+        "type": "PackedResource"
+      },
+      "res_2AC95E": {
+        "start": 2804062,
+        "end": 2804307,
+        "type": "PackedResource"
+      },
+      "res_2ACE67": {
+        "start": 2805351,
+        "end": 2806745,
+        "type": "PackedResource"
+      },
+      "res_2AD52B": {
+        "start": 2807083,
+        "end": 2807213,
+        "type": "PackedResource"
+      },
+      "res_2AD927": {
+        "start": 2808103,
+        "end": 2809585,
+        "type": "PackedResource"
+      },
+      "res_2AE028": {
+        "start": 2809896,
+        "end": 2810090,
+        "type": "PackedResource"
+      },
+      "res_2AE29B": {
+        "start": 2810523,
+        "end": 2811953,
+        "type": "PackedResource"
+      },
+      "res_2AEAE0": {
+        "start": 2812640,
+        "end": 2812793,
+        "type": "PackedResource"
+      },
+      "res_2AEDD2": {
+        "start": 2813394,
+        "end": 2815204,
+        "type": "PackedResource"
+      },
+      "res_2AF5DD": {
+        "start": 2815453,
+        "end": 2815626,
+        "type": "PackedResource"
+      },
+      "res_2AFA71": {
+        "start": 2816625,
+        "end": 2817821,
+        "type": "PackedResource"
+      },
+      "res_2B8032": {
+        "start": 2850866,
+        "end": 2851123,
+        "type": "PackedResource"
+      },
+      "res_2B8448": {
+        "start": 2851912,
+        "end": 2853586,
+        "type": "PackedResource"
+      },
+      "res_2B8B21": {
+        "start": 2853665,
+        "end": 2853795,
+        "type": "PackedResource"
+      },
+      "res_2B8EFD": {
+        "start": 2854653,
+        "end": 2856024,
+        "type": "PackedResource"
+      },
+      "res_2B95FE": {
+        "start": 2856446,
+        "end": 2856601,
+        "type": "PackedResource"
+      },
+      "res_2B991D": {
+        "start": 2857245,
+        "end": 2858768,
+        "type": "PackedResource"
+      },
+      "res_2BA372": {
+        "start": 2859890,
+        "end": 2861098,
+        "type": "PackedResource"
+      },
+      "res_2BAA45": {
+        "start": 2861637,
+        "end": 2861782,
+        "type": "PackedResource"
+      },
+      "res_2BAE27": {
+        "start": 2862631,
+        "end": 2863588,
+        "type": "PackedResource"
+      },
+      "res_2BB3DB": {
+        "start": 2864091,
+        "end": 2864191,
+        "type": "PackedResource"
+      },
+      "res_2BB79D": {
+        "start": 2865053,
+        "end": 2866375,
+        "type": "PackedResource"
+      },
+      "res_2BC129": {
+        "start": 2867497,
+        "end": 2869000,
+        "type": "PackedResource"
+      },
+      "res_2BC736": {
+        "start": 2869046,
+        "end": 2869217,
+        "type": "PackedResource"
+      },
+      "res_2BCA8B": {
+        "start": 2869899,
+        "end": 2871317,
+        "type": "PackedResource"
+      },
+      "res_2BD0C6": {
+        "start": 2871494,
+        "end": 2871749,
+        "type": "PackedResource"
+      },
+      "res_2BD404": {
+        "start": 2872324,
+        "end": 2873746,
+        "type": "PackedResource"
+      },
+      "res_2BDA1B": {
+        "start": 2873883,
+        "end": 2874108,
+        "type": "PackedResource"
+      },
+      "res_2BDCE7": {
+        "start": 2874599,
+        "end": 2875933,
+        "type": "PackedResource"
+      },
+      "res_2BE334": {
+        "start": 2876212,
+        "end": 2876422,
+        "type": "PackedResource"
+      },
+      "res_2BE64B": {
+        "start": 2877003,
+        "end": 2878453,
+        "type": "PackedResource"
+      },
+      "res_2BEC30": {
+        "start": 2878512,
+        "end": 2878687,
+        "type": "PackedResource"
+      },
+      "res_2BEFDE": {
+        "start": 2879454,
+        "end": 2880336,
+        "type": "PackedResource"
+      },
+      "res_2BF553": {
+        "start": 2880851,
+        "end": 2880877,
+        "type": "PackedResource"
+      },
+      "res_2BF890": {
+        "start": 2881680,
+        "end": 2882377,
+        "type": "PackedResource"
+      },
+      "res_2C8904": {
+        "start": 2918660,
+        "end": 2918787,
+        "type": "PackedResource"
+      },
+      "res_2C8CC2": {
+        "start": 2919618,
+        "end": 2920735,
+        "type": "PackedResource"
+      },
+      "res_2C9152": {
+        "start": 2920786,
+        "end": 2921072,
+        "type": "PackedResource"
+      },
+      "res_2C9502": {
+        "start": 2921730,
+        "end": 2922692,
+        "type": "PackedResource"
+      },
+      "res_2C99E6": {
+        "start": 2922982,
+        "end": 2923098,
+        "type": "PackedResource"
+      },
+      "res_2C9C61": {
+        "start": 2923617,
+        "end": 2924788,
+        "type": "PackedResource"
+      },
+      "res_2CA4A8": {
+        "start": 2925736,
+        "end": 2926981,
+        "type": "PackedResource"
+      },
+      "res_2CA9B3": {
+        "start": 2927027,
+        "end": 2927221,
+        "type": "PackedResource"
+      },
+      "res_2CACAB": {
+        "start": 2927787,
+        "end": 2928882,
+        "type": "PackedResource"
+      },
+      "res_2CB1CE": {
+        "start": 2929102,
+        "end": 2929204,
+        "type": "PackedResource"
+      },
+      "res_2CB39C": {
+        "start": 2929564,
+        "end": 2930993,
+        "type": "PackedResource"
+      },
+      "res_2CB9CB": {
+        "start": 2931147,
+        "end": 2931235,
+        "type": "PackedResource"
+      },
+      "res_2CBCCD": {
+        "start": 2931917,
+        "end": 2932760,
+        "type": "PackedResource"
+      },
+      "res_2CC151": {
+        "start": 2933073,
+        "end": 2933126,
+        "type": "PackedResource"
+      },
+      "res_2CC3E9": {
+        "start": 2933737,
+        "end": 2934969,
+        "type": "PackedResource"
+      },
+      "res_2CC8FB": {
+        "start": 2935035,
+        "end": 2935195,
+        "type": "PackedResource"
+      },
+      "res_2CCB3D": {
+        "start": 2935613,
+        "end": 2936826,
+        "type": "PackedResource"
+      },
+      "res_2CD037": {
+        "start": 2936887,
+        "end": 2936938,
+        "type": "PackedResource"
+      },
+      "res_2CD28F": {
+        "start": 2937487,
+        "end": 2938532,
+        "type": "PackedResource"
+      },
+      "res_2CD779": {
+        "start": 2938745,
+        "end": 2938861,
+        "type": "PackedResource"
+      },
+      "res_2CDB0A": {
+        "start": 2939658,
+        "end": 2940540,
+        "type": "PackedResource"
+      },
+      "res_2CDEDB": {
+        "start": 2940635,
+        "end": 2940718,
+        "type": "PackedResource"
+      },
+      "res_2CE12A": {
+        "start": 2941226,
+        "end": 2942050,
+        "type": "PackedResource"
+      },
+      "res_2CE5BF": {
+        "start": 2942399,
+        "end": 2942564,
+        "type": "PackedResource"
+      },
+      "res_2CE7DB": {
+        "start": 2942939,
+        "end": 2943912,
+        "type": "PackedResource"
+      },
+      "res_2CEF45": {
+        "start": 2944837,
+        "end": 2945816,
+        "type": "PackedResource"
+      },
+      "res_2CF3AE": {
+        "start": 2945966,
+        "end": 2946133,
+        "type": "PackedResource"
+      },
+      "res_2CF6A0": {
+        "start": 2946720,
+        "end": 2947629,
+        "type": "PackedResource"
+      },
+      "res_2CFA62": {
+        "start": 2947682,
+        "end": 2947797,
+        "type": "PackedResource"
+      },
+      "res_2CFBE8": {
+        "start": 2948072,
+        "end": 2948919,
+        "type": "PackedResource"
+      },
+      "res_2D802F": {
+        "start": 2981935,
+        "end": 2982063,
+        "type": "PackedResource"
+      },
+      "res_2D81BA": {
+        "start": 2982330,
+        "end": 2982981,
+        "type": "PackedResource"
+      },
+      "res_2D868C": {
+        "start": 2983564,
+        "end": 2983709,
+        "type": "PackedResource"
+      },
+      "res_2D8901": {
+        "start": 2984193,
+        "end": 2984992,
+        "type": "PackedResource"
+      },
+      "res_2D8D02": {
+        "start": 2985218,
+        "end": 2985330,
+        "type": "PackedResource"
+      },
+      "res_2D8F88": {
+        "start": 2985864,
+        "end": 2986575,
+        "type": "PackedResource"
+      },
+      "res_2D933E": {
+        "start": 2986814,
+        "end": 2986997,
+        "type": "PackedResource"
+      },
+      "res_2D95CF": {
+        "start": 2987471,
+        "end": 2988325,
+        "type": "PackedResource"
+      },
+      "res_2D9978": {
+        "start": 2988408,
+        "end": 2988554,
+        "type": "PackedResource"
+      },
+      "res_2D9B6B": {
+        "start": 2988907,
+        "end": 2989617,
+        "type": "PackedResource"
+      },
+      "res_2D9FCA": {
+        "start": 2990026,
+        "end": 2990081,
+        "type": "PackedResource"
+      },
+      "res_2DA1F4": {
+        "start": 2990580,
+        "end": 2991477,
+        "type": "PackedResource"
+      },
+      "res_2DA5AB": {
+        "start": 2991531,
+        "end": 2991772,
+        "type": "PackedResource"
+      },
+      "res_2DA7B8": {
+        "start": 2992056,
+        "end": 2992963,
+        "type": "PackedResource"
+      },
+      "res_2DAB8F": {
+        "start": 2993039,
+        "end": 2993205,
+        "type": "PackedResource"
+      },
+      "res_2DAD84": {
+        "start": 2993540,
+        "end": 2994204,
+        "type": "PackedResource"
+      },
+      "res_2DB0D5": {
+        "start": 2994389,
+        "end": 2994543,
+        "type": "PackedResource"
+      },
+      "res_2DB241": {
+        "start": 2994753,
+        "end": 2995469,
+        "type": "PackedResource"
+      },
+      "res_2DB539": {
+        "start": 2995513,
+        "end": 2995677,
+        "type": "PackedResource"
+      },
+      "res_2DB69E": {
+        "start": 2995870,
+        "end": 2996577,
+        "type": "PackedResource"
+      },
+      "res_2DBC69": {
+        "start": 2997353,
+        "end": 2997626,
+        "type": "PackedResource"
+      },
+      "res_2DBDB4": {
+        "start": 2997684,
+        "end": 2997762,
+        "type": "PackedResource"
+      },
+      "res_2DBEAD": {
+        "start": 2997933,
+        "end": 2998603,
+        "type": "PackedResource"
+      },
+      "res_2DC1AB": {
+        "start": 2998699,
+        "end": 2998824,
+        "type": "PackedResource"
+      },
+      "res_2DC2F7": {
+        "start": 2999031,
+        "end": 2999635,
+        "type": "PackedResource"
+      },
+      "res_2DC582": {
+        "start": 2999682,
+        "end": 2999764,
+        "type": "PackedResource"
+      },
+      "res_2DC67D": {
+        "start": 2999933,
+        "end": 3000405,
+        "type": "PackedResource"
+      },
+      "res_2DC8F2": {
+        "start": 3000562,
+        "end": 3000648,
+        "type": "PackedResource"
+      },
+      "res_2DC9E1": {
+        "start": 3000801,
+        "end": 3001322,
+        "type": "PackedResource"
+      },
+      "res_2DCD50": {
+        "start": 3001680,
+        "end": 3002035,
+        "type": "PackedResource"
+      },
+      "res_2DD024": {
+        "start": 3002404,
+        "end": 3002764,
+        "type": "PackedResource"
+      }
+    }
+  }
+}
