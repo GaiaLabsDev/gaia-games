@@ -1,0 +1,9 @@
+{
+    "text_chars": "64 characters for the packed codes $00-$3F. Its last two bytes are also read as the unused first entry of text_word_offsets.",
+    "text_long_word_offsets": "256 offsets into text_long_words, for the packed code $C0 and its byte.",
+    "text_long_words": "The words of the code $C0, each ending with 0.",
+    "text_pairs": "64 pairs of characters for the packed codes $80-$BF. A second character 0 ends the text.",
+    "text_pointer_table": "3,002 pointers of 3 bytes, one per display text; the id is the byte offset. Bits 0-14: offset in the lower half of a bank; bits 15-22: the bank minus $C0; bit 23: the text is packed (TextUnpack).",
+    "text_word_offsets": "63 offsets into text_words, for the packed codes $C1-$FF.",
+    "text_words": "The words of the codes $C1-$FF, each ending with 0."
+}

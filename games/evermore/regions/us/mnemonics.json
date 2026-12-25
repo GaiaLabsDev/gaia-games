@@ -20,5 +20,6 @@
     "3974": "mapOriginX",
     "3976": "mapOriginY",
     "8792": "gameFlags",
-    "10292": "scriptTempVars"
+    "10292": "scriptTempVars",
+    "8378398": "textUnpackBuffer"
 }

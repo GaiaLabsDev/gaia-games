@@ -238,7 +238,7 @@
                 "binary_0CCC72": { "start": 838770, "end": 838834, "type": "Binary" },
                 "code_0CCCB2": { "start": 838834, "end": 838963, "type": "Code" },
                 "binary_0CCD33": { "start": 838963, "end": 839044, "type": "Binary" },
-                "code_0CCD84": { "start": 839044, "end": 839721, "type": "Code" },
+                "TextUnpack": { "start": 839044, "end": 839721, "type": "Code" },
                 "binary_0CD029": { "start": 839721, "end": 839735, "type": "Binary" },
                 "code_0CD037": { "start": 839735, "end": 839772, "type": "Code" },
                 "binary_0CD05C": { "start": 839772, "end": 839781, "type": "Binary" },
@@ -639,7 +639,15 @@
                 "code_11C73F": { "start": 1165119, "end": 1166142, "type": "Code" },
                 "binary_11CB3E": { "start": 1166142, "end": 1166234, "type": "Binary" },
                 "code_11CB9A": { "start": 1166234, "end": 1166373, "type": "Code" },
-                "binary_11CC25": { "start": 1166373, "end": 1179648, "type": "Binary" }
+                "binary_11CC25": { "start": 1166373, "end": 1167360, "type": "Binary" },
+                "text_pointer_table": { "start": 1167360, "end": 1176366, "type": "Binary" },
+                "text_pairs": { "start": 1176366, "end": 1176494, "type": "Binary" },
+                "text_chars": { "start": 1176494, "end": 1176558, "type": "Binary" },
+                "text_word_offsets": { "start": 1176558, "end": 1176684, "type": "Binary" },
+                "text_long_word_offsets": { "start": 1176684, "end": 1177196, "type": "Binary" },
+                "text_words": { "start": 1177196, "end": 1177557, "type": "Text" },
+                "text_long_words": { "start": 1177557, "end": 1179272, "type": "Text" },
+                "binary_11FE88": { "start": 1179272, "end": 1179648, "type": "Binary" }
             }
         },
         "chunk_120000": {
