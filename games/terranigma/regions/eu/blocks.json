@@ -2721,7 +2721,11 @@
                 "code_0DB848": { "start": 899144, "end": 899338, "type": "Code" },
                 "binary_0DB90A": { "start": 899338, "end": 899370, "type": "Binary" },
                 "binary_0DB92A": { "start": 899370, "end": 899931, "type": "level_stats" },
-                "binary_0DBB5B": { "start": 899931, "end": 902992, "type": "Binary" },
+                "binary_0DBB5B": { "start": 899931, "end": 900187, "type": "word_pair" },
+                "binary_0DBC5B": { "start": 900187, "end": 900291, "type": "Word" },
+                "binary_0DBCC3": { "start": 900291, "end": 900293, "type": "Word" },
+                "binary_0DBCC5": { "start": 900293, "end": 900489, "type": "&Binary" },
+                "binary_0DBD89": { "start": 900489, "end": 902992, "type": "Binary" },
                 "binary_0DC750": { "start": 902992, "end": 903073, "type": "Code" },
                 "binary_0DC7A1": { "start": 903073, "end": 917504, "type": "Binary" }
             }
