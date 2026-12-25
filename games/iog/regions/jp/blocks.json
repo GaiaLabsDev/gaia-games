@@ -96,13 +96,13 @@
             "parts": {
                 "code_028000": { "start": 163840, "end": 168657, "type": "Code" },
                 "spc_0292D1": { "start": 168657, "end": 176276, "type": "Binary" },
-                "code_list_02B094": { "start": 176276, "end": 195821, "type": "&Code" }
+                "DialogStringCommandTable": { "start": 176276, "end": 195821, "type": "&Code" }
             }
         },
         "chunk_038000": {
             "parts": {
                 "code_038000": { "start": 229376, "end": 230350, "type": "Code" },
-                "word_0383CE": { "start": 230350, "end": 230408, "type": "Word" },
+                "RadarBorderColorTable": { "start": 230350, "end": 230408, "type": "Word" },
                 "ItemUseDispatch": { "start": 230408, "end": 231080, "type": "Code" },
                 "code_0386A8": { "start": 231080, "end": 231755, "type": "Code" },
                 "dialogstring_03894B": { "start": 231755, "end": 231777, "type": "DialogString" },
