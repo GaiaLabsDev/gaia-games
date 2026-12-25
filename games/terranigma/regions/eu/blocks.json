@@ -5838,7 +5838,10 @@
                 "binary_19C2AE": { "start": 1688238, "end": 1688368, "type": "&layer_mode" },
                 "binary_19C330": { "start": 1688368, "end": 1688378, "type": "Binary" },
                 "binary_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
-                "binary_19C57A": { "start": 1688954, "end": 1703936, "type": "Binary" }
+                "binary_19C57A": { "start": 1688954, "end": 1693785, "type": "Binary" },
+                "binary_19D859": { "start": 1693785, "end": 1696005, "type": "&Binary" },
+                "binary_19E105": { "start": 1696005, "end": 1697031, "type": "Binary" },
+                "binary_19E507": { "start": 1697031, "end": 1703936, "type": "Binary" }
             }
         },
         "chunk_1A0000": {
