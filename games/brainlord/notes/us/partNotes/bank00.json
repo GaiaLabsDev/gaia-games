@@ -217,7 +217,7 @@
     "MenuLeave2Set": "Sets the handler MenuLeave2.",
     "MenuLeave4": "This menu ends and sets +$33 of the menu before to 4.",
     "MenuListInput": "Up, down and Enter in a list that scrolls.",
-    "MenuListInputDebug": "$72 = $FF, then the list input; with the debug code set, L in the first menu picks line 5.",
+    "MenuListInputDebug": "$72 = $FF, then falls into MenuItemsDebugCheck: with debug_unlocked $56, in the first menu and with Select held, picks line 5 (the debug menu).",
     "MenuMagic": "Main menu, line Magic.",
     "MenuMagicBack": "Sets the menu handler to MenuBack.",
     "MenuMagicText": "Runs the magic text until confirm or cancel.",

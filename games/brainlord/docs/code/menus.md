@@ -17,6 +17,23 @@ A menu is not in the object lists. It runs in one of the eight fixed slots from 
 
 In the listing these fields have the names of the first menu slot, `$0480` (`$D_menu_answer, X` is +`$33`).
 
+## Routines
+
+| Routine | When it runs, what it does |
+|---|---|
+| `MenuFieldWatch` | every frame in the field: opens the main menu when Start is held (not at 0 HP, during a pause, in the arena or right after a fade-in) and starts the talk text of the player |
+| `MenuInit` | first step of every menu: takes the window, lines and handlers from `$82`, `$85`, `$88` |
+| `WindowOpen`, `WindowSaveBehind` | keep the tiles behind the window (+`$30`) and draw the frame |
+| `MenuDrawItems` | draws the lines (+`$3A`) |
+| `WindowUpload` | sends the window to video memory, from the middle out |
+| `MenuDrawCursor` | the blinking cursor in front of the lines |
+| `MenuInput`, `MenuListInput` | up, down and Enter in a fixed list, or in one that scrolls |
+| `MenuChildOpen` | sound 1, then the handler of the line picked opens its menu in the next slot |
+| `MenuMainInput` | the main menu; cancel closes it and goes back to the field (`MenuMainCloseResume`) |
+| `MenuListInputDebug`, `MenuItemsDebugCheck` | list input of the main menu, with the way into the debug menu (below) |
+| `WindowClose` | puts back the tiles behind the window |
+| `MenuBack`, `MenuLeave2`, `MenuLeave4` | end the menu and set the answer of the one before to 0, 2 or 4 |
+
 ## Life of a menu
 
 1. The handler loads the window (`$82`), the lines (`$85`) and the handlers (`$88`) and calls `MenuInit`.
