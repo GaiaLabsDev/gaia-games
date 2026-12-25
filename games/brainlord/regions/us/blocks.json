@@ -1500,7 +1500,7 @@
                 "move_paths_14264C": { "start": 1320524, "end": 1320716, "type": "@path" },
                 "move_paths_14270C": { "start": 1320716, "end": 1320908, "type": "@path" },
                 "move_paths_1427CC": { "start": 1320908, "end": 1321100, "type": "@path" },
-                "path_14288C": { "start": 1321100, "end": 1324935, "type": "path" },
+                "path_none": { "start": 1321100, "end": 1324935, "type": "path" },
                 "Sound13Every256": { "start": 1324935, "end": 1325034, "type": "Code" }
             }
         },

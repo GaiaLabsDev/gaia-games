@@ -77,6 +77,7 @@
     "1316019": "PlayerDieStepObject",
     "1316039": "PlayerReturn",
     "1316645": "chase_speeds",
+    "1321085": "path_none",
     "1324920": "Sound13Every256",
     "1324943": "Sound2BAtTime",
     "1324966": "ObjectIsOnScreen",

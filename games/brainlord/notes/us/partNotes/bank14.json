@@ -304,6 +304,7 @@
     "ObjectHitBySwordSwing": "Carry set when the player is in the sword swing (handler AttackSwordStep at $C0:7BF6, +$52 = $12) and the object is within $10 pixels of the point in front of the player (offset from cell_ahead_offsets by player_direction).",
     "ObjectIsOnScreen": "Carry clear = on the screen, height limits $74 and $76.",
     "ObjectOffScreenResult": "Not called. $72 = $FF and carry set.",
+    "path_none": "Four steps that do not move; 128 entries of move_table_142274 point to it.",
     "PersonAppearBlink": "A person spawned by a text event: blinks (drawn on some frames only) until the timer +$68 runs out, then a random wait of $40-$BF frames and PersonWait.",
     "PersonsAnimByDirection": "Starts the animation for the direction in +$62 (and bit 2 of the direction) from the table at +$74.",
     "PersonsAnimUpload": "When obj_tile_box is set, uploads the sprite, starts the animation kept in obj_speed_table and clears obj_tile_box.",

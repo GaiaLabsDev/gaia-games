@@ -1,7 +1,11 @@
 {
     "394824": "arena_opponents",
     "394876": "arena_moves_table",
+    "395004": "map_entry_fall_default",
     "416635": "return_point_table",
+    "419119": "door_list_empty",
+    "421507": "text_question_end",
+    "421508": "text_empty",
     "421899": "text_name_ok",
     "422148": "name_magic_shot",
     "422159": "name_magic_shield",

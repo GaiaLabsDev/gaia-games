@@ -3,5 +3,6 @@
     "349565": "chest_contents",
     "351616": "random_cell_pairs",
     "351754": "tile_swap_spawn_words",
-    "351766": "tile_swaps"
+    "351766": "tile_swaps",
+    "359380": "spawn_list_empty"
 }

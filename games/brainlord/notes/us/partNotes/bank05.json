@@ -2,6 +2,7 @@
     "event_handlers_0511C4": "Routines of the load events by event type, long pointers.",
     "inn_prices_050000": "Prices of the inns.",
     "RoomRecordNothing": "Empty handler of the record types that are not used.",
+    "spawn_list_empty": "Spawn lists with no entry, used by the many rooms without enemies.",
     "text_table_050010": "Text by person number, 210 long pointers.",
     "tile_steps_table_0556F2": "Tile changes of trigger 04.",
     "tile_steps_table_055759": "Tile changes of trigger and event 05; the event shows the last step at once.",
