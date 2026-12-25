@@ -1,4 +1,5 @@
 {
+    "arena_knife_fighter_anims": "The animations of enemy 1F (enemy_1f_anims). The other arena fighters also use the animations of their field enemy.",
     "ArenaArmoredGiantAnim": "Starts the animation for the direction in +$60 (0-3) from the table at arg_ptr1 (armored giant frames).",
     "ArenaArmoredGiantAStart": "Object spawned by SpawnArenaArmoredGiantA, SpawnArenaArmoredGiantB.",
     "ArenaArmoredGiantAttack": "The attack: on animation step 1 uses the weapon box by direction (box_14F476), tests the hits (ArenaFighterHits) and goes on with its move.",
