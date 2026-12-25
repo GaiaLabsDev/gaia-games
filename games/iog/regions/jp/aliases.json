@@ -591,6 +591,7 @@
     "byte_00B1CE": "bitmasks_bit_position",
     "byte_02F677": "BitMaskTable",
     "byte_03CE2E": "BitMaskTable_Wram",
+    "chunk_068000": "sp58_missed_flight",
     "chunk_078000": "wa78_intro",
     "chunk_088000": "nvAC_bones",
     "code_008013": "IrqHandler",

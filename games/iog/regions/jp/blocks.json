@@ -108,11 +108,6 @@
                 "actor_def_058000": { "start": 363165, "end": 363391, "type": "actor-def" }
             }
         },
-        "chunk_068000": {
-            "parts": {
-                "sp58_missed_flight": { "start": 425984, "end": 448608, "type": "actor-def" }
-            }
-        },
         "chunk_098000": {
             "parts": {
                 "dialogstring_09AE41": { "start": 634433, "end": 638037, "type": "DialogString" }
@@ -1357,6 +1352,7 @@
         },
         "StopPlayerOnDeath": { "start": 62631, "end": 62653, "type": "Code" },
         "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62851, "type": "Code" },
+        "ActorDisplayModeSwap": { "start": 440235, "end": 440258, "type": "Code" },
         "SetPlayerIgnoreContactFlag": { "start": 697009, "end": 697066, "type": "Code" },
         "EnemyPositionSnap": { "start": 697066, "end": 697152, "type": "Code" },
         "EnemyInitBasic": { "start": 697152, "end": 697183, "type": "Code" },
@@ -1401,6 +1397,13 @@
         "sg54_pressure_switch": { "start": 392232, "end": 392266, "type": "actor-def", "scene": "garden_west_underside" },
         "sg4D_jump_handler": { "start": 392266, "end": 392607, "type": "actor-def" },
         "sg51_statue": { "start": 392607, "end": 392662, "type": "actor-def", "scene": "garden_southwest" },
+        "sp58_missed_flight": {
+            "scene": "garden_descent",
+            "parts": {
+                "sp58_missed_flight": { "start": 425984, "end": 426869, "type": "actor-def" },
+                "sp58_monologue": { "start": 426869, "end": 427101, "type": "actor-def" }
+            }
+        },
         "sg4E_nitropede": {
             "parts": {
                 "sg4E_nitropede1": { "start": 706274, "end": 706299, "type": "actor-def" },
@@ -1753,5 +1756,83 @@
     "ending": {
         "s90_changed_world": { "start": 638037, "end": 638444, "type": "actor-def", "scene": "ending_changed_world" },
         "s89_new_babel": { "start": 638444, "end": 645328, "type": "actor-def", "scene": "ending_new_babel" }
+    },
+    "seaside_palace": {
+        "sp5A_monologue": { "start": 427101, "end": 427449, "type": "actor-def", "scene": "palace_main" },
+        "sp5B_kara": { "start": 427449, "end": 427551, "type": "actor-def", "scene": "palace_rooms" },
+        "sp5B_lily": { "start": 427551, "end": 427997, "type": "actor-def", "scene": "palace_rooms" },
+        "sp5B_erik": { "start": 427997, "end": 428114, "type": "actor-def", "scene": "palace_rooms" },
+        "sp5B_lance": { "start": 428114, "end": 428203, "type": "actor-def", "scene": "palace_rooms" },
+        "sp5B_neil": { "start": 428203, "end": 428293, "type": "actor-def", "scene": "palace_rooms" },
+        "sp5A_phantom_ribber": { "start": 428293, "end": 428465, "type": "actor-def", "scene": "palace_main" },
+        "sp5A_villagers": { "start": 428465, "end": 429801, "type": "actor-def", "scene": "palace_main" },
+        "sp5C_key_coffin": { "start": 429801, "end": 430225, "type": "actor-def", "scene": "palace_coffins" },
+        "sp5C_stone_coffin": { "start": 430225, "end": 430788, "type": "actor-def", "scene": "palace_coffins" },
+        "sp5D_fountain": { "start": 430788, "end": 431074, "type": "actor-def", "scene": "palace_fountain" },
+        "sp5A_voice": { "start": 431074, "end": 431520, "type": "actor-def", "scene": "palace_main" },
+        "sp5E_passageway": { "start": 431520, "end": 431638, "type": "actor-def", "scene": "palace_passageway" }
+    },
+    "mu": {
+        "mu61_hint": { "start": 431638, "end": 431873, "type": "actor-def", "scene": "mu_south" },
+        "mu62_hope_statue": { "start": 431873, "end": 432150, "type": "actor-def", "scene": "mu_west" },
+        "mu63_spirits": { "start": 432150, "end": 432754, "type": "actor-def", "scene": "mu_prayer_room" },
+        "mu66_altar1": { "start": 432754, "end": 432821, "type": "actor-def", "scene": "mu_altar_room" },
+        "mu66_altar2": { "start": 432821, "end": 432845, "type": "actor-def", "scene": "mu_altar_room" },
+        "mu66_altar_dialog": { "start": 432845, "end": 432931, "type": "actor-def", "scene": "mu_altar_room" },
+        "mu60_floor_spikes": { "start": 432931, "end": 432985, "type": "actor-def" },
+        "mu64_switch_spikes": { "start": 432985, "end": 433031, "type": "actor-def", "scene": "mu_connector" },
+        "mu60_force_ball": { "start": 433031, "end": 433270, "type": "actor-def" },
+        "mu66_rama_spirits": { "start": 433270, "end": 435632, "type": "actor-def", "scene": "mu_altar_room" },
+        "mu67_neil_lily": {
+            "scene": "mu_vampire_lair",
+            "parts": {
+                "mu67_neil": { "start": 435632, "end": 435860, "type": "actor-def" }
+            }
+        },
+        "mu67_lair_curtain": { "start": 435860, "end": 436528, "type": "actor-def", "scene": "mu_vampire_lair" }
+    },
+    "angel_village": {
+        "st68_campfire": { "start": 436528, "end": 436568, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_neil": { "start": 436568, "end": 437285, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_erik": { "start": 437285, "end": 437490, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_lance": { "start": 437490, "end": 437619, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_kara": { "start": 437619, "end": 439065, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_lily": { "start": 439065, "end": 439828, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_mushrooms": { "start": 439828, "end": 440048, "type": "actor-def", "scene": "undersea_tunnel" },
+        "st68_ambient_bubbles": { "start": 440048, "end": 440235, "type": "actor-def", "scene": "undersea_tunnel" },
+        "av69_signs": { "start": 440258, "end": 440369, "type": "actor-def", "scene": "angel_entrance" },
+        "av69_lance": { "start": 440369, "end": 440736, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_lance": { "start": 440736, "end": 441718, "type": "actor-def", "scene": "angel_annex" },
+        "av69_neil": { "start": 441718, "end": 441780, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_neil": { "start": 441780, "end": 442147, "type": "actor-def", "scene": "angel_annex" },
+        "av69_lily": { "start": 442147, "end": 442358, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_lily": { "start": 442358, "end": 442542, "type": "actor-def", "scene": "angel_annex" },
+        "av69_kara": { "start": 442542, "end": 442824, "type": "actor-def", "scene": "angel_entrance" },
+        "av69_erik": { "start": 442824, "end": 442903, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_erik": { "start": 442903, "end": 443464, "type": "actor-def", "scene": "angel_annex" },
+        "av6B_ocean_ache": { "start": 443464, "end": 443595, "type": "actor-def", "scene": "angel_village" },
+        "av6B_villagers1": { "start": 443595, "end": 444185, "type": "actor-def", "scene": "angel_village" },
+        "av6C_villagers4": { "start": 444185, "end": 444384, "type": "actor-def", "scene": "angel_rooms" },
+        "av6B_villagers2": { "start": 444384, "end": 444607, "type": "actor-def", "scene": "angel_village" },
+        "av6B_villagers3": { "start": 444607, "end": 444934, "type": "actor-def", "scene": "angel_village" },
+        "av6C_villagers5": { "start": 444934, "end": 445206, "type": "actor-def", "scene": "angel_rooms" },
+        "av74_ishtar": { "start": 445206, "end": 445639, "type": "actor-def", "scene": "angel_tunnel_rooms" },
+        "av6C_only_sleeping": { "start": 445639, "end": 445702, "type": "actor-def", "scene": "angel_rooms" },
+        "av6B_musician": { "start": 445702, "end": 445793, "type": "actor-def", "scene": "angel_village" },
+        "av6C_harpist": { "start": 445793, "end": 445809, "type": "actor-def", "scene": "angel_rooms" },
+        "av6C_portrait": { "start": 445809, "end": 445835, "type": "actor-def" },
+        "av74_kara": { "start": 445835, "end": 446800, "type": "actor-def", "scene": "angel_tunnel_rooms" },
+        "av6B_flame": { "start": 446800, "end": 446820, "type": "actor-def" },
+        "av6D_flame_left": { "start": 446820, "end": 446835, "type": "actor-def" },
+        "av6D_flame_right": { "start": 446835, "end": 446852, "type": "actor-def" },
+        "av70_flame_center": { "start": 446852, "end": 446867, "type": "actor-def", "scene": "angel_tunnel_river" },
+        "av70_hidden_passage": { "start": 446867, "end": 446997, "type": "actor-def", "scene": "angel_tunnel_river" },
+        "av70_crawlspace": { "start": 446997, "end": 447083, "type": "actor-def", "scene": "angel_tunnel_river" },
+        "av71_wind_effect": { "start": 447083, "end": 447186, "type": "actor-def", "scene": "angel_tunnel_wind" },
+        "av73_waterfall_sound": { "start": 447186, "end": 447268, "type": "actor-def", "scene": "angel_tunnel_waterfall" },
+        "av6B_door": { "start": 447268, "end": 447309, "type": "actor-def", "scene": "angel_village" },
+        "av75_voice_doors": { "start": 447309, "end": 447606, "type": "actor-def", "scene": "angel_tunnel_test" },
+        "av75_voice_rooms": { "start": 447606, "end": 448489, "type": "actor-def", "scene": "angel_tunnel_test" },
+        "av75_apprentice": { "start": 448489, "end": 448608, "type": "actor-def", "scene": "angel_tunnel_test" }
     }
 }
