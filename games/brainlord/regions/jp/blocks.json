@@ -13,7 +13,7 @@
                 "TitleSeqAttractDemoEnd": { "start": 266, "end": 1133, "type": "Code" },
                 "binary_00046D": { "start": 1133, "end": 1135, "type": "Binary" },
                 "words_00046F": { "start": 1135, "end": 1169, "type": "Word" },
-                "TitleSequenceStep3": { "start": 1169, "end": 2757, "type": "Code" },
+                "TitleSeqLogoZoom": { "start": 1169, "end": 2757, "type": "Code" },
                 "demo_input_table_000AC5": { "start": 2757, "end": 2769, "type": "data_pointer" },
                 "TitleSeqStartPressed": { "start": 2769, "end": 3158, "type": "Code" }
             }

@@ -62,7 +62,7 @@ A new game always reads the first record (Remeer: 6 HP, weapon 1, armor 1, helme
 | +24 | eight item words, added to the item list |
 | +40 | map entry pointer (`$03A8`) |
 
-`$0392` goes 0, 1, 2, 0 … each time a demo ends or is left (`TitleSequenceStep1` and the block before it, `loc_000BC5`). A pointer table at `$C0:0BED`, read with the same index, points to the recorded button presses of the demos: `demoinput_015000`, `demoinput_015A00` and `demoinput_016400`, one word per frame for `$500` frames, copied to `$03C7` (`code_000B66`).
+`$0392` goes 0, 1, 2, 0 … each time a demo ends or is left (`TitleSeqReloadAfterDemo` and the block before it, `loc_000BC5`). A pointer table at `$C0:0BED`, read with the same index, points to the recorded button presses of the demos: `demoinput_015000`, `demoinput_015A00` and `demoinput_016400`, one word per frame for `$500` frames, copied to `$03C7` (`code_000B66`).
 
 ## Checks against the walkthrough
 

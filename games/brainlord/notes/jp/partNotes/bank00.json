@@ -1,6 +1,6 @@
 {
     "MenuTalkText": "Handler step; set by code_001097, itself. JP does not look at $text_routine_state when the text has ended; US clears it there when it is 2 and leaves at once.",
     "TitleSeqPushStartTest": "After $280 frames ($300 once title_start_allowed is set), sets title_start_allowed; carry set when Start is not held.",
-    "TitleSequenceStep1": "Handler step; set by TitleSeqAttractDemoSub2. Loads mode7_screen_0650EF, uploads the sprites, turns the screen on and spawns FadeInAfterUploads (US does neither of the last two here). The next step is code_000663+9: JP has no routine TitleSequenceStep2, its code follows the sound reset at code_000663, which the later title steps jump back to.",
-    "TitleSequenceStep8Object": "Object spawned by TitleSequenceStep8: by its counter +$50 it changes palettes ($360, $340) and starts animations; it is deleted at $08BF (US $09E7). JP starts the third animation without the US test for +$50 below $0280, and uses $0280 where US uses $0200."
+    "TitleSeqReloadAfterDemo": "Handler step; set by TitleSeqAttractDemoSub2. Loads mode7_screen_0650EF, uploads the sprites, turns the screen on and spawns FadeInAfterUploads (US does neither of the last two here). The next step is code_000663+9: JP has no routine TitleSequenceStep2, its code follows the sound reset at code_000663, which the later title steps jump back to.",
+    "TitleSequenceStep8Object": "Object spawned by TitleSeqPresentsZoom: by its counter +$50 it changes palettes ($360, $340) and starts animations; it is deleted at $08BF (US $09E7). JP starts the third animation without the US test for +$50 below $0280, and uses $0280 where US uses $0200."
 }

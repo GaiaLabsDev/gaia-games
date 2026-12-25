@@ -70,7 +70,7 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 ## Title
 
 - One title frame (`frame_def_00002E`) has 51 pieces in the US ROM and 31 in the Japanese one.
-- The US title sequence has one more step (`TitleSequenceStep2`) and other waiting times.
+- The US title sequence has one more step (`TitleSeqReloadScreenOn`) and other waiting times.
 
 ## Texts
 
