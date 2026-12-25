@@ -340,3 +340,14 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
 The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteDescriptorSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+
+## Records in RAM (records.json, 2026-12-25)
+
+Records in the display engine heap have no fixed address: the code reaches them through a pointer, and records.json names their fields. The extraction prints a field as `$R_<record>_<field>, X`.
+
+| Record | Reached through | Size | Fields |
+|---|---|---|---|
+| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, sprite +$10, window +$12, tileX +$14, tileY +$15 (map tile of the window) |
+| `windowObject` | `windowViewSlots` | $10, 5 slots | template +$00 (address of the $1E:8A08 record), id +$02, flags +$03, palette +$04, tilemap +$06, width +$08, height +$09, posX +$0A, posY +$0B (tiles), openCount +$0C, tiles +$0E (tile buffer) |
+
+Where the code reloads a pointer from its stack frame, overrides.json says what X or Y holds (`recordX`, `recordY`).
