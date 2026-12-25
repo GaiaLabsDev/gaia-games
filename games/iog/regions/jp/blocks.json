@@ -100,11 +100,7 @@
         "chunk_038000": {
             "parts": {
                 "code_038000": { "start": 229376, "end": 230350, "type": "Code" },
-                "RadarBorderColorTable": { "start": 230350, "end": 230408, "type": "Word" },
-                "ItemUseDispatch": { "start": 230408, "end": 231080, "type": "Code" },
-                "code_0386A8": { "start": 231080, "end": 231755, "type": "Code" },
-                "dialogstring_03894B": { "start": 231755, "end": 231777, "type": "DialogString" },
-                "UseItem_WindFlute_Effect": { "start": 231777, "end": 240319, "type": "Code" }
+                "RadarBorderColorTable": { "start": 230350, "end": 230408, "type": "Word" }
             }
         },
         "chunk_058000": {
@@ -191,7 +187,7 @@
         },
         "chunk_3B7DD": {
             "parts": {
-                "code_3B7DD": { "start": 243677, "end": 255682, "type": "Code" }
+                "code_3B7DD": { "start": 243677, "end": 243841, "type": "Code" }
             }
         },
         "palette_bundles": { "start": 1474560, "end": 1496414, "type": "&palette-bundle" },
@@ -515,7 +511,76 @@
                 "CameraFullRefresh": { "start": 175025, "end": 176223, "type": "Code" }
             }
         },
-        "DialogStringRenderer": { "start": 176223, "end": 176276, "type": "Code", "scene": "engine" }
+        "DialogStringRenderer": { "start": 176223, "end": 176276, "type": "Code", "scene": "engine" },
+        "WorldMapSplitEffect": { "start": 238982, "end": 239240, "type": "Code", "scene": "world_map" },
+        "item_use_system": {
+            "scene": "inventory",
+            "parts": {
+                "ItemUseDispatch": { "start": 230408, "end": 231080, "type": "Code" },
+                "code_0386A8": { "start": 231080, "end": 231755, "type": "Code" },
+                "dialogstring_03894B": { "start": 231755, "end": 231777, "type": "DialogString" },
+                "UseItem_WindFlute_Effect": { "start": 231777, "end": 236991, "type": "Code" }
+            }
+        },
+        "combat_collision": {
+            "scene": "engine",
+            "parts": {
+                "ProcessDodgeCallbacks": { "start": 243841, "end": 246536, "type": "Code" }
+            }
+        },
+        "sprite_composition": {
+            "scene": "engine",
+            "parts": {
+                "SortActorsByDepth": { "start": 246536, "end": 247809, "type": "Code" },
+                "ClearActorRenderList": { "start": 251251, "end": 251274, "type": "Code" }
+            }
+        },
+        "actor_execution": {
+            "scene": "engine",
+            "parts": {
+                "RunActors_Normal": { "start": 247809, "end": 249598, "type": "Code" }
+            }
+        },
+        "tile_collision_physics": {
+            "scene": "engine",
+            "parts": {
+                "ApplyMovement": { "start": 249598, "end": 251120, "type": "Code" }
+            }
+        },
+        "thinker_execution": {
+            "scene": "engine",
+            "parts": {
+                "SpawnSceneThinkers": { "start": 251120, "end": 251251, "type": "Code" }
+            }
+        },
+        "hdma_dma_spc": {
+            "scene": "engine",
+            "parts": {
+                "DmaPlayerTilesToVram": { "start": 251274, "end": 251423, "type": "Code" },
+                "LoadPaletteBundle": { "start": 253337, "end": 253758, "type": "Code" }
+            }
+        },
+        "save_system": {
+            "scene": "engine",
+            "parts": {
+                "SaveGameState_Scene": { "start": 251423, "end": 251633, "type": "Code" }
+            }
+        },
+        "scene_lifecycle": {
+            "scene": "engine",
+            "parts": {
+                "CheckSceneTransition": { "start": 251633, "end": 253337, "type": "Code" }
+            }
+        },
+        "ConsoleStringRenderer": { "start": 253758, "end": 255064, "type": "Code", "scene": "engine" },
+        "inventory_mgmt": {
+            "scene": "inventory",
+            "parts": {
+                "GiveItemToPlayer": { "start": 255064, "end": 255371, "type": "Code" }
+            }
+        },
+        "GetPlayerFacingDirection": { "start": 255371, "end": 255682, "type": "Code", "scene": "engine" },
+        "WorldMapController": { "start": 237574, "end": 238594, "type": "actor-def", "scene": "world_map" }
     },
     "south_cape": {
         "sc01_smoke": {
@@ -1241,7 +1306,12 @@
         }
     },
     "unused": {
-        "SceneTransPaletteThinker_unused": { "start": 46547, "end": 46686, "type": "Code" }
+        "SceneTransPaletteThinker_unused": { "start": 46547, "end": 46686, "type": "Code" },
+        "mode7_perspective_unused": {
+            "parts": {
+                "Mode7PerspectiveAlt": { "start": 239824, "end": 240319, "type": "Code" }
+            }
+        }
     },
     "functions": {
         "DeathPaletteFadeThinker": { "start": 46686, "end": 47867, "type": "Code" },
@@ -1272,6 +1342,32 @@
             "parts": {
                 "field_reveal_object": { "start": 56215, "end": 56954, "type": "Code" },
                 "EnemyGemDropRouter": { "start": 56954, "end": 60959, "type": "Code" }
+            }
+        }
+    },
+    "sky_garden": {
+        "garden_crash_cutscene": {
+            "scene": "garden_crash",
+            "parts": {
+                "GardenCrashCutscene": { "start": 236991, "end": 237327, "type": "actor-def" }
+            }
+        }
+    },
+    "angkor_wat": {
+        "future_vision_cutscene": {
+            "scene": "future_vision",
+            "parts": {
+                "FutureVisionCutscene": { "start": 237327, "end": 237574, "type": "actor-def" }
+            }
+        }
+    },
+    "prologue": {
+        "IrisCircleEffect": { "start": 238594, "end": 238982, "type": "thinker-def", "scene": "prologue_prophecy" }
+    },
+    "thinkers": {
+        "mode7_perspective": {
+            "parts": {
+                "Mode7PerspectiveInit": { "start": 239240, "end": 239824, "type": "thinker-def" }
             }
         }
     }
