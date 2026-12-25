@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
@@ -16,6 +16,8 @@ function repository(run) {
     const root = mkdtempSync(join(tmpdir(), 'gaia-commit-'));
     const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe', encoding: 'utf-8' });
     const write = (path, text) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); };
+    // Outside Windows, Git ignores a hook that is not executable
+    const hook = text => { write('hooks/pre-commit', text); chmodSync(join(root, 'hooks/pre-commit'), 0o755); git('config', 'core.hooksPath', 'hooks'); };
     try {
         git('init', '-q', '-b', 'dev');
         git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid');
@@ -25,7 +27,7 @@ function repository(run) {
             write(`games/${id}/a.json`, '1');
         }
         git('add', '.'); git('commit', '-qm', 'start');
-        return run({ root, git, write, files: ref => git('show', '--format=', '--name-only', ref).trim().split('\n').sort() });
+        return run({ root, git, write, hook, files: ref => git('show', '--format=', '--name-only', ref).trim().split('\n').sort() });
     } finally { rmSync(root, { recursive: true, force: true }); }
 }
 
@@ -40,19 +42,17 @@ test('a commit takes new, changed and deleted files of its game, and leaves what
     assert.equal(commitGame(root, 'one', 'again'), null);
 }));
 
-test('files that another agent stages while the pre-commit check runs stay out', () => repository(({ root, git, write, files }) => {
+test('files that another agent stages while the pre-commit check runs stay out', () => repository(({ root, write, hook, files }) => {
     write('games/one/a.json', '2'); write('games/two/a.json', '2');
     // The hook stands for the other agent. GIT_INDEX_FILE points at the index of the commit, which another process does not have
-    write('hooks/pre-commit', '#!/bin/sh\nunset GIT_INDEX_FILE\ngit add games/two 2> staged.txt || true\n');
-    git('config', 'core.hooksPath', 'hooks');
+    hook('#!/bin/sh\nunset GIT_INDEX_FILE\ngit add games/two 2> staged.txt || true\n');
     const made = commitGame(root, 'one', 'one');
     assert.deepEqual(files(made), ['games/one/a.json']);
     assert.match(readFileSync(join(root, 'staged.txt'), 'utf-8'), /index\.lock/);
 }));
 
-test('a refused commit leaves nothing staged', () => repository(({ root, git, write }) => {
-    write('games/one/a.json', '2'); write('hooks/pre-commit', '#!/bin/sh\nexit 1\n');
-    git('config', 'core.hooksPath', 'hooks');
+test('a refused commit leaves nothing staged', () => repository(({ root, git, write, hook }) => {
+    write('games/one/a.json', '2'); hook('#!/bin/sh\nexit 1\n');
     assert.throws(() => commitGame(root, 'one', 'one'), /git commit failed/);
     assert.equal(git('diff', '--cached', '--name-only'), '');
 }));
