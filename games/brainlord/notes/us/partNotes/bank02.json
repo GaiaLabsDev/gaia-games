@@ -172,7 +172,7 @@
     "Events2B34RotateTiles4": "Runs Event2BBitsRotate4 on X, X+1 and X+16 and on.",
     "Events2B34RotateTwoRows": "Every frame rotates the tile rows two deep (Events2B34RotateTiles2).",
     "FallSceneChangeStart": "When the player falls through a hole (player_actions): stops the tile animation and spawns SceneChangeFadeOut in list 2 with the map entry in map_entry_fall.",
-    "flag_bit_masks": "Bit masks 1, 2, 4 ... 128 for the bit of a flag.",
+    "flag_bit_masks": "Bit masks $01 to $80 by bit number, for FlagSet, FlagClear and FlagTest. They read it with 16-bit A, so bit 7 also reads the byte after the table (the first byte of text_engine); only the low byte is used.",
     "FlagClear": "Clears bit A of $7E:8158.",
     "FlagSet": "Sets bit A of the flag array $7E:8158.",
     "FlagTest": "Carry = bit A of $7E:8158.",

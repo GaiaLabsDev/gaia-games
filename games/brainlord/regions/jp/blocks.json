@@ -186,6 +186,7 @@
             }
         },
         "text_engine": {
+            "movable": true,
             "index": 1152,
             "parts": {
                 "text_routines_02C38E": { "start": 181134, "end": 181554, "type": "@Code" },

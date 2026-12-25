@@ -178,6 +178,7 @@
             }
         },
         "text_engine": {
+            "movable": true,
             "index": 1152,
             "parts": {
                 "text_routines_02C49B": { "start": 181403, "end": 181823, "type": "@Code" },
