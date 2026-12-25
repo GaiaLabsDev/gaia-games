@@ -86,7 +86,6 @@
       "SIZ": { "id": 199, "types": [ "Byte", "Byte", "Byte" ] },
       "CLD": { "id": 200, "types": [] },
       "PAU": { "id": 201, "types": [ "Byte" ] },
-      "ZZZ": { "id": 203, "types": [] },
       "N": { "id": 205, "types": [] },
       "SKP": { "id": 206, "types": [ "Byte" ] },
       "PRT": { "id": 207, "types": [] },
@@ -100,7 +99,8 @@
       "DLY": { "id": 217, "types": [ "Byte" ] },
       "NAM": { "id": 218, "types": [ "Byte" ] },
       "RET": {"id":204,"types":[],"halt":true},
-      "SL0": {"id":202,"types":[]}
+      "SL0": {"id":202,"types":[]},
+      "SL2": {"id":203,"types":[]}
     },
     "dictionaries": {
       "kanji1": {
