@@ -5851,7 +5851,7 @@
                 "binary_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
                 "binary_19C57A": { "start": 1688954, "end": 1691174, "type": "scroll_screens" },
                 "binary_19CE26": { "start": 1691174, "end": 1691725, "type": "scene_object" },
-                "binary_19D04D": { "start": 1691725, "end": 1692903, "type": "Binary" },
+                "binary_19D04D": { "start": 1691725, "end": 1692903, "type": "object_tile" },
                 "binary_19D4E7": { "start": 1692903, "end": 1693785, "type": "scene_list_entry" },
                 "binary_19D859": { "start": 1693785, "end": 1696005, "type": "&Binary" },
                 "binary_19E105": { "start": 1696005, "end": 1697031, "type": "Binary" },
