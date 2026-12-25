@@ -106,6 +106,7 @@ differences:
 
 ## Still open
 
-The JP map has the US block structure for banks `$00`, `$02` and `$03`. The actor and thinker data parts of banks
-`$04`–`$0D` still wait for a tool change, request R1 in the IoG plans: cutting a data part at a named label is reported
-wrongly as a change. Until then, many JP actor routines sit inside larger parts and keep generated names.
+The JP map has the US block structure for banks `$00`, `$02` and `$03`, and the actor and thinker data parts of banks
+`$04`, `$05` and `$07`–`$0B`: each cut at its JP twin and named as in US. Bank `$06` waits for a tool change (request R2
+in the IoG plans: a cut there is refused by the `?INCLUDE` count). JP has 551 blocks where US has 864; 142 JP actor
+headers have no US twin yet and keep generated names.
