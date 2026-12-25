@@ -50,7 +50,7 @@ In the listing the fields have the names of the first slot of the list, `$0F00` 
 | +`$26`, +`$28` | speed X and Y, 1/256 pixel per frame |
 | +`$2A`–`$2C` | movement script; +`$2D` position in the path, +`$2E` step set, +`$2F` direction and repeat count |
 | +`$34` | enemy id |
-| +`$38` | status: bit 1 half speed (the Slow spell), bit 2 stopped (the Stop spell). `EnemyHitByMagicQuiet` ORs in the spell object's +`$36` (`SpellSlow` `$02`, `SpellStop` `$04`); `ObjectSetSpeedAt` halves or zeroes the speed, `EnemySlowAnim` slows the animation; the spell clears its bit when it ends (`SpellOnTargetStart`, `SpellsStep4`). In US the bosses of the Abell Ruins and the Platinum Shrine clear both bits before each move, so the two spells do not hold on them; JP does that only once in the Platinum Shrine boss (see `us-jp-differences.md`) |
+| +`$38` | status: bit 1 half speed (the Slow spell), bit 2 stopped (the Stop spell). `EnemyHitByMagicQuiet` ORs in the spell object's +`$36` (`SpellSlow` `$02`, `SpellStop` `$04`); `ObjectSetSpeedAt` halves or zeroes the speed, `EnemySlowAnim` slows the animation; the spell clears its bit when it ends (`SpellOnTargetStart`, `SpellStopFly`). In US the bosses of the Abell Ruins and the Platinum Shrine clear both bits before each move, so the two spells do not hold on them; JP does that only once in the Platinum Shrine boss (see `us-jp-differences.md`) |
 | +`$3E` | sounds: high nibble hit, low nibble death |
 | +`$42`, +`$44` | hit points, most hit points |
 | +`$48` | attack |
