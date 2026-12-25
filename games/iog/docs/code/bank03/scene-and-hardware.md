@@ -88,7 +88,7 @@ Calls into multiple subsystems to prepare a new scene: `SceneScriptMain` (tilese
 tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
 `PlaceOpenedChestTiles`, actor/thinker spawning (`actor_execution`),
 `LoadScenePalettes`/`LoadPlayerGraphics`, and `CameraFullRefresh` or
-`RenderPaletteTiles` for the initial render.
+`BuildMode7Tilemap` for the initial render.
 
 ### Key routines
 
@@ -119,7 +119,7 @@ tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
   - `scene_script.SceneScriptMain` — parse scene definition (external)
   - `event_blocks.ApplyAllEventBlocks` — persistent tile changes (external)
   - `warps_interaction.PlaceOpenedChestTiles` / `InitWarpTable` — opened-chest redraw and warp table
-  - `camera_tilemap.CameraFullRefresh` / `RenderPaletteTiles` — initial render
+  - `camera_tilemap.CameraFullRefresh` / `BuildMode7Tilemap` — initial render
   - `DisplaySceneTitle` — area name overlay
   - `system_core.UpdateFrameDialogue` / `UpdateHUD` — frame sync
   - `vblank_joypad.*` — VBlank/NMI management
@@ -155,7 +155,7 @@ tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
 25. COP SetFlagByte $FF                      — mark all actors for compose
 26. SortActorsByDepth + ComposeAllSprites    — initial sprite frame
 27. DmaPlayerTilesToVram                     — initial player tile upload
-28. Render tilemap (CameraFullRefresh or RenderPaletteTiles)
+28. Render tilemap (CameraFullRefresh or BuildMode7Tilemap)
 29. Clear musicRoomGroup, effect deltas
 ```
 

@@ -1,0 +1,8 @@
+{
+  "unreleased": {
+    "DeinterleavePlanarTiles": "LoadMode7Pixels",
+    "InterleaveTilesPriority": "ConvertTilesToMode7Pixels",
+    "Load4bppPage": "DmaToVramHighBytes",
+    "RenderPaletteTiles": "BuildMode7Tilemap"
+  }
+}
