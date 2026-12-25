@@ -29,7 +29,7 @@ Two files, each stored twice, 2,048 bytes per copy:
 | +`$24` | 1 | `return_fade_in_text`, the thing to do after the fade-in |
 | +`$25` | 2 | `debug_warp`, the place number on the Warp page of the debug menu |
 | +`$27` | 2 | `gold_to_add` |
-| +`$29` | 1 | `$0380` (not worked out) |
+| +`$29` | 1 | read as a word into `$0380`–`$0381`, so its high byte is the first button setting; not worked out |
 | +`$2A` | 5 | button settings |
 | +`$30` | 1 | message speed |
 | +`$40` | 288 | jade records |
