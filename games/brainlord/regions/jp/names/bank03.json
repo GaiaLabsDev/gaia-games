@@ -505,6 +505,8 @@
     "251141": "SpellLightningObject",
     "251417": "SpellSpawnD67A",
     "251514": "SpellSpawnD67AObject",
+    "251901": "anim_magic_missile_start",
+    "251910": "anim_magic_missile_fly",
     "251927": "SpellMagicMissile",
     "251977": "SpellMagicMissileSpawn",
     "252019": "SpellMagicMissileSpawnObject",

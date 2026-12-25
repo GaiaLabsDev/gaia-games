@@ -1,4 +1,6 @@
 {
+    "anim_magic_missile_fly": "Four frames: a magic missile in flight (SpellMagicMissileFly, SpellBoundSpawnObject). Reused by the twin shots of the Platinum Shrine boss and the drag queen, and by the water jade shot.",
+    "anim_magic_missile_start": "Two frames, 1 tick each: a magic missile as it appears (SpellMagicMissileSpawnObject, SpellBoundSpawnObject). Bosses reuse it for their twin shots and the water jade for its shot.",
     "ArenaBox53ToWorld": "Puts the box +$53 of the object in Y into $72-$78, in world space (+$1000).",
     "ArenaBox56ToWorld": "Puts the box +$56 of the object in Y into $72-$78, in world space (+$1000).",
     "ArenaChaseStart": "Start of moves 1 and 6: +$66 = $FFFF.",

@@ -487,6 +487,8 @@
     "WoodnorFrame1": "WoodnorWander",
     "WoodnorFrame2": "WoodnorShoot",
     "WoodnorStep1": "WoodnorWaitForPlayer",
+    "anim_def_03D7FD": "anim_magic_missile_start",
+    "anim_def_03D806": "anim_magic_missile_fly",
     "anim_def_1456FA": "event15_hit_anim",
     "arena_moves_table_06067C": "arena_moves_table",
     "binary_01C83A": "sprite_buffer_init",
