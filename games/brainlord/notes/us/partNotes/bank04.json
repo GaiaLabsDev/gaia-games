@@ -2,6 +2,7 @@
     "sound_call_table_048031": "Functions of SoundCall.",
     "SoundCall": "Entry of the upload code, function number in A.",
     "SoundCallEnd": "Takes the registers back.",
+    "SoundDataNextBank": "When Y has run past $FFFF while reading the sound data at [$50], Y: sets bit 15 of Y and adds 1 to the bank $52, so the reading goes on at $8000 of the next bank (sound data keeps to the upper halves).",
     "SoundDriverRestart": "Sends $3E and waits, then SoundDriverRestartWait.",
     "SoundDriverRestartWait": "Clears port 2, waits until it reads $0265, then clears port 0 and answers.",
     "SoundDriverSend": "Sends the driver with the protocol of the sound chip's boot ROM.",

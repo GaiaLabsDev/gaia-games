@@ -35,7 +35,7 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 | +10 | optional pointer | | MP cost, copied to player +`$47` |
 | +11 | | | cell properties that stop the spell, copied to +`$71` |
 
-`jade_stats`: Word EXP per level, two bytes not known, one pointer.
+`jade_stats`: Word EXP per level, byte start value of record +`$10` (`JadeRecordsInit`), byte added to record +`$10` at each level up (at most 99), one pointer.
 
 ## Characters and demo starts
 

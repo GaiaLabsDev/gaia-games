@@ -969,7 +969,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "code_021602": { "start": 136706, "end": 136917, "type": "Code" },
+                "ObjectInWayAhead": { "start": 136706, "end": 136917, "type": "Code" },
                 "words_0216D5": { "start": 136917, "end": 136933, "type": "Word" },
                 "words_0216E5": { "start": 136933, "end": 136949, "type": "Word" },
                 "ObjectIsNear": { "start": 136949, "end": 137175, "type": "Code" },

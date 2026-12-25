@@ -73,6 +73,8 @@
     "SoundRingPush": "Puts X with bit 7 set into the command ring; dropped when the ring is full.",
     "SoundRingPushNew": "SoundRingPush, unless X is the last one pushed ($1FA9); bit 7 of X forces it.",
     "SoundRingPushSound": "Puts byte X of binary_08B9E9 into the command ring; dropped when the ring is full.",
+    "SpellIceCellChange": "Called each frame by the Ice spell object; skipped when room_no_cell_timers1 is set. When the cell under the spell has the property 7 or $48, it becomes the cell that tile_swaps_055E07 gives for it, with a timer in the grid at $7F:8000.",
+    "SpellPhaserCellChange": "Called each frame by the Phaser spell object; skipped when room_no_cell_timers2 is set. When the cell under the spell is $C0 or has the property $4D, it becomes cell $C0 with the timer $20 + (+$50 / 2) in the grid at $7F:8000, and is drawn.",
     "TileAnimInit": "Object that steps them.",
     "TileAnimInitSub": "Called only by TileAnimInit.",
     "TileAnimRun": "Reads the list of animated tiles (tile_anim): one upload per frame, or a command; stands still while tile_anim_pause is set.",

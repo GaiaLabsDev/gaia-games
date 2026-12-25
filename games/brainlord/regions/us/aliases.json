@@ -4,6 +4,24 @@
     "binary_08B9E9": "sound_ids",
     "code_008492": "PlayerCornersKind7DownFar",
     "code_01D9DD": "OamHighTableFirst",
-    "code_01DA55": "OamHighTableRest"
+    "code_01DA55": "OamHighTableRest",
+    "code_01DF70": "DebugMenuWarpDraw",
+    "code_01E193": "DebugMenuFlagDraw",
+    "code_01E716": "DebugJadeLevelSet",
+    "code_021602": "ObjectInWayAhead",
+    "code_021B79": "NumberToTextPadded",
+    "code_021BA8": "NumberToTextPadded6",
+    "code_024E44": "NameLetterChoose",
+    "code_0281A1": "Event13SpawnAtRecord",
+    "code_02A6FB": "XRayWindowOpen",
+    "code_0314AB": "JadeAngerChase",
+    "code_0314E8": "JadeAngerTargetHit",
+    "code_032D87": "ObjectBoxOverlap",
+    "code_034371": "EyeRun",
+    "code_03463D": "SkullLunge",
+    "code_039DD6": "PigDrummer2Chase",
+    "code_0484A2": "SoundDataNextBank",
+    "code_08D35F": "SpellIceCellChange",
+    "code_08D5F4": "SpellPhaserCellChange"
   }
 }

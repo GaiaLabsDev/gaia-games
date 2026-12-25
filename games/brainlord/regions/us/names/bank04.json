@@ -22,6 +22,7 @@
     "295939": "SoundDriverStart",
     "295958": "SoundDriverSend",
     "296002": "SoundDriverSendSub",
+    "296098": "SoundDataNextBank",
     "296112": "SoundDriverRestart",
     "296126": "SoundDriverWait",
     "296141": "SoundDriverRestartWait",

@@ -92,6 +92,7 @@
     "Event13GfxShare2": "Loads its sprite sheet, or deletes itself when there is no room.",
     "Event13Object": "Object spawned by Event13.",
     "Event13PlaceFromRecord": "Sets the position of the object in Y from byte +4 of the record at +$60.",
+    "Event13SpawnAtRecord": "Puts the object on the cell of record +4 (x cell in bits 8-13, y cell in bits 0-5, 32 pixels each). Unless an object with flag $0100 is within $10 pixels of it, spawns Event13GfxShare1, or Event13GfxShare2 when record +3 is 1, and places it from the record.",
     "Event13Step1": "Handler step; set by Event13Object.",
     "Event13Step2": "Handler step; set by code_028258.",
     "Event13Step2Object": "Object spawned by Event13Step2, Event13Step3, PlayerActionsStep2.",
@@ -266,6 +267,7 @@
     "NameEntryStep2": "Handler step; set by NameEntryTextStartStep.",
     "NameEntryTextStart": "Starts the text of the name entry.",
     "NameEntryTextStartStep": "Next step of NameEntryTextStart.",
+    "NameLetterChoose": "Acts on the letter under the cursor (+$36), by its kind in words_02510B: 3 ends the entry (carry set), 2 deletes a letter, 5 and 6 replace the last letter when its kind has bit $10 or $20; any other letter is added with sound 1 (+$70 letters, Z set at 8).",
     "NameLetterDelete": "Takes the last letter of the name away.",
     "NameLetterPointers": "Addresses of the current letter of the entered name.",
     "NewGameColumnsClear": "Clears the bytes +1 to +5 of the 16 rows of 18 bytes at $7E420A.",
@@ -277,6 +279,9 @@
     "NumberDigits8": "Decimal digits of the 24-bit number $74 to $76-$7D.",
     "NumberDigits8AddBcd": "Adds the BCD value of digit $7E from the table into $7A-$7D.",
     "NumberToText": "Digits $74-$79 as a text at $7E:4340.",
+    "NumberToTextPadded": "Digits $74-$79 (five) as a text at $7E:4340, blank digits kept, so the number stands right-aligned (NumberToText leaves them out).",
+    "NumberToTextPadded6": "The same with the six digits $78-$7D (after NumberDigits8).",
+    "ObjectInWayAhead": "Carry set when the object at Y is within $12 pixels (each axis) of the point 8 pixels ahead of X in its direction +$62 (words_0216D5). An object with the handler Event1BDeleteIfFlag counts within $20 pixels of the point 4 pixels ahead (words_0216E5). Used by the walking persons.",
     "ObjectIsNear": "Object Y within 18 pixels of object X (32 for one type); carry set = yes.",
     "ObjectSetFromRecord": "Object Y from the event/trigger record at [$88]: tile position -> +$21/+$24, argument bytes 3 and 4 -> +$5C/+$5D.",
     "ObjectSetFromStartRecord": "Position from the spawn record.",
@@ -646,5 +651,6 @@
     "WindowUploadNowRows": "Copies and uploads the window a row at a time.",
     "words_02C493": "Bit masks 1, 2, 4 ... 128 for the bit of a flag.",
     "words_02DEDF": "Video memory offset by text column.",
-    "words_02DF23": "Video memory offset by text line."
+    "words_02DF23": "Video memory offset by text line.",
+    "XRayWindowOpen": "Window of the X-Ray Glasses (ItemXRayGlassesStep): saves what is behind window $0D and draws the frame of window $0F."
 }
