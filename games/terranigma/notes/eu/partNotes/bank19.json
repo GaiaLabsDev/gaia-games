@@ -1,4 +1,4 @@
 {
     "SceneObjects": "scene_object records ended by $FFFF, read by $12:E2FC: the record whose first word matches $047E and whose flag (second word, 0 for none) is set starts an actor that counts and uses the object_tile list of the third word.",
-    "TileTriggerLists": "1110 pointers, one per scene index ($0480), to lists of tile_trigger ended by $FF, walked by $07:C85B against the tile position in $1E/$24."
+    "TileTriggerLists": "1110 pointers, one per scene index ($0480), to lists of tile_trigger ended by $FF. A record: +0 tile column and +1 tile row (compared with $1E and $24 by $07:C85B), +2 flags (bit 7: 9 bytes, bit 6: 11 bytes, else 7), +3 a word passed to the caller, and last a story flag number (0 for none; tested as $500 + n by $00:BBA6). At scene load $0D:912B rewrites the map tile under each trigger whose flag is set ($F0 and $F1 tiles are handled apart) (traced in Mesen, mesen/raw/tile-trigger-reads.txt)."
 }
