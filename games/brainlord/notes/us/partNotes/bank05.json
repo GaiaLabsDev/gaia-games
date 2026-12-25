@@ -1,4 +1,5 @@
 {
+    "arena_scene_changes": "Five scene changes of the arena, all used by arena_betting: +7 by ArenaFightStart and ArenaPayoutFindStep, +E by ArenaPayoutFindStep, +15 by ArenaMatchEndRestore, +1C by ArenaMatchStart and ArenaMatchEnd.",
     "cutscene_scene_changes": "Three scene changes started by cutscenes: +0 at the end of the dragon flight (Event39ScrollAndLeave), +7 after the Platinum Shrine boss (BossPlatinumShrineEndSceneChange), +E after the staff roll (Event3AStaffRollEnd).",
     "door_drop_ids": "Drop ids (the low byte of each word is read): byte +3 of a door record indexes it, and the drop of that id (drops_02E78D) appears when the door opens (DoorCheckObject2).",
     "event_handlers_0511C4": "Routines of the load events by event type, long pointers.",
