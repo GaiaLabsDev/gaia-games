@@ -190,7 +190,7 @@
                 "text_routines_02C38E": { "start": 181134, "end": 181554, "type": "@Code" },
                 "TextFnNothing": { "start": 181554, "end": 182302, "type": "Code" },
                 "menu_02C81E": { "start": 182302, "end": 182312, "type": "menu_2" },
-                "code_02C828": { "start": 182312, "end": 186636, "type": "Code" },
+                "TextStepCodes2": { "start": 182312, "end": 186636, "type": "Code" },
                 "text_fill_tiles": { "start": 186636, "end": 187148, "type": "Binary" },
                 "text_scroll_steps": { "start": 187148, "end": 187172, "type": "@Code" },
                 "TextScroll2To1Top": { "start": 187172, "end": 187981, "type": "Code" },
@@ -296,7 +296,7 @@
             "parts": {
                 "CellTimersStart1": { "start": 578348, "end": 579944, "type": "Code" },
                 "sprite_bits_08D968": { "start": 579944, "end": 580216, "type": "Word" },
-                "code_08DA78": { "start": 580216, "end": 581304, "type": "Code" }
+                "TileWordsReorder": { "start": 580216, "end": 581304, "type": "Code" }
             }
         },
         "save_data": {
@@ -1553,7 +1553,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "code_14A7F6": { "start": 1353718, "end": 1354207, "type": "Code" },
+                "BossPlatinumShrinePhase1Start": { "start": 1353718, "end": 1354207, "type": "Code" },
                 "frame_def_14A9DF": { "start": 1354207, "end": 1355244, "type": "frame_def" },
                 "anim_def_14ADEC": { "start": 1355244, "end": 1355277, "type": "anim_def" },
                 "anim_def_14AE0D": { "start": 1355277, "end": 1355322, "type": "anim_def" },
@@ -1566,7 +1566,7 @@
                 "code_table_14B234": { "start": 1356340, "end": 1356348, "type": "&Code" },
                 "words_14B23C": { "start": 1356348, "end": 1356352, "type": "Word" },
                 "words_14B240": { "start": 1356352, "end": 1356364, "type": "Word" },
-                "code_14B24C": { "start": 1356364, "end": 1356635, "type": "Code" },
+                "BossPlatinumShrinePhase2Start": { "start": 1356364, "end": 1356635, "type": "Code" },
                 "pointer_table_14B35B": { "start": 1356635, "end": 1356647, "type": "@box" },
                 "BossPlatinumShrineTimer": { "start": 1356647, "end": 1357287, "type": "Code" },
                 "frame_def_14B5E7": { "start": 1357287, "end": 1357350, "type": "frame_def" },
@@ -1582,7 +1582,7 @@
                 "BossPlatinumShrineSpawn3": { "start": 1358483, "end": 1359280, "type": "Code" },
                 "words_14BDB0": { "start": 1359280, "end": 1359292, "type": "Word" },
                 "words_14BDBC": { "start": 1359292, "end": 1359304, "type": "Word" },
-                "code_14BDC8": { "start": 1359304, "end": 1359633, "type": "Code" },
+                "BossPlatinumShrineFlee": { "start": 1359304, "end": 1359633, "type": "Code" },
                 "frame_def_14BF11": { "start": 1359633, "end": 1360351, "type": "frame_def" },
                 "anim_def_14C1DF": { "start": 1360351, "end": 1360356, "type": "anim_def" },
                 "anim_def_14C1E4": { "start": 1360356, "end": 1360457, "type": "anim_def" },

@@ -13,7 +13,7 @@
       "title": "Gaia Gensouki (Japan)",
       "sha1": "01bd54e220d5208433ecfdf0b9fa1a08b2260a89",
       "extends": "us",
-      "own": ["config", "stringTypes"],
+      "own": ["config", "stringTypes", "mnemonics"],
       "unfinished": true
     }
   },
