@@ -1,5 +1,9 @@
 {
+    "arena_armored_giant_front_boxes": "One box by direction (+$60: up, right, down, left), reaching $20-$40 pixels in front; put in +$50 on each step that does not wait.",
     "arena_knife_fighter_anims": "The animations of enemy 1F (enemy_1f_anims). The other arena fighters also use the animations of their field enemy.",
+    "arena_knife_fighter_boxes": "Entry 0 is both its +$53 and +$56 box; entry 1 ($20 on each side) has no reader by label.",
+    "arena_pig_drummer_body_box": "Its +$53 box, which the opponent tests (ArenaHitBox1). The arena fighters' body boxes are the same size as those of the field enemies.",
+    "arena_pig_drummer_hit_box": "Its +$56 box, $20 on each side, tested by the opponent (ArenaHitBox2) and by its own hit checks (ArenaFighterHitTests1).",
     "ArenaArmoredGiantAnim": "Starts the animation for the direction in +$60 (0-3) from the table at arg_ptr1 (armored giant frames).",
     "ArenaArmoredGiantAStart": "Object spawned by SpawnArenaArmoredGiantA, SpawnArenaArmoredGiantB.",
     "ArenaArmoredGiantAttack": "The attack: on animation step 1 uses the weapon box by direction (arena_armored_giant_weapon_boxes), tests the hits (ArenaFighterHits) and goes on with its move.",
