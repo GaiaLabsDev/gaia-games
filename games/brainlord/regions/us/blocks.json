@@ -1110,24 +1110,24 @@
         "arena_moves_a": {
             "movable": true,
             "parts": {
-                "arena_moves_0175A6": { "start": 95654, "end": 95955, "type": "Binary" },
-                "arena_moves_0176D3": { "start": 95955, "end": 96256, "type": "Binary" },
-                "arena_moves_017800": { "start": 96256, "end": 96557, "type": "Binary" },
-                "arena_moves_01792D": { "start": 96557, "end": 96858, "type": "Binary" },
-                "arena_moves_017A5A": { "start": 96858, "end": 97159, "type": "Binary" },
-                "arena_moves_017B87": { "start": 97159, "end": 97460, "type": "Binary" },
-                "arena_moves_017CB4": { "start": 97460, "end": 97761, "type": "Binary" },
-                "arena_moves_017DE1": { "start": 97761, "end": 98062, "type": "Binary" },
-                "arena_moves_017F0E": { "start": 98062, "end": 98304, "type": "Binary" }
+                "arena_moves_0175A6": { "start": 95654, "end": 95955, "type": "arena_moves" },
+                "arena_moves_0176D3": { "start": 95955, "end": 96256, "type": "arena_moves" },
+                "arena_moves_017800": { "start": 96256, "end": 96557, "type": "arena_moves" },
+                "arena_moves_01792D": { "start": 96557, "end": 96858, "type": "arena_moves" },
+                "arena_moves_017A5A": { "start": 96858, "end": 97159, "type": "arena_moves" },
+                "arena_moves_017B87": { "start": 97159, "end": 97460, "type": "arena_moves" },
+                "arena_moves_017CB4": { "start": 97460, "end": 97761, "type": "arena_moves" },
+                "arena_moves_017DE1": { "start": 97761, "end": 98062, "type": "arena_moves" },
+                "arena_moves_017F0E": { "start": 98062, "end": 98304, "type": "Byte" }
             }
         },
         "arena_moves_b": {
             "movable": true,
             "parts": {
-                "arena_moves_017F0E_rest": { "start": 98304, "end": 98363, "type": "Binary" },
-                "arena_moves_01803B": { "start": 98363, "end": 98664, "type": "Binary" },
-                "arena_moves_018168": { "start": 98664, "end": 98965, "type": "Binary" },
-                "arena_moves_018295": { "start": 98965, "end": 99266, "type": "Binary" }
+                "arena_moves_017F0E_rest": { "start": 98304, "end": 98363, "type": "Byte" },
+                "arena_moves_01803B": { "start": 98363, "end": 98664, "type": "arena_moves" },
+                "arena_moves_018168": { "start": 98664, "end": 98965, "type": "arena_moves" },
+                "arena_moves_018295": { "start": 98965, "end": 99266, "type": "arena_moves" }
             }
         },
         "shop_lists": {

@@ -1054,5 +1054,6 @@
             "BigWord",
             "SoundSize"
         ]
-    }
+    },
+    "arena_moves": {"types":["Byte[64]","Byte[64]","Byte[64]","Byte"]}
 }
