@@ -816,6 +816,7 @@
     "code_table_0324B1": "wall_follow_routines",
     "code_table_033438": "arena_move_routines",
     "code_table_140838": "save_menu_handlers",
+    "code_table_14B234": "platinum_owner_explosions",
     "dialogue_b": "dialogue_a",
     "dialogue_b_178000": "dialogue_b",
     "direction_rows_00986A": "direction_turn_rows",
@@ -953,6 +954,9 @@
     "words_146CBF": "person_corner_offsets",
     "words_146D31": "person_step_offsets",
     "words_1486CF": "laser_turret_move_script",
+    "words_14B240": "platinum_shot_explosion",
+    "words_14BDB0": "platinum_side_explosions",
+    "words_14C5CE": "platinum_phase2_explosions",
     "words_14C5DA": "platinum_boss_end_explosions",
     "words_14CB9B": "platinum_boss_direction_steps"
   }
