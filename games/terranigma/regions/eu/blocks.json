@@ -2709,7 +2709,7 @@
                 "binary_0DAC37": { "start": 896055, "end": 896929, "type": "Binary" },
                 "code_0DAFA1": { "start": 896929, "end": 897080, "type": "Code" },
                 "binary_0DB038": { "start": 897080, "end": 897116, "type": "data_span" },
-                "binary_0DB05C": { "start": 897116, "end": 897338, "type": "Binary" },
+                "binary_0DB05C": { "start": 897116, "end": 897338, "type": "span_entry" },
                 "code_0DB13A": { "start": 897338, "end": 897753, "type": "Code" },
                 "binary_0DB2D9": { "start": 897753, "end": 898211, "type": "Code" },
                 "code_0DB4A3": { "start": 898211, "end": 898415, "type": "Code" },
