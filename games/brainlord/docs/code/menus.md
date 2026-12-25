@@ -48,7 +48,7 @@ In the listing these fields have the names of the first menu slot, `$0480` (`$D_
 | Status | `MenuStatus` | `menu_status` |
 | Items | `MenuItems`: equip or use, copy (`MenuItemMove`, `MenuItemSwap`), discard (`MenuItemDiscard`) | `menu_items` |
 | Magic | `MenuMagic` | `menu_main` |
-| Config | `MenuConfig`: message speed, buttons, stereo or mono | `menu_main` |
+| Config | `MenuConfig`: message speed and buttons (`config_menu`); JP has a third line for stereo or mono, whose routine is still in the US ROM but unreachable ([us-jp-differences.md](../us-jp-differences.md)) | `menu_main` |
 | Return | `MenuReturn`: enters the current map entry again | `menu_main` |
 
 Using an item goes through `item_use_table`, one routine per item id.
