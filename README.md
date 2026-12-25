@@ -81,6 +81,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
+| `npm run rebuild brainlord us -- --move-test` | A test build with every movable block moved and its old range filled (`--move-test=<block>,...`, `--fill=FF`): `move-test.sfc` and `move-test.json` in `local/<game>/rebuilt/<region>/`. Core guide 08, "Move test" |
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |

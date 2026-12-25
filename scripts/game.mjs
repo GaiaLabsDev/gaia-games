@@ -3,6 +3,8 @@
 //   npm run extract <game> <region>     the ROM as text and files, with address tags
 //   npm test [<game> [<region>]]        extract, then the byte-exact test; without names, every region
 //   npm run rebuild <game> <region>     the normal build: the extract plus patches/<region>/
+//     -- --move-test[=<block>,...] [--fill=FF]   a test build that moves every movable block (or those named) away
+//                                       from its original place and fills the old ranges: move-test.sfc, move-test.json
 //   npm run pack <game> <region>        put the graphics etc. of local/<game>/patches/<region>/ into the game folder, as deltas
 //   npm run compare <game> <region>     what a changed map or gaia-core does to the asm, against the accepted extract
 //   npm run accept <game> <region>      make the compared extract the accepted one (-- --from=<commit>: that of an older map)
@@ -20,6 +22,8 @@ const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const [command, id, regionName] = args;
 const resultsFile = process.argv.find(a => a.startsWith('--results='))?.slice('--results='.length);   // for release.mjs
 const fromCommit = process.argv.find(a => a.startsWith('--from='))?.slice('--from='.length);
+const moveTestArg = process.argv.find(a => a === '--move-test' || a.startsWith('--move-test='));
+const fillArg = process.argv.find(a => a.startsWith('--fill='))?.slice('--fill='.length);
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
 const core = await import('@gaialabs/core').catch(error => {
@@ -58,9 +62,16 @@ async function extract(game, rom = romOf(game)) {
     console.log(`Extracted to ${game.extractedDir}`);
 }
 
-async function rebuild(game) {
+async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : undefined) {
     core.assertExtractComplete(game.extractedDir, `npm run extract ${game.manifest.id} ${game.region}`);
     const db = core.DbRootUtils.fromGameModule(game.module);
+    if (moveTest) {
+        const only = moveTest.includes('=') ? moveTest.slice(moveTest.indexOf('=') + 1).split(',').filter(Boolean) : undefined;
+        const fill = fillArg === undefined ? 0 : parseInt(fillArg, 16);
+        if (!(fill >= 0 && fill <= 0xFF)) throw new Error(`--fill=${fillArg}: one byte in hex, such as FF`);
+        db.config.moveTest = { only, fill };
+        return moveTestBuild(game, db);
+    }
     const out = join(game.rebuiltDir, `${game.manifest.id}-${game.region}.sfc`);
     const folders = [game.extractedDir];
     if (game.patchesDir) {
@@ -86,6 +97,34 @@ async function rebuild(game) {
     for (const [file, text] of Object.entries(artifacts)) writeFileSync(join(game.rebuiltDir, file), text);
     console.log(`ROM: ${out}\nSHA-1: ${build.sha1}\nSize: ${build.size} bytes, checksum: ${build.checksum}`);
     return artifacts;
+}
+
+/**
+ * The move test (brainlord-R2): the normal build's folders, with every movable block (or those named) placed away from
+ * its original place and the old ranges filled. Writes rebuilt/move-test.sfc and move-test.json (each block: its old
+ * ranges as file offsets and SNES addresses, and where it went), and leaves the normal build's files alone. Watch the
+ * old ranges for reads in an emulator: a read there is a fixed address the map does not know of.
+ */
+async function moveTestBuild(game, db) {
+    const out = join(game.rebuiltDir, 'move-test.sfc');
+    const folders = [game.extractedDir];
+    if (game.patchesDir) {
+        folders.push(game.patchesDir);
+        const unpacked = join(game.localDir, 'unpacked', game.region);
+        if (core.unpackPatchAssets(game.patchesDir, game.extractedDir, unpacked)) folders.push(unpacked);
+    }
+    const result = await core.DbRootUtils.rebuildAllContent(db, folders, out);
+    const hex = n => n.toString(16).toUpperCase().padStart(6, '0');
+    const snes = at => { const a = core.Address.fromLocation(at, db.config.memoryMode, db.config.cpuMode, db.config.bankMirror); return `${hex(a.bank).slice(4)}:${hex(a.offset).slice(2)}`; };
+    const blocks = result.moved.map(m => ({
+        name: m.name, size: m.size, to: hex(m.to), toSnes: snes(m.to),
+        from: m.from.map(([a, b]) => ({ start: hex(a), end: hex(b), snes: `${snes(a)}-${snes(b - 1)}` })),
+    }));
+    const report = { fill: hex(db.config.moveTest.fill).slice(4), sha1: sha1(result.romData), size: result.romData.length, blocks };
+    writeFileSync(join(game.rebuiltDir, 'move-test.json'), JSON.stringify(report, null, 2) + '\n');
+    const ranges = blocks.reduce((n, b) => n + b.from.length, 0);
+    console.log(`Move test: ${blocks.length} block(s) moved, ${ranges} old range(s) filled with $${report.fill}\nROM: ${out}\nRanges: ${join(game.rebuiltDir, 'move-test.json')}`);
+    return report;
 }
 
 /** The files stay in local/: this only writes the deltas. */
