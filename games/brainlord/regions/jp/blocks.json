@@ -2067,7 +2067,7 @@
                 "SpawnType3B": { "start": 1349130, "end": 1351218, "type": "Code" },
                 "ice_castle_boss_target_box_a": { "start": 1351218, "end": 1351226, "type": "box" },
                 "ice_castle_boss_target_box_b": { "start": 1351226, "end": 1351234, "type": "box" },
-                "speeds_149E42": { "start": 1351234, "end": 1351236, "type": "&speed_table$D4" },
+                "steer_speed_tables": { "start": 1351234, "end": 1351236, "type": "&speed_table$D4" },
                 "player_steps_149E44": { "start": 1351236, "end": 1351276, "type": "player_step" },
                 "box_149E6C": { "start": 1351276, "end": 1351284, "type": "box" },
                 "boss_end_149E74": { "start": 1351284, "end": 1351312, "type": "boss_end" },
@@ -2550,7 +2550,7 @@
                 "Event17": { "start": 1336331, "end": 1336417, "type": "Code" },
                 "box_146461": { "start": 1336417, "end": 1336425, "type": "box" },
                 "Event17GfxShare": { "start": 1336425, "end": 1336841, "type": "Code" },
-                "bytes_146609": { "start": 1336841, "end": 1336883, "type": "Byte" },
+                "event17_block_offsets": { "start": 1336841, "end": 1336883, "type": "Byte" },
                 "ArenaFighterSpawn": { "start": 1336883, "end": 1337019, "type": "Code" },
                 "pointer_table_1466BB": { "start": 1337019, "end": 1337067, "type": "@anim_def" }
             }

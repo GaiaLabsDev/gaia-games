@@ -205,7 +205,7 @@
     "GiantSkeletonObject": "Object spawned by GiantSkeleton.",
     "GiantSkeletonSpriteUpload": "On a new frame lowers sheets_queued (carry set), otherwise uploads the sprite.",
     "GiantSkeletonTurnUpload": "After a turn: waits for the sprite upload, starts the walk animation for the new direction and goes back to GiantSkeletonFrame.",
-    "HarpyBChase": "Main handler: flies; every +$62 frames steers towards its target (HarpyBTargetInBoxes, speeds_149E7E). Box box_038269 hurts the player; dies when its HP is 0 after the hit count +$5E runs out.",
+    "HarpyBChase": "Main handler: flies; every +$62 frames steers towards its target (HarpyBTargetInBoxes, steer_speed_tables). Box box_038269 hurts the player; dies when its HP is 0 after the hit count +$5E runs out.",
     "HarpyBChildObject": "Object spawned by HarpyB with the owner in +$50; +$60 from its slot, the handler goes on at +$15, and it is deleted when the owner loses its enemy flag.",
     "HarpyBOwnerIsEnemy": "Tests the enemy flag ($4000) of the object in +$50.",
     "HarpyBTargetInBoxes": "Tests the object in +$64 against box_038259 and box_038261.",
