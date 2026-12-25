@@ -6,7 +6,7 @@ Blocks: text_script_engine, text_script_dispatch, text_glyph_draw, message_windo
 
 ## Overview
 
-A text stream is a byte string in the command pools of banks $1A to $1C, found by its number through command_pool_index_1a1b. System streams have their own index, system_stream_index at $00:F000. RunTextStream takes a stream number in X: below $0400 it is a stream of the current pool; $0400 and up is system stream (X & $3FF), and $0400 itself is system stream 7. The field runs streams for its commands of kinds 0 to 3 (FieldCmd_Kind0to3, stream $15FA), for the Y button ($0400) and for the Start button ($040C); the title starts the game with system streams 9 and $0A (GameStartContinue, SystemStreamBLoop).
+A text stream is a byte string in the command pools of banks $1A to $1C, found by its number through command_pool_index_1a1b. System streams have their own index, system_stream_index at $00:F000. RunTextStream takes a stream number in X: below $0400 it is a stream of the current pool; $0400 and up is system stream (X & $3FF), and $0400 itself is system stream 7. The field runs streams for its commands of kinds 0 to 3 (FieldCmd_Kind0to3, stream $15FA), for the Y button ($0400) and for the Start button ($040C); the title starts the game with system streams 9 and $0A (GameStartContinue, GameStartNew).
 
 TextStreamRun reads one byte at a time:
 

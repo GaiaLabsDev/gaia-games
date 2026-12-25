@@ -7,7 +7,7 @@ Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains ho
 | System | Page | Blocks |
 |---|---|---|
 | Text scripts: the interpreter behind dialogue, menus and many screens | [text-scripts.md](text-scripts.md) | text_script_engine, text_script_dispatch, text_glyph_draw, message_window, window_hdma, the `text_cmd_*` blocks |
-| Main loop, boot, NMI and IRQ | not written yet | engine_boot, engine_vblank_nmi, engine_frame_wait, engine_joypad, engine_ppu_setup |
+| Main loop, boot, NMI and IRQ | [main-loop.md](main-loop.md) | engine_boot, engine_vblank_nmi, engine_frame_wait, engine_joypad, engine_ppu_setup, scene_launch, field_main_loop |
 | Event scripts | not written yet | event_interpreter, event_expressions, event_scripts |
 | Menus | not written yet | menu_choice, item_menu, formation_screen, party_roster, screen_setup, name_entry_screen |
 | Field | not written yet | the `system/field` code blocks |
@@ -33,7 +33,7 @@ The main code runs with D = $1200 and DB = $00; the bank $01 field code with D =
 
 ## How the systems connect
 
-The title starts the game through a system text stream (GameStartContinue: stream 9, the continue menu; SystemStreamBLoop: stream $0A, a new game). From then on the field main loop runs each frame. Field commands ($15F0) start text streams, events and map changes. A text stream can run field commands (bytes $04-$0F) and system commands that open menus, the world map, save and load, and the battle menus. Event scripts call into the display engine with `ev_call` (DisplayStart, DisplayQueueRun, FormationStepRun).
+The title starts the game through a system text stream (GameStartContinue: stream 9, the continue menu; its second entry GameStartNew: stream $0A, a new game). From then on the field main loop runs each frame. Field commands ($15F0) start text streams, events and map changes. A text stream can run field commands (bytes $04-$0F) and system commands that open menus, the world map, save and load, and the battle menus. Event scripts call into the display engine with `ev_call` (DisplayStart, DisplayQueueRun, FormationStepRun).
 
 ## Other pages
 

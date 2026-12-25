@@ -4,6 +4,7 @@
     "display_object_lookup_blocks": "formation_groups",
     "display_object_lookup_buckets": "formation_value_thresholds",
     "display_object_lookup_tables": "formation_tables",
-    "display_object_lookup_words": "formation_fixed"
+    "display_object_lookup_words": "formation_fixed",
+    "unknown1206": "frameWaitFlag"
   }
 }

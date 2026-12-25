@@ -226,7 +226,7 @@
     "Vram4400Clear": "When the menu screen is on ($120F, set by MenuScreenSetup) and $8C is 0: fills $7F:4B50 with $0C30 for $800 bytes and sends it to VRAM $4400 (Vram4400Upload).",
     "VramBlank5000High": "Fills VRAM $5000-$5FFF with $20FF (tile $FF with the priority bit).",
     "WaitForButton": "Clears the pressed buttons, then calls WaitFrame until a button is pressed: any of the high byte, or A, X, L or R in the low byte. Stores bit 7 of the high byte (B) at $16BE.",
-    "WaitFrame": "Runs the per-frame services with D = $1200 (screen, sprites, the display engine's ActorSlotsFrame), then waits until the NMI clears $1206.",
+    "WaitFrame": "Runs the per-frame services with D = $1200 (screen, sprites, the display engine's ActorSlotsFrame), then sets frameWaitFlag and waits until the NMI clears it.",
     "WaitFrameNear": "Near entry for WaitFrame_Far: waits for one frame. Called from 33 places.",
     "WindowBlink": "For a window in state $FF: counts $160B and every 16 frames switches between its shape and empty rows, so the window blinks. WindowBlinkAll runs it for both windows and is called by WaitFrame.",
     "WindowClose": "Closes window A: state 0, its rows in the HDMA table at $7F:0010 become empty, and its scroll rows are reset.",

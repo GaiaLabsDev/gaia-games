@@ -67,7 +67,7 @@
     "GetObjectBounds_Far": "Calls GetObjectBounds through its long entry (JSL GetObjectBounds_Entry) and returns with RTS.",
     "HdmaStartBg2ScrollAndCgram": "Starts HDMA channel 1 (mode 3) into BG2HOFS from $7F:0200 and channel 7 (mode 3) into CGADD from $7F:3B50, by setting their bits in the HDMA enable shadow at D+$05.",
     "InitTileRowBuffer_Far": "Indexed stub. (docs/reference/rs1-bank02-display-object-opcodes.md, Far-call stubs `$02:AA31-$02:AA9F`)",
-    "IrqWrapper": "Bank $02 code span, $800C-$FFCF (file 0x01000C-0x017FCF). 490 indexed routines cover 27,412 of 32,707 bytes (83.8%); the gaps hold the far-call tables at $AA90 and $FF85 and unindexed data.\nrs1-baserom region `bank02_code` (code, partial): 0x01000C..0x017FCF.",
+    "IrqWrapper": "Target of the IRQ vector (IrqHandler jumps here): runs IrqFrameHandler and returns with RTI.",
     "LabelPopupsShow": "Same as NumberPopupsShow, but for up to 32 six-character labels at $7F:6F40; the characters come from the table at world_map_decoder.data_008E7F+181.",
     "MapPriorityLimitSet": "Sets the map-buffer address ($01F8 base, stored at $0208) below which written tiles get the priority bit. Several operands here show as engine_boot.loc_0001F1+N: these are RAM addresses $01F8 and $0208, not code.",
     "MemFill_Far": "Long entry to MemFill, for the display code of bank $09: the object pool, OAM buffers, palette slots, tile rows and tilemap buffers clear their RAM through it.",

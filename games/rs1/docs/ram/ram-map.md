@@ -157,7 +157,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1202` | `$02` | `joyPressed` | JOY1 with auto-repeat: set on a new press and again while held (PadAutoRepeat); MenuInput reads it |
 | `$1204` | `$04` | `vblankDmaRequest` | DMA channels the NMI starts (MDMAEN bits; bits 3, 4, 5, 7 with their own VRAM or CGRAM address) |
 | `$1205` | `$05` | `hdmaEnable` | HDMAEN for the next NMI, cleared after the write |
-| `$1206` | `$06` | `unknown1206` | Cleared by the NMI with vblankDmaRequest; no reader found |
+| `$1206` | `$06` | `frameWaitFlag` | WaitFrame sets it to 1 and waits until the NMI clears it |
 | `$1207` | `$07` | `randomMin` | Low end of RandomRangeCore |
 | `$1208` | `$08` | `randomMax` | High end of RandomRangeCore |
 | `$1209` | `$09` | `vramDma3Mode` | VMAIN value for DMA channel 3 (bit 6: set the address), cleared by the NMI |

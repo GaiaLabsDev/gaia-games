@@ -30,7 +30,7 @@
     "4611": "joyPressed+1",
     "4612": "vblankDmaRequest",
     "4613": "hdmaEnable",
-    "4614": "unknown1206",
+    "4614": "frameWaitFlag",
     "4615": "randomMin",
     "4616": "randomMax",
     "4617": "vramDma3Mode",
