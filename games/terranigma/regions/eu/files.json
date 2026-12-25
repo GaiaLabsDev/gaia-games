@@ -183,7 +183,7 @@
       "binary_027019": {
         "start": 159769,
         "end": 163828,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_030000": {
         "start": 196608,
@@ -303,7 +303,7 @@
       "binary_064FC9": {
         "start": 413641,
         "end": 418470,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0662A6": {
         "start": 418470,
@@ -313,7 +313,7 @@
       "binary_067378": {
         "start": 422776,
         "end": 425896,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_070000": {
         "start": 458752,
@@ -323,7 +323,7 @@
       "binary_071051": {
         "start": 462929,
         "end": 466523,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_071E5B": {
         "start": 466523,
@@ -343,7 +343,7 @@
       "binary_0744E6": {
         "start": 476390,
         "end": 479416,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0750B8": {
         "start": 479416,
@@ -358,7 +358,7 @@
       "binary_0773CB": {
         "start": 488395,
         "end": 491343,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_077F4F": {
         "start": 491343,
@@ -393,12 +393,12 @@
       "binary_08421A": {
         "start": 541210,
         "end": 543979,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_084CEB": {
         "start": 543979,
         "end": 546741,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0857B5": {
         "start": 546741,
@@ -423,7 +423,7 @@
       "binary_090000": {
         "start": 589824,
         "end": 592421,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_090A25": {
         "start": 592421,
@@ -433,7 +433,7 @@
       "binary_091421": {
         "start": 594977,
         "end": 597525,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_091E15": {
         "start": 597525,
@@ -453,7 +453,7 @@
       "binary_093B48": {
         "start": 605000,
         "end": 607445,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0944D5": {
         "start": 607445,
@@ -478,7 +478,7 @@
       "binary_096950": {
         "start": 616784,
         "end": 619031,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_097217": {
         "start": 619031,
@@ -498,7 +498,7 @@
       "binary_0A0890": {
         "start": 657552,
         "end": 659578,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A107A": {
         "start": 659578,
@@ -508,17 +508,17 @@
       "binary_0A1835": {
         "start": 661557,
         "end": 663528,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A1FE8": {
         "start": 663528,
         "end": 665433,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_0A2EBD": {
         "start": 667325,
         "end": 669217,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A3621": {
         "start": 669217,
@@ -533,27 +533,27 @@
       "binary_0A444D": {
         "start": 672845,
         "end": 674640,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A4B50": {
         "start": 674640,
         "end": 676399,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A522F": {
         "start": 676399,
         "end": 678150,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A5906": {
         "start": 678150,
         "end": 679899,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A5FDB": {
         "start": 679899,
         "end": 681582,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A666E": {
         "start": 681582,
@@ -563,12 +563,12 @@
       "packed_0A732F": {
         "start": 684847,
         "end": 686412,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A794C": {
         "start": 686412,
         "end": 687944,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0A7F48": {
         "start": 687944,
@@ -588,12 +588,12 @@
       "binary_0B0BF0": {
         "start": 723952,
         "end": 725474,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B11E2": {
         "start": 725474,
         "end": 726993,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B17D1": {
         "start": 726993,
@@ -603,7 +603,7 @@
       "binary_0B1DB4": {
         "start": 728500,
         "end": 729982,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B237E": {
         "start": 729982,
@@ -618,7 +618,7 @@
       "binary_0B2F05": {
         "start": 732933,
         "end": 734331,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B347B": {
         "start": 734331,
@@ -638,12 +638,12 @@
       "binary_0B447A": {
         "start": 738426,
         "end": 739754,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B49AA": {
         "start": 739754,
         "end": 741077,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B4ED5": {
         "start": 741077,
@@ -653,7 +653,7 @@
       "binary_0B53F5": {
         "start": 742389,
         "end": 743679,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B58FF": {
         "start": 743679,
@@ -668,7 +668,7 @@
       "binary_0B62DE": {
         "start": 746206,
         "end": 747468,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0B67CC": {
         "start": 747468,
@@ -703,7 +703,7 @@
       "binary_0C04A1": {
         "start": 787617,
         "end": 788796,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0C093C": {
         "start": 788796,
@@ -743,22 +743,22 @@
       "binary_0C28CA": {
         "start": 796874,
         "end": 797999,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0C2D2F": {
         "start": 797999,
         "end": 799122,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0C3192": {
         "start": 799122,
         "end": 800227,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_0C39E2": {
         "start": 801250,
         "end": 802267,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_0C41CD": {
         "start": 803277,
@@ -818,12 +818,12 @@
       "binary_0C715A": {
         "start": 815450,
         "end": 816311,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0C74B7": {
         "start": 816311,
         "end": 817148,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_0C7B3C": {
         "start": 817980,
@@ -843,7 +843,7 @@
       "binary_0D0333": {
         "start": 852787,
         "end": 853596,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D065C": {
         "start": 853596,
@@ -888,7 +888,7 @@
       "binary_0D1EA5": {
         "start": 859813,
         "end": 860556,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D218C": {
         "start": 860556,
@@ -943,7 +943,7 @@
       "binary_0D4511": {
         "start": 869649,
         "end": 870302,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_0D4A29": {
         "start": 870953,
@@ -963,7 +963,7 @@
       "binary_0D51B1": {
         "start": 872881,
         "end": 873507,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D5423": {
         "start": 873507,
@@ -973,7 +973,7 @@
       "binary_0D5693": {
         "start": 874131,
         "end": 874750,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D58FE": {
         "start": 874750,
@@ -998,7 +998,7 @@
       "binary_0D627D": {
         "start": 877181,
         "end": 877780,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D64D4": {
         "start": 877780,
@@ -1013,7 +1013,7 @@
       "binary_0D696E": {
         "start": 878958,
         "end": 879529,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D6BA9": {
         "start": 879529,
@@ -1028,7 +1028,7 @@
       "binary_0D7018": {
         "start": 880664,
         "end": 881230,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0D724E": {
         "start": 881230,
@@ -1093,7 +1093,7 @@
       "binary_0E0F90": {
         "start": 921488,
         "end": 921821,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0E10DD": {
         "start": 921821,
@@ -1128,7 +1128,7 @@
       "binary_0E1878": {
         "start": 923768,
         "end": 924083,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0E19B3": {
         "start": 924083,
@@ -1348,7 +1348,7 @@
       "binary_0F076B": {
         "start": 984939,
         "end": 985104,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0F0810": {
         "start": 985104,
@@ -1423,7 +1423,7 @@
       "packed_0F136B": {
         "start": 988011,
         "end": 988119,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_0F13D7": {
         "start": 988119,
@@ -1678,7 +1678,7 @@
       "binary_152396": {
         "start": 1385366,
         "end": 1387041,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_152A21": {
         "start": 1387041,
@@ -1693,7 +1693,7 @@
       "binary_1536A1": {
         "start": 1390241,
         "end": 1391821,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_153CCD": {
         "start": 1391821,
@@ -1773,7 +1773,7 @@
       "binary_1608F8": {
         "start": 1444088,
         "end": 1445228,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_160D6C": {
         "start": 1445228,
@@ -1788,7 +1788,7 @@
       "binary_161636": {
         "start": 1447478,
         "end": 1448581,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_161A85": {
         "start": 1448581,
@@ -1798,7 +1798,7 @@
       "binary_161EC3": {
         "start": 1449667,
         "end": 1450728,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1622E8": {
         "start": 1450728,
@@ -1818,7 +1818,7 @@
       "binary_162EFD": {
         "start": 1453821,
         "end": 1454832,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1632F0": {
         "start": 1454832,
@@ -1833,7 +1833,7 @@
       "binary_163ACB": {
         "start": 1456843,
         "end": 1457831,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_163EA7": {
         "start": 1457831,
@@ -1848,7 +1848,7 @@
       "binary_164650": {
         "start": 1459792,
         "end": 1460765,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_164A1D": {
         "start": 1460765,
@@ -1858,7 +1858,7 @@
       "packed_16518C": {
         "start": 1462668,
         "end": 1463605,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_165535": {
         "start": 1463605,
@@ -1883,7 +1883,7 @@
       "binary_1663B2": {
         "start": 1467314,
         "end": 1468223,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_16673F": {
         "start": 1468223,
@@ -1893,17 +1893,17 @@
       "binary_166ABF": {
         "start": 1469119,
         "end": 1470014,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_166E3E": {
         "start": 1470014,
         "end": 1470897,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1671B1": {
         "start": 1470897,
         "end": 1471778,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_167522": {
         "start": 1471778,
@@ -1913,7 +1913,7 @@
       "binary_167890": {
         "start": 1472656,
         "end": 1473522,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_167BF2": {
         "start": 1473522,
@@ -1928,17 +1928,17 @@
       "binary_170000": {
         "start": 1507328,
         "end": 1508188,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1706A8": {
         "start": 1509032,
         "end": 1509860,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1709E4": {
         "start": 1509860,
         "end": 1510681,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_170D19": {
         "start": 1510681,
@@ -1973,7 +1973,7 @@
       "binary_171FF9": {
         "start": 1515513,
         "end": 1516310,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_172316": {
         "start": 1516310,
@@ -1983,7 +1983,7 @@
       "binary_17262D": {
         "start": 1517101,
         "end": 1517878,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_172936": {
         "start": 1517878,
@@ -2058,7 +2058,7 @@
       "binary_1753E4": {
         "start": 1528804,
         "end": 1529496,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_175698": {
         "start": 1529496,
@@ -2068,12 +2068,12 @@
       "binary_175946": {
         "start": 1530182,
         "end": 1530864,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_175BF0": {
         "start": 1530864,
         "end": 1531545,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_175E99": {
         "start": 1531545,
@@ -2083,7 +2083,7 @@
       "binary_176141": {
         "start": 1532225,
         "end": 1532902,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1763E6": {
         "start": 1532902,
@@ -2103,12 +2103,12 @@
       "packed_176E43": {
         "start": 1535555,
         "end": 1536202,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_17734F": {
         "start": 1536847,
         "end": 1537474,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1775C2": {
         "start": 1537474,
@@ -2123,7 +2123,7 @@
       "binary_177AA0": {
         "start": 1538720,
         "end": 1539339,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_177D0B": {
         "start": 1539339,
@@ -2148,12 +2148,12 @@
       "binary_1814A8": {
         "start": 1578152,
         "end": 1578735,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1816EF": {
         "start": 1578735,
         "end": 1579316,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_181934": {
         "start": 1579316,
@@ -2163,12 +2163,12 @@
       "binary_181B76": {
         "start": 1579894,
         "end": 1580466,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_181FE8": {
         "start": 1581032,
         "end": 1581589,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_182215": {
         "start": 1581589,
@@ -2178,7 +2178,7 @@
       "binary_18243D": {
         "start": 1582141,
         "end": 1582693,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_182665": {
         "start": 1582693,
@@ -2188,12 +2188,12 @@
       "binary_182887": {
         "start": 1583239,
         "end": 1583776,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_182AA0": {
         "start": 1583776,
         "end": 1584305,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_182CB1": {
         "start": 1584305,
@@ -2203,7 +2203,7 @@
       "binary_182EB6": {
         "start": 1584822,
         "end": 1585336,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1830B8": {
         "start": 1585336,
@@ -2213,7 +2213,7 @@
       "packed_1834B6": {
         "start": 1586358,
         "end": 1586863,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1836AF": {
         "start": 1586863,
@@ -2223,7 +2223,7 @@
       "binary_1838A7": {
         "start": 1587367,
         "end": 1587870,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_183A9E": {
         "start": 1587870,
@@ -2233,27 +2233,27 @@
       "binary_183C92": {
         "start": 1588370,
         "end": 1588859,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_183E7B": {
         "start": 1588859,
         "end": 1589340,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_18405C": {
         "start": 1589340,
         "end": 1589819,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_18423B": {
         "start": 1589819,
         "end": 1590295,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_184417": {
         "start": 1590295,
         "end": 1590769,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1845F1": {
         "start": 1590769,
@@ -2263,37 +2263,37 @@
       "binary_1847CA": {
         "start": 1591242,
         "end": 1591713,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1849A1": {
         "start": 1591713,
         "end": 1592183,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_184B77": {
         "start": 1592183,
         "end": 1592652,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_184D4C": {
         "start": 1592652,
         "end": 1593116,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_184F1C": {
         "start": 1593116,
         "end": 1593578,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1850EA": {
         "start": 1593578,
         "end": 1594035,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1852B3": {
         "start": 1594035,
         "end": 1594489,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_185479": {
         "start": 1594489,
@@ -2303,7 +2303,7 @@
       "binary_18563A": {
         "start": 1594938,
         "end": 1595381,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1857F5": {
         "start": 1595381,
@@ -2313,12 +2313,12 @@
       "binary_1859A2": {
         "start": 1595810,
         "end": 1596238,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_185B4E": {
         "start": 1596238,
         "end": 1596665,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_185CF9": {
         "start": 1596665,
@@ -2328,7 +2328,7 @@
       "binary_185EA2": {
         "start": 1597090,
         "end": 1597512,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_186048": {
         "start": 1597512,
@@ -2338,17 +2338,17 @@
       "binary_1861E7": {
         "start": 1597927,
         "end": 1598341,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_186385": {
         "start": 1598341,
         "end": 1598750,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_18651E": {
         "start": 1598750,
         "end": 1599153,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1866B1": {
         "start": 1599153,
@@ -2363,12 +2363,12 @@
       "binary_1869D3": {
         "start": 1599955,
         "end": 1600356,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_186B64": {
         "start": 1600356,
         "end": 1600756,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_186CF4": {
         "start": 1600756,
@@ -2378,22 +2378,22 @@
       "binary_186E83": {
         "start": 1601155,
         "end": 1601554,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187012": {
         "start": 1601554,
         "end": 1601949,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_187326": {
         "start": 1602342,
         "end": 1602734,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1874AE": {
         "start": 1602734,
         "end": 1603125,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187635": {
         "start": 1603125,
@@ -2408,22 +2408,22 @@
       "binary_187937": {
         "start": 1603895,
         "end": 1604273,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187AB1": {
         "start": 1604273,
         "end": 1604649,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187C29": {
         "start": 1604649,
         "end": 1605024,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187DA0": {
         "start": 1605024,
         "end": 1605391,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_187F0F": {
         "start": 1605391,
@@ -2433,22 +2433,22 @@
       "packed_1A0BE0": {
         "start": 1706976,
         "end": 1707341,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A0D4D": {
         "start": 1707341,
         "end": 1707704,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A0EB8": {
         "start": 1707704,
         "end": 1708066,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A1022": {
         "start": 1708066,
         "end": 1708426,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A12EC": {
         "start": 1708780,
@@ -2458,42 +2458,42 @@
       "binary_1A144A": {
         "start": 1709130,
         "end": 1709477,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A15A5": {
         "start": 1709477,
         "end": 1709819,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A16FB": {
         "start": 1709819,
         "end": 1710159,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A184F": {
         "start": 1710159,
         "end": 1710498,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A19A2": {
         "start": 1710498,
         "end": 1710836,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A1AF4": {
         "start": 1710836,
         "end": 1711169,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A1C41": {
         "start": 1711169,
         "end": 1711502,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A1ED7": {
         "start": 1711831,
         "end": 1712155,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A201B": {
         "start": 1712155,
@@ -2503,22 +2503,22 @@
       "binary_1A2157": {
         "start": 1712471,
         "end": 1712786,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A2292": {
         "start": 1712786,
         "end": 1713101,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A23CD": {
         "start": 1713101,
         "end": 1713413,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A2505": {
         "start": 1713413,
         "end": 1713711,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A262F": {
         "start": 1713711,
@@ -2528,17 +2528,17 @@
       "binary_1A2757": {
         "start": 1714007,
         "end": 1714301,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A287D": {
         "start": 1714301,
         "end": 1714589,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A299D": {
         "start": 1714589,
         "end": 1714877,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A2BD8": {
         "start": 1715160,
@@ -2548,47 +2548,47 @@
       "binary_1A2CE9": {
         "start": 1715433,
         "end": 1715705,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A2DF9": {
         "start": 1715705,
         "end": 1715976,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A2F08": {
         "start": 1715976,
         "end": 1716245,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3015": {
         "start": 1716245,
         "end": 1716512,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3120": {
         "start": 1716512,
         "end": 1716779,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A322B": {
         "start": 1716779,
         "end": 1717043,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3333": {
         "start": 1717043,
         "end": 1717305,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3439": {
         "start": 1717305,
         "end": 1717565,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A353D": {
         "start": 1717565,
         "end": 1717818,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A363A": {
         "start": 1717818,
@@ -2603,7 +2603,7 @@
       "binary_1A3813": {
         "start": 1718291,
         "end": 1718521,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A38F9": {
         "start": 1718521,
@@ -2613,17 +2613,17 @@
       "binary_1A39DA": {
         "start": 1718746,
         "end": 1718971,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3ABB": {
         "start": 1718971,
         "end": 1719196,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A3C7C": {
         "start": 1719420,
         "end": 1719643,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A3D5B": {
         "start": 1719643,
@@ -2638,7 +2638,7 @@
       "binary_1A3EF4": {
         "start": 1720052,
         "end": 1720247,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A4AF7": {
         "start": 1723127,
@@ -2658,12 +2658,12 @@
       "binary_1A4D32": {
         "start": 1723698,
         "end": 1723884,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A4DEC": {
         "start": 1723884,
         "end": 1724069,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A4EA5": {
         "start": 1724069,
@@ -2678,12 +2678,12 @@
       "binary_1A5011": {
         "start": 1724433,
         "end": 1724611,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A50C3": {
         "start": 1724611,
         "end": 1724783,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A516F": {
         "start": 1724783,
@@ -2693,12 +2693,12 @@
       "packed_1A52C1": {
         "start": 1725121,
         "end": 1725289,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5369": {
         "start": 1725289,
         "end": 1725453,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A540D": {
         "start": 1725453,
@@ -2708,32 +2708,32 @@
       "binary_1A54B0": {
         "start": 1725616,
         "end": 1725778,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5552": {
         "start": 1725778,
         "end": 1725938,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A55F2": {
         "start": 1725938,
         "end": 1726094,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_1A5717": {
         "start": 1726231,
         "end": 1726362,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A579A": {
         "start": 1726362,
         "end": 1726489,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5819": {
         "start": 1726489,
         "end": 1726615,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5897": {
         "start": 1726615,
@@ -2748,12 +2748,12 @@
       "binary_1A595E": {
         "start": 1726814,
         "end": 1726912,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A59C0": {
         "start": 1726912,
         "end": 1727003,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5A1B": {
         "start": 1727003,
@@ -2778,7 +2778,7 @@
       "binary_1A5B9F": {
         "start": 1727391,
         "end": 1727459,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_1A5BE3": {
         "start": 1727459,
@@ -4073,7 +4073,7 @@
       "binary_2F6C92": {
         "start": 3107986,
         "end": 3112278,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_2F7D56": {
         "start": 3112278,
@@ -4153,7 +4153,7 @@
       "packed_30F741": {
         "start": 3209025,
         "end": 3210408,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_310000": {
         "start": 3211264,
@@ -4238,7 +4238,7 @@
       "binary_326D8F": {
         "start": 3304847,
         "end": 3308761,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_327CD9": {
         "start": 3308761,
@@ -4298,7 +4298,7 @@
       "binary_32B531": {
         "start": 3323185,
         "end": 3323977,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_32C742": {
         "start": 3327810,
@@ -4383,7 +4383,7 @@
       "binary_338000": {
         "start": 3375104,
         "end": 3375665,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_338231": {
         "start": 3375665,
@@ -4723,17 +4723,17 @@
       "binary_36F2FA": {
         "start": 3601146,
         "end": 3604401,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_370000": {
         "start": 3604480,
         "end": 3611079,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3719C7": {
         "start": 3611079,
         "end": 3616691,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_372FB3": {
         "start": 3616691,
@@ -4748,7 +4748,7 @@
       "binary_375A90": {
         "start": 3627664,
         "end": 3632742,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_376E66": {
         "start": 3632742,
@@ -4828,12 +4828,12 @@
       "binary_390000": {
         "start": 3735552,
         "end": 3737878,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_390916": {
         "start": 3737878,
         "end": 3740178,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_391212": {
         "start": 3740178,
@@ -4868,7 +4868,7 @@
       "binary_394B29": {
         "start": 3754793,
         "end": 3756642,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_395262": {
         "start": 3756642,
@@ -4883,7 +4883,7 @@
       "binary_39606A": {
         "start": 3760234,
         "end": 3762014,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_39675E": {
         "start": 3762014,
@@ -4988,12 +4988,12 @@
       "binary_3A40FB": {
         "start": 3817723,
         "end": 3819145,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3A4689": {
         "start": 3819145,
         "end": 3820555,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3A4C0B": {
         "start": 3820555,
@@ -5013,7 +5013,7 @@
       "binary_3A5BBB": {
         "start": 3824571,
         "end": 3825788,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3A607C": {
         "start": 3825788,
@@ -5053,7 +5053,7 @@
       "binary_3B0000": {
         "start": 3866624,
         "end": 3867767,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3B0477": {
         "start": 3867767,
@@ -5063,7 +5063,7 @@
       "binary_3B08BF": {
         "start": 3868863,
         "end": 3869955,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3B0D03": {
         "start": 3869955,
@@ -5158,7 +5158,7 @@
       "binary_3B511A": {
         "start": 3887386,
         "end": 3888219,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3B545B": {
         "start": 3888219,
@@ -5228,7 +5228,7 @@
       "binary_3B7D80": {
         "start": 3898752,
         "end": 3899381,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3C0000": {
         "start": 3932160,
@@ -5248,12 +5248,12 @@
       "packed_3C0AD0": {
         "start": 3934928,
         "end": 3935606,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3C0D76": {
         "start": 3935606,
         "end": 3936282,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_3C12B0": {
         "start": 3936944,
@@ -5328,7 +5328,7 @@
       "binary_3C3545": {
         "start": 3945797,
         "end": 3946327,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3C3757": {
         "start": 3946327,
@@ -5508,7 +5508,7 @@
       "binary_3C7D87": {
         "start": 3964295,
         "end": 3964607,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3C7EBF": {
         "start": 3964607,
@@ -5523,7 +5523,7 @@
       "packed_3D025E": {
         "start": 3998302,
         "end": 3998594,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D0382": {
         "start": 3998594,
@@ -5548,7 +5548,7 @@
       "packed_3D1456": {
         "start": 4002902,
         "end": 4003124,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D1534": {
         "start": 4003124,
@@ -5628,7 +5628,7 @@
       "binary_3D35B5": {
         "start": 4011445,
         "end": 4011589,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D3645": {
         "start": 4011589,
@@ -5643,7 +5643,7 @@
       "packed_3D37C6": {
         "start": 4011974,
         "end": 4012093,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D383D": {
         "start": 4012093,
@@ -5663,7 +5663,7 @@
       "binary_3D3989": {
         "start": 4012425,
         "end": 4012526,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D39EE": {
         "start": 4012526,
@@ -5698,17 +5698,17 @@
       "binary_3D3C35": {
         "start": 4013109,
         "end": 4013198,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "packed_3D3CE5": {
         "start": 4013285,
         "end": 4013369,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D3D39": {
         "start": 4013369,
         "end": 4013452,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D3D8C": {
         "start": 4013452,
@@ -5738,7 +5738,7 @@
       "binary_3D3EFC": {
         "start": 4013820,
         "end": 4013886,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3D3F3E": {
         "start": 4013886,
@@ -5823,7 +5823,7 @@
       "binary_3DF3A0": {
         "start": 4060064,
         "end": 4063205,
-        "type": "Packed"
+        "type": "PackedActor"
       },
       "binary_3DFFE5": {
         "start": 4063205,
@@ -6884,6 +6884,41 @@
         "start": 3443098,
         "end": 3443238,
         "type": "Music"
+      },
+      "binary_067FA8": {
+        "start": 425896,
+        "end": 425979,
+        "type": "PackedActor"
+      },
+      "packed_0D2FB5": {
+        "start": 864181,
+        "end": 864885,
+        "type": "PackedActor"
+      },
+      "packed_33C2AA": {
+        "start": 3392170,
+        "end": 3392520,
+        "type": "PackedActor"
+      },
+      "packed_33DCB1": {
+        "start": 3398833,
+        "end": 3399090,
+        "type": "PackedActor"
+      },
+      "binary_347E4A": {
+        "start": 3440202,
+        "end": 3440640,
+        "type": "PackedActor"
+      },
+      "packed_3C4C65": {
+        "start": 3951717,
+        "end": 3952192,
+        "type": "PackedActor"
+      },
+      "packed_3D0B62": {
+        "start": 4000610,
+        "end": 4000889,
+        "type": "PackedActor"
       }
     }
   }
