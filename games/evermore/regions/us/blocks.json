@@ -922,7 +922,9 @@
                 "binary_1FADAE": { "start": 2076077, "end": 2079268, "type": "Binary" },
                 "binary_1FD0CC": { "start": 2085068, "end": 2086800, "type": "Binary" },
                 "binary_1FD873": { "start": 2087027, "end": 2090281, "type": "Binary" },
-                "binary_1FEFF8": { "start": 2093047, "end": 2097152, "type": "Binary" }
+                "binary_1FEFF8": { "start": 2093047, "end": 2096615, "type": "Binary" },
+                "binary_1FFDE7": { "start": 2096615, "end": 2097123, "type": "Binary" },
+                "binary_1FFFE3": { "start": 2097123, "end": 2097152, "type": "Binary" }
             }
         },
         "chunk_200000": {
