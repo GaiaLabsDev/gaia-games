@@ -1,0 +1,3 @@
+{
+    "map_directory": "One entry per map id (127): a pointer in the $80 banks to the map's record (13-byte header first, see the map loader) and a 0 byte."
+}
