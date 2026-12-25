@@ -115,8 +115,7 @@
         },
         "chunk_098000": {
             "parts": {
-                "btE3_dao_travel_spirit": { "start": 622592, "end": 634433, "type": "actor-def" },
-                "dialogstring_09AE41": { "start": 634433, "end": 645328, "type": "DialogString" }
+                "dialogstring_09AE41": { "start": 634433, "end": 638037, "type": "DialogString" }
             }
         },
         "chunk_0A8000": {
@@ -612,7 +611,8 @@
                 "Transform_FreedanToShadow": { "start": 585423, "end": 585490, "type": "Code" },
                 "DarkSpaceAmbientParticle": { "start": 585490, "end": 586989, "type": "actor-def" }
             }
-        }
+        },
+        "sFB_boot_logo": { "start": 632598, "end": 632899, "type": "actor-def", "scene": "boot_logos" }
     },
     "south_cape": {
         "sc01_smoke": {
@@ -1095,7 +1095,9 @@
                 "ec13_lily": { "start": 326145, "end": 326808, "type": "actor-def" }
             }
         },
-        "ec_proximity_door_toggle": { "start": 326907, "end": 327014, "type": "actor-def", "movable": true }
+        "ec_proximity_door_toggle": { "start": 326907, "end": 327014, "type": "actor-def", "movable": true },
+        "ec0E_lily": { "start": 632253, "end": 632552, "type": "actor-def", "scene": "aqueduct_lockway" },
+        "ec11_aqueduct_gate_sprite": { "start": 632552, "end": 632598, "type": "actor-def", "scene": "aqueduct_doorway" }
     },
     "itory": {
         "it18_warning_man": {
@@ -1407,7 +1409,11 @@
         "awBA_bones": { "start": 565245, "end": 565797, "type": "actor-def", "scene": "angkor_inner_courtyard" }
     },
     "prologue": {
-        "IrisCircleEffect": { "start": 238594, "end": 238982, "type": "thinker-def", "scene": "prologue_prophecy" }
+        "IrisCircleEffect": { "start": 238594, "end": 238982, "type": "thinker-def", "scene": "prologue_prophecy" },
+        "pr8C_prologue1": { "start": 632899, "end": 633208, "type": "actor-def", "scene": "prologue_prophecy" },
+        "pr8D_prologue2": { "start": 633208, "end": 633747, "type": "actor-def", "scene": "prologue_legends" },
+        "pr8E_prologue3": { "start": 633747, "end": 633966, "type": "actor-def", "scene": "prologue_missing" },
+        "pr8F_prologue4": { "start": 633966, "end": 634433, "type": "actor-def", "scene": "prologue_mishap" }
     },
     "thinkers": {
         "mode7_perspective": {
@@ -1666,7 +1672,8 @@
         "daC3_slaver": { "start": 569198, "end": 569262, "type": "actor-def", "scene": "dao" },
         "daC3_treasure_man": { "start": 569262, "end": 569369, "type": "actor-def", "scene": "dao" },
         "daC5_slaver": { "start": 569369, "end": 569569, "type": "actor-def", "scene": "sweatshop" },
-        "daC5_weaver": { "start": 569569, "end": 569856, "type": "actor-def", "scene": "sweatshop" }
+        "daC5_weaver": { "start": 569569, "end": 569856, "type": "actor-def", "scene": "sweatshop" },
+        "daC3_babel_travel_spirit": { "start": 622762, "end": 622894, "type": "actor-def", "scene": "dao" }
     },
     "pyramid": {
         "pyD0_ledge_jump_trigger": { "start": 569883, "end": 570097, "type": "actor-def" },
@@ -1689,5 +1696,30 @@
         "pyCD_puzzle": { "start": 575281, "end": 575704, "type": "actor-def", "scene": "puzzle_room" },
         "pyCC_portal": { "start": 575704, "end": 575878, "type": "actor-def", "scene": "pyramid_main" },
         "pyDD_mystic_statue": { "start": 575878, "end": 576010, "type": "actor-def", "scene": "mummy_queen_lair" }
+    },
+    "babel_tower": {
+        "btE3_dao_travel_spirit": { "start": 622592, "end": 622762, "type": "actor-def", "scene": "babel_upper_floors" },
+        "btDC_plane_jumping": { "start": 622894, "end": 623769, "type": "actor-def", "scene": "babel_flight" },
+        "btE3_kara": { "start": 623769, "end": 624017, "type": "actor-def", "scene": "babel_upper_floors" },
+        "btDE_kara_missing": { "start": 624017, "end": 624259, "type": "actor-def", "scene": "babel_entrance" },
+        "btE0_crystal_gate_a": { "start": 624259, "end": 624307, "type": "actor-def", "scene": "babel_middle_floors" },
+        "btE0_crystal_gate_b": { "start": 624307, "end": 624355, "type": "actor-def", "scene": "babel_middle_floors" },
+        "btE0_crystal_gate_c": { "start": 624355, "end": 624403, "type": "actor-def", "scene": "babel_middle_floors" },
+        "btE0_crystal_gate_d": { "start": 624403, "end": 624451, "type": "actor-def", "scene": "babel_middle_floors" },
+        "btE3_crystal_gate": { "start": 624451, "end": 624499, "type": "actor-def", "scene": "babel_upper_floors" },
+        "btDE_olman": { "start": 624499, "end": 625628, "type": "actor-def", "scene": "babel_entrance" },
+        "btE4_kara": { "start": 625628, "end": 626230, "type": "actor-def", "scene": "babel_rooftop" },
+        "btE4_olman": { "start": 626230, "end": 627626, "type": "actor-def", "scene": "babel_rooftop" },
+        "btE1_light_elevator": { "start": 627626, "end": 627800, "type": "actor-def", "scene": "babel_light_elevator" },
+        "btE1_comet_soon": { "start": 627800, "end": 628193, "type": "actor-def", "scene": "babel_light_elevator" },
+        "btE2_brought_back": { "start": 628193, "end": 628426, "type": "actor-def", "scene": "babel_exterior" },
+        "btDE_monologue": { "start": 628426, "end": 628626, "type": "actor-def", "scene": "babel_entrance" },
+        "btDF_crystal_ring": { "start": 628626, "end": 629089, "type": "actor-def", "scene": "babel_lower_floors" },
+        "btDF_spirits": { "start": 629089, "end": 629826, "type": "actor-def", "scene": "babel_lower_floors" },
+        "btDF_kara": { "start": 629826, "end": 632253, "type": "actor-def", "scene": "babel_lower_floors" }
+    },
+    "ending": {
+        "s90_changed_world": { "start": 638037, "end": 638444, "type": "actor-def", "scene": "ending_changed_world" },
+        "s89_new_babel": { "start": 638444, "end": 645328, "type": "actor-def", "scene": "ending_new_babel" }
     }
 }
