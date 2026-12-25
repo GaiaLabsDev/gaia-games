@@ -350,5 +350,7 @@ Records in the display engine heap have no fixed address: the code reaches them 
 | `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, sprite +$10, window +$12, tileX +$14, tileY +$15 (map tile of the window) |
 | `windowObject` | `windowViewSlots` | $10, 5 slots | template +$00 (address of the $1E:8A08 record), id +$02, flags +$03, palette +$04, tilemap +$06, width +$08, height +$09, posX +$0A, posY +$0B (tiles), openCount +$0C, tiles +$0E (tile buffer) |
 | `displayRecord` | `displayObjectArrayPtr` | $40, 64 nodes at displayObjectPool | inUse +$00, flags +$01, counter +$02, busy +$03, posX +$04, posY +$06, width +$08, height +$09, script +$0A, scriptBank +$0C, object +$10, objectSlot +$12, firstChild +$14, prev +$16, next +$18, field1A +$1A (role open), stackOffset +$1D, stack +$1E |
+| `spriteRecord` | `spriteRecords` | $10, in a $800-byte pool | flags +$00 (bits 6-7 flip, bit 1 size), posY +$01, posX +$02 (word, bit 8 in +$03), tile +$04, tileHigh +$05 (bit 0), palette +$06, oamIndex +$07, order +$08, priority +$09, inUse +$0A (UpdateOamShadow, RebuildOamShadow) |
+| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); field10, field12, field14, field15, field18 mean different things per kind |
 
 Where the code reloads a pointer from its stack frame, overrides.json says what X or Y holds (`recordX`, `recordY`).

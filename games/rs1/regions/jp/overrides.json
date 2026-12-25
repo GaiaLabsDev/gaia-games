@@ -3840,6 +3840,9 @@
     "69052": {
         "recordX": "displayRecord"
     },
+    "69055": {
+        "recordY": "displayObject"
+    },
     "69084": {
         "M": 0,
         "X": 0
@@ -4028,6 +4031,9 @@
     "70571": {
         "recordY": "displayRecord"
     },
+    "70574": {
+        "recordX": "displayObject"
+    },
     "70625": {
         "recordX": "displayRecord"
     },
@@ -4050,6 +4056,9 @@
     },
     "70728": {
         "recordY": "displayRecord"
+    },
+    "70731": {
+        "recordX": "displayObject"
     },
     "70765": {
         "B": 127
@@ -4080,8 +4089,14 @@
     "71007": {
         "recordX": "displayRecord"
     },
+    "71010": {
+        "recordY": "displayObject"
+    },
     "71024": {
         "recordY": "displayRecord"
+    },
+    "71027": {
+        "recordX": "displayObject"
     },
     "71044": {
         "M": 0,
@@ -4090,14 +4105,23 @@
     "71058": {
         "recordX": "displayRecord"
     },
+    "71061": {
+        "recordY": "displayObject"
+    },
     "71080": {
         "recordY": "displayRecord"
+    },
+    "71083": {
+        "recordX": "displayObject"
     },
     "71088": {
         "recordX": "displayRecord"
     },
     "71104": {
         "recordY": "displayRecord"
+    },
+    "71112": {
+        "recordX": "displayObject"
     },
     "71131": {
         "M": 0,
@@ -4106,8 +4130,14 @@
     "71145": {
         "recordX": "displayRecord"
     },
+    "71148": {
+        "recordY": "displayObject"
+    },
     "71160": {
         "recordY": "displayRecord"
+    },
+    "71167": {
+        "recordX": "displayObject"
     },
     "71189": {
         "recordX": "displayRecord"
@@ -4119,6 +4149,9 @@
     "71212": {
         "recordX": "displayRecord"
     },
+    "71215": {
+        "recordY": "displayObject"
+    },
     "71250": {
         "recordX": "displayRecord"
     },
@@ -4129,8 +4162,14 @@
     "71279": {
         "recordX": "displayRecord"
     },
+    "71282": {
+        "recordY": "displayObject"
+    },
     "71293": {
         "recordY": "displayRecord"
+    },
+    "71296": {
+        "recordX": "displayObject"
     },
     "71311": {
         "M": 0,
@@ -4139,8 +4178,14 @@
     "71325": {
         "recordX": "displayRecord"
     },
+    "71328": {
+        "recordY": "displayObject"
+    },
     "71339": {
         "recordY": "displayRecord"
+    },
+    "71342": {
+        "recordX": "displayObject"
     },
     "71357": {
         "M": 0,
@@ -4149,8 +4194,14 @@
     "71371": {
         "recordX": "displayRecord"
     },
+    "71374": {
+        "recordY": "displayObject"
+    },
     "71385": {
         "recordY": "displayRecord"
+    },
+    "71388": {
+        "recordX": "displayObject"
     },
     "71403": {
         "M": 0,
@@ -4159,11 +4210,20 @@
     "71417": {
         "recordX": "displayRecord"
     },
+    "71420": {
+        "recordY": "displayObject"
+    },
     "71439": {
         "recordY": "displayRecord"
     },
+    "71442": {
+        "recordX": "displayObject"
+    },
     "71452": {
         "recordY": "displayRecord"
+    },
+    "71455": {
+        "recordX": "displayObject"
     },
     "71460": {
         "recordX": "displayRecord"
@@ -4171,8 +4231,14 @@
     "71476": {
         "recordX": "displayRecord"
     },
+    "71479": {
+        "recordY": "displayObject"
+    },
     "71490": {
         "recordY": "displayRecord"
+    },
+    "71498": {
+        "recordX": "displayObject"
     },
     "71517": {
         "M": 0,
@@ -4181,11 +4247,20 @@
     "71531": {
         "recordX": "displayRecord"
     },
+    "71534": {
+        "recordY": "displayObject"
+    },
     "71548": {
         "recordY": "displayRecord"
     },
+    "71551": {
+        "recordX": "displayObject"
+    },
     "71561": {
         "recordY": "displayRecord"
+    },
+    "71564": {
+        "recordX": "displayObject"
     },
     "71569": {
         "recordX": "displayRecord"
@@ -4193,8 +4268,14 @@
     "71585": {
         "recordX": "displayRecord"
     },
+    "71588": {
+        "recordY": "displayObject"
+    },
     "71599": {
         "recordY": "displayRecord"
+    },
+    "71607": {
+        "recordX": "displayObject"
     },
     "71626": {
         "M": 0,
@@ -4203,8 +4284,14 @@
     "71640": {
         "recordX": "displayRecord"
     },
+    "71643": {
+        "recordY": "displayObject"
+    },
     "71657": {
         "recordY": "displayRecord"
+    },
+    "71660": {
+        "recordX": "displayObject"
     },
     "71678": {
         "M": 0,
@@ -4213,11 +4300,20 @@
     "71692": {
         "recordX": "displayRecord"
     },
+    "71695": {
+        "recordY": "displayObject"
+    },
     "71709": {
         "recordY": "displayRecord"
     },
+    "71712": {
+        "recordX": "displayObject"
+    },
     "71728": {
         "recordY": "displayRecord"
+    },
+    "71731": {
+        "recordX": "displayObject"
     },
     "71746": {
         "M": 0,
@@ -4226,11 +4322,20 @@
     "71760": {
         "recordX": "displayRecord"
     },
+    "71763": {
+        "recordY": "displayObject"
+    },
     "71777": {
         "recordY": "displayRecord"
     },
+    "71780": {
+        "recordX": "displayObject"
+    },
     "71796": {
         "recordY": "displayRecord"
+    },
+    "71799": {
+        "recordX": "displayObject"
     },
     "71814": {
         "M": 0,
@@ -4239,11 +4344,20 @@
     "71828": {
         "recordX": "displayRecord"
     },
+    "71831": {
+        "recordY": "displayObject"
+    },
     "71845": {
         "recordY": "displayRecord"
     },
+    "71848": {
+        "recordX": "displayObject"
+    },
     "71864": {
         "recordY": "displayRecord"
+    },
+    "71867": {
+        "recordX": "displayObject"
     },
     "71882": {
         "M": 0,
@@ -4252,11 +4366,20 @@
     "71896": {
         "recordX": "displayRecord"
     },
+    "71899": {
+        "recordY": "displayObject"
+    },
     "71913": {
         "recordY": "displayRecord"
     },
+    "71916": {
+        "recordX": "displayObject"
+    },
     "71932": {
         "recordY": "displayRecord"
+    },
+    "71935": {
+        "recordX": "displayObject"
     },
     "71950": {
         "M": 0,
@@ -4265,8 +4388,14 @@
     "71964": {
         "recordX": "displayRecord"
     },
+    "71967": {
+        "recordY": "displayObject"
+    },
     "71986": {
         "recordX": "displayRecord"
+    },
+    "71989": {
+        "recordY": "displayObject"
     },
     "72014": {
         "recordY": "displayRecord"
@@ -4278,6 +4407,15 @@
     "72047": {
         "recordX": "displayRecord"
     },
+    "72050": {
+        "recordY": "displayObject"
+    },
+    "72078": {
+        "recordY": "displayObject"
+    },
+    "72089": {
+        "recordY": "displayObject"
+    },
     "72097": {
         "recordX": "displayRecord"
     },
@@ -4288,8 +4426,14 @@
     "72139": {
         "recordX": "displayRecord"
     },
+    "72142": {
+        "recordY": "displayObject"
+    },
     "72156": {
         "recordX": "displayRecord"
+    },
+    "72159": {
+        "recordY": "displayObject"
     },
     "72177": {
         "M": 0,
@@ -4298,14 +4442,23 @@
     "72191": {
         "recordX": "displayRecord"
     },
+    "72194": {
+        "recordY": "displayObject"
+    },
     "72214": {
         "recordX": "displayRecord"
     },
     "72225": {
         "recordX": "displayRecord"
     },
+    "72228": {
+        "recordY": "displayObject"
+    },
     "72236": {
         "recordX": "displayRecord"
+    },
+    "72239": {
+        "recordY": "displayObject"
     },
     "72247": {
         "recordX": "displayRecord"
@@ -4313,8 +4466,14 @@
     "72263": {
         "recordX": "displayRecord"
     },
+    "72266": {
+        "recordY": "displayObject"
+    },
     "72274": {
         "recordX": "displayRecord"
+    },
+    "72277": {
+        "recordY": "displayObject"
     },
     "72302": {
         "M": 0,
@@ -4322,6 +4481,9 @@
     },
     "72316": {
         "recordX": "displayRecord"
+    },
+    "72319": {
+        "recordY": "displayObject"
     },
     "72328": {
         "recordX": "displayRecord"
@@ -4332,6 +4494,9 @@
     "72338": {
         "recordY": "displayRecord"
     },
+    "72341": {
+        "recordX": "displayObject"
+    },
     "72365": {
         "M": 0,
         "X": 0
@@ -4339,17 +4504,32 @@
     "72379": {
         "recordX": "displayRecord"
     },
+    "72382": {
+        "recordY": "displayObject"
+    },
     "72396": {
         "recordX": "displayRecord"
+    },
+    "72399": {
+        "recordY": "displayObject"
     },
     "72409": {
         "recordX": "displayRecord"
     },
+    "72412": {
+        "recordY": "displayObject"
+    },
     "72426": {
         "recordY": "displayRecord"
     },
+    "72429": {
+        "recordX": "displayObject"
+    },
     "72439": {
         "recordY": "displayRecord"
+    },
+    "72442": {
+        "recordX": "displayObject"
     },
     "72447": {
         "recordX": "displayRecord"
@@ -4360,8 +4540,14 @@
     "72457": {
         "recordY": "displayRecord"
     },
+    "72465": {
+        "recordX": "displayObject"
+    },
     "72474": {
         "recordY": "displayRecord"
+    },
+    "72482": {
+        "recordX": "displayObject"
     },
     "72504": {
         "M": 0,
@@ -4370,11 +4556,20 @@
     "72518": {
         "recordX": "displayRecord"
     },
+    "72521": {
+        "recordY": "displayObject"
+    },
     "72535": {
         "recordY": "displayRecord"
     },
+    "72543": {
+        "recordX": "displayObject"
+    },
     "72552": {
         "recordY": "displayRecord"
+    },
+    "72560": {
+        "recordX": "displayObject"
     },
     "72582": {
         "M": 0,
@@ -4383,8 +4578,14 @@
     "72596": {
         "recordX": "displayRecord"
     },
+    "72599": {
+        "recordY": "displayObject"
+    },
     "72608": {
         "recordX": "displayRecord"
+    },
+    "72611": {
+        "recordY": "displayObject"
     },
     "72627": {
         "M": 0,
@@ -4393,8 +4594,14 @@
     "72641": {
         "recordX": "displayRecord"
     },
+    "72644": {
+        "recordY": "displayObject"
+    },
     "72653": {
         "recordX": "displayRecord"
+    },
+    "72656": {
+        "recordY": "displayObject"
     },
     "72672": {
         "M": 0,
@@ -4403,14 +4610,23 @@
     "72686": {
         "recordX": "displayRecord"
     },
+    "72689": {
+        "recordY": "displayObject"
+    },
     "72698": {
         "recordX": "displayRecord"
     },
     "72717": {
         "recordY": "displayRecord"
     },
+    "72720": {
+        "recordX": "displayObject"
+    },
     "72729": {
         "recordY": "displayRecord"
+    },
+    "72732": {
+        "recordX": "displayObject"
     },
     "72739": {
         "recordX": "displayRecord"
@@ -4458,6 +4674,9 @@
     "73138": {
         "recordX": "displayRecord"
     },
+    "73141": {
+        "recordY": "displayObject"
+    },
     "73174": {
         "M": 0,
         "X": 0
@@ -4465,8 +4684,14 @@
     "73188": {
         "recordX": "displayRecord"
     },
+    "73191": {
+        "recordY": "displayObject"
+    },
     "73200": {
         "recordX": "displayRecord"
+    },
+    "73203": {
+        "recordY": "displayObject"
     },
     "73231": {
         "M": 0,
@@ -4475,8 +4700,14 @@
     "73245": {
         "recordX": "displayRecord"
     },
+    "73248": {
+        "recordY": "displayObject"
+    },
     "73265": {
         "recordX": "displayRecord"
+    },
+    "73268": {
+        "recordY": "displayObject"
     },
     "73296": {
         "M": 0,
@@ -4485,8 +4716,14 @@
     "73310": {
         "recordX": "displayRecord"
     },
+    "73313": {
+        "recordY": "displayObject"
+    },
     "73322": {
         "recordX": "displayRecord"
+    },
+    "73325": {
+        "recordY": "displayObject"
     },
     "73353": {
         "M": 0,
@@ -4508,14 +4745,23 @@
     "73436": {
         "recordX": "displayRecord"
     },
+    "73439": {
+        "recordY": "displayObject"
+    },
     "73467": {
         "recordX": "displayRecord"
+    },
+    "73470": {
+        "recordY": "displayObject"
     },
     "73500": {
         "recordX": "displayRecord"
     },
     "73516": {
         "recordX": "displayRecord"
+    },
+    "73519": {
+        "recordY": "displayObject"
     },
     "73549": {
         "M": 0,
@@ -4524,14 +4770,32 @@
     "73562": {
         "recordX": "displayRecord"
     },
+    "73570": {
+        "recordY": "displayObject"
+    },
     "73590": {
         "recordY": "displayRecord"
+    },
+    "73593": {
+        "recordX": "displayObject"
+    },
+    "73605": {
+        "recordY": "displayObject"
     },
     "73615": {
         "recordY": "displayRecord"
     },
+    "73618": {
+        "recordX": "displayObject"
+    },
+    "73635": {
+        "recordY": "displayObject"
+    },
     "73651": {
         "recordY": "displayRecord"
+    },
+    "73654": {
+        "recordX": "displayObject"
     },
     "73689": {
         "recordX": "displayRecord"
@@ -4597,6 +4861,9 @@
     "74123": {
         "recordX": "displayRecord"
     },
+    "74126": {
+        "recordY": "displayObject"
+    },
     "74151": {
         "M": 0,
         "X": 0
@@ -4606,6 +4873,9 @@
     },
     "74172": {
         "recordX": "displayRecord"
+    },
+    "74175": {
+        "recordY": "displayObject"
     },
     "74211": {
         "recordX": "displayRecord"
@@ -4620,12 +4890,18 @@
     "74287": {
         "recordX": "displayRecord"
     },
+    "74290": {
+        "recordY": "displayObject"
+    },
     "74315": {
         "M": 0,
         "X": 0
     },
     "74329": {
         "recordX": "displayRecord"
+    },
+    "74332": {
+        "recordY": "displayObject"
     },
     "74350": {
         "recordX": "displayRecord"
@@ -4803,6 +5079,9 @@
     "75552": {
         "recordX": "displayRecord"
     },
+    "75555": {
+        "recordY": "displayObject"
+    },
     "75580": {
         "recordY": "displayRecord"
     },
@@ -4812,6 +5091,9 @@
     },
     "75623": {
         "recordX": "displayRecord"
+    },
+    "75626": {
+        "recordY": "displayObject"
     },
     "75651": {
         "recordY": "displayRecord"
@@ -4823,6 +5105,9 @@
     "75694": {
         "recordX": "displayRecord"
     },
+    "75697": {
+        "recordY": "displayObject"
+    },
     "75722": {
         "recordY": "displayRecord"
     },
@@ -4833,6 +5118,9 @@
     "75765": {
         "recordX": "displayRecord"
     },
+    "75768": {
+        "recordY": "displayObject"
+    },
     "75793": {
         "recordY": "displayRecord"
     },
@@ -4842,6 +5130,9 @@
     },
     "75836": {
         "recordX": "displayRecord"
+    },
+    "75839": {
+        "recordY": "displayObject"
     },
     "75853": {
         "recordX": "displayRecord"
@@ -4856,6 +5147,9 @@
     "75915": {
         "recordX": "displayRecord"
     },
+    "75918": {
+        "recordY": "displayObject"
+    },
     "75932": {
         "recordX": "displayRecord"
     },
@@ -4869,6 +5163,9 @@
     "75994": {
         "recordX": "displayRecord"
     },
+    "75997": {
+        "recordY": "displayObject"
+    },
     "76011": {
         "recordX": "displayRecord"
     },
@@ -4881,6 +5178,9 @@
     },
     "76076": {
         "recordX": "displayRecord"
+    },
+    "76079": {
+        "recordY": "displayObject"
     },
     "76093": {
         "recordX": "displayRecord"
@@ -7482,12 +7782,17 @@
         "X": 0
     },
     "317949": {
-        "M": 0,
-        "X": 0
+        "recordX": "spriteRecord"
     },
     "318150": {
         "M": 0,
         "X": 0
+    },
+    "318192": {
+        "recordX": "spriteRecord"
+    },
+    "318235": {
+        "recordX": "spriteRecord"
     },
     "318252": {
         "M": 0,
@@ -7497,21 +7802,22 @@
         "M": 0,
         "X": 0
     },
+    "318278": {
+        "recordX": "spriteRecord"
+    },
     "318292": {
         "M": 0,
         "X": 0
     },
     "318296": {
-        "M": 0,
-        "X": 0
+        "recordX": "spriteRecord"
     },
     "318352": {
         "M": 0,
         "X": 0
     },
     "318356": {
-        "M": 0,
-        "X": 0
+        "recordX": "spriteRecord"
     },
     "318415": {
         "M": 0,
@@ -7526,8 +7832,7 @@
         "X": 0
     },
     "318449": {
-        "M": 0,
-        "X": 0
+        "recordX": "spriteRecord"
     },
     "318485": {
         "M": 0,
@@ -7549,6 +7854,12 @@
         "M": 0,
         "X": 0
     },
+    "318691": {
+        "recordX": "spriteRecord"
+    },
+    "318698": {
+        "recordY": "spriteRecord"
+    },
     "318702": {
         "M": 0,
         "X": 0
@@ -7556,6 +7867,9 @@
     "318706": {
         "M": 0,
         "X": 0
+    },
+    "318823": {
+        "recordY": "spriteRecord"
     },
     "318881": {
         "M": 0,
