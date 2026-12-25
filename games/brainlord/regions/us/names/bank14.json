@@ -202,6 +202,8 @@
     "1334556": "Event27MarkAnim",
     "1334575": "Event27DebrisObject",
     "1334700": "Event27DebrisFly",
+    "1334875": "chest_closed_anim",
+    "1334880": "chest_opened_anim",
     "1334885": "Event01Chest",
     "1334957": "ChestsGfxShare1",
     "1334988": "ChestClosedStart",

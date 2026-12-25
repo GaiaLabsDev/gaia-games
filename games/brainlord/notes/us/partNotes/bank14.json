@@ -162,7 +162,7 @@
     "ChestFullClose": "Draws the chest until the animation is uploaded, then closes it again (ChestClosedStart).",
     "ChestItemTextBuild": "Copies the name of the chest's item into the text at $7E4330.",
     "ChestOpen": "Gives the content of the chest (chest_contents, by chest number), picks the sound and sets flag 200 + number.",
-    "ChestOpenedGfxShare": "An opened chest: shares the sprite sheet spritegfx_0AD400 (or deletes itself when there is no room), takes palette $F3, starts anim_def_145E60, then ChestOpenIdle. Used after a chest is opened and for chests already open.",
+    "ChestOpenedGfxShare": "An opened chest: shares the sprite sheet spritegfx_0AD400 (or deletes itself when there is no room), takes palette $F3, starts chest_opened_anim, then ChestOpenIdle. Used after a chest is opened and for chests already open.",
     "ChestOpenIdle": "An opened chest: when the player reaches it, sets player_action $0201 (the empty chest text).",
     "ChestOpening": "Draws the opening; gives the content (ChestOpen) unless it is an item and the inventory is full: then the text of the item (player_action $0202) and ChestFullClose.",
     "ChestsGfxShare1": "Loads its sprite sheet, or deletes itself when there is no room.",

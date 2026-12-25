@@ -1855,8 +1855,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_145E31": { "start": 1334833, "end": 1334875, "type": "frame_def" },
-                "anim_def_145E5B": { "start": 1334875, "end": 1334880, "type": "anim_def" },
-                "anim_def_145E60": { "start": 1334880, "end": 1334885, "type": "anim_def" },
+                "chest_closed_anim": { "start": 1334875, "end": 1334880, "type": "anim_def" },
+                "chest_opened_anim": { "start": 1334880, "end": 1334885, "type": "anim_def" },
                 "Event01Chest": { "start": 1334885, "end": 1335747, "type": "Code" }
             }
         },
@@ -2511,8 +2511,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_0344EB": { "start": 214251, "end": 214285, "type": "frame_def" },
-                "anim_def_03450D": { "start": 214285, "end": 214294, "type": "anim_def" },
-                "anim_def_034516": { "start": 214294, "end": 214299, "type": "anim_def" },
+                "skull_rest_anim": { "start": 214285, "end": 214294, "type": "anim_def" },
+                "skull_rush_anim": { "start": 214294, "end": 214299, "type": "anim_def" },
                 "anim_def_03451B": { "start": 214299, "end": 214304, "type": "anim_def" },
                 "SpawnSkull": { "start": 214304, "end": 214778, "type": "Code" },
                 "tile_box_0346FA": { "start": 214778, "end": 214794, "type": "tile_box" },
@@ -2615,7 +2615,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_0388D9": { "start": 231641, "end": 231736, "type": "frame_def" },
-                "anim_def_038938": { "start": 231736, "end": 231741, "type": "anim_def" },
+                "mimic_chest_closed_anim": { "start": 231736, "end": 231741, "type": "anim_def" },
                 "anim_def_03893D": { "start": 231741, "end": 231750, "type": "anim_def" },
                 "mimic_chest_open_anim": { "start": 231750, "end": 231755, "type": "anim_def" },
                 "mimic_chest_land_anim": { "start": 231755, "end": 231764, "type": "anim_def" },

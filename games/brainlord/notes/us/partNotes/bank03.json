@@ -402,7 +402,7 @@
     "SkeletonStart": "Object spawned by SpawnSkeleton, SpawnSkeleton2.",
     "SkeletonTurnUpload": "After a turn of SkeletonFrame: waits for the sprite upload, starts the walk animation for the new direction and goes back to SkeletonFrame.",
     "SkullFly": "Main handler: floats with the height of its move script, draws its shadow (Anim2Draw) while +$62 is set, lunges (SkullLunge); box box_03470A against attack, magic, shield and the player.",
-    "SkullLunge": "While resting (+$62 = 0) counts +$60 down; then, when the player is within $40 pixels, starts anim_def_034516 and rushes in one of 8 directions for $20 frames, then stops and rests $20 frames with anim_def_03450D.",
+    "SkullLunge": "While resting (+$62 = 0) counts +$60 down; then, when the player is within $40 pixels, starts skull_rush_anim and rushes in one of 8 directions for $20 frames, then stops and rests $20 frames with skull_rest_anim.",
     "SkullObject": "Object spawned by Skull.",
     "SpawnArmoredGiant": "Object type $19, evidence in docs/code/object-types.md.",
     "SpawnArmoredGiant2": "Object type $30: the armored giant with enemy stats $30 (SpawnArmoredGiant, type $19, uses stats $19). Evidence in docs/code/object-types.md.",
