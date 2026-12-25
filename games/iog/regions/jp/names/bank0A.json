@@ -2,6 +2,7 @@
     "690723": "ec0E_barrier2",
     "690778": "ec0E_barrier3",
     "690833": "ec0E_barrier4",
+    "697009": "SetPlayerIgnoreContactFlag",
     "697066": "EnemyPositionSnap",
     "697152": "EnemyInitBasic",
     "697183": "ActorMidpointCalc",

@@ -115,6 +115,12 @@
     "781302": "DebugWarpNativesVillage",
     "781317": "DebugWarpDao",
     "781709": "FormatBcdNumber",
+    "781738": "FormatBcdNumber_HundredsLoop",
+    "781752": "FormatBcdNumber_HundredsToHigh",
+    "781780": "FormatBcdNumber_TensLoop",
+    "781792": "FormatBcdNumber_Pack",
+    "781815": "FormatBcdNumber_Overflow",
+    "781912": "DiaryMenuVBlankHandler",
     "782246": "sE7_space_bg_scroll",
     "782271": "sE8_comet_display_config"
 }
