@@ -9,9 +9,9 @@
                 "GenHdmaSine": { "start": 34652, "end": 47867, "type": "Code" }
             }
         },
-        "table_018000": {
+        "display_preset_table": {
             "parts": {
-                "table_018000": { "start": 98304, "end": 98844, "type": "&display-preset" }
+                "display_preset_table": { "start": 98304, "end": 98844, "type": "&display-preset" }
             }
         },
         "scene_warps": {
@@ -39,9 +39,9 @@
                 "enemy_stats_table": { "start": 109528, "end": 109968, "type": "enemy-stats" }
             }
         },
-        "table_01AD90": {
+        "scene_chest_table": {
             "parts": {
-                "table_01AD90": { "start": 109968, "end": 110702, "type": "&Binary" }
+                "scene_chest_table": { "start": 109968, "end": 110702, "type": "&Binary" }
             }
         },
         "move_chain_table": {
@@ -60,9 +60,9 @@
                 "cosine_table_16bit_tail": { "start": 117117, "end": 117373, "type": "Word" }
             }
         },
-        "string_templates": {
+        "dialog_template_table": {
             "parts": {
-                "string_templates": { "start": 117373, "end": 117655, "type": "&DialogString" }
+                "dialog_template_table": { "start": 117373, "end": 117655, "type": "&DialogString" }
             }
         },
         "music_pointer_array": {
@@ -70,9 +70,9 @@
                 "music_pointer_array": { "start": 117655, "end": 117745, "type": "@Binary" }
             }
         },
-        "parallax_table": {
+        "parallax_scroll_table": {
             "parts": {
-                "parallax_table": { "start": 117745, "end": 119799, "type": "&Binary" }
+                "parallax_scroll_table": { "start": 117745, "end": 119799, "type": "&Binary" }
             }
         },
         "event_block_table": {
@@ -195,10 +195,10 @@
                 "overworld_names": { "start": 241436, "end": 241943, "type": "map_name" }
             }
         },
-        "overworld_options": {
+        "world_map_options": {
             "scene": "world_map",
             "parts": {
-                "overworld_options": { "start": 241943, "end": 243677, "type": "&Code" }
+                "world_map_options": { "start": 241943, "end": 243677, "type": "&Code" }
             }
         },
         "chunk_3B7DD": {
