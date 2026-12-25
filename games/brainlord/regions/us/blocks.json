@@ -1215,7 +1215,7 @@
             "parts": {
                 "RoomRecordNothing": { "start": 332227, "end": 332228, "type": "Code" },
                 "event_handlers_0511C4": { "start": 332228, "end": 332423, "type": "@Code" },
-                "trigger_handlers_051287": { "start": 332423, "end": 332618, "type": "@Code" },
+                "trigger_handlers": { "start": 332423, "end": 332618, "type": "@Code" },
                 "scene_changes_05134A": { "start": 332618, "end": 332653, "type": "scene_change" }
             }
         },

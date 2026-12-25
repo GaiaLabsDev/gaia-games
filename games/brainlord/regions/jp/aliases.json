@@ -902,6 +902,7 @@
     "tile_frames_table_14951B": "abell_boss_tile_lists",
     "tile_swap_words_055E0A": "tile_swap_spawn_words",
     "tile_swaps_055E16": "tile_swaps",
+    "trigger_handlers_051287": "trigger_handlers",
     "warp_list_01F6CE": "debug_warp_list",
     "window_copies_02BAE8": "icon_window_copies",
     "window_copies_02C05A": "icon_window_copies16",

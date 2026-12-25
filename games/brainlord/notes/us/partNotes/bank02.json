@@ -685,7 +685,7 @@
     "Trigger33Object": "Object spawned by Trigger33.",
     "Trigger33Object2": "Object started by Trigger33 (in $obj_handler).",
     "TriggerFindAt": "Looks for a trigger at the cell $76 with $80 = 0: the player is on the cell (PlayerFloorEffects, PlayerFallingStep, PlayerJumpStep).",
-    "TriggerFindMatch": "When the record is for cell $76, calls the handler for its type (trigger_handlers_051287).",
+    "TriggerFindMatch": "When the record is for cell $76, calls the handler for its type (trigger_handlers).",
     "TriggerFindStep": "Looks for a trigger at the cell $76 with $80 = $FFFF: the player walks against the cell ahead (PlayerCellAheadTrigger, cells with property $1A).",
     "TriggerFindType": "Looks for a trigger of type $74 at the cell $76 with $80 = 1: PlayerControl looks for type $2D in the cell ahead when the X button ($0040) goes down.",
     "TriggerFindTypeMatch": "When the record is for cell $76 and of type $74, calls its handler.",

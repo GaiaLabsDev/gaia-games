@@ -9,5 +9,5 @@
     "text_table_050010": "Text by person number, 210 long pointers.",
     "tile_steps_table_0556F2": "Tile changes of trigger 04.",
     "tile_steps_table_055759": "Tile changes of trigger and event 05; the event shows the last step at once.",
-    "trigger_handlers_051287": "Routines of the tile triggers by trigger type, long pointers."
+    "trigger_handlers": "Handler of each trigger type (record byte +2), 65 entries: TriggerFindMatch and TriggerFindTypeMatch call the one of the record found at the cell."
 }
