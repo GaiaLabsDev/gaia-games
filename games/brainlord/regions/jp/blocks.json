@@ -890,23 +890,23 @@
             "index": 3840,
             "parts": {
                 "frame_def_100000": { "start": 1048576, "end": 1048756, "type": "frame_def" },
-                "jade_anger_anim0": { "start": 1048756, "end": 1048908, "type": "anim_def" },
+                "jade_anger_up_anim": { "start": 1048756, "end": 1048908, "type": "anim_def" },
                 "frame_def_10014C": { "start": 1048908, "end": 1049100, "type": "frame_def" },
-                "jade_lightning_anim0": { "start": 1049100, "end": 1049232, "type": "anim_def" },
+                "jade_lightning_up_anim": { "start": 1049100, "end": 1049232, "type": "anim_def" },
                 "frame_def_100290": { "start": 1049232, "end": 1049328, "type": "frame_def" },
-                "jade_crimson_anim0": { "start": 1049328, "end": 1049428, "type": "anim_def" },
+                "jade_crimson_up_anim": { "start": 1049328, "end": 1049428, "type": "anim_def" },
                 "frame_def_100354": { "start": 1049428, "end": 1049668, "type": "frame_def" },
-                "jade_water_anim0": { "start": 1049668, "end": 1050041, "type": "anim_def" },
+                "jade_water_up_anim": { "start": 1049668, "end": 1050041, "type": "anim_def" },
                 "frame_def_1005B9": { "start": 1050041, "end": 1050209, "type": "frame_def" },
-                "jade_deceased_anim0": { "start": 1050209, "end": 1050357, "type": "anim_def" },
+                "jade_deceased_up_anim": { "start": 1050209, "end": 1050357, "type": "anim_def" },
                 "frame_def_1006F5": { "start": 1050357, "end": 1050549, "type": "frame_def" },
-                "jade_life_anim0": { "start": 1050549, "end": 1050681, "type": "anim_def" },
+                "jade_life_up_anim": { "start": 1050549, "end": 1050681, "type": "anim_def" },
                 "frame_def_100839": { "start": 1050681, "end": 1050921, "type": "frame_def" },
-                "jade_power_anim0": { "start": 1050921, "end": 1051341, "type": "anim_def" },
+                "jade_power_up_anim": { "start": 1050921, "end": 1051341, "type": "anim_def" },
                 "frame_def_100ACD": { "start": 1051341, "end": 1051365, "type": "frame_def" },
-                "jade_foundation_anim0": { "start": 1051365, "end": 1051385, "type": "anim_def" },
+                "jade_foundation_up_anim": { "start": 1051365, "end": 1051385, "type": "anim_def" },
                 "frame_def_100AF9": { "start": 1051385, "end": 1051433, "type": "frame_def" },
-                "jade_light_anim0": { "start": 1051433, "end": 1051469, "type": "anim_def" }
+                "jade_light_up_anim": { "start": 1051433, "end": 1051469, "type": "anim_def" }
             }
         },
         "jade_movement": {
