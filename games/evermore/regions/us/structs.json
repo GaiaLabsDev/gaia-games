@@ -19,5 +19,46 @@
             "PointerHigh",
             "Byte"
         ]
+    },
+    "Character": {
+        "types": [
+            "NamePointer",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Byte",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
     }
 }

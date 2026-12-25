@@ -168,5 +168,33 @@ function mirrorPointer(base) {
     };
 }
 
+/**
+ * NamePointer: the name of a character record, a 3-byte pointer to a `Text` string in the $C0 banks, or a number: 0
+ * (no name) or a work RAM address ($7E:2210 and $7E:2234, the names the player gives Boy and Dog).
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function namePointer() {
+    return {
+        size: 3,
+        target: 'Text',
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
+            if (value < 0xC00000) return value;
+            return { target: value & 0x3FFFFF };
+        },
+        write(target) {
+            const location = target.location;
+            return [location & 0xFF, location >> 8 & 0xFF, (location >> 16 | 0xC0) & 0xFF];
+        },
+        encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
+    };
+}
+
 /** The member types of the game */
-export default () => ({ ScriptPointer: scriptPointer(), PointerHigh: mirrorPointer(0x80), PointerLow: mirrorPointer(0xC0) });
+export default () => ({
+    ScriptPointer: scriptPointer(),
+    PointerHigh: mirrorPointer(0x80),
+    PointerLow: mirrorPointer(0xC0),
+    NamePointer: namePointer(),
+});

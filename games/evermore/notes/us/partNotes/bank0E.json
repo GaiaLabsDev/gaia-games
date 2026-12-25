@@ -1,0 +1,3 @@
+{
+    "character_table": "142 records of 74 bytes: the Boy, the Dog, people and enemies (record 0 is the Boy, 1 the Dog, from 3 on people, then enemies). Layout after SoETilesViewer (black-sliver), facts only: +$00 name (NamePointer: a string in bank $C4, 0, or the RAM name of Boy or Dog), +$07 flags, +$09 palette, +$0F hit points (Boy: 30, as the stats screen shows), +$13 aggro range, +$15 aggro chance (of 256), +$19 attack, +$1B defense, +$1D magic defense, +$1F evade, +$21 hit rate, +$23 experience (4 bytes), +$27 money, +$29 prize chance (byte), +$2C charge limit, +$2E charge rate, +$30 attack routine, +$32-$47 eleven animation ids (stand, walk, run, four attacks, damage, death, spoils, block). +$03, +$05, +$0B, +$0D, +$11, +$17, +$2A and +$48 are not known."
+}
