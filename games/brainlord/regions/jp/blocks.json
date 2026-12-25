@@ -856,7 +856,7 @@
                 "anim_def_03E377": { "start": 254839, "end": 254872, "type": "anim_def" },
                 "SpellSlow": { "start": 254872, "end": 255282, "type": "Code" },
                 "words_03E532": { "start": 255282, "end": 255284, "type": "Word" },
-                "code_03E534": { "start": 255284, "end": 255547, "type": "Code" },
+                "SpellOnTargetStart": { "start": 255284, "end": 255547, "type": "Code" },
                 "words_03E63B": { "start": 255547, "end": 255549, "type": "Word" },
                 "words_03E63D": { "start": 255549, "end": 255579, "type": "Word" },
                 "tile_box_03E65B": { "start": 255579, "end": 255595, "type": "tile_box" },

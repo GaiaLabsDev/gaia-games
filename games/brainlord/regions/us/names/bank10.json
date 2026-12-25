@@ -13,5 +13,9 @@
     "1054528": "JadeTouchTest",
     "1054600": "JadeReactBoth",
     "1054615": "JadeReact",
+    "1054654": "JadeReactNearest",
+    "1054729": "JadeReactInBox",
+    "1054772": "JadeReactTarget",
+    "1054831": "JadeReactNearPlayer",
     "1054872": "jade_react_table_101898"
 }

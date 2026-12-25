@@ -1,5 +1,6 @@
 {
     "Bg2ParallaxHalf": "Room routine: layer 2 moves half as fast as the camera.",
+    "Bg2ScrollDrift": "Room routine of the same two rooms: layer 2 moves with the camera and drifts one pixel right and up every second frame.",
     "CameraScrollBg2": "Layer 2 follows the camera at the same speed.",
     "CameraScrollX": "Moves the background and marks new columns.",
     "CameraScrollY": "Moves the background and marks new rows.",
@@ -38,9 +39,11 @@
     "PlayerFollowObject": "The player gets the position of this object.",
     "RoomColorMathAll": "Color math on, main screen BG1, BG2, BG3 and sprites.",
     "RoomColorMathNoBg2": "Color math on, main screen BG1, BG3 and sprites, and no room handler.",
+    "RoomColorMathSubtract": "Room setup routine of house_field_map and field_3_map: colour math subtracts the sub screen (BG1 and sprites) from BG2 and BG3 on the main screen (CGWSEL 2, CGADSUB $82, TM 6, TS $11).",
     "RoomDarkStart": "Room routine: dark_room on, layer 2 darkens the room.",
     "RoomDrawBg1": "Draws the 24 by 24 cells of BG1 around the camera.",
     "RoomDrawBg2": "Draws the 32 by 32 cells of BG2.",
+    "RoomFrameMapScroll": "The room routine set in $03E4 by the room loading: MapScrollUpdate.",
     "RoomHandlerNone": "Handler of a room that needs none.",
     "RoomLoad": "Loads the room of map_entry_next.",
     "RoomLoadSub": "Called only by RoomLoad.",
@@ -107,5 +110,6 @@
     "UploadMode7Map": "64 x 64 cells.",
     "UploadRoomGraphics": "The four graphics files of a room header.",
     "UploadRoomGraphicsFile": "$2000 bytes from [$82] to address $72.",
-    "VBlankDrawTileList": "Draws the tile list at [$85] in the vertical blank."
+    "VBlankDrawTileList": "Draws the tile list at [$85] in the vertical blank.",
+    "VramWriteFF": "Not called. Writes $FF to video memory 16 times (VMDATAL/VMDATAH)."
 }
