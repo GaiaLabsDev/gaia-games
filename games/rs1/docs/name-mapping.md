@@ -617,11 +617,11 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7F:600C | `party_battle_status_flags` | partyBattleStatusFlags | observed |
 | $7F:8000 | `display_object_request_array` | displayObjectRequestArray | observed |
 | $7F:8180 | `display_object_array_ptr` | displayObjectArrayPtr | observed |
-| $7F:9E00 | `display_object_pool` | displayObjectPool | observed |
+| $7F:9E00 | `display_object_pool` | `displayObjectPool`, applied by hand in mnemonics.json (2026-12-25): the block of bank $09 had the same name, and both tools rename by word | observed |
 
 `region_unlock_word` and the `area_condition_*` bytes are one array of 4-bit story flags. The text commands `[OP28]` to `[OP2B]`, `[OP3A]` and `[OP3B]` address it by nibble number.
 
-Applied in phase 6 (2026-12-23): the rs1 names above, in camelCase (`r6-ram-camel.json`); a `+ n` row is the name with a hex offset, as core reads it (`storyFlags+2`). `display_object_pool` keeps its name for now, because the block of the same name would be renamed with it. The direct page variables are named in `r6-ram-dp-main.json`, `r6-ram-dp-field.json` and `r6-ram-dp-audio.json` and listed in `docs/ram/ram-map.md` under Direct page.
+Applied in phase 6 (2026-12-23): the rs1 names above, in camelCase (`r6-ram-camel.json`); a `+ n` row is the name with a hex offset, as core reads it (`storyFlags+2`). `display_object_pool` became `displayObjectPool` by a hand edit of mnemonics.json on 2026-12-25 (the block of bank $09 keeps `display_object_pool`). The direct page variables are named in `r6-ram-dp-main.json`, `r6-ram-dp-field.json` and `r6-ram-dp-audio.json` and listed in `docs/ram/ram-map.md` under Direct page.
 
 Variables that the code uses all the time and that have no name yet:
 
