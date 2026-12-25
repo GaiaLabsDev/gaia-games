@@ -121,7 +121,7 @@
   "ev_call": {
     "parent": "event_script",
     "discriminator": 3,
-    "types": [ "Word", "Byte" ]
+    "types": ["@Code"]
   },
   "ev_bank": {
     "parent": "event_script",
