@@ -60,6 +60,26 @@ Checked: the normal build (no `pinnedLayout` since 2026-12-25) moves every table
 
 The map entry's word at +21 ([room-loading.md](room-loading.md)) and the events `2F` and `30`. In the map entries the low byte is the song and the high byte is a set that holds it (`$1519` = set 21, song 25); `$FFFF` keeps the current song. One entry has `$3030`, which fits no set. The song format itself and the names of the songs are not worked out.
 
+## Routines
+
+The game talks to the sound code in two layers. The sound manager (`sound_queue`, `sound_manager`) keeps the requests of a frame; the upload code (`sound_upload`, entered through `SoundCall` with a function number) talks to the sound chip through its four ports.
+
+| Routine | What it does |
+|---|---|
+| `SoundQueuePush` | The call of the game for a sound: puts the sound id in A into the ring at `$7E:5540` |
+| `SoundQueueRun` | Once a frame, from the main loop and the title sequence: hands one queued sound to the driver interface |
+| `MusicPlay` | Starts track A |
+| `MusicStop` | Sends command `$3B`; the callers then wait 32 frames |
+| `SoundSetStereo`, `SoundSetMono` | The stereo or mono setting (config menu, start-up, title sequence): function `$19` with 0 or 1, then `$3D` or `$3C` to the chip |
+| `SoundRingPush`, `SoundRingPushNew` | Put a command into the ring at `$1F84`–`$1F93`; the second one drops it when it is the last one pushed |
+| `SoundRingRun` | Takes one command from that ring: with bit 7 a song (function `$13`), otherwise an effect written to port 1 once the chip has answered |
+| `SoundCallDispatch` | Runs upload function A from `sound_call_table_048031`, with direct page `$1F00` |
+| `SoundFn13Song` | Function `$13`: plays song Y, sending its sound set first when the loaded set lacks it (`SoundSongSetFind`) |
+| `SoundSetSend` | Sends one set: its instruments, the samples they use (each once), the effects and songs, then the number tables |
+| `SoundPackageFind`, `SoundSetRead` | Read the six section pointers of the package, and the three lists of a set |
+| `SoundDriverStart`, `SoundDriverSend` | Send the driver with the protocol of the chip's boot ROM and wait until it answers `$0968` on port 2 |
+| `SoundSendAddress`, `SoundSendWord`, `SoundSendBlock` | The transfer: an address, then words on port 2, each waiting for the echo on port 0; a block goes on in the next upper bank half |
+
 ## See also
 
 - [main-loop.md](main-loop.md): where the sound queue is sent
