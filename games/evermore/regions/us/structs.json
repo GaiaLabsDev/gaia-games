@@ -75,5 +75,15 @@
         "types": [
             "Word"
         ]
+    },
+    "AlchemyLevelValue": {
+        "types": [
+            "Byte"
+        ]
+    },
+    "FormulaPower": {
+        "types": [
+            "Word"
+        ]
     }
 }

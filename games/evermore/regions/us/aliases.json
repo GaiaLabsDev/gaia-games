@@ -2,6 +2,9 @@
   "unreleased": {
     "binary_0152BE": "goat_taunt_lines",
     "binary_019903": "music_table",
+    "binary_045B9C": "alchemy_level_progress",
+    "binary_045BA5": "alchemy_level_multiplier",
+    "binary_045E6B": "formula_power",
     "binary_0C8000": "SoundUploadLoader",
     "binary_0C8BD0": "boy_exp_table",
     "binary_0C8CFC": "dog_exp_table",

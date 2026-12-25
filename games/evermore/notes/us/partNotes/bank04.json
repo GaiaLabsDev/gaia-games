@@ -1,7 +1,10 @@
 {
+    "alchemy_level_multiplier": "A multiplier for formula strength by formula level 0-9, used with formula_power (and by healing formulas). From the Casual Run notes; reader not traced.",
+    "alchemy_level_progress": "Progress points a formula gains per cast, by its level 0-8 (10 at level 0 down to 1); at 100 points the level goes up, level 9 gains nothing. From the Casual Run notes; the reader in bank $D1 has not run in the emulator yet.",
     "attack_and_ingredient_names": "45 names: formulas and enemy attacks first, then the 22 ingredients in reverse alphabetical order and the Atlas Amulet. Reader not traced yet.",
     "formula_descriptions": "One-line descriptions of the 35 alchemy formulas, in the order of formula_names.",
     "formula_names": "Names of the 35 alchemy formulas, in alphabetical order.",
+    "formula_power": "A strength word for each of the 35 formulas, in the order of formula_names (index = formula number × 2). From the Casual Run notes; reader not traced.",
     "names_0460AE": "Names and descriptions in plain text: currencies, weapons, armour, formulas, ingredients, goods, charms, and texts of the debug and credits screens.",
     "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names."
 }
