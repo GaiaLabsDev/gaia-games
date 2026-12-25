@@ -1710,5 +1710,19 @@
         "parent": "Expr",
         "discriminator": 255,
         "types": []
+    },
+    "TextRef": {
+        "discriminator": 2,
+        "discriminatorLogic": "&",
+        "types": [
+            "PlainTextPointer"
+        ]
+    },
+    "PackedTextRef": {
+        "parent": "TextRef",
+        "discriminator": 128,
+        "types": [
+            "PackedTextPointer"
+        ]
     }
 }

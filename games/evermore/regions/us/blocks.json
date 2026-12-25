@@ -910,7 +910,7 @@
                 "binary_11CB3E": { "start": 1166142, "end": 1166234, "type": "Binary" },
                 "code_11CB9A": { "start": 1166234, "end": 1166373, "type": "Code" },
                 "binary_11CC25": { "start": 1166373, "end": 1167360, "type": "Binary" },
-                "text_pointer_table": { "start": 1167360, "end": 1176366, "type": "Binary" },
+                "text_pointer_table": { "start": 1167360, "end": 1176366, "type": "TextRef" },
                 "text_pairs": { "start": 1176366, "end": 1176494, "type": "Binary" },
                 "text_chars": { "start": 1176494, "end": 1176558, "type": "Binary" },
                 "text_word_offsets": { "start": 1176558, "end": 1176684, "type": "Binary" },

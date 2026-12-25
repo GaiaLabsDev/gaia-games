@@ -216,6 +216,30 @@ function longPointer() {
     };
 }
 
+/**
+ * TextPointer: an entry of the display text table ($91:D000). Bits 0-14 are an offset in the lower half of a bank,
+ * bits 15-22 the bank - $C0, bit 23 is set when the text is packed. One member type per form, so that the struct
+ * variants of `TextRef` give a plain text and a packed one different target types.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function textPointer(packed, target) {
+    return {
+        size: 3,
+        target,
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
+            return { target: (value >> 15 & 0xFF) << 16 | value & 0x7FFF };
+        },
+        write(target, position) {
+            const location = target.location;
+            if (location & 0x8000) throw new Error(`No text pointer at ${position.toString(16)} can reach ${location.toString(16)}`);
+            const value = (location >> 16) << 15 | location & 0x7FFF | (packed ? 0x800000 : 0);
+            return [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF];
+        },
+    };
+}
+
 /** Number24: a 3-byte number, little-endian (experience totals) */
 const number24 = {
     size: 3,
@@ -232,4 +256,6 @@ export default () => ({
     NamePointer: namePointer(),
     Number24: number24,
     LongPointer: longPointer(),
+    PlainTextPointer: textPointer(false, 'Text'),
+    PackedTextPointer: textPointer(true, 'Binary'),
 });
