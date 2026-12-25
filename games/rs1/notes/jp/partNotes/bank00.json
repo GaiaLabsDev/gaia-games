@@ -146,7 +146,7 @@
     "MenuScrollRun": "Scrolling list menu (TextCmd_MenuScroll): sets the visible rows (MenuScrollSetup), runs MenuInput and on a pick stores the picked list entry: its address in $161C-$161D and its first byte in $1619.",
     "MenuScrollToRow": "Scrolls the window text up or down, a line at a time, until row $12CC is between $1617 and $1618 (the visible rows); nothing when $FA is set.",
     "NameKeyEnter": "Name entry: takes the character under the cursor from the keyboard table at $00:F139 (page $1682 = 0) or $F249, stores it at $1640 + position $1683 and moves to the next of the 8 positions. NameCursorDraw marks the current position with palette $24.",
-    "Nmi": "Discussed in docs/reference/rs1-bank09-display-object-farcalls.md \"Natural-scene census\".",
+    "Nmi": "NMI vector: saves the registers, sets DB = $00 and D = $1200, reads RDNMI and runs Nmi_VramDma_Service.",
     "Nmi_VramDma_Service": "Vertical blank work, from the NMI and the frame wait: sends the OAM buffer, then starts the DMA channels asked for in vblankDmaRequest (channels 3, 4, 5 and 7 first set VMAIN and the VRAM address, or CGADD for 7, when their mode byte has bit 6 or 5). Then counts the clock: every $0E10 frames $119E goes up, from 59 to 0 with $119F + 1. With $1980 = 8 it goes on to NmiHdmaAndPads.",
     "NmiHdmaAndPads": "NMI part: starts the HDMA channels in $05, reads the joypads and runs PadAutoRepeat.",
     "NpcFindNearTile": "Like NpcFindAtTile but also matches the NPCs one tile above or below ($AA,$AC), skipping NPC $CE.",
