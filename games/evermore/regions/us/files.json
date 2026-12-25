@@ -26,11 +26,6 @@
         "end": 401491,
         "type": "PackedResource"
       },
-      "res_15D612": {
-        "start": 1431058,
-        "end": 1431073,
-        "type": "PackedResource"
-      },
       "res_1C8140": {
         "start": 1868096,
         "end": 1868322,
@@ -74,11 +69,6 @@
       "res_1DF50D": {
         "start": 1963277,
         "end": 1965821,
-        "type": "PackedResource"
-      },
-      "res_1E4A18": {
-        "start": 1985048,
-        "end": 1985121,
         "type": "PackedResource"
       },
       "res_1E80E9": {
@@ -301,11 +291,6 @@
         "end": 2352678,
         "type": "PackedResource"
       },
-      "res_23F53D": {
-        "start": 2356541,
-        "end": 2356551,
-        "type": "PackedResource"
-      },
       "res_23F7BB": {
         "start": 2357179,
         "end": 2357388,
@@ -314,11 +299,6 @@
       "res_23FAA3": {
         "start": 2357923,
         "end": 2359017,
-        "type": "PackedResource"
-      },
-      "res_245490": {
-        "start": 2380944,
-        "end": 2381045,
         "type": "PackedResource"
       },
       "res_2480B3": {
@@ -491,11 +471,6 @@
         "end": 2554482,
         "type": "PackedResource"
       },
-      "res_275BCA": {
-        "start": 2579402,
-        "end": 2579453,
-        "type": "PackedResource"
-      },
       "res_2780A7": {
         "start": 2588839,
         "end": 2589153,
@@ -639,11 +614,6 @@
       "res_28F8F1": {
         "start": 2685169,
         "end": 2686669,
-        "type": "PackedResource"
-      },
-      "res_2950FD": {
-        "start": 2707709,
-        "end": 2707799,
         "type": "PackedResource"
       },
       "res_2980C5": {
