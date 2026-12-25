@@ -913,6 +913,7 @@
     "words_0098CD": "knockback_speeds",
     "words_009981": "cell_push_speeds",
     "words_0099E2": "cell_ahead_offsets",
+    "words_02077A": "boomerang_start_offsets",
     "words_0216D5": "ahead_point_offsets8",
     "words_0216E5": "ahead_point_offsets4",
     "words_02510B": "name_letter_kinds",

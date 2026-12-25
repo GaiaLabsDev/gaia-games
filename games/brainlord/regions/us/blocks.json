@@ -720,7 +720,7 @@
                 "move_script_020712": { "start": 132882, "end": 132910, "type": "move_script" },
                 "move_scripts_table_02072E": { "start": 132910, "end": 132958, "type": "@move_script" },
                 "move_script_02075E": { "start": 132958, "end": 132986, "type": "move_script" },
-                "words_02077A": { "start": 132986, "end": 133002, "type": "Word" },
+                "boomerang_start_offsets": { "start": 132986, "end": 133002, "type": "Word" },
                 "AttackBoomerangObject": { "start": 133002, "end": 133678, "type": "Code" },
                 "words_020A2E": { "start": 133678, "end": 133694, "type": "Word" },
                 "words_020A3E": { "start": 133694, "end": 133714, "type": "Word" },

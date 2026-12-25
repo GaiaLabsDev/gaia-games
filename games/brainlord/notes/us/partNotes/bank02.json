@@ -47,6 +47,7 @@
     "BagFullFlagSet": "Flag 67 = no free place in the item list.",
     "BaseFlagsSet": "Flags 1 and 2, 600 + jade, 620 + magic, 8, 9 and 67.",
     "BehindTouchesObject": "Turns the direction in +$62 around, runs AheadTouchesObject, and puts the direction back.",
+    "boomerang_start_offsets": "Where a thrown boomerang starts, x and y from the player by direction (0 up, 1 right, 2 down, 3 left): 24 pixels ahead when up or down, 16 to the side and 16 up when right or left.",
     "BytesCopy": "Copies $72 bytes from [arg_ptr2] to [arg_ptr3].",
     "BytesMoveAndClear": "Copies $72 bytes from [arg_ptr2] to [arg_ptr3], clearing each source byte.",
     "CellCollapse": "Changes a cell of type $4E under the player step by step.",
