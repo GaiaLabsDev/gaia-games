@@ -11,5 +11,6 @@
     "Music": {"extension":"bgm","type":"Music"},
     "PackedBlocks": {"extension":"lzk","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
     "PackedActor": {"extension":"lza","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
+    "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
 }
