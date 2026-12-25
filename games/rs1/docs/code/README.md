@@ -14,8 +14,8 @@ Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains ho
 | Battle menus | [battle-menus.md](battle-menus.md) | battle_command_menu, battle_spell_menu, battle_target_select |
 | Display engine (banks $02 and $09) | [display-engine.md](display-engine.md) | the `system/display_objects` code blocks, runtime_library |
 | Sound | [sound.md](sound.md) | audio_service |
-| Saving | not written yet | save_slots |
-| Opening, title and ending | not written yet | opening_scenes, title_screen, ending_scenes, ending_screen |
+| Saving | [saving.md](saving.md) | save_slots |
+| Opening, title and ending | [opening-ending.md](opening-ending.md) | opening_scenes, title_screen, ending_scenes, ending_screen |
 
 ## Banks
 
