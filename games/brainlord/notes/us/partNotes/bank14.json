@@ -50,6 +50,7 @@
     "BossAbellRuinsPartCheck": "For the object in +$62: at HP 0 the boss goes on with BossAbellRuinsPartDeathWait (A = $FF); otherwise Z is set when that object's handler is $8E6D.",
     "BossAbellRuinsPartDeathEnd": "After $20 more frames deletes the part.",
     "BossAbellRuinsPartDeathWait": "When the boss has 0 HP: waits $100 or $140 frames (by its slot), then spawns the explosions (BossEndExplosionSpawnerSpawn).",
+    "BossAbellRuinsPartPulled": "A part pulled to the boss while it sucks: sets its handler to the step at +$2A and starts anim_def_143D48. Each frame, unless the pause +$66 runs: clears status bits 1 and 2, heads for the object in +$62 (DirectionTo16, ObjectSetSpeedAt, BossAbellRuinsMoveBox) and hurts the player on touch (then pauses $80 frames). When BossAbellRuinsPartCheck reports it, back to BossAbellRuinsPartWait with anim_def_143D59.",
     "BossAbellRuinsPartRoll": "Rolls in 8 directions away from the boss, bouncing off walls with sound $1C (BossAbellRuinsMoveBump); after touching the player goes back to BossAbellRuinsPartWait.",
     "BossAbellRuinsPartSpawn": "Spawns a part (BossAbellRuinsPartWait) at the boss with half its attack; called twice.",
     "BossAbellRuinsPartWait": "A part next to the boss: hurts the player on touch (abell_boss_enemy_box); when it overlaps the boss's part box it rolls away (BossAbellRuinsPartRoll). While the boss sucks (its handler is BossAbellRuinsSuck) it is pulled to the boss (BossAbellRuinsPartPulled).",
