@@ -148,7 +148,7 @@
         "scroll_effects": {
             "movable": true,
             "parts": {
-                "code_020000": { "start": 131072, "end": 131990, "type": "Code" },
+                "ScrollEffectsNothing": { "start": 131072, "end": 131990, "type": "Code" },
                 "hdma_wave_table_020396": { "start": 131990, "end": 132002, "type": "@Code" },
                 "HdmaWaveOrder3": { "start": 132002, "end": 132299, "type": "Code" },
                 "words_0204CB": { "start": 132299, "end": 132363, "type": "Word" }
@@ -362,7 +362,7 @@
                 "code_table_001EA2": { "start": 7842, "end": 7845, "type": "@Code" },
                 "MenuStatusKind6List": { "start": 7845, "end": 8248, "type": "Code" },
                 "code_table_002038": { "start": 8248, "end": 8251, "type": "@Code" },
-                "code_00203B": { "start": 8251, "end": 8651, "type": "Code" },
+                "MenuStatusJadeInfoOpen": { "start": 8251, "end": 8651, "type": "Code" },
                 "menu_0021CB": { "start": 8651, "end": 8667, "type": "menu_4" }
             }
         },
@@ -738,7 +738,7 @@
                 "jade_table_0300D1": { "start": 196817, "end": 196871, "type": "@Code" },
                 "JadeLife": { "start": 196871, "end": 197007, "type": "Code" },
                 "words_03018F": { "start": 197007, "end": 197049, "type": "Word" },
-                "code_0301B9": { "start": 197049, "end": 197987, "type": "Code" },
+                "JadeLifeClear52": { "start": 197049, "end": 197987, "type": "Code" },
                 "frame_def_030563": { "start": 197987, "end": 198413, "type": "frame_def" },
                 "anim_def_03070D": { "start": 198413, "end": 198430, "type": "anim_def" },
                 "anim_def_03071E": { "start": 198430, "end": 198605, "type": "anim_def" },
@@ -2743,7 +2743,7 @@
             "scene": "desert",
             "index": 3840,
             "parts": {
-                "code_147FF1": { "start": 1343473, "end": 1343608, "type": "Code" },
+                "TornadoBApproach": { "start": 1343473, "end": 1343608, "type": "Code" },
                 "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
                 "speeds_148080": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
                 "TornadoBPullPlayer": { "start": 1343624, "end": 1343784, "type": "Code" },

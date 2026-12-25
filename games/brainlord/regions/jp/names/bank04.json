@@ -37,6 +37,8 @@
     "295906": "SoundUploadReset",
     "295939": "SoundDriverStart",
     "295958": "SoundDriverSend",
+    "295988": "SoundDriverSendNextBank",
+    "295997": "SoundDriverSendRead",
     "296002": "SoundDriverSendSub",
     "296098": "SoundDataNextBank",
     "296112": "SoundDriverRestart",

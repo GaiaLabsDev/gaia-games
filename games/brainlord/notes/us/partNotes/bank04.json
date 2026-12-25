@@ -7,6 +7,8 @@
     "SoundDriverRestart": "Sends $3E and waits, then SoundDriverRestartWait.",
     "SoundDriverRestartWait": "Clears port 2, waits until it reads $0265, then clears port 0 and answers.",
     "SoundDriverSend": "Sends the driver with the protocol of the sound chip's boot ROM.",
+    "SoundDriverSendNextBank": "Part of SoundDriverSend: past the end of a bank, Y = $8000 and the next bank ($52).",
+    "SoundDriverSendRead": "Part of SoundDriverSend: reads the next byte, with the bank change at 0.",
     "SoundDriverSendSub": "Called only by SoundDriverSend.",
     "SoundDriverStart": "Sends the driver from the address in $0E-$10 (SoundDriverSend) and waits until it runs.",
     "SoundDriverWait": "Waits until port 2 reads $0968 (the driver runs), then clears $76.",

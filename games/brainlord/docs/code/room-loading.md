@@ -91,7 +91,7 @@ In the ROM the end of a list is a full record, not only the word `$FFFF`: 7 byte
 When spawns appear: `SpawnListLoad` copies the list to `$7E:81D8` (at most `$700` bytes) with one more byte per record for its state. Every frame the records are compared with the screen: a record whose tile lies in the visible part, plus one tile around it, is spawned through the handler table and its state bit `$80` is set, so it does not spawn twice.
 
 - id (+5) not 0 and flag 700 + id set: with bit `$80` in the flags byte (+4) the record does not spawn any more; without it, it does.
-- A killed enemy is deleted without clearing its state bit (`EnemyDie`, `code_02F768`), so it stays away until the list is copied again, that is, until the room is loaded again.
+- A killed enemy is deleted without clearing its state bit (`EnemyDie`, `EnemyDropsDelete`), so it stays away until the list is copied again, that is, until the room is loaded again.
 - An object far off the screen is removed (`ObjectDespawnFar`), unless bit `$40` of the flags byte is set. This way out clears the state bit (`EnemyLeave`, `SpawnRecordReopen`), so the object is there again when the player comes back.
 - Load event `38` can put another list in place of the room's list if a flag is set; the arena builds its own from the two fighters.
 - There are no random encounters and no formation tables: these lists, the timed spawns of event handlers and the arena are the only sources.
