@@ -2,11 +2,9 @@
     "system": {
         "chunk_008000": {
             "parts": {
-                "ResetVector": { "start": 32768, "end": 32775, "type": "Code" },
                 "CopVector": { "start": 32775, "end": 32779, "type": "Code" },
                 "NmiVector": { "start": 32779, "end": 32783, "type": "Code" },
-                "IrqVector": { "start": 32783, "end": 34652, "type": "Code" },
-                "GenHdmaSine": { "start": 34652, "end": 47867, "type": "Code" }
+                "IrqVector": { "start": 32783, "end": 34173, "type": "Code" }
             }
         },
         "display_preset_table": {
@@ -210,7 +208,7 @@
         "spriteset_darkgaia_projectile": { "start": 1560576, "end": 1561584, "type": "&sprite-set" },
         "chunk_00BF07": {
             "parts": {
-                "code_00BF07": { "start": 48903, "end": 62851, "type": "Code" }
+                "code_00BF07": { "start": 48903, "end": 50399, "type": "Code" }
             }
         },
         "spriteset_freedan": { "start": 950272, "end": 969435, "type": "&sprite-set" },
@@ -234,6 +232,236 @@
             "parts": {
                 "will_ability_damage_table": { "start": 121296, "end": 121320, "type": "&Binary" },
                 "freedan_ability_damage_table": { "start": 121320, "end": 121345, "type": "&Binary" }
+            }
+        },
+        "system_core": {
+            "scene": "engine",
+            "parts": {
+                "ResetVector": { "start": 32768, "end": 32775, "type": "Code" }
+            }
+        },
+        "cop_dispatch": {
+            "scene": "engine",
+            "parts": {
+                "CopDispatch": { "start": 34173, "end": 34652, "type": "Code" }
+            }
+        },
+        "cop_handlers_hdma_dma": {
+            "scene": "engine",
+            "parts": {
+                "GenHdmaSine": { "start": 34652, "end": 34850, "type": "Code" }
+            }
+        },
+        "cop_handlers_audio": {
+            "scene": "engine",
+            "parts": {
+                "StartMusic": { "start": 34850, "end": 35186, "type": "Code" }
+            }
+        },
+        "cop_handlers_collision": {
+            "scene": "engine",
+            "parts": {
+                "MarkSolidHere": { "start": 35186, "end": 36117, "type": "Code" },
+                "SetCollisionAbs": { "start": 38443, "end": 38503, "type": "Code" },
+                "ParseSignedTileOffset": { "start": 45120, "end": 45327, "type": "Code" },
+                "MarkCollisionRect": { "start": 45901, "end": 46383, "type": "Code" }
+            }
+        },
+        "cop_handlers_movement": {
+            "scene": "engine",
+            "parts": {
+                "BranchIfActorNear": { "start": 36117, "end": 37194, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_query": {
+            "scene": "engine",
+            "parts": {
+                "SetTilePos": { "start": 37194, "end": 37907, "type": "Code" }
+            }
+        },
+        "cop_handlers_bg_rearrange": {
+            "scene": "engine",
+            "parts": {
+                "StageBgChange": { "start": 37907, "end": 37981, "type": "Code" }
+            }
+        },
+        "cop_handlers_palette": {
+            "scene": "engine",
+            "parts": {
+                "PaletteRestart": { "start": 37981, "end": 38140, "type": "Code" }
+            }
+        },
+        "cop_handlers_thinker": {
+            "scene": "engine",
+            "parts": {
+                "SpawnThinkerParam": { "start": 38140, "end": 38273, "type": "Code" }
+            }
+        },
+        "cop_handlers_input": {
+            "scene": "engine",
+            "parts": {
+                "WaitForButton": { "start": 38273, "end": 38443, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_query": {
+            "scene": "engine",
+            "parts": {
+                "BranchIfPlayerInRelTiles": { "start": 38503, "end": 38785, "type": "Code" }
+            }
+        },
+        "cop_handlers_metatile": {
+            "scene": "engine",
+            "parts": {
+                "DrawMetatileAbs": { "start": 38785, "end": 39348, "type": "Code" }
+            }
+        },
+        "cop_handlers_vram": {
+            "scene": "engine",
+            "parts": {
+                "AdhocVramDma": { "start": 39348, "end": 39638, "type": "Code" }
+            }
+        },
+        "cop_handlers_sprite": {
+            "scene": "engine",
+            "parts": {
+                "SetTileStreamAnim": { "start": 39638, "end": 39779, "type": "Code" },
+                "StageSpriteFrame": { "start": 40735, "end": 41266, "type": "Code" }
+            }
+        },
+        "cop_handlers_callbacks": {
+            "scene": "engine",
+            "parts": {
+                "SetDeathCallback": { "start": 39779, "end": 39910, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_flags": {
+            "scene": "engine",
+            "parts": {
+                "BranchIfBehindWall": { "start": 39910, "end": 40069, "type": "Code" }
+            }
+        },
+        "cop_handlers_effects": {
+            "scene": "engine",
+            "parts": {
+                "InitSineHdma": { "start": 40069, "end": 40526, "type": "Code" },
+                "CameraPanDown": { "start": 44432, "end": 45041, "type": "Code" }
+            }
+        },
+        "cop_handlers_world_map": {
+            "scene": "engine",
+            "parts": {
+                "StageWorldMapMove": { "start": 40526, "end": 40633, "type": "Code" }
+            }
+        },
+        "cop_handlers_offscreen": {
+            "scene": "engine",
+            "parts": {
+                "BranchIfOffCamera": { "start": 40633, "end": 40706, "type": "Code" }
+            }
+        },
+        "cop_handlers_linked_actor": {
+            "scene": "engine",
+            "parts": {
+                "SetLinkedEntryPtr": { "start": 40706, "end": 40735, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_sprite": {
+            "scene": "engine",
+            "parts": {
+                "SetPlayerSpriteDirect": { "start": 41266, "end": 41799, "type": "Code" }
+            }
+        },
+        "cop_handlers_spawn": {
+            "scene": "engine",
+            "parts": {
+                "SpawnBefore": { "start": 41799, "end": 42714, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_death": {
+            "scene": "engine",
+            "parts": {
+                "MarkDeath": { "start": 42714, "end": 42941, "type": "Code" }
+            }
+        },
+        "cop_handlers_force_move": {
+            "scene": "engine",
+            "parts": {
+                "StageMoveX": { "start": 42941, "end": 43183, "type": "Code" }
+            }
+        },
+        "cop_handlers_oam_attribs": {
+            "scene": "engine",
+            "parts": {
+                "SetPriorityMax": { "start": 43183, "end": 43363, "type": "Code" }
+            }
+        },
+        "cop_handlers_dialog": {
+            "scene": "engine",
+            "parts": {
+                "RunBg3Script": { "start": 43363, "end": 43701, "type": "Code" }
+            }
+        },
+        "cop_handlers_script_control": {
+            "scene": "engine",
+            "parts": {
+                "SetInteractHandler": { "start": 43701, "end": 44018, "type": "Code" }
+            }
+        },
+        "cop_handlers_scene_flags": {
+            "scene": "engine",
+            "parts": {
+                "SetFlagByte": { "start": 44018, "end": 44214, "type": "Code" }
+            }
+        },
+        "cop_handlers_inventory": {
+            "scene": "engine",
+            "parts": {
+                "GiveItem": { "start": 44214, "end": 44339, "type": "Code" }
+            }
+        },
+        "cop_handlers_dungeon_switch": {
+            "scene": "engine",
+            "parts": {
+                "SetDungeonKillFlag": { "start": 44339, "end": 44402, "type": "Code" }
+            }
+        },
+        "cop_handlers_wait": {
+            "scene": "engine",
+            "parts": {
+                "WaitByte": { "start": 44402, "end": 44432, "type": "Code" }
+            }
+        },
+        "actor_pool": {
+            "scene": "engine",
+            "parts": {
+                "UnlinkActor": { "start": 45041, "end": 45120, "type": "Code" },
+                "AnimFrameLookup": { "start": 45576, "end": 45901, "type": "Code" },
+                "ActorPoolAllocator": { "start": 46511, "end": 46547, "type": "Code" }
+            }
+        },
+        "flag_helpers": {
+            "scene": "engine",
+            "parts": {
+                "TestWramFlag_Offset100": { "start": 45327, "end": 45576, "type": "Code" },
+                "SetEventFlag_0200": { "start": 46383, "end": 46511, "type": "Code" }
+            }
+        },
+        "slider_glide": {
+            "scene": "engine",
+            "parts": {
+                "RestorePlayerControl": { "start": 54992, "end": 55046, "type": "Code" }
+            }
+        },
+        "forced_walk": {
+            "scene": "engine",
+            "parts": {
+                "ReadDirSprite_YVelocity": { "start": 60959, "end": 61084, "type": "Code" }
+            }
+        },
+        "smooth_follow": {
+            "scene": "engine",
+            "parts": {
+                "ComputeFollowAngle": { "start": 61084, "end": 62631, "type": "Code" }
             }
         }
     },
@@ -957,6 +1185,41 @@
             "movable": true,
             "parts": {
                 "ir1C_lily": { "start": 361933, "end": 363165, "type": "actor-def" }
+            }
+        }
+    },
+    "unused": {
+        "SceneTransPaletteThinker_unused": { "start": 46547, "end": 46686, "type": "Code" }
+    },
+    "functions": {
+        "DeathPaletteFadeThinker": { "start": 46686, "end": 47867, "type": "Code" },
+        "ApplyPlayerHitstun": { "start": 50399, "end": 50528, "type": "Code" },
+        "FlickerParentActor": { "start": 51519, "end": 51531, "type": "Code" },
+        "EscortFollowPathTracker": { "start": 51531, "end": 51968, "type": "Code" },
+        "SpawnDebrisBurst": { "start": 51968, "end": 53480, "type": "Code" },
+        "camera_drift": {
+            "parts": {
+                "CameraDriftLoopSimple": { "start": 53480, "end": 54992, "type": "Code" }
+            }
+        },
+        "StopPlayerOnDeath": { "start": 62631, "end": 62653, "type": "Code" },
+        "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62851, "type": "Code" }
+    },
+    "actors": {
+        "player_transition_handlers": {
+            "parts": {
+                "SpawnImpactSparkAndDie": { "start": 50528, "end": 51519, "type": "Code" }
+            }
+        },
+        "ramps": {
+            "parts": {
+                "RampArcDriver": { "start": 55046, "end": 56215, "type": "Code" }
+            }
+        },
+        "field_reveal_object": {
+            "parts": {
+                "field_reveal_object": { "start": 56215, "end": 56954, "type": "Code" },
+                "EnemyGemDropRouter": { "start": 56954, "end": 60959, "type": "Code" }
             }
         }
     }
