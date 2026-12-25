@@ -4,7 +4,7 @@ Back to [the documentation](../README.md). These pages explain the systems of th
 
 ## How the pages fit together
 
-The main loop ([main-loop.md](main-loop.md)) runs one frame at a time: it reads the pad, runs the objects and queues what video memory needs for the next interrupt. A scene change loads a room ([room-loading.md](room-loading.md)): its map, decompressed from the only compressed data in the ROM ([compression.md](compression.md)), its tiles, its load events and triggers, and the spawn lists whose records start objects.
+The main loop ([main-loop.md](main-loop.md)) runs one frame at a time: it reads the pad, runs the objects and queues what video memory needs for the next interrupt. A scene change loads a room ([room-loading.md](room-loading.md)): its map, decompressed from the only compressed data in the ROM ([room-loading.md](room-loading.md#layer-map-compression-wordrle)), its tiles, its load events and triggers, and the spawn lists whose records start objects.
 
 Everything that moves is an object ([actor-system.md](actor-system.md)). The object type in a spawn record picks its handler; [object-types.md](object-types.md) lists the types, the enemy records and the drops. The player is an object too, and the things it carries, equips and casts are on [items.md](items.md).
 
@@ -17,8 +17,7 @@ Texts ([text.md](text.md)) run as a small byte code with function codes that cal
 | Page | About |
 |---|---|
 | [main-loop.md](main-loop.md) | start, interrupts, one frame, the display queues, video memory, banks |
-| [room-loading.md](room-loading.md) | map entries, room headers, load events, triggers, spawn lists, tile sets, uploads |
-| [compression.md](compression.md) | the run length code of the room maps |
+| [room-loading.md](room-loading.md) | map entries, room headers, load events, triggers, spawn lists, tile sets, uploads, the run length code of the room maps |
 | [actor-system.md](actor-system.md) | objects: slots, fields, movement, hits |
 | [object-types.md](object-types.md) | what each object type is, enemy records, drops, sprites |
 | [items.md](items.md) | items, equipment, jades, magic |

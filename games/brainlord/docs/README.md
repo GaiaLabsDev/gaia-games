@@ -27,7 +27,7 @@ How far the map can be trusted: both regions pass the byte-exact test, and every
 
 ## The program
 
-[code/README.md](code/README.md) explains how the systems fit together and lists the pages: main loop, room loading, compression, objects, object types, items, shops and the arena, menus, text, saving, sound, the list of blocks and the data not worked out.
+[code/README.md](code/README.md) explains how the systems fit together and lists the pages: main loop, room loading and map compression, objects, object types, items, shops and the arena, menus, text, saving, sound, the list of blocks and the data not worked out.
 
 ## Memory and flags
 

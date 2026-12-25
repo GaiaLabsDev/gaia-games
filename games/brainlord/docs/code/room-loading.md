@@ -2,7 +2,7 @@
 
 Part of [How the program works](README.md).
 
-Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis script: `local/brainlord/scripts/walk-map-entries.mjs` (the room maps themselves are extracted unpacked, see [compression.md](compression.md)).
+Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis script: `local/brainlord/scripts/walk-map-entries.mjs` (the room maps themselves are extracted unpacked, see [Layer map compression](#layer-map-compression-wordrle)).
 
 ## Scene change
 
@@ -189,11 +189,15 @@ Item icons are 2-bit, 16 × 16 pixels: 8 sheets `icongfx_070000`–`073000`, lis
 
 In banks `$D5`/`$D6` each tile set is three adjacent tables: metatiles (4 cell-type words each), cell tiles (one tilemap word per cell type) and cell properties (one byte per cell type). The number of cell types is the largest cell-type word in the metatiles + 1, and it sizes both per-type tables: for all 11 layer-1 sets the property table ends exactly where the next map starts. The 4 sets used only by layer 2 have the same three tables (no header points at their property table); the set at `$D5:D1B2` is followed by a 4,096-byte table not yet identified (`$D5:D61A`).
 
-## Layer map compression (RLE)
+## Layer map compression (`WordRLE`)
 
-`MapRead` reads the map as 16-bit words: metatile id = `w & $1FF`, written `1 + (w >> 9)` times. A layer is 64 × 64 metatiles (4,096 cells), expanded into a 128 × 128 tile map in WRAM (`[$BC]`) through the metatile definitions (`MapUnpackLayer1` layer 1, `MapUnpackLayer2` layer 2).
+Only the 49 room layer maps are compressed. Graphics, tile sets, palettes and sound are stored as they are; text uses a word dictionary ([text.md](text.md)).
 
-Check (`decode-room-maps.mjs`): all 49 distinct maps decode to exactly 4,096 cells with no overrun, and 33 of them end exactly where the next map or a metatile table begins.
+`MapRead` (`$C8:D055`) reads one cell per call, for `MapUnpackLayer1` (layer 1) and `MapUnpackLayer2` (layer 2). Each little-endian word holds a metatile id in bits 0–8 and, in bits 9–15, how many more times it repeats (0–127). Example: `$0401` = id 1, two more times, so three cells `$0001`. A layer is 64 × 64 metatiles, expanded into a 128 × 128 tile map in WRAM (`[$BC]`) through the metatile definitions.
+
+There is no header and no end mark: the game stops after 4,096 cells. All 49 maps end exactly there (`decode-room-maps.mjs`), and all are packed with the longest possible run, 128 cells.
+
+gaia-core packs and unpacks them (`WordRLE`), chosen in `regions/us/fileTypes.json` by `"compression": "WordRLE"` of the type `RoomMap`. An extracted `.rmap` file is 64 rows of 64 words, each a metatile id. A changed map may pack to another size; it is then placed in free space, and the room header follows because it refers to the file by name.
 
 ## Palettes
 
@@ -212,6 +216,5 @@ The 47 distinct room graphics pointers merge into 13 ranges, one or more per ban
 
 ## See also
 
-- [compression.md](compression.md): the code of the room maps
 - [actor-system.md](actor-system.md): the objects spawned
 - [../areas-and-scenes.md](../areas-and-scenes.md): areas and scenes
