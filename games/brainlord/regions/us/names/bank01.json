@@ -303,6 +303,7 @@
     "116879": "SpriteLayerAdd",
     "116964": "SpriteLayer2Add",
     "117016": "AnimDrawFlashOn",
+    "117037": "AnimDrawFlashOff",
     "117058": "AnimDrawFlash",
     "117103": "AnimDraw",
     "117113": "AnimDrawPieces",

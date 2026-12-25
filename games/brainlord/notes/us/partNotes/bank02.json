@@ -407,7 +407,7 @@
     "ShopBuyTradeSellFarewellEnd": "Goes on with MenuIdle.",
     "ShopBuyTradeSellFarewellWait": "Shows the farewell text until it has ended, then ShopBuyTradeSellFarewellEnd.",
     "ShopBuyTradeSellItemChosen": "Handler for the chosen inventory slot ($0100 + 2 × +$39): an empty slot leaves; for an item of type 4 it looks at the equipped one; then it writes the offer text.",
-    "ShopBuyTradeSellItemInfo": "Writes the item name and its Endurance Power (text_endurance_power), and the other item texts (code_023172).",
+    "ShopBuyTradeSellItemInfo": "Writes the item name and its Endurance Power (text_endurance_power), and the other item texts (ShopItemInfoTexts).",
     "ShopBuyTradeSellItemWindowClose": "Ends the grid input ($0880, answer 0), closes the item window (window_defs+64) and goes on with the next step.",
     "ShopBuyTradeSellSellIntro": "Runs \"I don't buy cheap stuff. What do you want to sell?\", then opens the item page.",
     "ShopBuyTradeSellSellIntroWait": "Shows the sell question until it has ended, then ShopBuyTradeSellSellListOpen.",

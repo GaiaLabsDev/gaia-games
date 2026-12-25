@@ -17,7 +17,7 @@
     "AnimDrawAt08Simple": "Not called. As AnimDrawAt08 without SpriteLayerAdd and without the limit of the x place.",
     "AnimDrawBufferFull": "Sets bit 7 of sprite_buffer_full.",
     "AnimDrawFlash": "AnimDraw, with the hit flash while +$0F runs.",
-    "AnimDrawFlashOn": "Flash on: palette 1 into slot +$4C/2 + 8, then AnimDraw. At loc_01C92D the object palette (+$4B) goes back and AnimDraw runs.",
+    "AnimDrawFlashOn": "Flash on: palette 1 into slot +$4C/2 + 8, then AnimDraw. At AnimDrawFlashOff the object palette (+$4B) goes back and AnimDraw runs.",
     "AnimDrawNoUpload": "As AnimDraw, without uploads.",
     "AnimDrawNoUploadBufferFull": "Sets bit 7 of sprite_buffer_full.",
     "AnimDrawPieces": "The drawing part of AnimDraw.",

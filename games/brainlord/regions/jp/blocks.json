@@ -2721,7 +2721,7 @@
                 "frame_def_14701F": { "start": 1339423, "end": 1339799, "type": "frame_def" },
                 "anim_def_147197": { "start": 1339799, "end": 1339940, "type": "anim_def" },
                 "anim_def_147224": { "start": 1339940, "end": 1339957, "type": "anim_def" },
-                "anim_def_147235": { "start": 1339957, "end": 1339974, "type": "anim_def" },
+                "sand_worm_out_loop_anim": { "start": 1339957, "end": 1339974, "type": "anim_def" },
                 "SpawnSandWorm": { "start": 1339974, "end": 1340186, "type": "Code" },
                 "box_14731A": { "start": 1340186, "end": 1340202, "type": "box" },
                 "words_14732A": { "start": 1340202, "end": 1340234, "type": "Word" },
