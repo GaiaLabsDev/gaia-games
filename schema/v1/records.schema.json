@@ -20,6 +20,21 @@
           "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
         }
       },
+      "longPointers": {
+        "type": "object",
+        "description": "Direct page long pointers (RAM name of the low byte) and the routines whose call sets them to the start of such a record",
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          }
+        },
+        "propertyNames": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        }
+      },
       "pointers": {
         "type": "array",
         "description": "RAM names of mnemonics.json whose 16-bit value is the address of such a record",
