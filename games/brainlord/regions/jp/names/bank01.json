@@ -336,6 +336,7 @@
     "123280": "UploadTileBlock",
     "123629": "DebugFrameInput",
     "123794": "DebugTimeMeter",
+    "123845": "debug_time_delays",
     "123853": "DebugMenu",
     "123928": "DebugMenuCloseLeave4",
     "123936": "DebugMenuCloseLeave2",
@@ -417,5 +418,6 @@
     "128368": "DebugMenuCloseBack6",
     "128386": "DebugMenuStep2",
     "128610": "DebugMenuHexDigits",
-    "128673": "DebugMenuDigitPairDraw"
+    "128673": "DebugMenuDigitPairDraw",
+    "128718": "debug_warp_list"
 }

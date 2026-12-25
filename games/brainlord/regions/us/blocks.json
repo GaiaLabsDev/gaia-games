@@ -345,8 +345,8 @@
                 "MenuMainKeysDraw": { "start": 7172, "end": 7478, "type": "Code" },
                 "bytes_001D36": { "start": 7478, "end": 7482, "type": "Byte" },
                 "MenuSoundModeOpen": { "start": 7482, "end": 7626, "type": "Code" },
-                "menu_001DCA": { "start": 7626, "end": 7636, "type": "menu_2" },
-                "menu_001DCA_handlers": { "start": 7636, "end": 7642, "type": "@Code" },
+                "sound_mode_menu": { "start": 7626, "end": 7636, "type": "menu_2" },
+                "sound_mode_menu_handlers": { "start": 7636, "end": 7642, "type": "@Code" },
                 "ScreenFadeOutWait": { "start": 7642, "end": 7849, "type": "Code" },
                 "menu_001EA9": { "start": 7849, "end": 7862, "type": "menu_3" },
                 "menu_001EA9_handlers": { "start": 7862, "end": 7871, "type": "@Code" },
@@ -387,7 +387,7 @@
                 "DebugFrameInput": { "start": 121920, "end": 122081, "type": "Code" },
                 "bytes_01DCE1": { "start": 122081, "end": 122085, "type": "Byte" },
                 "DebugTimeMeter": { "start": 122085, "end": 122136, "type": "Code" },
-                "bytes_01DD18": { "start": 122136, "end": 122144, "type": "Byte" },
+                "debug_time_delays": { "start": 122136, "end": 122144, "type": "Byte" },
                 "DebugMenu": { "start": 122144, "end": 122296, "type": "Code" },
                 "menu_01DDB8": { "start": 122296, "end": 122333, "type": "menu_11" },
                 "menu_01DDB8_handlers": { "start": 122333, "end": 122366, "type": "@Code" },
@@ -414,7 +414,7 @@
                 "DebugSetOn": { "start": 126298, "end": 126621, "type": "Code" },
                 "menu_01EE9D": { "start": 126621, "end": 126628, "type": "menu_1" },
                 "DebugMenuMemoryObject": { "start": 126628, "end": 127009, "type": "Code" },
-                "warp_list_01F021": { "start": 127009, "end": 129280, "type": "@map_entry" }
+                "debug_warp_list": { "start": 127009, "end": 129280, "type": "@map_entry" }
             }
         },
         "name_entry": {
@@ -422,7 +422,7 @@
             "index": 1152,
             "parts": {
                 "NameEntryTextStart": { "start": 150606, "end": 151819, "type": "Code" },
-                "words_02510B": { "start": 151819, "end": 151899, "type": "Word" },
+                "name_letter_kinds": { "start": 151819, "end": 151899, "type": "Word" },
                 "menu_02515B": { "start": 151899, "end": 151918, "type": "menu_5" }
             }
         },
@@ -431,12 +431,12 @@
             "index": 1152,
             "parts": {
                 "MenuStatusWindowSub": { "start": 177941, "end": 179189, "type": "Code" },
-                "window_copies_02BBF5": { "start": 179189, "end": 179259, "type": "window_copy" },
+                "icon_window_copies": { "start": 179189, "end": 179259, "type": "window_copy" },
                 "MenuIconsDraw16": { "start": 179259, "end": 179868, "type": "Code" },
-                "icon_gfx_table_02BE9C": { "start": 179868, "end": 179892, "type": "@Binary" },
-                "icon_palette_table_02BEB4": { "start": 179892, "end": 179916, "type": "@Binary" },
+                "icon_gfx_table": { "start": 179868, "end": 179892, "type": "@Binary" },
+                "icon_palette_table": { "start": 179892, "end": 179916, "type": "@Binary" },
                 "IconsDraw": { "start": 179916, "end": 180583, "type": "Code" },
-                "window_copies_02C167": { "start": 180583, "end": 180807, "type": "window_copy" },
+                "icon_window_copies16": { "start": 180583, "end": 180807, "type": "window_copy" },
                 "MenuDrawEntryName": { "start": 180807, "end": 181395, "type": "Code" },
                 "words_02C493": { "start": 181395, "end": 181403, "type": "Word" }
             }
@@ -453,22 +453,22 @@
                 "menu_14085C": { "start": 1312860, "end": 1312870, "type": "menu_2" },
                 "menu_140866": { "start": 1312870, "end": 1312877, "type": "menu_1" },
                 "menu_14086D": { "start": 1312877, "end": 1312893, "type": "menu_4" },
-                "menu_14087D": { "start": 1312893, "end": 1312903, "type": "menu_2" },
-                "menu_140887": { "start": 1312903, "end": 1312913, "type": "menu_2" },
+                "save_slot_menu": { "start": 1312893, "end": 1312903, "type": "menu_2" },
+                "copy_slot_menu": { "start": 1312903, "end": 1312913, "type": "menu_2" },
                 "SaveMenuStep2": { "start": 1312913, "end": 1313126, "type": "Code" },
                 "code_table_140966": { "start": 1313126, "end": 1313129, "type": "@Code" },
                 "SaveMenuEraseBack": { "start": 1313129, "end": 1313347, "type": "Code" },
                 "windows_140A43": { "start": 1313347, "end": 1313357, "type": "window" },
-                "menu_140A4D": { "start": 1313357, "end": 1313367, "type": "menu_2" },
-                "menu_140A4D_handlers": { "start": 1313367, "end": 1313373, "type": "@Code" },
+                "erase_confirm_menu": { "start": 1313357, "end": 1313367, "type": "menu_2" },
+                "erase_confirm_menu_handlers": { "start": 1313367, "end": 1313373, "type": "@Code" },
                 "SaveEraseConfirmed": { "start": 1313373, "end": 1313542, "type": "Code" },
                 "code_table_140B06": { "start": 1313542, "end": 1313545, "type": "@Code" },
                 "SaveMenuCopyBack": { "start": 1313545, "end": 1313741, "type": "Code" },
                 "code_table_140BCD": { "start": 1313741, "end": 1313744, "type": "@Code" },
                 "SaveMenuCopyClose": { "start": 1313744, "end": 1313944, "type": "Code" },
                 "windows_140C98": { "start": 1313944, "end": 1313954, "type": "window" },
-                "menu_140CA2": { "start": 1313954, "end": 1313964, "type": "menu_2" },
-                "menu_140CA2_handlers": { "start": 1313964, "end": 1313970, "type": "@Code" },
+                "copy_confirm_menu": { "start": 1313954, "end": 1313964, "type": "menu_2" },
+                "copy_confirm_menu_handlers": { "start": 1313964, "end": 1313970, "type": "@Code" },
                 "SaveCopyConfirmed": { "start": 1313970, "end": 1314248, "type": "Code" },
                 "code_table_140DC8": { "start": 1314248, "end": 1314251, "type": "@Code" },
                 "SaveMenuContinueBack": { "start": 1314251, "end": 1314900, "type": "Code" },
@@ -662,7 +662,7 @@
                 "code_pair_009D50": { "start": 40272, "end": 40278, "type": "@Code" },
                 "box_009D56": { "start": 40278, "end": 40454, "type": "box" },
                 "ItemUseTextEndLeave4": { "start": 40454, "end": 41432, "type": "Code" },
-                "item_use_table_00A1D8": { "start": 41432, "end": 41816, "type": "@Code" },
+                "item_use_table": { "start": 41432, "end": 41816, "type": "@Code" },
                 "ItemUseNothing": { "start": 41816, "end": 42056, "type": "Code" }
             }
         },
@@ -1355,9 +1355,9 @@
                 "magic_table_0603FF": { "start": 394239, "end": 394332, "type": "@magic" },
                 "dictionary_table_06045C": { "start": 394332, "end": 394668, "type": "@Text!" },
                 "arena_match_table_0605AC": { "start": 394668, "end": 394824, "type": "@arena_match" },
-                "bytes_060648": { "start": 394824, "end": 394840, "type": "Byte" },
+                "arena_opponents": { "start": 394824, "end": 394840, "type": "Byte" },
                 "arena_names_060658": { "start": 394840, "end": 394876, "type": "@Text!" },
-                "arena_moves_table_06067C": { "start": 394876, "end": 394912, "type": "data_pointer" }
+                "arena_moves_table": { "start": 394876, "end": 394912, "type": "data_pointer" }
             }
         },
         "map_entry_data": {

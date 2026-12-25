@@ -32,6 +32,6 @@ In the listing these fields have the names of the first menu slot, `$0480` (`$D_
 | Config | `MenuConfig`: message speed, buttons, stereo or mono | `menu_main` |
 | Return | `MenuReturn`: enters the current map entry again | `menu_main` |
 
-Using an item goes through `item_use_table_00A1D8`, one routine per item id.
+Using an item goes through `item_use_table`, one routine per item id.
 
 The debug menu is described in [text.md](text.md#menus). How to open it is not known.

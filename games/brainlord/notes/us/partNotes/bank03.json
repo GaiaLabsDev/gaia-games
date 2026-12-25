@@ -22,7 +22,7 @@
     "ArenaMoveHold": "Move $0A: holds the animation for $40 frames, then ArenaMoveChoose2.",
     "ArenaMoveHoldRandom": "Move $0B: holds the animation until the timer of ArenaHoldRandomStart runs out, then ArenaMoveChoose2.",
     "ArenaMoveRun": "Calls the routine of the move +$62.",
-    "ArenaMovesFind": "Points $D_arg_ptr1 at the move table of the arena fighter (object type - $3C in arena_moves_table_06067C): opening moves, moves within reach, moves after a move, 100 each.",
+    "ArenaMovesFind": "Points $D_arg_ptr1 at the move table of the arena fighter (object type - $3C in arena_moves_table): opening moves, moves within reach, moves after a move, 100 each.",
     "ArenaMoveStep": "Runs the current move of the arena fighter; when the opponent comes within reach and no delay runs, a new move is chosen from the second group of 100.",
     "ArenaMoveWalkDown": "Move 0 (opening): walks down until the distance moved (+$64) reaches $4000, then ArenaMoveChoose2.",
     "ArenaMoveWander": "Moves 3 and 8: walks in the direction +$60 (ArenaWanderStart picks it at random) until it runs into something or $C0 frames pass.",
