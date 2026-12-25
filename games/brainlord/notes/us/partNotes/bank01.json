@@ -139,6 +139,8 @@
     "FallingObjectsStep7": "Handler step; set by FallingObjectsStep6.",
     "FallingObjectsStep8": "Handler step; set by code_01B8F8.",
     "FallingObjectsStep9": "Handler step; set by FallingObjectsStep8.",
+    "OamHighTableFirst": "Builds the OAM high table of the first group in place: bits 0-1 of byte +3 of each sprite's second word ($7E:2203 on, 4 bytes per sprite, copied +$200 from its OAM entry) go into $7E:2200, one byte per 4 sprites (count from sprite_buffer2_ptr); the bytes left up to $7E:2208 get $55 (sprites off screen).",
+    "OamHighTableRest": "The same for the second group ($7E:2283 on, count from sprite_buffer_ptr) into $7E:2208-$221F. When sprite_buffer_full is negative, sprite_buffer_ptr is set to $01F0 first.",
     "PaletteCopy": "Copies the palette into the buffer at $7E:2800, end of a change.",
     "PaletteCopyInvert": "Copies palette words inverted.",
     "PaletteFade": "Moves the 16 colors one step toward the new palette.",

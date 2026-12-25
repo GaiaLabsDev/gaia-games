@@ -151,6 +151,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0396` | `pause_b` | 1 | | `MainLoopObjects` |
 | `$0397` | `pause_b_change` | 1 | | `MainLoopObjects` |
 | `$0398` | `effect_count` | 1 | effects that exist | `ObjectInitEffect`, `EffectDelete` |
+| `$0399` | `arrival_direction` | 1 | map entry +0: the way the player faces on arrival, 0 up, 1 right, 2 down, 3 left | `RoomLoad`, `PlayerStart` |
 | `$039B` | `object_count` | 1 | objects in the first list | `code_00C2CE`, `MainLoopObjects` |
 | `$039C` | `object_deleted_count` | 1 | subtracted from it once per frame | `MainLoopObjects` |
 | `$039D` | `object2_count` | 1 | objects in the second list | `code_00C591`, `MainLoopObjects` |
@@ -161,6 +162,8 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `Event28`, `MapRandomCellAt` |
 | `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `code_006076`, `PlayerFall` |
 | `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `code_08DD89`, `PlayerCellUnderTestSub` |
+| `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `RoomMusicSceneFadeOut` |
+| `$03A7` | `map_entry_fall_bank` | 1 | bank of `map_entry_fall` | `RoomMusicSceneFadeOut` |
 | `$03A8` | `map_entry_next` | 3 | pointer to the map entry to load | `RoomLoad` |
 | `$03AA` | `map_entry_next_bank` | 1 | bank of `map_entry_next` | `SceneChangeFromRecord` |
 | `$03AB` | `return_point_here` | 1 | return point of this place; saving and staying at an inn use it | `SaveGame`, `TextFn08InnArcs` |
@@ -206,6 +209,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03E2` | `typing_sound_on` | 1 | not 0 while the typing sound plays | `TypingSoundStart`, `TypingSoundStop` |
 | `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `Event37`, `PlayerAndCompanionsRun` |
 | `$046A` | `camera_lock` | 2 | not 0: the camera does not follow the player | `PlayerCameraFollow` |
+| `$0470` | `attract_mode` | 2 | title sequence object (slot 0) +`$70`: `$FFFF` on the title screen and during the attract demo; then the buttons are not read, `Random` gives 0 and the inns do nothing | `TitleSeqToDemo`, `TitleSeqAttractDemo` |
 | `$0474` | `player_step_x` | 2 | added once to the position of the player | `code_005CB8` |
 | `$0476` | `player_step_y` | 2 |  | `code_005CB8` |
 | `$0480` | `menu_handler` | 3 | menu slot +`$00` (first menu slot; `$nn, X` in menu code is named here): handler | [menus.md](code/menus.md) |
@@ -322,4 +326,4 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 
 ## Used, but not named
 
-`$0470`: while it is not 0, the buttons are not read, `Random` gives 0, the inns do nothing and track `$3030` plays. No code that sets it was found. `$08D5`: the chosen companion.
+`$0470` `attract_mode`: while it is not 0, the buttons are not read, `Random` gives 0, the inns do nothing and track `$3030` plays. It is field +$70 of the object in slot 0 (`$0400`), the title sequence object: `TitleSeqPushStart` and `TitleSeqToDemo` set it to `$FFFF`, `TitleSeqAttractDemo` clears it when the demo ends (`STA $70, X`, which is why no instruction names `$0470`; Mesen2 write log). `$08D5`: the chosen companion.

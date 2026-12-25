@@ -1,4 +1,7 @@
 {
+    "2610": "attract_mode ($0470 = $0400 + $70: this object is in slot 0) = $FFFF",
+    "2768": "attract_mode = $FFFF for the demo",
+    "3015": "attract_mode = 0: the demo is over",
     "4742": "the slot before belongs to the menu that opened this one",
     "4749": "+$33: answer to the menu before, 0 = went back",
     "5440": "window record",

@@ -316,6 +316,8 @@
     "120981": "UploadSprites6000",
     "121032": "UploadSprites7000",
     "121079": "UploadSpriteRows",
+    "121309": "OamHighTableFirst",
+    "121429": "OamHighTableRest",
     "121571": "UploadTileBlock",
     "122144": "DebugMenu",
     "122243": "DebugMenuStep",

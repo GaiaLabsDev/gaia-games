@@ -1,6 +1,9 @@
 {
   "unreleased": {
     "binary_02D99E": "text_fill_tiles",
-    "binary_08B9E9": "sound_ids"
+    "binary_08B9E9": "sound_ids",
+    "code_008492": "PlayerCornersKind7DownFar",
+    "code_01D9DD": "OamHighTableFirst",
+    "code_01DA55": "OamHighTableRest"
   }
 }

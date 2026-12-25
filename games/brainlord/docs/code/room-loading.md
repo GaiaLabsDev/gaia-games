@@ -1,6 +1,6 @@
 # Room loading (map entry records and room headers)
 
-Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); field roles marked "?" are not confirmed yet. Analysis scripts: `local/brainlord/scripts/analysis/walk-map-entries.mjs`, `local/brainlord/scripts/analysis/decode-room-maps.mjs`.
+Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis scripts: `local/brainlord/scripts/analysis/walk-map-entries.mjs`, `local/brainlord/scripts/analysis/decode-room-maps.mjs`.
 
 ## Scene change
 
@@ -12,10 +12,10 @@ A scene change is requested by writing a 24-bit pointer to a **map entry record*
 
 | Offset | Size | Stored in | Meaning |
 |---|---|---|---|
-| +0 | 1 | `$0399` | ? (id or facing) |
+| +0 | 1 | `$0399` `arrival_direction` | the way the player faces on arrival: 0 up, 1 right, 2 down, 3 left (`PlayerStart`; only 0–3 occur) |
 | +1 | 2 | `$0152`, `$0154` | start X |
 | +3 | 2 | `$0158`, `$015A` | start Y |
-| +5 | 3 | `$03A5` | pointer, bank `$C6` (602 distinct) |
+| +5 | 3 | `$03A5` `map_entry_fall` | map entry to go to when the player falls through the floor (`PlayerFallingStep` → `RoomMusicSceneFadeOut`), unless a trigger of type `$21` at the player's cell gives its own (record +4); bank `$C6` (602 distinct) |
 | +8 | 3 | | room header pointer, bank `$C6` (64 distinct rooms) |
 | +11 | 3 | `$018E` | object spawn list, bank `$C5` (280 distinct), read by `SpawnListLoad` (see Spawn lists) |
 | +14 | 3 | `$B6` | tile-trigger list, bank `$C5` (41 distinct): 7-byte records ending with `$FFFF`; word 0 = tile position (compared with `$76 & $FEFC`), byte 2 = type, an index into the handler table `$C5:1287` (3-byte code pointers; types 0–51 seen) (`TriggerFindStep`, `TriggerFindType`) |
@@ -66,7 +66,7 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `04` | trigger | Byte, `@map_entry` | `Trigger04OpenDoor`: plays sound `$30`, steps through the tile changes of the list `$C5:56F2`[argument] (3-byte pointers), then the scene change |
 | `05` | trigger | Byte, `@map_entry` | `Trigger05LockedDoor`: scene change if flag 500 + argument is set, otherwise `$A9` = `$0204` |
 | `19` | trigger | Byte, `@map_entry` | `Trigger19`: as `05`, with the flag number read from the byte table `$C5:5D12` (argument × 2), then like `04` |
-| `0B` `23` | trigger | Byte, `@map_entry` | `Trigger0B`, `Trigger23`: scene change if `$80` = 0, otherwise `$A9` = `$0205` / `$0204` (what `$80` holds is not known yet) |
+| `0B` `23` | trigger | Byte, `@map_entry` | `Trigger0B`, `Trigger23`: scene change if `$80` = 0, otherwise `$A9` = `$0205` / `$0204` (`$80` is the search mode: 0 the player stands on the cell, `TriggerFindAt`; `$FFFF` the player walks against the cell ahead, `TriggerFindStep`; 1 the X button is pressed facing it, `TriggerFindType`) |
 | `2D` | trigger | Byte, `@map_entry` | `Trigger2D`: `$80` = 0 scene change, `$FFFF` sets `$A9` = `$0204`, 1 spawns an object |
 | `25` | trigger | Byte, `@map_entry` | `Trigger25`: once (`$08F3`), waits `$40` frames in slot `$0F00`, then the scene change |
 | `33` | trigger | Byte, `@map_entry` | `Trigger33`: as `25`, only if flag argument is set |

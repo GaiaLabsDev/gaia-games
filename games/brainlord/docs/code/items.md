@@ -44,7 +44,8 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 | Offset | Value | Goes to |
 |---|---|---|
 | +0 | hit points | +`$42`, +`$44` |
-| +1, +2 | not known | +`$4A`, +`$3B` |
+| +1 | base attack power (Remeer 2; `PlayerAttackPower` starts from it) | +`$4A` `player_power` |
+| +2 | base defense (Remeer 1; `PlayerDefensePower` starts from it) | +`$3B` `player_guard` |
 | +3, +4, +5, +6 | weapon, shield, armor, helmet id (0 = none), also put into the item list as equipped | +`$52`, +`$55`, +`$54`, +`$53` |
 | +7–+14 | eight magic ids (0 = none), counted in +`$51` | +`$90`–+`$97` |
 | +15 | name pointer | |
