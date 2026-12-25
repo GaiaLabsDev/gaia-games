@@ -580,7 +580,11 @@
             }
         },
         "GetPlayerFacingDirection": { "start": 255371, "end": 255682, "type": "Code", "scene": "engine" },
-        "WorldMapController": { "start": 237574, "end": 238594, "type": "actor-def", "scene": "world_map" }
+        "WorldMapController": { "start": 237574, "end": 238594, "type": "actor-def", "scene": "world_map" },
+        "spriteset_transform_poses": { "start": 1032192, "end": 1043845, "type": "&sprite-set" },
+        "spriteset_freedan_fx": { "start": 1548288, "end": 1549554, "type": "&sprite-set" },
+        "spriteset_shadow_fx": { "start": 1552384, "end": 1553318, "type": "&sprite-set" },
+        "spriteset_shadow_aura_body": { "start": 1556480, "end": 1557571, "type": "&sprite-set" }
     },
     "south_cape": {
         "sc01_smoke": {

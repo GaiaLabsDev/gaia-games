@@ -52,7 +52,7 @@
             "map_tunnel_test": {"start":1079801,"end":1081332,"type":"Tilemap","compressed":true}
         },
         "angel_tunnel_waterfall": {
-            "map_tunnel_waterfall": {"start":1031462,"end":1043845,"type":"Tilemap","compressed":true},
+            "map_tunnel_waterfall": {"start":1031462,"end":1032185,"type":"Tilemap","compressed":true},
             "map_tunnel_waterfall_effect": {"start":1985582,"end":1985852,"type":"Tilemap","compressed":true}
         },
         "angel_tunnel_wind": {
@@ -579,7 +579,7 @@
             "map_greatwall_dive": {"start":1254008,"end":1256914,"type":"Tilemap","compressed":true}
         },
         "wall_entrance": {
-            "map_greatwall_entrance": {"start":1549554,"end":1553318,"type":"Tilemap","compressed":true}
+            "map_greatwall_entrance": {"start":1549554,"end":1552377,"type":"Tilemap","compressed":true}
         },
         "wall_inner": {
             "map_greatwall_inner": {"start":1931899,"end":1932401,"type":"Tilemap","compressed":true}
@@ -830,7 +830,7 @@
             "bgm_awakening_the_wind": {"start":1390336,"end":1392661,"type":"Music"},
             "bgm_royal_anthem": {"start":1441792,"end":1443876,"type":"Music"},
             "bgm_beautiful_world": {"start":1456046,"end":1458017,"type":"Music"},
-            "bgm_lively_city_by_the_sea": {"start":1553318,"end":1557571,"type":"Music"},
+            "bgm_lively_city_by_the_sea": {"start":1553318,"end":1556479,"type":"Music"},
             "bgm_space_beyond_time": {"start":1507328,"end":1509248,"type":"Music"},
             "bgm_restart": {"start":1535523,"end":1537337,"type":"Music"},
             "bgm_lively_city": {"start":1557571,"end":1560572,"type":"Music"},
@@ -1276,7 +1276,11 @@
             "filler_0E7FF9": {"start":950265,"end":950272,"type":"Filler"},
             "filler_1E7FE4": {"start":1998820,"end":1998848,"type":"Filler"},
             "filler_12FFFC": {"start":1245180,"end":1245184,"type":"Filler"},
-            "filler_127FEF": {"start":1212399,"end":1212416,"type":"Filler"}
+            "filler_127FEF": {"start":1212399,"end":1212416,"type":"Filler"},
+            "filler_0FBFF9": {"start":1032185,"end":1032192,"type":"Filler"},
+            "filler_179FF6": {"start":1548278,"end":1548288,"type":"Filler"},
+            "filler_17AFF9": {"start":1552377,"end":1552384,"type":"Filler"},
+            "filler_17BFFF": {"start":1556479,"end":1556480,"type":"Filler"}
         }
     },
     "unused": {
@@ -1296,7 +1300,7 @@
             "map_watermia_interior_effect": {"start":2060778,"end":2060902,"type":"Tilemap","compressed":true}
         },
         "gambling_house": {
-            "map_watermia_gambling": {"start":1548046,"end":1549554,"type":"Tilemap","compressed":true},
+            "map_watermia_gambling": {"start":1548046,"end":1548278,"type":"Tilemap","compressed":true},
             "map_watermia_gambling_effect": {"start":2048154,"end":2048346,"type":"Tilemap","compressed":true}
         },
         "lances_fathers_house": {
