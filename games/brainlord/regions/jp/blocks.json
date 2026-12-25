@@ -2219,7 +2219,7 @@
                 "anim_def_02F0E2": { "start": 192738, "end": 192755, "type": "anim_def" },
                 "EnemyRemove": { "start": 192755, "end": 194065, "type": "Code" },
                 "gold_anims_02F611": { "start": 194065, "end": 194200, "type": "gold_anim" },
-                "EnemyDropsStep4": { "start": 194200, "end": 195737, "type": "Code" },
+                "DropGoldRise": { "start": 194200, "end": 195737, "type": "Code" },
                 "words_02FC99": { "start": 195737, "end": 195753, "type": "Word" }
             }
         },
