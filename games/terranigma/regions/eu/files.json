@@ -4008,7 +4008,7 @@
       "binary_2D9543": {
         "start": 2987331,
         "end": 2989796,
-        "type": "Packed"
+        "type": "PackedGraphics"
       },
       "packed_2DB1DC": {
         "start": 2994652,
@@ -4038,7 +4038,7 @@
       "binary_2E6557": {
         "start": 3040599,
         "end": 3047285,
-        "type": "Packed"
+        "type": "PackedGraphics"
       },
       "binary_2E8000": {
         "start": 3047424,
@@ -4708,7 +4708,7 @@
       "binary_3663F1": {
         "start": 3564529,
         "end": 3571642,
-        "type": "Packed"
+        "type": "PackedGraphics"
       },
       "binary_367FBA": {
         "start": 3571642,
@@ -4793,7 +4793,7 @@
       "binary_384249": {
         "start": 3686985,
         "end": 3689629,
-        "type": "Packed"
+        "type": "PackedGraphics"
       },
       "binary_384C9D": {
         "start": 3689629,
@@ -4893,7 +4893,7 @@
       "binary_396E10": {
         "start": 3763728,
         "end": 3765349,
-        "type": "Packed"
+        "type": "PackedGraphics"
       },
       "binary_397465": {
         "start": 3765349,
@@ -5223,7 +5223,7 @@
       "binary_3B7ABD": {
         "start": 3898045,
         "end": 3898752,
-        "type": "Packed"
+        "type": "PackedTilemap"
       },
       "binary_3B7D80": {
         "start": 3898752,
@@ -5428,7 +5428,7 @@
       "binary_3C671C": {
         "start": 3958556,
         "end": 3958956,
-        "type": "Packed"
+        "type": "PackedTilemap"
       },
       "binary_3C68AC": {
         "start": 3958956,
@@ -5638,7 +5638,7 @@
       "binary_3D36D4": {
         "start": 4011732,
         "end": 4011854,
-        "type": "Packed"
+        "type": "PackedTilemap"
       },
       "packed_3D37C6": {
         "start": 4011974,
@@ -6984,6 +6984,51 @@
         "start": 4015085,
         "end": 4015099,
         "type": "PackedActorTable"
+      },
+      "packed_1B13CC": {
+        "start": 1774540,
+        "end": 1795320,
+        "type": "Packed"
+      },
+      "binary_1B64F8": {
+        "start": 1795320,
+        "end": 1802232,
+        "type": "Packed"
+      },
+      "packed_2D3E92": {
+        "start": 2965138,
+        "end": 2965377,
+        "type": "Packed"
+      },
+      "packed_2D5AE1": {
+        "start": 2972385,
+        "end": 2972571,
+        "type": "Packed"
+      },
+      "binary_2D5B9B": {
+        "start": 2972571,
+        "end": 2972757,
+        "type": "Packed"
+      },
+      "binary_2D5C55": {
+        "start": 2972757,
+        "end": 2972943,
+        "type": "Packed"
+      },
+      "packed_2D5A26": {
+        "start": 2972198,
+        "end": 2972385,
+        "type": "Packed"
+      },
+      "packed_2D6050": {
+        "start": 2973776,
+        "end": 2973908,
+        "type": "Packed"
+      },
+      "binary_2D60D4": {
+        "start": 2973908,
+        "end": 2974032,
+        "type": "Packed"
       }
     }
   }

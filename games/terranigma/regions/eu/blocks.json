@@ -5496,7 +5496,8 @@
         },
         "chunk_1B0000": {
             "parts": {
-                "binary_1B0000": { "start": 1769472, "end": 1802240, "type": "Binary" }
+                "binary_1B0000": { "start": 1769472, "end": 1774540, "type": "Binary" },
+                "binary_1B7FF8": { "start": 1802232, "end": 1802240, "type": "Binary" }
             }
         },
         "chunk_1B8000": {
@@ -5675,9 +5676,9 @@
                 "binary_2D11BE": { "start": 2953662, "end": 2954622, "type": "Binary" },
                 "binary_2D174E": { "start": 2955086, "end": 2956878, "type": "Binary" },
                 "binary_2D21AC": { "start": 2957740, "end": 2958156, "type": "Binary" },
-                "binary_2D3A92": { "start": 2964114, "end": 2965377, "type": "Binary" },
-                "binary_2D5966": { "start": 2972006, "end": 2972943, "type": "Binary" },
-                "binary_2D5F10": { "start": 2973456, "end": 2974032, "type": "Binary" },
+                "binary_2D3A92": { "start": 2964114, "end": 2965138, "type": "Binary" },
+                "binary_2D5966": { "start": 2972006, "end": 2972198, "type": "Binary" },
+                "binary_2D5F10": { "start": 2973456, "end": 2973776, "type": "Binary" },
                 "binary_2D66C7": { "start": 2975431, "end": 2975559, "type": "Binary" },
                 "binary_2D6811": { "start": 2975761, "end": 2976256, "type": "Binary" }
             }
