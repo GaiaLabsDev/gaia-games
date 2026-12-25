@@ -516,5 +516,10 @@
     "125256": "item_pickup_text_3C",
     "125267": "item_pickup_text_3D",
     "125278": "item_pickup_text_3E",
-    "125289": "item_pickup_text_3F"
+    "125289": "item_pickup_text_3F",
+    "125300": "dialog_item_full",
+    "125329": "dialog_item_found",
+    "125343": "dialog_item_chest",
+    "125352": "dialog_chest_empty",
+    "125370": "dialog_chest_locked"
 }

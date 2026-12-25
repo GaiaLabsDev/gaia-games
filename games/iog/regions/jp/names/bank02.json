@@ -89,6 +89,7 @@
     "172408": "IsMusicPlaying",
     "172423": "IsMusicPlayingYes",
     "172425": "DisplaySceneTitle",
+    "172501": "scene_title_box_format",
     "172512": "CountTitleGlyphs",
     "172569": "ApplyAllEventBlocks",
     "172624": "CopyEventBlockTiles",

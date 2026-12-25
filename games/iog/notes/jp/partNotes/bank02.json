@@ -16,7 +16,7 @@
     "DialogCmd_SetPalette": "JP: per-slot box (X = $099E). Stores the palette bits in $0992,X, then repaints the tiles of the box already in both BG3 buffers ($7F0200 high bytes and $7F0241) with the new palette, sets displayModeFlags bit 0 and waits a frame. US only stores $0986 for the next characters.",
     "DialogCmd_SetPosition": "JP: per-slot box (X = $099E). Stores column x 2 in $097A,X and row x 2 in $097E,X and zeroes $099A,X; it computes no buffer offset (US writes $097A / $097C and the offset in $0998).",
     "DialogString_CharLoop": "JP: bytes below $80 and bytes $80-$BF each go through two helper calls in chunk_028000; only $C0 and up are commands (table in chunk_028000). US writes the tile, the wait and the typing sound inline here.",
-    "DisplaySceneTitle": "JP: centres with (count - $20) negated and halved, box format dialogstring_02A1D5, and adds the offset to the column $097A (US $0998).",
+    "DisplaySceneTitle": "JP: centres with (count - $20) negated and halved, box format scene_title_box_format, and adds the offset to the column $097A (US $0998).",
     "DmaRomToWram": "JP: only the copy through JSR $0402 (the LoROM path of US); there is no hardware-DMA path for HiROM sources.",
     "DrawDialogueCursor": "JP: position from the per-slot box ($0986,X, $098E,X, $098A,X, $0982,X with X = $099E); blink counter $09A8; tiles $203D (lit) and $2020 (blank) instead of $2091 / $2040.",
     "DrawMenuCursor": "JP: blink counter $09A8, tiles $20CC / $20CD (lit) and $2020 (dim), saved state at $09A2-$09A6, box origin from the per-slot arrays ($0986,X / $0982,X with X = $099E).",
