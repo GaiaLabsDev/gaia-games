@@ -54,6 +54,7 @@
     "binary_128000": "script_area_header",
     "binary_128294": "map_script_table",
     "binary_12990B": "global_script_table",
+    "binary_15D612": "chunk_158000",
     "binary_1FFDE7": "map_directory",
     "binary_2C0000": "sprite_tile_directory",
     "binary_2C8000": "map_debug_names",

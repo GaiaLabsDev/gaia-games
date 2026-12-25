@@ -127,7 +127,7 @@ function scriptPointer() {
     };
     return {
         size: 3,
-        target: 'Binary',
+        target: 'Script',
         read(rom, position) {
             return { target: decode(rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16) };
         },
