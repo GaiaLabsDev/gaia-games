@@ -1143,7 +1143,8 @@
         },
         "chunk_2C0000": {
             "parts": {
-                "binary_2C0000": { "start": 2883584, "end": 2916352, "type": "Binary" }
+                "sprite_tile_directory": { "start": 2883584, "end": 2898146, "type": "Binary" },
+                "binary_2C38E2": { "start": 2898146, "end": 2916352, "type": "Binary" }
             }
         },
         "chunk_2C8000": {

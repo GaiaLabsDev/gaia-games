@@ -1,0 +1,3 @@
+{
+    "SpriteTileUnpack": "Copies sprite tile $DD into the tile buffer at $7E:72D1 + the slot in $D1 (which moves on by 128), through sprite_tile_directory: a stored tile word by word, a packed one by its mask bytes (format in the note of sprite_tile_directory)."
+}

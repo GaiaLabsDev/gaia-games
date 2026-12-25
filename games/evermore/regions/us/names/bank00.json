@@ -1,5 +1,6 @@
 {
     "32800": "Reset",
     "33338": "NmiHandler",
-    "34026": "IrqHandler"
+    "34026": "IrqHandler",
+    "38654": "SpriteTileUnpack"
 }
