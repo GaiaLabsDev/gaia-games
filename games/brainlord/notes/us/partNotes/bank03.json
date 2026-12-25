@@ -321,7 +321,7 @@
     "ObjectMoveCollideY": "Moves on Y and snaps to the cell edge from the box at arg_ptr1.",
     "ObjectMoveNextDirectionCollide": "Sets the speed (table $1734) for direction +$60 plus one and moves with collision.",
     "ObjectMoveNextDirectionTest": "Sets the speed (table $1734) for direction +$60 plus one and runs ObjectMoveTest.",
-    "ObjectMoveOrChase": "When TileBoxTest is clear, ObjectMoveCollide; otherwise moves toward the player with speed_table_141734 (carry set).",
+    "ObjectMoveOrChase": "When TileBoxTest is clear, ObjectMoveCollide; otherwise moves toward the player with chase_speeds (carry set).",
     "ObjectMoveScriptAddY": "Not called. Adds the signed byte move_script+1 to y; it has no RTL and runs on into the next routine.",
     "ObjectMoveTest": "Moves, tests the tiles and always goes back; carry of TileBoxTest.",
     "ObjectMoveUnlessTile": "Moves and goes back when TileBoxTest finds something.",

@@ -8,12 +8,12 @@
     "JadePathStep": "Next step of its path.",
     "JadeReact": "Calls the reaction of the jade by its number.",
     "JadeReactBoth": "Calls JadeReact for both jade objects ($0A00, $0A80).",
-    "JadeReactInBox": "Reaction of jades 5 and $0A: when the jade is free (bit 2 of +$35 clear) and this object is in box_101998, sets bit 3.",
+    "JadeReactInBox": "Reaction of jades 5 and $0A: when the jade is free (bit 2 of +$35 clear) and this object is in jade_react_box, sets bit 3.",
     "JadeReactNearest": "Reaction of jades 2 and $0D (Y = the jade): when the jade +$52 is 0 and this object is nearer to the player than +$54 (|dx| + |dy|), keeps the distance and the direction away from the player (+$50) and sets bit 3 of +$35.",
     "JadeReactNearPlayer": "Reaction of jades 7 and $0C: when this object is near the player (jade_near_player_box), sets bit 3.",
     "JadeReactTarget": "Reaction of jades 6 and $0B: when the jade is free and this object is near the player (jade_near_player_box), sets bits 3 and 2 and keeps the object in the jade +$30.",
     "JadeResetPosition": "Puts the jade on the player.",
     "JadeSpeedTable": "Picks the speed table $1734 when the object is in box_101944, else $18B4.",
-    "JadeTargetBesidePlayer": "Sets obj_move_script and obj_path_pos to a place beside the player, by the player's direction (words_101974, or words_101978 with a VRAM slot).",
-    "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in box_10194C; then flips bit 7 of $01B6."
+    "JadeTargetBesidePlayer": "Sets obj_move_script and obj_path_pos to a place beside the player, by the player's direction (jade_beside_player_offsets, or jade_beside_player_offsets_vram with a VRAM slot).",
+    "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in jade_touch_box; then flips bit 7 of $01B6."
 }

@@ -912,12 +912,12 @@
                 "words_1010C1": { "start": 1052865, "end": 1052897, "type": "Word" },
                 "box_1010E1": { "start": 1052897, "end": 1052905, "type": "box" },
                 "box_1010E9": { "start": 1052905, "end": 1052913, "type": "box" },
-                "box_1010F1": { "start": 1052913, "end": 1052921, "type": "box" },
+                "jade_touch_box": { "start": 1052913, "end": 1052921, "type": "box" },
                 "tile_box_1010F9": { "start": 1052921, "end": 1052953, "type": "tile_box" },
-                "words_101119": { "start": 1052953, "end": 1052957, "type": "Word" },
-                "words_10111D": { "start": 1052957, "end": 1052973, "type": "Word" },
+                "jade_beside_player_offsets": { "start": 1052953, "end": 1052957, "type": "Word" },
+                "jade_beside_player_offsets_vram": { "start": 1052957, "end": 1052973, "type": "Word" },
                 "words_10112D": { "start": 1052973, "end": 1052989, "type": "Word" },
-                "box_10113D": { "start": 1052989, "end": 1052997, "type": "box" },
+                "jade_react_box": { "start": 1052989, "end": 1052997, "type": "box" },
                 "jade_near_player_box": { "start": 1052997, "end": 1053005, "type": "box" },
                 "words_10114D": { "start": 1053005, "end": 1053007, "type": "Word" },
                 "anim_lists_10114F": { "start": 1053007, "end": 1053039, "type": "&Binary$D0" },
@@ -1255,7 +1255,7 @@
                 "event_list_054D5E": { "start": 347486, "end": 348452, "type": "event_list" },
                 "trigger_list_055124": { "start": 348452, "end": 349369, "type": "trigger_list" },
                 "event_list_0554B9": { "start": 349369, "end": 349565, "type": "event_list" },
-                "words_05557D": { "start": 349565, "end": 349945, "type": "Word" }
+                "chest_contents": { "start": 349565, "end": 349945, "type": "Word" }
             }
         },
         "tile_steps_and_moves": {
@@ -1461,7 +1461,7 @@
         "move_speeds": {
             "parts": {
                 "speed_table_141525": { "start": 1316133, "end": 1316645, "type": "speed_table" },
-                "speed_table_141725": { "start": 1316645, "end": 1317157, "type": "speed_table" },
+                "chase_speeds": { "start": 1316645, "end": 1317157, "type": "speed_table" },
                 "speed_table_141925": { "start": 1317157, "end": 1319333, "type": "speed_table" },
                 "speed_table_1421A5": { "start": 1319333, "end": 1319397, "type": "speed_table" },
                 "move_loop_1421E5": { "start": 1319397, "end": 1319525, "type": "move_loop" }
@@ -1558,7 +1558,7 @@
                 "anim_def_14ADEC": { "start": 1355244, "end": 1355277, "type": "anim_def" },
                 "anim_def_14AE0D": { "start": 1355277, "end": 1355322, "type": "anim_def" },
                 "BossPlatinumShrineSpawn1": { "start": 1355322, "end": 1356284, "type": "Code" },
-                "tile_box_14B1FC": { "start": 1356284, "end": 1356300, "type": "tile_box" },
+                "platinum_boss_tile_box": { "start": 1356284, "end": 1356300, "type": "tile_box" },
                 "box_14B20C": { "start": 1356300, "end": 1356316, "type": "box" },
                 "box_14B21C": { "start": 1356316, "end": 1356324, "type": "box" },
                 "box_14B224": { "start": 1356324, "end": 1356332, "type": "box" },
@@ -1567,7 +1567,7 @@
                 "words_14B23C": { "start": 1356348, "end": 1356352, "type": "Word" },
                 "words_14B240": { "start": 1356352, "end": 1356364, "type": "Word" },
                 "BossPlatinumShrinePhase2Start": { "start": 1356364, "end": 1356635, "type": "Code" },
-                "pointer_table_14B35B": { "start": 1356635, "end": 1356647, "type": "@box" },
+                "platinum_boss_body_boxes": { "start": 1356635, "end": 1356647, "type": "@box" },
                 "BossPlatinumShrineTimer": { "start": 1356647, "end": 1357287, "type": "Code" },
                 "frame_def_14B5E7": { "start": 1357287, "end": 1357350, "type": "frame_def" },
                 "anim_def_14B626": { "start": 1357350, "end": 1357367, "type": "anim_def" },
@@ -1597,11 +1597,11 @@
                 "box_14C5B6": { "start": 1361334, "end": 1361342, "type": "box" },
                 "tile_box_14C5BE": { "start": 1361342, "end": 1361358, "type": "tile_box" },
                 "words_14C5CE": { "start": 1361358, "end": 1361370, "type": "Word" },
-                "words_14C5DA": { "start": 1361370, "end": 1361382, "type": "Word" },
+                "platinum_boss_end_explosions": { "start": 1361370, "end": 1361382, "type": "Word" },
                 "BossPlatinumShrineBlockSwap": { "start": 1361382, "end": 1362807, "type": "Code" },
                 "boss_end_14CB77": { "start": 1362807, "end": 1362835, "type": "boss_end" },
-                "box_14CB93": { "start": 1362835, "end": 1362843, "type": "box" },
-                "words_14CB9B": { "start": 1362843, "end": 1362845, "type": "Word" },
+                "platinum_boss_run_box": { "start": 1362835, "end": 1362843, "type": "box" },
+                "platinum_boss_direction_steps": { "start": 1362843, "end": 1362845, "type": "Word" },
                 "words_14CB9D": { "start": 1362845, "end": 1362859, "type": "Word" },
                 "BossPlatinumShrineRun": { "start": 1362859, "end": 1363409, "type": "Code" }
             }
@@ -2004,7 +2004,7 @@
                 "words_1456AC": { "start": 1332908, "end": 1332924, "type": "Word" },
                 "frame_def_1456BC": { "start": 1332924, "end": 1332966, "type": "frame_def" },
                 "anim_def_1456E6": { "start": 1332966, "end": 1332971, "type": "anim_def" },
-                "anim_def_1456EB": { "start": 1332971, "end": 1332980, "type": "anim_def" }
+                "event15_hit_anim": { "start": 1332971, "end": 1332980, "type": "anim_def" }
             }
         },
         "event_12": {
@@ -2059,25 +2059,25 @@
                 "frame_def_149569": { "start": 1348969, "end": 1349109, "type": "frame_def" },
                 "anim_def_1495F5": { "start": 1349109, "end": 1349130, "type": "anim_def" },
                 "SpawnType3B": { "start": 1349130, "end": 1351218, "type": "Code" },
-                "box_149E32": { "start": 1351218, "end": 1351226, "type": "box" },
-                "box_149E3A": { "start": 1351226, "end": 1351234, "type": "box" },
+                "ice_castle_boss_target_box_a": { "start": 1351218, "end": 1351226, "type": "box" },
+                "ice_castle_boss_target_box_b": { "start": 1351226, "end": 1351234, "type": "box" },
                 "speeds_149E42": { "start": 1351234, "end": 1351236, "type": "&speed_table$D4" },
                 "player_steps_149E44": { "start": 1351236, "end": 1351276, "type": "player_step" },
                 "box_149E6C": { "start": 1351276, "end": 1351284, "type": "box" },
                 "boss_end_149E74": { "start": 1351284, "end": 1351312, "type": "boss_end" },
                 "binary_149E90": { "start": 1351312, "end": 1351315, "type": "Binary" },
-                "tile_frames_149E93": { "start": 1351315, "end": 1351494, "type": "tile_frames" },
+                "platinum_boss_phase1_tiles": { "start": 1351315, "end": 1351494, "type": "tile_frames" },
                 "tile_frames_149F46": { "start": 1351494, "end": 1351541, "type": "tile_frames" },
                 "binary_149F75": { "start": 1351541, "end": 1351544, "type": "Binary" },
-                "tile_frames_149F78": { "start": 1351544, "end": 1351723, "type": "tile_frames" },
+                "platinum_boss_phase2_tiles": { "start": 1351544, "end": 1351723, "type": "tile_frames" },
                 "tile_frames_14A02B": { "start": 1351723, "end": 1351742, "type": "tile_frames" },
                 "binary_14A03E": { "start": 1351742, "end": 1351745, "type": "Binary" },
                 "tile_frames_14A041": { "start": 1351745, "end": 1351900, "type": "tile_frames" },
                 "tile_frames_14A0DC": { "start": 1351900, "end": 1351927, "type": "tile_frames" },
                 "binary_14A0F7": { "start": 1351927, "end": 1351930, "type": "Binary" },
-                "tile_frames_14A0FA": { "start": 1351930, "end": 1352021, "type": "tile_frames" },
+                "platinum_boss_phase3_tiles": { "start": 1351930, "end": 1352021, "type": "tile_frames" },
                 "tile_frames_14A155": { "start": 1352021, "end": 1352112, "type": "tile_frames" },
-                "tile_frames_14A1B0": { "start": 1352112, "end": 1352139, "type": "tile_frames" },
+                "platinum_boss_defeat_tiles": { "start": 1352112, "end": 1352139, "type": "tile_frames" },
                 "binary_14A1CB": { "start": 1352139, "end": 1352142, "type": "Binary" },
                 "tile_pieces_14A1CE": { "start": 1352142, "end": 1353718, "type": "tile_pieces" }
             }
@@ -2449,9 +2449,9 @@
             "index": 3840,
             "parts": {
                 "PersonSpawn": { "start": 1337298, "end": 1338559, "type": "Code" },
-                "words_146CBF": { "start": 1338559, "end": 1338575, "type": "Word" },
+                "person_corner_offsets": { "start": 1338559, "end": 1338575, "type": "Word" },
                 "PersonsCellsAt": { "start": 1338575, "end": 1338673, "type": "Code" },
-                "words_146D31": { "start": 1338673, "end": 1338689, "type": "Word" },
+                "person_step_offsets": { "start": 1338673, "end": 1338689, "type": "Word" },
                 "PersonsStep2": { "start": 1338689, "end": 1339423, "type": "Code" }
             }
         },
@@ -2463,15 +2463,15 @@
                 "anim_def_147866": { "start": 1341542, "end": 1341682, "type": "anim_def" },
                 "SpawnScorpion": { "start": 1341682, "end": 1342456, "type": "Code" },
                 "tile_box_147BF8": { "start": 1342456, "end": 1342472, "type": "tile_box" },
-                "tile_box_147C08": { "start": 1342472, "end": 1342488, "type": "tile_box" },
+                "scorpion_shot_tile_box": { "start": 1342472, "end": 1342488, "type": "tile_box" },
                 "box_147C18": { "start": 1342488, "end": 1342496, "type": "box" },
                 "box_147C20": { "start": 1342496, "end": 1342536, "type": "box" },
                 "anim_table_147C48": { "start": 1342536, "end": 1342544, "type": "&anim_def$D4" },
                 "anim_table_147C50": { "start": 1342544, "end": 1342552, "type": "&anim_def$D4" },
-                "box_147C58": { "start": 1342552, "end": 1342560, "type": "box" },
-                "box_147C60": { "start": 1342560, "end": 1342568, "type": "box" },
+                "scorpion_start_box_a": { "start": 1342552, "end": 1342560, "type": "box" },
+                "scorpion_start_box_b": { "start": 1342560, "end": 1342568, "type": "box" },
                 "words_147C68": { "start": 1342568, "end": 1342584, "type": "Word" },
-                "box_147C78": { "start": 1342584, "end": 1342616, "type": "box" },
+                "scorpion_shot_hit_box": { "start": 1342584, "end": 1342616, "type": "box" },
                 "words_147C98": { "start": 1342616, "end": 1342632, "type": "Word" }
             }
         }
@@ -2662,7 +2662,7 @@
                 "anim_table_1486AF": { "start": 1345199, "end": 1345203, "type": "&anim_def$D4" },
                 "pointer_table_1486B3": { "start": 1345203, "end": 1345215, "type": "@anim_def" },
                 "words_1486BF": { "start": 1345215, "end": 1345231, "type": "Word" },
-                "words_1486CF": { "start": 1345231, "end": 1345247, "type": "Word" },
+                "laser_turret_move_script": { "start": 1345231, "end": 1345247, "type": "Word" },
                 "box_1486DF": { "start": 1345247, "end": 1345279, "type": "box" },
                 "words_1486FF": { "start": 1345279, "end": 1345295, "type": "Word" }
             }
@@ -2682,13 +2682,13 @@
                 "BossAbellRuinsSpawnStep5": { "start": 1347998, "end": 1348818, "type": "Code" },
                 "words_1494D2": { "start": 1348818, "end": 1348830, "type": "Word" },
                 "BossAbellRuinsEnemyInBox": { "start": 1348830, "end": 1348891, "type": "Code" },
-                "tile_frames_table_14951B": { "start": 1348891, "end": 1348897, "type": "&tile_frames$D4" },
-                "box_149521": { "start": 1348897, "end": 1348905, "type": "box" },
-                "box_149529": { "start": 1348905, "end": 1348913, "type": "box" },
+                "abell_boss_tile_lists": { "start": 1348891, "end": 1348897, "type": "&tile_frames$D4" },
+                "abell_boss_hit_box": { "start": 1348897, "end": 1348905, "type": "box" },
+                "abell_boss_hit_box_anim15": { "start": 1348905, "end": 1348913, "type": "box" },
                 "tile_box_149531": { "start": 1348913, "end": 1348929, "type": "tile_box" },
                 "tile_box_149541": { "start": 1348929, "end": 1348945, "type": "tile_box" },
-                "box_149551": { "start": 1348945, "end": 1348953, "type": "box" },
-                "box_149559": { "start": 1348953, "end": 1348969, "type": "box" }
+                "abell_boss_enemy_box": { "start": 1348945, "end": 1348953, "type": "box" },
+                "abell_boss_part_box": { "start": 1348953, "end": 1348969, "type": "box" }
             }
         }
     },
@@ -2724,8 +2724,8 @@
                 "box_147646": { "start": 1340998, "end": 1341006, "type": "box" },
                 "box_14764E": { "start": 1341006, "end": 1341038, "type": "box" },
                 "anim_table_14766E": { "start": 1341038, "end": 1341046, "type": "&anim_def$D4" },
-                "box_147676": { "start": 1341046, "end": 1341054, "type": "box" },
-                "box_14767E": { "start": 1341054, "end": 1341062, "type": "box" },
+                "sand_worm_player_box_a": { "start": 1341046, "end": 1341054, "type": "box" },
+                "sand_worm_player_box_b": { "start": 1341054, "end": 1341062, "type": "box" },
                 "frame_def_147686": { "start": 1341062, "end": 1341088, "type": "frame_def" }
             }
         },
@@ -2744,10 +2744,10 @@
             "crossPage": true,
             "parts": {
                 "TornadoBApproach": { "start": 1343473, "end": 1343608, "type": "Code" },
-                "box_148078": { "start": 1343608, "end": 1343616, "type": "box" },
-                "speeds_148080": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
+                "tornado_b_near_box": { "start": 1343608, "end": 1343616, "type": "box" },
+                "tornado_b_steer_speeds": { "start": 1343616, "end": 1343624, "type": "&speed_table$D4" },
                 "TornadoBPullPlayer": { "start": 1343624, "end": 1343784, "type": "Code" },
-                "speeds_148128": { "start": 1343784, "end": 1343816, "type": "&speed_table$D4" },
+                "tornado_b_pull_speeds": { "start": 1343784, "end": 1343816, "type": "&speed_table$D4" },
                 "TornadoObjectChild": { "start": 1343816, "end": 1344161, "type": "Code" }
             }
         }

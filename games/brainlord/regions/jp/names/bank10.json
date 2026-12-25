@@ -18,5 +18,9 @@
     "1052633": "JadeReactTarget",
     "1052692": "JadeReactNearPlayer",
     "1052733": "jade_react_table_10103D",
+    "1052913": "jade_touch_box",
+    "1052953": "jade_beside_player_offsets",
+    "1052957": "jade_beside_player_offsets_vram",
+    "1052989": "jade_react_box",
     "1052997": "jade_near_player_box"
 }
