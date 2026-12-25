@@ -50,6 +50,11 @@
           "chain": {
             "type": "string",
             "minLength": 1
+          },
+          "sameBank": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A block or file with a fixed bank (?BANK, or a block that is not movable): the file is placed in that bank"
           }
         },
         "required": [
