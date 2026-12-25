@@ -455,7 +455,7 @@
                 "menu_14086D": { "start": 1312877, "end": 1312893, "type": "menu_4" },
                 "save_slot_menu": { "start": 1312893, "end": 1312903, "type": "menu_2" },
                 "copy_slot_menu": { "start": 1312903, "end": 1312913, "type": "menu_2" },
-                "SaveMenuStep2": { "start": 1312913, "end": 1313126, "type": "Code" },
+                "SaveMenuSlotsInput": { "start": 1312913, "end": 1313126, "type": "Code" },
                 "code_table_140966": { "start": 1313126, "end": 1313129, "type": "@Code" },
                 "SaveMenuEraseBack": { "start": 1313129, "end": 1313347, "type": "Code" },
                 "windows_140A43": { "start": 1313347, "end": 1313357, "type": "window" },
