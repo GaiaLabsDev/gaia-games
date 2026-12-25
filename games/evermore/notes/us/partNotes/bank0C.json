@@ -1,6 +1,12 @@
 {
     "goods_descriptions": "Descriptions of 20 goods, the last six the placeholder 'Rare Item'. Reader not traced yet.",
     "goods_names": "Names of the 33 goods (trade goods, charms, key items), read by the inventory list at $8C:BDDB with the bank set to $C4.",
+    "resource_mode_table": "Handlers of the resource modes 0-7. Modes 1 and 2 point at STP bytes, modes 5 and 6 are 0: none of them is used.",
+    "ResourceCopy": "Mode 0: copies the size in $34 (rounded up to words) from after the header to [$3A].",
+    "ResourceLoad": "Loads the resource at [$36] to [$3A]. Its first byte is the mode, an index into resource_mode_table; the word after it goes to $34 (the size for mode 0). Jumps to the mode's handler with Y = 3.",
+    "ResourceMode7": "Mode 7: not traced yet.",
+    "ResourceModeNone": "Mode 4: returns at once.",
+    "ResourceUnpackRing": "Mode 3: unpacks with a 4 KB ring buffer at $7F:A000-$AFFF (format not yet traced).",
     "script_opcode_table": "Handler addresses for script opcodes $00-$C2, bank $8C. Opcodes without a handler point at ScriptOpUnused or one of the STP bytes before it, which stop the CPU.",
     "ScriptEvalExpr": "Evaluates the expression that follows in the script (constants, flag tests, reads of gameFlags and scriptTempVars, script arguments) and returns its value in A.",
     "ScriptOpBranch": "Opcode $04: jumps by the signed 16-bit offset that follows.",

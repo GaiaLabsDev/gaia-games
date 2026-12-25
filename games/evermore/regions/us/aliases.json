@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "binary_0C98A1": "resource_mode_table",
     "binary_0CD491": "ScriptOpBranchIfMoneyAtLeast",
     "binary_0CD4D0": "ScriptOpBranchIfMoneyBelow",
     "binary_0CE8BD": "script_opcode_table",
@@ -7,6 +8,11 @@
     "code_008021": "Reset",
     "code_00823A": "NmiHandler",
     "code_0084EA": "IrqHandler",
+    "code_0C988D": "ResourceLoad",
+    "code_0C98B1": "ResourceCopy",
+    "code_0C98C9": "ResourceUnpackRing",
+    "code_0C9B64": "ResourceModeNone",
+    "code_0C9B65": "ResourceMode7",
     "code_0CCCF5": "TextLookup",
     "code_0CCD84": "TextUnpack",
     "code_0CD096": "ScriptRun",

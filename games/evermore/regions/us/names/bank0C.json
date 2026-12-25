@@ -1,4 +1,10 @@
 {
+    "825485": "ResourceLoad",
+    "825505": "resource_mode_table",
+    "825521": "ResourceCopy",
+    "825545": "ResourceUnpackRing",
+    "826212": "ResourceModeNone",
+    "826213": "ResourceMode7",
     "838901": "TextLookup",
     "839044": "TextUnpack",
     "839830": "ScriptRun",
