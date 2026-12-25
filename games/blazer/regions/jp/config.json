@@ -2,7 +2,7 @@
   "compression": "QuintetLZ",
   "uncompress": false,
   "keepPacked": true,
-  "pinnedLayout": true,
+  "pinnedLayout": false,
   "memoryMode": "Lo",
   "cpuMode": "Slow",
   "chipset": 2,
