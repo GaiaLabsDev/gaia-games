@@ -11,7 +11,7 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 ## The loop
 
 1. **Change** one kind of thing, with `names`, `merge`, `blocks` or `json` and a spec in `local/<game>/specs/`. Always pass `--game=<id> --region=<region>`, and `--dry-run` first. Read the whole output, also when it exits with 0.
-2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none.
+2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
 3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` alone, and `local/<game>/` with the same message.
 4. **Note** the result in the plan, and take the next item. Do not wait for an answer: a finished step and a progress report are not reasons to stop.
 
