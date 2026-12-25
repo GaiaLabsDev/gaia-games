@@ -1,6 +1,7 @@
 {
   "unreleased": {
     "binary_0152BE": "goat_taunt_lines",
+    "binary_0C8000": "SoundUploadLoader",
     "binary_0C8BD0": "boy_exp_table",
     "binary_0C8CFC": "dog_exp_table",
     "binary_0C98A1": "resource_mode_table",
@@ -35,6 +36,10 @@
     "code_00823A": "NmiHandler",
     "code_0084EA": "IrqHandler",
     "code_0096FE": "SpriteTileUnpack",
+    "code_0C801F": "SoundUploadDriver",
+    "code_0C805B": "SpcUploadFromTable",
+    "code_0C810E": "SpcUpload",
+    "code_0C81FD": "SoundCommand",
     "code_0C988D": "ResourceLoad",
     "code_0C98B1": "ResourceCopy",
     "code_0C98C9": "ResourceUnpackRing",

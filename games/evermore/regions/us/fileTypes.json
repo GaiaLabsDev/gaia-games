@@ -18,5 +18,9 @@
     "type": "Binary",
     "compressed": true,
     "compression": "EvermoreResource"
+  },
+  "SpcUpload": {
+    "extension": "spcu",
+    "type": "Binary"
   }
 }

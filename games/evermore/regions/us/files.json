@@ -1235,6 +1235,16 @@
         "start": 399181,
         "end": 399845,
         "type": "PackedResource"
+      },
+      "spc_loader": {
+        "start": 98304,
+        "end": 98524,
+        "type": "SpcUpload"
+      },
+      "spc_driver": {
+        "start": 98524,
+        "end": 104644,
+        "type": "SpcUpload"
       }
     }
   }

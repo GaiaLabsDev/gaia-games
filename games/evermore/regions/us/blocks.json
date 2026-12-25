@@ -55,7 +55,7 @@
         },
         "chunk_018000": {
             "parts": {
-                "binary_018000": { "start": 98304, "end": 131072, "type": "Binary" }
+                "binary_0198C4": { "start": 104644, "end": 131072, "type": "Binary" }
             }
         },
         "chunk_020000": {
@@ -180,7 +180,7 @@
         },
         "chunk_0C8000": {
             "parts": {
-                "binary_0C8000": { "start": 819200, "end": 819939, "type": "Code" },
+                "SoundUploadLoader": { "start": 819200, "end": 819939, "type": "Code" },
                 "binary_0C82E3": { "start": 819939, "end": 819997, "type": "Binary" },
                 "code_0C831D": { "start": 819997, "end": 820008, "type": "Code" },
                 "binary_0C8328": { "start": 820008, "end": 820761, "type": "Binary" },

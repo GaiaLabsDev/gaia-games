@@ -1,4 +1,9 @@
 {
+    "819200": "SoundUploadLoader",
+    "819231": "SoundUploadDriver",
+    "819291": "SpcUploadFromTable",
+    "819470": "SpcUpload",
+    "819709": "SoundCommand",
     "822224": "boy_exp_table",
     "822524": "dog_exp_table",
     "825485": "ResourceLoad",
