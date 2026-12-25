@@ -79,9 +79,12 @@
     "707517": "sg4E_plasma_snake2",
     "707840": "sg55_mystic_statue",
     "708224": "sg55_falling_tile",
+    "708251": "sg55_viper_arena",
     "708464": "btF3_neo_viper",
     "708618": "sg55_viper",
+    "710881": "sg_bird_flight_patterns",
     "711111": "unused_window_config",
+    "711124": "unused_follow_chain",
     "711396": "btEA_conveyor_controller",
     "711725": "mu5F_cyclops",
     "711830": "mu5F_cyclops2",
@@ -98,5 +101,6 @@
     "716836": "btF4_neo_female_vampire",
     "716927": "mu67_male_vampire",
     "718482": "mu67_female_vampire",
-    "720689": "unused_random_position_noref"
+    "720689": "unused_random_position_noref",
+    "720704": "RandomPlayerOffset"
 }

@@ -850,6 +850,7 @@
     "59143": "SmoothFollowApplyWNW",
     "59169": "SmoothFollowApplyNNW",
     "59195": "SmoothFollowWriteParentPos",
+    "59212": "InitSmoothFollowChase_unused",
     "59258": "CopySiblingFollowState",
     "59293": "InitFollowAndChase",
     "59333": "FollowChaseMainLoop",

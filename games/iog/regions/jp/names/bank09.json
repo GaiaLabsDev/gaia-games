@@ -17,6 +17,7 @@
     "628193": "btE2_brought_back",
     "628426": "btDE_monologue",
     "628626": "btDF_crystal_ring",
+    "629071": "bt_static_sprite",
     "629089": "btDF_spirits",
     "629826": "btDF_kara",
     "630342": "GaiaNpcSprite",
@@ -26,6 +27,10 @@
     "630369": "GaiaVoiceSparkleChoose",
     "630391": "GaiaVoiceSparkleVariant2",
     "630402": "GaiaVoiceSparkleVariant3",
+    "630413": "hint_npc1",
+    "630427": "hint_npc2",
+    "631066": "dark_rewards1",
+    "631080": "dark_rewards2",
     "632253": "ec0E_lily",
     "632552": "ec11_aqueduct_gate_sprite",
     "632598": "sFB_boot_logo",
@@ -45,5 +50,12 @@
     "638037": "s90_changed_world",
     "638444": "s89_new_babel",
     "638797": "sF7_credits",
-    "639393": "sF0_class_dismissed"
+    "639393": "sF0_class_dismissed",
+    "640509": "sF7_credits_player",
+    "641134": "sF7_credits_npc_a",
+    "641517": "sF7_credits_npc_b",
+    "641759": "sF7_credits_npc_c",
+    "641939": "sF7_credits_npc_d",
+    "642057": "sF7_credits_npc_e",
+    "642790": "CreditPositionLookup"
 }

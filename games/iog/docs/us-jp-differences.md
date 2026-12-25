@@ -104,6 +104,9 @@ differences:
   - `mu67_bomb`, `sp58_red_eye`: other sprite frames, and the bomb's child spawns 8 pixels further left.
   - `awB7_sliding_gate`: one tile check fewer.
   - `sE5_epilogue`, `sE9_mansion_intro`: the same events; US sets the colour math itself, JP sets the screen layers.
+- **Unused Mode 7 boss.** JP has `unused_mode7_boss` in bank `$0B` (US: `$09AA6E`), and an extra scene list after
+  that of scene `$E5` (`scene_event_0CE136`) spawns it next to the player with stats index `$54`, the one of
+  `sE8_dark_gaia`. Nothing points at that list. US has no such list.
 - **Frame and NMI.**
   - `UpdateFrameRender` in JP writes the OAM end mark itself.
   - `NmiHandler` in JP skips the ad hoc VRAM DMA while display mode bits 1 or 2 are set.
@@ -127,5 +130,8 @@ differences:
 The JP map has the US block structure for banks `$00`, `$02` and `$03`, and the actor and thinker data parts of banks
 `$04`–`$0B`: each cut at its JP twin and named as in US. JP has 619 blocks where US has 864; 142 JP actor
 headers had no US twin by spawn slot. Of these, 100 now have their US name: 74 with the same header and code (only
-addresses differ), 26 checked one by one, scene by scene; 20 more by their spawn tile, each read against its twin.
-13 keep generated names: generic one-line defs shared by several US actors, and JP actors with no US counterpart.
+addresses differ), 26 checked one by one, scene by scene; 20 more by their spawn tile, each read against its twin;
+the six credits actors of scene `$F7` (named after the US blocks `sF7_credits_player` and `sF7_credits_npc_a`–`e`);
+the unused `hint_npc1`/`2` and `dark_rewards1`/`2`; and `unused_mode7_boss`. Three keep generated names: a one-line
+null actor (`actor_def_0BFA65`) and two short dialog stubs whose code several US actors share (`actor_def_06CB41`,
+`actor_def_0BEB28`).
