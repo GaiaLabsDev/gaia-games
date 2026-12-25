@@ -279,7 +279,7 @@
                 "words_08CC09": { "start": 576521, "end": 576561, "type": "Word" },
                 "words_08CC31": { "start": 576561, "end": 576601, "type": "Word" },
                 "binary_08CC59": { "start": 576601, "end": 576605, "type": "Binary" },
-                "code_08CC5D": { "start": 576605, "end": 578348, "type": "Code" }
+                "MapRandomCellChange": { "start": 576605, "end": 578348, "type": "Code" }
             }
         },
         "map_tile_effects": {
@@ -567,7 +567,7 @@
             "index": 2176,
             "indexY": 3840,
             "parts": {
-                "code_007046": { "start": 28742, "end": 29419, "type": "Code" },
+                "PlayerCellsBlockedStart": { "start": 28742, "end": 29419, "type": "Code" },
                 "weapon_attack_table_0072EB": { "start": 29419, "end": 29536, "type": "@Code" },
                 "AttackBareHands": { "start": 29536, "end": 32286, "type": "Code" }
             }
@@ -772,7 +772,7 @@
                 "box_031B0B": { "start": 203531, "end": 203539, "type": "box" },
                 "box_031B13": { "start": 203539, "end": 203547, "type": "box" },
                 "speeds_031B1B": { "start": 203547, "end": 203553, "type": "&speed_table$D4" },
-                "code_031B21": { "start": 203553, "end": 203597, "type": "Code" },
+                "JadeLightSpeedTo": { "start": 203553, "end": 203597, "type": "Code" },
                 "words_031B4D": { "start": 203597, "end": 203613, "type": "Word" }
             }
         },
@@ -2681,7 +2681,7 @@
                 "words_1491BA": { "start": 1348026, "end": 1348040, "type": "Word" },
                 "BossAbellRuinsSpawnStep5": { "start": 1348040, "end": 1348878, "type": "Code" },
                 "words_14950E": { "start": 1348878, "end": 1348890, "type": "Word" },
-                "code_14951A": { "start": 1348890, "end": 1348951, "type": "Code" },
+                "BossAbellRuinsEnemyInBox": { "start": 1348890, "end": 1348951, "type": "Code" },
                 "tile_frames_table_149557": { "start": 1348951, "end": 1348957, "type": "&tile_frames$D4" },
                 "box_14955D": { "start": 1348957, "end": 1348965, "type": "box" },
                 "box_149565": { "start": 1348965, "end": 1348973, "type": "box" },

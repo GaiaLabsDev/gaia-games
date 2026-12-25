@@ -72,6 +72,7 @@
     "576171": "MapRandomCells3",
     "576186": "MapRandomCells4",
     "576251": "MapRandomCellAt",
+    "576605": "MapRandomCellChange",
     "576676": "MapRowDrawStep",
     "576812": "MapDrawBlock",
     "576908": "DoorCellDraw",

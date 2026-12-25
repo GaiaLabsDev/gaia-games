@@ -23,6 +23,7 @@
     "MapEdgeRightDraw": "Starts drawing the column that came into view on the right (scroll_new_edges bit 1).",
     "MapEdgeTopDraw": "Starts drawing the row that came into view at the top (scroll_new_edges bit 2).",
     "MapRandomCellAt": "For offset Y of the table at arg_ptr1, looks at the cell near ($74, $76); a cell with property $41 or $11 may get a random change.",
+    "MapRandomCellChange": "Not called; it starts with PLY, as the end of MapRandomCellAt. A cell with property $41 changes one time in four to its pair in words_055D71.",
     "MapRandomCells1": "Runs MapRandomCellAt for the 10 offsets of words_08CBB9.",
     "MapRandomCells2": "Runs MapRandomCellAt for the 10 offsets of words_08CBE1.",
     "MapRandomCells3": "Runs MapRandomCellAt for the 10 offsets of words_08CC09.",
