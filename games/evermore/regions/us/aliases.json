@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "binary_0088A3": "sine_table",
     "binary_0152BE": "goat_taunt_lines",
     "binary_019903": "music_table",
     "binary_043874": "weapon_table",
@@ -134,9 +135,11 @@
     "code_0CEC8E": "ScriptEvalExprToY",
     "code_0F8398": "BoyStatsUpdate",
     "code_0F857D": "DogStatsUpdate",
+    "code_0FC0D3": "ActorDamageAdd",
     "code_1080CE": "ObjectScriptStartRun",
     "code_1080D2": "ObjectScriptRun",
     "code_10817B": "ObjectScriptStart",
+    "code_10D34C": "PaletteBlend",
     "loc_0CD0A6": "ScriptRunNextOp"
   }
 }

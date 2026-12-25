@@ -5,6 +5,7 @@
     "PadPressedClear": "Clears the bits in A from boyPadPressed, so that a press is used once.",
     "RandomNext": "Steps the random number generator: four words at $0133-$0139, each the sum of two others with the carry of a ROL. Returns the new $0133 in A.",
     "ScreenBlank": "Waits a frame, sets the NMI callback (code_00857F), turns on forced blank ($0106 = $8F) and waits another frame; clears $72.",
+    "sine_table": "Sine of 256 angles as signed words, 256 = 1.0 (0 at angle 0, 256 at 64, -255 at 192). Readers index it by angle × 2 AND $1FF, and add $80 bytes (64 angles) for the cosine.",
     "SpriteTileUnpack": "Copies sprite tile $DD into the tile buffer at $7E:72D1 + the slot in $D1 (which moves on by 128), through sprite_tile_directory: a stored tile word by word, a packed one by its mask bytes (format in the note of sprite_tile_directory).",
     "VramUpload": "Copies X bytes from the long address at $26 to VRAM at the word address in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $013F (8 bytes each, index $013D) for the NMI."
 }

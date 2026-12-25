@@ -8,6 +8,7 @@
     "34264": "ScreenBlank",
     "34298": "CgramUpload",
     "34384": "VramUpload",
+    "34979": "sine_table",
     "38654": "SpriteTileUnpack",
     "45599": "NumberToText"
 }

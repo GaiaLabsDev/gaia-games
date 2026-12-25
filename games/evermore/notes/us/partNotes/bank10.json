@@ -1,5 +1,6 @@
 {
     "ObjectScriptRun": "Runs one step of the byte script of an object (record at Y): the script position is the long pointer at +$00. Each byte × 2 picks a handler from the word table at $90:8000; a byte with bit 7 set is the last command of the step. +$05 counts the frames until the next step; when it runs out it is set to 1 and the new position is saved. Which objects use it (sprites, animations) is not settled.",
     "ObjectScriptStart": "Sets the script of the object record at Y to the long pointer at $C4:0000 + X (+$00-$02, copy at +$03), clears +$0E and sets the frame counter +$05 to 1.",
-    "ObjectScriptStartRun": "ObjectScriptStart, then falls into ObjectScriptRun."
+    "ObjectScriptStartRun": "ObjectScriptStart, then falls into ObjectScriptRun.",
+    "PaletteBlend": "Writes $14 colours to [$2E], each a mix of the colours at [$26] and [$2A] by the weight in $12: 0 copies [$26], $100 or more copies [$2A], between them each of the three 5-bit channels is mixed with the hardware multiplier. Used for fades."
 }

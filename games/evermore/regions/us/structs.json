@@ -89,5 +89,10 @@
     "Weapon": {"types":["Word","&Text$C4","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word"]},
     "Armor": {"types":["Word","Word","&Text$C4","Word","Word"]},
     "WeaponRef": {"types":["&Weapon$C4"]},
-    "ArmorRef": {"types":["&Armor$C4"]}
+    "ArmorRef": {"types":["&Armor$C4"]},
+    "SineValue": {
+        "types": [
+            "Word"
+        ]
+    }
 }
