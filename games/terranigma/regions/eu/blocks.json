@@ -2669,7 +2669,7 @@
                 "code_0D9328": { "start": 889640, "end": 889757, "type": "Code" },
                 "binary_0D939D": { "start": 889757, "end": 889767, "type": "Code" },
                 "code_0D93A7": { "start": 889767, "end": 889863, "type": "Code" },
-                "binary_0D9407": { "start": 889863, "end": 889869, "type": "Binary" },
+                "binary_0D9407": { "start": 889863, "end": 889869, "type": "Address" },
                 "code_0D940D": { "start": 889869, "end": 890280, "type": "Code" },
                 "binary_0D95A8": { "start": 890280, "end": 890331, "type": "Binary" },
                 "binary_0D95DB": { "start": 890331, "end": 890367, "type": "Code" },
@@ -5906,7 +5906,8 @@
         },
         "chunk_1D8000": {
             "parts": {
-                "binary_1D8000": { "start": 1933312, "end": 1935072, "type": "Word" },
+                "binary_1D8000": { "start": 1933312, "end": 1933438, "type": "Word" },
+                "binary_1D807E": { "start": 1933438, "end": 1935072, "type": "Binary" },
                 "binary_1DA6E0": { "start": 1943264, "end": 1965024, "type": "Binary" },
                 "binary_1DFFFA": { "start": 1966074, "end": 1966080, "type": "Binary" }
             }
