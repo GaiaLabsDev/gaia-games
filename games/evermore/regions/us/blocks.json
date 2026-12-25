@@ -1496,8 +1496,8 @@
         },
         "chunk_2E0000": {
             "parts": {
-                "map_tile_table": { "start": 3014656, "end": 3020896, "type": "Binary" },
-                "binary_2E1860": { "start": 3020896, "end": 3034720, "type": "Binary" },
+                "map_tile_table": { "start": 3014656, "end": 3020896, "type": "MapTileRefHigh" },
+                "binary_2E1860": { "start": 3020896, "end": 3034720, "type": "MapTileRefLow" },
                 "binary_2E4E60": { "start": 3034720, "end": 3047424, "type": "Binary" }
             }
         },

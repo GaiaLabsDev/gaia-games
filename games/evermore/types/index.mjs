@@ -156,6 +156,8 @@ function mirrorPointer(base) {
             const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
             const location = (value >> 16 & 0x3F) << 16 | value & 0xFFFF;
             if (location >= 0xFFB0 && location < 0x10000) return value;
+            // A pointer of the other form (an $80 bank in the $C0 table) stays a number, so that it is written back as it was
+            if ((value >> 16 & 0xC0) !== base) return value;
             return { target: location };
         },
         write(target, position) {
@@ -165,6 +167,7 @@ function mirrorPointer(base) {
             }
             return [location & 0xFF, location >> 8 & 0xFF, (location >> 16 | base) & 0xFF];
         },
+        encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
     };
 }
 
