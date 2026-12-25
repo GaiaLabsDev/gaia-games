@@ -1,5 +1,23 @@
 {
     "script_opcode_table": "Handler addresses for script opcodes $00-$C2, bank $8C. Opcodes without a handler point at ScriptOpUnused or one of the STP bytes before it, which stop the CPU.",
+    "ScriptEvalExpr": "Evaluates the expression that follows in the script (constants, flag tests, reads of gameFlags and scriptTempVars, script arguments) and returns its value in A.",
+    "ScriptOpBranch": "Opcode $04: jumps by the signed 16-bit offset that follows.",
+    "ScriptOpBranchBack": "Opcode $05: jumps back by the 8-bit offset that follows.",
+    "ScriptOpBranchIf": "Opcode $08: evaluates an expression; when it is not 0, jumps by the 16-bit offset that follows, else skips the offset.",
+    "ScriptOpBranchIfMoneyAtLeast": "Opcode $0A: an expression picks the currency; jumps when its amount in moneyAmounts is at least the 24-bit amount that follows.",
+    "ScriptOpBranchIfMoneyBelow": "Opcode $0B: like ScriptOpBranchIfMoneyAtLeast, but jumps when the amount is lower.",
+    "ScriptOpBranchIfNot": "Opcode $09: like ScriptOpBranchIf, but jumps when the expression is 0.",
+    "ScriptOpCallLong": "Opcode $07: starts the script at the 24-bit address that follows, as a child of this one.",
+    "ScriptOpChangeMap": "Opcode $22: X and Y in 8-pixel units (one byte each) and the map id (a word) follow; writes mapId and calls the map loader.",
+    "ScriptOpEnd": "Opcode $00: ends the script.",
+    "ScriptOpGiveMoney": "Opcode $7C: an expression picks the currency; adds the 24-bit amount that follows to it in moneyAmounts.",
+    "ScriptOpSetFlag": "Opcode $0C: the word that follows is a bit number in gameFlags; an expression decides whether the bit is set or cleared.",
+    "ScriptOpSetTempFlag": "Opcode $0D: like ScriptOpSetFlag, for the bits at scriptTempVars.",
+    "ScriptOpSleepByte": "Opcode $A7: waits the number of frames in the byte that follows.",
+    "ScriptOpSleepExpr": "Opcodes $39 and $3B: waits the number of frames an expression gives.",
+    "ScriptOpSleepWord": "Opcode $A8: waits the number of frames in the word that follows.",
+    "ScriptOpTakeMoney": "Opcode $7D: like ScriptOpGiveMoney, but subtracts.",
     "ScriptOpUnused": "STP: an opcode without a handler stops the CPU.",
+    "ScriptOpYield": "Opcodes $38 and $3A: stop the loop for this frame; the script goes on from the next opcode later.",
     "ScriptRun": "Runs a script from the record at Y: takes the 3-byte script address from Y+0..2 into scriptPtr and sets Y+3 to 2. Each step reads one opcode byte at scriptPtr, advances the pointer and calls the handler from script_opcode_table. A handler returns with carry set to go on with the next opcode, carry clear to stop. On stop the pointer is written back to the record at $7E, unless its bank and high byte are 0. Seen in the emulator running scripts in bank $92."
 }

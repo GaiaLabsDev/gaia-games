@@ -13,9 +13,12 @@
     "2292": "mapHeightPx",
     "2294": "mapScrollMaxX",
     "2296": "mapScrollMaxY",
+    "2758": "moneyAmounts",
     "2779": "mapId",
     "3782": "boyPadHeld",
     "3910": "mapRowStride",
     "3974": "mapOriginX",
-    "3976": "mapOriginY"
+    "3976": "mapOriginY",
+    "8792": "gameFlags",
+    "10292": "scriptTempVars"
 }

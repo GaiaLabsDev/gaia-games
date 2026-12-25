@@ -1,11 +1,29 @@
 {
   "unreleased": {
+    "binary_0CD491": "ScriptOpBranchIfMoneyAtLeast",
+    "binary_0CD4D0": "ScriptOpBranchIfMoneyBelow",
     "binary_0CE8BD": "script_opcode_table",
     "code_008021": "Reset",
     "code_00823A": "NmiHandler",
     "code_0084EA": "IrqHandler",
     "code_0CD096": "ScriptRun",
+    "code_0CD20D": "ScriptOpYield",
+    "code_0CD20F": "ScriptOpSleepWord",
+    "code_0CD217": "ScriptOpSleepByte",
+    "code_0CD220": "ScriptOpSleepExpr",
+    "code_0CD2E1": "ScriptOpEnd",
+    "code_0CD400": "ScriptOpCallLong",
+    "code_0CD428": "ScriptOpBranchBack",
+    "code_0CD434": "ScriptOpBranch",
+    "code_0CD465": "ScriptOpBranchIf",
+    "code_0CD474": "ScriptOpBranchIfNot",
+    "code_0CD501": "ScriptOpTakeMoney",
+    "code_0CD557": "ScriptOpGiveMoney",
+    "code_0CD82E": "ScriptOpSetTempFlag",
+    "code_0CD83E": "ScriptOpSetFlag",
+    "code_0CDB71": "ScriptOpChangeMap",
     "code_0CE8BC": "ScriptOpUnused",
+    "code_0CEA43": "ScriptEvalExpr",
     "loc_0CD0A6": "ScriptRunNextOp"
   }
 }

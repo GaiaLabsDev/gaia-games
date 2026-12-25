@@ -1,6 +1,24 @@
 {
     "839830": "ScriptRun",
     "839846": "ScriptRunNextOp",
+    "840205": "ScriptOpYield",
+    "840207": "ScriptOpSleepWord",
+    "840215": "ScriptOpSleepByte",
+    "840224": "ScriptOpSleepExpr",
+    "840417": "ScriptOpEnd",
+    "840704": "ScriptOpCallLong",
+    "840744": "ScriptOpBranchBack",
+    "840756": "ScriptOpBranch",
+    "840805": "ScriptOpBranchIf",
+    "840820": "ScriptOpBranchIfNot",
+    "840849": "ScriptOpBranchIfMoneyAtLeast",
+    "840912": "ScriptOpBranchIfMoneyBelow",
+    "840961": "ScriptOpTakeMoney",
+    "841047": "ScriptOpGiveMoney",
+    "841774": "ScriptOpSetTempFlag",
+    "841790": "ScriptOpSetFlag",
+    "842609": "ScriptOpChangeMap",
     "846012": "ScriptOpUnused",
-    "846013": "script_opcode_table"
+    "846013": "script_opcode_table",
+    "846403": "ScriptEvalExpr"
 }
