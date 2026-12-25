@@ -150,7 +150,7 @@
             "parts": {
                 "ScrollEffectsNothing": { "start": 131072, "end": 131990, "type": "Code" },
                 "hdma_wave_table_020396": { "start": 131990, "end": 132002, "type": "@Code" },
-                "HdmaWaveOrder3": { "start": 132002, "end": 132299, "type": "Code" },
+                "HdmaWaveInPart1": { "start": 132002, "end": 132299, "type": "Code" },
                 "words_0204CB": { "start": 132299, "end": 132363, "type": "Word" }
             }
         },
