@@ -17,5 +17,28 @@
     "asset_list": { "delimiter": 8481, "types": [ "Byte", "Byte", "asset<>" ] },
     "unk8": {"delimiter":255,"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","@Code","Byte","Byte","Byte","Word","Word","Word","Word","Word"]},
     "unk9": {"types":["Word","Word","Word"]},
-    "unk10": {"delimiter":255,"types":["Byte","Word","Byte"]}
+    "unk10": {"delimiter":255,"types":["Byte","Word","Byte"]},
+    "unk13": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "unk14": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    }
 }

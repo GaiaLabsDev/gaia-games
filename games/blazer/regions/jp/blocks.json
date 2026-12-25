@@ -385,7 +385,13 @@
                 "word_0166B0": { "start": 91824, "end": 91952, "type": "Word" },
                 "binary_016730": { "start": 91952, "end": 91986, "type": "Binary" },
                 "word_016752": { "start": 91986, "end": 92002, "type": "Word" },
-                "binary_016762": { "start": 92002, "end": 98304, "type": "Binary" }
+                "binary_016762": { "start": 92002, "end": 93715, "type": "Binary" },
+                "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
+                "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
+                "table_0177FF": { "start": 96255, "end": 96904, "type": "unk13" },
+                "table_017A88": { "start": 96904, "end": 97200, "type": "unk14" },
+                "table_017BB0": { "start": 97200, "end": 97460, "type": "Word" },
+                "binary_017CB4": { "start": 97460, "end": 98304, "type": "Binary" }
             }
         },
         "chunk_018000": {
