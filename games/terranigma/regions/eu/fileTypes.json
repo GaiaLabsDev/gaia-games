@@ -12,5 +12,7 @@
     "PackedBlocks": {"extension":"lzk","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
     "PackedActor": {"extension":"lza","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
     "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
+    "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedMode7Map": {"extension":"lz7m","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedMode7Tiles": {"extension":"lz7t","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
 }
