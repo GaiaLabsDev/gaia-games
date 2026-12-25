@@ -69,8 +69,7 @@ async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : un
         const only = moveTest.includes('=') ? moveTest.slice(moveTest.indexOf('=') + 1).split(',').filter(Boolean) : undefined;
         const fill = fillArg === undefined ? 0 : parseInt(fillArg, 16);
         if (!(fill >= 0 && fill <= 0xFF)) throw new Error(`--fill=${fillArg}: one byte in hex, such as FF`);
-        db.config.moveTest = { only, fill };
-        return moveTestBuild(game, db);
+        return moveTestBuild(game, { only, fill });
     }
     const out = join(game.rebuiltDir, `${game.manifest.id}-${game.region}.sfc`);
     const folders = [game.extractedDir];
@@ -100,20 +99,18 @@ async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : un
 }
 
 /**
- * The move test (brainlord-R2): the normal build's folders, with every movable block (or those named) placed away from
- * its original place and the old ranges filled. Writes rebuilt/move-test.sfc and move-test.json (each block: its old
- * ranges as file offsets and SNES addresses, and where it went), and leaves the normal build's files alone. Watch the
- * old ranges for reads in an emulator: a read there is a fixed address the map does not know of.
+ * The move test (brainlord-R2, iog-R3): the build of the byte-exact test (no patches; every file keeps its size and
+ * place), with every movable block (or those named) placed away from its original place and the old ranges filled.
+ * Writes rebuilt/move-test.sfc and move-test.json (each block: its old ranges as file offsets and SNES addresses, and
+ * where it went), and leaves the normal build's files alone. Watch the old ranges for reads in an emulator: a read
+ * there is a fixed address the map does not know of.
  */
-async function moveTestBuild(game, db) {
+async function moveTestBuild(game, moveTest) {
     const out = join(game.rebuiltDir, 'move-test.sfc');
-    const folders = [game.extractedDir];
-    if (game.patchesDir) {
-        folders.push(game.patchesDir);
-        const unpacked = join(game.localDir, 'unpacked', game.region);
-        if (core.unpackPatchAssets(game.patchesDir, game.extractedDir, unpacked)) folders.push(unpacked);
-    }
-    const result = await core.DbRootUtils.rebuildAllContent(db, folders, out);
+    const result = await core.buildMoveTest(game.module, {
+        romPath: romOf(game), extractedPath: game.extractedDir, outPath: out, mapping: game.byteExact, moveTest,
+    });
+    const db = result.root;
     const hex = n => n.toString(16).toUpperCase().padStart(6, '0');
     const snes = at => { const a = core.Address.fromLocation(at, db.config.memoryMode, db.config.cpuMode, db.config.bankMirror); return `${hex(a.bank).slice(4)}:${hex(a.offset).slice(2)}`; };
     const blocks = result.moved.map(m => ({
