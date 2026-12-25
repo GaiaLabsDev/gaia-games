@@ -95,6 +95,7 @@
     "578348": "CellTimersStart1",
     "578399": "SpellIceCellChange",
     "578571": "CellTimersStart1Object",
+    "578874": "TileSwapAtY",
     "578879": "TileSwapAt",
     "579009": "CellTimersStart2",
     "579060": "SpellPhaserCellChange",

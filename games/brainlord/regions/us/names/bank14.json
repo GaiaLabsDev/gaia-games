@@ -202,6 +202,8 @@
     "1338688": "person_step_offsets",
     "1338704": "PersonTalkTextStart",
     "1338749": "PersonTalkTurnBack",
+    "1338813": "PersonsAnimByDirectionSecondSet",
+    "1338826": "PersonsTurnAnimUpdate",
     "1338844": "PersonsAnimByDirection",
     "1338931": "PersonsAnimUpload",
     "1338966": "PersonTalkStart",
