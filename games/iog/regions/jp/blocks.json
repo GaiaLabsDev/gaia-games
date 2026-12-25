@@ -41,7 +41,7 @@
         },
         "scene_chest_table": {
             "parts": {
-                "scene_chest_table": { "start": 109968, "end": 110702, "type": "&Binary" }
+                "scene_chest_table": { "start": 109968, "end": 110702, "type": "&chest-entry" }
             }
         },
         "move_chain_table": {

@@ -710,6 +710,7 @@
     "code_00E841": "FollowChaseApplyNNE",
     "code_00E86E": "FollowChaseApplyENE",
     "code_00E880": "FollowChaseHeadESE",
+    "code_00E894": "FollowChaseApplyESE",
     "code_00E89C": "FollowChaseHeadSSE",
     "code_00E8B0": "FollowChaseApplySSE",
     "code_00E8C5": "FollowChaseHeadSSW",
