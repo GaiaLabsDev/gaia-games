@@ -481,6 +481,7 @@
     "231593": "tetsujin_shot_boxes",
     "231625": "tetsujin_shot_speeds",
     "231736": "mimic_chest_closed_anim",
+    "231741": "mimic_chest_opening_anim",
     "231750": "mimic_chest_open_anim",
     "231755": "mimic_chest_land_anim",
     "231764": "mimic_chest_hop_anim",

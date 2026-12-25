@@ -316,6 +316,7 @@
     "player_draw_order_shield": "Draw order by direction with the shield held or knocked back: draw_player_second for up.",
     "player_draw_order_strike": "Draw order by direction for releasing magic, the axe and the start of a sword swing: draw_player_second for up and right.",
     "player_draw_order_swing": "Draw order by direction for the Morning Star and the end of a sword swing: draw_player_second for right and down.",
+    "player_fall_anim": "The player falling, with jump_shadow_anim as the second animation: into a pit (PlayerFall) and on arrival from above in the next room (PlayerStart, then PlayerDropWait).",
     "player_fall_wait_anims": "Player animation by direction in PlayerFallWaitStep.",
     "player_fall_wait_shield_anims": "Shield animation by direction in PlayerFallWaitStep.",
     "player_push_anims": "Player animation by direction while leaning against an object (PlayerPushLean).",

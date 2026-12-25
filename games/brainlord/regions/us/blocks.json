@@ -546,7 +546,7 @@
             "parts": {
                 "frame_def_005AB5": { "start": 23221, "end": 23430, "type": "frame_def" },
                 "anim_def_005B86": { "start": 23430, "end": 23475, "type": "anim_def" },
-                "anim_def_005BB3": { "start": 23475, "end": 23500, "type": "anim_def" },
+                "player_fall_anim": { "start": 23475, "end": 23500, "type": "anim_def" },
                 "player_die_anim": { "start": 23500, "end": 23505, "type": "anim_def" },
                 "anim_def_005BD1": { "start": 23505, "end": 23510, "type": "anim_def" },
                 "PlayerStart": { "start": 23510, "end": 27622, "type": "Code" }
@@ -2616,7 +2616,7 @@
             "parts": {
                 "frame_def_0388D9": { "start": 231641, "end": 231736, "type": "frame_def" },
                 "mimic_chest_closed_anim": { "start": 231736, "end": 231741, "type": "anim_def" },
-                "anim_def_03893D": { "start": 231741, "end": 231750, "type": "anim_def" },
+                "mimic_chest_opening_anim": { "start": 231741, "end": 231750, "type": "anim_def" },
                 "mimic_chest_open_anim": { "start": 231750, "end": 231755, "type": "anim_def" },
                 "mimic_chest_land_anim": { "start": 231755, "end": 231764, "type": "anim_def" },
                 "mimic_chest_hop_anim": { "start": 231764, "end": 231769, "type": "anim_def" },
