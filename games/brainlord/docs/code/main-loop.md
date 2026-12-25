@@ -72,6 +72,6 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
   | `$D0:1010`, `$D0:19EC`, `$D1:0000` | an animation list, an animation, graphics | `$D0:14C2`–`$D0:14F0` |
   | `$D4:8AF4` | a tile list | `$D4:8F68` |
   | `PlayerStart` | compared with an object's handler | `$D4:55FF` |
-- Five DMA uploads load the low and high byte of their source as plain numbers (`$C8:C770`, `$C1:C820`, `$C2:D989`, `$C2:DE93`, `$C2:DECA`). Only their bank follows the label. Two of the sources are in blocks (`binary_01C83A` in `sprite_animation`, `text_fill_tiles` in `text_engine`), so these two blocks stay.
+- Five DMA uploads load the low and high byte of their source as plain numbers (`$C8:C770`, `$C1:C820`, `$C2:D989`, `$C2:DE93`, `$C2:DECA`). Only their bank follows the label. Two of the sources are in blocks (`sprite_buffer_init` in `sprite_animation`, `text_fill_tiles` in `text_engine`), so these two blocks stay.
 - An address below `$8000` in a 2-byte pointer or a short `JSR`/`JMP` comes out of gaia-core as a plain number, because it could be RAM. The parts name their bank (`&anim_def$C3`) and the 18 short calls have an entry in `labels.json`, so both are references now.
 - `sound_upload` must run in a bank that shows the hardware registers (`$00`–`$3F`, `$80`–`$BF`). The interrupt code must stay where the vectors reach it, in bank `$00`.

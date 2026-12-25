@@ -134,7 +134,7 @@
                 "PaletteSet": { "start": 117596, "end": 118263, "type": "Code" },
                 "words_01CDF7": { "start": 118263, "end": 118295, "type": "Word" },
                 "AnimStartNoUpload": { "start": 118295, "end": 118503, "type": "Code" },
-                "binary_01CEE7": { "start": 118503, "end": 118504, "type": "Binary" },
+                "sprite_buffer_init": { "start": 118503, "end": 118504, "type": "Binary" },
                 "SpriteLayer2ListInit": { "start": 118504, "end": 122358, "type": "Code" }
             }
         },
@@ -559,7 +559,7 @@
                 "PlayerMagicRelease": { "start": 27327, "end": 27615, "type": "Code" },
                 "spell_table_006BDF": { "start": 27615, "end": 27678, "type": "@Code" },
                 "PlayerMagicSpeedFromPad": { "start": 27678, "end": 27725, "type": "Code" },
-                "words_006C4D": { "start": 27725, "end": 27761, "type": "Word" },
+                "pad_direction_speeds": { "start": 27725, "end": 27761, "type": "Word" },
                 "PlayerCornersKind7Test": { "start": 27761, "end": 28447, "type": "Code" }
             }
         },
@@ -606,14 +606,14 @@
                 "words_0097EE": { "start": 38894, "end": 38930, "type": "Word" },
                 "words_009812": { "start": 38930, "end": 38966, "type": "Word" },
                 "words_009836": { "start": 38966, "end": 39002, "type": "Word" },
-                "words_00985A": { "start": 39002, "end": 39018, "type": "Word" },
-                "direction_rows_00986A": { "start": 39018, "end": 39099, "type": "direction_row" },
+                "cell_push_speeds": { "start": 39002, "end": 39018, "type": "Word" },
+                "direction_turn_rows": { "start": 39018, "end": 39099, "type": "direction_row" },
                 "cell_ahead_offsets": { "start": 39099, "end": 39115, "type": "Word" },
-                "pointer_table_0098CB": { "start": 39115, "end": 39139, "type": "@anim_def" },
-                "pointer_table_0098E3": { "start": 39139, "end": 39163, "type": "@anim_def" },
+                "walk_locked_anims": { "start": 39115, "end": 39139, "type": "@anim_def" },
+                "walk_anims": { "start": 39139, "end": 39163, "type": "@anim_def" },
                 "jump_anims": { "start": 39163, "end": 39175, "type": "@anim_def" },
                 "jump_fall_anims": { "start": 39175, "end": 39187, "type": "@anim_def" },
-                "pointer_table_009913": { "start": 39187, "end": 39199, "type": "@anim_def" },
+                "magic_release_anims": { "start": 39187, "end": 39199, "type": "@anim_def" },
                 "bare_hands_boomerang_anims": { "start": 39199, "end": 39211, "type": "@anim_def" },
                 "axe_anims": { "start": 39211, "end": 39223, "type": "@anim_def" },
                 "axe_end_anims": { "start": 39223, "end": 39235, "type": "@anim_def" },
@@ -631,9 +631,9 @@
                 "morning_star_swing_back_anims": { "start": 39367, "end": 39379, "type": "@anim_def" },
                 "pointer_table_0099D3": { "start": 39379, "end": 39403, "type": "@anim_def" },
                 "pointer_table_0099EB": { "start": 39403, "end": 39427, "type": "@anim_def" },
-                "pointer_table_009A03": { "start": 39427, "end": 39439, "type": "@anim_def" },
+                "shield_anims8": { "start": 39427, "end": 39439, "type": "@anim_def" },
                 "jump_fall_shield_anims": { "start": 39439, "end": 39451, "type": "@anim_def" },
-                "pointer_table_009A1B": { "start": 39451, "end": 39463, "type": "@anim_def" },
+                "magic_release_shield_anims": { "start": 39451, "end": 39463, "type": "@anim_def" },
                 "bare_hands_boomerang_shield_anims": { "start": 39463, "end": 39475, "type": "@anim_def" },
                 "axe_shield_anims": { "start": 39475, "end": 39487, "type": "@anim_def" },
                 "bow_shield_anims": { "start": 39487, "end": 39499, "type": "@anim_def" },
@@ -655,7 +655,7 @@
             "index": 3840,
             "parts": {
                 "pointer_table_009ACF": { "start": 39631, "end": 39643, "type": "data_pointer" },
-                "box_table_009ADB": { "start": 39643, "end": 39745, "type": "data_pointer" },
+                "weapon_boxes": { "start": 39643, "end": 39745, "type": "data_pointer" },
                 "attack_boxes": { "start": 39745, "end": 39785, "type": "&box$C0" },
                 "pointer_table_009B69": { "start": 39785, "end": 39887, "type": "data_pointer" },
                 "box_table_009BCF": { "start": 39887, "end": 39971, "type": "@box" },
@@ -971,8 +971,8 @@
             "index": 3840,
             "parts": {
                 "ObjectInWayAhead": { "start": 136700, "end": 136911, "type": "Code" },
-                "words_0216CF": { "start": 136911, "end": 136927, "type": "Word" },
-                "words_0216DF": { "start": 136927, "end": 136943, "type": "Word" },
+                "ahead_point_offsets8": { "start": 136911, "end": 136927, "type": "Word" },
+                "ahead_point_offsets4": { "start": 136927, "end": 136943, "type": "Word" },
                 "ObjectIsNear": { "start": 136943, "end": 137169, "type": "Code" },
                 "words_0217D1": { "start": 137169, "end": 137185, "type": "Word" },
                 "BehindTouchesObject": { "start": 137185, "end": 137301, "type": "Code" },
@@ -1324,7 +1324,7 @@
                 "tiles_055D90": { "start": 351632, "end": 351670, "type": "Word" },
                 "tile_blocks_055DB6": { "start": 351670, "end": 351690, "type": "tile_block" },
                 "words_055DCA": { "start": 351690, "end": 351754, "type": "Word" },
-                "tile_swap_words_055E0A": { "start": 351754, "end": 351766, "type": "Word" },
+                "tile_swap_spawn_words": { "start": 351754, "end": 351766, "type": "Word" },
                 "tile_swaps": { "start": 351766, "end": 351887, "type": "tile_swap" },
                 "tile_swap_list_055E8F": { "start": 351887, "end": 352127, "type": "tile_swap_list" },
                 "event_list_055F7F": { "start": 352127, "end": 352274, "type": "event_list" },
@@ -1752,9 +1752,9 @@
             "index": 3840,
             "parts": {
                 "Event2B": { "start": 168813, "end": 169092, "type": "Code" },
-                "words_029484": { "start": 169092, "end": 169156, "type": "Word" },
+                "rotate_rows_four_deep": { "start": 169092, "end": 169156, "type": "Word" },
                 "Event34": { "start": 169156, "end": 169400, "type": "Code" },
-                "words_0295B8": { "start": 169400, "end": 169432, "type": "Word" }
+                "rotate_rows_two_deep": { "start": 169400, "end": 169432, "type": "Word" }
             }
         },
         "events_24_to_3e": {

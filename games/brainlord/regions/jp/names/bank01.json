@@ -295,6 +295,7 @@
     "118385": "Anim3Start",
     "118415": "Anim3StartUnused",
     "118445": "SpriteBufferClear",
+    "118503": "sprite_buffer_init",
     "118504": "SpriteLayer2ListInit",
     "118545": "SpriteLayerListInit",
     "118588": "SpriteLayerAdd",

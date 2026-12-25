@@ -184,7 +184,7 @@
     "SpawnType5BFallingObject": "Object type $5B.",
     "SpawnType5CFallingObject": "Object type $5C.",
     "SpawnType5DFallingObject": "Object type $5D.",
-    "SpriteBufferClear": "Fills the sprite buffer at $7E:2000-$7E:21FF from binary_01C83A by DMA.",
+    "SpriteBufferClear": "Fills the sprite buffer at $7E:2000-$7E:21FF from sprite_buffer_init by DMA.",
     "SpriteLayer2Add": "Puts the sprite pieces of the object into the second draw order list (D00) by its screen Y.",
     "SpriteLayer2ListInit": "Sets the second sprite buffer pointer (E2400) and the two list ends at D00 and D08.",
     "SpriteLayerAdd": "Puts the sprite pieces of the object into the draw order by its screen Y (+$12).",
