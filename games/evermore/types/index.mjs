@@ -199,10 +199,10 @@ function namePointer() {
  *
  * @returns {import("@gaialabs/core").DbMemberType}
  */
-function longPointer() {
+function longPointer(target = 'Binary') {
     return {
         size: 3,
-        target: 'Binary',
+        target,
         read(rom, position) {
             const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
             if (value < 0xC00000) return value;
@@ -213,6 +213,26 @@ function longPointer() {
             return [location & 0xFF, location >> 8 & 0xFF, (location >> 16 | 0xC0) & 0xFF];
         },
         encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
+    };
+}
+
+/**
+ * ObjectJump: the operand of an object script jump, a 16-bit address in the bank of the script.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function objectJump() {
+    return {
+        size: 2,
+        target: 'ObjectScript',
+        read(rom, position) {
+            return { target: (position & 0xFF0000) | rom[position] | rom[position + 1] << 8 };
+        },
+        write(target, position) {
+            const location = target.location;
+            if ((location ^ position) & 0xFF0000) throw new Error(`No object script jump at ${position.toString(16)} can reach ${location.toString(16)}`);
+            return [location & 0xFF, location >> 8 & 0xFF];
+        },
     };
 }
 
@@ -278,6 +298,8 @@ export default () => ({
     NamePointer: namePointer(),
     Number24: number24,
     LongPointer: longPointer(),
+    ObjectScriptPointer: longPointer('ObjectScript'),
+    ObjectJump: objectJump(),
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'Binary'),
 });

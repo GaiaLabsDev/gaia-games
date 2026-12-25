@@ -2355,5 +2355,1318 @@
         "parent": "Script",
         "discriminator": 190,
         "types": []
+    },
+    "ObjectScript": {
+        "discriminator": 0,
+        "types": [
+            "Byte"
+        ]
+    },
+    "ObjFrameGroup": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "ObjectScriptRef": {
+        "types": [
+            "ObjectScriptPointer",
+            "Byte"
+        ]
+    },
+    "Obj00": {
+        "parent": "ObjectScript",
+        "discriminator": 0,
+        "types": []
+    },
+    "Obj00Last": {
+        "parent": "ObjectScript",
+        "discriminator": 128,
+        "types": []
+    },
+    "Obj01": {
+        "parent": "ObjectScript",
+        "discriminator": 1,
+        "types": []
+    },
+    "Obj01Last": {
+        "parent": "ObjectScript",
+        "discriminator": 129,
+        "types": []
+    },
+    "Obj02": {
+        "parent": "ObjectScript",
+        "discriminator": 2,
+        "types": []
+    },
+    "Obj02Last": {
+        "parent": "ObjectScript",
+        "discriminator": 130,
+        "types": []
+    },
+    "Obj03": {
+        "parent": "ObjectScript",
+        "discriminator": 3,
+        "types": []
+    },
+    "Obj03Last": {
+        "parent": "ObjectScript",
+        "discriminator": 131,
+        "types": []
+    },
+    "Obj04": {
+        "parent": "ObjectScript",
+        "discriminator": 4,
+        "types": []
+    },
+    "Obj04Last": {
+        "parent": "ObjectScript",
+        "discriminator": 132,
+        "types": []
+    },
+    "Obj05": {
+        "parent": "ObjectScript",
+        "discriminator": 5,
+        "types": []
+    },
+    "Obj05Last": {
+        "parent": "ObjectScript",
+        "discriminator": 133,
+        "types": []
+    },
+    "Obj06": {
+        "parent": "ObjectScript",
+        "discriminator": 6,
+        "types": []
+    },
+    "Obj06Last": {
+        "parent": "ObjectScript",
+        "discriminator": 134,
+        "types": []
+    },
+    "Obj07": {
+        "parent": "ObjectScript",
+        "discriminator": 7,
+        "types": []
+    },
+    "Obj07Last": {
+        "parent": "ObjectScript",
+        "discriminator": 135,
+        "types": []
+    },
+    "Obj08": {
+        "parent": "ObjectScript",
+        "discriminator": 8,
+        "types": []
+    },
+    "Obj08Last": {
+        "parent": "ObjectScript",
+        "discriminator": 136,
+        "types": []
+    },
+    "Obj09": {
+        "parent": "ObjectScript",
+        "discriminator": 9,
+        "types": []
+    },
+    "Obj09Last": {
+        "parent": "ObjectScript",
+        "discriminator": 137,
+        "types": []
+    },
+    "Obj0A": {
+        "parent": "ObjectScript",
+        "discriminator": 10,
+        "types": []
+    },
+    "Obj0ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 138,
+        "types": []
+    },
+    "Obj0B": {
+        "parent": "ObjectScript",
+        "discriminator": 11,
+        "types": []
+    },
+    "Obj0BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 139,
+        "types": []
+    },
+    "Obj0C": {
+        "parent": "ObjectScript",
+        "discriminator": 12,
+        "types": []
+    },
+    "Obj0CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 140,
+        "types": []
+    },
+    "Obj0D": {
+        "parent": "ObjectScript",
+        "discriminator": 13,
+        "types": []
+    },
+    "Obj0DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 141,
+        "types": []
+    },
+    "Obj0E": {
+        "parent": "ObjectScript",
+        "discriminator": 14,
+        "types": []
+    },
+    "Obj0ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 142,
+        "types": []
+    },
+    "Obj0F": {
+        "parent": "ObjectScript",
+        "discriminator": 15,
+        "types": []
+    },
+    "Obj0FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 143,
+        "types": []
+    },
+    "Obj10": {
+        "parent": "ObjectScript",
+        "discriminator": 16,
+        "types": []
+    },
+    "Obj10Last": {
+        "parent": "ObjectScript",
+        "discriminator": 144,
+        "types": []
+    },
+    "Obj11": {
+        "parent": "ObjectScript",
+        "discriminator": 17,
+        "types": []
+    },
+    "Obj11Last": {
+        "parent": "ObjectScript",
+        "discriminator": 145,
+        "types": []
+    },
+    "Obj12": {
+        "parent": "ObjectScript",
+        "discriminator": 18,
+        "types": []
+    },
+    "Obj12Last": {
+        "parent": "ObjectScript",
+        "discriminator": 146,
+        "types": []
+    },
+    "Obj13": {
+        "parent": "ObjectScript",
+        "discriminator": 19,
+        "types": []
+    },
+    "Obj13Last": {
+        "parent": "ObjectScript",
+        "discriminator": 147,
+        "types": []
+    },
+    "Obj14": {
+        "parent": "ObjectScript",
+        "discriminator": 20,
+        "types": []
+    },
+    "Obj14Last": {
+        "parent": "ObjectScript",
+        "discriminator": 148,
+        "types": []
+    },
+    "Obj15": {
+        "parent": "ObjectScript",
+        "discriminator": 21,
+        "types": []
+    },
+    "Obj15Last": {
+        "parent": "ObjectScript",
+        "discriminator": 149,
+        "types": []
+    },
+    "Obj16": {
+        "parent": "ObjectScript",
+        "discriminator": 22,
+        "types": []
+    },
+    "Obj16Last": {
+        "parent": "ObjectScript",
+        "discriminator": 150,
+        "types": []
+    },
+    "Obj17": {
+        "parent": "ObjectScript",
+        "discriminator": 23,
+        "types": []
+    },
+    "Obj17Last": {
+        "parent": "ObjectScript",
+        "discriminator": 151,
+        "types": []
+    },
+    "Obj18": {
+        "parent": "ObjectScript",
+        "discriminator": 24,
+        "types": []
+    },
+    "Obj18Last": {
+        "parent": "ObjectScript",
+        "discriminator": 152,
+        "types": []
+    },
+    "Obj19": {
+        "parent": "ObjectScript",
+        "discriminator": 25,
+        "types": []
+    },
+    "Obj19Last": {
+        "parent": "ObjectScript",
+        "discriminator": 153,
+        "types": []
+    },
+    "Obj1A": {
+        "parent": "ObjectScript",
+        "discriminator": 26,
+        "types": []
+    },
+    "Obj1ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 154,
+        "types": []
+    },
+    "Obj1B": {
+        "parent": "ObjectScript",
+        "discriminator": 27,
+        "types": []
+    },
+    "Obj1BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 155,
+        "types": []
+    },
+    "Obj1C": {
+        "parent": "ObjectScript",
+        "discriminator": 28,
+        "types": []
+    },
+    "Obj1CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 156,
+        "types": []
+    },
+    "Obj1D": {
+        "parent": "ObjectScript",
+        "discriminator": 29,
+        "types": []
+    },
+    "Obj1DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 157,
+        "types": []
+    },
+    "Obj1E": {
+        "parent": "ObjectScript",
+        "discriminator": 30,
+        "types": []
+    },
+    "Obj1ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 158,
+        "types": []
+    },
+    "Obj1F": {
+        "parent": "ObjectScript",
+        "discriminator": 31,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj1FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 159,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj20": {
+        "parent": "ObjectScript",
+        "discriminator": 32,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj20Last": {
+        "parent": "ObjectScript",
+        "discriminator": 160,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj21": {
+        "parent": "ObjectScript",
+        "discriminator": 33,
+        "types": []
+    },
+    "Obj21Last": {
+        "parent": "ObjectScript",
+        "discriminator": 161,
+        "types": []
+    },
+    "Obj22": {
+        "parent": "ObjectScript",
+        "discriminator": 34,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj22Last": {
+        "parent": "ObjectScript",
+        "discriminator": 162,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj23": {
+        "parent": "ObjectScript",
+        "discriminator": 35,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj23Last": {
+        "parent": "ObjectScript",
+        "discriminator": 163,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj24": {
+        "parent": "ObjectScript",
+        "discriminator": 36,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj24Last": {
+        "parent": "ObjectScript",
+        "discriminator": 164,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj25": {
+        "parent": "ObjectScript",
+        "discriminator": 37,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj25Last": {
+        "parent": "ObjectScript",
+        "discriminator": 165,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj26": {
+        "parent": "ObjectScript",
+        "discriminator": 38,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj26Last": {
+        "parent": "ObjectScript",
+        "discriminator": 166,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj27": {
+        "parent": "ObjectScript",
+        "discriminator": 39,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj27Last": {
+        "parent": "ObjectScript",
+        "discriminator": 167,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj28": {
+        "parent": "ObjectScript",
+        "discriminator": 40,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj28Last": {
+        "parent": "ObjectScript",
+        "discriminator": 168,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj29": {
+        "parent": "ObjectScript",
+        "discriminator": 41,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj29Last": {
+        "parent": "ObjectScript",
+        "discriminator": 169,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj2A": {
+        "parent": "ObjectScript",
+        "discriminator": 42,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj2ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 170,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj2B": {
+        "parent": "ObjectScript",
+        "discriminator": 43,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj2BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 171,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj2C": {
+        "parent": "ObjectScript",
+        "discriminator": 44,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj2CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 172,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj2D": {
+        "parent": "ObjectScript",
+        "discriminator": 45,
+        "types": []
+    },
+    "Obj2DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 173,
+        "types": []
+    },
+    "Obj2E": {
+        "parent": "ObjectScript",
+        "discriminator": 46,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj2ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 174,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj2F": {
+        "parent": "ObjectScript",
+        "discriminator": 47,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj2FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 175,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj30": {
+        "parent": "ObjectScript",
+        "discriminator": 48,
+        "types": []
+    },
+    "Obj30Last": {
+        "parent": "ObjectScript",
+        "discriminator": 176,
+        "types": []
+    },
+    "Obj31": {
+        "parent": "ObjectScript",
+        "discriminator": 49,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj31Last": {
+        "parent": "ObjectScript",
+        "discriminator": 177,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj32": {
+        "parent": "ObjectScript",
+        "discriminator": 50,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj32Last": {
+        "parent": "ObjectScript",
+        "discriminator": 178,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj33": {
+        "parent": "ObjectScript",
+        "discriminator": 51,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj33Last": {
+        "parent": "ObjectScript",
+        "discriminator": 179,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj34": {
+        "parent": "ObjectScript",
+        "discriminator": 52,
+        "types": [
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj34Last": {
+        "parent": "ObjectScript",
+        "discriminator": 180,
+        "types": [
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj35": {
+        "parent": "ObjectScript",
+        "discriminator": 53,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj35Last": {
+        "parent": "ObjectScript",
+        "discriminator": 181,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj36": {
+        "parent": "ObjectScript",
+        "discriminator": 54,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj36Last": {
+        "parent": "ObjectScript",
+        "discriminator": 182,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj37": {
+        "parent": "ObjectScript",
+        "discriminator": 55,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj37Last": {
+        "parent": "ObjectScript",
+        "discriminator": 183,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj38": {
+        "parent": "ObjectScript",
+        "discriminator": 56,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj38Last": {
+        "parent": "ObjectScript",
+        "discriminator": 184,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj39": {
+        "parent": "ObjectScript",
+        "discriminator": 57,
+        "types": [
+            "Byte",
+            "ObjectJump"
+        ]
+    },
+    "Obj39Last": {
+        "parent": "ObjectScript",
+        "discriminator": 185,
+        "types": [
+            "Byte",
+            "ObjectJump"
+        ]
+    },
+    "Obj3A": {
+        "parent": "ObjectScript",
+        "discriminator": 58,
+        "types": [
+            "Byte",
+            "ObjectJump"
+        ]
+    },
+    "Obj3ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 186,
+        "types": [
+            "Byte",
+            "ObjectJump"
+        ]
+    },
+    "Obj3B": {
+        "parent": "ObjectScript",
+        "discriminator": 59,
+        "types": [
+            "ObjectJump"
+        ]
+    },
+    "Obj3BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 187,
+        "types": [
+            "ObjectJump"
+        ]
+    },
+    "Obj3C": {
+        "parent": "ObjectScript",
+        "discriminator": 60,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 188,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3D": {
+        "parent": "ObjectScript",
+        "discriminator": 61,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 189,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3E": {
+        "parent": "ObjectScript",
+        "discriminator": 62,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 190,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj3F": {
+        "parent": "ObjectScript",
+        "discriminator": 63,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj3FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 191,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj40": {
+        "parent": "ObjectScript",
+        "discriminator": 64,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj40Last": {
+        "parent": "ObjectScript",
+        "discriminator": 192,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj41": {
+        "parent": "ObjectScript",
+        "discriminator": 65,
+        "types": []
+    },
+    "Obj41Last": {
+        "parent": "ObjectScript",
+        "discriminator": 193,
+        "types": []
+    },
+    "Obj42": {
+        "parent": "ObjectScript",
+        "discriminator": 66,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj42Last": {
+        "parent": "ObjectScript",
+        "discriminator": 194,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj43": {
+        "parent": "ObjectScript",
+        "discriminator": 67,
+        "types": []
+    },
+    "Obj43Last": {
+        "parent": "ObjectScript",
+        "discriminator": 195,
+        "types": []
+    },
+    "Obj44": {
+        "parent": "ObjectScript",
+        "discriminator": 68,
+        "types": []
+    },
+    "Obj44Last": {
+        "parent": "ObjectScript",
+        "discriminator": 196,
+        "types": []
+    },
+    "Obj45": {
+        "parent": "ObjectScript",
+        "discriminator": 69,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj45Last": {
+        "parent": "ObjectScript",
+        "discriminator": 197,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj46": {
+        "parent": "ObjectScript",
+        "discriminator": 70,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj46Last": {
+        "parent": "ObjectScript",
+        "discriminator": 198,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj47": {
+        "parent": "ObjectScript",
+        "discriminator": 71,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj47Last": {
+        "parent": "ObjectScript",
+        "discriminator": 199,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj48": {
+        "parent": "ObjectScript",
+        "discriminator": 72,
+        "types": []
+    },
+    "Obj48Last": {
+        "parent": "ObjectScript",
+        "discriminator": 200,
+        "types": []
+    },
+    "Obj49": {
+        "parent": "ObjectScript",
+        "discriminator": 73,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj49Last": {
+        "parent": "ObjectScript",
+        "discriminator": 201,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4A": {
+        "parent": "ObjectScript",
+        "discriminator": 74,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 202,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4B": {
+        "parent": "ObjectScript",
+        "discriminator": 75,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 203,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4C": {
+        "parent": "ObjectScript",
+        "discriminator": 76,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj4CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 204,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Obj4D": {
+        "parent": "ObjectScript",
+        "discriminator": 77,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 205,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4E": {
+        "parent": "ObjectScript",
+        "discriminator": 78,
+        "types": []
+    },
+    "Obj4ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 206,
+        "types": []
+    },
+    "Obj4F": {
+        "parent": "ObjectScript",
+        "discriminator": 79,
+        "types": []
+    },
+    "Obj4FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 207,
+        "types": []
+    },
+    "Obj50": {
+        "parent": "ObjectScript",
+        "discriminator": 80,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj50Last": {
+        "parent": "ObjectScript",
+        "discriminator": 208,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj51": {
+        "parent": "ObjectScript",
+        "discriminator": 81,
+        "types": []
+    },
+    "Obj51Last": {
+        "parent": "ObjectScript",
+        "discriminator": 209,
+        "types": []
+    },
+    "Obj52": {
+        "parent": "ObjectScript",
+        "discriminator": 82,
+        "types": []
+    },
+    "Obj52Last": {
+        "parent": "ObjectScript",
+        "discriminator": 210,
+        "types": []
+    },
+    "Obj53": {
+        "parent": "ObjectScript",
+        "discriminator": 83,
+        "types": []
+    },
+    "Obj53Last": {
+        "parent": "ObjectScript",
+        "discriminator": 211,
+        "types": []
+    },
+    "Obj54": {
+        "parent": "ObjectScript",
+        "discriminator": 84,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj54Last": {
+        "parent": "ObjectScript",
+        "discriminator": 212,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj55": {
+        "parent": "ObjectScript",
+        "discriminator": 85,
+        "types": []
+    },
+    "Obj55Last": {
+        "parent": "ObjectScript",
+        "discriminator": 213,
+        "types": []
+    },
+    "Obj56": {
+        "parent": "ObjectScript",
+        "discriminator": 86,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj56Last": {
+        "parent": "ObjectScript",
+        "discriminator": 214,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj57": {
+        "parent": "ObjectScript",
+        "discriminator": 87,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj57Last": {
+        "parent": "ObjectScript",
+        "discriminator": 215,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj58": {
+        "parent": "ObjectScript",
+        "discriminator": 88,
+        "types": []
+    },
+    "Obj58Last": {
+        "parent": "ObjectScript",
+        "discriminator": 216,
+        "types": []
+    },
+    "Obj59": {
+        "parent": "ObjectScript",
+        "discriminator": 89,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj59Last": {
+        "parent": "ObjectScript",
+        "discriminator": 217,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "Obj5A": {
+        "parent": "ObjectScript",
+        "discriminator": 90,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj5ALast": {
+        "parent": "ObjectScript",
+        "discriminator": 218,
+        "types": [
+            "Byte"
+        ]
+    },
+    "Obj5B": {
+        "parent": "ObjectScript",
+        "discriminator": 91,
+        "types": []
+    },
+    "Obj5BLast": {
+        "parent": "ObjectScript",
+        "discriminator": 219,
+        "types": []
+    },
+    "Obj5C": {
+        "parent": "ObjectScript",
+        "discriminator": 92,
+        "types": []
+    },
+    "Obj5CLast": {
+        "parent": "ObjectScript",
+        "discriminator": 220,
+        "types": []
+    },
+    "Obj5D": {
+        "parent": "ObjectScript",
+        "discriminator": 93,
+        "types": []
+    },
+    "Obj5DLast": {
+        "parent": "ObjectScript",
+        "discriminator": 221,
+        "types": []
+    },
+    "Obj5E": {
+        "parent": "ObjectScript",
+        "discriminator": 94,
+        "types": [
+            "Byte[18]"
+        ]
+    },
+    "Obj5ELast": {
+        "parent": "ObjectScript",
+        "discriminator": 222,
+        "types": [
+            "Byte[18]"
+        ]
+    },
+    "Obj5F": {
+        "parent": "ObjectScript",
+        "discriminator": 95,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj5FLast": {
+        "parent": "ObjectScript",
+        "discriminator": 223,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj60": {
+        "parent": "ObjectScript",
+        "discriminator": 96,
+        "types": [
+            "Byte[30]"
+        ]
+    },
+    "Obj60Last": {
+        "parent": "ObjectScript",
+        "discriminator": 224,
+        "types": [
+            "Byte[30]"
+        ]
+    },
+    "Obj61": {
+        "parent": "ObjectScript",
+        "discriminator": 97,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte",
+            "Word",
+            "Byte",
+            "Word",
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj61Last": {
+        "parent": "ObjectScript",
+        "discriminator": 225,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte",
+            "Word",
+            "Byte",
+            "Word",
+            "Byte",
+            "Word"
+        ]
+    },
+    "Obj62": {
+        "parent": "ObjectScript",
+        "discriminator": 98,
+        "types": [
+            "Byte[1B]"
+        ]
+    },
+    "Obj62Last": {
+        "parent": "ObjectScript",
+        "discriminator": 226,
+        "types": [
+            "Byte[1B]"
+        ]
+    },
+    "Obj63": {
+        "parent": "ObjectScript",
+        "discriminator": 99,
+        "types": [
+            "Byte[C]"
+        ]
+    },
+    "Obj63Last": {
+        "parent": "ObjectScript",
+        "discriminator": 227,
+        "types": [
+            "Byte[C]"
+        ]
+    },
+    "Obj64": {
+        "parent": "ObjectScript",
+        "discriminator": 100,
+        "types": [
+            "Byte[33]"
+        ]
+    },
+    "Obj64Last": {
+        "parent": "ObjectScript",
+        "discriminator": 228,
+        "types": [
+            "Byte[33]"
+        ]
     }
 }
