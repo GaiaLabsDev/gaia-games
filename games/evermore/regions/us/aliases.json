@@ -49,6 +49,7 @@
     "binary_0CE88A": "ScriptOpTileFlashStop",
     "binary_0CE8BD": "script_opcode_table",
     "binary_0EB678": "character_table",
+    "binary_108000": "object_script_op_table",
     "binary_11D000": "text_pointer_table",
     "binary_128000": "script_area_header",
     "binary_128294": "map_script_table",
