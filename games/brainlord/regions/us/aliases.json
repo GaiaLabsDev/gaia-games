@@ -1,5 +1,16 @@
 {
   "unreleased": {
+    "ArenaBettingStep1": "ArenaBetResultText",
+    "ArenaBettingStep10": "ArenaFightJoinText",
+    "ArenaBettingStep11": "ArenaFightStart",
+    "ArenaBettingStep2": "ArenaBetAgainAsk",
+    "ArenaBettingStep3": "ArenaBetAgainAnswer",
+    "ArenaBettingStep4": "ArenaStakeOpen",
+    "ArenaBettingStep5": "ArenaStakeInputStep",
+    "ArenaBettingStep6": "ArenaBetShortText",
+    "ArenaBettingStep7": "ArenaBetShortTextBack",
+    "ArenaBettingStep8": "ArenaFightResultText",
+    "ArenaBettingStep9": "ArenaFightAgainAsk",
     "ItemEffectsStep1": "ItemWarpGateListInput",
     "ItemEffectsStep10": "ItemXRayGlassesTextStart",
     "ItemEffectsStep11": "ItemXRayGlassesText",
