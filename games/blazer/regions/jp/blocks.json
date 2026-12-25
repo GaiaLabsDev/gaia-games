@@ -809,13 +809,9 @@
                 "binary_05941C": { "start": 365596, "end": 393216, "type": "Binary" }
             }
         },
-        "table_060000": {
-            "parts": {
-                "table_060000": { "start": 393216, "end": 395766, "type": "&unk3" }
-            }
-        },
         "unmapped_0609F6": {
             "parts": {
+                "table_060000": { "start": 393216, "end": 395766, "type": "&unk3" },
                 "binary_0609F6": { "start": 395766, "end": 425984, "type": "Binary" }
             }
         },
