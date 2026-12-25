@@ -1,4 +1,8 @@
 {
+    "886109": "MapFlagPatches",
     "886520": "SceneChange",
-    "886614": "SceneAreaFind"
+    "886614": "SceneAreaFind",
+    "889863": "ActorSpriteBanks",
+    "900291": "EnemyDataPointers",
+    "900489": "EnemyData"
 }

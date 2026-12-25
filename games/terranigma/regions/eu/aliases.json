@@ -3,6 +3,12 @@
     "binary_018000": "SceneAreaLists",
     "binary_028000": "ActorSpawnLists02",
     "binary_038000": "ActorSpawnLists03",
+    "binary_0D9407": "ActorSpriteBanks",
+    "binary_0DBCC3": "EnemyDataPointers",
+    "binary_0DBD89": "EnemyData",
+    "binary_19CE26": "SceneObjects",
+    "binary_19D859": "TileTriggerLists",
+    "binary_1A0000": "MapFlagPatchLists",
     "code_00F3F1": "ActorsSpawnMap",
     "code_00F4AC": "ActorSpawnListTail",
     "code_00F4EA": "ActorSpawnRecord",
@@ -26,6 +32,7 @@
     "code_069010": "MapMetaStart",
     "code_06902C": "MapMetaGoto",
     "code_0690E7": "MapMetaReadPointer",
+    "code_0D855D": "MapFlagPatches",
     "code_0D8756": "SceneAreaFind"
   }
 }

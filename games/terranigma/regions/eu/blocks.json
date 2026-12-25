@@ -2669,7 +2669,7 @@
                 "code_0D9328": { "start": 889640, "end": 889757, "type": "Code" },
                 "binary_0D939D": { "start": 889757, "end": 889767, "type": "Code" },
                 "code_0D93A7": { "start": 889767, "end": 889863, "type": "Code" },
-                "binary_0D9407": { "start": 889863, "end": 889869, "type": "Address" },
+                "ActorSpriteBanks": { "start": 889863, "end": 889869, "type": "Address" },
                 "code_0D940D": { "start": 889869, "end": 890280, "type": "Code" },
                 "binary_0D95A8": { "start": 890280, "end": 890331, "type": "Binary" },
                 "binary_0D95DB": { "start": 890331, "end": 890367, "type": "Code" },
@@ -2732,9 +2732,9 @@
                 "binary_0DB92A": { "start": 899370, "end": 899931, "type": "level_stats" },
                 "binary_0DBB5B": { "start": 899931, "end": 900187, "type": "word_pair" },
                 "binary_0DBC5B": { "start": 900187, "end": 900291, "type": "Word" },
-                "binary_0DBCC3": { "start": 900291, "end": 900293, "type": "Word" },
+                "EnemyDataPointers": { "start": 900291, "end": 900293, "type": "Word" },
                 "binary_0DBCC5": { "start": 900293, "end": 900489, "type": "&Binary" },
-                "binary_0DBD89": { "start": 900489, "end": 902909, "type": "Binary" },
+                "EnemyData": { "start": 900489, "end": 902909, "type": "Binary" },
                 "binary_0DC6FD": { "start": 902909, "end": 902992, "type": "Binary" },
                 "binary_0DC750": { "start": 902992, "end": 903073, "type": "Code" },
                 "binary_0DC7A1": { "start": 903073, "end": 917504, "type": "Binary" }
@@ -5851,10 +5851,10 @@
                 "binary_19C330": { "start": 1688368, "end": 1688378, "type": "Binary" },
                 "binary_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
                 "binary_19C57A": { "start": 1688954, "end": 1691174, "type": "scroll_screens" },
-                "binary_19CE26": { "start": 1691174, "end": 1691725, "type": "scene_object" },
+                "SceneObjects": { "start": 1691174, "end": 1691725, "type": "scene_object" },
                 "binary_19D04D": { "start": 1691725, "end": 1692903, "type": "object_tile" },
                 "binary_19D4E7": { "start": 1692903, "end": 1693785, "type": "scene_list_entry" },
-                "binary_19D859": { "start": 1693785, "end": 1696005, "type": "&Binary" },
+                "TileTriggerLists": { "start": 1693785, "end": 1696005, "type": "&Binary" },
                 "binary_19E105": { "start": 1696005, "end": 1697031, "type": "Binary" },
                 "binary_19E507": { "start": 1697031, "end": 1698017, "type": "scene_setup_ref" },
                 "binary_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
@@ -5866,7 +5866,7 @@
         "chunk_1A0000": {
             "origin": "chunk_1A0000",
             "parts": {
-                "binary_1A0000": { "start": 1703936, "end": 1704450, "type": "&Binary" },
+                "MapFlagPatchLists": { "start": 1703936, "end": 1704450, "type": "&Binary" },
                 "binary_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
                 "binary_1A09E0": { "start": 1706464, "end": 1706976, "type": "Binary" },
                 "binary_1A5D06": { "start": 1727750, "end": 1728000, "type": "Binary" }
