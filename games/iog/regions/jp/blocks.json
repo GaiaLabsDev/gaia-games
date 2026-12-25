@@ -130,7 +130,7 @@
         },
         "chunk_0B8000": {
             "parts": {
-                "actor_def_0B8000": { "start": 753664, "end": 776331, "type": "actor-def" }
+                "actor_def_0B8000": { "start": 753664, "end": 756708, "type": "actor-def" }
             }
         },
         "scanline_band_hdma_thinker": {
@@ -580,7 +580,9 @@
                 "sFA_diary_menu": { "start": 776767, "end": 776893, "type": "actor-def" },
                 "DiaryMainMenuEntry": { "start": 776893, "end": 777772, "type": "Code" },
                 "DiarySndBtnTab": { "start": 777772, "end": 778159, "type": "Code" },
-                "ReadSramSettings": { "start": 778159, "end": 780614, "type": "Code" },
+                "ReadSramSettings": { "start": 778159, "end": 778483, "type": "Code" },
+                "diary_button_legend_table": { "start": 778483, "end": 779442, "type": "&DialogString" },
+                "diary_erase_stat_line_table": { "start": 779442, "end": 780614, "type": "&DialogString" },
                 "DiaryCursorApplyMove": { "start": 780614, "end": 780729, "type": "Code" },
                 "DiaryDrawCursorHighlight": { "start": 780729, "end": 780769, "type": "Code" },
                 "DiaryClearCursor": { "start": 780769, "end": 780803, "type": "Code" },
@@ -588,8 +590,7 @@
                 "diary_cursor_menu_table": { "start": 780868, "end": 781610, "type": "&Word" },
                 "DiaryJoypadFilter_noref": { "start": 781610, "end": 781709, "type": "Code" },
                 "FormatBcdNumber": { "start": 781709, "end": 781912, "type": "Code" },
-                "DiaryMenuVBlankHandler": { "start": 781912, "end": 782246, "type": "Code" },
-                "sE7_space_bg_scroll": { "start": 782246, "end": 785001, "type": "thinker-def" }
+                "DiaryMenuVBlankHandler": { "start": 781912, "end": 782246, "type": "Code" }
             }
         },
         "sE6_gaia": {
@@ -1603,7 +1604,8 @@
         "gw85_multi_switch_spear": { "start": 506466, "end": 506513, "type": "actor-def", "scene": "wall_rampway" },
         "gw83_switch": { "start": 506513, "end": 506581, "type": "actor-def", "scene": "wall_dive" },
         "gw88_tomb_dark_space": { "start": 506581, "end": 506639, "type": "actor-def", "scene": "wall_tomb" },
-        "gw85_spin_dash_gate": { "start": 517113, "end": 517151, "type": "actor-def", "scene": "wall_rampway" }
+        "gw85_spin_dash_gate": { "start": 517113, "end": 517151, "type": "actor-def", "scene": "wall_rampway" },
+        "gw88_short_wall_spear": { "start": 756708, "end": 765345, "type": "actor-def", "scene": "wall_tomb" }
     },
     "euro": {
         "eu91_intro": { "start": 506639, "end": 507180, "type": "actor-def", "scene": "euro" },
@@ -1722,7 +1724,8 @@
         "pyDA_lithograph6": { "start": 575120, "end": 575281, "type": "actor-def", "scene": "heiroglyph_room" },
         "pyCD_puzzle": { "start": 575281, "end": 575704, "type": "actor-def", "scene": "puzzle_room" },
         "pyCC_portal": { "start": 575704, "end": 575878, "type": "actor-def", "scene": "pyramid_main" },
-        "pyDD_mystic_statue": { "start": 575878, "end": 576010, "type": "actor-def", "scene": "mummy_queen_lair" }
+        "pyDD_mystic_statue": { "start": 575878, "end": 576010, "type": "actor-def", "scene": "mummy_queen_lair" },
+        "pyDD_queen_invincible_orb": { "start": 765345, "end": 776331, "type": "actor-def", "scene": "mummy_queen_lair" }
     },
     "babel_tower": {
         "btE3_dao_travel_spirit": { "start": 622592, "end": 622762, "type": "actor-def", "scene": "babel_upper_floors" },
@@ -1743,7 +1746,9 @@
         "btDE_monologue": { "start": 628426, "end": 628626, "type": "actor-def", "scene": "babel_entrance" },
         "btDF_crystal_ring": { "start": 628626, "end": 629089, "type": "actor-def", "scene": "babel_lower_floors" },
         "btDF_spirits": { "start": 629089, "end": 629826, "type": "actor-def", "scene": "babel_lower_floors" },
-        "btDF_kara": { "start": 629826, "end": 632253, "type": "actor-def", "scene": "babel_lower_floors" }
+        "btDF_kara": { "start": 629826, "end": 632253, "type": "actor-def", "scene": "babel_lower_floors" },
+        "sE7_space_bg_scroll": { "start": 782246, "end": 782859, "type": "thinker-def", "scene": "space_flight" },
+        "sE7_space_flight_controller": { "start": 782859, "end": 785001, "type": "actor-def", "scene": "space_flight" }
     },
     "ending": {
         "s90_changed_world": { "start": 638037, "end": 638444, "type": "actor-def", "scene": "ending_changed_world" },
