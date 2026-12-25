@@ -1679,7 +1679,7 @@
                 "anim_def_0264B0": { "start": 156848, "end": 156889, "type": "anim_def" },
                 "anim_def_0264D9": { "start": 156889, "end": 156898, "type": "anim_def" },
                 "anim_def_0264E2": { "start": 156898, "end": 156907, "type": "anim_def" },
-                "TextFn4D": { "start": 156907, "end": 157489, "type": "Code" },
+                "TextFn4DPowerRaise": { "start": 156907, "end": 157489, "type": "Code" },
                 "frame_def_026731": { "start": 157489, "end": 157732, "type": "frame_def" },
                 "anim_def_026824": { "start": 157732, "end": 157745, "type": "anim_def" },
                 "anim_def_026831": { "start": 157745, "end": 157782, "type": "anim_def" },
