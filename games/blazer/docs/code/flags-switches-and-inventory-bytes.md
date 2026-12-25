@@ -339,7 +339,7 @@ No new DISCREPANCY was found.
 | OQ-I055-5 | GAP | Is `$1F07` set in every game, and is the image tail `$1B9B-$1C57` (OQ-I054-2) part of the progress state? |
 | OQ-I055-6 | GAP | What does `$1B07` (Leo's town models) record? |
 
-Answered statically here and left open in their own rows: OQ-I011-13, OQ-I031-5 (flag `$FF`), OQ-I035-7 (`$1B01`), OQ-I037-4 (`$0706`, `$0A00`), the reader of `switch_owner_table` (`RegisterSwitchOwner`'s note). The question rows are in `plans/extracted-audit/questions/I055_questions.md`.
+Answered statically here and left open in their own rows: OQ-I011-13, OQ-I031-5 (flag `$FF`), OQ-I035-7 (`$1B01`), OQ-I037-4 (`$0706`, `$0A00`), the reader of `switch_owner_table` (`RegisterSwitchOwner`'s note). The question rows are in [open questions, I055](../walkthrough/open-questions.md#i055).
 
 ---
 

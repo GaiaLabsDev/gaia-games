@@ -280,7 +280,7 @@ DP scratch of the loader: `$00`-`$06` (operands: start, end, destination offset,
 
 ## 8. Left unnamed (open)
 
-No sentence of verified evidence yet; tracked in `plans/extracted-audit/questions/I002_questions.md`:
+No sentence of verified evidence yet; tracked in [open questions, I002](walkthrough/open-questions.md#i002):
 `$0466` (a step word shared by the ending of `we_deathtolls_shrine_actors`, where `RunEnding` increments it, and `gv_front_end`; OQ-I034-16, OQ-I040-3),
 `$1C62`-`$1C68` (cursors of the rectangle copies in `lib_map_tile_patches`), `$1C7D`-`$1C9B` (queue entries), `$7E8000` (OQ-I006-23), `$7EC000`,
 `$7E7000`/`$7E7800` (HDMA table staging).

@@ -267,7 +267,7 @@ Not in any slot: the position inside a scene (a load always starts on the shrine
 
 ## Open Questions
 
-New in this iteration (see `plans/extracted-audit/questions/I054_questions.md`):
+New in this iteration (see [open questions, I054](../walkthrough/open-questions.md#i054)):
 
 - **OQ-I054-1** (GAP): what the erase looks like at runtime: the yellow text, the vanished slot, and the case in which the written word equals the slot's first word (slot 0 with both first lair counters 0).
 - **OQ-I054-2** (GAP): what lives in the saved image tail `$1B9B-$1C57` (`$BD` bytes), which no operand of `extracted/` names.

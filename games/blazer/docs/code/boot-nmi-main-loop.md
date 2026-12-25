@@ -308,7 +308,7 @@ No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I043_questions.md`: OQ-I043-1 (the even/odd sound-port protocol), OQ-I043-2 (runtime `location_id` of the front-end scenes), OQ-I043-3 (D at NMI entry), OQ-I043-4 (VRAM `$2000`–`$21FF` shared by sprite tiles and animated strips) and OQ-I043-5 (worst-case NMI length). Earlier questions this document relies on: OQ-I005-6, OQ-I005-17, OQ-I005-19, OQ-I005-20, OQ-I013-6, OQ-I013-7, OQ-I013-14, OQ-I024-1.
+The questions this document could not settle are in [open questions, I043](../walkthrough/open-questions.md#i043): OQ-I043-1 (the even/odd sound-port protocol), OQ-I043-2 (runtime `location_id` of the front-end scenes), OQ-I043-3 (D at NMI entry), OQ-I043-4 (VRAM `$2000`–`$21FF` shared by sprite tiles and animated strips) and OQ-I043-5 (worst-case NMI length). Earlier questions this document relies on: OQ-I005-6, OQ-I005-17, OQ-I005-19, OQ-I005-20, OQ-I013-6, OQ-I013-7, OQ-I013-14, OQ-I024-1.
 
 ---
 

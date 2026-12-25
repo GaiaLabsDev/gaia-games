@@ -330,7 +330,7 @@ The script is `gv_obj_leos_painting_019475` (meta type `$17`) and its labels in 
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I045_questions.md`: OQ-I045-1 (the name "Leo's Painting" against the ROM's "Leo s Paintings", a DISCREPANCY), OQ-I045-2 (two `COP [82]` sites that follow no resume-saving command) and OQ-I045-3 (D and DBR at `HandleCop`, read from the boot code, not measured). Earlier questions this document relies on: OQ-I001-1 (`Cop8D`/`Cop8E`), OQ-I024-1 (the sound bytes), OQ-I025-4 (the 17 handlers without uses), OQ-I025-8 (`Cop11` clears the footprint at the new position).
+The questions this document could not settle are in [open questions, I045](../walkthrough/open-questions.md#i045): OQ-I045-1 (the name "Leo's Painting" against the ROM's "Leo s Paintings", a DISCREPANCY), OQ-I045-2 (two `COP [82]` sites that follow no resume-saving command) and OQ-I045-3 (D and DBR at `HandleCop`, read from the boot code, not measured). Earlier questions this document relies on: OQ-I001-1 (`Cop8D`/`Cop8E`), OQ-I024-1 (the sound bytes), OQ-I025-4 (the 17 handlers without uses), OQ-I025-8 (`Cop11` clears the footprint at the new position).
 
 ---
 

@@ -335,7 +335,7 @@ Four commands compare positions rather than tiles; they are not collision, but s
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I047_questions.md`: OQ-I047-1 (a walker stopped by a footprint is not marked blocked), OQ-I047-2 (which type values the shipped maps contain), OQ-I047-3 (box sizes of the hero's frames), OQ-I047-4 (which actors use the one-point probe), OQ-I047-5 (the walk-through-walls cheat, DISCREPANCY), OQ-I047-6 (the "knocked back" wording), OQ-I047-7 (the edge of the map: x or y of 0 moving west or north) and OQ-I047-8 (whether every scene map has at most 64 pages, the limit of `BuildTileTypeMap` and of the index). Earlier questions this document relies on: OQ-I005-8 (the type codes, answered here statically), OQ-I005-9, OQ-I005-10, OQ-I005-12, OQ-I009-7, OQ-I025-8, OQ-I025-9, OQ-I031-1, OQ-I031-2, OQ-I032-15, OQ-I036-10 and OQ-I040-4.
+The questions this document could not settle are in [open questions, I047](../walkthrough/open-questions.md#i047): OQ-I047-1 (a walker stopped by a footprint is not marked blocked), OQ-I047-2 (which type values the shipped maps contain), OQ-I047-3 (box sizes of the hero's frames), OQ-I047-4 (which actors use the one-point probe), OQ-I047-5 (the walk-through-walls cheat, DISCREPANCY), OQ-I047-6 (the "knocked back" wording), OQ-I047-7 (the edge of the map: x or y of 0 moving west or north) and OQ-I047-8 (whether every scene map has at most 64 pages, the limit of `BuildTileTypeMap` and of the index). Earlier questions this document relies on: OQ-I005-8 (the type codes, answered here statically), OQ-I005-9, OQ-I005-10, OQ-I005-12, OQ-I009-7, OQ-I025-8, OQ-I025-9, OQ-I031-1, OQ-I031-2, OQ-I032-15, OQ-I036-10 and OQ-I040-4.
 
 ---
 

@@ -313,7 +313,7 @@ No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I044_questions.md`: OQ-I044-1 (why `InitSceneState` runs `RunActors` twice), OQ-I044-2 (the free-stack end marker at `$1880`), OQ-I044-3 (whether the pool ever fills), OQ-I044-4 (the "after"/"before" names run against the run order), OQ-I044-5 (the four lists without a hero row) OQ-I044-6 (`$1A` bit `$1000` is never set) and OQ-I044-7 (a clone inherits the lair slot in `$32`). Earlier questions this document relies on: OQ-I005-20, OQ-I006-23.
+The questions this document could not settle are in [open questions, I044](../walkthrough/open-questions.md#i044): OQ-I044-1 (why `InitSceneState` runs `RunActors` twice), OQ-I044-2 (the free-stack end marker at `$1880`), OQ-I044-3 (whether the pool ever fills), OQ-I044-4 (the "after"/"before" names run against the run order), OQ-I044-5 (the four lists without a hero row) OQ-I044-6 (`$1A` bit `$1000` is never set) and OQ-I044-7 (a clone inherits the lair slot in `$32`). Earlier questions this document relies on: OQ-I005-20, OQ-I006-23.
 
 ---
 

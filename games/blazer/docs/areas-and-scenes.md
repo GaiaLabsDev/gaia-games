@@ -65,7 +65,7 @@ Hex area ids match the prefix (`a0B` = area 11). The exact scene ids are in `reg
 with block group names are avoided on purpose (`extracted/<group>/` is shared): `evil_world`, `grass_valley_village`
 and `mountain_of_souls_dungeon` differ from `world_of_evil`, `grass_valley` and `mountain_of_souls`.
 
-Open: Up Above locations `0F`..`13` have no name string (OQ-I001-6 in `plans/extracted-audit/questions/I001_questions.md`).
+Open: Up Above locations `0F`..`13` have no name string (OQ-I001-6 in [open questions, I001](walkthrough/open-questions.md#i001)).
 
 ## Boss scenes
 

@@ -356,7 +356,7 @@ The HUD strings use the single-row glyph mode (`[09]`), so each label and number
 
 ## Open Questions
 
-New in this iteration (see `plans/extracted-audit/questions/I053_questions.md`):
+New in this iteration (see [open questions, I053](../walkthrough/open-questions.md#i053)):
 
 - **OQ-I053-1** (DISCREPANCY): the Psycho Sword is "N/A" in `items.md`, yet `03-greenwood.md` and the ROM description both say it halts monsters.
 - **OQ-I053-2** (DISCREPANCY): the Recovery Sword text says HP is "filled" per kill; the code adds 1 HP.

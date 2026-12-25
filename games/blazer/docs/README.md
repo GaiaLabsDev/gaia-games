@@ -43,6 +43,5 @@ One page per world: its areas and scenes, actor files, roster, enemies, boss and
 | King Magridd's Castle | [worlds/magridds_castle.md](worlds/magridds_castle.md) |
 | World of Evil | [worlds/world_of_evil.md](worlds/world_of_evil.md) |
 
-Work records live in `plans/mapping/` (the five-pass mapping plan), `plans/doc-audit/` (the documentation audit) and `plans/extracted-audit/` (specs, results and
-open questions of the documentation pass). Notes and comments are changed only with `npm run merge`, names only with
+The open questions that these pages cite (OQ ids) are in [walkthrough/open-questions.md](walkthrough/open-questions.md). Work records live in `local/blazer/plans/` on the mapping computer only: `mapping/` (the five-pass mapping plan), `doc-audit/` (the documentation audit) and `extracted-audit/` (specs and results of the documentation pass). Notes and comments are changed only with `npm run merge`, names only with
 `npm run names` (see gaia-kit `packages/analysis/AGENTS.md`).

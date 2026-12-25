@@ -331,7 +331,7 @@ No DISCREPANCY between the walkthrough and the ROM was found. Three notes of ear
 
 ## Open Questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I050_questions.md`: OQ-I050-1 (hero-only dynamic tiles, runtime check), OQ-I050-2 (what keeps the EXP map at `$7E:F000` intact), OQ-I050-3 (the effect frames name the animated strip slots), OQ-I050-4 (four unreferenced weapon leaves), OQ-I050-5 (the source of the weapon and effect tiles) and OQ-I050-6 (the sprite budget when many actors are on screen). Answered here: OQ-I049-6 (the EXP popup layout) and the collision part of OQ-I043-4. Earlier questions this document relies on: OQ-I005-6, OQ-I005-20, OQ-I013-14, OQ-I023-1, OQ-I026-3, OQ-I033-6, OQ-I043-2.
+The questions this document could not settle are in [open questions, I050](../walkthrough/open-questions.md#i050): OQ-I050-1 (hero-only dynamic tiles, runtime check), OQ-I050-2 (what keeps the EXP map at `$7E:F000` intact), OQ-I050-3 (the effect frames name the animated strip slots), OQ-I050-4 (four unreferenced weapon leaves), OQ-I050-5 (the source of the weapon and effect tiles) and OQ-I050-6 (the sprite budget when many actors are on screen). Answered here: OQ-I049-6 (the EXP popup layout) and the collision part of OQ-I043-4. Earlier questions this document relies on: OQ-I005-6, OQ-I005-20, OQ-I013-14, OQ-I023-1, OQ-I026-3, OQ-I033-6, OQ-I043-2.
 
 ---
 

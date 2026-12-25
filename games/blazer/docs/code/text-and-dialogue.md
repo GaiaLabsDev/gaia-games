@@ -401,7 +401,7 @@ Three banner strings live beside the location table and are only listed here: `L
 
 ## Open Questions
 
-New in this iteration (see `plans/extracted-audit/questions/I052_questions.md`):
+New in this iteration (see [open questions, I052](../walkthrough/open-questions.md#i052)):
 
 - **OQ-I052-1** (GAP): the standard box holds four lines and the fifth `[N]` scrolls it; derived from `AdvanceDialogueLine` and the origin `$0408`, not run.
 - **OQ-I052-2** (GAP): B starts a talk and also swings the sword; what keeps the swing from happening when a talk starts is not traced.

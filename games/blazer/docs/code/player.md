@@ -354,7 +354,7 @@ Runs at the end of `InitSceneState` and after the equipment menu closes (the tai
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I048_questions.md`: OQ-I048-1 (the starting `level_power` and `level_defense`), OQ-I048-2 (what plays animations `$14`-`$1B` and `$1D`-`$1F`), OQ-I048-3 (the walk, swing and death timings derived from the step durations), OQ-I048-4 (whether the carried sword hurts), OQ-I048-5 (the spelling "Defence"). Earlier questions this document relies on: OQ-I032-1 to OQ-I032-15 (the player batch), OQ-I006-1, OQ-I006-22, OQ-I006-26, OQ-I031-3, OQ-I047-3 (answered statically here for the hero's frames) and OQ-I005-1 to OQ-I005-3 (combat).
+The questions this document could not settle are in [open questions, I048](../walkthrough/open-questions.md#i048): OQ-I048-1 (the starting `level_power` and `level_defense`), OQ-I048-2 (what plays animations `$14`-`$1B` and `$1D`-`$1F`), OQ-I048-3 (the walk, swing and death timings derived from the step durations), OQ-I048-4 (whether the carried sword hurts), OQ-I048-5 (the spelling "Defence"). Earlier questions this document relies on: OQ-I032-1 to OQ-I032-15 (the player batch), OQ-I006-1, OQ-I006-22, OQ-I006-26, OQ-I031-3, OQ-I047-3 (answered statically here for the hero's frames) and OQ-I005-1 to OQ-I005-3 (combat).
 
 ---
 
