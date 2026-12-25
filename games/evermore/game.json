@@ -10,5 +10,20 @@
       "sha1": "79e7738630fff5699217ef58ecc421bc8fcbcd89"
     }
   },
-  "credits": []
+  "credits": [
+    {
+      "name": "black-sliver",
+      "role": "SoEScriptDumper: map ids and names, used as a reference",
+      "url": "https://github.com/black-sliver/SoEScriptDumper"
+    },
+    {
+      "name": "Iron Knuckle",
+      "role": "Walkthrough/FAQ (GameFAQs): story order and places, used as a reference"
+    },
+    {
+      "name": "pixelguides.org",
+      "role": "Walkthrough: story order and places, used as a reference",
+      "url": "https://pixelguides.org/secret-of-evermore/"
+    }
+  ]
 }
