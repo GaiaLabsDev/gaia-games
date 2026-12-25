@@ -143,9 +143,9 @@ One bit array at `$7E:8158`: `FlagSet`, `FlagClear` and `FlagTest` (carry) take 
 |---|---|---|
 | 0 | `tile_anim_wait` | waits that many frames |
 | 1 | `tile_anim_loop` | back to the start |
-| 2 / 3 | `tile_anim_set_03A3` / `clear_03A3` | sets / clears `$03A3` |
+| 2 / 3 | `tile_anim_set_03A3` / `tile_anim_clear_03A3` | sets / clears `fall_cells_on` (`$03A3`): the player falls on cells with the property `$4B` |
 | 6 | `tile_anim_sound` | plays sound `$32` |
-| 7 / 8 | `tile_anim_set_03B7` / `clear_03B7` | sets / clears `$03B7` |
+| 7 / 8 | `tile_anim_set_03B7` / `tile_anim_clear_03B7` | sets / clears `$03B7`: pushing cells of property 2 also take 1 HP |
 | 15 | `tile_anim_end` | the object ends |
 
 Commands 4, 5 and 9 to 14 exist in the code (`$03A4`, `$03B8`–`$03BA`) but no list uses them. The room headers use 14 lists and 110 uploads. Four short pieces between them are not reached from any header (`$C6:5DF6`, `6079`, `60FB`, `61BE`).

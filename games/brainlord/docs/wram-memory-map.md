@@ -176,6 +176,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03B4` | `room_no_magic` | 1 | room header +20 bit 0: no magic here | `PlayerMagicCharge` |
 | `$03B5` | `room_no_xray_glasses` | 1 | room header +20 bit 2: the X-Ray Glasses cannot be used | `ItemUse` |
 | `$03B6` | `room_push_cells` | 1 | room header +20 bit 3: pushing cells works as in `PlayerPushFromCell` | `PlayerCellUnderTest` |
+| `$03B7` | | 4 | one byte for each kind of pushing cell (property 2 to 5): not 0, that cell also takes 1 HP; $03B7 is switched by the commands 7 and 8 of a tile animation, the other three by commands no list uses | `TileAnimRun`, `PlayerCellUnderTest` |
 | `$03BD` | `nmitimen_shadow` | 1 | registers are written once per frame from these copies | `MainLoop` |
 | `$03BE` | `htime_shadow` | 2 | | `MainLoop` |
 | `$03C0` | `vtime_shadow` | 2 | | `MainLoop` |
