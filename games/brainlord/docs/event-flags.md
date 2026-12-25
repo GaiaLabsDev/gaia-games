@@ -71,7 +71,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 0 (`$000`) | `TextYesNo` | – | `text_1700C0`, `text_170125`, `text_17059E`, `text_1705D9` and 48 more |
 | 1 (`$001`) | – | `BaseFlagsSet` | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 11 more |
 | 2 (`$002`) | `BaseFlagsSet` | – | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 67 more |
-| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_1704E4`, `text_170517`, `text_17053F` and 16 more |
+| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_1704E4`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
 | 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_171759` | `text_name_ok`, `text_06702D` |
 | 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonFlag6Wait` |
@@ -93,7 +93,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
 | 24 (`$018`) | `BossIceCastleObject` | – | `event_list_0534DE`, `text_171071`, `text_172EC1`, `text_1736E3` and 23 more |
 | 25 (`$019`) | `text_1742A4` | – | `text_17405D`, `text_177A19` |
-| 27 (`$01B`) | `text_170F8C` | `text_170F7B` | – |
+| 27 (`$01B`) | `text_170F8C` | `text_inn_welcome` | – |
 | 28 (`$01C`) | `text_170F8C` | – | `text_170F8C` |
 | 29 (`$01D`) | `text_1715F4` | – | `text_1715F4` |
 | 30 (`$01E`) | `BossTowerOfLightPlayerHold` | – | – |
@@ -160,7 +160,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 92 (`$05C`) | `text_17E4BF` | – | `text_17E4BF` |
 | 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_170092`, `text_1700C0`, `text_1700E5`, `text_170106` and 6 more |
 | 94 (`$05E`) | `text_17E770` | – | `text_17E770` |
-| 95 (`$05F`) | `text_17E7D3` | – | `text_17E7D3`, `text_17E86F` |
+| 95 (`$05F`) | `text_anti_magic_field_ahead` | – | `text_anti_magic_field_ahead`, `text_anti_magic_field_left` |
 | 96 (`$060`) | `text_176C06` | – | `text_17627F`, `text_17636C`, `text_176C06` |
 | 97 (`$061`) | `text_176D3C` | – | `text_17627F`, `text_17636C` |
 | 98 (`$062`) | `text_176E78` | `text_176F56`, `text_177052` | `text_176C06` |
