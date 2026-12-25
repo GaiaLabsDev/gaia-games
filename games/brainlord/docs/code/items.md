@@ -84,3 +84,9 @@ The drop byte of a spawn record ([object-types.md](object-types.md), Drops) is t
 | 6 | Antidote Herb | counteracts poison |
 | `22` | Mushroom | recovers 10 HP |
 | `23` | Meat | restores HP completely |
+
+## See also
+
+- [shops-and-arena.md](shops-and-arena.md): where items are sold
+- [menus.md](menus.md): the item and equipment menus
+- [text.md](text.md): item names and texts

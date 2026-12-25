@@ -18,3 +18,7 @@ There is no header and no end mark: the game stops after 64 × 64 = 4,096 cells.
 Example: `$0401` = id 1, 2 more times = three cells `$0001`.
 
 gaia-core packs and unpacks them (`src/compression/WordRLE.ts`), chosen in `regions/us/fileTypes.json` by `"compression": "WordRLE"` of the type `RoomMap`. An extracted `.rmap` file is 8,192 bytes: 64 rows of 64 words, each a metatile id. A changed map may pack to another size; it is then placed in free space, and the room header follows because it refers to the file by name.
+
+## See also
+
+- [room-loading.md](room-loading.md): where the room maps are loaded

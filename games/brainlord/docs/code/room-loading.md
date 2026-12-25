@@ -209,3 +209,9 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 ## Graphics windows
 
 The 47 distinct room graphics pointers merge into 13 ranges, one or more per bank (`$CA:0000`–`$CA:D400`, `$CB:0000`–`$CB:8000`, `$CB:9800`–`$CB:D800`, `$CC:0000`–`$CC:6000`, `$CC:9C00`–`$CC:DC00`, `$CD:0000`–`$CD:8000`, `$CD:F000`–`$CE:0000` (wraps to `$CD:0000`), `$CE:3000`–`$CE:E400`, `$CF:0000`–`$CF:8000`, `$D0:1A34`–`$D0:DA34`, `$D1:0000`–`$D1:6000`, `$D2:08AD`–`$D2:68AD`, `$D2:BCAD`–`$D2:FCAD`). A DMA source does not cross a bank: the window at `$CD:F000` continues at `$CD:0000`.
+
+## See also
+
+- [compression.md](compression.md): the code of the room maps
+- [actor-system.md](actor-system.md): the objects spawned
+- [../areas-and-scenes.md](../areas-and-scenes.md): areas and scenes

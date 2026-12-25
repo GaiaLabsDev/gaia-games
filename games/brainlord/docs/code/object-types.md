@@ -150,3 +150,8 @@ The game's own names of the twelve fighters, the matches and the payouts: [shops
 ## Looks of the people
 
 `character_looks_050B79`: 230 records (`character_look`, 7 bytes) of graphics address, animation set and sprite palette. An object of this kind keeps the number of its look, which is also the number of its text ([text.md](text.md)), in +`$5D` and its direction in +`$5C` (`$D4:684C`, not decoded as code yet). An animation set is 8 pointers, two groups of four directions: the first four animations have several steps (walking), the last four a single one (standing). There are 10 sets and 17 different combinations of graphics, set and palette.
+
+## See also
+
+- [actor-system.md](actor-system.md): slots, fields, movement and hits
+- [room-loading.md](room-loading.md): spawn lists

@@ -59,3 +59,7 @@ Checked: the normal build (no `pinnedLayout` since 2026-12-25) moves every table
 ## Who asks for a song
 
 The map entry's word at +21 ([room-loading.md](room-loading.md)) and the events `2F` and `30`. In the map entries the low byte is the song and the high byte is a set that holds it (`$1519` = set 21, song 25); `$FFFF` keeps the current song. One entry has `$3030`, which fits no set. The song format itself and the names of the songs are not worked out.
+
+## See also
+
+- [main-loop.md](main-loop.md): where the sound queue is sent

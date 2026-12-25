@@ -77,3 +77,9 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
 - Five DMA uploads (`UploadInterfaceGraphics`, `SpriteBufferClear`, `UploadTextBlocks`, `TextScrollClearLast` twice) load all three bytes of their source as references (`#$<`, `#$>`, `#$^`), so the address follows the label. Two of the sources are in blocks (`sprite_buffer_init` in `sprite_animation`, `text_fill_tiles` in `text_engine`); the first pass pinned those two blocks because the low and high bytes were plain numbers then. Whether they may now be `movable` needs a move test: move them, zero the old place and watch for reads in Mesen2.
 - An address below `$8000` in a 2-byte pointer or a short `JSR`/`JMP` comes out of gaia-core as a plain number, because it could be RAM. The parts name their bank (`&anim_def$C3`) and the 18 short calls have an entry in `labels.json`, so both are references now.
 - `sound_upload` must run in a bank that shows the hardware registers (`$00`–`$3F`, `$80`–`$BF`). The interrupt code must stay where the vectors reach it, in bank `$00`.
+
+## See also
+
+- [actor-system.md](actor-system.md): the objects run by the loop
+- [room-loading.md](room-loading.md): what a scene change loads
+- [blocks.md](blocks.md): the list of blocks

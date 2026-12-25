@@ -48,3 +48,8 @@ No instruction with this address was found, and no logged play read it.
 Zeros behind the end of a list (`$C1:ADA9`, `$D4:9ECC`, `$D4:9FB1`, `$D4:A07A`, `$D4:A133`, `$D4:A207`), `$C0:058C`, `$C6:6079` and `$C6:60FB`.
 
 The instructions that cross a 32 KB page (`$C0:7FFF`, `$C2:7FFF`, `$C3:7FFF`) are code: their blocks are `crossPage`.
+
+## See also
+
+- [blocks.md](blocks.md): all blocks
+- [main-loop.md](main-loop.md#banks): which blocks may move

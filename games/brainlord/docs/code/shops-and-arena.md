@@ -68,3 +68,9 @@ Which room each other list belongs to needs the dialogue text.
 | `0A` | holds still `$40` frames (`ArenaMoveHold`) |
 | `0B` | holds still for a random time (`ArenaMoveHoldRandom`) |
 | `0C` | picks the next move at once |
+
+## See also
+
+- [items.md](items.md): what is sold
+- [text.md](text.md): the text codes that open a shop
+- [menus.md](menus.md): the windows of the shops

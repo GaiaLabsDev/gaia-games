@@ -85,3 +85,9 @@ The spawn handler of the type calls `EnemyInit` with the enemy id. It takes the 
 
 - the exact order of fields the individual handlers keep above +`$50`
 - +`$7C`, filled from enemy stats +5
+
+## See also
+
+- [object-types.md](object-types.md): what each object type is and its handler
+- [room-loading.md](room-loading.md#spawn-lists): spawn lists, which start objects
+- [main-loop.md](main-loop.md): where the object lists run each frame

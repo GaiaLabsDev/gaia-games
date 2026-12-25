@@ -37,3 +37,9 @@ In the listing these fields have the names of the first menu slot, `$0480` (`$D_
 Using an item goes through `item_use_table`, one routine per item id.
 
 The debug menu is described in [text.md](text.md#menus). How to open it is not known.
+
+## See also
+
+- [text.md](text.md#menus): places, texts and handlers of a menu
+- [items.md](items.md): what the item menus show
+- [saving.md](saving.md): the save menu

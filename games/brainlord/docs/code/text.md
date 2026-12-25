@@ -137,3 +137,8 @@ Scenes are written as movement lists inside the texts. A list is started, filled
 The list of a person is built at `$7E:8058` and read in `PersonTalkStartStep`: bit 7 = move, bit 5 = the other length, bits 0–1 = direction. The list of the player is built at `$7E:8078` as pairs of buttons and frames, and is fed into the button reading (`PlayerStepsRun`, `$0172`). Read from the code, not checked in play.
 
 Example, from `text_17810C`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@text_178141]` makes person `$60` run up twice, turn right, and then goes on with `text_178141`.
+
+## See also
+
+- [menus.md](menus.md): the code of the menus
+- [shops-and-arena.md](shops-and-arena.md): shops started from a text

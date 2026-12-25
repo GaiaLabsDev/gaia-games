@@ -311,3 +311,8 @@ Texts
 | `$D2:0527` | 902 | `menu_texts_b` | yes |  | menu texts |
 | `$D7:0000` | 32768 | `dialogue_a` | yes |  | dialogue |
 | `$D7:8000` | 32768 | `dialogue_b` | yes |  | dialogue, after the page border |
+
+## See also
+
+- [main-loop.md](main-loop.md#banks): banks and which blocks may move
+- [unknown-data.md](unknown-data.md): data not worked out
