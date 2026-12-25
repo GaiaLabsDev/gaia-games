@@ -79,7 +79,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
-| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `compare`, `check`, one line each. Without a region: every region whose ROM is set |
+| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |

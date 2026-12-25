@@ -4,12 +4,14 @@
 //
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
-// the repository: `npm run check`. Prints one line per step, the output of a step only when it fails, and the
-// compare report. Exits with 1 when a step fails. A region that game.json calls unfinished may fail its test.
+// the repository: `npm run check`. Prints one line per step, the output of a step when it fails, all its warnings when
+// it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
+// A region that game.json calls unfinished may fail its test.
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { localDir } from './local.mjs';
+import { warningsOf } from './warnings.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
@@ -18,6 +20,8 @@ const [id, only] = args;
 const noCompare = process.argv.includes('--no-compare');
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
+let warned = false;
+const shown = new Set();   // compare extracts and builds again, with the same warnings
 function step(label, argv, { show = null, skip = null } = {}) {
     const started = Date.now();
     const run = spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
@@ -27,7 +31,15 @@ function step(label, argv, { show = null, skip = null } = {}) {
     if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s`);
     if (!ok) console.log(out.split(/\r?\n/).filter(l => l.trim() && !/^Page [0-9A-F]+ matched|^\s+[0-9A-F]{6}: /.test(l)).slice(-25).map(l => `      ${l}`).join('\n'));
-    else if (show) { const report = show(out); if (report) console.log(report); }
+    else {
+        const warnings = warningsOf(run.stdout ?? '', run.stderr ?? ''), fresh = warnings.filter(w => !shown.has(w));
+        for (const w of fresh) shown.add(w);
+        warned ||= warnings.length > 0;
+        if (fresh.length) console.log(`      Warnings:\n${fresh.map(w => `      ${w}`).join('\n')}`);
+        if (fresh.length < warnings.length) console.log(`      ${fresh.length ? 'Other warnings' : 'Warnings'}: the same as above`);
+        const report = show?.(run.stdout ?? '');
+        if (report) console.log(report);
+    }
     return ok;
 }
 
@@ -41,6 +53,7 @@ try {
     if (!regions.length) throw new Error(`no ROM of ${id} is set in .env.local`);
     let ok = true;
     for (const region of regions) {
+        shown.clear();
         const unfinished = manifest.regions[region].unfinished === true;
         console.log(`\n${id} ${region}${unfinished ? ' (unfinished)' : ''}`);
         const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region]);
@@ -57,7 +70,7 @@ try {
     }
     console.log('');
     ok = step('npm run check', ['scripts/check.mjs'], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') }) && ok;
-    console.log(ok ? '\nGate: passed' : '\nGate: FAILED');
+    console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
     if (!ok) process.exitCode = 1;
 } catch (error) {
     console.error(`Error: ${error.message}`);
