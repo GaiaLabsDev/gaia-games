@@ -85,10 +85,10 @@
 | `$09C33B` | `$09C39F` | 100 | `incan_ruins` / `ir25_ceiling_tile` | actor-def | inca_entryway |
 | `$09C39F` | `$09C3BB` | 28 | `incan_ruins` / `ir25_block_slot` | actor-def | inca_entryway |
 | `$09C3BB` | `$09C489` | 206 | `incan_ruins` / `ir1F_gold_tile` | actor-def | stone_lord_plates |
-| `$09C489` | `$09C4B2` | 41 | `incan_ruins` / `ir1F_actor_09C489` | actor-def | stone_lord_plates |
+| `$09C489` | `$09C4B2` | 41 | `incan_ruins` / `ir1F_plate_gate_opener` | actor-def | stone_lord_plates |
 | `$09C4B2` | `$09C54D` | 155 | `incan_ruins` / `ir1E_actor_09C4B2` | actor-def | larai_cliff_back |
-| `$09C54D` | `$09C563` | 22 | `incan_ruins` / `ir1E_actor_09C54D` | actor-def | larai_cliff_back |
-| `$09C563` | `$09C579` | 22 | `incan_ruins` / `ir1E_actor_09C563` | actor-def | larai_cliff_back |
+| `$09C54D` | `$09C563` | 22 | `incan_ruins` / `ir1E_cliff_mantel_a` | actor-def | larai_cliff_back |
+| `$09C563` | `$09C579` | 22 | `incan_ruins` / `ir1E_cliff_mantel_b` | actor-def | larai_cliff_back |
 | `$09C579` | `$09C66E` | 245 | `incan_ruins` / `ir1D_wind_melody` | actor-def | larai_cliff |
 | `$09C66E` | `$09C6A9` | 59 | `incan_ruins` / `ir24_glowing_tile` | actor-def | inca_plate_room |
 | `$09C6A9` | `$09C798` | 239 | `incan_ruins` / `ir28_actor_09C6A9` | actor-def | ceiling_trap_room |
@@ -478,30 +478,30 @@ hazards, NPC encounters, and lore.
 
 #### larai_cliff_back (`$09C4B2`–`$09C579`, 199 bytes)
 
-**Files:** `extracted/incan_ruins/larai_cliff_back/ir1E_actor_09C4B2.asm`, `ir1E_actor_09C54D.asm`, `ir1E_actor_09C563.asm`
+**Files:** `extracted/incan_ruins/larai_cliff_back/ir1E_actor_09C4B2.asm`, `ir1E_cliff_mantel_a.asm`, `ir1E_cliff_mantel_b.asm`
 
 | Part | Description |
 |------|-------------|
 | `ir1E_actor_09C4B2` | **Wind scare / rockfall controller.** Continuously monitors `playerYPos`: sets flag `#00` when Y < `$0110`, clears when Y ≥ `$0110`. Waits until both flags `#30` and `#31` are set (both cliff edges cleared). Then sets flag `#00`, plays sound `$1616`. Waits for player at `($01E8,$0120)` or `($01E7,$0120)`. On trigger: locks joypad, plays sound `$1616`. Spawns `code_09C51B` (falling rocks) ×40 frames via `LoopInit(#28)`. **Rock sub-actor** (`code_09C51B`): X fixed at `$02A0`, Y randomized (`RngByte + $0090`). Second `RngByte & $0003` selects one of 3 rock variants: frames `#1A` (speed `$0C`), `#1B` (speed `$0E`), `#1C` (speed `$10`) — all `StageSpriteLoopMoveX` for `$40` frames. After rocks: sets `playerSpeedEw=$FFF8` (push west), unlocks joypad, waits `$3B` frames, loops back. |
-| `ir1E_actor_09C54D` | **Left cliff-edge decoration.** Frame `#19`, priority `#30`, Y offset `#FE`. When flag `#30` set: clears `$2000` visibility and idles. |
-| `ir1E_actor_09C563` | **Right cliff-edge decoration.** Same as left but watches flag `#31`. |
+| `ir1E_cliff_mantel_a` | **Left cliff-edge decoration.** Frame `#19`, priority `#30`, Y offset `#FE`. When flag `#30` set: clears `$2000` visibility and idles. |
+| `ir1E_cliff_mantel_b` | **Right cliff-edge decoration.** Same as left but watches flag `#31`. |
 
 ---
 
 #### stone_lord_plates (`$09C3BB`–`$09C4B2`, 247 bytes)
 
-**Files:** `extracted/incan_ruins/stone_lord_plates/ir1F_gold_tile.asm`, `ir1F_actor_09C489.asm`
+**Files:** `extracted/incan_ruins/stone_lord_plates/ir1F_gold_tile.asm`, `ir1F_plate_gate_opener.asm`
 
 | Part | Description |
 |------|-------------|
 | `ir1F_gold_tile` | **Individual gold pressure plate.** If flag `#3C` set → die. Adds `(+8,+8)` position offset. Checks: player near (`#01`) OR any of actors `#02`–`#05` near (`BranchIfActorNear`). When occupied: calls `flag_helpers.SetFlagRaw` with `$0E` (actor event flag). When vacated: calls `ClearFlagRaw`. On first player step: if flag `#0F` not set, prints hint to stand on each of the four gold tiles, which make a sound, at the same time → sets `#0F`. |
-| `ir1F_actor_09C489` | **Puzzle completion monitor.** If flag `#3C` set → die. Polls `eventFlags & $001E` — when all 4 bits set (all plates pressed simultaneously): plays sound `$0F0F`, `StageBgChange(#08)` → `ApplyBgChange`, sets flag word `$0108` and flag byte `#3C`. |
+| `ir1F_plate_gate_opener` | **Puzzle completion monitor.** If flag `#3C` set → die. Polls `eventFlags & $001E` — when all 4 bits set (all plates pressed simultaneously): plays sound `$0F0F`, `StageBgChange(#08)` → `ApplyBgChange`, sets flag word `$0108` and flag byte `#3C`. |
 
 | Flag | Set by | Purpose |
 |------|--------|---------|
 | `#0F` | `ir1F_gold_tile` | Hint displayed |
-| `#3C` | `ir1F_actor_09C489` | Puzzle solved |
-| `$0108` | `ir1F_actor_09C489` | BG change applied |
+| `#3C` | `ir1F_plate_gate_opener` | Puzzle solved |
+| `$0108` | `ir1F_plate_gate_opener` | BG change applied |
 | `eventFlags & $001E` | `ir1F_gold_tile` instances | Individual plate occupied |
 
 ---

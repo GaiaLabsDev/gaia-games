@@ -1,5 +1,12 @@
 {
+    "360448": "ir1F_gold_tile",
     "360611": "ir1F_plate_gate_opener",
     "360807": "ir1E_cliff_mantel_a",
-    "360829": "ir1E_cliff_mantel_b"
+    "360829": "ir1E_cliff_mantel_b",
+    "360851": "ir1D_wind_melody",
+    "361072": "ir24_glowing_tile",
+    "361370": "ir26_bones",
+    "361566": "ir28_bones",
+    "361655": "ir26_journal_bones",
+    "361933": "ir1C_lily"
 }

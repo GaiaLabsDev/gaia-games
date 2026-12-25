@@ -36,7 +36,7 @@ cutscenes, and townsfolk with story-reactive dialogue.
 | Address | End | Size | Block Name | Description |
 |---------|-----|------|------------|-------------|
 | `$048000` | `$048003` | 4 | `sc01_smoke` | Chimney smoke puffs at seven map locations; bare RTL (animation from sprite set only) |
-| `$048004` | `$0480A7` | 164 | `sc01_actor_048004` | Ambient seabirds (×3) — RNG-timed east/west flight paths with wing-flap animation and bird cry SFX |
+| `$048004` | `$0480A7` | 164 | `sc01_seagull` | Ambient seabirds (×3) — RNG-timed east/west flight paths with wing-flap animation and bird cry SFX |
 | `$0480A8` | `$048133` | 140 | `sc01_girl1` | Red Light/Green Light counter — counts aloud, toggles flag `#02` (red/green), checks `#03` (catch) |
 | `$048134` | `$0481A7` | 116 | `sc01_girl2` | Red Light runner — sneaks west while green, gets caught at wall, sets `#03`, returns east |
 | `$0481A8` | `$0481EC` | 69 | `sc01_girl3` | Second runner — sneaks west, retreats after girl2's catch (`#03`); paired with girl1/girl2 |
