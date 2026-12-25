@@ -4,6 +4,7 @@
     "ArenaBetAgainAsk": "Asks \"Bet on the next card?\".",
     "ArenaBetPay": "Entry of arena_bet_pay_handlers: the stake is (tens digit +$52 × 10 + units digit +$50) × 10 G; GoldPayAndShow pays it (ArenaBetShortStart when the gold is short), then ArenaPayoutFind.",
     "ArenaBetResultText": "After a bet: adds the winnings to the gold and runs the result text, then ArenaBetAgainAsk.",
+    "ArenaBetShortStart": "Not enough gold for the bet: shows text_17AA37 (look inside your wallet) and sets ArenaBetShortText as the next step.",
     "ArenaBetShortText": "When the gold does not cover the stake (ArenaBetShortStart): \"The minimum is 100 G. How much do you want to bet?\" again, then ArenaBetShortTextBack.",
     "ArenaBetShortTextBack": "Runs the text, then goes back to the menu before (MenuBack).",
     "ArenaBettingAskBet": "Opens the dialogue window with \"The minimum is 100 G. How much do you want to bet?\" and goes on with ArenaStakeOpen.",

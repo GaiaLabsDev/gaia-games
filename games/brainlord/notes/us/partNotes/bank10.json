@@ -15,5 +15,6 @@
     "JadeResetPosition": "Puts the jade on the player.",
     "JadeSpeedTable": "Picks the speed table $1734 when the object is in box_101944, else $18B4.",
     "JadeTargetBesidePlayer": "Sets obj_move_script and obj_path_pos to a place beside the player, by the player's direction (jade_beside_player_offsets, or jade_beside_player_offsets_vram with a VRAM slot).",
-    "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in jade_touch_box; then flips bit 7 of $01B6."
+    "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in jade_touch_box; then flips bit 7 of $01B6.",
+    "JadeWalkAnimate": "Puts the player's direction (0-3) times 4 into +$60. When bit 1 of +$35 is set, stops the jade and tests the move; when it is free, clears that bit."
 }
