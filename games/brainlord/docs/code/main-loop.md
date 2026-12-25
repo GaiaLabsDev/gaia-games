@@ -68,7 +68,7 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
   | `$C1:7286` | the enemy record of an object (object +`$18`) | `ArenaOpponentRandom`, `EnemyGoldAdd`, `EnemyDropsGold`, `$C2:F648` |
   | `$C5:136D` | the load event or trigger record of an object (object +`$16`) | `Event1BDeleteIfFlag`, `ChestOpening`, `Event1DObject`, `Event1DStep2`, `$D4:38DD`, `$D4:5F2D`, `$D4:628D`, `$D4:62FC` |
   | `$D4:1534` | a speed table | `ObjectSetSpeedAt`, `$C3:1566`, `$C3:1A97`, `$C3:81F6`, `$D0:141D`, `$D4:9CAE` |
-  | `$C2:0511`, `$C3:6634`, `$C3:76EA`, `$C3:84BD`, `$C3:8E07`, `$C3:939A`, `$C3:9993`, `$C3:AC4B` | an animation from a table | `WoodnorSpawnShotObject`, `PigDrummer3AnimByDirection`, `ArenaFightersAnimByDirection1`–`6`, `SpellAnimByDirection` |
+  | `$C2:0511`, `$C3:6634`, `$C3:76EA`, `$C3:84BD`, `$C3:8E07`, `$C3:939A`, `$C3:9993`, `$C3:AC4B` | an animation from a table | `WoodnorSpawnShotObject`, `PigDrummer3AnimByDirection`, `ArenaArmoredGiantAnim`–`6`, `SpellAnimByDirection` |
   | `$D0:1010`, `$D0:19EC`, `$D1:0000` | an animation list, an animation, graphics | `$D0:14C2`–`$D0:14F0` |
   | `$D4:8AF4` | a tile list | `$D4:8F68` |
   | `PlayerStart` | compared with an object's handler | `$D4:55FF` |
