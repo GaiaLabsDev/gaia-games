@@ -1,5 +1,7 @@
 # Text
 
+Part of [How the program works](README.md).
+
 Texts are read byte by byte from the pointer at `$03D4` (`TextStep` and the blocks after it, up to `TextSkip1`). Every text ends with `$F7`. The type is `Text` in `regions/us/stringTypes.json`.
 
 ## Bytes

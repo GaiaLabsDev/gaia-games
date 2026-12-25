@@ -1,5 +1,7 @@
 # Menus and windows
 
+Part of [How the program works](README.md).
+
 The three parts of a menu in the listing (places, texts, handlers) are described in [text.md](text.md#menus). This page is about the code.
 
 ## Slots

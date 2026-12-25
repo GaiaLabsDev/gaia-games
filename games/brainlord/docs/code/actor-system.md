@@ -1,5 +1,7 @@
 # Objects (actors)
 
+Part of [How the program works](README.md).
+
 Everything that moves is an object: the player, the companions, people, enemies, shots, effects. An object is a slot of `$80` bytes in WRAM whose first three bytes are the address of its handler; the handler runs once per frame and replaces itself to change state. Read from the code; see [object-types.md](object-types.md) for what the types are and [room-loading.md](room-loading.md) for the lists in the map data.
 
 ## No script language

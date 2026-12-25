@@ -1,5 +1,7 @@
 # Shops and the arena
 
+Part of [How the program works](README.md).
+
 ## Shop lists
 
 25 lists at `$C1:83C2`, 64 bytes each: 16 entries (`shop_entry`) of an item word (category and id, see [items.md](items.md)) and a flag number. A text opens a list with a code such as `[ShopWeapons1]` ([text.md](text.md)). `local/brainlord/scripts/shop-lists.mjs` prints them (`25 0183C2` for all).

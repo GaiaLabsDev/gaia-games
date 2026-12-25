@@ -1,5 +1,7 @@
 # Sound
 
+Part of [How the program works](README.md).
+
 Code: the driver interface at `$C4:8000`–`$C4:89A3` (it calls itself "dboot ver1.03r") and the sound manager at `$C8:B800` ("sndmnger (c)1993 Opus corp."), which queues the requests of the game.
 
 ## The sound package

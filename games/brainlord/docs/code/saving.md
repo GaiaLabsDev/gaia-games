@@ -1,5 +1,7 @@
 # Saving
 
+Part of [How the program works](README.md).
+
 Code: `save_data` and `save_menu` (`$D4:0000` and up), `return_points`.
 
 ## Files

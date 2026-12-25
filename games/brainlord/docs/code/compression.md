@@ -1,5 +1,7 @@
 # Compression
 
+Part of [How the program works](README.md).
+
 Only the 49 room layer maps are compressed. Graphics, tile sets, palettes and sound are stored as they are; text uses a word dictionary ([text.md](text.md)).
 
 ## Room maps (`WordRLE`)

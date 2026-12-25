@@ -1,5 +1,7 @@
 # Code and data blocks
 
+Part of [How the program works](README.md).
+
 Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is `regions/us/blocks.json`; it changes only through `blocks`, and this page is kept in step by hand.
 
 - The borders are places that no private reference crosses (`local/brainlord/scripts/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.

@@ -23,25 +23,11 @@ The direct page stays at `$0000` (one `PHD`/`PLD` pair, no `TCD`). Object code k
 | `$D5`, `$D6` | room maps (the only compressed data), metatiles, cell tiles and properties, the Mode 7 map |
 | `$D7` | dialogue |
 
-How far the map can be trusted: both regions pass the byte-exact test, and every byte is a file, code, typed data or listed in [unknown-data.md](code/unknown-data.md). Code was found from Mesen2 code/data logs of the attract demo and the start of the game (title, intro, first town), then followed through pointers, handler tables and text routines; 618 routines that no logged run reached were added under strict rules (every path ends in a return or known code). Names were read from the code; most labels inside routines still have generated names. The Japanese map was carried over from the US one by a script and is not yet checked by hand ([us-jp-differences.md](us-jp-differences.md#how-this-was-found)).
+How far the map can be trusted: both regions pass the byte-exact test, and every byte is a file, code, typed data or listed in [unknown-data.md](code/unknown-data.md). Code was found from Mesen2 code/data logs of the attract demo and the start of the game (title, intro, first town), then followed through pointers, handler tables and text routines; 618 routines that no logged run reached were added under strict rules (every path ends in a return or known code). Names were read from the code; most labels inside routines still have generated names. The Japanese map was carried over from the US one by a script; its routine names, and part notes where the code differs, were checked by hand on 2026-12-25, its blocks not yet ([us-jp-differences.md](us-jp-differences.md#how-this-was-found)).
 
 ## The program
 
-| Page | About |
-|---|---|
-| [main-loop.md](code/main-loop.md) | start, interrupts, one frame, the display queues, video memory |
-| [room-loading.md](code/room-loading.md) | map entries, room headers, load events, triggers, spawn lists, tile sets, uploads |
-| [compression.md](code/compression.md) | the run length code of the room maps, the only compressed data |
-| [actor-system.md](code/actor-system.md) | objects: slots, fields, movement, hits |
-| [object-types.md](code/object-types.md) | what each object type is, enemy records, drops, sprites |
-| [items.md](code/items.md) | items, equipment, jades, magic |
-| [shops-and-arena.md](code/shops-and-arena.md) | shop lists, the arena |
-| [menus.md](code/menus.md) | windows, menus, the field menu |
-| [text.md](code/text.md) | text codes, dictionary, where the texts are |
-| [unknown-data.md](code/unknown-data.md) | free space, and data nobody reads |
-| [saving.md](code/saving.md) | save files, checks, return points |
-| [sound.md](code/sound.md) | the sound package, replacing samples and songs |
-| [blocks.md](code/blocks.md) | list of all code and data blocks |
+[code/README.md](code/README.md) explains how the systems fit together and lists the pages: main loop, room loading, compression, objects, object types, items, shops and the arena, menus, text, saving, sound, the list of blocks and the data not worked out.
 
 ## Memory and flags
 

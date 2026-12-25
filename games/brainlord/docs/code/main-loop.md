@@ -1,5 +1,7 @@
 # Start, interrupts and the main loop
 
+Part of [How the program works](README.md).
+
 Code: `interrupts_and_main_loop` (`$C0:F701`–`$C0:FFFF`), `fades_and_vblank_queue`, `vram_dma`.
 
 ## Start

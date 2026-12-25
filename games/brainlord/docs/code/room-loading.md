@@ -1,5 +1,7 @@
 # Room loading (map entry records and room headers)
 
+Part of [How the program works](README.md).
+
 Status: read from the code 2026-12-21 (`RoomLoad`, `$C8:C000`); map entry +0 and +5 on 2026-12-25. Analysis script: `local/brainlord/scripts/walk-map-entries.mjs` (the room maps themselves are extracted unpacked, see [compression.md](compression.md)).
 
 ## Scene change

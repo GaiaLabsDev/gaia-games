@@ -1,5 +1,7 @@
 # Data nobody reads, or not worked out
 
+Part of [How the program works](README.md).
+
 What is still `Binary` in `regions/us/blocks.json` without a known purpose, or typed but without a reader. Everything else that is `Binary` is read by code whose name says what it is (cell palettes, arena moves, a blank tile).
 
 ## Free space

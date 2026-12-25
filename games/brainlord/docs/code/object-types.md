@@ -1,5 +1,7 @@
 # Object types and enemy data
 
+Part of [How the program works](README.md).
+
 A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names an object type. The type indexes the handler table `spawn_handlers_016E01` (`$C1:6E01`, 100 long pointers). For enemies the same number is also the enemy id that selects graphics, palette and stats.
 
 Evidence marks used below:
