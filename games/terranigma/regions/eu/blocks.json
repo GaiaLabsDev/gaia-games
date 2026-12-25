@@ -2719,7 +2719,9 @@
                 "binary_0DB801": { "start": 899073, "end": 899137, "type": "Byte" },
                 "binary_0DB841": { "start": 899137, "end": 899144, "type": "scene_packed" },
                 "code_0DB848": { "start": 899144, "end": 899338, "type": "Code" },
-                "binary_0DB90A": { "start": 899338, "end": 902992, "type": "Binary" },
+                "binary_0DB90A": { "start": 899338, "end": 899370, "type": "Binary" },
+                "binary_0DB92A": { "start": 899370, "end": 899931, "type": "level_stats" },
+                "binary_0DBB5B": { "start": 899931, "end": 902992, "type": "Binary" },
                 "binary_0DC750": { "start": 902992, "end": 903073, "type": "Code" },
                 "binary_0DC7A1": { "start": 903073, "end": 917504, "type": "Binary" }
             }
