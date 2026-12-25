@@ -538,6 +538,7 @@
     "254917": "SpellSlowObject",
     "255174": "SpellSlowCastAnim",
     "255228": "SpellFindEnemyOnScreen",
+    "255282": "spell_on_target_time",
     "255284": "SpellOnTargetStart",
     "255405": "SpellHomeOnEnemy",
     "256230": "SpellStop",
@@ -554,5 +555,6 @@
     "257269": "SpellFindEnemyInBox",
     "257401": "SpellDeleteNextFrame",
     "257406": "SpellSpawnTrail",
-    "257457": "SpellSpawnTrailObject"
+    "257457": "SpellSpawnTrailObject",
+    "257484": "spell_move_table"
 }

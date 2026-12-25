@@ -32,7 +32,7 @@ Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 
 
 ## Drops
 
-`drops_02E78D` (`$C2:E78D`): 74 records of 9 bytes, indexed by the drop byte: graphics pointer, animation pointer, palette id, one word that is always 0 and that the two readers do not use. Only 12 records differ from the default record (id 0). Picking a drop up sets flag 700 + id, so each is given once. Enemy records in the map lists use these:
+`drop_records` (`$C2:E78D`): 74 records of 9 bytes, indexed by the drop byte: graphics pointer, animation pointer, palette id, one word that is always 0 and that the two readers do not use. Only 12 records differ from the default record (id 0). Picking a drop up sets flag 700 + id, so each is given once. Enemy records in the map lists use these:
 
 | Drop | Records | What it is | Evidence |
 |---|---|---|---|

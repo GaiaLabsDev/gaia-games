@@ -4,6 +4,7 @@
     "332618": "arena_scene_changes",
     "349558": "chest_contents",
     "351506": "event19_flag_steps",
+    "351522": "tile_step_sequences",
     "351601": "random_cell_pairs",
     "351675": "door_drop_ids",
     "351739": "tile_swap_spawn_words",
