@@ -908,6 +908,7 @@
     "windows_02A20C": "window_defs",
     "word_000E5C": "window_slide_step",
     "words_006C4D": "pad_direction_speeds",
+    "words_0097A6": "knockback_speeds",
     "words_00985A": "cell_push_speeds",
     "words_0098BB": "cell_ahead_offsets",
     "words_0216CF": "ahead_point_offsets8",

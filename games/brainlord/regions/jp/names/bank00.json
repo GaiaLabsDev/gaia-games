@@ -291,6 +291,7 @@
     "38221": "PlayerPushMove",
     "38270": "MagicWalletGoldTick",
     "38504": "PoisonEffect",
+    "38822": "knockback_speeds",
     "39002": "cell_push_speeds",
     "39018": "direction_turn_rows",
     "39099": "cell_ahead_offsets",

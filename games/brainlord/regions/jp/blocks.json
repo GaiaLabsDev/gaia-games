@@ -601,7 +601,7 @@
                 "words_00974E": { "start": 38734, "end": 38750, "type": "Word" },
                 "words_00975E": { "start": 38750, "end": 38786, "type": "Word" },
                 "words_009782": { "start": 38786, "end": 38822, "type": "Word" },
-                "words_0097A6": { "start": 38822, "end": 38858, "type": "Word" },
+                "knockback_speeds": { "start": 38822, "end": 38858, "type": "Word" },
                 "words_0097CA": { "start": 38858, "end": 38894, "type": "Word" },
                 "words_0097EE": { "start": 38894, "end": 38930, "type": "Word" },
                 "words_009812": { "start": 38930, "end": 38966, "type": "Word" },

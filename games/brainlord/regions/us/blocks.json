@@ -600,7 +600,7 @@
                 "words_009875": { "start": 39029, "end": 39045, "type": "Word" },
                 "words_009885": { "start": 39045, "end": 39081, "type": "Word" },
                 "words_0098A9": { "start": 39081, "end": 39117, "type": "Word" },
-                "words_0098CD": { "start": 39117, "end": 39153, "type": "Word" },
+                "knockback_speeds": { "start": 39117, "end": 39153, "type": "Word" },
                 "words_0098F1": { "start": 39153, "end": 39189, "type": "Word" },
                 "words_009915": { "start": 39189, "end": 39225, "type": "Word" },
                 "words_009939": { "start": 39225, "end": 39261, "type": "Word" },

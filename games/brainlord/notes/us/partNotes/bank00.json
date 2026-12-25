@@ -150,6 +150,7 @@
     "JoypadUpdateSub": "Called only by JoypadUpdate.",
     "JumpIndirect82": "JML [arg_ptr1]: object handler call.",
     "JumpIndirect85": "JML [arg_ptr2].",
+    "knockback_speeds": "Four records of 8 bytes, one per direction (taken as the opposite of the player's direction): the X and Y speed of the player's knockback (PlayerKnockback, PlayerShieldKnockback, PlayerShieldTest), then two words these readers do not use.",
     "MagicWalletGoldTick": "Every 3,600 frames while the player faces one of the four main directions: adds 1 to gold_to_add when the Magic Wallet (item $0E) is held, up to 5,000.",
     "MainLoop": "Waits until NMI sets $A5, then runs one frame: PPU regs, scroll, OAM DMA, joypad, object slots $0400.. step $80 via JML [$82].",
     "MainLoopEndFrame": "STZ $A5; JML MainLoop.",
