@@ -1,0 +1,20 @@
+{
+    "114": "hdmaEnableShadow",
+    "139": "mapHeaderPtr",
+    "256": "frameCounter",
+    "258": "frameCounter+2",
+    "260": "boyPadPressed",
+    "293": "nmiCallback",
+    "296": "nmiCallbackNext",
+    "2286": "mapWidth",
+    "2288": "mapHeight",
+    "2290": "mapWidthPx",
+    "2292": "mapHeightPx",
+    "2294": "mapScrollMaxX",
+    "2296": "mapScrollMaxY",
+    "2779": "mapId",
+    "3782": "boyPadHeld",
+    "3910": "mapRowStride",
+    "3974": "mapOriginX",
+    "3976": "mapOriginY"
+}
