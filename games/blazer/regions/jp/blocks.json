@@ -861,9 +861,10 @@
                 "binary_0609F6": { "start": 395766, "end": 425984, "type": "Binary" }
             }
         },
-        "unmapped_068000": {
+        "data_anim_palette_cycles": {
             "parts": {
-                "binary_068000": { "start": 425984, "end": 458752, "type": "Binary" }
+                "PaletteAnimLists": { "start": 425984, "end": 440320, "type": "&unk11" },
+                "binary_06B800": { "start": 440320, "end": 458752, "type": "Binary" }
             }
         },
         "unmapped_070000": {

@@ -95,5 +95,15 @@
             "Byte",
             "&Binary"
         ]
+    },
+    "unk11": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "&Binary",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }

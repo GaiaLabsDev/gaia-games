@@ -2,6 +2,7 @@
   "unreleased": {
     "binary_006E73": "gv_obj_up_above_boss_marker_0070F4",
     "binary_006EA6": "gv_obj_up_above_backdrop_007127",
+    "binary_068000": "PaletteAnimLists",
     "binary_0FAC54": "gv_enemy_walking_bush_0FAB9A",
     "binary_0FBC5D": "se_enemy_jellyfish_0FBBA3",
     "chunk_001CEA": "StartIdleUp",
@@ -235,6 +236,8 @@
     "code_0FE948": "mc_enemy_chess_knight_0FE88E",
     "code_0FEC4F": "we_enemy_firefly_0FEB95",
     "code_0FEE49": "we_enemy_arc_jet_0FED8F",
-    "loc_00299B": "RunHazardPuff"
+    "loc_00299B": "RunHazardPuff",
+    "unmapped_068000": "data_anim_palette_cycles",
+    "unmapped_06B800": "data_anim_palette_cycles"
   }
 }
