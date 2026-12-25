@@ -2173,7 +2173,7 @@
                 "Event39": { "start": 1366291, "end": 1367819, "type": "Code" },
                 "tile_frames_14DF0B": { "start": 1367819, "end": 1367898, "type": "tile_frames" },
                 "tile_pieces_14DF5A": { "start": 1367898, "end": 1368220, "type": "tile_pieces" },
-                "DragonStep8Object": { "start": 1368220, "end": 1368458, "type": "Code" }
+                "Event39TilesObject": { "start": 1368220, "end": 1368458, "type": "Code" }
             }
         }
     },
