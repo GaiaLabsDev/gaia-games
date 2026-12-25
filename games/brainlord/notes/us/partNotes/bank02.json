@@ -177,6 +177,8 @@
     "FlagClear": "Clears bit A of $7E:8158.",
     "FlagSet": "Sets bit A of the flag array $7E:8158.",
     "FlagTest": "Carry = bit A of $7E:8158.",
+    "gold_50_anim": "Shows the digits 5 and 0 (tiles $05, $00) spreading apart, holding $42 frames and closing.",
+    "gold_drop_amounts": "Gold of a drop and the animation that shows its amount (digit tiles spreading out, holding, then closing). The animations are named after the first amount that uses them: amounts from $0578 to $1F40 also use gold_1000_anim, and $0000, $3A98-$C350 use gold_10000_anim, whose digits are the same.",
     "GoldAdd": "Adds $72 to the 24-bit gold, capped at 9,999,999.",
     "GoldAddAndShow": "Adds gold and draws the new amount.",
     "GoldDrawStatus": "Draws the gold with other digits in the status display.",
