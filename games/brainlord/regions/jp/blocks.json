@@ -191,7 +191,7 @@
                 "TextFnNothing": { "start": 181554, "end": 182302, "type": "Code" },
                 "menu_yes_no": { "start": 182302, "end": 182312, "type": "menu_2" },
                 "TextStepCodes2": { "start": 182312, "end": 186636, "type": "Code" },
-                "text_fill_tiles": { "start": 186636, "end": 187148, "type": "Binary" },
+                "text_fill_tiles": { "start": 186636, "end": 187148, "type": "Word" },
                 "text_scroll_steps": { "start": 187148, "end": 187172, "type": "@Code" },
                 "TextScroll2To1Top": { "start": 187172, "end": 187981, "type": "Code" },
                 "words_02DE4D": { "start": 187981, "end": 188045, "type": "Word" },
@@ -265,7 +265,7 @@
                 "SoundDriverInit": { "start": 571392, "end": 571464, "type": "Code" },
                 "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
-                "sound_ids": { "start": 571881, "end": 572011, "type": "Binary" },
+                "sound_ids": { "start": 571881, "end": 572011, "type": "Byte" },
                 "SoundDriverNothing3": { "start": 572011, "end": 572012, "type": "Code" },
                 "binary_08BA6C": { "start": 572012, "end": 573440, "type": "Binary" }
             }
