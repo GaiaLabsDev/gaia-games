@@ -298,6 +298,7 @@
     "1345080": "LaserTurretShotHitHold",
     "1345098": "LaserTurretShotHitEnd",
     "1345106": "LaserTurretShieldHit",
+    "1345203": "laser_turret_shot_anims",
     "1345231": "laser_turret_move_script",
     "1345496": "SpawnType2C",
     "1345539": "Type2CObject",

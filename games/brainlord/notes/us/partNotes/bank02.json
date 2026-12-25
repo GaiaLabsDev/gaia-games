@@ -36,6 +36,7 @@
     "ArenaStakeInputStep": "Input of the stake (ArenaStakeInput); cancel goes back.",
     "ArenaStakeOpen": "Opens the stake window (window_defs+28) with the stake digits, then ArenaStakeInputStep.",
     "ArenaStakeUp": "Raises the digit picked by +$62 and redraws the stake.",
+    "arrow_anims": "Animation of an arrow by direction (0 up, 1 right, 2 down, 3 left), started by AttackBowObject.",
     "AttackBoomerangBounceBack": "After a wall: flies back towards the player (move script 5) until it is clear of the wall, then AttackBoomerangReturn; also caught within 8 pixels.",
     "AttackBoomerangCurve": "Second move script of the throw, by its direction (move_scripts_table_02072E); at its end or on a wall it turns towards the player (AttackBoomerangReturn).",
     "AttackBoomerangObject": "Object started by AttackBoomerang (in [$D_arg_ptr1]).",

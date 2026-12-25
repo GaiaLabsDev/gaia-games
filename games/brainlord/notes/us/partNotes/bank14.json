@@ -292,6 +292,7 @@
     "Events1B1CGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "HealSceneStart": "Spawns the long healing lights and waits 64 frames.",
     "JadesRemove": "Both jade slots empty.",
+    "laser_turret_shot_anims": "Animation of a laser turret shot by its direction (+$60, 0-3): two animations, each used twice.",
     "LaserTurretBeam": "Counts the pause +$64 down; while +$56 runs, raises +$58 each frame, and after it waits $40 frames. Otherwise, when the player is in line (ObjectInLine) and bit 0 of that direction differs from +$60, starts again with +$56 = $34 and +$58 = $16.",
     "LaserTurretBObject": "Object spawned by LaserTurretB.",
     "LaserTurretPatrol": "Moves to and fro along a line (turns back at a wall), faster while firing. When the player is in line it fires (LaserTurretBeam): two shots towards the player, the second with a move script.",

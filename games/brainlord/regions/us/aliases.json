@@ -871,6 +871,8 @@
     "pointer_table_009BD2": "morning_star_swing_shield_anims",
     "pointer_table_009BDE": "morning_star_back_shield_anims",
     "pointer_table_009BEA": "morning_star_swing_back_shield_anims",
+    "pointer_table_02068B": "arrow_anims",
+    "pointer_table_1486C2": "laser_turret_shot_anims",
     "pointer_table_14B3A0": "platinum_boss_body_boxes",
     "return_points_065B7B": "return_point_table",
     "scene_changes_05134A": "arena_scene_changes",
