@@ -192,7 +192,7 @@
             "map_1F2CE6": {"start":2058534,"end":2058675,"type":"Tilemap","compressed":true}
         },
         "dark_castoth_lair": {
-            "map_babel_castoth": {"start":1703858,"end":1703936,"type":"Tilemap","compressed":true},
+            "map_babel_castoth": {"start":1703858,"end":1703923,"type":"Tilemap","compressed":true},
             "map_babel_darklair_effect": {"start":1918931,"end":1919555,"type":"Tilemap","compressed":true},
             "pal_castoth_dark": {"start":2050650,"end":2050842,"type":"Palette"}
         },
@@ -1056,9 +1056,9 @@
     },
     "sky_garden": {
         "": {
-            "gfx_garden_enemies": {"start":2092001,"end":2097152,"type":"Bitmap","compressed":true},
+            "gfx_garden_enemies": {"start":2092001,"end":2097147,"type":"Bitmap","compressed":true},
             "gfx_garden": {"start":1020133,"end":1031462,"type":"Bitmap","compressed":true},
-            "gfx_descent_sprites": {"start":1962111,"end":1966080,"type":"Bitmap","compressed":true},
+            "gfx_descent_sprites": {"start":1962111,"end":1966073,"type":"Bitmap","compressed":true},
             "map_garden_underside_effect": {"start":884590,"end":884736,"type":"Tilemap","compressed":true},
             "set_garden": {"start":1796994,"end":1798089,"type":"Tileset","compressed":true},
             "set_garden_underside": {"start":1840134,"end":1841102,"type":"Tileset","compressed":true},
@@ -1280,7 +1280,10 @@
             "filler_0FBFF9": {"start":1032185,"end":1032192,"type":"Filler"},
             "filler_179FF6": {"start":1548278,"end":1548288,"type":"Filler"},
             "filler_17AFF9": {"start":1552377,"end":1552384,"type":"Filler"},
-            "filler_17BFFF": {"start":1556479,"end":1556480,"type":"Filler"}
+            "filler_17BFFF": {"start":1556479,"end":1556480,"type":"Filler"},
+            "filler_19FFF3": {"start":1703923,"end":1703936,"type":"Filler"},
+            "filler_1DFFF9": {"start":1966073,"end":1966080,"type":"Filler"},
+            "filler_1FFFFB": {"start":2097147,"end":2097152,"type":"Filler"}
         }
     },
     "unused": {
