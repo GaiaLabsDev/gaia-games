@@ -2,6 +2,7 @@
     "690723": "ec0E_barrier2",
     "690778": "ec0E_barrier3",
     "690833": "ec0E_barrier4",
+    "692501": "ir1F_stone_guard5",
     "697009": "SetPlayerIgnoreContactFlag",
     "697066": "EnemyPositionSnap",
     "697152": "EnemyInitBasic",
@@ -15,6 +16,8 @@
     "697423": "dm41_actor_0AA50C",
     "697787": "dm43_elevator_stop_y",
     "697820": "dm43_elevator_stop_x",
+    "706274": "sg4E_nitropede1",
+    "706299": "sg4E_nitropede2",
     "711111": "unused_window_config",
     "714115": "sp5C_ceiling_skuddle",
     "720689": "unused_random_position_noref"
