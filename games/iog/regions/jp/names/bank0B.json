@@ -185,6 +185,7 @@
     "781780": "FormatBcdNumber_TensLoop",
     "781792": "FormatBcdNumber_Pack",
     "781815": "FormatBcdNumber_Overflow",
+    "781835": "DiaryReadJoy2_noref",
     "781843": "DiaryAwaitButtonRelease_noref",
     "781912": "DiaryMenuVBlankHandler",
     "782246": "sE7_space_bg_scroll",
