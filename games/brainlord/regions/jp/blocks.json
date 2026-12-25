@@ -1668,7 +1668,7 @@
                 "code_table_024687": { "start": 149127, "end": 149130, "type": "@Code" },
                 "ShopJadesPriceOffer": { "start": 149130, "end": 149947, "type": "Code" },
                 "code_table_0249BB": { "start": 149947, "end": 149950, "type": "@Code" },
-                "ShopJadesStep6Next": { "start": 149950, "end": 150481, "type": "Code" }
+                "ShopJadesBuyOffer": { "start": 149950, "end": 150481, "type": "Code" }
             }
         },
         "text_events": {
