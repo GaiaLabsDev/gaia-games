@@ -86,6 +86,14 @@ differences:
   - JP clears WRAM with CPU loops; US uses `DmaFixedByteFill`.
   - `DmaRomToWram` in JP has only the software copy path, with no hardware DMA.
   - `SceneScriptMain` in JP rebuilds the collision layer in every scene; US skips scene `$F7`.
+- **Actors that differ in one place.** These JP actors carry the US name; each is spawned in the same scenes as in
+  US and runs the same code except for:
+  - `mtA2_mushroom_drop_gate`, `mtA5_mushroom_drop_gate_a` and `_b`: JP does not take the Mushroom Drops away
+    (no `RemoveItem ( #1A )`).
+  - `ec0F_king_bat` and `ec0F_sub_bat1`–`4`: JP removes them at spawn when flag word `$0105` is set.
+  - `btF4_neo_male_vampire`: JP spawns no extra child at the end (US `SpawnAfterFlags`).
+  - `btF4_neo_female_vampire` and `mu67_female_vampire`: the first header byte is `$00` in JP (`$16` and `$17` in
+    US); the JP `mu67_female_vampire` also clears `enemiesRemaining` and `enemiesRemainingBcd`.
 - **Frame and NMI.**
   - `UpdateFrameRender` in JP writes the OAM end mark itself.
   - `NmiHandler` in JP skips the ad hoc VRAM DMA while display mode bits 1 or 2 are set.
@@ -108,4 +116,6 @@ differences:
 
 The JP map has the US block structure for banks `$00`, `$02` and `$03`, and the actor and thinker data parts of banks
 `$04`–`$0B`: each cut at its JP twin and named as in US. JP has 619 blocks where US has 864; 142 JP actor
-headers have no US twin yet and keep generated names.
+headers had no US twin by spawn slot. Of these, 100 now have their US name: 74 with the same header and code (only
+addresses differ), 26 checked one by one, scene by scene. 33 keep generated names: generic one-line defs shared by
+several US actors, and JP actors with no US counterpart.

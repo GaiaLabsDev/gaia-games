@@ -105,7 +105,7 @@
         },
         "chunk_058000": {
             "parts": {
-                "actor_def_058000": { "start": 363165, "end": 363391, "type": "actor-def" }
+                "ir1C_kara": { "start": 363165, "end": 363391, "type": "actor-def" }
             }
         },
         "chunk_098000": {
@@ -115,7 +115,7 @@
         },
         "chunk_0A8000": {
             "parts": {
-                "actor_def_0A8000": { "start": 688128, "end": 690148, "type": "actor-def" }
+                "ec0D_canal_worm": { "start": 688128, "end": 690148, "type": "actor-def" }
             }
         },
         "spriteset_pickups_effects": {
@@ -125,7 +125,7 @@
         },
         "chunk_0B8000": {
             "parts": {
-                "actor_def_0B8000": { "start": 753664, "end": 756708, "type": "actor-def" }
+                "btF5_neo_fanger": { "start": 753664, "end": 756708, "type": "actor-def" }
             }
         },
         "scanline_band_hdma_thinker": {

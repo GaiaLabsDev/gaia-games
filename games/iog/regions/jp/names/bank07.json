@@ -56,6 +56,7 @@
     "510550": "eu97_dark_medicine",
     "510830": "eu94_employee",
     "511118": "eu91_peeking_man",
+    "511177": "euro_bg_scroll_actor",
     "511190": "eu9D_slaves",
     "511551": "eu9D_bones",
     "511578": "eu91_shop_queue",
@@ -69,11 +70,15 @@
     "515405": "eu95_neils_father",
     "515652": "eu95_neils_mother",
     "515798": "eu95_neil",
+    "516077": "eu91_book",
     "516152": "eu93_found",
     "516253": "eu9D_altar",
     "516400": "eu9A_friezer",
     "516518": "eu9A_max",
     "516619": "eu9A_rudy",
     "516706": "mtA0_intro",
+    "516849": "mtA2_mushroom_drop_gate",
+    "516929": "mtA5_mushroom_drop_gate_a",
+    "517009": "mtA5_mushroom_drop_gate_b",
     "517113": "gw85_spin_dash_gate"
 }

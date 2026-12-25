@@ -68,6 +68,7 @@
     "573119": "pyD6_vader_barrier_upper",
     "573410": "pyD6_vader_barrier_lower",
     "573647": "pyD7_sliding_wall",
+    "573796": "pyD7_actor_08C57F",
     "573871": "pyD9_dangerslide_controller",
     "574159": "pyD4_falling_orb",
     "574304": "pyDA_lithograph1",
@@ -263,6 +264,7 @@
     "585519": "FireflyParticle",
     "585559": "FireflyParticleFrameLoop",
     "585574": "DarkSpaceRestoreControl",
+    "585628": "sEA_solid_arm",
     "586989": "idle_sprite_display",
     "586992": "IdleSpriteDisplayInit"
 }
