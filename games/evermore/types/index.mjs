@@ -217,6 +217,27 @@ function longPointer() {
 }
 
 /**
+ * ScriptBranch: the operand of a script branch, a signed 16-bit distance from the byte after it.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function scriptBranch() {
+    return {
+        size: 2,
+        target: 'Script',
+        read(rom, position) {
+            const distance = (rom[position] | rom[position + 1] << 8) << 16 >> 16;
+            return { target: position + 2 + distance };
+        },
+        write(target, position) {
+            const distance = target.location - (position + 2);
+            if (distance < -0x8000 || distance > 0x7FFF) throw new Error(`No branch at ${position.toString(16)} can reach ${target.location.toString(16)}`);
+            return [distance & 0xFF, distance >> 8 & 0xFF];
+        },
+    };
+}
+
+/**
  * TextPointer: an entry of the display text table ($91:D000). Bits 0-14 are an offset in the lower half of a bank,
  * bits 15-22 the bank - $C0, bit 23 is set when the text is packed. One member type per form, so that the struct
  * variants of `TextRef` give a plain text and a packed one different target types.
@@ -251,6 +272,7 @@ const number24 = {
 /** The member types of the game */
 export default () => ({
     ScriptPointer: scriptPointer(),
+    ScriptBranch: scriptBranch(),
     PointerHigh: mirrorPointer(0x80),
     PointerLow: mirrorPointer(0xC0),
     NamePointer: namePointer(),
