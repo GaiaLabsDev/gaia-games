@@ -3,5 +3,15 @@
         "types": [
             "ScriptPointer"
         ]
+    },
+    "MapTileRefHigh": {
+        "types": [
+            "PointerHigh"
+        ]
+    },
+    "MapTileRefLow": {
+        "types": [
+            "PointerLow"
+        ]
     }
 }

@@ -140,5 +140,33 @@ function scriptPointer() {
     };
 }
 
+/**
+ * A 3-byte CPU address that keeps the mirror the game wrote: `PointerHigh` in the banks $80-$BF (upper halves only),
+ * `PointerLow` in the banks $C0-$FF. The plain `@` pointer type needs a typed target; these give a label to a place
+ * inside `Binary` data too. A pointer into the ROM header ($00:FFB0 and up) stays a number.
+ *
+ * @param {number} base $80 or $C0
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function mirrorPointer(base) {
+    return {
+        size: 3,
+        target: 'Binary',
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
+            const location = (value >> 16 & 0x3F) << 16 | value & 0xFFFF;
+            if (location >= 0xFFB0 && location < 0x10000) return value;
+            return { target: location };
+        },
+        write(target, position) {
+            const location = target.location;
+            if (base === 0x80 && !(location & 0x8000)) {
+                throw new Error(`No pointer of the $80 banks at ${position.toString(16)} can reach ${location.toString(16)}`);
+            }
+            return [location & 0xFF, location >> 8 & 0xFF, (location >> 16 | base) & 0xFF];
+        },
+    };
+}
+
 /** The member types of the game */
-export default () => ({ ScriptPointer: scriptPointer() });
+export default () => ({ ScriptPointer: scriptPointer(), PointerHigh: mirrorPointer(0x80), PointerLow: mirrorPointer(0xC0) });
