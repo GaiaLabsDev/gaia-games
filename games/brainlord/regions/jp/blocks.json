@@ -127,6 +127,7 @@
             }
         },
         "sprite_animation": {
+            "movable": true,
             "index": 3840,
             "parts": {
                 "PaletteSlotsReset": { "start": 117504, "end": 117588, "type": "Code" },
