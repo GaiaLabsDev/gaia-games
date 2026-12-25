@@ -212,7 +212,7 @@ tables. Both advance the allocation state.
 Three-stage pipeline: `SpcFadeOutHandshake` handshakes via APUIO0 (`$2140`),
 `SpcTransferMusicData` sends the data with a confirmation protocol,
 `LoadMusicFromTransitionState` resolves a music ID from `musicTransitionState`
-(`$06FA`) to a `music_array` pointer and starts `SpcBlockTransfer`.
+(`$06FA`) to a `music_pointer_array` pointer and starts `SpcBlockTransfer`.
 
 ### Ad-hoc VRAM DMA (`$03F1D0`–`$03F201`)
 
@@ -235,7 +235,7 @@ writes outside the normal V-Blank pipeline.
 | `$03E173` | `SetupHdmaChannel_Direct` | configure HDMA channel (direct mode) |
 | `$03E1AA` | `SpcFadeOutHandshake` | `$F1` fade-out handshake via `APUIO0` (`$2140`); the transfer starts once the SPC's fade has ended |
 | `$03E1D6` | `SpcTransferMusicData` | send data with confirmation protocol |
-| `$03E21E` | `LoadMusicFromTransitionState` | resolve `musicTransitionState` → `music_array` → transfer |
+| `$03E21E` | `LoadMusicFromTransitionState` | resolve `musicTransitionState` → `music_pointer_array` → transfer |
 | `$03F1D0` | `DmaAdhocVramBlock` | one-shot VRAM transfer from `$7F0C03` queue |
 
 ### Cross-references

@@ -44,9 +44,9 @@
                 "table_01AD90": { "start": 109968, "end": 110702, "type": "&Binary" }
             }
         },
-        "table_01B06E": {
+        "move_chain_table": {
             "parts": {
-                "table_01B06E": { "start": 110702, "end": 115564, "type": "&delta-node" }
+                "move_chain_table": { "start": 110702, "end": 115564, "type": "&delta-node" }
             }
         },
         "math_lookup_tables": {
@@ -65,9 +65,9 @@
                 "string_templates": { "start": 117373, "end": 117655, "type": "&DialogString" }
             }
         },
-        "music_array": {
+        "music_pointer_array": {
             "parts": {
-                "music_array": { "start": 117655, "end": 117745, "type": "@Binary" }
+                "music_pointer_array": { "start": 117655, "end": 117745, "type": "@Binary" }
             }
         },
         "parallax_table": {
@@ -92,14 +92,14 @@
                 "body_table": { "start": 121242, "end": 121296, "type": "body-entry" }
             }
         },
-        "table_01D9D0": {
+        "will_ability_damage_table": {
             "parts": {
-                "table_01D9D0": { "start": 121296, "end": 121320, "type": "&Binary" }
+                "will_ability_damage_table": { "start": 121296, "end": 121320, "type": "&Binary" }
             }
         },
-        "table_01D9E8": {
+        "freedan_ability_damage_table": {
             "parts": {
-                "table_01D9E8": { "start": 121320, "end": 121345, "type": "&Binary" }
+                "freedan_ability_damage_table": { "start": 121320, "end": 121345, "type": "&Binary" }
             }
         },
         "chunk_028000": {
