@@ -101,6 +101,7 @@
     "238539": "ClearStateLoop",
     "238550": "LookupMapName",
     "238590": "LookupMapNameMiss",
+    "238594": "IrisCircleEffect",
     "238796": "IrisCircleEvenFrame",
     "238982": "WorldMapSplitEffect",
     "239011": "SplitOpeningSequence",
