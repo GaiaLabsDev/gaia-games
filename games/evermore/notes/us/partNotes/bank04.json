@@ -8,9 +8,10 @@
     "formula_names": "Names of the 35 alchemy formulas, in alphabetical order.",
     "formula_power": "A strength word for each of the 35 formulas, in the order of formula_names (index = formula number × 2). From the Casual Run notes; reader not traced.",
     "formula_script_table": "Pointers to formula_scripts; entry 0 is 0, entry n + 1 is formula n of formula_names.",
-    "formula_scripts": "35 records, one per formula, in the order of formula_names except that Fire Power comes before Fireball: a long pointer to 15-byte records in bank $C8 ($C8:0164 on, one after the other; their bytes look like event script code, not checked) and a 0 byte.",
+    "formula_scripts": "The entries of object_script_table for the 35 formulas, in the order of formula_names except that Fire Power comes before Fireball: a long pointer to a byte script in bank $C8 (ObjectScriptRun) and a flag byte.",
     "names_0460AE": "Names and descriptions in plain text: currencies, weapons, armour, formulas, ingredients, goods, charms, and texts of the debug and credits screens.",
-    "weapon_data": "15 weapons of 36 bytes, in the order swords, axes, spears, then the three bazooka shells: +$00 attack power, +$02 name, +$04 and +$06 not known, +$08 eleven words of offsets in bank $C4 (not traced), +$1E a number that goes up by 2 per weapon, from $28; +$20, +$22 zero. The name pointers lead to the weapon names in bank $C4.",
+    "object_script_table": "Entries of 4 bytes from $C4:3E3A to $C4:599A (1,752 in all; formula_scripts is a run inside it): a long pointer to a byte script in banks $C7-$C9 and a flag byte. ObjectScriptStart takes an entry by its offset from $C4:0000 in X; code_108124 tests flag bits 7 and 6. Callers keep such offsets in tables: the weapon records, formula_script_table and the word lists before this table.",
+    "weapon_data": "15 weapons of 36 bytes, in the order swords, axes, spears, then the three bazooka shells: +$00 attack power, +$02 name, +$04 and +$06 not known, +$08 eleven offsets of object_script_table entries (scripts for the weapon's moves, not traced one by one), +$1E a number that goes up by 2 per weapon, from $28; +$20, +$22 zero. The name pointers lead to the weapon names in bank $C4.",
     "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names.",
     "weapon_table": "Pointers to weapon_data by weapon number × 2; entry 0 (no weapon) is 0."
 }

@@ -105,5 +105,11 @@
         "types": [
             "&FormulaScript$C4"
         ]
+    },
+    "ObjectScriptEntry": {
+        "types": [
+            "LongPointer",
+            "Byte"
+        ]
     }
 }

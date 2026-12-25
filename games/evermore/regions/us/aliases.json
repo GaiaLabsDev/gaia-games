@@ -7,6 +7,7 @@
     "binary_043894": "armor_table",
     "binary_0438E6": "weapon_data",
     "binary_043B02": "armor_data",
+    "binary_043E3A": "object_script_table",
     "binary_0458A2": "formula_scripts",
     "binary_045B9C": "alchemy_level_progress",
     "binary_045BA5": "alchemy_level_multiplier",
