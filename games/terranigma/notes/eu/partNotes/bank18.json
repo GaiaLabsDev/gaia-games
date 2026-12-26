@@ -1,5 +1,6 @@
 {
     "binary_180000": "Drawn as 64 rows of 64 bytes it shows a round shape: a map of one byte a cell (Mode 7 style, $AF/$A7 the background). Reader not found.",
+    "binary_187FF7": "The last 9 bytes before $18:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_188B3F": "1 bytes of $6B.",
     "binary_188B6B": "1 bytes of $D3.",
     "binary_188F7E": "1 bytes of $6B.",

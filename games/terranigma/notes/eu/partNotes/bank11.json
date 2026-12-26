@@ -1,4 +1,5 @@
 {
+    "binary_117FE2": "The last 30 bytes before $11:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_11815C": "101 bytes of $00 between two routines: unused space.",
     "binary_11D286": "1 bytes of $D4.",
     "binary_11E1CB": "1 bytes of $D4.",

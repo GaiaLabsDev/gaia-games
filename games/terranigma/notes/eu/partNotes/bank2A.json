@@ -1,3 +1,4 @@
 {
-    "binary_2A7FFD": "3 bytes of $00."
+    "binary_2A7FFD": "3 bytes of $00.",
+    "binary_2AFFEC": "The last 20 bytes before $2B:0000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding."
 }

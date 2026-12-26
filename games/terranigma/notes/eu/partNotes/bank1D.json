@@ -1,4 +1,5 @@
 {
+    "binary_1D7FF1": "The last 15 bytes before $1D:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_1D807E": "8-byte records (08 DF 00 90 00 80 00 07 ...), the first item after the word table at $9D:8000 (its first word, $007E, points here). Reader not found.",
     "binary_1DFFFA": "The last 6 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
 }

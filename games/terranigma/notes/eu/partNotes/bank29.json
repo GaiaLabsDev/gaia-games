@@ -1,3 +1,4 @@
 {
+    "binary_297FEE": "The last 18 bytes before $29:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_29FFFF": "1 bytes of $0C."
 }
