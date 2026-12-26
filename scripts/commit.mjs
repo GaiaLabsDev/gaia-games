@@ -5,7 +5,9 @@
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
 //    Every step must pass. In a region that never passed its byte-exact test, a step may fail only if it also failed at
-//    the last commit made with this command: what once worked must keep working.
+//    the last commit made with this command: what once worked must keep working. A metrics number that went down
+//    (fewer bytes verified, more disputed, more Binary) is refused too, unless a new line "- Metrics <region>: <why>" of
+//    games/<game>/CHANGELOG.md says why; when the tools changed since the last commit here, it only warns.
 // 2. Writes what the gate measured to metrics/<game>/, and commits games/<game>/ and metrics/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
 //    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
 //    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
@@ -23,7 +25,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { localDir } from './local.mjs';
-import { writeReport } from './metrics.mjs';
+import { explained, readReport, setbacks, writeReport } from './metrics.mjs';
 import { planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
@@ -59,6 +61,21 @@ export function gateProblems(gate, before) {
         else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit`);
     }
     return problems;
+}
+
+/**
+ * What became worse in a region's metrics since its last report, and is not explained by a new "- Metrics <region>: <why>"
+ * line of the game's changelog: ["jp: 120 fewer bytes are verified ..."]. `changelog` is the file now, `older` at HEAD
+ */
+export function metricsSetbacks(root, id, reports, changelog, older) {
+    const found = [];
+    for (const report of reports) {
+        const before = readReport(root, id, report.region);
+        if (!before?.rom || before.rom.sha1 !== report.rom?.sha1 || !before.groups || !report.groups) continue;
+        const worse = setbacks(before, report);
+        if (worse.length && !explained(changelog, older, report.region)) found.push(`${report.region}: ${worse.join('; ')}`);
+    }
+    return found;
 }
 
 /** A hash of everything Git sees below a path as it is on disk */
@@ -112,6 +129,14 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
         const before = fingerprint(root, path);
         last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id);
         const problems = gateProblems(result, last);
+        // a number that went down is refused unless the changelog says why; after a change of the tools it only warns
+        const file = `games/${id}/CHANGELOG.md`, changelog = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '';
+        let older = null;
+        try { older = git(root, ['show', `HEAD:${file}`]); } catch { /* no changelog yet */ }
+        const worse = metricsSetbacks(root, id, Object.values(result.metrics ?? {}), changelog, older);
+        const toolsChanged = !!last?.tools && (last.tools.core !== tools.core || last.tools.analysis !== tools.analysis);
+        if (worse.length && toolsChanged) log(`The metrics went down, and the tools changed since the last commit here: if your step did it, add a line to ${file}:\n  ${worse.join('\n  ')}`);
+        else if (worse.length) problems.push(...worse.map(w => `${w}. Repair it; or, if the map was wrong before, say why in ${file} under "## Unreleased": "- Metrics ${w.split(':')[0]}: <why>"`));
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
         for (const report of Object.values(result.metrics ?? {})) writeReport(root, report);
