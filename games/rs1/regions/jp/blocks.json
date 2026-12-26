@@ -933,8 +933,8 @@
             "scene": "text",
             "parts": {
                 "data_039DF3": { "start": 105971, "end": 106496, "type": "Byte" },
-                "balloon_styles": { "start": 106496, "end": 106504, "type": "Byte" },
-                "data_03A008": { "start": 106504, "end": 107008, "type": "Byte" },
+                "balloon_styles": { "start": 106496, "end": 106768, "type": "balloon-style" },
+                "unread_a110": { "start": 106768, "end": 107008, "type": "Byte" },
                 "window_shape_lists": { "start": 107008, "end": 110592, "type": "Word" }
             }
         },
