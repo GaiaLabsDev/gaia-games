@@ -285,6 +285,8 @@
     "HealSpotActWait": "An object the player can act on (PlayerReachesObject). By record +3: 0 heals (HealSceneStart), 1 sets player_condition bit $4000 and 2 bit $8000 (with player_flags $22, facing back), any other value starts the text at record +4.",
     "HealSpotGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "HealSpotHealHp": "Every other frame adds one HP (HpAddOne) until full or +$60 runs out, then sets $AB and clears object list 2.",
+    "horned_figure_spread_anim": "The horned figure of horned_figure_spread_fold_anim held with its spiked sides spread (one frame, frame_def_148766).",
+    "horned_figure_spread_fold_anim": "A horned figure over an oval shadow (spritegfx_1268AD, drawn from the ROM sheet 2026-12-26): it rises a pixel, spreads two spiked sides wide (frame_def_148766), then folds them in again. Type 2C draws it near the top of the screen when the Ice Castle boss appears; character look $68 uses it as its stand and walk animation.",
     "ice_block_anim": "The single frame of the blocks of load events 12 to 15 in the castle; started by WanderingIceBlockGfxShare, BlockDropGfxShare1, IceBlockGfxShare and BreakableIceBlockGfxShare.",
     "ice_block_push_speeds": "As boulder_push_speeds.",
     "ice_block_push_steps": "As boulder_push_steps.",

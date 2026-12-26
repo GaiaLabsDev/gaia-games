@@ -2039,7 +2039,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_14871E": { "start": 1345310, "end": 1345485, "type": "frame_def" },
-                "anim_def_1487CD": { "start": 1345485, "end": 1345511, "type": "anim_def" },
+                "horned_figure_spread_fold_anim": { "start": 1345485, "end": 1345511, "type": "anim_def" },
                 "SpawnType2C": { "start": 1345511, "end": 1345714, "type": "Code" },
                 "boss_child_2c_tile_box": { "start": 1345714, "end": 1345730, "type": "tile_box" }
             }

@@ -398,6 +398,8 @@
     "1345246": "laser_turret_move_script",
     "1345262": "laser_turret_shot_boxes",
     "1345294": "laser_turret_shot_speeds",
+    "1345485": "horned_figure_spread_fold_anim",
+    "1345506": "horned_figure_spread_anim",
     "1345511": "SpawnType2C",
     "1345554": "Type2CObject",
     "1345643": "BossChild2CDrawThenRecolor",
