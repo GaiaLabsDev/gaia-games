@@ -1,6 +1,7 @@
 {
     "actor_sprite_sources": "Ten pairs of long pointers, read by Cop84Handler with the third operand of COP 84 times 6: a sprite set (table of animation sequences and frames, struct anim_seq / sprite_frame) and the graphics its frames use. Pair 8 is $00:0000 with $7F:E000 (graphics already in work RAM).",
     "ActorSpawnListTail": "Called at the $FF that ends a spawn list: stores the address of the bytes after it in $7F0806 and starts an actor running $05:8008, which shows them as the scene title (Text, ended by [End]).",
+    "ActorSpawnRecord": "Reads one record of a spawn list at [$6E]: $FE, $FD, $FB, $FA and $F0 are special records (spawn_mode7 for $F0: map size, M7SEL and a long pointer to the Mode 7 map, stored to $0826/$082A/$0882/$0884); any other first byte starts an actor.",
     "binary_007FFF": "1 bytes of $2F.",
     "code_00BE8E": "Sets bit 15 of the tile words of $7EA000 under an actor. Width and height in 16-pixel tiles come from $7F002A/$7F002E of the actor (shifted right 4). When they add up to less than 3, one tile at ($1C-8, $22-16); otherwise a rectangle from ($1C+$7F0028, $22+$7F002C). code_0D8C7E turns the position into the tile index, code_0D8CE1 steps to the next tile in the row.",
     "code_00BF0E": "Clears bit 15 of the same tile words as code_00BE8E.",

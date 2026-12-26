@@ -3,31 +3,29 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-26",
-  "folder": "e6cacac7cd4371545fb2758d8f622f53e2c29f10",
+  "folder": "7b9c93ef265af8d7356a7736c1013ae1dcdf12b1",
   "core": {"version":"1.0.20","build":"d566d791"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":3961200,"of":4194304,"binary":233104},
-  "verified": {"bytes":1191015,"byTrace":0,"byReference":1190934,"byCheck":81,"byReview":0,"disputed":0},
+  "verified": {"bytes":1227879,"byTrace":0,"byReference":1227798,"byCheck":81,"byReview":0,"disputed":0},
   "documented": {
     "named": {"labels":350,"of":24890},
-    "described": {"blocks":102,"ofBlocks":143,"routines":37,"ofRoutines":9271},
+    "described": {"blocks":102,"ofBlocks":143,"routines":38,"ofRoutines":9271},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":978146,"mapped":948375,"verified":352721,"named":350,"of":24890,"noted":37,"routines":9271,"reviewed":0,"parts":7771,"unnamedRefs":40728},
-    "unsorted": {"bytes":3114390,"mapped":2911057,"verified":736526,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1508,"unnamedRefs":0}
+    "system": {"bytes":978146,"mapped":948375,"verified":352721,"named":350,"of":24890,"noted":38,"routines":9271,"reviewed":0,"parts":7771,"unnamedRefs":40728},
+    "unsorted": {"bytes":3114390,"mapped":2911057,"verified":773390,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1508,"unnamedRefs":0}
   },
   "lists": {
     "disputed": [],
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [
-      {"name":"binary_190000","at":1638400,"bytes":32768},
-      {"name":"binary_1B8000","at":1802240,"bytes":32768},
       {"name":"binary_378000","at":3637248,"bytes":32768},
       {"name":"binary_388000","at":3702784,"bytes":32768},
       {"name":"binary_1F8000","at":2064384,"bytes":16870},
@@ -92,7 +90,6 @@
       {"name":"binary_2D45E6","at":2967014,"bytes":4992},
       {"name":"binary_266C80","at":2518144,"bytes":4981},
       {"name":"binary_0662A6","at":418470,"bytes":4306},
-      {"name":"binary_180000","at":1572864,"bytes":4096},
       {"name":"binary_28EF9B","at":2682779,"bytes":4096},
       {"name":"binary_2AE7E1","at":2811873,"bytes":4096},
       {"name":"binary_2B8000","at":2850816,"bytes":4096},
@@ -125,7 +122,10 @@
       {"name":"binary_125E39","at":1203769,"bytes":2746},
       {"name":"binary_0857B5","at":546741,"bytes":2741},
       {"name":"binary_08626A","at":549482,"bytes":2719},
-      {"name":"binary_1268F3","at":1206515,"bytes":2713}
+      {"name":"binary_1268F3","at":1206515,"bytes":2713},
+      {"name":"binary_2CC506","at":2934022,"bytes":2708},
+      {"name":"binary_282C9D","at":2632861,"bytes":2694},
+      {"name":"binary_12738C","at":1209228,"bytes":2692}
     ],
     "mixedFillers": [
       "binary_00FF0E",
@@ -156,7 +156,7 @@
       "filler_3DFFF3"
     ]
   },
-  "unreferenced": {"places":3059,"bytes":1458170},
+  "unreferenced": {"places":3056,"bytes":1388538},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -183,8 +183,8 @@
     "ttttttttttttttttttvvvttttttvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt..........",
     "ttttvvvttttvvttvvttttttvvttttvvttttvvttttvvtttttttvvtvvvvvvtvvttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt...",
     "vvtvvvvtttttttttvvtvvtttttttttttttttttttttvttvvttvtttttvttvttvvttttttttttttttttttttttttttttttttttttttttttttttttt..t.............",
-    "ttttttttttvvvtvtvtvtvvtvttvtvtvvvvvtvvvvvvvvtvtvtvvttvtvvtvttvvvtttttttttttttttttttttttttttttttttttttttttttttttttt..............",
-    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvtttvv.....vvttttttttttt..",
+    "vvvvvvvvttvvvtvtvtvtvvtvttvtvtvvvvvtvvvvvvvvtvtvtvvttvtvvtvttvvvtttttttttttttttttttttttttttttttttttttttttttttttttt..............",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttvvvvvvtttvv.....vvttttttttttt..",
     ".vvvv.vvvtvvvvvvtvvtvtvvvvvtvvtttttttttvvvvvvvt.................vvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "vvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttvvvvvvvvvvvvvvvvvvvvvvvt",
