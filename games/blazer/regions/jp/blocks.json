@@ -403,7 +403,7 @@
         "chunk_014C62": {
             "parts": {
                 "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" },
-                "binary_015305": { "start": 86789, "end": 91824, "type": "Binary" },
+                "binary_015305": { "start": 86789, "end": 91824, "type": "ASCIIString" },
                 "binary_016762": { "start": 92002, "end": 93715, "type": "Binary" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
                 "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
@@ -541,7 +541,7 @@
                 "code_01E290": { "start": 123536, "end": 123538, "type": "Code" },
                 "code_01E292": { "start": 123538, "end": 123741, "type": "Code" },
                 "word_01E39D": { "start": 123805, "end": 123869, "type": "Word" },
-                "binary_01E4A4": { "start": 124068, "end": 124217, "type": "Binary" },
+                "binary_01E4A4": { "start": 124068, "end": 124217, "type": "ASCIIString" },
                 "code_01E539": { "start": 124217, "end": 124226, "type": "Code" },
                 "code_01E542": { "start": 124226, "end": 124227, "type": "Code" },
                 "code_01E543": { "start": 124227, "end": 124300, "type": "Code" },
