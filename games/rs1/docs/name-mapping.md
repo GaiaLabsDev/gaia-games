@@ -828,7 +828,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AFAC | `Bank00_Routine_AFAC` |  | `TextCmd_Down` | derived |
 | $AFBE | `Bank00_Routine_AFBE` |  | `TextCmd_Left` | derived |
 | $AFC9 | `Bank00_Routine_AFC9` |  | `TextCmd_Right` | derived |
-| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_Linespace` | derived |
+| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_CursorOrigin` | derived |
 | $B007 | `Bank00_Routine_B007` |  | `TextCmd_Clearbox` | derived |
 | $B059 | `Bank00_Routine_B059` |  | `TextCmd_Drawbox` | derived |
 | $B19E | `Bank00_Routine_B19E` |  | `UploadFrameTilemap` | read |
