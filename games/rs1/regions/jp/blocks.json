@@ -932,7 +932,7 @@
             "parts": {
                 "EndingScreenSetup": { "start": 105103, "end": 105398, "type": "Code" },
                 "ending_sprite_row_tiles": { "start": 105398, "end": 105411, "type": "Byte" },
-                "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
+                "EndingTitleMapUpload": { "start": 105411, "end": 105971, "type": "Code" }
             }
         },
         "window_shape_data": {

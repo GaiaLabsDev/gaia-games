@@ -130,6 +130,8 @@
     "TileRowQueue819C_Far": "BackdropPalette_LoadObject_Far",
     "TileRowUpload_819A": "StripPalette_LoadObject",
     "TileRowUpload_819C": "BackdropPalette_LoadObject",
+    "TitleMapUpload5100": "EndingTitleMapUpload",
+    "TitleMapUploadFC00": "PatternMapFill",
     "TransferToVram": "MemCopyChunked",
     "TransferToVram_Exit": "MemCopyChunked_Exit",
     "UploadDescriptorToVram": "ObjectPaletteCopy",
