@@ -998,7 +998,8 @@
                 "code_10DEB5": { "start": 1105589, "end": 1105655, "type": "Code" },
                 "code_10DEF7": { "start": 1105655, "end": 1105833, "type": "Code" },
                 "code_10DFA9": { "start": 1105833, "end": 1105887, "type": "Code" },
-                "binary_10DFDF": { "start": 1105887, "end": 1114112, "type": "Binary" }
+                "code_10DFDF": { "start": 1105887, "end": 1106049, "type": "Code" },
+                "binary_10E081": { "start": 1106049, "end": 1114112, "type": "Binary" }
             }
         },
         "chunk_110000": {
