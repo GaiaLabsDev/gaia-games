@@ -7927,7 +7927,6 @@
         },
         "chunk_2E8000": {
             "parts": {
-                "binary_2EB2CA": { "start": 3060426, "end": 3078858, "type": "Binary" },
                 "binary_2EFFFC": { "start": 3080188, "end": 3080192, "type": "Binary" }
             }
         },
