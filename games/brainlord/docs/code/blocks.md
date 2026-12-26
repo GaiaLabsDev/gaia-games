@@ -173,7 +173,7 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:7793` | 2160 | `triggers` |  |  | doors, tile changes, scene change, tile triggers 02 to 05 and 19 |
 | `$C2:8490` | 1214 | `floor_switches_and_doors` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
 | `$C2:894E` | 447 | `proximity_block` | yes |  | load event 0C |
-| `$C2:8B0D` | 557 | `events_0d_0f_1a` | yes |  | load events 0D, 0F, 1A |
+| `$C2:8B0D` | 557 | `light_switch_and_floor_items` | yes |  | load events 0D, 0F, 1A |
 | `$C2:8D3A` | 776 | `events_18_33` | yes |  | load events 18, 33 and triggers 25, 33 |
 | `$C2:9042` | 192 | `flag_block` | yes |  | load event 26 |
 | `$C2:917A` | 232 | `entry_text` | yes |  | load event 29 |

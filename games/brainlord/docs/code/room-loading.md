@@ -81,7 +81,7 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `2F` `event_music_unless_flag`, `30` `event_music_if_flag` | event | Byte flag, Word music, Byte | `Event2FMusicUnlessFlag`, `Event30MusicIfFlag`: if the flag is clear / set, changes the music (`$038F`, `$038C`, `MusicPlay`), the same word as map entry +21 |
 | `38` `event_spawn_list_if_flag` | event | Byte flag, `@spawn_list` | `Event38SpawnListIfFlag`: if the flag is set, replaces the room's spawn list (`$018E`). 2 records |
 | `3E` | event | five raw bytes | `Event3EWait`: waits argument × 64 frames of the counter `$033C` |
-| `0F` `1A` | event | Byte, Word flag, Byte | `Event0F`, `Event1A`: spawn an object unless the flag is set |
+| `0F` `1A` | event | Byte, Word flag, Byte | `FloorItem`, `FloorAccessory`: spawn an object unless the flag is set |
 | `06` `event_person` | event | Byte direction, Byte person number, Word | `Event06Person`: spawns a person; the number selects text and look ([text.md](text.md)). 200 records |
 | `1D` `29` `0E` `18` | event | Byte, `@Text` | a text; zero in most `0E` and `18` records |
 | `02` | trigger | Byte, `@Text` | a text (signs, books). 125 records |

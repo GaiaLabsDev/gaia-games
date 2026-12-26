@@ -1724,11 +1724,11 @@
                 "ProximityBlock": { "start": 166082, "end": 166529, "type": "Code" }
             }
         },
-        "events_0d_0f_1a": {
+        "light_switch_and_floor_items": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event0D": { "start": 166529, "end": 167086, "type": "Code" }
+                "LightSwitch": { "start": 166529, "end": 167086, "type": "Code" }
             }
         },
         "events_18_33": {
