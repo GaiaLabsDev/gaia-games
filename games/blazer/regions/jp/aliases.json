@@ -1320,6 +1320,7 @@
     "table_048800": "IconTileRecords",
     "table_058000": "PlayerAnims",
     "table_060000": "WeaponOverlayAnims",
+    "unmapped_00BA0D": "data_engine_tables",
     "unmapped_0609F6": "data_anim_weapon_overlay",
     "unmapped_068000": "data_anim_palette_cycles",
     "unmapped_06B800": "data_anim_palette_cycles"

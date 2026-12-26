@@ -99,17 +99,8 @@
                 "code_005B2A": { "start": 23338, "end": 23458, "type": "Code" },
                 "code_005BA2": { "start": 23458, "end": 23547, "type": "Code" },
                 "Cop31_FadeAndLoadMusic": { "start": 23547, "end": 23611, "type": "Code" },
-                "Cop33_ShowPlayerActors": { "start": 23611, "end": 23646, "type": "Code" },
-                "Cop34_HidePlayerActors": { "start": 23646, "end": 23681, "type": "Code" },
                 "Cop35_RandomMod": { "start": 23681, "end": 23711, "type": "Code" },
                 "code_005CC9": { "start": 23753, "end": 23766, "type": "Code" },
-                "Cop8F_FacePlayerX": { "start": 24364, "end": 24397, "type": "Code" },
-                "Cop90_FacePlayerY": { "start": 24397, "end": 24473, "type": "Code" },
-                "Cop93_StartAnimationCount": { "start": 24473, "end": 24508, "type": "Code" },
-                "Cop94_AnimTick": { "start": 24508, "end": 24536, "type": "Code" },
-                "Cop95_AnimTickRepeat": { "start": 24536, "end": 24569, "type": "Code" },
-                "Cop96_SetFlipX": { "start": 24569, "end": 24995, "type": "Code" },
-                "CopA7_ClearDrawBehind": { "start": 24995, "end": 25008, "type": "Code" },
                 "code_0061B0": { "start": 25008, "end": 25098, "type": "Code" },
                 "code_00620A": { "start": 25098, "end": 25156, "type": "Code" },
                 "code_006244": { "start": 25156, "end": 25324, "type": "Code" },
@@ -228,17 +219,13 @@
                 "PlayerMoveDirByAnim": { "start": 64171, "end": 64215, "type": "Binary" },
                 "WeaponYOffsetByAnim": { "start": 64215, "end": 64303, "type": "Word" },
                 "GaugeColorLadder": { "start": 64303, "end": 64329, "type": "Word" },
+                "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" },
                 "MagicGraphicsPointers": { "start": 64392, "end": 64416, "type": "Address" },
                 "MagicPalettePointers": { "start": 64416, "end": 64440, "type": "Address" },
                 "LevelExpThresholds": { "start": 64440, "end": 64644, "type": "Word" },
                 "SineTable": { "start": 64644, "end": 64708, "type": "Binary" },
                 "SineTableTail": { "start": 64708, "end": 64964, "type": "Binary" },
                 "CircleHalfWidths": { "start": 64964, "end": 65092, "type": "Binary" }
-            }
-        },
-        "unmapped_00BA0D": {
-            "parts": {
-                "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" }
             }
         },
         "chunk_010000": {
@@ -1109,6 +1096,19 @@
                 "Cop8C_JumpIfPlayerBeyondY": { "start": 24284, "end": 24322, "type": "Code" },
                 "Cop8D_JumpIfOnScreen": { "start": 24322, "end": 24343, "type": "Code" },
                 "Cop8E_JumpIfOffScreen": { "start": 24343, "end": 24364, "type": "Code" }
+            }
+        },
+        "cop_actor_fields_animation": {
+            "parts": {
+                "Cop33_ShowPlayerActors": { "start": 23611, "end": 23646, "type": "Code" },
+                "Cop34_HidePlayerActors": { "start": 23646, "end": 23681, "type": "Code" },
+                "Cop8F_FacePlayerX": { "start": 24364, "end": 24397, "type": "Code" },
+                "Cop90_FacePlayerY": { "start": 24397, "end": 24473, "type": "Code" },
+                "Cop93_StartAnimationCount": { "start": 24473, "end": 24508, "type": "Code" },
+                "Cop94_AnimTick": { "start": 24508, "end": 24536, "type": "Code" },
+                "Cop95_AnimTickRepeat": { "start": 24536, "end": 24569, "type": "Code" },
+                "Cop96_SetFlipX": { "start": 24569, "end": 24995, "type": "Code" },
+                "CopA7_ClearDrawBehind": { "start": 24995, "end": 25008, "type": "Code" }
             }
         }
     },
