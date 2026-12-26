@@ -70,13 +70,13 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `19` | trigger | Byte, `@map_entry` | `Trigger19`: as `05`, with the flag number read from the byte table `$C5:5D12` (argument × 2), then like `04` |
 | `0B` `23` | trigger | Byte, `@map_entry` | `Trigger0B`, `Trigger23`: scene change if `$80` = 0, otherwise `$A9` = `$0205` / `$0204` (`$80` is the search mode: 0 the player stands on the cell, `TriggerFindAt`; `$FFFF` the player walks against the cell ahead, `TriggerFindStep`; 1 the X button is pressed facing it, `TriggerFindType`) |
 | `2D` | trigger | Byte, `@map_entry` | `Trigger2D`: `$80` = 0 scene change, `$FFFF` sets `$A9` = `$0204`, 1 spawns an object |
-| `25` | trigger | Byte, `@map_entry` | `Trigger25`: once (`$08F3`), waits `$40` frames in slot `$0F00`, then the scene change |
-| `33` | trigger | Byte, `@map_entry` | `Trigger33`: as `25`, only if flag argument is set |
+| `25` | trigger | Byte, `@map_entry` | `QuakeSceneChange`: once (`$08F3`), waits `$40` frames in slot `$0F00`, then the scene change |
+| `33` | trigger | Byte, `@map_entry` | `QuakeSceneChangeIfFlag`: as `25`, only if flag argument is set |
 | `21` | trigger | Byte, `@map_entry` | the shared empty handler: 5 records, no effect |
 | `02` | trigger | Byte, `@Binary` | 125 records, all pointing into the `$D7` text bank (`Trigger02Text`, not read yet) |
 | `05` | event | Byte, `@map_entry` | `ShowOpenDoor`: only if flag 500 + argument is set; reads the list `$C5:5759`[argument] |
 | `0B` `19` `23` | event | Byte, `@map_entry` | spawn an object that keeps the record pointer in +`$60` |
-| `33` | event | Byte, `@map_entry` | `Event33`: spawns an object if flag argument is set |
+| `33` | event | Byte, `@map_entry` | `SpriteIfFlag`: spawns an object if flag argument is set |
 | `2E` `event_set_flag` | event | Byte, Word flag, Byte | `RoomFlagSet`: `FlagSet` |
 | `2F` `event_music_unless_flag`, `30` `event_music_if_flag` | event | Byte flag, Word music, Byte | `MusicUnlessFlag`, `MusicIfFlag`: if the flag is clear / set, changes the music (`$038F`, `$038C`, `MusicPlay`), the same word as map entry +21 |
 | `38` `event_spawn_list_if_flag` | event | Byte flag, `@spawn_list` | `SpawnListIfFlag`: if the flag is set, replaces the room's spawn list (`$018E`). 2 records |
@@ -112,7 +112,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 | `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
 | `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
 
-`tile_blocks_055DA7` (4 records: address, video memory address) is for moving tiles: `Event2B` and `Event34` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
+`tile_blocks_055DA7` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
 
 ## Spawn lists
 

@@ -174,10 +174,10 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:8490` | 1214 | `floor_switches_and_doors` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
 | `$C2:894E` | 447 | `proximity_block` | yes |  | load event 0C |
 | `$C2:8B0D` | 557 | `light_switch_and_floor_items` | yes |  | load events 0D, 0F, 1A |
-| `$C2:8D3A` | 776 | `events_18_33` | yes |  | load events 18, 33 and triggers 25, 33 |
+| `$C2:8D3A` | 776 | `defeat_text_and_quakes` | yes |  | load events 18, 33 and triggers 25, 33 |
 | `$C2:9042` | 192 | `flag_block` | yes |  | load event 26 |
 | `$C2:917A` | 232 | `entry_text` | yes |  | load event 29 |
-| `$C2:93F9` | 619 | `events_2b_34` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
+| `$C2:93F9` | 619 | `tile_gfx_rotation` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
 | `$C2:9742` | 237 | `short_load_events` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
 | `$D4:37EA` | 1295 | `push_objects_and_save_points` | yes |  | load events 07, 31 |
 | `$D4:3CF9` | 859 | `boulder` | yes |  | load event 08 |

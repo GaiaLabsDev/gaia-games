@@ -732,7 +732,7 @@
                 "words_020A2E": { "start": 133678, "end": 133694, "type": "Word" },
                 "words_020A3E": { "start": 133694, "end": 133714, "type": "Word" },
                 "arrow_boomerang_box": { "start": 133714, "end": 133722, "type": "box" },
-                "Event18ObjectChildObject": { "start": 133722, "end": 133780, "type": "Code" }
+                "DefeatCountSoundDelay": { "start": 133722, "end": 133780, "type": "Code" }
             }
         },
         "jade_objects": {
@@ -1731,11 +1731,11 @@
                 "LightSwitch": { "start": 166529, "end": 167086, "type": "Code" }
             }
         },
-        "events_18_33": {
+        "defeat_text_and_quakes": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event18": { "start": 167086, "end": 167862, "type": "Code" }
+                "DefeatCountText": { "start": 167086, "end": 167862, "type": "Code" }
             }
         },
         "flag_block": {
@@ -1752,13 +1752,13 @@
                 "EntryText": { "start": 168174, "end": 168406, "type": "Code" }
             }
         },
-        "events_2b_34": {
+        "tile_gfx_rotation": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event2B": { "start": 168813, "end": 169092, "type": "Code" },
+                "TileGfxRotate4": { "start": 168813, "end": 169092, "type": "Code" },
                 "rotate_rows_four_deep": { "start": 169092, "end": 169156, "type": "Word" },
-                "Event34": { "start": 169156, "end": 169400, "type": "Code" },
+                "TileGfxRotate2": { "start": 169156, "end": 169400, "type": "Code" },
                 "rotate_rows_two_deep": { "start": 169400, "end": 169432, "type": "Word" }
             }
         },
