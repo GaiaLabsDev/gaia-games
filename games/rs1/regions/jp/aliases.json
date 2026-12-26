@@ -57,6 +57,8 @@
     "GetTileBufferSlot": "BattleUnitAddress",
     "GetTileBufferSlot_Entry": "BattleUnitAddress_Entry",
     "GetTileBufferSlot_Far": "BattleUnitAddress_Far",
+    "Hdma0200TableClear": "ScrollHdmaTableClear",
+    "Hdma0200TableInit": "ScrollHdmaTableInit",
     "InitTileBuffer": "BattleUnitsInit",
     "InitTileBuffer_Entry": "BattleUnitsInit_Entry",
     "InitTileBuffer_Far": "BattleUnitsInit_Far",
