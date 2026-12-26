@@ -1788,8 +1788,7 @@
                 "Event07": { "start": 1325511, "end": 1325537, "type": "Code" },
                 "object_looks_1439E1": { "start": 1325537, "end": 1325586, "type": "object_look" },
                 "Event07Object": { "start": 1325586, "end": 1326266, "type": "Code" },
-                "speeds_2px_by_direction": { "start": 1326266, "end": 1326268, "type": "Word" },
-                "speeds_2px_by_direction_y": { "start": 1326268, "end": 1326282, "type": "Word" },
+                "speeds_2px_by_direction": { "start": 1326266, "end": 1326282, "type": "vector" },
                 "events0731_block_probe_offsets": { "start": 1326282, "end": 1326298, "type": "vector" },
                 "frame_def_143CDA": { "start": 1326298, "end": 1326329, "type": "frame_def" }
             }
