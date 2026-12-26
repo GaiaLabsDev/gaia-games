@@ -4,7 +4,7 @@
   "region": "eu",
   "date": "2026-12-26",
   "folder": "f0b8de761eb22ad46c96422de80b191aa49fabd7",
-  "core": {"version":"1.0.20","build":"d566d791"},
+  "core": {"version":"1.0.21","build":"c5eb0bb2"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
