@@ -1,7 +1,6 @@
 {
     "binary_117FE2": "The last 30 bytes before $11:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_11815C": "101 bytes of $00 between two routines: unused space.",
-    "binary_118483": "Twelve rising values (00 01 02 02 03 04 05 05 06 07 08 08). The same bytes stand at binary_14CE56, and with 03 04 05 05 at the end at binary_1388E9 and at the start of binary_16CAE1 and binary_16DDB7: a per-actor table that several scripts copy. No reader found.",
     "binary_119F62": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_11D286": "1 bytes of $D4.",
     "binary_11E1CB": "1 bytes of $D4.",
@@ -10,5 +9,7 @@
     "binary_11F198": "32 bytes of $FF between two routines: unused space.",
     "binary_11F514": "1 bytes of $D4.",
     "binary_11FA5D": "1 bytes of $D3.",
-    "binary_11FAD9": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to."
+    "binary_11FAD9": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
+    "follow_anims_118483": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
+    "follow_anims_119E6E": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group. This one (all $13, one animation for every direction) stood inside the code before and read as ORA instructions."
 }

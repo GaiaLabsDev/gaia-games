@@ -6,8 +6,6 @@
     "binary_1496B2": "1 bytes of $6B.",
     "binary_14A07C": "1 bytes of $6B.",
     "binary_14C8DF": "1 bytes of $6B.",
-    "binary_14CE56": "The same twelve values as binary_118483.",
-    "binary_14EC39": "12 small values (00 01 02 02 03 04 05 05 03 04 05 05). No reader found.",
     "binary_14EDDD": "1 bytes of $6B.",
     "binary_14EF51": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_14F22F": "1 bytes of $6B.",
@@ -19,5 +17,7 @@
     "binary_14F7F3": "1 bytes of $6B.",
     "binary_14F824": "1 bytes of $6B.",
     "binary_14F859": "1 bytes of $6B.",
-    "binary_14FC4D": "Spaces, then town names in the text encoding with no separator (Loire, Litz, Freedom ...), then an actor header? No reader found."
+    "binary_14FC4D": "Spaces, then town names in the text encoding with no separator (Loire, Litz, Freedom ...), then an actor header? No reader found.",
+    "follow_anims_14CE56": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
+    "follow_anims_14EC39": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group."
 }

@@ -7,15 +7,17 @@
     "binary_16C665": "An actor header, then two texts of text commands only.",
     "binary_16C6A5": "A pop-up text (Zzzz) as described at code_088CCB.",
     "binary_16C788": "1 bytes of $6B.",
-    "binary_16CAE1": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_16CBFB": "1 bytes of $6B.",
     "binary_16CC2D": "1 bytes of $6B.",
     "binary_16CC5F": "1 bytes of $6B.",
     "binary_16CC91": "1 bytes of $6B.",
     "binary_16CFC5": "1 bytes of $6B.",
     "binary_16D987": "1 bytes of $6B.",
-    "binary_16DDB7": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_16EA8A": "1 bytes of $6B.",
     "binary_16EAAE": "1 bytes of $6B.",
-    "binary_16F746": "1 bytes of $6B."
+    "binary_16F746": "1 bytes of $6B.",
+    "choice_table_16DDD3": "Targets of COP [ChoiceJump] in code_16DDC3, as the other choice tables: three entries.",
+    "code_16CAED": "Script that COP [Cop21] in the code before the table stores in $7F0020 of the actor (as other scripts store the script that runs when the actor is talked to); split from the table before it, which hid it.",
+    "follow_anims_16CAE1": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
+    "follow_anims_16DDB7": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group."
 }
