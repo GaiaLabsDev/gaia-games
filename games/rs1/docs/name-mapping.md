@@ -1242,11 +1242,11 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_DestroyDisplayObject` | `DisplayObjectOp_DestroyDisplayObject` | read |
 | $9BE0 | `Bank02_DisplayObject_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | kept |
 | $9C3F | `Bank02_DisplayObject_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | kept |
-| $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | probable |
+| $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallWindowOpenScript` | `DisplayObjectOp_CallWindowOpenScript` | probable |
 | $9CEF | `Bank02_DisplayObject_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | kept |
 | $9D1D | `Bank02_DisplayObject_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | kept |
 | $9D5B | `Bank02_DisplayObject_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | kept |
-| $9D81 | `Bank02_DisplayObject_CallSubScript9CB3` | `DisplayObjectOp_CallSubScript9CB3` | `DisplayObjectOp_CallSubScript9CB3` | probable |
+| $9D81 | `Bank02_DisplayObject_CallSubScript9CB3` | `DisplayObjectOp_CallWindowCloseScript` | `DisplayObjectOp_CallWindowCloseScript` | probable |
 | $9DA4 | `Bank02_DisplayObject_ActorDraw` | `DisplayObjectOp_ActorDraw` | `DisplayObjectOp_ActorDraw` | kept |
 | $9DD6 | `Bank02_DisplayObject_ActorHide` | `DisplayObjectOp_ActorHide` | `DisplayObjectOp_ActorHide` | kept |
 | $9E0F | `Bank02_DisplayObject_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | probable |

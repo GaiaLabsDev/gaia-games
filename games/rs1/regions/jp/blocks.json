@@ -650,7 +650,7 @@
             "parts": {
                 "DisplayObjectOp_ToggleClass2Flag": { "start": 72504, "end": 72807, "type": "Code" },
                 "sprite_window_open_script": { "start": 72807, "end": 72907, "type": "do_script" },
-                "DisplayObjectOp_CallSubScript9C7D": { "start": 72907, "end": 73124, "type": "Code" }
+                "DisplayObjectOp_CallWindowOpenScript": { "start": 72907, "end": 73124, "type": "Code" }
             }
         },
         "display_object_actors": {
