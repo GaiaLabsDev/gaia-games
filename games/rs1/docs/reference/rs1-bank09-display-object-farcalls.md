@@ -73,7 +73,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D7EC-$09:D80F` | 36 | Helper | `CommitChildChain` | Commits the child chain through `$DBD3` per child. |
 | `$09:D810-$09:D827` | 24 | Helper | `SignExtend8To16` | Sign-extends 8-bit `A` to 16-bit. |
 | `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowSetLayout_Entry` | `JSR $09:D82C; RTL` -> `SpriteWindowSetLayout` |
-| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`GetTileBufferSlot`), `$F2E3` (`ComputeObjectBounds`). |
+| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`GetTileBufferSlot`), `$F2E3` (`BattleUnitPlaceInWindow`). |
 | `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetLayoutWord_Entry` | `JSR $09:D8A5; RTL` -> `SpriteWindowGetLayoutWord` |
 | `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetLayoutWord` | WindowLayoutParams helper; returns word `X+$18` in X. |
 | `$09:D8C2-$09:D8C5` | 4 | Thunk | `Class7MoveUp_Entry` | `JSR $09:D8C6; RTL` -> `Class7MoveUp` |
