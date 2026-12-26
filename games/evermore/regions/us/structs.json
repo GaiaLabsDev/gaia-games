@@ -2348,16 +2348,6 @@
             "Byte"
         ]
     },
-    "Obj21": {
-        "parent": "ObjectScript",
-        "discriminator": 33,
-        "types": []
-    },
-    "Obj21Last": {
-        "parent": "ObjectScript",
-        "discriminator": 161,
-        "types": []
-    },
     "Obj29": {
         "parent": "ObjectScript",
         "discriminator": 41,
@@ -2704,20 +2694,6 @@
             "Byte"
         ]
     },
-    "Obj4D": {
-        "parent": "ObjectScript",
-        "discriminator": 77,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj4DLast": {
-        "parent": "ObjectScript",
-        "discriminator": 205,
-        "types": [
-            "Word"
-        ]
-    },
     "Obj4E": {
         "parent": "ObjectScript",
         "discriminator": 78,
@@ -2762,16 +2738,6 @@
     "Obj51Last": {
         "parent": "ObjectScript",
         "discriminator": 209,
-        "types": []
-    },
-    "Obj52": {
-        "parent": "ObjectScript",
-        "discriminator": 82,
-        "types": []
-    },
-    "Obj52Last": {
-        "parent": "ObjectScript",
-        "discriminator": 210,
         "types": []
     },
     "Obj53": {
@@ -3958,6 +3924,40 @@
         "discriminator": 228,
         "types": [
             "FrameRef[11]"
+        ]
+    },
+    "Obj21Nop": {
+        "parent": "ObjectScript",
+        "discriminator": 33,
+        "types": []
+    },
+    "Obj21NopLast": {
+        "parent": "ObjectScript",
+        "discriminator": 161,
+        "types": []
+    },
+    "Obj52ClearState": {
+        "parent": "ObjectScript",
+        "discriminator": 82,
+        "types": []
+    },
+    "Obj52ClearStateLast": {
+        "parent": "ObjectScript",
+        "discriminator": 210,
+        "types": []
+    },
+    "Obj4DSetField16": {
+        "parent": "ObjectScript",
+        "discriminator": 77,
+        "types": [
+            "Word"
+        ]
+    },
+    "Obj4DSetField16Last": {
+        "parent": "ObjectScript",
+        "discriminator": 205,
+        "types": [
+            "Word"
         ]
     }
 }
