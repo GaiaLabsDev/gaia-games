@@ -3,7 +3,7 @@
     "DiagonalFromSigns": "Returns a diagonal direction (2, 6, 10 or 14) from the signs of the words $02 and $04.",
     "FrameWait": "Waits until frameCounter changes (the next NMI), then runs code_008F85.",
     "hex_digits": "The 16 characters 0-9 and A-F, read by the number-to-hex-text routine before it (LDA hex_digits,X).",
-    "NameWordFilter": "Called by the name entry screen (code_0D82CB) with the new name at [$22]: looks through it, letter by letter, for one four-letter swear word in upper or lower case. Reached only through that JSL.",
+    "NameWordFilter": "Called by the name entry screen (code_0D82CB) with the new name at [$22]: looks through it, letter by letter, for one four-letter swear word in upper or lower case.",
     "NumberToText": "Writes the 32-bit number at $02-$05 as decimal text to [$22], with a comma every three digits and a 0 byte at the end; returns the end in X. Uses code_00B283 for the decimal digits.",
     "PadAutoRepeat": "Takes the buttons in A and returns them only on the first frame of a press and then again every $0349 frames after a first wait of $0347 frames; returns 0 in between. $0345 holds the buttons held, $0343 the countdown.",
     "PadPressedClear": "Clears the bits in A from boyPadPressed, so that a press is used once.",
