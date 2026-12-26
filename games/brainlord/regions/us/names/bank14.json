@@ -371,6 +371,8 @@
     "1343831": "TornadoObjectChild",
     "1344017": "TornadoBOwnerIsEnemy",
     "1344128": "TornadoBOffScreen",
+    "1344218": "laser_turret_left_right_anim",
+    "1344223": "laser_turret_up_down_anim",
     "1344228": "SpawnLaserTurretB",
     "1344271": "SpawnLaserTurretA",
     "1344314": "LaserTurretBObject",

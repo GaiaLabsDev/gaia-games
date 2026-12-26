@@ -2658,7 +2658,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_1482B0": { "start": 1344176, "end": 1344218, "type": "frame_def" },
-                "anim_def_1482DA": { "start": 1344218, "end": 1344228, "type": "anim_def" },
+                "laser_turret_left_right_anim": { "start": 1344218, "end": 1344228, "type": "anim_def" },
                 "SpawnLaserTurretB": { "start": 1344228, "end": 1345174, "type": "Code" },
                 "laser_turret_b_tile_box": { "start": 1345174, "end": 1345190, "type": "tile_box" },
                 "laser_turret_shot_tile_box": { "start": 1345190, "end": 1345206, "type": "tile_box" },

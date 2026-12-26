@@ -1161,6 +1161,8 @@
     "anim_def_1478E1": "scorpion_attack_up_anim",
     "anim_def_147CDC": "magnet_sphere_anim",
     "anim_def_147F34": "tornado_anim",
+    "anim_def_1482CB": "laser_turret_left_right_anim",
+    "anim_def_1482D0": "laser_turret_up_down_anim",
     "anim_def_1495F5": "boss_ice_castle_anim",
     "anim_def_14ADEC": "boss_platinum_shrine_chain_anim",
     "anim_def_14AE0D": "boss_platinum_shrine_chain_swing_anim",
