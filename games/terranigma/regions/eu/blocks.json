@@ -1766,7 +1766,7 @@
                 "code_09E34B": { "start": 648011, "end": 648024, "type": "Code" },
                 "binary_09E358": { "start": 648024, "end": 649350, "type": "Binary" },
                 "binary_09E886": { "start": 649350, "end": 649471, "type": "Code" },
-                "binary_09E8FF": { "start": 649471, "end": 649498, "type": "Binary" },
+                "binary_09E8FF": { "start": 649471, "end": 649498, "type": "Code" },
                 "binary_09E91A": { "start": 649498, "end": 649537, "type": "Text" },
                 "binary_09E941": { "start": 649537, "end": 649814, "type": "Text" },
                 "binary_09EA56": { "start": 649814, "end": 649819, "type": "Binary" },
