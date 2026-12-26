@@ -39,10 +39,13 @@
     "display_object_lookup_tables": "formation_tables",
     "display_object_lookup_words": "formation_fixed",
     "do_script_011CA0": "sprite_window_close_script",
+    "field1835": "coldataStepDelay",
     "field187C": "npcCount",
+    "field187E": "npcTurn",
     "field18D8": "mapTileset",
     "field18DA": "mapPaletteSet",
     "field18E2": "mapAtlasStart",
+    "field18EA": "mapArgsPointer",
     "field18EC": "mapObjectSet",
     "unknown1206": "frameWaitFlag"
   }
