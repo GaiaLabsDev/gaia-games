@@ -888,9 +888,9 @@
         "display_far_entries": {
             "scene": "display_objects",
             "parts": {
-                "InitTileBuffer_Far": { "start": 98180, "end": 98220, "type": "Code" },
-                "ReadNodeWord6C_Far": { "start": 98220, "end": 98225, "type": "Code" },
-                "GetObjectBounds_Far": { "start": 98225, "end": 98255, "type": "Code" }
+                "BattleUnitsInit_Far": { "start": 98180, "end": 98220, "type": "Code" },
+                "BattleUnitGetGridPlace_Far": { "start": 98220, "end": 98225, "type": "Code" },
+                "BattleUnitGetGridRect_Far": { "start": 98225, "end": 98255, "type": "Code" }
             }
         },
         "opening_sequence": {
@@ -1105,7 +1105,7 @@
         "tile_objects": {
             "scene": "display_objects",
             "parts": {
-                "InitTileBuffer_Entry": { "start": 323406, "end": 324987, "type": "Code" },
+                "BattleUnitsInit_Entry": { "start": 323406, "end": 324987, "type": "Code" },
                 "data_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
                 "sprite_layouts": { "start": 326912, "end": 327072, "type": "sprite-layout-3x3" },
                 "view_layout_index": { "start": 327072, "end": 327200, "type": "Byte" },

@@ -73,7 +73,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D7EC-$09:D80F` | 36 | Helper | `CommitChildChain` | Commits the child chain through `$DBD3` per child. |
 | `$09:D810-$09:D827` | 24 | Helper | `SignExtend8To16` | Sign-extends 8-bit `A` to 16-bit. |
 | `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowSetLayout_Entry` | `JSR $09:D82C; RTL` -> `SpriteWindowSetLayout` |
-| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`GetTileBufferSlot`), `$F2E3` (`BattleUnitPlaceInWindow`). |
+| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`BattleUnitAddress`), `$F2E3` (`BattleUnitPlaceInWindow`). |
 | `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetLayoutWord_Entry` | `JSR $09:D8A5; RTL` -> `SpriteWindowGetLayoutWord` |
 | `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetLayoutWord` | WindowLayoutParams helper; returns word `X+$18` in X. |
 | `$09:D8C2-$09:D8C5` | 4 | Thunk | `Class7MoveUp_Entry` | `JSR $09:D8C6; RTL` -> `Class7MoveUp` |
@@ -107,7 +107,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:E9BE-$09:E9C1` | 4 | Thunk | `ObjectSpriteRebuild_Entry` | `JSR $09:E9C2; RTL` -> `ObjectSpriteRebuild` |
 | `$09:E9C2-$09:E9FE` | 61 | Body | `ObjectSpriteRebuild` | Palette A body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`BuildDisplayObject`). |
 | `$09:E9FF-$09:EA02` | 4 | Thunk | `Class2AssignLinkIndex_Entry` | `JSR $09:EA03; RTL` -> `Class2AssignLinkIndex` |
-| `$09:EA03-$09:EA3B` | 57 | Body | `Class2AssignLinkIndex` | Class-2 C579 body; calls `$F540` (`GetObjectField0C`) and `$02:C6C3`. |
+| `$09:EA03-$09:EA3B` | 57 | Body | `Class2AssignLinkIndex` | Class-2 C579 body; calls `$F540` (`BattleUnitGetStatus`) and `$02:C6C3`. |
 | `$09:EA62-$09:EA65` | 4 | Thunk | `LinkSpriteFirstPass_Entry` | `JSR $09:EA66; RTL` -> `LinkSpriteFirstPass` |
 | `$09:EA66-$09:EAB2` | 77 | Body | `LinkSpriteFirstPass` | LinkSprite first pass; calls `$EA03` (`Class2AssignLinkIndex`), `$E9C2` (`ObjectSpriteRebuild`), `$E377` (`ObjectPaletteCopy`). |
 | `$09:EAB3-$09:EAB6` | 4 | Thunk | `LinkSpriteSecondPass_Entry` | `JSR $09:EAB7; RTL` -> `LinkSpriteSecondPass` |
