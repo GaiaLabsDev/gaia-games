@@ -1449,7 +1449,8 @@
             "binary_2EBACA": {"start":3062474,"end":3078858,"type":"Tilemap"},
             "binary_190000": {"start":1638400,"end":1671168,"type":"Mode7Map"},
             "binary_1B8000": {"start":1802240,"end":1835008,"type":"Mode7Map"},
-            "binary_180000": {"start":1572864,"end":1576960,"type":"Mode7Map64"}
+            "binary_180000": {"start":1572864,"end":1576960,"type":"Mode7Map64"},
+            "palettes_2D6811": {"start":2975761,"end":2976081,"type":"Palette"}
         }
     }
 }

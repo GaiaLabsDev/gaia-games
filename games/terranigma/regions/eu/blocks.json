@@ -7885,7 +7885,7 @@
         "chunk_2D0000": {
             "parts": {
                 "binary_2D66C7": { "start": 2975431, "end": 2975559, "type": "Binary" },
-                "binary_2D6811": { "start": 2975761, "end": 2976256, "type": "Binary" }
+                "binary_2D6951": { "start": 2976081, "end": 2976256, "type": "Binary" }
             }
         },
         "sprite_set_2D8000": {
