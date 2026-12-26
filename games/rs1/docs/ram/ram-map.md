@@ -308,7 +308,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 
 ## Display engine RAM at $7F:8020 (2026-12-25)
 
-Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`stripPalette`, `unknown81A4`) have no known role yet.
+Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`stripPalette`, `windowPriorityAllowed`) have no known role yet.
 
 | Address | Name | Use |
 |---|---|---|
@@ -331,7 +331,7 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:819C` | `backdropPalette` | Palette slot of the backdrop (BackdropLoad, display op $DC; BackdropPalette_*); $7F:8420 in a Mazewood battle |
 | `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
 | `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
-| `$7F:81A4` | `unknown81A4` | 1 when SetTileRowFlag gets 5, 6 or $0D |
+| `$7F:81A4` | `windowPriorityAllowed` | 1 for backdrops 5, 6 and $0D (BackdropSetWindowPriority): window tiles keep their priority bit; 0 clears it (WindowWriteMapPlain/Special) |
 | `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
 | `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
 | `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |

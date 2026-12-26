@@ -186,7 +186,7 @@ Each probe used a WRAM stub and stopped at the routine's final `RTS`; the snapsh
 
 | Routine | Entry / thunk | Controlled setup | Stop | Observed state change |
 | --- | --- | --- | --- | --- |
-| `QueueVramUpload_4400` | `$09:C781` via `$09:C77D` | `JSL $09:C77D` from `$7E:F000`; `$7F:8024` pre-set to 1 so the inner `$02:BCFE` wait at `$02:BD32` completes | `$09:C7C3` (final `RTS`) | `$7F:81CC` 0->1; `$7F:8024` 1->0; `$7F:8300` queue descriptor/transfer fields updated. |
+| `TilePatternUpload4400` | `$09:C781` via `$09:C77D` | `JSL $09:C77D` from `$7E:F000`; `$7F:8024` pre-set to 1 so the inner `$02:BCFE` wait at `$02:BD32` completes | `$09:C7C3` (final `RTS`) | `$7F:81CC` 0->1; `$7F:8024` 1->0; `$7F:8300` queue descriptor/transfer fields updated. |
 | `FlushTransferQueue` | `$09:D152` via `$09:D211` | `$00:1980` forced 8->7 (gate) and queue count `$7F:81CC = 1`; `JSR $09:D211` from `$09:0100` | `$09:D1D4` (final `RTS`) | `$7E:1980` 7 (forced); `$7E:1960` and `$7F:8300` queue descriptor fields updated by `$D211`/`$D152`; no VRAM bytes changed during the stopped single-step probe. |
 | `RenderDisplayObject` | `$09:E81C` via `$09:E818` | `X = $7F:AF80` (active display-object record, id `$6000`), `JSL $09:E818` | `$09:E83D` (final `RTS`) | No net WRAM change beyond the stack; an idempotent re-render because the child sprite outputs already matched the active record. |
 | `SetDisplayObjectAttr` | `$09:E842` via `$09:E83E` | `X = $7F:AF80`, `JSL $09:E83E` | `$09:E862` (final `RTS`) | `$7F:AF96` 3->1; eight child sprite records at `$7F:9309 + n*$10` (`+$09`) 3->1; eight OAM shadow bytes at `$7F:9563 + n*4` `$30`->`$10`; dirty flag `$7F:81F2` 0->1. |

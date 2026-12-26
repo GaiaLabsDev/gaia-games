@@ -1015,7 +1015,7 @@
         "tile_rows": {
             "scene": "display_objects",
             "parts": {
-                "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
+                "BackdropBuffersInit_Entry": { "start": 311296, "end": 311351, "type": "Code" },
                 "BackdropPalette_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
                 "BackdropLoad_Entry": { "start": 313030, "end": 313314, "type": "Code" }

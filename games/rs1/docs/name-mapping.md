@@ -1308,11 +1308,11 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A966 | `Bank02_DisplayObject_TimedEffectA6` | `DisplayObjectOp_TimedEffectA6` | `DisplayObjectOp_TimedEffectA6` | kept |
 | $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | kept |
 | $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | kept |
-| $AA31 | `Bank02_FarCall_C000` | `InitTileRowBuffer_Far` | `InitTileRowBuffer_Far` | read |
+| $AA31 | `Bank02_FarCall_C000` | `BackdropBuffersInit_Far` | `BackdropBuffersInit_Far` | read |
 | $AA36 | `Bank02_FarCall_C6C6` | `BackdropLoad_Far` | `BackdropLoad_Far` | read |
-| $AA3B | `Bank02_FarCall_C736` | `QueueVramUpload_4000_Far` | `QueueVramUpload_4000_Far` | read |
-| $AA40 | `Bank02_FarCall_C77D` | `QueueVramUpload_4400_Far` | `QueueVramUpload_4400_Far` | read |
-| $AA45 | `Bank02_FarCall_C7C4` | `GetTileRowFlag_Far` | `GetTileRowFlag_Far` | read |
+| $AA3B | `Bank02_FarCall_C736` | `TilePatternUpload4000_Far` | `TilePatternUpload4000_Far` | read |
+| $AA40 | `Bank02_FarCall_C77D` | `TilePatternUpload4400_Far` | `TilePatternUpload4400_Far` | read |
+| $AA45 | `Bank02_FarCall_C7C4` | `WindowPriorityAllowedGet_Far` | `WindowPriorityAllowedGet_Far` | read |
 | $AA4A | `Bank02_FarCall_C7E2` | `BG1ScrollDeltaDirect_Far` | `BG1ScrollDeltaDirect_Far` | read |
 | $AA4F | `Bank02_FarCall_C85F` | `BG1ScrollYAdd_Far` | `BG1ScrollYAdd_Far` | read |
 | $AA54 | `Bank02_FarCall_C884` | `BG1ScrollYSub_Far` | `BG1ScrollYSub_Far` | read |
@@ -1568,8 +1568,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
-| $C000 | `Bank09_Thunk_C000` | `InitTileRowBuffer_Entry` | `InitTileRowBuffer_Entry` | kept |
-| $C004 | `Bank09_InitTileRowBuffer` | `InitTileRowBuffer` | `InitTileRowBuffer` | kept |
+| $C000 | `Bank09_Thunk_C000` | `BackdropBuffersInit_Entry` | `BackdropBuffersInit_Entry` | kept |
+| $C004 | `Bank09_InitTileRowBuffer` | `BackdropBuffersInit` | `BackdropBuffersInit` | kept |
 | $C037 | `Bank09_TileRowUpload_819C` | `BackdropPalette_LoadObject` | `BackdropPalette_LoadObject` | probable |
 | $C086 | `Bank09_TileRowUpload_819A` | `StripPalette_LoadObject` | `StripPalette_LoadObject` | probable |
 | $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
@@ -1587,15 +1587,15 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C56F | `Bank09_RecordTilePatternD` | `RecordTilePatternD` | `RecordTilePatternD` | probable |
 | $C5AF | `Bank09_ExpandTileBlock` | `BackdropBlockExpand` | `BackdropBlockExpand` | kept |
 | $C5F7 | `Bank09_DrawTileBlock` | `BackdropDraw` | `BackdropDraw` | kept |
-| $C699 | `Bank09_SetTileRowFlag` | `SetTileRowFlag` | `SetTileRowFlag` | kept |
+| $C699 | `Bank09_SetTileRowFlag` | `BackdropSetWindowPriority` | `BackdropSetWindowPriority` | kept |
 | $C6C6 | `Bank09_Thunk_C6C6` | `BackdropLoad_Entry` | `BackdropLoad_Entry` | kept |
 | $C6CA | `Bank09_RecordDispatch` | `BackdropLoad` | `BackdropLoad` | kept |
-| $C736 | `Bank09_Thunk_C736` | `QueueVramUpload_4000_Entry` | `QueueVramUpload_4000_Entry` | probable |
-| $C73A | `Bank09_QueueVramUpload_4000` | `QueueVramUpload_4000` | `QueueVramUpload_4000` | probable |
-| $C77D | `Bank09_Thunk_C77D` | `QueueVramUpload_4400_Entry` | `QueueVramUpload_4400_Entry` | probable |
-| $C781 | `Bank09_QueueVramUpload_4400` | `QueueVramUpload_4400` | `QueueVramUpload_4400` | probable |
-| $C7C4 | `Bank09_Thunk_C7C4` | `GetTileRowFlag_Entry` | `GetTileRowFlag_Entry` | kept |
-| $C7C8 | `Bank09_GetTileRowFlag` | `GetTileRowFlag` | `GetTileRowFlag` | kept |
+| $C736 | `Bank09_Thunk_C736` | `TilePatternUpload4000_Entry` | `TilePatternUpload4000_Entry` | probable |
+| $C73A | `Bank09_QueueVramUpload_4000` | `TilePatternUpload4000` | `TilePatternUpload4000` | probable |
+| $C77D | `Bank09_Thunk_C77D` | `TilePatternUpload4400_Entry` | `TilePatternUpload4400_Entry` | probable |
+| $C781 | `Bank09_QueueVramUpload_4400` | `TilePatternUpload4400` | `TilePatternUpload4400` | probable |
+| $C7C4 | `Bank09_Thunk_C7C4` | `WindowPriorityAllowedGet_Entry` | `WindowPriorityAllowedGet_Entry` | kept |
+| $C7C8 | `Bank09_GetTileRowFlag` | `WindowPriorityAllowedGet` | `WindowPriorityAllowedGet` | kept |
 | $C7E2 | `Bank09_Thunk_C7E2` | `BG1ScrollDeltaDirect_Entry` | `BG1ScrollDeltaDirect_Entry` | kept |
 | $C7E6 | `Bank09_BG1ScrollDeltaDirect` | `BG1ScrollDeltaDirect` | `BG1ScrollDeltaDirect` | kept |
 | $C846 | `Bank09_BG1ScrollStage` | `BG1ScrollStage` | `BG1ScrollStage` | kept |

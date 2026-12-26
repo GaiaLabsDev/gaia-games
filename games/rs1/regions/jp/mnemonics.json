@@ -401,7 +401,7 @@
     "8356254": "bg1HofsShadow",
     "8356256": "bg1VofsShadow",
     "8356258": "bg1ScrollGate",
-    "8356260": "unknown81A4",
+    "8356260": "windowPriorityAllowed",
     "8356262": "tileSlotBits",
     "8356294": "tilemapBuffer",
     "8356296": "transferEntryPool",
