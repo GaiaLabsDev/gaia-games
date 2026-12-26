@@ -1885,6 +1885,71 @@
         "start": 3002216,
         "end": 3002399,
         "type": "MapLayer"
+      },
+      "binary_1CF18B": {
+        "start": 1896843,
+        "end": 1897014,
+        "type": "PackedResource"
+      },
+      "binary_20FF4A": {
+        "start": 2162506,
+        "end": 2162513,
+        "type": "PackedResource"
+      },
+      "binary_20FFC1": {
+        "start": 2162625,
+        "end": 2162640,
+        "type": "PackedResource"
+      },
+      "binary_28810F": {
+        "start": 2654479,
+        "end": 2654896,
+        "type": "PackedResource"
+      },
+      "binary_29CB71": {
+        "start": 2739057,
+        "end": 2739276,
+        "type": "PackedResource"
+      },
+      "binary_2A98E4": {
+        "start": 2791652,
+        "end": 2791845,
+        "type": "PackedResource"
+      },
+      "binary_2BA03E": {
+        "start": 2859070,
+        "end": 2859509,
+        "type": "PackedResource"
+      },
+      "binary_2BBDC2": {
+        "start": 2866626,
+        "end": 2866835,
+        "type": "PackedResource"
+      },
+      "binary_2CA1B6": {
+        "start": 2924982,
+        "end": 2925161,
+        "type": "PackedResource"
+      },
+      "binary_2CECF6": {
+        "start": 2944246,
+        "end": 2944425,
+        "type": "PackedResource"
+      },
+      "binary_2DB99A": {
+        "start": 2996634,
+        "end": 2996689,
+        "type": "PackedResource"
+      },
+      "binary_2DCC48": {
+        "start": 3001416,
+        "end": 3001527,
+        "type": "PackedResource"
+      },
+      "binary_2DCF1A": {
+        "start": 3002138,
+        "end": 3002203,
+        "type": "PackedResource"
       }
     }
   }
