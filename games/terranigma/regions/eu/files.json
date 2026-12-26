@@ -1415,7 +1415,11 @@
             "binary_0BFBD9": {"start":785369,"end":786432,"type":"Filler"},
             "binary_14FE0E": {"start":1375758,"end":1376256,"type":"Filler"},
             "binary_16FA63": {"start":1505891,"end":1507328,"type":"Filler"},
-            "binary_00FF0E": {"start":65294,"end":65456,"type":"Filler"}
+            "binary_00FF0E": {"start":65294,"end":65456,"type":"Filler"},
+            "filler_0EFF1E": {"start":982814,"end":983040,"type":"Filler"},
+            "binary_10FD75": {"start":1113461,"end":1114112,"type":"Filler"},
+            "binary_11FE4F": {"start":1179215,"end":1179648,"type":"Filler"},
+            "binary_05FE12": {"start":392722,"end":393216,"type":"Filler"}
         }
     }
 }

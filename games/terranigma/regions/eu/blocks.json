@@ -757,8 +757,7 @@
                 "IrqHandler": { "start": 392088, "end": 392089, "type": "Code" },
                 "BrkHandler": { "start": 392089, "end": 392441, "type": "Code" },
                 "binary_05FCF9": { "start": 392441, "end": 392634, "type": "Code" },
-                "binary_05FDBA": { "start": 392634, "end": 392722, "type": "screen_layers" },
-                "binary_05FE12": { "start": 392722, "end": 393216, "type": "Binary" }
+                "binary_05FDBA": { "start": 392634, "end": 392722, "type": "screen_layers" }
             }
         },
         "chunk_060000": {
@@ -3759,7 +3758,7 @@
                 "binary_0EFE00": { "start": 982528, "end": 982551, "type": "Code" },
                 "binary_0EFE17": { "start": 982551, "end": 982587, "type": "Code" },
                 "binary_0EFE3B": { "start": 982587, "end": 982623, "type": "Code" },
-                "binary_0EFE5F": { "start": 982623, "end": 983040, "type": "Binary" }
+                "binary_0EFE5F": { "start": 982623, "end": 982814, "type": "Binary" }
             }
         },
         "actor_scripts_0F": {
@@ -4259,8 +4258,7 @@
                 "binary_10F9DD": { "start": 1112541, "end": 1112546, "type": "actor_header" },
                 "code_10F9E2": { "start": 1112546, "end": 1112560, "type": "Code" },
                 "code_10F9F0": { "start": 1112560, "end": 1112636, "type": "Code" },
-                "binary_10FA3C": { "start": 1112636, "end": 1113461, "type": "Code" },
-                "binary_10FD75": { "start": 1113461, "end": 1114112, "type": "Binary" }
+                "binary_10FA3C": { "start": 1112636, "end": 1113461, "type": "Code" }
             }
         },
         "chunk_110000": {
@@ -4670,8 +4668,7 @@
                 "text_11FC5D": { "start": 1178717, "end": 1179127, "type": "Text" },
                 "binary_11FDF7": { "start": 1179127, "end": 1179132, "type": "actor_header" },
                 "binary_11FDFC": { "start": 1179132, "end": 1179179, "type": "Code" },
-                "text_11FE2B": { "start": 1179179, "end": 1179215, "type": "Text" },
-                "binary_11FE4F": { "start": 1179215, "end": 1179648, "type": "Binary" }
+                "text_11FE2B": { "start": 1179179, "end": 1179215, "type": "Text" }
             }
         },
         "chunk_120000": {
