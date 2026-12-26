@@ -126,6 +126,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "byTwin": {
+          "description": "Same bytes or code as in the region this one extends, with the same type, verified there. Missing in reports from before gaia-analysis 0.2.4",
+          "type": "integer",
+          "minimum": 0
+        },
         "disputed": {
           "type": "integer",
           "minimum": 0
@@ -140,6 +145,47 @@
         "disputed"
       ],
       "additionalProperties": false
+    },
+    "twin": {
+      "description": "The region whose evidence counts here (`byTwin`), or why it does not. Null: this one extends none",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with": {
+              "$ref": "gaia-games:v1/common#/$defs/region"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "with",
+            "bytes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with": {
+              "$ref": "gaia-games:v1/common#/$defs/region"
+            },
+            "skipped": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "with",
+            "skipped"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "documented": {
       "type": "object",
