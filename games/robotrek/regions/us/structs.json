@@ -509,5 +509,20 @@
             "Byte",
             "&Word"
         ]
+    },
+    "bg-setup": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }

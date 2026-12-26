@@ -280,7 +280,7 @@
         "actor_0C8FF5": { "start": 823285, "end": 824463, "type": "actor", "movable": true },
         "actor_0CBA7F": { "start": 834175, "end": 834469, "type": "actor", "movable": true },
         "actor_0CCD3C": { "start": 838972, "end": 839083, "type": "actor", "movable": true },
-        "unk13_list_0CEDA8": { "start": 847272, "end": 847596, "type": "&unk13", "movable": true },
+        "bg_setups": { "start": 847272, "end": 847596, "type": "&bg-setup", "movable": true },
         "string_table_0FB654": { "start": 1029716, "end": 1032105, "type": "&String!", "base": 0 },
         "effect_anims": { "start": 1081344, "end": 1101232, "type": "&effect-frame" },
         "effect_anims_10D000": { "start": 1101824, "end": 1112900, "type": "&effect-frame" },

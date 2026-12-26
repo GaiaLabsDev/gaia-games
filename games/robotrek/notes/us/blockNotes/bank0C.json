@@ -1,0 +1,3 @@
+{
+    "bg_setups": "Screen setups chosen by number from the map's load stream (code_048A7F, the byte after a 0 code): main screen layers (TM, $0596), sub screen (TS/TSW, $0597), CGWSEL, CGADSUB, flags (bits 4-5 to $0E23; bit 7 of byte 5 swaps the BG1 and BG2 bits of the layer masks), BGMODE, the move patterns of the background's x and y scrolling (numbers into move_patterns), and the high bytes of its start scroll x and y ($080D, $0811)."
+}
