@@ -285,6 +285,11 @@
     "code_04820B": "FreeActorSlot",
     "code_049104": "UploadSoundDriver",
     "code_049212": "UploadToApu",
-    "code_0AF26D": "QueueHdmaChannel"
+    "code_04A484": "ResetPpuRegisters",
+    "code_0AF26D": "QueueHdmaChannel",
+    "unk10_04A4A1": "reg_write_04A4A1",
+    "unk18_008C49": "hdma_indirect_008C49",
+    "unk38_008FF9": "hdma_bg3vofs_008FF9",
+    "unk38_0092C6": "hdma_indirect_0092C6"
   }
 }

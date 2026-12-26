@@ -46,10 +46,6 @@
         "delimiter": 65535,
         "types": [ "Word", "Word" ]
     },
-    "unk10": {
-        "delimiter": 65535,
-        "types": [ "Word", "Byte" ]
-    },
     "unk11": {
         "types": [ "part0", "part1", "part3" ]
     },
@@ -217,9 +213,6 @@
     "unk17": {
         "types": [ "Byte", "Byte" ]
     },
-    "unk18": {
-        "types": [ "Byte", "Word" ]
-    },
     "unk19": {
         "delimiter": 65535,
         "types": [ "Word", "Word", "Byte", "Byte", "Byte", "Byte" ]
@@ -303,10 +296,6 @@
     "unk37": {
         "types": [ "@Binary", "Byte" ]
     },
-    "unk38": {
-        "delimiter": 0,
-        "types": [ "Byte", "Byte", "Byte" ]
-    },
     "unk39": {
         "types": [ "Byte", "Byte", "Byte", "Byte" ]
     },
@@ -325,6 +314,48 @@
         "discriminator": 0,
         "delimiter": 0,
         "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "hdma-indirect": {
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "reg-write": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte"
+        ]
+    },
+    "hdma-word": {
+        "discriminator": 0,
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "unk10": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte"
+        ]
+    },
+    "unk18": {
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "unk38": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
             "Byte",
             "Byte"
         ]
