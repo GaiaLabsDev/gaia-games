@@ -346,7 +346,7 @@
                 "code_011355": { "start": 70485, "end": 70499, "type": "Code" },
                 "loc_011363": { "start": 70499, "end": 70549, "type": "Code" },
                 "code_011662": { "start": 71266, "end": 71341, "type": "Code" },
-                "binary_0116AD": { "start": 71341, "end": 71354, "type": "Binary" },
+                "Bg3ScrollHdmaTable": { "start": 71341, "end": 71354, "type": "Binary" },
                 "code_0116BA": { "start": 71354, "end": 71508, "type": "Code" },
                 "code_011754": { "start": 71508, "end": 71859, "type": "Code" },
                 "code_0118F3": { "start": 71923, "end": 72492, "type": "Code" },
@@ -402,8 +402,7 @@
                 "StaffRollText": { "start": 92214, "end": 93715, "type": "StaffString" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
                 "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
-                "table_0177FF": { "start": 96255, "end": 96904, "type": "unk13" },
-                "binary_017CB4": { "start": 97460, "end": 98304, "type": "Binary" }
+                "table_0177FF": { "start": 96255, "end": 96904, "type": "unk13" }
             }
         },
         "chunk_018000": {

@@ -90,7 +90,8 @@
             "filler_0E7FE8": {"start":950248,"end":950272,"type":"Filler"},
             "filler_0EFFF6": {"start":983030,"end":983040,"type":"Filler"},
             "filler_0F7C26": {"start":1014822,"end":1015808,"type":"Filler"},
-            "filler_0FFD57": {"start":1047895,"end":1048576,"type":"Filler"}
+            "filler_0FFD57": {"start":1047895,"end":1048576,"type":"Filler"},
+            "filler_017CB4": {"start":97460,"end":98304,"type":"Filler"}
         }
     },
     "sfx": {

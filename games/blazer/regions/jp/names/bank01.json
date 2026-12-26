@@ -38,6 +38,7 @@
     "70725": "InitPlateVariantAtEntry",
     "70864": "InitExitListOffset",
     "70884": "ShowOpenedChests",
+    "71341": "Bg3ScrollHdmaTable",
     "71781": "QueueHdmaIndirect",
     "71809": "QueueHdmaDirect",
     "71828": "WriteHdmaChannelRegisters",
