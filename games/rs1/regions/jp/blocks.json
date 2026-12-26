@@ -615,14 +615,14 @@
         "display_object_stack": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_PushByte": { "start": 67932, "end": 68209, "type": "Code" },
+                "DisplayRecordPushByte": { "start": 67932, "end": 68209, "type": "Code" },
                 "DisplayRecordPosToObject": { "start": 68209, "end": 68615, "type": "Code" }
             }
         },
         "display_object_flow": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CallSelector": { "start": 68615, "end": 69202, "type": "Code" }
+                "DisplayObjectOp_Call": { "start": 68615, "end": 69202, "type": "Code" }
             }
         },
         "display_object_spawn": {
