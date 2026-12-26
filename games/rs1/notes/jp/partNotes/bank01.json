@@ -51,6 +51,7 @@
     "DisplayRecordsStepAll": "Steps every active record that is not waiting (+$03) and has no flag +$01 bit 3; returns how many are still running.",
     "DisplayRecordStep": "Runs the next op of display script record X: the script pointer is at +$0A (bank +$0C), its first byte indexes display_object_op_handlers; the handler returns the new pointer, and 0 ends the record (DisplayRecordFree). The records are the 64 nodes of $40 bytes at displayObjectPool ($7F:9E00, through displayObjectArrayPtr).",
     "DisplayStart1": "The three DisplayStart routines share a shape: ScreenInitMode1, displayFlags = 1, a setup (DisplayEngineInitRoll or DisplayEngineInitSingle), then a RunStartScript. Which scenes use which one is still open.",
+    "ending_sprite_row_tiles": "13 tile numbers of a row of sprites in the ending: each goes to $1A02 of an OAM entry at Y $A8, X from $50 on, attribute $34. $00 is a gap.",
     "ending_text_data": "$03:F0C0: read at $03:A???: the first byte to $69, then indexed ($03:F0C0,X and $03:F0C1,X).",
     "EndingBandsScrollStep": "Ending: the counters at $7F:0B48 (4 bytes per band: count, reload, rows; set from ending_band_init by EndingBandsInit) count down, and when one runs out the band's rows in the HDMA table at $7F:0200 scroll by one (EndingBandScroll).",
     "EndingMain": "Started by TextSys_SceneEnding.",

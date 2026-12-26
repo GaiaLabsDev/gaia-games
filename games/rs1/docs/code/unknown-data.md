@@ -63,10 +63,10 @@ can retype any of them with `npm run blocks`.
 | `data_1EDBA7` | system/display_objects | $1E:DBA7 | 18 | 4.06 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF02F` | system/display_objects | $1E:F02F | 17 | 2.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `bank1e_c668_zero` | system/display_object_tile_data | $1E:C668 | 16 | 0.00 | Byte | fill: all $00 | 16 zero bytes $1E:C668-$1E:C677 between the $BE68 data block and the $C678 indexed view. |
-| `data_00C3E9` | system/party_roster | $00:C3E9 | 9 | 3.17 | Byte | the code builds a pointer to it (party_roster), but its layout is not known |  |
+| `grid_cells_by_column` | system/party_roster | $00:C3E9 | 9 | 3.17 | Byte | the code builds a pointer to it (party_roster), but its layout is not known |  |
 | `data_1EFA33` | system/display_objects | $1E:FA33 | 9 | 2.95 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `display_object_pool_overhang` | system/display_objects | $1E:FEF7 | 9 | 2.95 | Byte | fragment between code or script records, not reached by the decoded code | 9 nonzero bytes at $1E:FEF7-$1E:FEFF immediately after the 11,261-byte display-object stream pool and before the zero-heavy tail: 97 74 4E DF 70 23 F6 4E C5. No pointer or stream targets them; pool overhang/record tail,  |
-| `data_018604` | system/field_party_path | $01:8604 | 7 | 2.81 | Byte | the code builds a pointer to it (field_party_path), but its layout is not known |  |
+| `entry_party_path` | system/field_party_path | $01:8604 | 7 | 2.81 | Byte | the code builds a pointer to it (field_party_path), but its layout is not known |  |
 | `data_1DC64E` | system/event_scripts | $1D:C64E | 7 | 2.52 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DD8F9` | system/event_scripts | $1D:D8F9 | 7 | 0.00 | Byte | fill: all $FF |  |
 | `LoadGameZeroThenEnding` | system/ending_scenes | $03:8D5D | 6 | 2.25 | Byte | fragment between code or script records, not reached by the decoded code |  |

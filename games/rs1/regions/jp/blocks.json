@@ -233,7 +233,7 @@
             "parts": {
                 "TextSys_MenuScreenOff": { "start": 17042, "end": 17272, "type": "Code", "index": 0 },
                 "TextSys_Join": { "start": 17272, "end": 17385, "type": "Code" },
-                "data_00C3E9": { "start": 17385, "end": 17394, "type": "Byte" },
+                "grid_cells_by_column": { "start": 17385, "end": 17394, "type": "Byte" },
                 "TextSys_ResetRoster": { "start": 17394, "end": 17664, "type": "Code", "indexY": 768 }
             }
         },
@@ -369,7 +369,7 @@
                 "Field_RunPartyPath": { "start": 33506, "end": 33702, "type": "Code" },
                 "party_path_handlers": { "start": 33702, "end": 33734, "type": "&Code" },
                 "PartyPath_Skip": { "start": 33734, "end": 34308, "type": "Code" },
-                "data_018604": { "start": 34308, "end": 34315, "type": "Byte" },
+                "entry_party_path": { "start": 34308, "end": 34315, "type": "Byte" },
                 "FieldEntryCommandsRun": { "start": 34315, "end": 34415, "type": "Code" }
             }
         },
@@ -547,7 +547,7 @@
             "direct": 6144,
             "parts": {
                 "LeaderDraw": { "start": 53980, "end": 54083, "type": "Code" },
-                "data_01D343": { "start": 54083, "end": 54093, "type": "Byte" },
+                "step_speed_frame_masks": { "start": 54083, "end": 54093, "type": "Byte" },
                 "LeaderWalkFrameCheck": { "start": 54093, "end": 54125, "type": "Code" },
                 "BitTableTest12": { "start": 54125, "end": 54173, "type": "Code" },
                 "LeaderSpriteHide": { "start": 54173, "end": 55350, "type": "Code" }
@@ -581,8 +581,8 @@
                 "MapTileAnimDmaA": { "start": 63966, "end": 64076, "type": "Code" },
                 "MapPaletteCycle": { "start": 64076, "end": 64178, "type": "Code" },
                 "data_01FAB2": { "start": 64178, "end": 65216, "type": "Byte" },
-                "data_01FEC0": { "start": 65216, "end": 65232, "type": "Byte" },
-                "data_01FED0": { "start": 65232, "end": 65248, "type": "Byte" },
+                "event_facing_from_party": { "start": 65216, "end": 65232, "type": "Byte" },
+                "event_facing_from_15f9": { "start": 65232, "end": 65248, "type": "Byte" },
                 "data_01FEE0": { "start": 65248, "end": 65272, "type": "Word" },
                 "tile_anim6_row_offsets": { "start": 65272, "end": 65280, "type": "Byte" },
                 "bit_reverse_table": { "start": 65280, "end": 65536, "type": "Byte" }
@@ -930,7 +930,7 @@
             "direct": 4608,
             "parts": {
                 "EndingScreenSetup": { "start": 105103, "end": 105398, "type": "Code" },
-                "data_039BB6": { "start": 105398, "end": 105411, "type": "Byte" },
+                "ending_sprite_row_tiles": { "start": 105398, "end": 105411, "type": "Byte" },
                 "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
             }
         },
