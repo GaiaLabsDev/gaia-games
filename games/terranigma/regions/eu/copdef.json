@@ -427,12 +427,14 @@
     "id": 57,
     "parts": [
       "Byte",
+      "Byte",
       "Byte"
     ]
   },
   "Cop3A": {
     "id": 58,
     "parts": [
+      "Byte",
       "Byte",
       "Byte"
     ]
