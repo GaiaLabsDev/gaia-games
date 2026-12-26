@@ -223,7 +223,7 @@
         "sound_queue": {
             "movable": true,
             "parts": {
-                "words_02FCA9": { "start": 195753, "end": 195845, "type": "Word" },
+                "debug_music_tracks": { "start": 195753, "end": 195845, "type": "Word" },
                 "SoundInit": { "start": 195845, "end": 196068, "type": "Code" }
             }
         },
@@ -388,7 +388,7 @@
             "index": 1152,
             "parts": {
                 "DebugFrameInput": { "start": 123629, "end": 123790, "type": "Code" },
-                "bytes_01E38E": { "start": 123790, "end": 123794, "type": "Byte" },
+                "debug_slow_frame_masks": { "start": 123790, "end": 123794, "type": "Byte" },
                 "DebugTimeMeter": { "start": 123794, "end": 123845, "type": "Code" },
                 "debug_time_delays": { "start": 123845, "end": 123853, "type": "Byte" },
                 "DebugMenu": { "start": 123853, "end": 124005, "type": "Code" },
@@ -744,7 +744,7 @@
                 "JadeSlotEmpty": { "start": 196649, "end": 196817, "type": "Code" },
                 "jade_table_0300D1": { "start": 196817, "end": 196871, "type": "@Code" },
                 "JadeLife": { "start": 196871, "end": 197007, "type": "Code" },
-                "words_03018F": { "start": 197007, "end": 197049, "type": "Word" },
+                "jade_life_level_values": { "start": 197007, "end": 197049, "type": "Word" },
                 "JadeLifeClear52": { "start": 197049, "end": 197987, "type": "Code" },
                 "frame_def_030563": { "start": 197987, "end": 198413, "type": "frame_def" },
                 "jade_crimson_shot_lv19_anim": { "start": 198413, "end": 198430, "type": "anim_def" },
@@ -2682,11 +2682,11 @@
                 "boss_abell_ruins_walk_tile_frames": { "start": 1346382, "end": 1346409, "type": "tile_frames" },
                 "tile_pieces_148B69": { "start": 1346409, "end": 1346739, "type": "tile_pieces" },
                 "SpawnBossAbellRuins": { "start": 1346739, "end": 1347331, "type": "Code" },
-                "bytes_148F03": { "start": 1347331, "end": 1347333, "type": "Byte" },
+                "boss_abell_ruins_suck_palettes": { "start": 1347331, "end": 1347333, "type": "Byte" },
                 "BossAbellRuinsSetPlayer0E": { "start": 1347333, "end": 1347984, "type": "Code" },
                 "boss_abell_ruins_end": { "start": 1347984, "end": 1347998, "type": "boss_end" },
                 "BossAbellRuinsPartSpawn": { "start": 1347998, "end": 1348818, "type": "Code" },
-                "words_1494D2": { "start": 1348818, "end": 1348830, "type": "Word" },
+                "abell_part_explosions": { "start": 1348818, "end": 1348830, "type": "Word" },
                 "BossAbellRuinsEnemyInBox": { "start": 1348830, "end": 1348891, "type": "Code" },
                 "abell_boss_tile_lists": { "start": 1348891, "end": 1348897, "type": "&tile_frames$D4" },
                 "abell_boss_hit_box": { "start": 1348897, "end": 1348905, "type": "box" },

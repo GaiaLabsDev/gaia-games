@@ -1,4 +1,5 @@
 {
+    "abell_part_explosions": "Record that BossAbellRuinsPartDeathWait passes to BossEndExplosionSpawnerSpawn when a part of the boss dies.",
     "arena_armored_giant_front_boxes": "One box by direction (+$60: up, right, down, left), reaching $20-$40 pixels in front; put in +$50 on each step that does not wait.",
     "arena_fighter_down_anims": "Facing-down animation of each fighter ArenaFighterSpawnObject can show, two entries per fighter.",
     "arena_ghost_warrior_attack_boxes": "By direction: the box used on anim step 2 of the attack, as for the field enemy.",
@@ -48,6 +49,7 @@
     "AttackFireSwordObject": "Object spawned by AttackFireSword, AttackSwordStep.",
     "AttackFireSwordObjectChild": "Object started by AttackFireSwordObject.",
     "BlockSpotIsFree": "Tests the four corners of a 32 x 32 spot.",
+    "boss_abell_ruins_suck_palettes": "The two palette ids BossAbellRuinsSuck alternates for palette 7 ($07, $06).",
     "boss_platinum_shrine_chain_swing_anim": "The upper object of the phase 1 boss: a chain of yellow balls with a spiked ball at its end sweeps out over the boss's left side and back (seen in Mesen2, US, after a warp into the boss room). boss_platinum_shrine_chain_anim is the chain held above the boss between swings.",
     "boss_platinum_shrine_left_move_anim": "Two frames, 5 frames each: the left part moves (after BossPlatinumShrineMove found a free direction, and in BossPlatinumShrineLeftRise).",
     "boss_platinum_shrine_left_start_anim": "First animation of the left part (BossPlatinumShrineLeftGfxAlloc).",

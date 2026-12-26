@@ -261,6 +261,7 @@
     "HunchbackWaitForPlayer": "Waits, uploading its sprite, until the player is in its boxes (HunchbackPlayerInBoxes), then HunchbackStart. Its box hunchback_body_box hurts the player meanwhile.",
     "IsInBox": "Carry set when object Y stands in the box at [$82] around object X.",
     "jade_crimson_shot_anims": "Animation of the Crimson Jade's shot by jade level (record +$0A AND $1F): levels 0-3, 4-6, 7-9, 10-12, 13-15, 16-18, then 19 and up. jade_lightning_attack_anims and jade_anger_level_anims are laid out the same way.",
+    "jade_life_level_values": "Word by the jade's level (record +$0A) that JadeLife puts in +$52: $240 at level 0 down to 4.",
     "jade_light_player_offsets": "X and Y offset by the player's direction (up, right, down, left): 24 pixels; read by JadeLightSub2. The last pair is 0, 0.",
     "jade_table_0300D1": "Object of each jade, by jade id.",
     "JadeAnger": "Jade 6.",

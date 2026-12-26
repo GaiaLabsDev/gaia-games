@@ -56,6 +56,7 @@
     "BytesMoveAndClear": "Copies $72 bytes from [arg_ptr2] to [arg_ptr3], clearing each source byte.",
     "CellCollapse": "Changes a cell of type $4E under the player step by step.",
     "CellPropertyAt": "Property of the cell at the object's position + $72, $74 (1/256 pixel).",
+    "debug_music_tracks": "Word that DebugMusicPlay passes to MusicPlay for each debug music number (debug_music).",
     "DefaultNames": "Copies the names of player and fairies.",
     "DemoPlayerInit": "Sets the player up from the demo_start record demo_number.",
     "DialogueBoxTiles": "Copies the tilemap of the dialogue box to $7E:E438.",
