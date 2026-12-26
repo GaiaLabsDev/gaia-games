@@ -1825,10 +1825,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $EFD4 | `Bank09_Thunk_EFD4` | `BattleUnitGridPlace_Entry` | `BattleUnitGridPlace_Entry` | kept |
 | $EFD8 | `Bank09_SetObjectBounds` | `BattleUnitGridPlace` | `BattleUnitGridPlace` | kept |
 | $F030 | `Bank09_UploadObjectTileRow` | `BattleUnitFromParty` | `BattleUnitFromParty` | kept |
-| $F085 | `Bank09_LookupObjectTile` | `MonsterRecordListAddress` | `MonsterRecordListAddress` | kept |
-| $F0CE | `Bank09_UploadObjectTiles` | `MonsterUnitList53Copy` | `MonsterUnitList53Copy` | kept |
-| $F128 | `Bank09_ComputeObjectTileAddress` | `MonsterPairListAddress` | `MonsterPairListAddress` | kept |
-| $F15D | `Bank09_CopyObjectTileData` | `MonsterUnitPairs26Copy` | `MonsterUnitPairs26Copy` | kept |
+| $F085 | `Bank09_LookupObjectTile` | `MonsterWeaponListAddress` | `MonsterWeaponListAddress` | kept |
+| $F0CE | `Bank09_UploadObjectTiles` | `MonsterWeaponsSet` | `MonsterWeaponsSet` | kept |
+| $F128 | `Bank09_ComputeObjectTileAddress` | `MonsterMagicListAddress` | `MonsterMagicListAddress` | kept |
+| $F15D | `Bank09_CopyObjectTileData` | `MonsterMagicSet` | `MonsterMagicSet` | kept |
 | $F1ED | `Bank09_ComputeObjectVramAddress` | `MonsterHpRoll` | `MonsterHpRoll` | kept |
 | $F241 | `Bank09_UploadObjectPalette` | `MonsterStatsCopy` | `MonsterStatsCopy` | kept |
 | $F299 | `Bank09_UploadObjectDescriptor` | `MonsterNameCopy` | `MonsterNameCopy` | kept |
