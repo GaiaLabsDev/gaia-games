@@ -1756,7 +1756,7 @@
                 "map_tile_anim_1C8225": { "start": 1868325, "end": 1868495, "type": "Binary" },
                 "binary_1C82CF": { "start": 1868495, "end": 1872775, "type": "Binary" },
                 "binary_1CAF66": { "start": 1879910, "end": 1884962, "type": "Binary" },
-                "binary_1CC322": { "start": 1884962, "end": 1897017, "type": "Binary" },
+                "binary_1CF0C2": { "start": 1896642, "end": 1897017, "type": "Binary" },
                 "map_tile_anim_1CF239": { "start": 1897017, "end": 1897062, "type": "Binary" },
                 "binary_1CF266": { "start": 1897062, "end": 1899221, "type": "Binary" },
                 "binary_1CFF59": { "start": 1900376, "end": 1900542, "type": "Binary" },

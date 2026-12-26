@@ -22,5 +22,9 @@
   "SpcUpload": {
     "extension": "spcu",
     "type": "Binary"
+  },
+  "Palette": {
+    "extension": "pal",
+    "type": "Palette"
   }
 }

@@ -1245,6 +1245,11 @@
         "start": 98524,
         "end": 104644,
         "type": "SpcUpload"
+      },
+      "binary_1CC322": {
+        "start": 1884962,
+        "end": 1896642,
+        "type": "Palette"
       }
     }
   }
