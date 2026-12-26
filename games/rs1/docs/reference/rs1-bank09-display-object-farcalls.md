@@ -30,10 +30,10 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C3FD` | `SpriteChainPlace` | `$09:DBED` | `$09:DBF1-$09:DC14` (`SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$02:C402` | `SpriteChainCommit` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
 | `$02:C411` | `SpriteChainAlloc` | `$09:DB2C` | `$09:DB30-$09:DB53` (`AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
-| `$02:C4FC` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `MapLayerPaletteRestore`, `ObjectPaletteRestore` | `$09:E046` | `$09:E04A-$09:E070` (`PaletteRestore`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
-| `$02:C51F` | `DisplayObjectOp_Wait`, `MapLayerPaletteUploadMono` | `$09:DF63` | `$09:DF67-$09:DFB4` (`PaletteUploadMono`) | Wait timing object: allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
-| `$02:C524` | `DisplayObjectOp_QueueAnimation`, `MapLayerPaletteRotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
-| `$02:C52E` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `MapLayerPaletteSave`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
+| `$02:C4FC` | `DisplayObjectOp_PaletteCycle`, `PaletteFadeStep`, `MapLayerPaletteRestore`, `ObjectPaletteRestore` | `$09:E046` | `$09:E04A-$09:E070` (`PaletteRestore`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
+| `$02:C51F` | `DisplayObjectOp_PaletteFlash`, `MapLayerPaletteUploadMono` | `$09:DF63` | `$09:DF67-$09:DFB4` (`PaletteUploadMono`) | Uploads the all-black palette with a white color 1 to the palette slot (the flash of op $09): allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
+| `$02:C524` | `DisplayObjectOp_PaletteCycle`, `MapLayerPaletteRotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
+| `$02:C52E` | `DisplayObjectOp_PaletteCycle`, `PaletteFadeStep`, `MapLayerPaletteSave`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
 | `$02:C53D` | `DisplayObjectOp_ChangeLook`, `DisplayObjectOp_RestoreLook`, `DisplayObjectOp_PaletteCopy`, `DisplayObjectOp_UnitRefresh` | `$09:E373` | `$09:E377-$09:E3DC` (`ObjectPaletteCopy`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
 | `$02:C565` | `DisplayObjectOp_Reload` | `$09:E47C` | `$09:E480-$09:E53F` (`DisplayObjectReload`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`DisplayFramePairBuild`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildSpritePalette`), `$CFC5` (`VramAddrToTile`) and `$E6CE` (`SetChildSpriteTiles`). |
 | `$02:C56F` | `DisplayObjectOp_RebuildShownFrame` | `$09:E976` | `$09:E97A-$09:E9BD` (`DisplayFrameShownRebuild`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
@@ -48,7 +48,7 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C5BA` | `DisplayObjectOp_MoveToward` | `$09:ECD1` | `$09:ECD5-$09:EE61` (`DisplayObjectStepToward`) | DisplayObjectStepToward: PPU multiply update, calls `$02:C63B`, adjusts `X+$04/$06/$1A/$1C`, then calls `$E571`/`$E653`. |
 | `$02:C5BF` | `DisplayObjectOp_ChangeLook` | `$09:EE62` | `$09:EE66-$09:EE9B` (`DisplayObjectLookSet`) | TwoPhasePaletteOp first pass: copies `X+$14/$15` to `X+$1E/$1F` when `X+$1E` is `$FF`, then swaps via `XBA`. |
 | `$02:C5C4` | `DisplayObjectOp_RestoreLook` | `$09:EE9C` | `$09:EEA0-$09:EED3` (`DisplayObjectLookRestore`) | TwoPhasePaletteOpB first pass: copies `X+$1E/$1F` back to `X+$14/$15` when `X+$1E` is not `$FF`, writes `$FF` to `X+$1E/$1F`. |
-| `$02:FFC0` | `DisplayObjectOp_Spawn32Children`, `DisplayObjectOp_Spawn16Children`, `DisplayObjectOp_FlushSpawnRequests` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
+| `$02:FFC0` | `DisplayObjectOp_Spawn32Children`, `DisplayObjectOp_Spawn16Children`, `DisplayObjectOp_SpawnAtListedUnits` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
 | `$02:FFCA` | `DisplayObjectOp_OpenSpriteWindow` | `$09:F55D` | `$09:F561-$09:F57A` (`BattleUnit0GetMonster`) | Reads and returns the byte at `$7F:600A` in A. |
 
 ## Endpoint range map (73 entries)
@@ -91,7 +91,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:DBED-$09:DBF0` | 4 | Thunk | `SetSpriteAttr_Entry` | `JSR $09:DBF1; RTL` -> `SetSpriteAttr` |
 | `$09:DBF1-$09:DC14` | 36 | Body | `SetSpriteAttr` | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$09:DF63-$09:DF66` | 4 | Thunk | `PaletteUploadMono_Entry` | `JSR $09:DF67; RTL` -> `PaletteUploadMono` |
-| `$09:DF67-$09:DFB4` | 78 | Body | `PaletteUploadMono` | Wait timing object allocator; fills a 4-byte record and calls `$D0BC` (`CommitTransferEntry`). |
+| `$09:DF67-$09:DFB4` | 78 | Body | `PaletteUploadMono` | Mono palette upload; fills a 4-byte record and calls `$D0BC` (`CommitTransferEntry`). |
 | `$09:DFB5-$09:DFB8` | 4 | Thunk | `PaletteRotate_Entry` | `JSR $09:DFB9; RTL` -> `PaletteRotate` |
 | `$09:DFB9-$09:DFF1` | 57 | Body | `PaletteRotate` | Existing tile-row shift helper; 30-byte shift via `$02:C7E8`. |
 | `$09:E01C-$09:E01F` | 4 | Thunk | `PaletteSave_Entry` | `JSR $09:E020; RTL` -> `PaletteSave` |

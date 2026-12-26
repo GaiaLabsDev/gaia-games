@@ -1194,7 +1194,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8DFC | `Bank02_DisplayObject_PopCallFrame` | `DisplayObjectOp_ReturnFar` | `PopCallFrame` | kept |
 | $8E15 | `Bank02_DisplayObject_SpawnChildAliasFE` | `DisplayObjectOp_SpawnChildHere` | `DisplayObjectOp_SpawnChildHere` | kept |
 | $8E40 | `Bank02_DisplayObject_EndFreeNode` | `DisplayObjectOp_End` | `DisplayObjectOp_End` | kept |
-| $8E52 | `Bank02_DisplayObject_ScaledBusyCounter` | `DisplayObjectOp_ScaledBusyCounter` | `DisplayObjectOp_ScaledBusyCounter` | kept |
+| $8E52 | `Bank02_DisplayObject_ScaledBusyCounter` | `DisplayObjectOp_WaitRandom` | `DisplayObjectOp_WaitRandom` | kept |
 | $8E8C | `Bank02_DisplayObject_BusyArg` | `DisplayObjectOp_BusyArg` | `DisplayObjectOp_BusyArg` | kept |
 | $8EC3 | `Bank02_DisplayObject_Busy1` | `DisplayObjectOp_Busy1` | `DisplayObjectOp_Busy1` | kept |
 | $8EE2 | `Bank02_DisplayObject_Busy2` | `DisplayObjectOp_Busy2` | `DisplayObjectOp_Busy2` | kept |
@@ -1207,10 +1207,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | kept |
 | $9173 | `Bank02_DisplayObject_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | kept |
 | $91E1 | `Bank02_DisplayObject_SpawnChild` | `DisplayObjectOp_SpawnChild` | `DisplayObjectOp_SpawnChild` | kept |
-| $9219 | `Bank02_DisplayObject_FlushSpawnRequests` | `DisplayObjectOp_FlushSpawnRequests` | `DisplayObjectOp_FlushSpawnRequests` | kept |
-| $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | kept |
-| $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | kept |
-| $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | kept |
+| $9219 | `Bank02_DisplayObject_FlushSpawnRequests` | `DisplayObjectOp_SpawnAtListedUnits` | `DisplayObjectOp_SpawnAtListedUnits` | kept |
+| $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnChildInRect` | `DisplayObjectOp_SpawnChildInRect` | kept |
+| $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnChildRandomX` | `DisplayObjectOp_SpawnChildRandomX` | kept |
+| $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnChildInArea` | `DisplayObjectOp_SpawnChildInArea` | kept |
 | $9412 | `Bank02_DisplayObject_CallBank04_8004` | `DisplayObjectSoundCommand` | `DisplayObjectSoundCommand` | read |
 | $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_PlaySong` | `DisplayObjectOp_PlaySong` | read |
 | $946D | `Bank02_DisplayObject_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | kept |
@@ -1220,7 +1220,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9551 | `Bank02_DisplayObject_PaletteB` | `DisplayObjectOp_RebuildShownFrame` | `DisplayObjectOp_RebuildShownFrame` | probable |
 | $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_RebuildFrame` | `DisplayObjectOp_RebuildFrame` | probable |
 | $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_MoveToward` | `DisplayObjectOp_MoveToward` | kept |
-| $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | kept |
+| $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_BusyArgKind2` | `DisplayObjectOp_BusyArgKind2` | kept |
 | $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_SetPose11` | `DisplayObjectOp_SetPose11` | read |
 | $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_SetPose12` | `DisplayObjectOp_SetPose12` | read |
 | $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_SetPose00` | `DisplayObjectOp_SetPose00` | read |
@@ -1232,10 +1232,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9886 | `Bank02_DisplayObject_MoveRight` | `DisplayObjectOp_MoveDown` | `DisplayObjectOp_MoveDown` | kept |
 | $98CA | `Bank02_DisplayObject_MoveLeft` | `DisplayObjectOp_MoveLeft` | `DisplayObjectOp_MoveLeft` | kept |
 | $990E | `Bank02_DisplayObject_BlitSprite` | `DisplayObjectOp_BlitSprite` | `DisplayObjectOp_BlitSprite` | kept |
-| $9961 | `Bank02_DisplayObject_Wait` | `DisplayObjectOp_Wait` | `DisplayObjectOp_Wait` | kept |
+| $9961 | `Bank02_DisplayObject_Wait` | `DisplayObjectOp_PaletteFlash` | `DisplayObjectOp_PaletteFlash` | kept |
 | $99BD | `Bank02_DisplayObject_DrawSprite` | `DisplayObjectOp_PaletteCopy` | `DisplayObjectOp_PaletteCopy` | kept |
-| $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | kept |
-| $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_DetachChildren` | `DisplayObjectOp_DetachChildren` | kept |
+| $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_PaletteCycle` | `DisplayObjectOp_PaletteCycle` | kept |
+| $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_SyncObjectPos` | `DisplayObjectOp_SyncObjectPos` | kept |
 | $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_UnitRefresh` | `DisplayObjectOp_UnitRefresh` | kept |
 | $9B38 | `Bank02_DisplayObject_ToggleClass2Flag` | `DisplayObjectOp_Reload` | `DisplayObjectOp_Reload` | probable |
 | $9B86 | `Bank02_DisplayObject_Class2CallC55B` | `DisplayObjectOp_FreeDisplayObject` | `DisplayObjectOp_FreeDisplayObject` | read |

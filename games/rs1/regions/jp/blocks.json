@@ -628,7 +628,7 @@
         "display_object_spawn": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ScaledBusyCounter": { "start": 69202, "end": 70674, "type": "Code" }
+                "DisplayObjectOp_WaitRandom": { "start": 69202, "end": 70674, "type": "Code" }
             }
         },
         "display_object_colour": {
