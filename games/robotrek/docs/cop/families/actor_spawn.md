@@ -104,7 +104,7 @@ Common targets:
 - `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `SetTaskEntry`, yields
 - `code_0CAC03` (3 sites) — subtractive color fill: writes `CGADSUB` = `#$B3`, `COLDATA` = `#$FF`
 - `code_06F4A1` (2 sites) — Prinky's Mansion brightness controller
-- `code_0BDCE0` — map-dependent NPC table loader (via `unk31_01C7C0`)
+- `CurrentZonesTask` — map-dependent NPC table loader (via `map_current_zones`)
 
 ### Source examples
 
@@ -153,7 +153,7 @@ CopSpawnActorChild:
 
 Both sites are in critical system code:
 
-1. **`actor_0BD8F4`** (the player host actor, class `#44`): spawns `code_0BDCE0` as a child. This code scans a map-dependent NPC table (`unk31_01C7C0`) and populates NPC tracking globals (`$09F8`–`$0A00`).
+1. **`actor_0BD8F4`** (the player host actor, class `#44`): spawns `CurrentZonesTask` as a child. This code scans a map-dependent NPC table (`map_current_zones`) and populates NPC tracking globals (`$09F8`–`$0A00`).
 
 2. **`chunk_038000`**: spawns `code_03BFCA` during battle initialization — a child process that manages battle-specific state.
 
@@ -161,7 +161,7 @@ Both sites are in critical system code:
 
 ```
 ; Player host spawning map-NPC loader
-COP [A3] ( @code_0BDCE0 )
+COP [A3] ( @CurrentZonesTask )
 
 ; Battle init helper
 COP [A3] ( @code_03BFCA )

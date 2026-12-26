@@ -58,7 +58,7 @@
                 "word_01C78D": { "start": 116621, "end": 116653, "type": "Word" },
                 "word_01C7AD": { "start": 116653, "end": 116671, "type": "Word" },
                 "byte_01C7BF": { "start": 116671, "end": 116672, "type": "Byte" },
-                "unk31_01C7C0": { "start": 116672, "end": 117244, "type": "unk31" },
+                "map_current_zones": { "start": 116672, "end": 117244, "type": "map-currents" },
                 "current_speed_01C9FC": { "start": 117244, "end": 117308, "type": "current-speed" },
                 "byte_01CA81": { "start": 117377, "end": 117441, "type": "Byte" },
                 "byte_01CAC1": { "start": 117441, "end": 117697, "type": "Byte" },
@@ -241,7 +241,7 @@
                 "byte_08F138": { "start": 586040, "end": 586043, "type": "Byte" },
                 "code_08F13B": { "start": 586043, "end": 586135, "type": "Code" },
                 "unk41_08F197": { "start": 586135, "end": 586148, "type": "unk41" },
-                "code_08F1A4": { "start": 586148, "end": 586698, "type": "Code" },
+                "InstallPadProfile": { "start": 586148, "end": 586698, "type": "Code" },
                 "byte_08F3CA": { "start": 586698, "end": 586730, "type": "Byte" },
                 "code_08F3EA": { "start": 586730, "end": 587039, "type": "Code" }
             }
@@ -264,7 +264,7 @@
                 "code_0BFB43": { "start": 785219, "end": 785829, "type": "Code" }
             }
         },
-        "unk21_0BB58F": { "start": 767375, "end": 769533, "type": "unk21", "movable": true },
+        "pad_profiles": { "start": 767375, "end": 769533, "type": "pad-profile", "movable": true },
         "actor_0BD8A1": { "start": 776353, "end": 776436, "type": "actor", "movable": false },
         "actor_0BD8F4": { "start": 776436, "end": 776634, "type": "actor", "movable": false },
         "actor_0BF754": { "start": 784212, "end": 784253, "type": "actor", "movable": true },

@@ -446,5 +446,51 @@
             "Word",
             "Word"
         ]
+    },
+    "map-currents": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "&current_zone"
+        ]
+    },
+    "pad-options": {
+        "discriminator": 0,
+        "discriminatorLogic": "&",
+        "types": [
+            "Word"
+        ]
+    },
+    "pad-options-ext": {
+        "parent": "pad-options",
+        "discriminator": 1,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "pad-button": {
+        "discriminator": 0,
+        "discriminatorSize": 2,
+        "types": [
+            "&Code$$"
+        ]
+    },
+    "pad-button-clear": {
+        "parent": "pad-button",
+        "discriminator": 65535,
+        "types": []
+    },
+    "pad-button-mask": {
+        "parent": "pad-button",
+        "discriminator": 1,
+        "types": []
+    },
+    "pad-profile": {
+        "types": [
+            "pad-button[C]",
+            "pad-options[1]"
+        ]
     }
 }

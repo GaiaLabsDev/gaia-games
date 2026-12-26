@@ -1,0 +1,3 @@
+{
+    "InstallPadProfile": "A = address of a pad_profiles entry (bank $0B): fills padHandlers ($0574, one word per button), padMask and padProfileFlags from it."
+}

@@ -225,7 +225,7 @@ Also used to **clear**: `COP [35] ( #0C, #$0000 )`.
 - **Confidence:** high
 - **Preferred name:** `install_pad_profile`
 - **Aliases:** `install_unk21_table`, `install_input_table`, `set_pad_table`
-- **Handler:** `CopInstallPadProfile` @ `extracted/system/chunk_008000.asm:6265-6274` → `code_08F1A4`
+- **Handler:** `CopInstallPadProfile` @ `extracted/system/chunk_008000.asm:6265-6274` → `InstallPadProfile`
 - **Parameters:** `&unk21` — 12 slot entries + trailer word(s)
 - **Usage count:** 108
 
@@ -237,12 +237,12 @@ CopInstallPadProfile {
     LDA [$2C]                 ; &unk21
     INC $2C
     INC $2C
-    JSL $@code_08F1A4
+    JSL $@InstallPadProfile
     …
 }
 ```
 
-`code_08F1A4` (`chunk_088000.asm:3665`) walks 12 words with running bit `$8000→…→$0010`:
+`InstallPadProfile` (`chunk_088000.asm:3665`) walks 12 words with running bit `$8000→…→$0010`:
 
 | Slot value | Effect |
 |------------|--------|
@@ -272,7 +272,7 @@ unk21_0BB5C3 [
 ]
 ```
 
-Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `unk21_0BB58F` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
+Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `pad_profiles` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
 
 | Item | Value |
 |------|-------|
@@ -282,7 +282,7 @@ Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Men
 - **Source examples:**
   - `system/actor_0BD8F4.asm:34` — `&unk21_0BB5C3` (player)
   - `system/actor_0BD8A1.asm:24` — `&unk21_0BB5A9`
-  - `system/chunk_0B8000.asm:39` — `&unk21_0BB58F` (menus)
+  - `system/chunk_0B8000.asm:39` — `&pad_profiles` (menus)
 
 ---
 

@@ -1,0 +1,3 @@
+{
+    "pad_profiles": "Button profiles for COP install_pad_profile: which routine each button runs in a menu or scene. Twelve words, one per button in the order of the pad bits from bit 15 (B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R): a routine, 0 = keep the routine set before, $FFFF = no routine, 1 = no routine and the button is masked (padMask). Then an option word (padProfileFlags); when its bit 0 is set, two more words follow ($0EE8, $0EEA)."
+}
