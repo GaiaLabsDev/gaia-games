@@ -122,6 +122,7 @@
     "code_0020D2": "TextStreamNext",
     "code_0020D7": "TextStreamEnd",
     "code_0020DE": "TextStreamEndOuter",
+    "code_003F36": "FormationPickSpritesMark",
     "code_004C48": "TextPrint2DigitsA",
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",
