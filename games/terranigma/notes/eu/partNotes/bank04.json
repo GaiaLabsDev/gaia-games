@@ -1,0 +1,3 @@
+{
+    "binary_04F73F": "Two tables of 32 words, read by the script at $04:F543 with ($04BC & $1F) * 2 as index; the second (+$40) after the CopCB at code_04F6D7. Each word is an address in bank $04 that the script stores in +$0A of actor $0DEC, the field that CopCB also sets with its address operand (sprite or animation data, not read yet); the records lie in binary_04F284."
+}

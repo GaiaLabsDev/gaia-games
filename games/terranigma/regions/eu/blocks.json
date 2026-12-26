@@ -766,7 +766,7 @@
                 "binary_04F4FD": { "start": 324861, "end": 324891, "type": "Code" },
                 "binary_04F51B": { "start": 324891, "end": 324931, "type": "Binary" },
                 "binary_04F543": { "start": 324931, "end": 325439, "type": "Code" },
-                "binary_04F73F": { "start": 325439, "end": 325567, "type": "Binary" },
+                "binary_04F73F": { "start": 325439, "end": 325567, "type": "&Binary" },
                 "binary_04F7BF": { "start": 325567, "end": 325917, "type": "Code" },
                 "code_04F91D": { "start": 325917, "end": 325966, "type": "Code" },
                 "binary_04F94E": { "start": 325966, "end": 325981, "type": "Byte" },
