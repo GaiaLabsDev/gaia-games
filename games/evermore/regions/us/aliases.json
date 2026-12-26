@@ -40,6 +40,8 @@
     "binary_045B9C": "alchemy_level_progress",
     "binary_045BA5": "alchemy_level_multiplier",
     "binary_045D97": "formula_script_table",
+    "binary_045DDF": "formula_use_effects",
+    "binary_045E25": "formula_object_values",
     "binary_045E6B": "formula_power",
     "binary_0C8000": "SoundUploadLoader",
     "binary_0C8658": "code_0C8658",

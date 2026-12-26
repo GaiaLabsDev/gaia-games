@@ -16,5 +16,7 @@
     "285596": "alchemy_level_progress",
     "285605": "alchemy_level_multiplier",
     "286103": "formula_script_table",
+    "286175": "formula_use_effects",
+    "286245": "formula_object_values",
     "286315": "formula_power"
 }
