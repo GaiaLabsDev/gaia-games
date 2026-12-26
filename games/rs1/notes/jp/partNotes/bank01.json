@@ -461,6 +461,7 @@
     "PopupPaletteRestore": "Puts sprite palette 7 back: the $20 bytes of bank15_palette_b160 into colours $F0-$FF at the next frame.",
     "PopupSpriteAdd": "Writes one sprite at $1A00 + $28: x $1F, y $20 (at most $D8), tile A, attribute $2B; $28 goes on by 4.",
     "PopupSpritesBounce": "Every fourth frame for 60 frames, adds the next popup_bounce_offsets value to the Y of each sprite written at $1A00, then hides them all. $28: bytes of sprites to move; $2E: the offset of this step.",
+    "random_table": "512 random bytes in two halves of 256, read by RandomBelow: the first half at randomIndexA, the second at $100 + randomIndexB; it adds the two. Bytes are the right type.",
     "RandomBelow": "Returns a random number from 0 to A - 1: the sum of random_table entry randomIndexA and entry 100 + randomIndexB, the first index counting up and the second down each time it wraps, tried again until it fits.",
     "RandomBelow_Far": "Long entry to RandomBelow, for the tile objects of bank $09.",
     "RunStartScript1": "Turns the screen on, uploads $500 bytes of battle_obj_tiles_c000 to VRAM $6800, runs display script start_script_1 until it ends, waits three frames and shuts the sprite buffers down. RunStartScript2 does the same with start_script_2 after loading the BG1 map; RunStartScript3 picks one of start_scripts_3 by the count at startScript3Ran.",
