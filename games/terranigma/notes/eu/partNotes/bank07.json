@@ -1,0 +1,3 @@
+{
+    "credits_text": "The staff credits of the ending, in plain ASCII, not the dialog encoding: `/` and a byte start a line (the byte looks like a style or column: 00, 01, 02, 80), `\\` separates names, `=` ends a group, `:;` sits between parts of one name. code_07CEB6 (it sets up BG2 and unpacks binary_2155D7) stores its address $ED24 in $04C4 as the reading position. Stays Binary until a string type for this form exists; the reading routine is not read yet."
+}
