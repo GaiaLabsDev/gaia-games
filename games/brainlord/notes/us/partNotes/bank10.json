@@ -2,6 +2,7 @@
     "jade_anim_lists": "Animation table of each jade, by jade id minus 1: JadeResetPosition reads it from words_1019A8 (the entry of id 0, 0 = none) with the id times 2. Ids 0A to 0D use the tables of Lightning, Anger, Water and Crimson again; 0E to 10 use Crimson's and Life's.",
     "jade_gfx_offsets": "Graphics of each jade by jade id (0 = none): offset in the bank of toronto_gfx, sent by UploadSprites6000 in JadeResetPosition.",
     "jade_life_anims": "Four animations of a jade by the direction it moves (0 up, 1 right, 2 down, 3 left; seen in Mesen2 with the Life jade), picked by the byte of bytes_1018DC that JadePathStep reads for its move between two places around the player (4 = keep the animation). JadeResetPosition starts entry 0. The other jade_*_anims tables are laid out the same way.",
+    "jade_move_arrive_box": "2 pixels on each side: JadeMoveStep counts the jade as arrived at its target when it is inside.",
     "jade_walk_speeds": "X and Y speed of a walking jade by direction (up, right, down, left): 1 pixel a frame.",
     "JadeClaimTest": "Carry set when the jade object in Y is active, free (+$32 = 0) and its level byte is below $13; then claims it (+$32 = X).",
     "JadeMoveStep": "Movement of a jade around the player.",

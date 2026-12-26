@@ -764,7 +764,7 @@
                 "jade_anger_level_anims": { "start": 201481, "end": 201577, "type": "@anim_def" },
                 "JadeAngerWaitStep": { "start": 201577, "end": 202253, "type": "Code" },
                 "jade_anger_attack_box": { "start": 202253, "end": 202261, "type": "box" },
-                "box_031615": { "start": 202261, "end": 202269, "type": "box" },
+                "jade_anger_arrive_box": { "start": 202261, "end": 202269, "type": "box" },
                 "jade_objects_near_box": { "start": 202269, "end": 202277, "type": "box" },
                 "jade_objects_far_box": { "start": 202277, "end": 202285, "type": "box" },
                 "speeds_03162D": { "start": 202285, "end": 202291, "type": "&speed_table$D4" },
@@ -916,7 +916,7 @@
                 "bytes_1018DC": { "start": 1054940, "end": 1054996, "type": "Byte" },
                 "bytes_101914": { "start": 1054996, "end": 1055004, "type": "Byte" },
                 "words_10191C": { "start": 1055004, "end": 1055036, "type": "Word" },
-                "box_10193C": { "start": 1055036, "end": 1055044, "type": "box" },
+                "jade_move_arrive_box": { "start": 1055036, "end": 1055044, "type": "box" },
                 "box_101944": { "start": 1055044, "end": 1055052, "type": "box" },
                 "jade_touch_box": { "start": 1055052, "end": 1055060, "type": "box" },
                 "tile_box_101954": { "start": 1055060, "end": 1055092, "type": "tile_box" },
@@ -1006,7 +1006,7 @@
                 "DirectionTo16": { "start": 204194, "end": 205001, "type": "Code" },
                 "objects_by_direction_0320C9": { "start": 205001, "end": 205049, "type": "@move_loop" },
                 "MoveScriptStart": { "start": 205049, "end": 205671, "type": "Code" },
-                "box_032367": { "start": 205671, "end": 205679, "type": "box" },
+                "wall_follow_range_box": { "start": 205671, "end": 205679, "type": "box" },
                 "WallFollowStep": { "start": 205679, "end": 205961, "type": "Code" },
                 "words_032489": { "start": 205961, "end": 206001, "type": "Word" },
                 "wall_follow_routines": { "start": 206001, "end": 206017, "type": "code_slot" },
@@ -1028,7 +1028,7 @@
                 "enemy_graphics_03375E": { "start": 210782, "end": 210998, "type": "@Binary" },
                 "enemy_palettes_033836": { "start": 210998, "end": 211070, "type": "Byte" },
                 "EnemyHitStep": { "start": 211070, "end": 211254, "type": "Code" },
-                "box_033936": { "start": 211254, "end": 211262, "type": "box" },
+                "enemy_nearby_box": { "start": 211254, "end": 211262, "type": "box" },
                 "EnemyLimit": { "start": 211262, "end": 211352, "type": "Code" }
             }
         }
@@ -1987,7 +1987,7 @@
                 "pig_drummer_2_anims": { "start": 237231, "end": 237239, "type": "&anim_def$C3" },
                 "pig_drummer_2_move_anims": { "start": 237239, "end": 237263, "type": "&anim_def$C3" },
                 "box_039ECF": { "start": 237263, "end": 237279, "type": "box" },
-                "box_039EDF": { "start": 237279, "end": 237287, "type": "box" }
+                "pig_drummer_2_near_box": { "start": 237279, "end": 237287, "type": "box" }
             }
         },
         "event_14": {
@@ -2240,7 +2240,7 @@
                 "SpawnType01": { "start": 211825, "end": 212164, "type": "Code" },
                 "tile_box_033CC4": { "start": 212164, "end": 212180, "type": "tile_box" },
                 "enemy_01_body_box": { "start": 212180, "end": 212188, "type": "box" },
-                "box_033CDC": { "start": 212188, "end": 212196, "type": "box" }
+                "enemy_01_numb_range_box": { "start": 212188, "end": 212196, "type": "box" }
             }
         },
         "mouse": {
@@ -2351,7 +2351,7 @@
                 "enemy_1a_body_box": { "start": 229136, "end": 229144, "type": "box" },
                 "enemy_1a_anims": { "start": 229144, "end": 229152, "type": "&anim_def$C3" },
                 "enemy_1a_attack_anims": { "start": 229152, "end": 229160, "type": "&anim_def$C3" },
-                "box_037F28": { "start": 229160, "end": 229168, "type": "box" }
+                "enemy_1a_near_box": { "start": 229160, "end": 229168, "type": "box" }
             }
         },
         "enemy_1f": {
@@ -2500,8 +2500,8 @@
                 "SpawnEye": { "start": 213145, "end": 214171, "type": "Code" },
                 "tile_box_03449B": { "start": 214171, "end": 214187, "type": "tile_box" },
                 "eye_body_boxes": { "start": 214187, "end": 214203, "type": "box" },
-                "box_0344BB": { "start": 214203, "end": 214211, "type": "box" },
-                "box_0344C3": { "start": 214211, "end": 214219, "type": "box" },
+                "eye_column_box": { "start": 214203, "end": 214211, "type": "box" },
+                "eye_wide_column_box": { "start": 214211, "end": 214219, "type": "box" },
                 "eye_hop_speeds": { "start": 214219, "end": 214251, "type": "Word" }
             }
         },
@@ -2535,7 +2535,7 @@
                 "words_03C753": { "start": 247635, "end": 247649, "type": "Word" },
                 "tile_box_03C761": { "start": 247649, "end": 247665, "type": "tile_box" },
                 "boss_tower_of_light_body_box": { "start": 247665, "end": 247673, "type": "box" },
-                "box_03C779": { "start": 247673, "end": 247681, "type": "box" },
+                "boss_tower_of_light_range_box": { "start": 247673, "end": 247681, "type": "box" },
                 "boss_tower_of_light_end": { "start": 247681, "end": 247695, "type": "boss_end" },
                 "tile_pieces_table_03C78F": { "start": 247695, "end": 247719, "type": "@tile_pieces" },
                 "tile_pieces_03C7A7": { "start": 247719, "end": 247823, "type": "tile_pieces" },
@@ -2578,7 +2578,7 @@
                 "frame_def_035B92": { "start": 220050, "end": 220243, "type": "frame_def" },
                 "anim_def_035C53": { "start": 220243, "end": 220279, "type": "anim_def" },
                 "SpawnDragQueen": { "start": 220279, "end": 221483, "type": "Code" },
-                "box_03612B": { "start": 221483, "end": 221491, "type": "box" },
+                "drag_queen_near_box": { "start": 221483, "end": 221491, "type": "box" },
                 "drag_queen_twin_near_box": { "start": 221491, "end": 221499, "type": "box" },
                 "drag_queen_twin_far_box": { "start": 221499, "end": 221507, "type": "box" },
                 "tile_box_036143": { "start": 221507, "end": 221523, "type": "tile_box" },
