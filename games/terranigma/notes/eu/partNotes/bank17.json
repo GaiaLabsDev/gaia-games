@@ -1,14 +1,14 @@
 {
     "binary_177FF5": "The last 11 bytes before $17:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_179190": "1 bytes of $D4.",
-    "binary_17B06B": "A pop-up text (Zzzz) as described at binary_088CCB; the actor header after it is what a spawn_body points at.",
+    "binary_17B06B": "A pop-up text (Zzzz) as described at code_088CCB; the actor header after it is what a spawn_body points at.",
     "binary_17B298": "1 bytes of $D4.",
-    "binary_17B755": "Dead branch back, then a script piece that shows text_17B75E.",
     "binary_17BC8E": "02 A7 6B (COP $A7, RTL), then 00 00 80.",
     "binary_17BC9B": "Nine byte pairs (05 87, 04 86, 03 85 ... 00 80): a count and a value each, like a run-length list. No reader found.",
     "binary_17BCBA": "Byte pairs 03 FF, 03 FE, 03 FD ...: a count and a falling value, as binary_17BC9B. No reader found.",
     "binary_17D425": "Four bytes (FF FF EF 3D).",
     "binary_17E03F": "Scripts and data mixed (an actor header first: 13 00 51 00 20 ...). Typed whole as Code it decodes data as BRK; not split yet.",
     "binary_17E5E3": "An actor header (00 00 C1 00 00), then 65816 code (LDA #$0080, STA $0026,X ...), but its JSL lands inside an instruction: data and code mixed. Not split yet.",
-    "binary_17E69F": "1 bytes of $FF."
+    "binary_17E69F": "1 bytes of $FF.",
+    "code_17B755": "Dead branch back, then a script piece that shows text_17B75E."
 }

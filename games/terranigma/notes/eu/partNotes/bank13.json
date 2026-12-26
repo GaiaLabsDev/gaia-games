@@ -2,6 +2,6 @@
     "binary_137FEB": "The last 21 bytes before $13:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_1388E9": "Twelve small values, as binary_118483.",
     "binary_138CDE": "37 bytes of $FF between two routines: unused space.",
-    "binary_13A9F8": "Script piece that nothing calls; the two dialogs after it are not opened by any script found.",
-    "binary_13E3E7": "25 bytes of $FF: unused space."
+    "binary_13E3E7": "25 bytes of $FF: unused space.",
+    "code_13A9F8": "Script piece that nothing calls; the two dialogs after it are not opened by any script found."
 }

@@ -4,7 +4,7 @@
     "binary_0D7A98": "512 bytes, mostly $FF with $C0 and $1F patterns: looks like a 1-bit mask or font. No reader found.",
     "binary_0D7FF9": "The last 7 bytes before $0D:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_0DAC37": "6 bytes (00 00 80 02 AE 6B) before a routine. No reader found.",
-    "binary_0DC71C": "Eleven addresses for the RTS trick in binary_0DC6FD (LDA table, DEC, PHA, RTS), picked by $0DD0 - $10 (values $10-$2F). Each script only shows the two messages of an item (\"used S.Bulb\", then its effect), without the animation and effect code of its item_use_handlers entry. When the game takes this path is not read yet.",
+    "binary_0DC71C": "Eleven addresses for the RTS trick in code_0DC6FD (LDA table, DEC, PHA, RTS), picked by $0DD0 - $10 (values $10-$2F). Each script only shows the two messages of an item (\"used S.Bulb\", then its effect), without the animation and effect code of its item_use_handlers entry. When the game takes this path is not read yet.",
     "binary_0DD464": "Two bytes (C6 00).",
     "binary_0DFCF6": "An unreached actor script (COP $B0 #$FF ... as the scripts before it), but typed Code its last instruction runs past the part into the next one, so its true end is not known. Settle: find what jumps into the part after it.",
     "binary_0DFF3C": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
