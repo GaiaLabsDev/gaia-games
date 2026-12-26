@@ -150,7 +150,7 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
 - `temp` + address (136): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, the sprite build bytes of field_npc_sprites, and field bytes ($1800, $1802, $1896, $1899-$18CC) that each routine using them writes before it reads them, or that one routine hands to the ones it calls (map plotting, the tile animation, the NPC drawing) (map plotting, tile atlas, row and column writers, NPC steps). Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1800, $1802, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18FA.
-- `field` + address (6): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18D9 (the map record byte the row writers use for tiles outside the map, not proven), $18E6-$18E7, $18ED, $18FF.
+- `field` + address (3): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -291,12 +291,15 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18D2` | `$D2` | `tileAnimDmaSource` | Address in bank $7E that the DMA of a map tile animation reads from ($40 tile bytes, or 32 palette bytes); set with tileAnimDmaDest |
 | `$18D6` | `$D6` | `leaderOamIndex` | OAM offset of the leader's sprites |
 | `$18D8` | `$D8` | `mapTileset` | Tileset of the map (record byte 4); FieldCmd_Map sets mapAtlasStart and tileAtlasOffset to it x $100 |
+| `$18D9` | `$D9` | `mapOutsideByte` | Record byte 5: the map byte that the row and column writers use for cells outside the map, drawn as a map byte would be; a block other than 0 in 42 of the 227 maps |
 | `$18DA` | `$DA` | `mapPaletteSet` | Palette set of the map (record byte 6); x $100 gives paletteSource for FieldBgPaletteLoad and the tile animation palettes |
 | `$18DD` | `$DD` | `screenShakeX` | Horizontal shake of the field: while bit 7 of $11AD is set, FieldFrameCountersStep sets it to 2 or 0 every 4 frames; it is added to BG2HOFS (FieldScrollApply, FieldScrollApplyH) and to the x of the NPC and leader sprites; FieldSub_ScreenEffect clears it with the bit. Read as a word, so $18DE stays 0 |
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
 | `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
 | `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors |
+| `$18E6` | `$E6` | `mapPriorityBlock` | Block drawn, with the priority bit, for map bytes of $80 or more on the first layer (MapRowTileA0, MapColumnTileA0); a record byte that follows when bit 2 of mapFlags is set, else kept from the map before |
+| `$18E7` | `$E7` | `mapPriorityBlockAlt` | The same for the other version of the writers (bit 6 of fieldFlags: MapRowTileA1, MapColumnTileA1), for map bytes below $80 |
 | `$18E8` | `$E8` | `mapRecordPointer` | Offset of the map record in bank $18 |
 | `$18EA` | `$EA` | `mapArgsPointer` | Offset in bank $18 of the record's stream arguments (FieldCmd_Map, after the sections); MapBuildRun steps it on by 2 for each word an opcode takes, MapPlotRecord and MapPlotPatternRecord read from it |
 | `$18EC` | `$EC` | `mapObjectSet` | Object set of the map (record section _object_set, MapRecordLoad); FieldTilesetLoad takes it x $30 as tilesetOffset |
