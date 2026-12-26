@@ -23,6 +23,7 @@
     "1760": "expHigh",
     "1762": "expToNextLow",
     "1764": "expToNextHigh",
+    "1766": "moneyGp",
     "1840": "eventFlags",
     "1944": "tilePatchFlags",
     "2036": "tileMarkFlags",
