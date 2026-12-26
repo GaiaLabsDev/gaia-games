@@ -6104,7 +6104,7 @@
                 "binary_32CD04": { "start": 3329284, "end": 3330016, "type": "Binary" },
                 "binary_32D564": { "start": 3331428, "end": 3332121, "type": "Binary" },
                 "binary_32DFE0": { "start": 3334112, "end": 3335412, "type": "Binary" },
-                "binary_32EC53": { "start": 3337299, "end": 3337923, "type": "Code" },
+                "binary_32EC53": { "start": 3337299, "end": 3337923, "type": "Binary" },
                 "binary_32F83B": { "start": 3340347, "end": 3340947, "type": "Binary" },
                 "binary_32FFF5": { "start": 3342325, "end": 3342336, "type": "Binary" }
             }
@@ -6120,7 +6120,7 @@
                 "binary_339CC8": { "start": 3382472, "end": 3382963, "type": "Binary" },
                 "binary_33A287": { "start": 3383943, "end": 3384432, "type": "Binary" },
                 "binary_33BFDE": { "start": 3391454, "end": 3392170, "type": "Binary" },
-                "binary_33C408": { "start": 3392520, "end": 3392575, "type": "Code" },
+                "binary_33C408": { "start": 3392520, "end": 3392575, "type": "Binary" },
                 "binary_33C43F": { "start": 3392575, "end": 3392868, "type": "Binary" },
                 "binary_33CE5E": { "start": 3395166, "end": 3395482, "type": "Binary" },
                 "binary_33D0D2": { "start": 3395794, "end": 3396102, "type": "Binary" },
@@ -6134,7 +6134,7 @@
             "parts": {
                 "binary_3487F0": { "start": 3442672, "end": 3443098, "type": "Binary" },
                 "binary_348AB0": { "start": 3443376, "end": 3443646, "type": "Binary" },
-                "binary_348EC1": { "start": 3444417, "end": 3444509, "type": "Code" },
+                "binary_348EC1": { "start": 3444417, "end": 3444509, "type": "Binary" },
                 "binary_34915B": { "start": 3445083, "end": 3445123, "type": "Binary" },
                 "binary_3491C3": { "start": 3445187, "end": 3445248, "type": "Binary" }
             }
