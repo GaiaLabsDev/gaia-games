@@ -867,24 +867,7 @@
         "actor_0B8000": { "start": 753664, "end": 753771, "type": "actor", "scene": "research_lab", "movable": false }
     },
     "fathers_house": {
-        "actor_0783A6": { "start": 492454, "end": 492507, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0783DB": { "start": 492507, "end": 492870, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_078546": { "start": 492870, "end": 493006, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0785CE": { "start": 493006, "end": 493114, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_07863A": { "start": 493114, "end": 493488, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0787B0": { "start": 493488, "end": 493676, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_07886C": { "start": 493676, "end": 494134, "type": "actor", "scene": "family_tomb_inner", "movable": true },
-        "actor_078A36": { "start": 494134, "end": 494249, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_078AA9": { "start": 494249, "end": 494283, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_078ACB": { "start": 494283, "end": 496921, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_079519": { "start": 496921, "end": 497185, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_079621": { "start": 497185, "end": 497437, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_07971D": { "start": 497437, "end": 497623, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0797D7": { "start": 497623, "end": 497939, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_07A382": { "start": 500610, "end": 501109, "type": "actor", "scene": "farmers_house", "movable": true },
-        "actor_07A575": { "start": 501109, "end": 501380, "type": "actor", "scene": "chicken_farm", "movable": true },
-        "actor_07A684": { "start": 501380, "end": 501644, "type": "actor", "movable": true },
-        "actor_07A78C": { "start": 501644, "end": 501672, "type": "actor", "scene": "chicken_farm", "movable": true }
+        "actor_07A684": { "start": 501380, "end": 501644, "type": "actor", "movable": true }
     },
     "seaside_cave": {
         "actor_068000": { "start": 425984, "end": 426085, "type": "actor", "scene": "cave_entrance", "movable": true },
@@ -1582,5 +1565,24 @@
     },
     "sewers": {
         "actor_0C9AF9": { "start": 826105, "end": 826470, "type": "actor", "scene": "sewer_mouse_shop", "movable": true }
+    },
+    "central_continent": {
+        "actor_0783A6": { "start": 492454, "end": 492507, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0783DB": { "start": 492507, "end": 492870, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_078546": { "start": 492870, "end": 493006, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0785CE": { "start": 493006, "end": 493114, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_07863A": { "start": 493114, "end": 493488, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0787B0": { "start": 493488, "end": 493676, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_07886C": { "start": 493676, "end": 494134, "type": "actor", "scene": "family_tomb_inner", "movable": true },
+        "actor_078A36": { "start": 494134, "end": 494249, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_078AA9": { "start": 494249, "end": 494283, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_078ACB": { "start": 494283, "end": 496921, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_079519": { "start": 496921, "end": 497185, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_079621": { "start": 497185, "end": 497437, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_07971D": { "start": 497437, "end": 497623, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0797D7": { "start": 497623, "end": 497939, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_07A382": { "start": 500610, "end": 501109, "type": "actor", "scene": "farmers_house", "movable": true },
+        "actor_07A575": { "start": 501109, "end": 501380, "type": "actor", "scene": "chicken_farm", "movable": true },
+        "actor_07A78C": { "start": 501644, "end": 501672, "type": "actor", "scene": "chicken_farm", "movable": true }
     }
 }
