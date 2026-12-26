@@ -216,7 +216,7 @@ The ending and the scene before the last battle (text command $6F): bank $03 cod
 | --- | --- | ---: | --- | --- |
 | `ending_scenes` | $03:8D07-$03:99CC | 3270 | 3 (2 code) | The scene before the last battle and the ending. |
 | `ending_screen` | $03:9A8F-$03:9DF2 | 868 | 3 (2 code) | Ending screen setup, shared title and ending uploads, palettes, bands. |
-| `scene_tables` | $03:B000-$03:B7FF | 2048 | 7 | Opening script, scene objects, ending tables. |
+| `scene_tables` | $03:B000-$03:B7FF | 2048 | 10 | Opening script, scene objects (spawn script, 24 templates, frame lists, 24 sprite frames), ending tables. |
 | `ending_text` | $03:F0C0-$03:F8BF | 2048 | 1 | ending_text_data, read by EndingTextScrollSetup, EndingTextScrollStep, EndingTextRowBuild and EndingTextStart. |
 | `ending_tiles` | $03:FDE0-$03:FF9F | 448 | 1 | title_data_fde0 ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. |
 

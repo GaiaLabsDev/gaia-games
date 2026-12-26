@@ -961,7 +961,10 @@
                 "ending_band_init": { "start": 110592, "end": 110624, "type": "Byte" },
                 "opening_script": { "start": 110624, "end": 110867, "type": "Byte" },
                 "bank03_scene1_color_script": { "start": 110867, "end": 110991, "type": "Byte" },
-                "scene_object_data": { "start": 110991, "end": 112009, "type": "Byte" },
+                "scene_object_data": { "start": 110991, "end": 111037, "type": "Byte" },
+                "scene_object_templates": { "start": 111037, "end": 111277, "type": "scene_object_template" },
+                "scene_frame_lists": { "start": 111277, "end": 111497, "type": "scene_frame_step" },
+                "scene_sprite_frames": { "start": 111497, "end": 112009, "type": "scene_sprite_frame" },
                 "ending_slide_offsets": { "start": 112009, "end": 112029, "type": "Byte" },
                 "ending_sprite_tiles": { "start": 112029, "end": 112077, "type": "Byte" },
                 "ending_oam_script": { "start": 112077, "end": 112640, "type": "Byte" }

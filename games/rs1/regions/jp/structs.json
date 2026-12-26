@@ -2842,5 +2842,9 @@
   "sprite_piece": {"types":["Byte","Byte","Byte"]},
   "sprite_frame": {"types":["Byte","Byte","Byte","sprite_piece[@0]"]},
   "song_samples": {"types":["Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word"]},
-  "window_shape_style": {"types":["&Word","&Word"]}
+  "window_shape_style": {"types":["&Word","&Word"]},
+  "scene_sprite_piece": {"types":["Byte","Byte","Byte","Byte"]},
+  "scene_sprite_frame": {"types":["Byte","Byte","scene_sprite_piece[@1]"]},
+  "scene_frame_step": {"types":["Word","Word"]},
+  "scene_object_template": {"types":["Byte","Byte","Byte","Byte","Byte","&scene_frame_step","Byte","Byte","Byte"]}
 }
