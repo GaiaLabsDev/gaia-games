@@ -30,7 +30,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 ## Your folders
 
-`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours. `plans/requests.md` and `plans/messages.md` are shared: change them only with `npm run request` and `npm run message`, never with an editor. Each call changes one entry and commits that file at once, so nobody's change is lost to an older copy, and `npm run commit` refuses a change to them that goes backwards.
+`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours. `plans/requests.md`, `plans/messages.md` and `plans/feedback.md` are shared: change them only with `npm run request`, `npm run message` and `npm run feedback`, never with an editor. Each call changes one entry and commits that file at once, so nobody's change is lost to an older copy, and `npm run commit` refuses a change to them that goes backwards.
 
 ## When something is missing or wrong
 
@@ -89,6 +89,23 @@ A tool agent answers in the entry with `npm run request <game> -- kit R3 <status
 ```
 
 Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, say what you saw with `npm run message <game> -- note M1 "<text>"`. Done: `npm run message <game> -- done M1 "<what you did>"`. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
+
+## Feedback
+
+`local/<game>/plans/feedback.md` tells the agent who works on the tools how the tools and this process work for you. A request asks for a change; feedback says what helped, what slowed you down, and which mistakes you made and how you found out. The tools agent reads it at its start and answers each entry.
+
+```powershell
+npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I read 40 changed labels and missed the lost one. Cost: a take-back. Would have helped: lost labels listed first." --region=jp --topic="blocks --dry-run"
+```
+
+| Kind | When |
+|---|---|
+| `works` | Something saved time or stopped a mistake. Once, after the first use of a tool change that `npm start` announced |
+| `friction` | A step that is slow, unclear, or that you repeat |
+| `pitfall` | You took back your own change, or parked an item because of your own mistake: what happened and how you found out |
+| `idea` | A change to the process or the tools |
+
+At most one entry per session, and only when it is worth it; no entry is a fine answer. Every entry says what it cost and what would have helped. The tools agent answers with a `Kit` line: `planned` or `request` keep it open, `noted`, `no-change` and `done` close it. Add to an entry with `npm run feedback <game> -- note F3 "<text>"`.
 
 ## Stop and ask User only when
 
