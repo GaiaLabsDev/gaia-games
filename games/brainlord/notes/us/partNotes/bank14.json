@@ -92,7 +92,7 @@
     "BossIceCastleEndSpawnObject": "Object spawned by BossIceCastleEndSpawn.",
     "BossIceCastleEndSpawnObjectChild": "Object started by BossIceCastleEndSpawnObject.",
     "BossIceCastleLayersSet": "Sets the color math (CGWSEL 2, CGADSUB 3) and the main and sub screens, with their shadows.",
-    "BossIceCastleMagicHit": "Magic hit check. While +oam_attr is 0 a hit does no damage (HP put back, +$5E and the hit timer cleared), and a frozen boss (status bit 2) thaws with +$68 from spell_on_target_time.",
+    "BossIceCastleMagicHit": "Magic hit check. While +oam_attr is 0 a hit does no damage (HP put back, +$5E and the hit timer cleared), and a frozen boss (status bit 2) thaws with +$68 from spell_on_target_time ($280). BossIceCastleSpawnCopyObject counts +$68 down and keeps +oam_attr at $30 while it runs, so for those frames magic hits count.",
     "BossIceCastleObject": "Object spawned by BossIceCastle.",
     "BossIceCastleParentFlags": "ANDs +$6C into +$6C of the object in +$6A.",
     "BossIceCastlePlayerHold": "Locks the joypad for 2 frames and sets player_no_damage.",
