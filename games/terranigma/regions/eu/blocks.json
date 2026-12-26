@@ -7082,7 +7082,7 @@
                 "binary_19A6BD": { "start": 1681085, "end": 1681131, "type": "Code" },
                 "binary_19A6EB": { "start": 1681131, "end": 1681136, "type": "Binary" },
                 "binary_19A6F0": { "start": 1681136, "end": 1681223, "type": "Code" },
-                "binary_19A747": { "start": 1681223, "end": 1681443, "type": "Binary" },
+                "binary_19A747": { "start": 1681223, "end": 1681443, "type": "Code" },
                 "code_19A823": { "start": 1681443, "end": 1681627, "type": "Code" },
                 "binary_19A8DB": { "start": 1681627, "end": 1681630, "type": "Code" },
                 "binary_19A8DE": { "start": 1681630, "end": 1681889, "type": "Code" },
