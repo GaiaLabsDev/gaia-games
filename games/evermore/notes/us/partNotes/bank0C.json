@@ -6,6 +6,8 @@
     "boy_hit_rate_curve": "Boy hit rate at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_hp_curve": "Boy hp at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_magic_defense_curve": "Boy magic defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
+    "charm_flag_addresses": "Where each of the 20 charms (goods 13-32 of goods_names) is kept: a WRAM address ($7E:2261-$7E:2264), with the bit in charm_flag_masks. Read by the inventory screen (code_0CC331, which draws charm_icons for the charms held) and by bank $0F code.",
+    "charm_flag_masks": "The bit of each charm at its address in charm_flag_addresses.",
     "dog_attack_curve": "Dog attack at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by DogStatsUpdate.",
     "dog_defense_curve": "Dog defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by DogStatsUpdate.",
     "dog_evade_curve": "Dog evade at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by DogStatsUpdate.",
