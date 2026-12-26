@@ -101,10 +101,53 @@ function compact(data, at = 0, length = data.length - at) {
     return Uint8Array.from(out);
 }
 
+/**
+ * SpriteMask: the packed form of a sprite tile, as SpriteTileUnpack ($80:96FE) and the 8×8 loader ($80:A4FC) read it.
+ * The tile is cut in groups of 8 words; each group is a mask byte (bit n set: word n is zero) and then the words that are
+ * not zero, in order. A 16×16 tile (128 bytes) has 8 groups, an 8×8 tile (32 bytes) 2. A word that is zero is always
+ * left out, which is how the game's packed tiles are written (checked on all 9,000-odd packed tiles).
+ */
+function maskExpand(groups) {
+    return (src, at = 0) => {
+        const out = new Uint8Array(groups * 16);
+        let p = at;
+        for (let g = 0; g < groups; g++) {
+            const m = src[p++];
+            for (let b = 0; b < 8; b++) {
+                if (m >> b & 1) continue;
+                out[g * 16 + b * 2] = src[p++];
+                out[g * 16 + b * 2 + 1] = src[p++];
+            }
+        }
+        return out;
+    };
+}
+
+function maskCompact(groups) {
+    return (data, at = 0) => {
+        const src = data.subarray(at, at + groups * 16);
+        if (src.length !== groups * 16) throw new Error(`SpriteMask: a tile is ${groups * 16} bytes, not ${src.length}`);
+        const out = [];
+        for (let g = 0; g < groups; g++) {
+            let m = 0;
+            const words = [];
+            for (let b = 0; b < 8; b++) {
+                const lo = src[g * 16 + b * 2], hi = src[g * 16 + b * 2 + 1];
+                if (lo === 0 && hi === 0) m |= 1 << b; else words.push(lo, hi);
+            }
+            out.push(m, ...words);
+        }
+        return Uint8Array.from(out);
+    };
+}
+
 /** Compression codecs by name, for `compression` in config.json, files.json and fileTypes.json */
 export const compression = {
     // the game reads every resource through its header, so there is no form without one
     EvermoreResource: () => ({ alwaysPacked: true, expand, compact }),
+    // a tile whose directory entry has bit 23 set is always read packed
+    SpriteMask16: () => ({ alwaysPacked: true, expand: maskExpand(8), compact: maskCompact(8) }),
+    SpriteMask8: () => ({ alwaysPacked: true, expand: maskExpand(2), compact: maskCompact(2) }),
 };
 
 /**
