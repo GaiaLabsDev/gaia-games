@@ -6,5 +6,6 @@
     "899338": "scene_change_table",
     "899370": "LevelStats",
     "900291": "EnemyDataPointers",
-    "900489": "EnemyData"
+    "900489": "EnemyData",
+    "903073": "item_use_handlers"
 }
