@@ -1,6 +1,6 @@
 // What a region has to pass, from what it passed before. Nobody marks a region as finished or unfinished.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -12,7 +12,13 @@ export function folderId(root, id) {
     const git = (args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } }).trim();
     try {
         const index = resolve(root, git(['rev-parse', '--git-path', 'index'])), env = { GIT_INDEX_FILE: join(temp, 'index') };
-        if (existsSync(index)) copyFileSync(index, env.GIT_INDEX_FILE);
+        if (existsSync(index)) {
+            copyFileSync(index, env.GIT_INDEX_FILE);
+            // Git trusts size and time of a file that is older than the index. A copy with a new time would hide what changed
+            // right after the index was written, so it gets the old one, rounded down: then Git reads those files
+            const time = Math.floor(statSync(index).mtimeMs / 1000);
+            utimesSync(env.GIT_INDEX_FILE, time, time);
+        }
         git(['add', '--all', '--', `games/${id}`], env);
         return git(['write-tree', `--prefix=games/${id}/`], env);
     } finally { rmSync(temp, { recursive: true, force: true }); }
