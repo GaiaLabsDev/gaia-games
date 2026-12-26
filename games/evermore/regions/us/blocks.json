@@ -665,7 +665,7 @@
                 "code_0DDFBB": { "start": 909243, "end": 909323, "type": "Code" },
                 "binary_0DE00B": { "start": 909323, "end": 909344, "type": "Binary" },
                 "code_0DE020": { "start": 909344, "end": 909431, "type": "Code" },
-                "binary_0DE077": { "start": 909431, "end": 909443, "type": "Binary" },
+                "binary_0DE077": { "start": 909431, "end": 909443, "type": "FrameRef" },
                 "code_0DE083": { "start": 909443, "end": 909477, "type": "Code" },
                 "binary_0DE0A5": { "start": 909477, "end": 917504, "type": "Binary" }
             }
@@ -1005,7 +1005,7 @@
                 "code_11ACD8": { "start": 1158360, "end": 1158423, "type": "Code" },
                 "code_11AD17": { "start": 1158423, "end": 1158511, "type": "Code" },
                 "code_11AD6F": { "start": 1158511, "end": 1158705, "type": "Code" },
-                "binary_11AE31": { "start": 1158705, "end": 1158865, "type": "Binary" },
+                "status_effect_table": { "start": 1158705, "end": 1158865, "type": "StatusEffect" },
                 "code_11AED1": { "start": 1158865, "end": 1160081, "type": "Code" },
                 "code_11B391": { "start": 1160081, "end": 1160082, "type": "Code" },
                 "binary_11B392": { "start": 1160082, "end": 1160260, "type": "Binary" },
