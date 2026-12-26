@@ -78,7 +78,11 @@
             "direct": 4608,
             "parts": {
                 "WorldMapDecode": { "start": 3252, "end": 3711, "type": "Code" },
-                "data_008E7F": { "start": 3711, "end": 4864, "type": "Byte" }
+                "data_008E7F": { "start": 3711, "end": 3840, "type": "Byte" },
+                "unread_page_8F00": { "start": 3840, "end": 4096, "type": "Byte" },
+                "glyph_tile_marks": { "start": 4096, "end": 4608, "type": "Word" },
+                "target_colours": { "start": 4608, "end": 4736, "type": "Word" },
+                "fill_9280": { "start": 4736, "end": 4864, "type": "Byte" }
             }
         },
         "scene_launch": {
