@@ -98,6 +98,21 @@ The drop byte of a spawn record ([object-types.md](object-types.md), Drops) is t
 | `22` | Mushroom | recovers 10 HP |
 | `23` | Meat | restores HP completely |
 
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `ItemRecordFind` | The ROM record of an item word: the table of its category, then the id |
+| `ItemListFindFree`, `ItemListAdd` | Find a free place in the item list at `$0920`, and store an item word there |
+| `EquipmentStats` | Attack and defense from the four equipped things |
+| `PlayerAttackPower`, `PlayerDefensePower` | The attack and defense in use: base value and equipment, changed by an illness, a capsule, and the Power or Foundation Jade |
+| `MagicAttackSet`, `MagicCostSet` | Copy a spell's power and wall mask to the spell object, and its MP cost to the player |
+| `ItemUse` | Tests the room flags (no Warp Gate, no X-Ray Glasses) and calls the routine of the item |
+| `JadeRecordFind`, `JadeStatsFind` | The RAM record and the ROM stats of a jade |
+| `JadeRecordsInit` | Gives the 16 jade records their first-level values |
+| `EnemyDropsJadeAdd50` | 50 EXP to a jade, with the level up described above |
+| `NewGamePlayerInit`, `DemoPlayerInit` | Set the player up from the first character record, or from the start record of a demo |
+
 ## See also
 
 - [shops-and-arena.md](shops-and-arena.md): where items are sold
