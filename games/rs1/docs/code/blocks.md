@@ -141,7 +141,7 @@ The world map decoder and the map screen (Select) with its country and town labe
 | --- | --- | ---: | --- | --- |
 | `world_map_decoder` | $00:8CB4-$00:92FF | 1612 | 2 (1 code) | Unpacks the world maps. |
 | `map_screen` | $00:E5D5-$00:EC09 | 1589 | 1 (1 code) | MapScreen_Load and the country/town name writers. |
-| `map_screen_labels` | $00:EC0A-$00:EFFF | 1014 | 2 (1 code) | Country and town names, side panel tiles. |
+| `map_screen_labels` | $00:EC0A-$00:EFFF | 1014 | 4 (1 code) | Country and town names, side panel tiles, the border row tiles and an unread tail. |
 
 ## system/display_objects
 
