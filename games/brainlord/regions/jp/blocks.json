@@ -1769,14 +1769,14 @@
                 "Event24": { "start": 169654, "end": 169891, "type": "Code" }
             }
         },
-        "events_07_31": {
+        "push_objects_and_save_points": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Events0731Vanish": { "start": 1325019, "end": 1325057, "type": "Code" },
+                "PushObjectVanish": { "start": 1325019, "end": 1325057, "type": "Code" },
                 "frame_def_143801": { "start": 1325057, "end": 1325098, "type": "frame_def" },
                 "anim_def_14382A": { "start": 1325098, "end": 1325103, "type": "anim_def" },
-                "Event31": { "start": 1325103, "end": 1325332, "type": "Code" },
+                "SavePoint": { "start": 1325103, "end": 1325332, "type": "Code" },
                 "frame_def_143914": { "start": 1325332, "end": 1325353, "type": "frame_def" },
                 "anim_def_143929": { "start": 1325353, "end": 1325358, "type": "anim_def" },
                 "frame_def_14392E": { "start": 1325358, "end": 1325399, "type": "frame_def" },
@@ -1785,11 +1785,11 @@
                 "anim_def_143985": { "start": 1325445, "end": 1325450, "type": "anim_def" },
                 "frame_def_14398A": { "start": 1325450, "end": 1325491, "type": "frame_def" },
                 "anim_def_1439B3": { "start": 1325491, "end": 1325496, "type": "anim_def" },
-                "Event07": { "start": 1325496, "end": 1325522, "type": "Code" },
-                "object_looks_1439D2": { "start": 1325522, "end": 1325571, "type": "object_look" },
-                "Event07Object": { "start": 1325571, "end": 1326251, "type": "Code" },
+                "PushObjectSpawn": { "start": 1325496, "end": 1325522, "type": "Code" },
+                "push_object_looks": { "start": 1325522, "end": 1325571, "type": "object_look" },
+                "PushObject": { "start": 1325571, "end": 1326251, "type": "Code" },
                 "speeds_2px_by_direction": { "start": 1326251, "end": 1326267, "type": "vector" },
-                "events0731_block_probe_offsets": { "start": 1326267, "end": 1326283, "type": "vector" },
+                "push_object_probe_offsets": { "start": 1326267, "end": 1326283, "type": "vector" },
                 "frame_def_143CCB": { "start": 1326283, "end": 1326314, "type": "frame_def" }
             }
         },
