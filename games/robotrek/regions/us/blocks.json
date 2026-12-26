@@ -224,7 +224,7 @@
             "movable": false,
             "parts": {
                 "level_exp": { "start": 577884, "end": 578284, "type": "level-exp" },
-                "unk33_08D2EC": { "start": 578284, "end": 578644, "type": "unk33" },
+                "growth_curves": { "start": 578284, "end": 578644, "type": "growth-curve" },
                 "byte_08D454": { "start": 578644, "end": 578900, "type": "Byte" },
                 "byte_08D554": { "start": 578900, "end": 579530, "type": "Byte" },
                 "word_08D7CA": { "start": 579530, "end": 579694, "type": "Word" },

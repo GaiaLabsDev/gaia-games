@@ -565,5 +565,12 @@
             "Word",
             "Word"
         ]
+    },
+    "growth-curve": {
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
     }
 }
