@@ -3669,29 +3669,25 @@
             "Word"
         ]
     },
-    "MapHeader": {
+    "MapHeader": {"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Word","Word","Word"]},
+    "MapTrigger": {"types":["Byte","Byte","Byte","Byte","Word"]},
+    "MapPaletteList": {
         "types": [
             "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Byte",
-            "Word",
-            "Word",
-            "Word"
+            "Word[@0]"
         ]
     },
-    "MapTrigger": {
+    "MapSlotEntry": {
         "types": [
             "Byte",
             "Byte",
+            "Byte"
+        ]
+    },
+    "MapSlotList": {
+        "types": [
             "Byte",
-            "Byte",
-            "Word"
+            "MapSlotEntry[@0]"
         ]
     }
 }
