@@ -7049,8 +7049,11 @@
                 "binary_19E507": { "start": 1697031, "end": 1698017, "type": "scene_setup_ref" },
                 "binary_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
                 "binary_19EA76": { "start": 1698422, "end": 1702378, "type": "Binary" },
-                "binary_19F9EA": { "start": 1702378, "end": 1702642, "type": "packed_source" },
-                "binary_19FAF2": { "start": 1702642, "end": 1703936, "type": "Binary" }
+                "binary_19F9EA": { "start": 1702378, "end": 1702618, "type": "packed_source" },
+                "tile_boxes": { "start": 1702618, "end": 1702643, "type": "tile_box" },
+                "button_boxes": { "start": 1702643, "end": 1703162, "type": "button_box" },
+                "binary_19FCFA": { "start": 1703162, "end": 1703168, "type": "&Binary" },
+                "binary_19FD00": { "start": 1703168, "end": 1703936, "type": "Binary" }
             }
         },
         "map_flag_patches": {
