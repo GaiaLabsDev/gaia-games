@@ -18,7 +18,7 @@ function repository(t) {
     git('init', '-q', '-b', 'dev'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid'); git('config', 'core.autocrlf', 'false');
     for (const id of ['one', 'two']) { write(`games/${id}/game.json`, { regions: { us: {} } }); write(`games/${id}/a.json`, '1'); report(root, id, 'start'); }
     save('start'); git('branch', 'main');
-    const steps = { install() {}, check: () => ({ ok: true, out: 'fine' }), measure: (dir, env, id) => { report(dir, id, `measured ${readFileSync(join(dir, `games/${id}/a.json`), 'utf-8')}`); return { ok: true, out: '' }; } };
+    const steps = { install() {}, test: () => ({ ok: true, out: '' }), check: () => ({ ok: true, out: 'fine' }), measure: (dir, env, id) => { report(dir, id, `measured ${readFileSync(join(dir, `games/${id}/a.json`), 'utf-8')}`); return { ok: true, out: '' }; } };
     const run = (options = {}) => snapshot(root, { base: 'main', env: { ONE_US_ROM: 'x', TWO_US_ROM: 'x' }, log: text => logged.push(text), ...options, steps: { ...steps, ...options.steps } });
     const at = (ref, path) => git('show', `${ref}:${path}`), left = () => [git('worktree', 'list').split('\n').length, git('branch', '--list', 'snapshot/*')];
     return { git, write, save, report, run, at, left, root, logged };
@@ -117,6 +117,7 @@ test('what main measured meanwhile never mixes with a report of dev, and main ca
 test('when something fails, no branch and no worktree stay', async t => {
     const { git, write, save, run, left } = repository(t);
     write('games/one/a.json', '2'); save('one: work');
+    await assert.rejects(run({ steps: { test: () => ({ ok: false, out: '# SyntaxError: no export named x\nok 1 - a\nnot ok 2 - b' }), measure: () => assert.fail('too early') } }), /tests of the scripts fail with the published packages.*\n +# SyntaxError: no export named x\n +not ok 2 - b\n/);
     await assert.rejects(run({ steps: { measure: () => ({ ok: false, out: 'bytes differ' }) } }), /could not measure with .*\n +one: bytes differ/);
     await assert.rejects(run({ steps: { check: () => ({ ok: false, out: '' }) } }), /main would refuse this/);
     await assert.rejects(run({ steps: { measure: (dir) => { writeFileSync(join(dir, 'games/one/a.json'), '9'); return { ok: true }; } } }), /more than the reports: games\/one\/a\.json/);
