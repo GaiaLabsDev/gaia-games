@@ -188,4 +188,4 @@ loop:
 |---------------|------------|
 | [Smooth Movement](smooth_move.md) `[DA]`–`[DC]` | Both implement multi-frame position interpolation. Smooth move uses linear interpolation; orbital motion uses trigonometric (sine/cosine) curves |
 | [Position Adjust](position_adjust.md) `[B7]`–`[B9]` | F9 is sometimes paired with `[B9]` for additional per-frame position corrections |
-| [Velocity Set](velocity_set.md) `[B4]`–`[B6]` | Both use velocity tables (`unk29_list_01C3B9`); orbital motion uses separate sin/cos tables |
+| [Velocity Set](velocity_set.md) `[B4]`–`[B6]` | Both use velocity tables (`move_patterns`); orbital motion uses separate sin/cos tables |

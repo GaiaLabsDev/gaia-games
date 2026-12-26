@@ -12,8 +12,8 @@ All share a common base action (set anim id, clear frame timer, save script poin
 |---------|-------|--------|-------------|
 | **anim_id** (always) | `$7F000C,X` | Byte 1 | Animation id / sprite sheet index |
 | **speed** | `$12` | optional Byte | Animation speed / frame duration timer |
-| **vel_x** | `$1C` | optional Byte → `code_00E398` lookup | X-axis velocity pointer (from `unk29_list_01C3B9`) |
-| **vel_y** | `$1E` | optional Byte → `code_00E398` lookup | Y-axis velocity pointer (from `unk29_list_01C3B9`) |
+| **vel_x** | `$1C` | optional Byte → `GetMovePattern` lookup | X-axis velocity pointer (from `move_patterns`) |
+| **vel_y** | `$1E` | optional Byte → `GetMovePattern` lookup | Y-axis velocity pointer (from `move_patterns`) |
 
 ### Combinatorial encoding
 
@@ -39,16 +39,16 @@ The opcode number encodes which optional fields are present as a 3-bit pattern `
 | `$7F000C,X` | Current animation id / sprite index | Set from byte 1 |
 | `$10` | Animation frame timer | Cleared to 0 |
 | `$12` | Animation speed / duration counter | Set from speed byte (if present) |
-| `$1C` | X velocity pointer (from lookup table) | Set from `code_00E398(vel_x_byte)` (if present) |
-| `$1E` | Y velocity pointer (from lookup table) | Set from `code_00E398(vel_y_byte)` (if present) |
+| `$1C` | X velocity pointer (from lookup table) | Set from `GetMovePattern(vel_x_byte)` (if present) |
+| `$1E` | Y velocity pointer (from lookup table) | Set from `GetMovePattern(vel_y_byte)` (if present) |
 | `$28` | Saved script pointer (resume address) | Set to `$2C` (current script position) |
 
 ### Helpers
 
 | Label | Role |
 |-------|------|
-| `code_00E398` | Velocity lookup: `byte × 2` → index into `unk29_list_01C3B9` → returns word pointer |
-| `unk29_list_01C3B9` | Animation velocity table — maps velocity index to a pointer/speed value |
+| `GetMovePattern` | Velocity lookup: `byte × 2` → index into `move_patterns` → returns word pointer |
+| `move_patterns` | Animation velocity table — maps velocity index to a pointer/speed value |
 
 ## Opcodes
 
@@ -71,8 +71,8 @@ All handlers follow the same skeleton. The **base** action (present in all 8):
 The optional fields are read and stored between the base setup and the epilogue:
 
 - **speed:** `LDA [$2C]; INC $2C; AND #$00FF; STA $12`
-- **vel_x:** `LDA [$2C]; INC $2C; AND #$00FF; JSR code_00E398; STA $1C`
-- **vel_y:** `LDA [$2C]; INC $2C; AND #$00FF; JSR code_00E398; STA $1E`
+- **vel_x:** `LDA [$2C]; INC $2C; AND #$00FF; JSR GetMovePattern; STA $1C`
+- **vel_y:** `LDA [$2C]; INC $2C; AND #$00FF; JSR GetMovePattern; STA $1E`
 
 ---
 
@@ -399,7 +399,7 @@ CopSetAnimSprmap {
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 8
 
-Sets animation id and configures **both velocity and acceleration** on X and Y axes. Unlike `[83]` (which only sets `$1C`/`$1E`), this variant uses `code_00E39E` and `code_00E3AC` which also populate the acceleration fields `$34` and `$36`.
+Sets animation id and configures **both velocity and acceleration** on X and Y axes. Unlike `[83]` (which only sets `$1C`/`$1E`), this variant uses `SetMovePatternX` and `SetMovePatternY` which also populate the acceleration fields `$34` and `$36`.
 
 Used for smooth movement effects (attack lunges, transitions) that need deceleration curves rather than constant velocity.
 
@@ -416,11 +416,11 @@ CopSetAnimAccel {
     LDA [$2C]
     INC $2C
     AND #$00FF
-    JSR $&code_00E39E      ; vel_x → $1C, accel_x → $34
+    JSR $&SetMovePatternX      ; vel_x → $1C, accel_x → $34
     LDA [$2C]
     INC $2C
     AND #$00FF
-    JSR $&code_00E3AC      ; vel_y → $1E, accel_y → $36
+    JSR $&SetMovePatternY      ; vel_y → $1E, accel_y → $36
     LDA $2C
     STA $28
     STA $02, S
@@ -434,8 +434,8 @@ CopSetAnimAccel {
 
 | Label | Role |
 |-------|------|
-| `code_00E39E` | Velocity+accel lookup (X axis): `byte×2` → `unk29_list_01C3B9` → `$1C` (velocity), reads `+2` → `$34` (acceleration) |
-| `code_00E3AC` | Velocity+accel lookup (Y axis): `byte×2` → `unk29_list_01C3B9` → `$1E` (velocity), reads `+2` → `$36` (acceleration) |
+| `SetMovePatternX` | Velocity+accel lookup (X axis): `byte×2` → `move_patterns` → `$1C` (velocity), reads `+2` → `$34` (acceleration) |
+| `SetMovePatternY` | Velocity+accel lookup (Y axis): `byte×2` → `move_patterns` → `$1E` (velocity), reads `+2` → `$36` (acceleration) |
 
 ## Usage statistics
 
@@ -461,7 +461,7 @@ CopSetAnimAccel {
 - **`[80]` is the #1 most-used COP opcode in the entire ROM** (1247 sites). It appears in virtually every actor script as the primary way to set an idle/facing animation.
 - The `$28` field (saved script pointer) is written by every variant. This allows the animation system to resume the actor's script after the animation completes — the actor yields back to the engine and the engine re-enters at `$28`.
 - The `$10` timer is always cleared. This resets the animation to frame 0 when a new animation is set.
-- The velocity values go through `code_00E398` (lookup in `unk29_list_01C3B9`) rather than being used directly. This maps an index (0–N) to a pre-computed velocity/speed word, providing a palette of standard movement speeds.
+- The velocity values go through `GetMovePattern` (lookup in `move_patterns`) rather than being used directly. This maps an index (0–N) to a pre-computed velocity/speed word, providing a palette of standard movement speeds.
 - `[84]`+`[85]`+`[86]` account for 723 sites — the "speed" variants are heavily used for timed/paced animations.
 - `[83]` and `[87]` (both-velocity variants) are rare (8 and 2 sites respectively), mostly appearing in credits sequences and the hacker fortress final area for diagonal sprite movement.
 - These ops are typically followed by `COP [97]` (yield) for one-shot pose changes, or `COP [98]` (wait_anim_complete) for timed sequences. The `[84]`/`[85]`/`[86]` variants are especially common before `[98]`.
@@ -469,7 +469,7 @@ CopSetAnimAccel {
 - **`[89]`** is a battle-system variant that auto-selects between adjacent animation ids based on the actor's horizontal facing flag (`$0A bit #$4000`). All 60 call sites are in `chunk_038000.asm` (battle/combat code).
 - **`[8A]`** combines `[89]`'s facing-conditional selection with a speed byte — the speed+facing variant. 2 call sites, both battle system.
 - **`[8B]`** reloads the actor's spritemap via `code_08F322` before setting the anim id, and sets render flag `$08 |= #$0800`. Used when the actor needs to switch to a different sprite sheet mid-script (33 sites, mostly battle).
-- **`[8C]`** sets both velocity and **acceleration** via `code_00E39E`/`code_00E3AC` (which populate `$34`/`$36` in addition to `$1C`/`$1E`). Used for smooth movement curves — attack lunges, screen transitions — where constant velocity isn't sufficient (8 sites).
+- **`[8C]`** sets both velocity and **acceleration** via `SetMovePatternX`/`SetMovePatternY` (which populate `$34`/`$36` in addition to `$1C`/`$1E`). Used for smooth movement curves — attack lunges, screen transitions — where constant velocity isn't sufficient (8 sites).
 
 ## Relationship to other families
 
@@ -483,7 +483,7 @@ CopSetAnimAccel {
   ├── [8B] set_anim_sprmap     — reload spritemap + set anim id + render flag
   │     └── code_08F322        — spritemap setup from $7F100E/$7F1014/$7F1020
   ├── [8C] set_anim_accel      — anim id + velocity + acceleration ($34/$36)
-  │     └── code_00E39E/E3AC   — extended velocity lookup (vel + accel)
+  │     └── SetMovePatternX/E3AC   — extended velocity lookup (vel + accel)
   ├── [97] yield               — single-frame pause after anim set
   ├── [98] wait_anim_complete  — block until anim timer expires
   ├── [99] (battle wait)       — used after [8B] in battle code

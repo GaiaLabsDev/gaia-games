@@ -1,5 +1,6 @@
 {
     "map_exit_lists": "For each map (by map number), a pointer to its list of exits (0 = none). Each exit: x, y, width, height of the rectangle in tiles; destination map (word); transition and mode (nibbles); entry x and y in tiles. An exit whose byte 6 is 0 points instead at a list of exit_choice records (event flag, map, transition, x, y): the destination depends on the story.",
+    "move_patterns": "Pointers to the move patterns that COP commands such as set_anim_vx and set_anim_vy give an actor for x and y. A pattern is a ring of move_step records: a step in pixels (signed word) and the address of the next step. 1, 0, 0, 0 moves one pixel every 4 frames; a single step that points at itself moves at a constant speed.",
     "tile_marks": "Map, x, y and a 2-bit kind per record, one bit of tileMarkFlags each; read by ApplyTileMarks. What the kinds show is open.",
     "tile_patches": "Tile changes that stay once a story bit is set (perhaps opened chests or doors; not checked in the emulator): map (bits 0-13), x and y in tiles, 4 tile bytes. One bit of tilePatchFlags per record."
 }

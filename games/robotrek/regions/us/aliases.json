@@ -276,6 +276,9 @@
     "code_00DBEF": "TestEventFlag",
     "code_00DC12": "TestEventFlagLong",
     "code_00DC18": "WriteEventFlagLong",
+    "code_00E398": "GetMovePattern",
+    "code_00E39E": "SetMovePatternX",
+    "code_00E3AC": "SetMovePatternY",
     "code_00E510": "ReadOperandByteSx16",
     "code_00E517": "SignExtendByteX16",
     "code_00E535": "AllocateActorBefore",
@@ -305,6 +308,7 @@
     "unk18_008C49": "hdma_indirect_008C49",
     "unk19_01AF7B": "tile_patches",
     "unk20_01B27D": "tile_marks",
+    "unk29_list_01C3B9": "move_patterns",
     "unk38_008FF9": "hdma_bg3vofs_008FF9",
     "unk38_0092C6": "hdma_indirect_0092C6"
   }

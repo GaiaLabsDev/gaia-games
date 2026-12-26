@@ -423,5 +423,11 @@
             "Byte",
             "Byte"
         ]
+    },
+    "move-step": {
+        "types": [
+            "Word",
+            "Offset"
+        ]
     }
 }

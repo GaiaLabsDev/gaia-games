@@ -128,7 +128,7 @@ Looks up the player's walking animation and velocity based on the current tile t
 1. Reads `$7F101A,X` (movement state) and `$30` (tile type) to compute table index
 2. Looks up `byte_01C645` — movement availability byte (0 = idle)
 3. If nonzero: adjusts for direction and `$0C` to compute animation ID → `$7F000C,X`
-4. Looks up `word_01C745` — packed velocity/duration: low byte → `$12` (duration), high byte → velocity via `code_00E398`
+4. Looks up `word_01C745` — packed velocity/duration: low byte → `$12` (duration), high byte → velocity via `GetMovePattern`
 5. Returns A = velocity, C = 0 (movement available)
 6. If availability byte is 0: falls through to `code_00E420` (idle)
 

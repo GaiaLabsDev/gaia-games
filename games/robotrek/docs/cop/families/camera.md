@@ -44,7 +44,7 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 | `AllocateActorAfter` | Spawn child scroll actor (`[68]`) |
 | `AllocateActorBefore` | Spawn child scroll actor (`[6A]`) |
 | `ReadOperandByteSx16` | Compute delta position from operand |
-| `code_00E398` | Set scroll direction/speed |
+| `GetMovePattern` | Set scroll direction/speed |
 | `code_04BC6C` | Scroll animation routine (for `[68]`) |
 | `code_04BC40` | Scroll animation routine (for `[6A]`) |
 | `TestEventFlag` | Test flag in `$0730` bitfield (carry = set) |
