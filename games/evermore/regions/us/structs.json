@@ -3915,5 +3915,18 @@
             "Byte",
             "MapAnimStep[@0]"
         ]
+    },
+    "MapTileAnimEntry": {
+        "types": [
+            "Byte",
+            "Byte",
+            "MapTileAnimOffset"
+        ]
+    },
+    "MapTileAnimFrame": {
+        "types": [
+            "Byte",
+            "Word"
+        ]
     }
 }

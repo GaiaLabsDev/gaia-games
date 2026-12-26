@@ -242,15 +242,17 @@ function spriteTilePointer(packed) {
 
 /**
  * MapAnimOffset: in a step of a map's tile animation, the offset of its patch from the start of the animation area
- * at the end of the map record (code_10A5D0 adds it to $AA). The area is a part of its own, so its start is the
- * part's location.
+ * at the end of the map record (code_10A5D0 adds it to $AA). MapTileAnimOffset: in an entry of a map's animated
+ * tiles, the offset of its frames from the start of that block ($A7). Each area is a part of its own, so its start
+ * is the part's location.
  *
+ * @param {string} target
  * @returns {import("@gaialabs/core").DbMemberType}
  */
-function mapAnimOffset() {
+function mapAnimOffset(target = 'Binary') {
     return {
         size: 2,
-        target: 'Binary',
+        target,
         read(rom, position, context) {
             return { target: context.part.location + (rom[position] | rom[position + 1] << 8) };
         },
@@ -347,6 +349,7 @@ export default () => ({
     ObjectScriptPointer: longPointer('ObjectScript'),
     ObjectJump: objectJump(),
     MapAnimOffset: mapAnimOffset(),
+    MapTileAnimOffset: mapAnimOffset('MapTileAnimFrame'),
     SpriteTilePointer: spriteTilePointer(false),
     PackedSpriteTilePointer: spriteTilePointer(true),
     PlainTextPointer: textPointer(false, 'Text'),
