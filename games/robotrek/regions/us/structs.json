@@ -538,5 +538,12 @@
             "Word",
             "Word"
         ]
+    },
+    "item-def": {
+        "types": [
+            "Byte",
+            "Word",
+            "Word"
+        ]
     }
 }

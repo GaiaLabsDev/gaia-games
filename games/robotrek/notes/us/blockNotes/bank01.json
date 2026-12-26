@@ -1,3 +1,4 @@
 {
+    "item_defs": "One record of 5 bytes per item (129 items): flags (bit 0 is tested in the shop code at 0x0BD228), a word that grows from item to item (an offset into the item names, not yet tied to its table), and the price in BCD ($0250 = 250), $FFFF = cannot be sold. Read through GetItemDef; the shop code at 0x0BA247 shows the price.",
     "map_scroll_areas": "One entry per map (by map number, 500 entries): the area the camera may scroll over, in units of 256 pixels; see SetMapScrollArea. $FF = the whole map."
 }
