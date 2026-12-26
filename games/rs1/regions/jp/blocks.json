@@ -774,7 +774,7 @@
                 "BitsRegroup": { "start": 82971, "end": 83101, "type": "Code" },
                 "ObjectTimerTick_Far": { "start": 83101, "end": 83105, "type": "Code" },
                 "ObjectTimerTick": { "start": 83105, "end": 83206, "type": "Code" },
-                "FreeSpriteOrderTable_Far": { "start": 83206, "end": 83211, "type": "Code" },
+                "PaletteShadowFree_Far": { "start": 83206, "end": 83211, "type": "Code" },
                 "PaletteAlloc_Far": { "start": 83211, "end": 83256, "type": "Code" },
                 "FreeDisplayObjectPool_Far": { "start": 83256, "end": 83261, "type": "Code" },
                 "ObjectPaletteCopy_Far": { "start": 83261, "end": 83281, "type": "Code" },
@@ -1063,7 +1063,7 @@
         "palette_slots": {
             "scene": "display_objects",
             "parts": {
-                "InitSpriteOrderTable_Entry": { "start": 318881, "end": 319299, "type": "Code" },
+                "PaletteShadowInit_Entry": { "start": 318881, "end": 319299, "type": "Code" },
                 "palette_mono": { "start": 319299, "end": 319331, "type": "Byte" },
                 "PaletteUploadMono_Entry": { "start": 319331, "end": 319601, "type": "Code" }
             }

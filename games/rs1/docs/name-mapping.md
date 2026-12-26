@@ -1371,7 +1371,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C455 | `Bank02_Thunk_C455` | `sub_02C459_Far` | `sub_02C459_Far` | open |
 | $C4C0 | `Bank02_Thunk_C4C0` | `FindFreeRecord_Far` | `FindFreeRecord_Far` | open |
 | $C4FC | `FUN_00c4fc` | `PaletteRestore_Far` | `PaletteRestore_Far` | read |
-| $C501 | `Bank02_FarCall_DDA1` | `InitSpriteOrderTable_Far` | `InitSpriteOrderTable_Far` | read |
+| $C501 | `Bank02_FarCall_DDA1` | `PaletteShadowInit_Far` | `PaletteShadowInit_Far` | read |
 | $C50B | `Bank02_FarCall_DE09` | `PaletteAlloc_Far` | `PaletteAlloc_Far` | read |
 | $C510 | `Bank02_FarCall_DE88` | `PaletteFree_Far` | `PaletteFree_Far` | read |
 | $C515 | `Bank02_FarCall_DEAB` | `PaletteQueueUpload_Far` | `PaletteQueueUpload_Far` | read |
@@ -1721,10 +1721,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DCDF | `Bank09_CompareRecordField08` | `SpriteRecordOrderCompare` | `SpriteRecordOrderCompare` | probable |
 | $DCEE | `Bank09_Thunk_DCEE` | `RebuildOamShadow_Entry` | `RebuildOamShadow_Entry` | kept |
 | $DCF2 | `Bank09_RebuildOamShadow` | `RebuildOamShadow` | `RebuildOamShadow` | kept |
-| $DDA1 | `Bank09_Thunk_DDA1` | `InitSpriteOrderTable_Entry` | `InitSpriteOrderTable_Entry` | kept |
-| $DDA5 | `Bank09_InitSpriteOrderTable` | `InitSpriteOrderTable` | `InitSpriteOrderTable` | kept |
-| $DDE7 | `Bank09_Thunk_DDE7` | `FreeSpriteOrderTable_Entry` | `FreeSpriteOrderTable_Entry` | kept |
-| $DDEB | `Bank09_FreeSpriteOrderTable` | `FreeSpriteOrderTable` | `FreeSpriteOrderTable` | kept |
+| $DDA1 | `Bank09_Thunk_DDA1` | `PaletteShadowInit_Entry` | `PaletteShadowInit_Entry` | kept |
+| $DDA5 | `Bank09_InitSpriteOrderTable` | `PaletteShadowInit` | `PaletteShadowInit` | kept |
+| $DDE7 | `Bank09_Thunk_DDE7` | `PaletteShadowFree_Entry` | `PaletteShadowFree_Entry` | kept |
+| $DDEB | `Bank09_FreeSpriteOrderTable` | `PaletteShadowFree` | `PaletteShadowFree` | kept |
 | $DE09 | `Bank09_Thunk_DE09` | `PaletteAlloc_Entry` | `PaletteAlloc_Entry` | read |
 | $DE0D | `Bank09_AllocDisplaySlot` | `PaletteAlloc` | `PaletteAlloc` | read |
 | $DE88 | `Bank09_Thunk_DE88` | `PaletteFree_Entry` | `PaletteFree_Entry` | read |
