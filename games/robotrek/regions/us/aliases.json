@@ -310,6 +310,7 @@
     "unk20_01B27D": "tile_marks",
     "unk29_list_01C3B9": "move_patterns",
     "unk38_008FF9": "hdma_bg3vofs_008FF9",
-    "unk38_0092C6": "hdma_indirect_0092C6"
+    "unk38_0092C6": "hdma_indirect_0092C6",
+    "unk42_list_03ACA0": "combo_step_routines"
   }
 }

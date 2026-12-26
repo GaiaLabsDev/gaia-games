@@ -429,5 +429,12 @@
             "Word",
             "Offset"
         ]
+    },
+    "combo-steps": {
+        "types": [
+            "&Code",
+            "&Code",
+            "&Code"
+        ]
     }
 }

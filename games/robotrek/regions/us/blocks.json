@@ -111,7 +111,7 @@
                 "code_list_039C6B": { "start": 236651, "end": 237904, "type": "&Code" },
                 "code_03A150": { "start": 237904, "end": 238457, "type": "Code" },
                 "unk15_03A379": { "start": 238457, "end": 240800, "type": "unk15" },
-                "unk42_list_03ACA0": { "start": 240800, "end": 242288, "type": "unk42" },
+                "combo_step_routines": { "start": 240800, "end": 242288, "type": "combo-steps" },
                 "code_list_03B270": { "start": 242288, "end": 242640, "type": "&Code" },
                 "byte_03B3D0": { "start": 242640, "end": 242644, "type": "Byte" },
                 "code_03B3D4": { "start": 242644, "end": 242966, "type": "Code" },

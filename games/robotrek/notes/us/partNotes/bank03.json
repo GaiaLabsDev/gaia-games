@@ -1,0 +1,3 @@
+{
+    "combo_step_routines": "Three routines per entry, run one after the other for the three steps of an attack sequence: step 1 takes the attack in $0B08, step 2 $0B0A, step 3 $0B0C (each copied to $22 before the jump). The entry is chosen from the attacks: ((3 x $0B09 + $0B0B) x 24) + ($0B0D + 1) x 6 when a third attack is set. Inference: the robot's 3-attack combos of battle; not checked in the emulator."
+}
