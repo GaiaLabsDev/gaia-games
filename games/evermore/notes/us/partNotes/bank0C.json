@@ -1,4 +1,6 @@
 {
+    "binary_0C9EFA": "Jump table of the reader before code_0C9EA3 (byte AND $7F, times 2; 42 entries, $1A-$20 zero); same layout as binary_0C9F8F, for another pass over the text.",
+    "binary_0C9F8F": "Jump table of the text reader at loc_0C9F82 (the code byte AND $7F, times 2; 42 entries, $1A-$20 are zero, so unused). Entries 1-4 push the current text pointer and continue from another source: 1 the RAM buffer $7E:2210, 2 the buffer $7E:2234, 3 player_3_text, 4 player_4_text. What the two buffers hold is not checked yet (the entered names would fit).",
     "binary_0CD029": "Entry 0 of the jump table at $0C:D02B: its value $E8BC lands inside ScriptOpResetGame, not on a routine, so index 0 seems unused (the index comes from byte 3 of a record, not read yet).",
     "boy_attack_curve": "Boy attack at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_defense_curve": "Boy defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
