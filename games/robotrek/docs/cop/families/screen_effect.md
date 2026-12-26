@@ -34,7 +34,7 @@ All four ops check `$0BC0` on entry:
 
 Starts a screen effect with no scroll velocity.
 
-### Handler: `code_00CBB1`
+### Handler: `CopStartScreenEffect`
 
 ```
 TYX
@@ -78,7 +78,7 @@ PLA : PLA : RTL                    ; yield (re-execute next tick)
 
 Starts a screen effect with an X scroll velocity.
 
-### Handler: `code_00CBEC`
+### Handler: `CopStartScreenEffectVx`
 
 Same structure as D1, but the 4th byte is passed through `code_00E398` (velocity table lookup from `unk29_list_01C3B9`) and stored to `$0BC6` (X velocity). `$0BC8` (Y velocity) is cleared.
 
@@ -105,7 +105,7 @@ Same structure as D1, but the 4th byte is passed through `code_00E398` (velocity
 
 Starts a screen effect with a Y scroll velocity.
 
-### Handler: `code_00CC31`
+### Handler: `CopStartScreenEffectVy`
 
 Same structure as D2, but the velocity goes to `$0BC8` (Y velocity) and `$0BC6` (X velocity) is cleared. The velocity byte is looked up in the same table via `code_00E398`.
 
@@ -133,7 +133,7 @@ Same structure as D2, but the velocity goes to `$0BC8` (Y velocity) and `$0BC6` 
 
 Waits (busy-waits) until the current screen effect completes.
 
-### Handler: `code_00CC76`
+### Handler: `CopWaitScreenEffect`
 
 ```
 TYX

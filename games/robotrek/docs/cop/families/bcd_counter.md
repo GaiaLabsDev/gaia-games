@@ -39,7 +39,7 @@ The counter array is zeroed during scene reset (both `code_009960` and `code_009
 - **Confidence:** high
 - **Preferred name:** `branch_if_counter`
 - **Aliases:** `bcd_compare_branch`
-- **Handler:** `code_00BC82` @ chunk_008000.asm:8571–8601
+- **Handler:** `CopBranchIfCounter` @ chunk_008000.asm:8571–8601
 - **Parameters:** `Byte` (index + mode), `Word` (BCD threshold), `&Code` (branch target)
 - **Usage count:** 11
 
@@ -55,7 +55,7 @@ The counter array is zeroed during scene reset (both `code_009960` and `code_009
 ##### What it does
 
 ```asm
-code_00BC82 {
+CopBranchIfCounter {
     LDA [$2C]
     INC $2C
     AND #$00FF
@@ -119,7 +119,7 @@ The BCD `CMP` instruction sets flags: `Z` if equal, `C` if accumulator >= operan
 - **Confidence:** high
 - **Preferred name:** `set_counter`
 - **Aliases:** `bcd_counter_op`, `modify_counter`
-- **Handler:** `code_00BCB2` @ chunk_008000.asm:8603–8655
+- **Handler:** `CopSetCounter` @ chunk_008000.asm:8603–8655
 - **Parameters:** `Byte` (index + operation), `Word` (BCD value)
 - **Usage count:** 8
 
@@ -134,7 +134,7 @@ The BCD `CMP` instruction sets flags: `Z` if equal, `C` if accumulator >= operan
 ##### What it does
 
 ```asm
-code_00BCB2 {
+CopSetCounter {
     LDA [$2C]
     INC $2C
     AND #$00FF

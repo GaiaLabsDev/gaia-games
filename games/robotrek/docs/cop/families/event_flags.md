@@ -27,12 +27,12 @@ Read/write the story bitfield at `$0730+` via `code_00DBEF` (test) and `code_00D
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `08` | `wait_flag` | 65 | high | u16 | `code_00A1BC` |
-| `0A` | `set_flag` | 1077 | high | u16 | `code_00A1F4` |
-| `0B` | `branch_if_flag` | 863 | high | u16, ptr16 code | `code_00A203` |
-| `0C` | `branch_if_flags` | 214 | high | u16…, ptr16 code | `code_00A220` |
-| `0D` | `give_reward` | 40 | high | u16 | `code_00A2AB` |
-| `1B` | `apply_flag_reset` | 4 | high | Word | `code_00A580` |
+| `08` | `wait_flag` | 65 | high | u16 | `CopWaitFlag` |
+| `0A` | `set_flag` | 1077 | high | u16 | `CopSetFlag` |
+| `0B` | `branch_if_flag` | 863 | high | u16, ptr16 code | `CopBranchIfFlag` |
+| `0C` | `branch_if_flags` | 214 | high | u16…, ptr16 code | `CopBranchIfFlags` |
+| `0D` | `give_reward` | 40 | high | u16 | `CopGiveReward` |
+| `1B` | `apply_flag_reset` | 4 | high | Word | `CopApplyFlagReset` |
 
 **Family call-site total:** 2263
 
@@ -115,7 +115,7 @@ code_00DBEF {
 - **Confidence:** high
 - **Preferred name:** `wait_flag`
 - **Aliases:** `wait_until_flag`, `await_flag`
-- **Handler:** `code_00A1BC` @ `extracted/system/chunk_008000.asm:4472-4495`
+- **Handler:** `CopWaitFlag` @ `extracted/system/chunk_008000.asm:4472-4495`
 - **Parameters:** `Word` (flag word)
 - **Usage count:** 65
 
@@ -130,7 +130,7 @@ Peeks the flag word at `[$2C]` (does **not** advance until success). Sense = bit
 
 ```asm
 ; Handler (complete)
-code_00A1BC {
+CopWaitFlag {
     TYX
     LDA [$2C]              ; peek Word — do NOT advance yet
     BMI wait_until_clear   ; bit15 set → inverted sense
@@ -189,7 +189,7 @@ Top operands: `#$0001`–`#$0006` (plain = wait-until-**set**), plus scene-speci
 - **Confidence:** high
 - **Preferred name:** `set_flag`
 - **Aliases:** `flag_write`, `set_event`
-- **Handler:** `code_00A1F4` @ `extracted/system/chunk_008000.asm:4514-4523`
+- **Handler:** `CopSetFlag` @ `extracted/system/chunk_008000.asm:4514-4523`
 - **Parameters:** `Word` (flag word)
 - **Usage count:** **1077** (most-used COP)
 
@@ -197,7 +197,7 @@ Top operands: `#$0001`–`#$0006` (plain = wait-until-**set**), plus scene-speci
 
 ```asm
 ; Handler (complete)
-code_00A1F4 {
+CopSetFlag {
     TYX
     LDA [$2C]              ; flag word
     INC $2C
@@ -244,7 +244,7 @@ Note credits pattern: set with `#$832D`, test clear-sense with `#$032D` on `[0B]
 - **Confidence:** high
 - **Preferred name:** `branch_if_flag`
 - **Aliases:** `if_flag`, `beq_flag`
-- **Handler:** `code_00A203` @ `extracted/system/chunk_008000.asm:4525-4546`
+- **Handler:** `CopBranchIfFlag` @ `extracted/system/chunk_008000.asm:4525-4546`
 - **Parameters:** `Word`, `&Code`
 - **Usage count:** 863
 
@@ -252,7 +252,7 @@ Note credits pattern: set with `#$832D`, test clear-sense with `#$032D` on `[0B]
 
 ```asm
 ; Handler (complete)
-code_00A203 {
+CopBranchIfFlag {
     TYX
     LDA [$2C]              ; flag word (peek; $2C still on Word)
     BMI branch_if_set      ; bit15 set → take &Code when flag SET
@@ -309,7 +309,7 @@ Top first-args: `#$8001` (85), `#$8002` (36), `#$8005` (28), …
 - **Confidence:** high
 - **Preferred name:** `branch_if_flags`
 - **Aliases:** `branch_flags_expr`, `if_flags`
-- **Handler:** `code_00A220` @ `extracted/system/chunk_008000.asm:4548-4631`
+- **Handler:** `CopBranchIfFlags` @ `extracted/system/chunk_008000.asm:4548-4631`
 - **Parameters:** one or more `Word` terms, then `&Code` (variable length; `copdef.json` conditions)
 - **Usage count:** 214 (≈209 with 2 terms + target; rare 3–4 term chains)
 
@@ -328,7 +328,7 @@ Evaluates a boolean expression over flag words into `$32`, then either jumps to 
 
 ```asm
 ; Handler (complete)
-code_00A220 {
+CopBranchIfFlags {
     TYX
     LDA [$2C]
     INC $2C
@@ -454,7 +454,7 @@ Scene entry / NPC line selection when **multiple** progress bits matter (village
 - **Confidence:** high
 - **Preferred name:** `give_reward`
 - **Aliases:** `award_item`, `set_reward`, `flag_reward`
-- **Handler:** `code_00A2AB` @ `extracted/system/chunk_008000.asm:4633-4680`
+- **Handler:** `CopGiveReward` @ `extracted/system/chunk_008000.asm:4633-4680`
 - **Parameters:** `Word`
 - **Usage count:** 40
 
@@ -462,7 +462,7 @@ Scene entry / NPC line selection when **multiple** progress bits matter (village
 
 ```asm
 ; Handler (complete)
-code_00A2AB {
+CopGiveReward {
     TYX
     LDA [$2C]
     BMI mode_wait          ; bit15 set → Mode B (wait/ack)
@@ -564,7 +564,7 @@ COP [27] ( #04, #$0000 )
 - **Confidence:** high
 - **Preferred name:** `apply_flag_reset`
 - **Aliases:** `set_flag_word` (legacy; usually **clears**), `flag_write_stz_0553`
-- **Handler:** `code_00A580` @ `extracted/system/chunk_008000.asm:5095-5109`
+- **Handler:** `CopApplyFlagReset` @ `extracted/system/chunk_008000.asm:5095-5109`
 - **Parameters:** `Word` (same encoding as `[0A]` / `code_00DBBD`)
 - **Usage count:** 4
 
@@ -576,7 +576,7 @@ COP [27] ( #04, #$0000 )
 
 ```asm
 ; Handler (complete)
-code_00A580 {
+CopApplyFlagReset {
     TYX
     LDA [$2C]
     INC $2C

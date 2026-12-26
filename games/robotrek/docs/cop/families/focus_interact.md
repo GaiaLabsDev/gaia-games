@@ -38,7 +38,7 @@ Unlike the [tracked_ids](tracked_ids.md) family which manages the global id tabl
 - The condition (`offset 3 & 0x80`) distinguishes `Word, Word` (numeric) from `Word, &Code` (script pointer) at disassembly time, but the handler reads both as plain words.
 - Focus token `0x4A` dominates (11 of 12 sites). One site uses `0x53`. Tokens correspond to entity type ids.
 - Often paired with `[22] set_interact` and `[44] solid_on` during actor init.
-- `[7E]` (`code_00B4DA`) is the natural companion: it checks `$7F1036` (the latch `[59]` clears and `code_0BE902` sets) and resumes from it. See below for deep audit.
+- `[7E]` (`CopResumeDeferredInteract`) is the natural companion: it checks `$7F1036` (the latch `[59]` clears and `code_0BE902` sets) and resumes from it. See below for deep audit.
 
 ## Related ops (not in this family)
 
@@ -56,8 +56,8 @@ Unlike the [tracked_ids](tracked_ids.md) family which manages the global id tabl
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `59` | `set_focus_bind` | 12 | high | Word, Word / Word, &Code | `code_00B4B9` |
-| `7E` | `resume_deferred_interact` | 5 | high | (none) | `code_00B4DA` |
+| `59` | `set_focus_bind` | 12 | high | Word, Word / Word, &Code | `CopSetFocusBind` |
+| `7E` | `resume_deferred_interact` | 5 | high | (none) | `CopResumeDeferredInteract` |
 
 **Family call-site total:** 17
 
@@ -68,14 +68,14 @@ Unlike the [tracked_ids](tracked_ids.md) family which manages the global id tabl
 - **Confidence:** high (handler + runtime dispatch `code_0BE902` / `code_0BF239` + all 12 call sites verified)
 - **Preferred name:** `set_focus_bind`
 - **Aliases:** `bind_focus_interact`, `set_entity_descriptor`
-- **Handler:** `code_00B4B9` @ `extracted/system/chunk_008000.asm:7378-7393`
+- **Handler:** `CopSetFocusBind` @ `extracted/system/chunk_008000.asm:7378-7393`
 - **Parameters:** `Word`, `Word` — condition: if byte at offset 3 has bit 7 set → `Word`, `&Code`
 - **Usage count:** 12
 
 ##### What it does
 
 ```asm
-code_00B4B9 {
+CopSetFocusBind {
     TYX
     LDA [$2C]              ; word 1: descriptor type / focus token
     INC $2C
@@ -185,14 +185,14 @@ Police-station full lifecycle — claim, bind, release:
 - **Confidence:** high
 - **Preferred name:** `resume_deferred_interact`
 - **Aliases:** `check_deferred_latch`, `poll_interact_callback`
-- **Handler:** `code_00B4DA` @ chunk_008000.asm:7395–7408
+- **Handler:** `CopResumeDeferredInteract` @ chunk_008000.asm:7395–7408
 - **Parameters:** (none)
 - **Usage count:** 5
 
 ##### What it does
 
 ```asm
-code_00B4DA {
+CopResumeDeferredInteract {
     TYX
     LDA $7F1036, X         ; load deferred-interact latch
     BNE loc_00B4E6         ; non-zero → callback pending

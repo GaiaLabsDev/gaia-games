@@ -78,14 +78,14 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 
 - **Confidence:** high
 - **Preferred name:** `combat_solid_gate`
-- **Handler:** `code_00BAA3` @ chunk_008000.asm:8261–8280
+- **Handler:** `CopCombatSolidGate` @ chunk_008000.asm:8261–8280
 - **Parameters:** (none)
 - **Usage count:** 13
 
 ##### What it does
 
 ```asm
-code_00BAA3 {
+CopCombatSolidGate {
     TYX
     LDA $06
     BIT #$4000
@@ -129,14 +129,14 @@ All 13 call sites are in two actors in Prinky's Mansion east wing (`actor_06DC22
 - **Confidence:** high
 - **Preferred name:** `combat_result_poll`
 - **Aliases:** `battle_yield`, `combat_wait`
-- **Handler:** `code_00BAC2` @ chunk_008000.asm:8282–8314
+- **Handler:** `CopCombatResultPoll` @ chunk_008000.asm:8282–8314
 - **Parameters:** `Byte` (consumed but not used by handler)
 - **Usage count:** 31
 
 ##### What it does
 
 ```asm
-code_00BAC2 {
+CopCombatResultPoll {
     LDX $04
     CPX #$003D
   loc_00BAC7:
@@ -202,7 +202,7 @@ The battle result writer (`actor_0BF77D`) stores `#$0001` into `$7E3ED4,X` when 
 - **Confidence:** high
 - **Preferred name:** `encounter_gate`
 - **Aliases:** `battle_gate`, `encounter_setup`
-- **Handler:** `code_00BB02` @ chunk_008000.asm:8326–8429
+- **Handler:** `CopEncounterGate` @ chunk_008000.asm:8326–8429
 - **Parameters:** `Word` param, `Word` flag_id, `@Code` win_handler, `@Code` lose_handler
 - **Usage count:** 44
 

@@ -26,7 +26,7 @@ All three also set `$06 |= #$0021` (bits 0 + 5) and `$08 = #$2010` (F2/F3) or fr
 
 Looks up a party member's type from table `$06C5` and branches to one of three targets based on the type value.
 
-### Handler: `code_00D7D7`
+### Handler: `CopBranchPartyType`
 
 ```
 TYX
@@ -73,7 +73,7 @@ Indexed by `(member_index - 1) * 6 + actor_$04`. The table likely holds party fo
 
 Configures a party member child with facing-dependent animation ID, velocity, and optional render flag.
 
-### Handler: `code_00D807`
+### Handler: `CopInitPartyRenderFacing`
 
 ```
 TYX
@@ -120,7 +120,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 
 Configures a party member child with explicit spritemap bank, animation, velocity, and optional SFX.
 
-### Handler: `code_00D861`
+### Handler: `CopInitPartyRenderSfx`
 
 ```
 TYX
@@ -164,7 +164,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 
 The most generic variant — sets actor flags, render flags, and spritemap bank. No animation or velocity setup.
 
-### Handler: `code_00D8B7`
+### Handler: `CopInitPartyRender`
 
 ```
 TYX

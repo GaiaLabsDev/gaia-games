@@ -17,10 +17,10 @@ Both ops unlink the calling actor from the doubly-linked execution chain (`$24`/
 
 Unlinks the calling actor from the execution chain and frees its slot. This is the standard way for an actor to terminate itself.
 
-### Handler: `code_00C73A`
+### Handler: `CopDestroySelf`
 
 ```
-code_00C73A:
+CopDestroySelf:
   TYX                       ; X = current actor slot
   JSL code_04FD4E           ; Destroy self
   LDA $2C : STA $02, S     ; advance script pointer (pro forma)
@@ -99,10 +99,10 @@ COP [B2]               ; destroy self
 
 Walks the forward chain (`$26`) starting from the calling actor, frees all consecutive child actors whose `$7F0022,X` matches the caller (i.e., actors spawned by the caller), then unlinks and frees the caller itself.
 
-### Handler: `code_00C744`
+### Handler: `CopDestroySelfAndChildren`
 
 ```
-code_00C744:
+CopDestroySelfAndChildren:
   TYX                       ; X = current actor slot
   JSL code_04FD85           ; Destroy children + self
   LDA $2C : STA $02, S

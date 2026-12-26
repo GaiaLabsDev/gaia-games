@@ -41,9 +41,9 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `6E` | `npc_spawn_gate` | 15 | high | (none) | `code_00BA36` |
-| `6F` | `npc_idle_guard` | 14 | high | (none) | `code_00BA4B` |
-| `70` | `npc_busy_wait` | 0 | high | Byte | `code_00BA82` |
+| `6E` | `npc_spawn_gate` | 15 | high | (none) | `CopNpcSpawnGate` |
+| `6F` | `npc_idle_guard` | 14 | high | (none) | `CopNpcIdleGuard` |
+| `70` | `npc_busy_wait` | 0 | high | Byte | `CopNpcBusyWait` |
 
 **Family call-site total:** 29
 
@@ -52,7 +52,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 #### COP [6E] — `npc_spawn_gate` (destroy self if scene-reset flag set)
 
 - **Preferred name:** `npc_spawn_gate`
-- **Handler:** `code_00BA36`
+- **Handler:** `CopNpcSpawnGate`
 - **Parameters:** none
 - **Usage count:** 15
 
@@ -79,7 +79,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 #### COP [6F] — `npc_idle_guard` (scene-reset + interaction-busy gate)
 
 - **Preferred name:** `npc_idle_guard`
-- **Handler:** `code_00BA4B`
+- **Handler:** `CopNpcIdleGuard`
 - **Parameters:** none
 - **Usage count:** 14
 
@@ -112,7 +112,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 #### COP [70] — `npc_busy_wait` (yield while interaction-busy; unused)
 
 - **Preferred name:** `npc_busy_wait`
-- **Handler:** `code_00BA82`
+- **Handler:** `CopNpcBusyWait`
 - **Parameters:** Byte (delay value → `$0E`)
 - **Usage count:** 0
 

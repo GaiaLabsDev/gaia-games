@@ -60,7 +60,7 @@ The Address operand is a 24-bit pointer to a spritemap bank (e.g., `@spritemap_1
 
 - **Confidence:** high
 - **Preferred name:** `set_sprmap_render`
-- **Handler:** `code_00C138` @ chunk_008000.asm:9223–9249
+- **Handler:** `CopSetSprmapRender` @ chunk_008000.asm:9223–9249
 - **Parameters:** `Byte` (anim_id), `Address` (spritemap_bank)
 - **Usage count:** 55
 
@@ -71,7 +71,7 @@ Used across battle system and system actors for loading battle sprites, characte
 <details><summary>Handler</summary>
 
 ```asm
-code_00C138 {
+CopSetSprmapRender {
     TYX
     LDA [$2C]
     INC $2C
@@ -112,7 +112,7 @@ code_00C138 {
 
 - **Confidence:** high
 - **Preferred name:** `set_sprmap_render_spd`
-- **Handler:** `code_00C12F` @ chunk_008000.asm:9218–9222 (falls through to `code_00C138`)
+- **Handler:** `CopSetSprmapRenderSpd` @ chunk_008000.asm:9218–9222 (falls through to `CopSetSprmapRender`)
 - **Parameters:** `Byte` (speed), `Byte` (anim_id), `Word` (spritemap_lo), `Byte` (spritemap_bank)
 - **Usage count:** 7
 
@@ -121,13 +121,13 @@ Reads a speed byte into `$12`, then falls through to `[91]`'s handler. All 7 cal
 <details><summary>Handler</summary>
 
 ```asm
-code_00C12F {
+CopSetSprmapRenderSpd {
     LDA [$2C]
     INC $2C
     AND #$00FF
     STA $12                ; read speed
 }
-; falls through to code_00C138 ([91] handler)
+; falls through to CopSetSprmapRender ([91] handler)
 ```
 
 </details>
@@ -143,7 +143,7 @@ code_00C12F {
 
 - **Confidence:** high
 - **Preferred name:** `spawn_render_actor`
-- **Handler:** `code_00C179` @ chunk_008000.asm:9258–9295
+- **Handler:** `CopSpawnRenderActor` @ chunk_008000.asm:9258–9295
 - **Parameters:** `Byte` (child_mode), `Byte` (anim_id), `Address` (spritemap_bank)
 - **Usage count:** 20
 
@@ -162,7 +162,7 @@ Used in battle for spawning persistent visual effects that need their own render
 <details><summary>Handler</summary>
 
 ```asm
-code_00C179 {
+CopSpawnRenderActor {
     PHY
     LDX $0EF6                  ; head of actor free chain
     JSR $&code_00E55E          ; allocate child actor
@@ -197,7 +197,7 @@ code_00C179 {
 
 - **Confidence:** high
 - **Preferred name:** `spawn_render_actor_spd`
-- **Handler:** `code_00C170` @ chunk_008000.asm:9251–9256 (falls through to `code_00C179`)
+- **Handler:** `CopSpawnRenderActorSpd` @ chunk_008000.asm:9251–9256 (falls through to `CopSpawnRenderActor`)
 - **Parameters:** `Byte` (speed), `Byte` (child_mode), `Byte` (anim_id), `Address` (spritemap_bank)
 - **Usage count:** 12
 
@@ -232,7 +232,7 @@ Byte 2 is an index into `word_04B879` — a lookup table of offsets into `rawbit
 
 - **Confidence:** high
 - **Preferred name:** `set_bitmap_overlay`
-- **Handler:** `code_00C1DA` @ chunk_008000.asm:9303–9334
+- **Handler:** `CopSetBitmapOverlay` @ chunk_008000.asm:9303–9334
 - **Parameters:** `Byte` (anim_id), `Byte` (bitmap_index)
 - **Usage count:** 5
 
@@ -243,7 +243,7 @@ Used for screen-transition effects: the SFX `#22` is played, then two bitmap fra
 <details><summary>Handler</summary>
 
 ```asm
-code_00C1DA {
+CopSetBitmapOverlay {
     TYX
     PHX
     LDA [$2C]
@@ -293,7 +293,7 @@ code_00C1DA {
 
 - **Confidence:** high
 - **Preferred name:** `set_bitmap_overlay_spd`
-- **Handler:** `code_00C1D1` @ chunk_008000.asm:9297–9302 (falls through to `code_00C1DA`)
+- **Handler:** `CopSetBitmapOverlaySpd` @ chunk_008000.asm:9297–9302 (falls through to `CopSetBitmapOverlay`)
 - **Parameters:** `Byte` (speed), `Byte` (anim_id), `Byte` (bitmap_index)
 - **Usage count:** 0
 
@@ -305,7 +305,7 @@ Reads a speed byte into `$12`, then falls through to `[95]`'s handler. **Unused*
 
 - **Confidence:** high
 - **Preferred name:** `copy_oam_block`
-- **Handler:** `code_00C2B1` @ chunk_008000.asm:9455–9489
+- **Handler:** `CopCopyOamBlock` @ chunk_008000.asm:9455–9489
 - **Parameters:** `Byte` (slot_index)
 - **Usage count:** 6
 
@@ -323,7 +323,7 @@ This transfers pre-computed sprite attribute data from a staging buffer to the a
 <details><summary>Handler</summary>
 
 ```asm
-code_00C2B1 {
+CopCopyOamBlock {
     TYX
     PHB
     PHX
@@ -417,7 +417,7 @@ Located at `chunk_08D15C.asm:1944`. The "rendering" counterpart of `code_04FC71`
 
 - **Confidence:** high
 - **Preferred name:** `sprmap_render_wait`
-- **Handler:** `code_00C2E4` @ chunk_008000.asm:9492–9510
+- **Handler:** `CopSprmapRenderWait` @ chunk_008000.asm:9492–9510
 - **Parameters:** (none)
 - **Usage count:** 75
 
@@ -426,7 +426,7 @@ The primary render-wait companion to `[91]`–`[94]`. Queues DMA, renders one fr
 <details><summary>Handler</summary>
 
 ```asm
-code_00C2E4 {
+CopSprmapRenderWait {
     TYX
     JSL $@code_08E665       ; queue DMA setup
     JSL $@code_08E59D       ; render spritemap frame
@@ -464,7 +464,7 @@ code_00C2E4 {
 
 - **Confidence:** high
 - **Preferred name:** `sprmap_render_wait_multi`
-- **Handler:** `code_00C305` @ chunk_008000.asm:9513–9534
+- **Handler:** `CopSprmapRenderWaitMulti` @ chunk_008000.asm:9513–9534
 - **Parameters:** (none) — consumes `$12` set by `[92]`/`[94]`
 - **Usage count:** 19
 
@@ -473,7 +473,7 @@ Calls `code_08E665` once, then loops `code_08E59D` decrementing `$12` each frame
 <details><summary>Handler</summary>
 
 ```asm
-code_00C305 {
+CopSprmapRenderWaitMulti {
     TYX
     JSL $@code_08E665       ; queue DMA setup (once)
 
@@ -524,7 +524,7 @@ Located at `chunk_08D15C.asm:2088`. Similar to `code_08E59D` but for bitmap over
 
 - **Confidence:** high
 - **Preferred name:** `bitmap_render_wait`
-- **Handler:** `code_00C32A` @ chunk_008000.asm:9538–9549
+- **Handler:** `CopBitmapRenderWait` @ chunk_008000.asm:9538–9549
 - **Parameters:** (none)
 - **Usage count:** 5
 
@@ -533,7 +533,7 @@ The bitmap render-wait companion to `[95]`. Calls `code_08E69B` per tick; contin
 <details><summary>Handler</summary>
 
 ```asm
-code_00C32A {
+CopBitmapRenderWait {
     TYX
     JSL $@code_08E69B       ; bitmap render tick
     BCC loc_00C336           ; done → yield
@@ -563,7 +563,7 @@ code_00C32A {
 
 - **Confidence:** high
 - **Preferred name:** `bitmap_render_wait_multi`
-- **Handler:** `code_00C339` @ chunk_008000.asm:9551–9566
+- **Handler:** `CopBitmapRenderWaitMulti` @ chunk_008000.asm:9551–9566
 - **Parameters:** (none) — would consume `$12` set by `[96]`
 - **Usage count:** 0
 
@@ -572,7 +572,7 @@ The multi-frame bitmap render companion to `[96]`. Loops `code_08E69B` decrement
 <details><summary>Handler</summary>
 
 ```asm
-code_00C339 {
+CopBitmapRenderWaitMulti {
     TYX
 
   loc_00C33A:

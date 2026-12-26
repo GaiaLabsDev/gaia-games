@@ -27,12 +27,12 @@ Show dialog strings and present choice menus — the second-largest family by us
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `1C` | `choice_menu` | 60 | high | Word, &&Code | `code_00A597` |
-| `1D` | `show_dialog` | 1754 | high | &String | `code_00A5D3` |
-| `1E` | `choice_menu_no_bank` | 1 | high | Word, &&Code | `code_00A616` |
-| `1F` | `show_dialog_now` | 213 | high | &String | `code_00A63F` |
-| `20` | `show_dialog_bank8` | 16 | high | &String | `code_00A660` |
-| `21` | `show_dialog_far` | 5 | high | Byte bank, &String | `code_00A6A3` |
+| `1C` | `choice_menu` | 60 | high | Word, &&Code | `CopChoiceMenu` |
+| `1D` | `show_dialog` | 1754 | high | &String | `CopShowDialog` |
+| `1E` | `choice_menu_no_bank` | 1 | high | Word, &&Code | `CopChoiceMenuNoBank` |
+| `1F` | `show_dialog_now` | 213 | high | &String | `CopShowDialogNow` |
+| `20` | `show_dialog_bank8` | 16 | high | &String | `CopShowDialogBank8` |
+| `21` | `show_dialog_far` | 5 | high | Byte bank, &String | `CopShowDialogFar` |
 
 **Family call-site total:** 2049
 
@@ -43,7 +43,7 @@ Show dialog strings and present choice menus — the second-largest family by us
 - **Confidence:** high
 - **Preferred name:** `choice_menu`
 - **Aliases:** `menu_choice`, `branch_choice`, `yes_no_menu`
-- **Handler:** `code_00A597` @ `extracted/system/chunk_008000.asm:5111-5142`
+- **Handler:** `CopChoiceMenu` @ `extracted/system/chunk_008000.asm:5111-5142`
 - **Parameters:** `Word` (menu layout), `&&Code` (pointer table of `&Code` handlers)
 - **Usage count:** 60
 
@@ -74,7 +74,7 @@ Practical authoring values:
 
 ```asm
 ; Handler (complete)
-code_00A597 {
+CopChoiceMenu {
     TYX
     PEI ($06)
     PHB
@@ -135,7 +135,7 @@ code_list_options [
 - **Confidence:** high
 - **Preferred name:** `show_dialog`
 - **Aliases:** `text`, `dialog`, `message`
-- **Handler:** `code_00A5D3` @ `extracted/system/chunk_008000.asm:5144-5183`
+- **Handler:** `CopShowDialog` @ `extracted/system/chunk_008000.asm:5144-5183`
 - **Parameters:** `&String` — same-bank text (`copdef`: `["&String"]`)
 - **Usage count:** **1754** (second-most-used COP after `[0A]`)
 
@@ -156,7 +156,7 @@ Strings use the engine’s token language (`[DEF]`, `[TPL:n]`, `[NAM:0]`, `[PAL:
 
 ```asm
 ; Handler (complete)
-code_00A5D3 {
+CopShowDialog {
     TYX
     LDA $0ECE
     BNE busy
@@ -211,7 +211,7 @@ Default NPC/cutscene line — nearly every `#49`/`#68` actor. Often chains of `[
 - **Confidence:** high
 - **Preferred name:** `choice_menu_no_bank`
 - **Aliases:** `choice_menu_word` (legacy), `choice_menu_inline`
-- **Handler:** `code_00A616` @ `extracted/system/chunk_008000.asm:5185-5206`
+- **Handler:** `CopChoiceMenuNoBank` @ `extracted/system/chunk_008000.asm:5185-5206`
 - **Parameters:** `Word`, `&&Code`
 - **Usage count:** 1
 
@@ -226,7 +226,7 @@ Same dispatch as `[1C]` after `code_049B79`, but:
 For when the caller **already switched banks** (e.g. menu code at `actor_0C8000.asm` with `PLB #$8C` before `[1F]`).
 
 ```asm
-code_00A616 {
+CopChoiceMenuNoBank {
     TYX
     PEI ($06)
     LDA #$8800
@@ -258,7 +258,7 @@ code_00A616 {
 - **Confidence:** high
 - **Preferred name:** `show_dialog_now`
 - **Aliases:** `show_dialog_ext`, `dialog_immediate`
-- **Handler:** `code_00A63F` @ `extracted/system/chunk_008000.asm:5208-5225`
+- **Handler:** `CopShowDialogNow` @ `extracted/system/chunk_008000.asm:5208-5225`
 - **Parameters:** `&String` (`copdef`: `&String$$` — same pointer type, different **call contract**)
 - **Usage count:** 213
 
@@ -273,7 +273,7 @@ Always invokes `code_049288` **immediately** — **no** `$0ECE` / `$05AE` / `$08
 Used for system/UI strings (`string_01CE1F` inventory full, `string_01D9DB`, etc.) especially in **`chunk_0B8000`** player/world helpers and warp menus where the caller already manages bank and re-entrancy via `[04]`/`return_far`.
 
 ```asm
-code_00A63F {
+CopShowDialogNow {
     TYX
     LDA $0610
     STA $05F2
@@ -313,7 +313,7 @@ code_00A63F {
 - **Confidence:** high
 - **Preferred name:** `show_dialog_bank8`
 - **Aliases:** `show_dialog_8`, `show_dialog_shared`
-- **Handler:** `code_00A660` @ `extracted/system/chunk_008000.asm:5227-5266`
+- **Handler:** `CopShowDialogBank8` @ `extracted/system/chunk_008000.asm:5227-5266`
 - **Parameters:** `&String` (`copdef`: `&String$8`)
 - **Usage count:** 16
 
@@ -326,7 +326,7 @@ Same **busy-wait** trinity as `[1D]` (`$0ECE`, `$05AE`, `$0872` → yield via `$
 
 ```asm
 ; Handler (complete) — busy path same as [1D]
-code_00A660 {
+CopShowDialogBank8 {
     TYX
     LDA $0ECE
     BNE busy
@@ -382,7 +382,7 @@ Reusable barks without duplicating strings per map bank: “It's locked…”, �
 - **Confidence:** high
 - **Preferred name:** `show_dialog_far`
 - **Aliases:** `show_dialog_bank`, `dialog_far`, `text_far` (legacy misname: `write_byte_to_addr`)
-- **Handler:** `code_00A6A3` @ `extracted/system/chunk_008000.asm:5268-5294`
+- **Handler:** `CopShowDialogFar` @ `extracted/system/chunk_008000.asm:5268-5294`
 - **Parameters:** `Byte` bank, `&String` / `Word` pointer (`copdef`: `["Byte", "Word"]`; asm: `^label, &label`)
 - **Usage count:** 5
 
@@ -402,7 +402,7 @@ Far-string dialog: switch data bank to the **operand bank**, then run the same t
 
 ```asm
 ; Handler (complete)
-code_00A6A3 {
+CopShowDialogFar {
     TYX
     LDA $0610
     STA $05F2

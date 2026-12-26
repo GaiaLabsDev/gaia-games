@@ -22,8 +22,8 @@ Install the script the player invokes when talking to / activating this actor. D
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `22` | `set_interact` | 560 | high | &Code | `code_00A6D3` |
-| `23` | `set_interact_alt` | 3 | high | &Code | `code_00A6E3` |
+| `22` | `set_interact` | 560 | high | &Code | `CopSetInteract` |
+| `23` | `set_interact_alt` | 3 | high | &Code | `CopSetInteractAlt` |
 
 **Family call-site total:** 563
 
@@ -54,7 +54,7 @@ When the player presses talk/interact on a solid actor, `code_0BE478` (`extracte
 - **Confidence:** high
 - **Preferred name:** `set_interact`
 - **Aliases:** `set_action_script`, `set_talk_script`, `on_interact`
-- **Handler:** `code_00A6D3` @ `extracted/system/chunk_008000.asm:5296-5305`
+- **Handler:** `CopSetInteract` @ `extracted/system/chunk_008000.asm:5296-5305`
 - **Parameters:** `&Code` (same-bank interact handler)
 - **Usage count:** 560
 
@@ -64,7 +64,7 @@ Stores the operand into **`$7F0028,X`** and continues. Does not call the script 
 
 ```asm
 ; Handler (complete)
-code_00A6D3 {
+CopSetInteract {
     TYX
     LDA [$2C]
     INC $2C
@@ -120,7 +120,7 @@ Interact handlers typically end with **`RTL`** (return to `code_0BE4BF` → `[01
 | Clears with | `COP [22] ( #$0000 )` |
 | Pairs with | `[44]` solid_on; `$08` bits `$80`/`$100` for talk gating |
 
-**Caveat:** some movement helpers (e.g. `code_00D538`) temporarily reuse `$7F0028` as a step counter — those actors are not using it as an interact pointer at the same time.
+**Caveat:** some movement helpers (e.g. `CopPartyStepStart`) temporarily reuse `$7F0028` as a step counter — those actors are not using it as an interact pointer at the same time.
 
 - **Source examples:**
   - `rococo/tunnel_entrance/actor_05F686.asm:16,80,94` — install / swap interact
@@ -133,7 +133,7 @@ Interact handlers typically end with **`RTL`** (return to `code_0BE4BF` → `[01
 - **Confidence:** high
 - **Preferred name:** `set_interact_alt`
 - **Aliases:** `set_secondary_script`, `set_interact_4C`, `on_interact_alt`
-- **Handler:** `code_00A6E3` @ `extracted/system/chunk_008000.asm:5307-5316`
+- **Handler:** `CopSetInteractAlt` @ `extracted/system/chunk_008000.asm:5307-5316`
 - **Parameters:** `&Code` (or `#$0000` to clear)
 - **Usage count:** 3
 
@@ -143,7 +143,7 @@ Same write pattern as `[22]`, but into **`$7F2032,X`**.
 
 ```asm
 ; Handler (complete)
-code_00A6E3 {
+CopSetInteractAlt {
     TYX
     LDA [$2C]
     INC $2C

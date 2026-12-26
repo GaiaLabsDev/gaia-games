@@ -47,7 +47,7 @@ Used for brief visual effects during cutscenes: inventor sparks, earthquake rubb
 - **Confidence:** high
 - **Preferred name:** `spawn_effect`
 - **Aliases:** `spawn_particle`, `create_effect`
-- **Handler:** `code_00BD0B` @ chunk_008000.asm:8656–8698
+- **Handler:** `CopSpawnEffect` @ chunk_008000.asm:8656–8698
 - **Parameters:** `Byte` ×5 (startX, startY, targetX, targetY, flags+frames)
 - **Usage count:** 7
 
@@ -67,7 +67,7 @@ If target X/Y is non-zero, the handler computes a movement delta: `delta = (targ
 ##### What it does
 
 ```asm
-code_00BD0B {
+CopSpawnEffect {
     TYX
     PHX                        ; save parent actor index
     JSR $&code_00E55E          ; allocate child actor, link into chain

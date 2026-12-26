@@ -8,10 +8,10 @@ All four are **player-host exclusive** (only used in `chunk_0B8000.asm`).
 
 | Op | Name | Edge | Boundary | Parameters | Handler | Uses |
 |----|------|------|----------|------------|---------|-----:|
-| `C1` | `branch_screen_top` | Top | `$0862` | Byte, &Code | `code_00C9C1` | 3 |
-| `C2` | `branch_screen_bottom` | Bottom | `$0866` | Byte, &Code | `code_00C9E2` | 3 |
-| `C3` | `branch_screen_left` | Left | `$0860` | Byte, &Code | `code_00C9FB` | 3 |
-| `C4` | `branch_screen_right` | Right | `$0864` | Byte, &Code | `code_00CA1C` | 3 |
+| `C1` | `branch_screen_top` | Top | `$0862` | Byte, &Code | `CopBranchScreenTop` | 3 |
+| `C2` | `branch_screen_bottom` | Bottom | `$0866` | Byte, &Code | `CopBranchScreenBottom` | 3 |
+| `C3` | `branch_screen_left` | Left | `$0860` | Byte, &Code | `CopBranchScreenLeft` | 3 |
+| `C4` | `branch_screen_right` | Right | `$0864` | Byte, &Code | `CopBranchScreenRight` | 3 |
 
 ### Parameters (all four)
 
@@ -24,7 +24,7 @@ All four are **player-host exclusive** (only used in `chunk_0B8000.asm`).
 
 Branches if the actor is near the **top** edge of the visible screen.
 
-### Handler: `code_00C9C1`
+### Handler: `CopBranchScreenTop`
 
 ```
   operand = read byte (margin)
@@ -49,7 +49,7 @@ The `−16` offset centers the check on the actor's body (same as the tile colli
 
 Branches if the actor is near the **bottom** edge of the visible screen.
 
-### Handler: `code_00C9E2`
+### Handler: `CopBranchScreenBottom`
 
 ```
   operand = read byte (margin)
@@ -72,7 +72,7 @@ Branches if the actor is near the **bottom** edge of the visible screen.
 
 Branches if the actor is near the **left** edge of the visible screen.
 
-### Handler: `code_00C9FB`
+### Handler: `CopBranchScreenLeft`
 
 ```
   operand = read byte (margin)
@@ -97,7 +97,7 @@ The `−8` offset centers the check horizontally (same as tile collision probe).
 
 Branches if the actor is near the **right** edge of the visible screen.
 
-### Handler: `code_00CA1C`
+### Handler: `CopBranchScreenRight`
 
 ```
   operand = read byte (margin)

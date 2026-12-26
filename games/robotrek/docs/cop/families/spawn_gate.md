@@ -56,7 +56,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 - **Confidence:** high
 - **Preferred name:** `gate_flag_expr`
 - **Aliases:** `spawn_gate_expr`, `branch_flags_expr_halt`
-- **Handler:** `code_00BBA9` @ chunk_008000.asm:8431–8518
+- **Handler:** `CopGateFlagExpr` @ chunk_008000.asm:8431–8518
 - **Parameters:** Word, Word(+) — variable-length flag expression
 - **Usage count:** 108
 
@@ -89,7 +89,7 @@ In practice, **bit 15 on the terminator is almost always set** (`#$8xxx`), meani
 ##### What it does
 
 ```asm
-code_00BBA9 {
+CopGateFlagExpr {
     TYX
     LDA [$2C]
     INC $2C
@@ -173,7 +173,7 @@ code_00BBA9 {
 - **Confidence:** high
 - **Preferred name:** `gate_flag`
 - **Aliases:** `spawn_gate_flag`, `destroy_if_flag`
-- **Handler:** `code_00BC3A` @ chunk_008000.asm:8520–8540
+- **Handler:** `CopGateFlag` @ chunk_008000.asm:8520–8540
 - **Parameters:** `Word` (flag id with polarity bit)
 - **Usage count:** 271
 
@@ -187,7 +187,7 @@ code_00BBA9 {
 ##### What it does
 
 ```asm
-code_00BC3A {
+CopGateFlag {
     TYX
     LDA [$2C]
     BMI loc_00BC46         ; bit 15 set → inverted polarity
@@ -257,7 +257,7 @@ Multiple gates can be chained:
 - **Confidence:** high
 - **Preferred name:** `gate_map`
 - **Aliases:** `spawn_gate_map`, `destroy_if_map`
-- **Handler:** `code_00BC55` @ chunk_008000.asm:8542–8569
+- **Handler:** `CopGateMap` @ chunk_008000.asm:8542–8569
 - **Parameters:** `Word` (map id with polarity bit)
 - **Usage count:** 6
 
@@ -271,7 +271,7 @@ Multiple gates can be chained:
 ##### What it does
 
 ```asm
-code_00BC55 {
+CopGateMap {
     TYX
     LDA [$2C]
     INC $2C

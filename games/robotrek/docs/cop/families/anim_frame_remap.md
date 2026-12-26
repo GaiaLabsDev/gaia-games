@@ -12,7 +12,7 @@ A single system-only opcode that sets an animation ID, advances one frame, and o
 
 ## `[F6]` — `init_anim_with_remap`
 
-### Handler: `code_00D9D0`
+### Handler: `CopInitAnimWithRemap`
 
 ```
 TYX

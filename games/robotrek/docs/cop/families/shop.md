@@ -26,7 +26,7 @@ Menu strings in `chunk_018000.asm` reference these addresses:
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `5F` | `load_shop_inventory` | 7 | high | Byte×5, Byte, Byte | `code_00B57F` |
+| `5F` | `load_shop_inventory` | 7 | high | Byte×5, Byte, Byte | `CopLoadShopInventory` |
 
 **Family call-site total:** 7
 
@@ -37,14 +37,14 @@ Menu strings in `chunk_018000.asm` reference these addresses:
 - **Confidence:** high (handler + menu strings + flag set confirmed)
 - **Preferred name:** `load_shop_inventory`
 - **Aliases:** `set_shop_items`, `configure_shop`
-- **Handler:** `code_00B57F` @ `extracted/system/chunk_008000.asm:7504-7540`
+- **Handler:** `CopLoadShopInventory` @ `extracted/system/chunk_008000.asm:7504-7540`
 - **Parameters:** `Byte`×5 (item IDs), `Byte` (mode), `Byte` (reserved)
 - **Usage count:** 7
 
 ##### What it does
 
 ```asm
-code_00B57F {
+CopLoadShopInventory {
     TYX
     LDA [$2C]+  AND #$FF → $0B86    ; slot 1 id
     LDA [$2C]+  AND #$FF → $0B88    ; slot 2 id

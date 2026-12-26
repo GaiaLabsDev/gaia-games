@@ -26,15 +26,15 @@ Branch when the player (or another actor) matches a geometric / facing test. Han
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `0E` | `branch_if_in_rect` | 47 | high | Byte, Word, Word, &Code | `code_00A301` |
-| `0F` | `branch_if_near` | 61 | high | Byte×5, &Code | `code_00A357` |
-| `10` | `branch_if_at_xy_facing` | 145 | high | Byte, Byte, Byte, &Code | `code_00A3D3` |
-| `11` | `branch_if_rel_xy_facing` | 32 | high | Byte, Byte, Byte, &Code | `code_00A401` |
-| `12` | `branch_if_x_facing` | 5 | high | Byte, Byte, &Code | `code_00A422` |
-| `13` | `branch_if_y_facing` | 18 | high | Byte, Byte, &Code | `code_00A458` |
-| `14` | `branch_if_rel_x_facing` | 0 | high | Byte, Byte, &Code | `code_00A446` |
-| `15` | `branch_if_rel_y_facing` | 0 | high | Byte, Byte, &Code | `code_00A47C` |
-| `16` | `branch_if_actor_at_xy` | 0 | high | Byte×4, &Code | `code_00A48E` |
+| `0E` | `branch_if_in_rect` | 47 | high | Byte, Word, Word, &Code | `CopBranchIfInRect` |
+| `0F` | `branch_if_near` | 61 | high | Byte×5, &Code | `CopBranchIfNear` |
+| `10` | `branch_if_at_xy_facing` | 145 | high | Byte, Byte, Byte, &Code | `CopBranchIfAtXyFacing` |
+| `11` | `branch_if_rel_xy_facing` | 32 | high | Byte, Byte, Byte, &Code | `CopBranchIfRelXyFacing` |
+| `12` | `branch_if_x_facing` | 5 | high | Byte, Byte, &Code | `CopBranchIfXFacing` |
+| `13` | `branch_if_y_facing` | 18 | high | Byte, Byte, &Code | `CopBranchIfYFacing` |
+| `14` | `branch_if_rel_x_facing` | 0 | high | Byte, Byte, &Code | `CopBranchIfRelXFacing` |
+| `15` | `branch_if_rel_y_facing` | 0 | high | Byte, Byte, &Code | `CopBranchIfRelYFacing` |
+| `16` | `branch_if_actor_at_xy` | 0 | high | Byte×4, &Code | `CopBranchIfActorAtXy` |
 
 **Family call-site total:** 308
 
@@ -82,7 +82,7 @@ Bit7 of that byte **inverts** success: clear → branch to `&Code` when the geom
 - **Confidence:** high (handler + `code_00FA5E` + call-site audit)
 - **Preferred name:** `branch_if_in_rect`
 - **Aliases:** `branch_if_player_in_box`, `branch_if_on_tiles`, `branch_if_in_xy_range`
-- **Handler:** `code_00A301` @ `extracted/system/chunk_008000.asm:4682-4741`
+- **Handler:** `CopBranchIfInRect` @ `extracted/system/chunk_008000.asm:4682-4741`
 - **Parameters:** `Byte` (facing/polarity), `Word` (min corner), `Word` (max corner), `&Code`
 - **Usage count:** 47
 
@@ -105,7 +105,7 @@ minX ≤ $0BA6 ≤ maxX  AND  minY ≤ $0BA8 ≤ maxY
 
 ```asm
 ; Handler (complete)
-code_00A301 {
+CopBranchIfInRect {
     TYX
     LDA [$2C]
     INC $2C
@@ -187,7 +187,7 @@ Almost always `#7F` (any facing). Rare `#00` / `#FF` for facing-gated or inverte
 - **Confidence:** high
 - **Preferred name:** `branch_if_near`
 - **Aliases:** `branch_if_player_near`, `branch_if_near_actor`, `branch_if_rel_rect`
-- **Handler:** `code_00A357` @ `extracted/system/chunk_008000.asm:4743-4826`
+- **Handler:** `CopBranchIfNear` @ `extracted/system/chunk_008000.asm:4743-4826`
 - **Parameters:** `Byte` (facing/polarity), `Byte`×4 (corner deltas), `&Code`
 - **Usage count:** 61
 
@@ -213,7 +213,7 @@ So the four bytes are **cell deltas from this actor**. Call sites heavily use `$
 
 ```asm
 ; Handler (complete)
-code_00A357 {
+CopBranchIfNear {
     TYX
     LDA [$2C]
     INC $2C
@@ -319,7 +319,7 @@ COP [0F] ( #FF, #00, #00, #00, #00, &away )
 - **Confidence:** high
 - **Preferred name:** `branch_if_at_xy_facing`
 - **Aliases:** `branch_if_at_cell`, `branch_if_player_at`, `branch_if_at_xy_entity` (legacy; third byte is **facing**, not entity id)
-- **Handler:** `code_00A3D3` @ `extracted/system/chunk_008000.asm:4828-4859`
+- **Handler:** `CopBranchIfAtXyFacing` @ `extracted/system/chunk_008000.asm:4828-4859`
 - **Parameters:** `Byte` (cell X), `Byte` (cell Y), `Byte` (facing / `#FF`=any), `&Code`
 - **Usage count:** 145 (most-used of the proximity trio)
 
@@ -335,7 +335,7 @@ Unlike `[0E]`/`[0F]`, the facing byte here has **no invert bit** — `#FF` is on
 
 ```asm
 ; Handler (complete)
-code_00A3D3 {
+CopBranchIfAtXyFacing {
     TYX
     JSR $&code_00E510       ; X
     CMP $0BA6
@@ -404,7 +404,7 @@ Facing operand counts: `#FF` (71), `#01` (32), `#00` (27), `#02` (9), `#03` (6).
 - **Confidence:** high
 - **Preferred name:** `branch_if_rel_xy_facing`
 - **Aliases:** `branch_if_at_rel_xy`, `branch_if_on_me`, `branch_if_at_xy` (legacy; ambiguous with absolute `[10]`)
-- **Handler:** `code_00A401` @ `extracted/system/chunk_008000.asm:4861-4878` (facing / miss paths shared with `[10]` at `loc_00A3E4` / `loc_00A3FA`)
+- **Handler:** `CopBranchIfRelXyFacing` @ `extracted/system/chunk_008000.asm:4861-4878` (facing / miss paths shared with `[10]` at `loc_00A3E4` / `loc_00A3FA`)
 - **Parameters:** `Byte` (dx), `Byte` (dy), `Byte` (facing / `#FF`=any), `&Code`
 - **Usage count:** 32
 
@@ -426,7 +426,7 @@ player_y == actor_cell_y + dy
 
 ```asm
 ; Handler (complete) — falls into [10]'s facing / fail epilogue
-code_00A401 {
+CopBranchIfRelXyFacing {
     TYX
     JSR $&code_00E510       ; dx
     SEC
@@ -490,7 +490,7 @@ COP [11] ( #00, #00, #FF, &on_me )
 - **Confidence:** high
 - **Preferred name:** `branch_if_x_facing`
 - **Aliases:** `branch_if_x`, `branch_if_player_x`
-- **Handler:** `code_00A422` @ `extracted/system/chunk_008000.asm:4880-4905`
+- **Handler:** `CopBranchIfXFacing` @ `extracted/system/chunk_008000.asm:4880-4905`
 - **Parameters:** `Byte` (cell X), `Byte` (facing / `#FF`=any), `&Code`
 - **Usage count:** 5
 
@@ -504,7 +504,7 @@ Y is ignored — a vertical line / column trigger on the map.
 
 ```asm
 ; Handler (complete)
-code_00A422 {
+CopBranchIfXFacing {
     TYX
     JSR $&code_00E510       ; absolute cell X
     CMP $0BA6
@@ -548,7 +548,7 @@ All 5 call sites: `#2A,#FF`, `#11,#FF`, `#21,#FF`, `#1D,#FF`, `#0D,#03` (only on
 | Item | Value |
 |------|-------|
 | Suggested alias | `branch_if_x_facing #x, #face, &label` |
-| Relative twin | `[14]` (`code_00A446`) — unused |
+| Relative twin | `[14]` (`CopBranchIfRelXFacing`) — unused |
 
 - **JSR:** `code_00E510`
 - **Source examples:**
@@ -561,7 +561,7 @@ All 5 call sites: `#2A,#FF`, `#11,#FF`, `#21,#FF`, `#1D,#FF`, `#0D,#03` (only on
 - **Confidence:** high
 - **Preferred name:** `branch_if_y_facing`
 - **Aliases:** `branch_if_y`, `branch_if_player_y`
-- **Handler:** `code_00A458` @ `extracted/system/chunk_008000.asm:4919-4944`
+- **Handler:** `CopBranchIfYFacing` @ `extracted/system/chunk_008000.asm:4919-4944`
 - **Parameters:** `Byte` (cell Y), `Byte` (facing / `#FF`=any), `&Code`
 - **Usage count:** 18
 
@@ -575,7 +575,7 @@ X ignored — a horizontal row / latitude trigger. Handler is the Y mirror of `[
 
 ```asm
 ; Handler (complete)
-code_00A458 {
+CopBranchIfYFacing {
     TYX
     JSR $&code_00E510       ; absolute cell Y
     CMP $0BA8
@@ -622,7 +622,7 @@ Facing mix: many `#01` (map_162 / forest), also `#FF`, rare `#00`.
 | Item | Value |
 |------|-------|
 | Suggested alias | `branch_if_y_facing #y, #face, &label` |
-| Relative twin | `[15]` (`code_00A47C`) — unused |
+| Relative twin | `[15]` (`CopBranchIfRelYFacing`) — unused |
 
 - **JSR:** `code_00E510`
 - **Source examples:**
@@ -636,13 +636,13 @@ Facing mix: many `#01` (map_162 / forest), also `#FF`, rare `#00`.
 
 - **Confidence:** high (handler clear; **0** call sites)
 - **Preferred name:** `branch_if_rel_x_facing`
-- **Handler:** `code_00A446` @ `extracted/system/chunk_008000.asm:4907-4917`
+- **Handler:** `CopBranchIfRelXFacing` @ `extracted/system/chunk_008000.asm:4907-4917`
 - **Parameters:** (would be) `Byte` dx, `Byte` facing, `&Code` — same epilogue as `[12]`
 - **Notes:** Relative X twin of `[12]`: `($00 + dx − 8) == $0BA6`, then facing. Never emitted in extracted scripts.
 - **Usage count:** 0
 
 ```asm
-code_00A446 {
+CopBranchIfRelXFacing {
     TYX
     JSR $&code_00E510
     SEC
@@ -659,13 +659,13 @@ code_00A446 {
 
 - **Confidence:** high (handler clear; **0** call sites)
 - **Preferred name:** `branch_if_rel_y_facing`
-- **Handler:** `code_00A47C` @ `extracted/system/chunk_008000.asm:4946-4956`
+- **Handler:** `CopBranchIfRelYFacing` @ `extracted/system/chunk_008000.asm:4946-4956`
 - **Parameters:** (would be) `Byte` dy, `Byte` facing, `&Code` — same epilogue as `[13]`
 - **Notes:** Relative Y twin of `[13]`: `($02 + dy − 16) == $0BA8`, then facing. Never emitted in extracted scripts.
 - **Usage count:** 0
 
 ```asm
-code_00A47C {
+CopBranchIfRelYFacing {
     TYX
     JSR $&code_00E510
     SEC
@@ -683,7 +683,7 @@ code_00A47C {
 - **Confidence:** high (handler + `code_00E524` / `code_0480FA`; **0** call sites)
 - **Preferred name:** `branch_if_actor_at_xy`
 - **Aliases:** `branch_if_slot_at_xy_facing`, `branch_if_actor_at_xy_facing`
-- **Handler:** `code_00A48E` @ `extracted/system/chunk_008000.asm:4958-4997`
+- **Handler:** `CopBranchIfActorAtXy` @ `extracted/system/chunk_008000.asm:4958-4997`
 - **Parameters (inferred):** `Byte` slot, `Byte` x, `Byte` y, `Byte` facing (`#FF`=any), `&Code`
 - **Usage count:** 0 in extracted ASM
 
@@ -714,7 +714,7 @@ On miss: skip leftover operands, `PLX`, fall through (`code_009F00`).
 
 ```asm
 ; Handler (complete)
-code_00A48E {
+CopBranchIfActorAtXy {
     TYX
     PHX                     ; save calling actor slot index
     LDA [$2C]

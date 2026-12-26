@@ -48,11 +48,11 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `51` | `step_begin` | 662 | high | (none) | `code_00B19D` |
-| `52` | `step_end` | 662 | high | (none) | `code_00B20E` |
-| `53` | `walk_to_x` | 202 | high | Byte×3 | `code_00B27B` |
-| `54` | `walk_to_y` | 281 | high | Byte×3 | `code_00B2EC` |
-| `55` | `walk_seeks` | 44 | high | Byte×4 | `code_00B341` |
+| `51` | `step_begin` | 662 | high | (none) | `CopStepBegin` |
+| `52` | `step_end` | 662 | high | (none) | `CopStepEnd` |
+| `53` | `walk_to_x` | 202 | high | Byte×3 | `CopWalkToX` |
+| `54` | `walk_to_y` | 281 | high | Byte×3 | `CopWalkToY` |
+| `55` | `walk_seeks` | 44 | high | Byte×4 | `CopWalkSeeks` |
 
 **Family call-site total:** 1851
 
@@ -63,7 +63,7 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 - **Confidence:** high (handler + pairing audit with `[52]` / wander)
 - **Preferred name:** `step_begin`
 - **Aliases:** `step_toward_target`, `apply_step`, `start_step`
-- **Handler:** `code_00B19D` @ `extracted/system/chunk_008000.asm:6911-6976`
+- **Handler:** `CopStepBegin` @ `extracted/system/chunk_008000.asm:6911-6976`
 - **Parameters:** none
 - **Usage count:** 662
 
@@ -80,7 +80,7 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 5. Restore footprint words; set `$28 = $2C`; `RTI` into the next script byte (usually `COP [97]` / `[98]`).
 
 ```asm
-code_00B19D {
+CopStepBegin {
     TYX
     LDA $1C
     ORA $1E
@@ -129,7 +129,7 @@ Always the first half of the step bracket after a walk/wander setup:
 - **Confidence:** high
 - **Preferred name:** `step_end`
 - **Aliases:** `step_toward_target_alt`, `finish_step`, `end_step`
-- **Handler:** `code_00B20E` @ `extracted/system/chunk_008000.asm:6978-7041`
+- **Handler:** `CopStepEnd` @ `extracted/system/chunk_008000.asm:6978-7041`
 - **Parameters:** none
 - **Usage count:** 662
 
@@ -142,7 +142,7 @@ Always the first half of the step bracket after a walk/wander setup:
 5. Restore footprint; `RTI` to next opcode (often `BRA` back to walk/wander).
 
 ```asm
-code_00B20E {
+CopStepEnd {
     TYX
     LDA $0C
     BPL done                   ; not armed → no-op
@@ -175,7 +175,7 @@ Second half of every step bracket. Harmless if `[51]` was a no-op (bit15 never s
 - **Confidence:** high
 - **Preferred name:** `walk_to_x`
 - **Aliases:** `walk_horizontal`, `move_to_cell_x`
-- **Handler:** `code_00B27B` @ `extracted/system/chunk_008000.asm:7043-7104`
+- **Handler:** `CopWalkToX` @ `extracted/system/chunk_008000.asm:7043-7104`
 - **Parameters:** `Byte` anim, `Byte` step_index, `Byte` target_cell_x
 - **Usage count:** 202
 
@@ -219,7 +219,7 @@ BRA loop          ; [53] skips these 8 bytes once X matches
 - **Confidence:** high
 - **Preferred name:** `walk_to_y`
 - **Aliases:** `walk_vertical`, `move_to_cell_y`
-- **Handler:** `code_00B2EC` @ `extracted/system/chunk_008000.asm:7106-7149`
+- **Handler:** `CopWalkToY` @ `extracted/system/chunk_008000.asm:7106-7149`
 - **Parameters:** `Byte` anim, `Byte` step_index, `Byte` target_cell_y
 - **Usage count:** 281
 
@@ -255,7 +255,7 @@ BRA loop
 - **Confidence:** high (handler state machine + call-site patterns)
 - **Preferred name:** `walk_seeks`
 - **Aliases:** `walk_diagonal`, `walk_path`, `seek_dirs`
-- **Handler:** `code_00B341` @ `extracted/system/chunk_008000.asm:7151-7274` (+ helpers `code_00B428` / `B438`)
+- **Handler:** `CopWalkSeeks` @ `extracted/system/chunk_008000.asm:7151-7274` (+ helpers `code_00B428` / `B438`)
 - **Parameters:** `Byte` dir_a, `Byte` dir_b, `Byte` anim_base, `Byte` step_index
 - **Usage count:** 44
 

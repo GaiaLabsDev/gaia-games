@@ -80,7 +80,7 @@ The optional fields are read and stored between the base setup and the epilogue:
 
 - **Confidence:** high
 - **Preferred name:** `set_anim`
-- **Handler:** `code_00BE3E` @ chunk_008000.asm:8818–8829
+- **Handler:** `CopSetAnim` @ chunk_008000.asm:8818–8829
 - **Parameters:** `Byte` (anim_id)
 - **Usage count:** 1247
 
@@ -98,7 +98,7 @@ The most common animation op — sets the sprite animation and yields. Used for 
 - **Confidence:** high
 - **Preferred name:** `set_anim_vx`
 - **Aliases:** `set_anim_xy`
-- **Handler:** `code_00BE53` @ chunk_008000.asm:8831–8848
+- **Handler:** `CopSetAnimVx` @ chunk_008000.asm:8831–8848
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index)
 - **Usage count:** 78
 
@@ -111,7 +111,7 @@ Sets animation with horizontal velocity. Used for horizontal scrolling/panning e
 - **Confidence:** high
 - **Preferred name:** `set_anim_vy`
 - **Aliases:** `set_anim_id_count`
-- **Handler:** `code_00BE74` @ chunk_008000.asm:8849–8866
+- **Handler:** `CopSetAnimVy` @ chunk_008000.asm:8849–8866
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_y index)
 - **Usage count:** 57
 
@@ -124,7 +124,7 @@ Sets animation with vertical velocity. Used for vertical scrolling/falling effec
 - **Confidence:** high
 - **Preferred name:** `set_anim_vxy`
 - **Aliases:** `set_anim_id_count_dir`
-- **Handler:** `code_00BE95` @ chunk_008000.asm:8867–8889
+- **Handler:** `CopSetAnimVxy` @ chunk_008000.asm:8867–8889
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 8
 
@@ -137,7 +137,7 @@ Sets animation with both axis velocities. Used for diagonal movement in credits/
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd`
 - **Aliases:** `set_anim_id_count2`
-- **Handler:** `code_00BEC2` @ chunk_008000.asm:8890–8906
+- **Handler:** `CopSetAnimSpd` @ chunk_008000.asm:8890–8906
 - **Parameters:** `Byte` (anim_id), `Byte` (speed)
 - **Usage count:** 354
 
@@ -154,7 +154,7 @@ Sets animation with a frame duration/speed counter. The second most common varia
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vx`
-- **Handler:** `code_00BEE0` @ chunk_008000.asm:8907–8928
+- **Handler:** `CopSetAnimSpdVx` @ chunk_008000.asm:8907–8928
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_x index)
 - **Usage count:** 149
 
@@ -171,7 +171,7 @@ Animation with speed and horizontal velocity. Common for walk/run cycles in cuts
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vy`
-- **Handler:** `code_00BF0A` @ chunk_008000.asm:8929–8950
+- **Handler:** `CopSetAnimSpdVy` @ chunk_008000.asm:8929–8950
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_y index)
 - **Usage count:** 220
 
@@ -188,7 +188,7 @@ Animation with speed and vertical velocity. Common for vertical walk/climb cycle
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vxy`
-- **Handler:** `code_00BF34` @ chunk_008000.asm:8951–8977
+- **Handler:** `CopSetAnimSpdVxy` @ chunk_008000.asm:8951–8977
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 2
 
@@ -206,7 +206,7 @@ The following two opcodes share the same base action (set `$7F000C,X`, clear `$1
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_step`
-- **Handler:** `code_00BF6A` @ chunk_008000.asm:8978–8991
+- **Handler:** `CopSetAnimStep` @ chunk_008000.asm:8978–8991
 - **Parameters:** `Byte` (anim_id)
 - **Usage count:** 2
 
@@ -217,7 +217,7 @@ Both call sites are in `chunk_0B8000.asm` — a tile-cursor positioning routine 
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF6A {
+CopSetAnimStep {
     TYX
     LDA [$2C]
     INC $2C
@@ -255,7 +255,7 @@ code_00BF6A {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_facing`
-- **Handler:** `code_00BF8E` @ chunk_008000.asm:9000–9019
+- **Handler:** `CopSetAnimFacing` @ chunk_008000.asm:9000–9019
 - **Parameters:** `Byte` (base_anim_id)
 - **Usage count:** 60
 
@@ -275,7 +275,7 @@ Typical anim id pairs observed:
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF8E {
+CopSetAnimFacing {
     TYX
     LDA [$2C]
     INC $2C
@@ -324,7 +324,7 @@ code_00BF8E {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_facing`
-- **Handler:** `code_00BF85` @ chunk_008000.asm:8992–8999 (falls through to `code_00BF8E`)
+- **Handler:** `CopSetAnimSpdFacing` @ chunk_008000.asm:8992–8999 (falls through to `CopSetAnimFacing`)
 - **Parameters:** `Byte` (speed), `Byte` (base_anim_id)
 - **Usage count:** 2
 
@@ -333,13 +333,13 @@ Reads a speed byte into `$12`, then falls through to `[89]`'s facing-conditional
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF85 {
+CopSetAnimSpdFacing {
     LDA [$2C]
     INC $2C
     AND #$00FF
     STA $12                ; read speed
 }
-; falls through to code_00BF8E ([89] handler)
+; falls through to CopSetAnimFacing ([89] handler)
 ```
 
 </details>
@@ -350,7 +350,7 @@ code_00BF85 {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_sprmap`
-- **Handler:** `code_00BFAD` @ chunk_008000.asm:9020–9038
+- **Handler:** `CopSetAnimSprmap` @ chunk_008000.asm:9020–9038
 - **Parameters:** `Byte` (spritemap_index), `Byte` (anim_id)
 - **Usage count:** 33
 
@@ -361,7 +361,7 @@ All call sites are in battle/system code (`chunk_038000.asm` and system actors).
 <details><summary>Handler</summary>
 
 ```asm
-code_00BFAD {
+CopSetAnimSprmap {
     TYX
     LDA [$2C]
     INC $2C
@@ -395,7 +395,7 @@ code_00BFAD {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_accel`
-- **Handler:** `code_00BFD2` @ chunk_008000.asm:9040–9059
+- **Handler:** `CopSetAnimAccel` @ chunk_008000.asm:9040–9059
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 8
 
@@ -406,7 +406,7 @@ Used for smooth movement effects (attack lunges, transitions) that need decelera
 <details><summary>Handler</summary>
 
 ```asm
-code_00BFD2 {
+CopSetAnimAccel {
     TYX
     LDA [$2C]
     INC $2C

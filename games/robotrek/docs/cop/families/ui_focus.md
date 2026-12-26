@@ -21,7 +21,7 @@ Claim UI / script focus by writing `#$01xx` into actor `$04` and global `$0B70`.
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `32` | `set_focus_id` | 146 | high | Byte | `code_00ACBA` |
+| `32` | `set_focus_id` | 146 | high | Byte | `CopSetFocusId` |
 
 **Family call-site total:** 146
 
@@ -32,14 +32,14 @@ Claim UI / script focus by writing `#$01xx` into actor `$04` and global `$0B70`.
 - **Confidence:** high
 - **Preferred name:** `set_focus_id`
 - **Aliases:** `claim_focus`, `set_ui_id`, `byte_op` (old stub)
-- **Handler:** `code_00ACBA` @ `extracted/system/chunk_008000.asm:6214-6225`
+- **Handler:** `CopSetFocusId` @ `extracted/system/chunk_008000.asm:6214-6225`
 - **Parameters:** `Byte` id (stored as `#$01xx`)
 - **Usage count:** 146 (~89 distinct id bytes)
 
 ##### What it does
 
 ```asm
-code_00ACBA {
+CopSetFocusId {
     TYX
     LDA [$2C]
     INC $2C

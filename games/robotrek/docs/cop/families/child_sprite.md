@@ -78,7 +78,7 @@ All four handlers share the same core allocation sequence:
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_guarded`
-- **Handler:** `code_00BFFB` @ chunk_008000.asm:9061–9112
+- **Handler:** `CopSpawnChildGuarded` @ chunk_008000.asm:9061–9112
 - **Parameters:** `Byte` (tile_frame), `Byte` (palette_flag)
 - **Usage count:** 5
 
@@ -103,7 +103,7 @@ Call sites: `chunk_038000.asm` (battle), `actor_04BADE` (system), `chunk_048000.
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_guarded_w`
-- **Handler:** `code_00C062` @ chunk_008000.asm:9114–9141
+- **Handler:** `CopSpawnChildGuardedW` @ chunk_008000.asm:9114–9141
 - **Parameters:** `Byte` (tile_frame), `Byte` (extra_tile), `Byte` (palette_flag)
 - **Usage count:** 10
 
@@ -117,7 +117,7 @@ Call sites: `chunk_0B8000.asm` (1 site), `chunk_038000.asm` (9 sites — battle 
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child`
-- **Handler:** `code_00C09C` @ chunk_008000.asm:9143–9191
+- **Handler:** `CopSpawnChild` @ chunk_008000.asm:9143–9191
 - **Parameters:** `Byte` (tile_frame), `Byte` (palette_flag)
 - **Usage count:** 40
 
@@ -138,7 +138,7 @@ Most call sites use `palette_flag = #00` (no palette offset). Always followed by
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_w`
-- **Handler:** `code_00C0FD` @ chunk_008000.asm:9192–9217
+- **Handler:** `CopSpawnChildW` @ chunk_008000.asm:9192–9217
 - **Parameters:** `Byte` (tile_frame), `Byte` (extra_tile), `Byte` (palette_flag)
 - **Usage count:** 5
 

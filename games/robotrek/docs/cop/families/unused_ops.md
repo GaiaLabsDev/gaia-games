@@ -13,9 +13,9 @@ COP `[7F]` is the **only slot in the entire 251-entry COP jump table** (`code_li
 ```
   code_list_009F10 [
     ...
-    &code_00B4DA   ;7E      ← valid handler (resume_deferred_interact)
+    &CopResumeDeferredInteract   ;7E      ← valid handler (resume_deferred_interact)
     #$FFFF         ;7F      ← INVALID — sole sentinel in 251 slots
-    &code_00BE3E   ;80      ← valid handler (set_anim_id)
+    &CopSetAnim   ;80      ← valid handler (set_anim_id)
     ...
   ]
 ```

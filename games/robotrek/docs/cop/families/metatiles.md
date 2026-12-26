@@ -28,13 +28,13 @@ Branch on or rewrite per-cell metatile ids in `$7EA000`, with graphics from `$7E
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `4A` | `branch_if_tile` | 11 | high | Byte, &Code | `code_00AFD4` |
-| `4B` | `branch_if_tile_at` | 19 | high | Byte, Byte, Byte, &Code | `code_00B008` |
-| `4C` | `set_tile` | 24 | high | Byte, Byte, Byte | `code_00B044` |
-| `4D` | `set_tile_at` | 84 | high | Byte, Word (packs dy+tile) | `code_00B05F` |
-| `4E` | `draw_tile_at` | 6 | high | Byte, Byte, Byte | `code_00B0A7` |
-| `4F` | `refresh_tile_at` | 0 | high | Byte, Byte | `code_00B0B1` |
-| `50` | `redraw_tile_rows` | 128 | high | Byte×6 | `code_00B109` |
+| `4A` | `branch_if_tile` | 11 | high | Byte, &Code | `CopBranchIfTile` |
+| `4B` | `branch_if_tile_at` | 19 | high | Byte, Byte, Byte, &Code | `CopBranchIfTileAt` |
+| `4C` | `set_tile` | 24 | high | Byte, Byte, Byte | `CopSetTile` |
+| `4D` | `set_tile_at` | 84 | high | Byte, Word (packs dy+tile) | `CopSetTileAt` |
+| `4E` | `draw_tile_at` | 6 | high | Byte, Byte, Byte | `CopDrawTileAt` |
+| `4F` | `refresh_tile_at` | 0 | high | Byte, Byte | `CopRefreshTileAt` |
+| `50` | `redraw_tile_rows` | 128 | high | Byte×6 | `CopRedrawTileRows` |
 
 **Family call-site total:** 272
 
@@ -45,14 +45,14 @@ Branch on or rewrite per-cell metatile ids in `$7EA000`, with graphics from `$7E
 - **Confidence:** high (handler + `$7EA000` fill path + call-site audit)
 - **Preferred name:** `branch_if_tile`
 - **Aliases:** `branch_if_tile_id`, `if_metatile`, `branch_if_facing` (old misnomer — **not** facing)
-- **Handler:** `code_00AFD4` @ `extracted/system/chunk_008000.asm:6643-6673`
+- **Handler:** `CopBranchIfTile` @ `extracted/system/chunk_008000.asm:6643-6673`
 - **Parameters:** `Byte` tile_id, `&Code` branch target
 - **Usage count:** 11
 
 ##### What it does
 
 ```asm
-code_00AFD4 {
+CopBranchIfTile {
     TYX
     PHX
     LDA $00
@@ -135,14 +135,14 @@ Top tile ids (11 sites): `#F9` (4), `#FD` (2), `#FB`/`#FC`/`#03`/`#E9`/`#EA` (1 
 - **Confidence:** high
 - **Preferred name:** `branch_if_tile_at`
 - **Aliases:** `branch_if_tile_offset`, `if_metatile_at`, `cop_4b` (old stub)
-- **Handler:** `code_00B008` @ `extracted/system/chunk_008000.asm:6675-6708`
+- **Handler:** `CopBranchIfTileAt` @ `extracted/system/chunk_008000.asm:6675-6708`
 - **Parameters:** `Byte` dx, `Byte` dy, `Byte` tile_id, `&Code`
 - **Usage count:** 19
 
 ##### What it does
 
 ```asm
-code_00B008 {
+CopBranchIfTileAt {
     TYX
     PHX
     JSR $&code_00E510         ; dx → signed cells×16 (fall into E517)
@@ -222,14 +222,14 @@ Related: `[4C]`/`[4D]` are the **write** side of `$7EA000` (via `code_0AF5A4`). 
 - **Confidence:** high (handler + `code_0AF5A4` + call-site audit)
 - **Preferred name:** `set_tile`
 - **Aliases:** `paint_tile_abs`, `set_metatile_xy`, `cop_4c` (old stub)
-- **Handler:** `code_00B044` @ `extracted/system/chunk_008000.asm:6711-6722` → shared `loc_00B086` / `code_0AF5A4`
+- **Handler:** `CopSetTile` @ `extracted/system/chunk_008000.asm:6711-6722` → shared `loc_00B086` / `code_0AF5A4`
 - **Parameters:** `Byte` cell_x, `Byte` cell_y, `Byte` tile_id
 - **Usage count:** 24
 
 ##### What it does
 
 ```asm
-code_00B044 {
+CopSetTile {
     TYX
     PHD
     STZ $0000                 ; flag: write both $7EA000 and $7FA000
@@ -291,7 +291,7 @@ COP [4C] ( #07, #12, #F5 )
 - **Confidence:** high
 - **Preferred name:** `set_tile_at`
 - **Aliases:** `paint_tile_rel`, `set_metatile_at`, `write_dp_word` (old misnomer)
-- **Handler:** `code_00B05F` @ `extracted/system/chunk_008000.asm:6725-6769` → same `loc_00B086` / `code_0AF5A4`
+- **Handler:** `CopSetTileAt` @ `extracted/system/chunk_008000.asm:6725-6769` → same `loc_00B086` / `code_0AF5A4`
 - **Parameters (assembler):** `Byte` dx, `Word` packed — see encoding below
 - **Parameters (runtime):** `Byte` dx, `Byte` dy, `Byte` tile_id
 - **Usage count:** 84
@@ -320,7 +320,7 @@ dx is almost always `#00` (79/84); rare `#01`/`#02`/`#FA`.
 ##### What it does
 
 ```asm
-code_00B05F {
+CopSetTileAt {
     TYX
     PHD
     STZ $0000                 ; full write (same as [4C])
@@ -406,14 +406,14 @@ Top packed words: `#$F100`, `#$F000`, `#$FD00`, `#$FDFF`, `#$F900`, `#$EAFF`, `#
 - **Confidence:** high (handler + `code_0AF5A4` flag path + sole call-site)
 - **Preferred name:** `draw_tile_at`
 - **Aliases:** `blit_tile_at`, `paint_tile_gfx_at`, `cop_4e` (old stub)
-- **Handler:** `code_00B0A7` @ `extracted/system/chunk_008000.asm:6772-6777` → `loc_00B064` / `code_0AF5A4`
+- **Handler:** `CopDrawTileAt` @ `extracted/system/chunk_008000.asm:6772-6777` → `loc_00B064` / `code_0AF5A4`
 - **Parameters:** `Byte` dx, `Byte` dy, `Byte` tile_id — **three plain bytes** (not `[4D]`’s packed Word)
 - **Usage count:** 6 (all in one actor)
 
 ##### What it does
 
 ```asm
-code_00B0A7 {
+CopDrawTileAt {
     TYX
     PHD
     LDA #$0001
@@ -465,14 +465,14 @@ Likely intentional: change appearance/collision of the shelf wall without retarg
 - **Confidence:** high (handler unambiguous; **0** script sites)
 - **Preferred name:** `refresh_tile_at`
 - **Aliases:** `redraw_tile_at`, `yield_halt` (old misnomer)
-- **Handler:** `code_00B0B1` @ `extracted/system/chunk_008000.asm:6780-6828`
+- **Handler:** `CopRefreshTileAt` @ `extracted/system/chunk_008000.asm:6780-6828`
 - **Parameters:** `Byte` dx, `Byte` dy — **no** tile-id operand (reads `$7EA000`)
 - **Usage count:** 0
 
 ##### What it does
 
 ```asm
-code_00B0B1 {
+CopRefreshTileAt {
     TYX
     PHX
     PHD
@@ -529,7 +529,7 @@ Re-applies metatile graphics and collision for whatever id is already stored —
 - **Confidence:** high (handler + `$095E` / `0AF5A4` / call-site audit)
 - **Preferred name:** `redraw_tile_rows`
 - **Aliases:** `scan_redraw_tiles`, `blit_tile_strip`, `anim_frame_table` (old misnomer)
-- **Handler:** `code_00B109` @ `extracted/system/chunk_008000.asm:6830-6909`
+- **Handler:** `CopRedrawTileRows` @ `extracted/system/chunk_008000.asm:6830-6909`
 - **Parameters:** `Byte` row_limit, `Byte` width_m1, `Byte` x0, `Byte` y0, `Byte` x1, `Byte` y1 — last four are signed cells via `code_00E510`
 - **Usage count:** 128
 
@@ -548,7 +548,7 @@ Multi-frame scan that re-blits existing `$7EA000` ids through `code_0AF5A4` / `c
 5. `$30 += #$10` (advance one metatile row); rewind `$28` by **8** (2-byte `COP` + 6 operands) and yield so the next tick continues the scan.
 
 ```asm
-code_00B109 {
+CopRedrawTileRows {
     TYX
     LDY $095E
     CPY #$0080

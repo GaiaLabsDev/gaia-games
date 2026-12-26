@@ -52,7 +52,7 @@ The operand byte encodes the value **pre-positioned** in the OAM bit layout. Scr
 
 Sets the SNES sprite priority (0–3) controlling render order relative to BG layers.
 
-### Handler: `code_00CA39`
+### Handler: `CopSetSpritePriority`
 
 Mask `#$CFFF` clears bits 12–13. Operand bits 4–5 (after XBA) map to priority:
 
@@ -89,7 +89,7 @@ Most actors set priority 3 at spawn (`#$30` at line ~8), ensuring they render ab
 
 Sets the SNES sprite palette index (0–7) for the actor's OAM entries.
 
-### Handler: `code_00CA52`
+### Handler: `CopSetSpritePalette`
 
 Mask `#$F1FF` clears bits 9–11. Operand bits 1–3 (after XBA) map to palette:
 
@@ -134,7 +134,7 @@ Used for palette swaps (color cycling effects, alternate NPC appearances) and re
 
 Sets the SNES OAM character name table high bit, selecting between two 256-tile pages of sprite graphics.
 
-### Handler: `code_00CA6B`
+### Handler: `CopSetSpriteNametable`
 
 Mask `#$FEFF` clears bit 8. Operand bit 0 (after XBA) selects the page:
 

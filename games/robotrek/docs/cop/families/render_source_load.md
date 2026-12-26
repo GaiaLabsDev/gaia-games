@@ -28,7 +28,7 @@ The Render Config family uses indirection (byte id → table lookup) and optiona
 
 Loads a 24-bit spritemap table pointer and optionally resets animation to frame 0.
 
-### Handler: `code_00CA84`
+### Handler: `CopLoadSpritemap`
 
 ```
 TYX
@@ -95,7 +95,7 @@ LDA $2C : STA $02,S : RTI        ; set return PC, continue
 
 Loads a 24-bit bitmap source pointer and enables bitmap overlay mode.
 
-### Handler: `code_00CABB`
+### Handler: `CopLoadBitmap`
 
 ```
 TYX
@@ -138,7 +138,7 @@ This flag enables the bitmap rendering path. The render wait ops `[A0]`/`[A1]` c
 
 Loads a character portrait bitmap + palette by numeric ID. Computes a ROM pointer into `rawbitmap_158000`, DMAs the palette to WRAM, and yields.
 
-### Handler: `code_00CADB`
+### Handler: `CopLoadPortrait`
 
 ```
 TYX : PHX                         ; save actor slot

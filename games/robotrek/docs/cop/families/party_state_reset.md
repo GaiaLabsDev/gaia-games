@@ -12,7 +12,7 @@ A single system-only opcode that bulk-clears 13 actor RAM fields, resetting a pa
 
 ## `[F7]` — `reset_party_state`
 
-### Handler: `code_00DACE`
+### Handler: `CopResetPartyState`
 
 ```
 TYX

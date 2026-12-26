@@ -32,7 +32,7 @@ Test how many **robot companions** are in the active party by checking the hardc
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `62` | `branch_if_companions` | 233 | high | Word, &Code | `code_00B633` |
+| `62` | `branch_if_companions` | 233 | high | Word, &Code | `CopBranchIfCompanions` |
 
 **Family call-site total:** 233
 
@@ -43,14 +43,14 @@ Test how many **robot companions** are in the active party by checking the hardc
 - **Confidence:** high
 - **Preferred name:** `branch_if_companions`
 - **Aliases:** `branch_if_party_size`, `check_robots`
-- **Handler:** `code_00B633` @ `extracted/system/chunk_008000.asm:7596-7624`
+- **Handler:** `CopBranchIfCompanions` @ `extracted/system/chunk_008000.asm:7596-7624`
 - **Parameters:** `Word` required_count, `&Code` on_match
 - **Usage count:** 233
 
 ##### What it does
 
 ```asm
-code_00B633 {
+CopBranchIfCompanions {
     TYX
     LDY #$0002              ; count = 2
     LDA #$004D              ; robot 2

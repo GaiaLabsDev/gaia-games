@@ -69,12 +69,12 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `68` | `camera_scroll` | 44 | high | Byte, Byte, Byte, Byte | `code_00B744` |
-| `69` | `camera_return` | 10 | high | Byte | `code_00B7C2` |
-| `6A` | `screen_shake` | 15 | high | Byte×10 | `code_00B807` |
-| `6B` | `camera_scroll_await` | 2 | high | Word, Byte×6 | `code_00B906` |
-| `6C` | `spawn_screen_effect` | 6 | high | Byte | `code_00B9D2` |
-| `6D` | `camera_y_shake` | 45 | high | (none; uses `$30`) | `code_00BA04` |
+| `68` | `camera_scroll` | 44 | high | Byte, Byte, Byte, Byte | `CopCameraScroll` |
+| `69` | `camera_return` | 10 | high | Byte | `CopCameraReturn` |
+| `6A` | `screen_shake` | 15 | high | Byte×10 | `CopScreenShake` |
+| `6B` | `camera_scroll_await` | 2 | high | Word, Byte×6 | `CopCameraScrollAwait` |
+| `6C` | `spawn_screen_effect` | 6 | high | Byte | `CopSpawnScreenEffect` |
+| `6D` | `camera_y_shake` | 45 | high | (none; uses `$30`) | `CopCameraYShake` |
 
 **Family call-site total:** 122
 
@@ -83,7 +83,7 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 #### COP [68] — `camera_scroll` (start/continue camera pan)
 
 - **Preferred name:** `camera_scroll`
-- **Handler:** `code_00B744`
+- **Handler:** `CopCameraScroll`
 - **Parameters:** `Byte` mode, `Byte` delta_x, `Byte` delta_y, `Byte` speed
 - **Usage count:** 44
 
@@ -115,7 +115,7 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 #### COP [69] — `camera_return` (scroll back to original position)
 
 - **Preferred name:** `camera_return`
-- **Handler:** `code_00B7C2`
+- **Handler:** `CopCameraReturn`
 - **Parameters:** `Byte` direction
 - **Usage count:** 10
 
@@ -139,7 +139,7 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 #### COP [6A] — `screen_shake` (scroll bounds interpolation)
 
 - **Preferred name:** `screen_shake`
-- **Handler:** `code_00B807`
+- **Handler:** `CopScreenShake`
 - **Parameters:** `Byte`×10
 - **Usage count:** 15
 
@@ -170,7 +170,7 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 
 - **Preferred name:** `camera_scroll_await`
 - **Aliases:** `scroll_bounds_wait`, `camera_phase2`
-- **Handler:** `code_00B906`
+- **Handler:** `CopCameraScrollAwait`
 - **Parameters:** `Word` flag, `Byte` speed, `Byte` step, `Byte` bound_top, `Byte` bound_bot, `Byte` bound_left, `Byte` bound_right
 - **Usage count:** 2
 
@@ -218,7 +218,7 @@ The pair `[6A]` + `[6B]` forms a two-phase cinematic: `[6A]` shakes and sets `#$
 
 - **Preferred name:** `spawn_screen_effect`
 - **Aliases:** `screen_flash`, `color_effect`
-- **Handler:** `code_00B9D2`
+- **Handler:** `CopSpawnScreenEffect`
 - **Parameters:** `Byte` duration (frames)
 - **Usage count:** 6
 
@@ -263,7 +263,7 @@ The child actor configures SNES color math (`COLDATA`) and windowing (`WOBJSEL`,
 
 - **Preferred name:** `camera_y_shake`
 - **Aliases:** `screen_jitter`, `quake_y`
-- **Handler:** `code_00BA04`
+- **Handler:** `CopCameraYShake`
 - **Parameters:** none (uses pre-loaded `$30` as frame counter)
 - **Usage count:** 45
 

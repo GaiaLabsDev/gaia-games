@@ -49,8 +49,8 @@ _Deep-audited ops: `[60]`, `[61]`_
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `60` | `award_exp` | 0 | high | Word | `code_00B5D2` |
-| `61` | `branch_if_level_ge` | 35 | high | Byte, &Code | `code_00B61C` |
+| `60` | `award_exp` | 0 | high | Word | `CopAwardExp` |
+| `61` | `branch_if_level_ge` | 35 | high | Byte, &Code | `CopBranchIfLevelGe` |
 
 **Family call-site total:** 35
 
@@ -61,14 +61,14 @@ _Deep-audited ops: `[60]`, `[61]`_
 - **Confidence:** high (fully traced despite 0 usage)
 - **Preferred name:** `award_exp`
 - **Aliases:** `give_megs`, `add_exp_levelup`
-- **Handler:** `code_00B5D2` @ `extracted/system/chunk_008000.asm:7542-7578`
+- **Handler:** `CopAwardExp` @ `extracted/system/chunk_008000.asm:7542-7578`
 - **Parameters:** `Word` (BCD amount, ×16 scaling)
 - **Usage count:** 0
 
 ##### What it does
 
 ```asm
-code_00B5D2 {
+CopAwardExp {
     TYX
     LDA [$2C]              ; read Word operand
     INC $2C  INC $2C
@@ -112,14 +112,14 @@ The operand is shifted left 4 bits (×16), so a Word value of `#$0001` would dis
 - **Confidence:** high (handler + all 35 call sites verified)
 - **Preferred name:** `branch_if_level_ge`
 - **Aliases:** `branch_if_level`, `check_level`
-- **Handler:** `code_00B61C` @ `extracted/system/chunk_008000.asm:7580-7594`
+- **Handler:** `CopBranchIfLevelGe` @ `extracted/system/chunk_008000.asm:7580-7594`
 - **Parameters:** `Byte` level_threshold, `&Code` on_met
 - **Usage count:** 35
 
 ##### What it does
 
 ```asm
-code_00B61C {
+CopBranchIfLevelGe {
     TYX
     LDA [$2C]              ; read threshold byte
     INC $2C

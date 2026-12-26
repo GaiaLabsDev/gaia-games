@@ -38,14 +38,14 @@ Manage the **robot companion's visual appearance** by switching spritemap banks 
 - **Confidence:** high
 - **Preferred name:** `companion_sprite_reset`
 - **Aliases:** `reset_companion_sprite`, `check_focus_reset_companion`
-- **Handler:** `code_00BDB5` @ chunk_008000.asm:8754–8780
+- **Handler:** `CopCompanionSpriteReset` @ chunk_008000.asm:8754–8780
 - **Parameters:** (none)
 - **Usage count:** 21
 
 ##### What it does
 
 ```asm
-code_00BDB5 {
+CopCompanionSpriteReset {
     TYX
     LDA $0676              ; load focus id
     CMP #$004C             ; companion #1?
@@ -104,14 +104,14 @@ Most of the 21 call sites are in dungeon/cave actors and boss encounter scripts 
 - **Confidence:** high
 - **Preferred name:** `companion_sprite_set`
 - **Aliases:** `set_companion_sprite`, `switch_companion_bank`
-- **Handler:** `code_00BDEE` @ chunk_008000.asm:8782–8816
+- **Handler:** `CopCompanionSpriteSet` @ chunk_008000.asm:8782–8816
 - **Parameters:** `Byte` (sprite bank selector)
 - **Usage count:** 2
 
 ##### What it does
 
 ```asm
-code_00BDEE {
+CopCompanionSpriteSet {
     TYX
     PHX
     LDA [$2C]              ; read Byte operand

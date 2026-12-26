@@ -48,10 +48,10 @@ All nine ops are used in practice. Compared to the main-chain family, this famil
 
 Allocates a new actor and inserts it at the **head** of the render execution chain (`$0EF6`). The child receives a far code pointer and a flags word.
 
-### Handler: `code_00C503`
+### Handler: `CopSpawnRenderHead`
 
 ```
-code_00C503:
+CopSpawnRenderHead:
   TYX : PHX : PHD
   JSL code_0481EE          ; Allocate free slot → Y
   LDX $0EF6               ; X = current render chain head
@@ -121,10 +121,10 @@ COP [A9] ( @code_0BE7E3, #$0000 )
 
 The simplest render-chain child spawn — only a far code pointer. This is the **most-used spawn opcode** in the game and the workhorse for creating child actors.
 
-### Handler: `code_00C54A`
+### Handler: `CopSpawnRenderChild`
 
 ```
-code_00C54A:
+CopSpawnRenderChild:
   TYX : PHX
   JSR code_00E55E           ; Allocate + link as render child
   TYX                       ; X = new actor
@@ -155,10 +155,10 @@ Ubiquitous across all actor types — cutscene directors, the player host, syste
 
 Child spawn with a word written to the actor-local counter `$22`. This allows the parent to pass a mode/subtype value to the child.
 
-### Handler: `code_00C570`
+### Handler: `CopSpawnRenderChildCounter`
 
 ```
-code_00C570:
+CopSpawnRenderChildCounter:
   TYX : PHX
   JSR code_00E55E           ; Allocate + link as render child
   TYX
@@ -186,10 +186,10 @@ The `$22` value typically selects a sub-behavior in the spawned child (read via 
 
 Child spawn with a flags word written to `$06`. Allows the parent to configure the child's actor flags beyond the defaults set by `code_00E587`.
 
-### Handler: `code_00C59F`
+### Handler: `CopSpawnRenderChildFlags`
 
 ```
-code_00C59F:
+CopSpawnRenderChildFlags:
   TYX : PHX
   JSR code_00E55E
   TYX
@@ -217,10 +217,10 @@ Second-most-used variant after `[AA]`. The flags word typically includes `#$2000
 
 Child spawn with **facing-relative position adjustment**. The X offset is negated when the parent faces left (`$0A bit #$4000`), allowing directional spawning.
 
-### Handler: `code_00C5CE`
+### Handler: `CopSpawnRenderChildOffset`
 
 ```
-code_00C5CE:
+CopSpawnRenderChildOffset:
   TYX : PHX
   JSR code_00E55E
   TYX
@@ -255,7 +255,7 @@ The **most-used variant** in this family (and the most-used actor spawn opcode o
 
 Combines facing-relative position (`[AD]`) with a flags word (`[AC]`).
 
-### Handler: `code_00C619`
+### Handler: `CopSpawnRenderChildOffsetFlags`
 
 Reads: `@Code, Word (facing X), Word (Y), Word (→ $06)`.
 
@@ -278,10 +278,10 @@ Third-most-used variant. Used when the spawned actor needs both a positioned sta
 
 Child spawn with **absolute position override**. The X and Y words are written directly to `$00`/`$02`, replacing the inherited parent position.
 
-### Handler: `code_00C66D`
+### Handler: `CopSpawnRenderChildXy`
 
 ```
-code_00C66D:
+CopSpawnRenderChildXy:
   TYX : PHX
   JSR code_00E55E
   TYX
@@ -311,7 +311,7 @@ Used when the child actor needs a fixed world position independent of the parent
 
 Combines absolute position (`[AF]`) with a flags word.
 
-### Handler: `code_00C6A5`
+### Handler: `CopSpawnRenderChildXyFlags`
 
 Reads: `@Code, Word (→ $00), Word (→ $02), Word (→ $06)`.
 
@@ -334,10 +334,10 @@ Least-used variant. All 4 sites are in system-level code for spawning actors at 
 
 Combines facing-relative position (`[AD]`) with an actor-local counter word (`[AB]`). Unique to the render-chain family — no main-chain equivalent exists.
 
-### Handler: `code_00C6E6`
+### Handler: `CopSpawnRenderChildOffsetCounter`
 
 ```
-code_00C6E6:
+CopSpawnRenderChildOffsetCounter:
   TYX : PHX
   JSR code_00E55E
   TYX

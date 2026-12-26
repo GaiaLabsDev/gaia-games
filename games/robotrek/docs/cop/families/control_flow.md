@@ -28,16 +28,16 @@ Script subroutine call/return, counted repeats, far goto, and player script hija
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `00` | `gosub` | 143 | high | ptr16 code | `code_00A106` |
-| `01` | `return` | 114 | high | (none) | `code_00A116` |
-| `02` | `return_main` | 14 | high | (none) | `code_00A12A` |
-| `03` | `gosub_far` | 68 | high | ptr24 code | `code_00A131` |
-| `04` | `return_far` | 35 | high | (none) | `code_00A154` |
-| `05` | `repeat_begin` | 233 | high | u16 | `code_00A174` |
-| `06` | `repeat_yield` | 219 | high | (none) | `code_00A188` |
-| `07` | `repeat_continue` | 19 | high | (none) | `code_00A1A2` |
-| `09` | `goto_far` | 25 | high | ptr24 code | `code_00A1D9` |
-| `27` | `queue_player_script` | 167 | high | Byte, &Code | `code_00A793` |
+| `00` | `gosub` | 143 | high | ptr16 code | `CopGosub` |
+| `01` | `return` | 114 | high | (none) | `CopReturn` |
+| `02` | `return_main` | 14 | high | (none) | `CopReturnMain` |
+| `03` | `gosub_far` | 68 | high | ptr24 code | `CopGosubFar` |
+| `04` | `return_far` | 35 | high | (none) | `CopReturnFar` |
+| `05` | `repeat_begin` | 233 | high | u16 | `CopRepeatBegin` |
+| `06` | `repeat_yield` | 219 | high | (none) | `CopRepeatYield` |
+| `07` | `repeat_continue` | 19 | high | (none) | `CopRepeatContinue` |
+| `09` | `goto_far` | 25 | high | ptr24 code | `CopGotoFar` |
+| `27` | `queue_player_script` | 167 | high | Byte, &Code | `CopQueuePlayerScript` |
 
 **Family call-site total:** 1037
 
@@ -48,14 +48,14 @@ Script subroutine call/return, counted repeats, far goto, and player script hija
 - **Confidence:** high (handler + call-site audit)
 - **Preferred name:** `gosub`
 - **Aliases:** `call`, `call_near`, `script_gosub`
-- **Handler:** `code_00A106` @ `extracted/system/chunk_008000.asm:4352-4361`
+- **Handler:** `CopGosub` @ `extracted/system/chunk_008000.asm:4352-4361`
 - **Pairs with:** `COP [01]` (`return`) — always; do not confuse with `COP [03]`/`[04]` (far gosub/return)
 - **Parameters:** `&Code` — **16-bit same-bank** code pointer (`regions/us/copdef.json`: `["&Code"]`)
 - **Usage count:** 143 call sites across 44 files (~half in credits directors)
 
 ##### What it does (exact semantics)
 
-When the script engine hits `COP [00]`, handler `code_00A106` runs with `X` = current actor slot:
+When the script engine hits `COP [00]`, handler `CopGosub` runs with `X` = current actor slot:
 
 1. Read the 16-bit target from `[$2C]` and advance `$2C` by 2 (past the operand).
 2. **`STA $02,S`** — patch the COP interrupt return PC so `RTI` jumps **into the callee**, not back to the next script byte.
@@ -66,7 +66,7 @@ So this is a **script-level GOSUB**: transfer control to a reusable routine, rem
 
 ```asm
 ; Handler (complete)
-code_00A106 {
+CopGosub {
     TYX
     LDA [$2C]          ; target &Code
     INC $2C
@@ -78,7 +78,7 @@ code_00A106 {
 }
 ```
 
-Matching return (`COP [01]`, `code_00A116`):
+Matching return (`COP [01]`, `CopReturn`):
 
 - If `$7F001A,X ≠ 0`: restore it to `$02,S`, **clear** the slot to 0, `RTI` → resume after the original `gosub`.
 - If `$7F001A,X = 0`: `PLA PLA RTL` — no pending gosub; treat as end-of-tick / halt for this actor entry.
@@ -233,7 +233,7 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 - **Confidence:** high
 - **Preferred name:** `return`
 - **Aliases:** `return_near`, `gosub_return`
-- **Handler:** `code_00A116` @ chunk_008000.asm:4363-4378
+- **Handler:** `CopReturn` @ chunk_008000.asm:4363-4378
 - **Parameters:** (none). Marked `halt` in copdef because the empty-slot path ends the actor tick with `RTL`.
 - **Description:** Complete a `COP [00]` gosub: if `$7F001A,X` holds a return PC, resume there and clear the slot; if zero, `PLA PLA RTL` (no active gosub — yield/halt this entry).
 - **Notes:** Mandatory epilogue of near gosub callees. May execute after multi-frame work inside the callee (delays, `RTL` polls, anim waits). Seen 114 times in extracted ASM.
@@ -250,7 +250,7 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 <details><summary>Handler excerpt</summary>
 
 ```asm
-code_00A116 {
+CopReturn {
     TYX 
     LDA $7F001A, X
     BEQ loc_00A127
@@ -275,14 +275,14 @@ code_00A116 {
 - **Confidence:** high (handler + exhaustive call-site audit)
 - **Preferred name:** `return_main`
 - **Aliases:** `return_loop`, `return_at_24`, `resume_main`
-- **Handler:** `code_00A12A` @ `extracted/system/chunk_008000.asm:4380-4384`
+- **Handler:** `CopReturnMain` @ `extracted/system/chunk_008000.asm:4380-4384`
 - **Parameters:** (none)
 - **Usage count:** **14** — **all** in `extracted/system/chunk_0B8000.asm` (`code_list_0BE679` player action vectors)
 
 ##### What it does (exact semantics)
 
 ```asm
-code_00A12A {
+CopReturnMain {
     TYX
     LDA $7F0024, X     ; sticky "home" / main-loop PC
     BRA loc_00A11D     ; same epilogue as COP [01]:
@@ -375,7 +375,7 @@ code_0BE6B0 {
 - **Confidence:** high
 - **Preferred name:** `gosub_far`
 - **Aliases:** `call_far`, `far_gosub`
-- **Handler:** `code_00A131` @ `extracted/system/chunk_008000.asm:4386-4403`
+- **Handler:** `CopGosubFar` @ `extracted/system/chunk_008000.asm:4386-4403`
 - **Pairs with:** `COP [04]` (`return_far`)
 - **Parameters:** `@Code` — **24-bit** far pointer (`copdef`: `["@Code"]`)
 - **Usage count:** 68 across ~52 files
@@ -383,7 +383,7 @@ code_0BE6B0 {
 ##### What it does (exact semantics)
 
 ```asm
-code_00A131 {
+CopGosubFar {
     TYX
     LDA [$2C]          ; target PC (16)
     INC $2C : INC $2C
@@ -487,14 +487,14 @@ code_0C82C2 {
 - **Confidence:** high
 - **Preferred name:** `return_far`
 - **Aliases:** `far_return`, `gosub_far_return`
-- **Handler:** `code_00A154` @ `extracted/system/chunk_008000.asm:4405-4423`
+- **Handler:** `CopReturnFar` @ `extracted/system/chunk_008000.asm:4405-4423`
 - **Parameters:** (none)
 - **Usage count:** 35 (callees of `[03]`, concentrated in banks `$03`/`$04`/`$0C`)
 
 ##### What it does (exact semantics)
 
 ```asm
-code_00A154 {
+CopReturnFar {
     TYX
     LDA $7F001C, X
     BEQ loc_00A171          ; no pending far gosub → PLA PLA RTL
@@ -560,7 +560,7 @@ code_0C82F6 {
 - **Confidence:** high
 - **Preferred name:** `repeat_begin`
 - **Aliases:** `repeat_setup`, `for_count`, `loop_begin`
-- **Handler:** `code_00A174` @ `extracted/system/chunk_008000.asm:4425-4435`
+- **Handler:** `CopRepeatBegin` @ `extracted/system/chunk_008000.asm:4425-4435`
 - **Closes with:** `COP [06]` (`repeat_yield`) or `COP [07]` (`repeat_continue`)
 - **Parameters:** `Word` — iteration count **N** (`copdef`: `["Word"]`)
 - **Usage count:** 233
@@ -568,7 +568,7 @@ code_0C82F6 {
 ##### What it does (exact semantics)
 
 ```asm
-code_00A174 {
+CopRepeatBegin {
     TYX
     LDA [$2C]
     INC $2C : INC $2C
@@ -669,14 +669,14 @@ COP [07]                     ; immediately next spawn this tick
 - **Confidence:** high
 - **Preferred name:** `repeat_yield`
 - **Aliases:** `repeat_next`, `next_yield`, `loop_yield`
-- **Handler:** `code_00A188` @ `extracted/system/chunk_008000.asm:4437-4453`
+- **Handler:** `CopRepeatYield` @ `extracted/system/chunk_008000.asm:4437-4453`
 - **Parameters:** (none)
 - **Usage count:** 219 (default closer for `[05]`)
 
 ##### What it does (exact semantics)
 
 ```asm
-code_00A188 {
+CopRepeatYield {
     TYX
     LDA $7F0026, X
     DEC
@@ -729,7 +729,7 @@ Dominant pairing: `[05]` … blink/`[CC]` … **`[06]`**.
 - **Confidence:** high
 - **Preferred name:** `repeat_continue`
 - **Aliases:** `repeat_next_now`, `next_continue`, `loop_continue`
-- **Handler:** `code_00A1A2` @ `extracted/system/chunk_008000.asm:4455-4470`
+- **Handler:** `CopRepeatContinue` @ `extracted/system/chunk_008000.asm:4455-4470`
 - **Parameters:** (none)
 - **Usage count:** 19 (17 credits directors + 2 in `chunk_038000.asm`)
 
@@ -738,7 +738,7 @@ Dominant pairing: `[05]` … blink/`[CC]` … **`[06]`**.
 Identical counting to `[06]`, but when iterations remain it **does not RTL**:
 
 ```asm
-code_00A1A2 {
+CopRepeatContinue {
     TYX
     LDA $7F0026, X
     DEC
@@ -803,7 +803,7 @@ So remaining iterations restart the body **immediately** in the same actor entry
 - **Confidence:** high
 - **Preferred name:** `goto_far`
 - **Aliases:** `jump_far`, `far_goto`
-- **Handler:** `code_00A1D9` @ `extracted/system/chunk_008000.asm:4497-4512`
+- **Handler:** `CopGotoFar` @ `extracted/system/chunk_008000.asm:4497-4512`
 - **Parameters:** `@Code` (24-bit)
 - **Usage count:** 25
 
@@ -811,7 +811,7 @@ So remaining iterations restart the body **immediately** in the same actor entry
 
 ```asm
 ; Handler (complete)
-code_00A1D9 {
+CopGotoFar {
     TYX
     LDA [$2C]              ; target PC (16)
     INC $2C
@@ -861,14 +861,14 @@ COP [09] ( @code_04BEDE )   ; goto_far — no return
 - **Confidence:** high (handler + table + call-site audit)
 - **Preferred name:** `queue_player_script`
 - **Aliases:** `player_call`, `start_player_action`, `set_player_1A`
-- **Handler:** `code_00A793` @ `extracted/system/chunk_008000.asm:5420-5439`
+- **Handler:** `CopQueuePlayerScript` @ `extracted/system/chunk_008000.asm:5420-5439`
 - **Parameters:** `Byte` mode index, `&Code` player script (or `#$0000` = no redirect)
 - **Usage count:** 167
 
 ##### What it does
 
 ```asm
-code_00A793 {
+CopQueuePlayerScript {
     TYX
     PHX
     LDA [$2C]                 ; mode #

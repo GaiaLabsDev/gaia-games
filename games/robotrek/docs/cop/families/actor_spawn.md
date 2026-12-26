@@ -46,10 +46,10 @@ Only `[A2]`, `[A3]`, and `[A5]` are used in practice. `[A4]`, `[A6]`, `[A7]`, `[
 
 Allocates a new actor and inserts it at the **head** of the main execution chain. The child receives a far code pointer and a flags word.
 
-### Handler: `code_00C34C`
+### Handler: `CopSpawnActorHead`
 
 ```
-code_00C34C:
+CopSpawnActorHead:
   TYX : PHX : PHD
   JSL code_0481EE          ; Allocate free actor slot → Y
   LDX $0EF4               ; X = current chain head
@@ -125,10 +125,10 @@ COP [A2] ( @code_03BB88, #$0000 )
 
 Allocates a new actor as a **child** of the current actor. The simplest spawn variant — only a far code pointer is passed.
 
-### Handler: `code_00C396`
+### Handler: `CopSpawnActorChild`
 
 ```
-code_00C396:
+CopSpawnActorChild:
   TYX : PHX
   JSR code_00E535           ; Allocate + link as child of parent
   TYX                       ; X = new actor
@@ -173,10 +173,10 @@ COP [A3] ( @code_03BFCA )
 
 Child spawn with an additional flags word written to `$06`. Equivalent to `[A3]` + flags.
 
-### Handler: `code_00C3BC`
+### Handler: `CopSpawnActorChildFlags`
 
 ```
-code_00C3BC:
+CopSpawnActorChildFlags:
   TYX : PHX
   JSR code_00E535           ; Allocate + link as child
   TYX                       ; X = new actor
@@ -210,10 +210,10 @@ code_00C3BC:
 
 Child spawn with **facing-relative position adjustment**. The X offset is conditionally negated based on the parent's horizontal facing, allowing spawned actors to appear "in front of" the parent regardless of which direction it faces.
 
-### Handler: `code_00C3EB`
+### Handler: `CopSpawnActorChildOffset`
 
 ```
-code_00C3EB:
+CopSpawnActorChildOffset:
   TYX : PHX
   JSR code_00E535           ; Allocate + link as child
   TYX                       ; X = new actor
@@ -283,19 +283,19 @@ Three additional child-spawn variants exist with valid handlers but zero call si
 
 ### `[A6]` — `spawn_actor_child_offset_flags`
 
-**Handler:** `code_00C436` — combines `[A5]` (facing-relative offset) + `[A4]` (flags word).
+**Handler:** `CopSpawnActorChildOffsetFlags` — combines `[A5]` (facing-relative offset) + `[A4]` (flags word).
 
 Operands (inferred): `@Code, Word (X offset), Word (Y offset), Word (→ $06)`
 
 ### `[A7]` — `spawn_actor_child_xy`
 
-**Handler:** `code_00C48A` — writes absolute X/Y position (overwrites `$00`/`$02` directly, no facing logic).
+**Handler:** `CopSpawnActorChildXy` — writes absolute X/Y position (overwrites `$00`/`$02` directly, no facing logic).
 
 Operands (inferred): `@Code, Word (→ $00 abs X), Word (→ $02 abs Y)`
 
 ### `[A8]` — `spawn_actor_child_xy_flags`
 
-**Handler:** `code_00C4C2` — combines `[A7]` (absolute position) + flags word.
+**Handler:** `CopSpawnActorChildXyFlags` — combines `[A7]` (absolute position) + flags word.
 
 Operands (inferred): `@Code, Word (→ $00), Word (→ $02), Word (→ $06)`
 

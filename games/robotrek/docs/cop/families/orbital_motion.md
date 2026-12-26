@@ -15,7 +15,7 @@ Two system-only opcodes implementing accumulator-based position interpolation, u
 
 Initializes the two 16-bit position accumulators used by F9 for orbital interpolation.
 
-### Handler: `code_00DB08`
+### Handler: `CopSetOrbitAccum`
 
 ```
 TYX
@@ -47,7 +47,7 @@ LDA $2C : STA $02,S : RTI           ; continue
 
 Steps the orbital accumulators by adding Word delta operands each frame. Decrements `$30` as a step counter; when exhausted, skips operands and continues. While stepping, converts accumulated values to world X/Y via sine/cosine lookup tables and yields with resume set to re-execute.
 
-### Handler: `code_00DB22`
+### Handler: `CopOrbitStep`
 
 ```
 TYX

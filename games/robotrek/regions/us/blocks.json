@@ -27,7 +27,7 @@
                 "word_009644": { "start": 38468, "end": 38596, "type": "Word" },
                 "code_0096C4": { "start": 38596, "end": 47658, "type": "Code" },
                 "word_00BA2A": { "start": 47658, "end": 47670, "type": "Word" },
-                "code_00BA36": { "start": 47670, "end": 56350, "type": "Code" },
+                "CopNpcSpawnGate": { "start": 47670, "end": 56350, "type": "Code" },
                 "byte_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
                 "code_00DC26": { "start": 56358, "end": 61732, "type": "Code" },
                 "word_00F124": { "start": 61732, "end": 61796, "type": "Word" },

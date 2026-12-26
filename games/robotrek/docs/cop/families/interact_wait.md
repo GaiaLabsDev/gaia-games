@@ -68,8 +68,8 @@ _Deep-audited ops: `[63]`, `[64]`_
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `63` | `wait_facing` | 311 | high | &Code | `code_00B670` |
-| `64` | `wait_facing_anim` | 23 | high | Byte, &Code | `code_00B664` |
+| `63` | `wait_facing` | 311 | high | &Code | `CopWaitFacing` |
+| `64` | `wait_facing_anim` | 23 | high | Byte, &Code | `CopWaitFacingAnim` |
 
 **Family call-site total:** 334
 
@@ -78,7 +78,7 @@ _Deep-audited ops: `[63]`, `[64]`_
 #### COP [63] — `wait_facing` (default anim base = 0)
 
 - **Preferred name:** `wait_facing`
-- **Handler:** `code_00B670`
+- **Handler:** `CopWaitFacing`
 - **Parameters:** `&Code` on_adjacent
 - **Usage count:** 311
 
@@ -103,7 +103,7 @@ _Deep-audited ops: `[63]`, `[64]`_
 #### COP [64] — `wait_facing_anim` (custom anim base offset)
 
 - **Preferred name:** `wait_facing_anim`
-- **Handler:** `code_00B664` → falls through to `code_00B670` body
+- **Handler:** `CopWaitFacingAnim` → falls through to `CopWaitFacing` body
 - **Parameters:** `Byte` anim_base, `&Code` on_adjacent
 - **Usage count:** 23
 

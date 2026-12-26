@@ -33,10 +33,10 @@ The same table is used by `[80]`–`[8C]` (animation setup) via `code_00E398`, a
 
 Sets the X-axis velocity (`$1C`) from a velocity table index without affecting animation state.
 
-### Handler: `code_00C74E`
+### Handler: `CopSetVelocityX`
 
 ```
-code_00C74E:
+CopSetVelocityX:
   TYX                           ; X = actor slot
   LDA [$2C] : INC $2C           ; read Byte operand
   AND #$00FF                    ; mask to byte
@@ -87,10 +87,10 @@ STA $084C                  ; store to global WRAM
 
 Sets the Y-axis velocity (`$1E`) from a velocity table index.
 
-### Handler: `code_00C762`
+### Handler: `CopSetVelocityY`
 
 ```
-code_00C762:
+CopSetVelocityY:
   TYX
   LDA [$2C] : INC $2C
   AND #$00FF
@@ -116,10 +116,10 @@ code_00C762:
 
 Sets both X and Y velocity from two velocity table indices. Combines `[B4]` and `[B5]` into a single opcode.
 
-### Handler: `code_00C776`
+### Handler: `CopSetVelocityXy`
 
 ```
-code_00C776:
+CopSetVelocityXy:
   TYX
   LDA [$2C] : INC $2C          ; read first Byte (X velocity index)
   AND #$00FF : ASL : TAY

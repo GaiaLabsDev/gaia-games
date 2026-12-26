@@ -30,7 +30,7 @@ A third axis, delay, appears in `[CD]` and `[D0]`.
 
 Saves the current script position as the actor's resume point. The script continues immediately.
 
-### Handler: `code_00CB38`
+### Handler: `CopMarkResume`
 
 ```
 TYX
@@ -71,7 +71,7 @@ Also used before branching logic to ensure the resume point is set before the sc
 
 Saves the current script position as the actor's resume point and yields the time slice. The actor stops executing until the next scheduler tick.
 
-### Handler: `code_00CB44`
+### Handler: `CopYield`
 
 ```
 TYX
@@ -115,7 +115,7 @@ Also used as a simple "wait one frame" between operations:
 
 Sets an explicit far address as the resume point, loads a delay counter, and yields.
 
-### Handler: `code_00CB50`
+### Handler: `CopYieldToDelay`
 
 ```
 TYX
@@ -153,7 +153,7 @@ Rare. Used when the script needs to jump to a specific routine after a timed del
 
 Sets an explicit far address as the resume point (no delay) and yields immediately.
 
-### Handler: `code_00CB6D`
+### Handler: `CopYieldTo`
 
 ```
 TYX
@@ -197,7 +197,7 @@ code_0B83A4:
 
 Sets an explicit far address as the resume point but continues executing the current script. The script runs past CF normally; the resume point only takes effect when the actor later yields.
 
-### Handler: `code_00CB84`
+### Handler: `CopSetResume`
 
 ```
 TYX
@@ -251,7 +251,7 @@ code_05C5F6:
 
 Reads a frame delay, saves the current script position as resume, and yields. The actor sleeps for the specified number of frames.
 
-### Handler: `code_00CB9D`
+### Handler: `CopDelayFrames`
 
 ```
 TYX

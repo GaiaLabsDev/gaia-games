@@ -20,7 +20,7 @@ Paint attribute bits into the WRAM tilemap buffer `$7EF000` / `$7EF040`. Unrelat
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `24` | `paint_tile_attrs` | 60 | high | Byte, Word, Byte | `code_00A6F3` |
+| `24` | `paint_tile_attrs` | 60 | high | Byte, Word, Byte | `CopPaintTileAttrs` |
 
 **Family call-site total:** 60
 
@@ -31,7 +31,7 @@ Paint attribute bits into the WRAM tilemap buffer `$7EF000` / `$7EF040`. Unrelat
 - **Confidence:** high
 - **Preferred name:** `paint_tile_attrs`
 - **Aliases:** `paint_tilemap_attrs`, `set_bg_palette_run`, `fill_tile_attrs`
-- **Handler:** `code_00A6F3` @ `extracted/system/chunk_008000.asm:5318-5352`
+- **Handler:** `CopPaintTileAttrs` @ `extracted/system/chunk_008000.asm:5318-5352`
 - **Parameters:** `Byte` attr, `Word` start_index, `Byte` count_minus_1
 - **Usage count:** 60 (only in `chunk_0B8000` + `chunk_038000`)
 
@@ -48,7 +48,7 @@ Bits 10–12 of an SNES BG map word are the **palette** (and related attr). So t
 
 ```asm
 ; Handler (complete)
-code_00A6F3 {
+CopPaintTileAttrs {
     TYX
     PHX
     LDA [$2C]

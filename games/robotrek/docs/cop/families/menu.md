@@ -37,9 +37,9 @@ All menu ops follow the same structure:
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `65` | `open_status_menu` | 4 | high | (none) | `code_00B6FD` |
-| `66` | `open_robot_config_menu` | 3 | high | (none) | `code_00B717` |
-| `67` | `save_game` | 3 | high | (none) | `code_00B731` |
+| `65` | `open_status_menu` | 4 | high | (none) | `CopOpenStatusMenu` |
+| `66` | `open_robot_config_menu` | 3 | high | (none) | `CopOpenRobotConfigMenu` |
+| `67` | `save_game` | 3 | high | (none) | `CopSaveGame` |
 
 **Family call-site total:** 10
 
@@ -50,14 +50,14 @@ All menu ops follow the same structure:
 - **Confidence:** high (handler traced; `code_04BF87` confirmed as menu routine)
 - **Preferred name:** `open_status_menu`
 - **Aliases:** `show_diary_menu`, `status_screen`
-- **Handler:** `code_00B6FD` @ `extracted/system/chunk_008000.asm:7722-7734`
+- **Handler:** `CopOpenStatusMenu` @ `extracted/system/chunk_008000.asm:7722-7734`
 - **Parameters:** (none)
 - **Usage count:** 4
 
 ##### What it does
 
 ```asm
-code_00B6FD {
+CopOpenStatusMenu {
     TYX
     PEI ($06)              ; save flags
     LDA #$8800
@@ -96,14 +96,14 @@ All chunk_0B8000 sites: `JSL code_0BF569` → `COP [AE]` → `COP [65]` → `JMP
 - **Confidence:** high (handler traced; same wrapper as `[65]` but calls `code_04C305` — robot config menu)
 - **Preferred name:** `open_robot_config_menu`
 - **Aliases:** `open_program_menu`, `robot_equip`
-- **Handler:** `code_00B717` @ `extracted/system/chunk_008000.asm:7735-7748`
+- **Handler:** `CopOpenRobotConfigMenu` @ `extracted/system/chunk_008000.asm:7735-7748`
 - **Parameters:** (none)
 - **Usage count:** 3
 
 ##### What it does
 
 ```asm
-code_00B717 {
+CopOpenRobotConfigMenu {
     TYX
     PEI ($06)               ; save $06
     LDA #$8800
@@ -143,14 +143,14 @@ All in `system/chunk_0B8000.asm` (player controller), preceded by `COP [CC]` + `
 
 - **Confidence:** high (handler traced; `code_0AF2E4` = full save with MVN to `$30xxxx`)
 - **Preferred name:** `save_game`
-- **Handler:** `code_00B731` @ `extracted/system/chunk_008000.asm:7750-7760`
+- **Handler:** `CopSaveGame` @ `extracted/system/chunk_008000.asm:7750-7760`
 - **Parameters:** (none)
 - **Usage count:** 3
 
 ##### What it does
 
 ```asm
-code_00B731 {
+CopSaveGame {
     TYX
     SEP #$20
     LDA #$28
