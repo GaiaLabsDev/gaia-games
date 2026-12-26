@@ -217,6 +217,30 @@ function longPointer(target = 'Binary') {
 }
 
 /**
+ * SpriteTilePointer: an entry of sprite_tile_directory ($EC:0000), read by SpriteTileUnpack ($80:96FE).
+ * Bits 0-15 the address in a lower half, bits 16-22 the bank counted from $D9, bit 23 set when the tile is packed.
+ * Struct variants on bit 23 pick the member type with or without the flag.
+ *
+ * @param {boolean} packed
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function spriteTilePointer(packed) {
+    return {
+        size: 3,
+        target: 'Binary',
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
+            return { target: (0x19 + (value >> 16 & 0x7F)) << 16 | value & 0xFFFF };
+        },
+        write(target) {
+            const location = target.location, bank = (location >> 16) - 0x19;
+            if (bank < 0 || bank > 0x7F || location & 0x8000) throw new Error(`sprite tile at ${location.toString(16)} is out of reach`);
+            return [location & 0xFF, location >> 8 & 0xFF, bank | (packed ? 0x80 : 0)];
+        },
+    };
+}
+
+/**
  * ObjectJump: the operand of an object script jump, a 16-bit address in the bank of the script.
  *
  * @returns {import("@gaialabs/core").DbMemberType}
@@ -300,6 +324,8 @@ export default () => ({
     LongPointer: longPointer(),
     ObjectScriptPointer: longPointer('ObjectScript'),
     ObjectJump: objectJump(),
+    SpriteTilePointer: spriteTilePointer(false),
+    PackedSpriteTilePointer: spriteTilePointer(true),
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'Binary'),
 });

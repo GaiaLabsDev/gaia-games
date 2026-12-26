@@ -3890,5 +3890,13 @@
             "Expr[1]",
             "Expr[1]"
         ]
+    },
+    "SpriteTileRef": {"discriminator":2,"discriminatorLogic":"&","types":["SpriteTilePointer"]},
+    "PackedSpriteTileRef": {
+        "parent": "SpriteTileRef",
+        "discriminator": 128,
+        "types": [
+            "PackedSpriteTilePointer"
+        ]
     }
 }
