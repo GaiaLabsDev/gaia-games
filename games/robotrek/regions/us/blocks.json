@@ -123,7 +123,7 @@
                 "code_03CA31": { "start": 248369, "end": 248827, "type": "Code" },
                 "unk37_03CBFB": { "start": 248827, "end": 248839, "type": "unk37" },
                 "code_03CC07": { "start": 248839, "end": 259473, "type": "Code" },
-                "unk16_03F591": { "start": 259473, "end": 260931, "type": "unk16" },
+                "enemy_stats": { "start": 259473, "end": 260931, "type": "enemy-stats" },
                 "code_03FB43": { "start": 260931, "end": 261369, "type": "Code" }
             }
         },

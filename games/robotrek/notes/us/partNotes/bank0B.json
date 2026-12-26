@@ -1,3 +1,4 @@
 {
-    "FindTreasureAt": "Looks up the tile in front of the player ($0016 = x, $001A = y in tiles) in the current map's list of map_treasures. Carry set and Y = the record when found; the A and X buttons are then taken out of padMapped."
+    "FindTreasureAt": "Looks up the tile in front of the player ($0016 = x, $001A = y in tiles) in the current map's list of map_treasures. Carry set and Y = the record when found; the A and X buttons are then taken out of padMapped.",
+    "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018."
 }

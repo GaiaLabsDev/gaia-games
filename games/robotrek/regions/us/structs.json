@@ -524,5 +524,19 @@
             "Byte",
             "Byte"
         ]
+    },
+    "enemy-stats": {
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
     }
 }
