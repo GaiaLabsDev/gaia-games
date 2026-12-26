@@ -54,8 +54,8 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 Needs Node 22.18 or later.
 
-1. `npm install`. This also installs `@gaialabs/core`, so `extract`, `test`, `rebuild` and `compare` work.
-2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-kit](https://github.com/GaiaLabsDev/gaia-kit) next to this repository, run `npm install` and `npm run build` there, and link its two packages here:
+1. `npm install`. This also installs `@gaialabs/core` and `@gaialabs/analysis`, so the build commands (`extract`, `test`, `rebuild`, `compare`) and the mapping commands (`audit`, `names`, `merge`, `blocks`, `metrics`) work.
+2. To map with the newest tools, or to work on the tools themselves, clone [gaia-kit](https://github.com/GaiaLabsDev/gaia-kit) next to this repository, run `npm install` and `npm run build` there, and link its two packages here:
 
    ```powershell
    npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis

@@ -174,7 +174,7 @@ export function checkMetrics(root, { mappedOf, show = null, branch = 'dev', toda
 async function check(root, args) {
     const value = name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) || undefined;
     const api = await import('@gaialabs/analysis').catch(() => null);
-    if (!api?.mappedOf) throw new Error('this needs an @gaialabs/analysis with metrics. On main it has to be in the devDependencies of package.json, with its exact version');
+    if (!api?.mappedOf) throw new Error('this needs an @gaialabs/analysis with metrics: run npm install');
     let base = value('base') ?? process.env.METRICS_BASE;
     const git = (...a) => spawnSync('git', a, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
     // A new branch has no commit before it: GitHub gives zeros

@@ -4,6 +4,7 @@
   "region": "jp",
   "entries": [
     {"date":"2026-12-26","folder":"7a53bfd228e2df7bd24635525b5606501eae5cf1","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":750174,"disputed":0,"named":4713,"labels":6051,"noted":898,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
-    {"date":"2026-12-26","folder":"89877e27439696c140702461f14b7d6269bd07e9","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":750174,"disputed":0,"named":4713,"labels":6051,"noted":1205,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-26","folder":"89877e27439696c140702461f14b7d6269bd07e9","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":750174,"disputed":0,"named":4713,"labels":6051,"noted":1205,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-26","folder":"c6cb90f8f97f865b17b22033829dad8bb5d3c661","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":738223,"disputed":0,"named":4720,"labels":6179,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0}
   ]
 }
