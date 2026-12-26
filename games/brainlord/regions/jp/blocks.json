@@ -1910,29 +1910,29 @@
                 "arena_knife_fighter_boxes": { "start": 1369678, "end": 1369694, "type": "box" },
                 "arena_knife_fighter_anims": { "start": 1369694, "end": 1369702, "type": "&anim_def$C3" },
                 "arena_knife_fighter_attack_anims": { "start": 1369702, "end": 1369710, "type": "&anim_def$C3" },
-                "box_14E66E": { "start": 1369710, "end": 1369742, "type": "box" },
-                "box_14E68E": { "start": 1369742, "end": 1369774, "type": "box" },
+                "arena_knife_fighter_attack_reach_boxes": { "start": 1369710, "end": 1369742, "type": "box" },
+                "arena_knife_fighter_attack_boxes": { "start": 1369742, "end": 1369774, "type": "box" },
                 "SpawnArenaHunchbackA": { "start": 1369774, "end": 1370430, "type": "Code" },
                 "tile_box_14E93E": { "start": 1370430, "end": 1370446, "type": "tile_box" },
                 "arena_hunchback_body_box": { "start": 1370446, "end": 1370454, "type": "box" },
                 "arena_hunchback_anims": { "start": 1370454, "end": 1370462, "type": "&anim_def$C3" },
                 "arena_hunchback_attack_anims": { "start": 1370462, "end": 1370470, "type": "&anim_def$C3" },
-                "box_14E966": { "start": 1370470, "end": 1370502, "type": "box" },
-                "box_14E986": { "start": 1370502, "end": 1370534, "type": "box" },
+                "arena_hunchback_attack_reach_boxes": { "start": 1370470, "end": 1370502, "type": "box" },
+                "arena_hunchback_attack_boxes": { "start": 1370502, "end": 1370534, "type": "box" },
                 "SpawnArenaGhostWarriorA": { "start": 1370534, "end": 1371190, "type": "Code" },
                 "tile_box_14EC36": { "start": 1371190, "end": 1371206, "type": "tile_box" },
                 "arena_ghost_warrior_boxes": { "start": 1371206, "end": 1371222, "type": "box" },
                 "arena_ghost_warrior_anims": { "start": 1371222, "end": 1371230, "type": "&anim_def$C3" },
                 "arena_ghost_warrior_attack_anims": { "start": 1371230, "end": 1371238, "type": "&anim_def$C3" },
-                "box_14EC66": { "start": 1371238, "end": 1371270, "type": "box" },
-                "box_14EC86": { "start": 1371270, "end": 1371302, "type": "box" },
+                "arena_ghost_warrior_attack_reach_boxes": { "start": 1371238, "end": 1371270, "type": "box" },
+                "arena_ghost_warrior_attack_boxes": { "start": 1371270, "end": 1371302, "type": "box" },
                 "SpawnArenaMaceSwingerA": { "start": 1371302, "end": 1371958, "type": "Code" },
                 "tile_box_14EF36": { "start": 1371958, "end": 1371974, "type": "tile_box" },
                 "arena_mace_swinger_body_box": { "start": 1371974, "end": 1371982, "type": "box" },
                 "arena_mace_swinger_anims": { "start": 1371982, "end": 1371990, "type": "&anim_def$C3" },
                 "arena_mace_swinger_attack_anims": { "start": 1371990, "end": 1371998, "type": "&anim_def$C3" },
-                "box_14EF5E": { "start": 1371998, "end": 1372030, "type": "box" },
-                "box_14EF7E": { "start": 1372030, "end": 1372062, "type": "box" },
+                "arena_mace_swinger_attack_reach_boxes": { "start": 1371998, "end": 1372030, "type": "box" },
+                "arena_mace_swinger_attack_boxes": { "start": 1372030, "end": 1372062, "type": "box" },
                 "SpawnArenaArmoredGiantA": { "start": 1372062, "end": 1373076, "type": "Code" },
                 "tile_box_14F394": { "start": 1373076, "end": 1373092, "type": "tile_box" },
                 "box_14F3A4": { "start": 1373092, "end": 1373124, "type": "box" },
@@ -1973,8 +1973,8 @@
                 "giant_skeleton_body_box": { "start": 219962, "end": 219970, "type": "box" },
                 "giant_skeleton_anims": { "start": 219970, "end": 219978, "type": "&anim_def$C3" },
                 "giant_skeleton_attack_anims": { "start": 219978, "end": 219986, "type": "&anim_def$C3" },
-                "box_035B52": { "start": 219986, "end": 220018, "type": "box" },
-                "box_035B72": { "start": 220018, "end": 220050, "type": "box" }
+                "giant_skeleton_attack_reach_boxes": { "start": 219986, "end": 220018, "type": "box" },
+                "giant_skeleton_attack_boxes": { "start": 220018, "end": 220050, "type": "box" }
             }
         },
         "pig_drummer_2": {
@@ -2335,8 +2335,8 @@
                 "armored_giant_anims": { "start": 227973, "end": 227981, "type": "&anim_def$C3" },
                 "armored_giant_attack_anims": { "start": 227981, "end": 227989, "type": "&anim_def$C3" },
                 "armored_giant_guard_anims": { "start": 227989, "end": 227997, "type": "&anim_def$C3" },
-                "box_037A9D": { "start": 227997, "end": 228029, "type": "box" },
-                "box_037ABD": { "start": 228029, "end": 228061, "type": "box" }
+                "armored_giant_attack_reach_boxes": { "start": 227997, "end": 228029, "type": "box" },
+                "armored_giant_attack_boxes": { "start": 228029, "end": 228061, "type": "box" }
             }
         },
         "enemy_1a": {
@@ -2364,8 +2364,8 @@
                 "enemy_1f_body_box": { "start": 233611, "end": 233619, "type": "box" },
                 "enemy_1f_anims": { "start": 233619, "end": 233627, "type": "&anim_def$C3" },
                 "enemy_1f_attack_anims": { "start": 233627, "end": 233635, "type": "&anim_def$C3" },
-                "box_0390A3": { "start": 233635, "end": 233667, "type": "box" },
-                "box_0390C3": { "start": 233667, "end": 233699, "type": "box" }
+                "enemy_1f_attack_reach_boxes": { "start": 233635, "end": 233667, "type": "box" },
+                "enemy_1f_attack_boxes": { "start": 233667, "end": 233699, "type": "box" }
             }
         },
         "hunchback": {
@@ -2381,8 +2381,8 @@
                 "hunchback_body_box": { "start": 235231, "end": 235239, "type": "box" },
                 "hunchback_anims": { "start": 235239, "end": 235247, "type": "&anim_def$C3" },
                 "hunchback_attack_anims": { "start": 235247, "end": 235255, "type": "&anim_def$C3" },
-                "box_0396F7": { "start": 235255, "end": 235287, "type": "box" },
-                "box_039717": { "start": 235287, "end": 235319, "type": "box" }
+                "hunchback_attack_reach_boxes": { "start": 235255, "end": 235287, "type": "box" },
+                "hunchback_attack_boxes": { "start": 235287, "end": 235319, "type": "box" }
             }
         },
         "ghost_warrior": {
@@ -2395,8 +2395,8 @@
                 "ghost_warrior_body_box": { "start": 236587, "end": 236595, "type": "box" },
                 "ghost_warrior_anims": { "start": 236595, "end": 236603, "type": "&anim_def$C3" },
                 "ghost_warrior_attack_anims": { "start": 236603, "end": 236611, "type": "&anim_def$C3" },
-                "box_039C43": { "start": 236611, "end": 236643, "type": "box" },
-                "box_039C63": { "start": 236643, "end": 236675, "type": "box" }
+                "ghost_warrior_attack_reach_boxes": { "start": 236611, "end": 236643, "type": "box" },
+                "ghost_warrior_attack_boxes": { "start": 236643, "end": 236675, "type": "box" }
             }
         },
         "skeleton": {
@@ -2412,8 +2412,8 @@
                 "skeleton_anims": { "start": 239059, "end": 239067, "type": "&anim_def$C3" },
                 "skeleton_attack_anims": { "start": 239067, "end": 239075, "type": "&anim_def$C3" },
                 "skeleton_after_hit_anims": { "start": 239075, "end": 239083, "type": "&anim_def$C3" },
-                "box_03A5EB": { "start": 239083, "end": 239115, "type": "box" },
-                "box_03A60B": { "start": 239115, "end": 239147, "type": "box" },
+                "skeleton_attack_reach_boxes": { "start": 239083, "end": 239115, "type": "box" },
+                "skeleton_attack_boxes": { "start": 239115, "end": 239147, "type": "box" },
                 "frame_def_03A62B": { "start": 239147, "end": 239246, "type": "frame_def" }
             }
         },
@@ -2430,8 +2430,8 @@
                 "mace_swinger_body_box": { "start": 241774, "end": 241782, "type": "box" },
                 "mace_swinger_anims": { "start": 241782, "end": 241790, "type": "&anim_def$C3" },
                 "mace_swinger_attack_anims": { "start": 241790, "end": 241798, "type": "&anim_def$C3" },
-                "box_03B086": { "start": 241798, "end": 241830, "type": "box" },
-                "box_03B0A6": { "start": 241830, "end": 241862, "type": "box" }
+                "mace_swinger_attack_reach_boxes": { "start": 241798, "end": 241830, "type": "box" },
+                "mace_swinger_attack_boxes": { "start": 241830, "end": 241862, "type": "box" }
             }
         },
         "stone_statue": {
