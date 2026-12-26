@@ -54,7 +54,7 @@ The engine draws in the IRQ. IrqFrameHandler, unless displayUpdateLock is set, s
 
 DisplayEngineInitPools sets up, all from the heap: the transfer queue (8 entries), the sprite records and the OAM shadow, the tilemap buffers, the display object table, the map layer (mapBuffer, windowViewSlots, the map layer palette), the sprite windows, and (SpriteBuffersInit) object slots, sprite chains, the canvas cache, the descriptor slots and the two sprite palettes. The heap block map is heapMap ($7F:8080).
 
-- **Sprites:** a frame from sprite_frame_table is measured, drawn into a canvas and placed as a chain of hardware sprites (ObjectLoadFrame, sprite_canvas). Sprite records are rebuilt into oamBuildBuffer when spriteRecordsDirty is set.
+- **Sprites:** a frame from sprite_frame_table is measured, drawn into a canvas and placed as a chain of hardware sprites (ObjectLoadFrame, sprite_canvas). Sprite records are rebuilt into the OAM image at oamBuildBuffer when spriteRecordsDirty is set; OamBuildCopy copies it to the OAM shadow at $00:1A00 that the NMI sends.
 - **Palettes:** paletteShadow holds 32-byte palettes with a backup $200 bytes later; PaletteAlloc claims one in a range, PaletteRotate, PaletteSave and PaletteRestore work on it, PaletteQueueUpload sends it to CGRAM.
 - **Windows:** a window object (window_objects) is a picture made of parts copied into a tile buffer (window_tiles) and placed in the map buffer (map_buffer), up to 5 at once; WindowDissolveStep clears it pixel by pixel.
 - **Formation grid and actor slots:** see formation_grid and actor_slots; FormationSelect picks a formation from the formation tables in bank $1E.

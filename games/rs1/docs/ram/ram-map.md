@@ -343,7 +343,7 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:81E8` | `spriteWindowRecords` | $20 bytes |
 | `$7F:81EA` | `spriteWindowNodes` | $180 bytes, $30 nodes of 8; `$81EC` (`spriteWindowNodeFree`) heads the free list |
 | `$7F:81EE` | `spriteRecords` | $800 bytes; `$81F2` (`spriteRecordsDirty`) is set when one changes |
-| `$7F:81F0` | `oamBuildBuffer` | $220 bytes, uploaded to OAM |
+| `$7F:81F0` | `oamBuildBuffer` | Word: address in bank $7F of the $220-byte OAM image that the sprite records are built into (heap, allocated at start-up); OamBuildCopy copies it to the OAM shadow at $00:1A00 that OamDmaQueue sends |
 | `$7F:81F4` | `paletteShadow` | $400 bytes, palettes of 32 bytes (PaletteAlloc) |
 | `$7F:81F6` | `displayObjectTable` | $1E0 bytes (InitDisplayObjectPool) |
 | `$7F:81F8` | `mapBuffer` | $800 bytes, the map layer tiles |
