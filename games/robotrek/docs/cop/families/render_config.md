@@ -151,8 +151,8 @@ Spawns a **child rendering actor** via `AllocateActorAfter` (full actor allocato
 
 The child actor runs `loc_04B7C3` in `actor_04B763`, which:
 1. Allocates a child sprite slot via `code_04FDDD`
-2. Loads spritemap from `unk36_list_10D000`
-3. Calls `code_08E757` + `code_08E805` (render)
+2. Loads spritemap from `effect_anims_10D000`
+3. Calls `LoadEffectFrame` + `code_08E805` (render)
 4. Loops via `COP [CC]` / `COP [9C]` until parent dismisses
 
 The first byte (child_mode) is stored in child's `$22` — selects which animation variant the child rendering loop uses.

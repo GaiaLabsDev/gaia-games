@@ -499,5 +499,15 @@
             "Byte",
             "Byte"
         ]
+    },
+    "effect-frame": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "&Binary",
+            "Word",
+            "Byte",
+            "&Word"
+        ]
     }
 }

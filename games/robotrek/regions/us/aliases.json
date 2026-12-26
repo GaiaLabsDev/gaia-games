@@ -299,6 +299,7 @@
     "code_049104": "UploadSoundDriver",
     "code_049212": "UploadToApu",
     "code_04A484": "ResetPpuRegisters",
+    "code_08E757": "LoadEffectFrame",
     "code_08F1A4": "InstallPadProfile",
     "code_0AF26D": "QueueHdmaChannel",
     "code_0AFAD2": "ApplyTilePatches",
@@ -315,6 +316,8 @@
     "unk28_list_01B6EB": "map_treasures",
     "unk29_list_01C3B9": "move_patterns",
     "unk31_01C7C0": "map_current_zones",
+    "unk36_list_108000": "effect_anims",
+    "unk36_list_10D000": "effect_anims_10D000",
     "unk38_008FF9": "hdma_bg3vofs_008FF9",
     "unk38_0092C6": "hdma_indirect_0092C6",
     "unk42_list_03ACA0": "combo_step_routines"

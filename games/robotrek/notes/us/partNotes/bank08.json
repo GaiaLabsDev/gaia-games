@@ -1,3 +1,4 @@
 {
-    "InstallPadProfile": "A = address of a pad_profiles entry (bank $0B): fills padHandlers ($0574, one word per button), padMask and padProfileFlags from it."
+    "InstallPadProfile": "A = address of a pad_profiles entry (bank $0B): fills padHandlers ($0574, one word per button), padMask and padProfileFlags from it.",
+    "LoadEffectFrame": "Reads frame $7F0D48 of animation $7F0D30 of the child sprite X from its set ($7F0DF0, bank $7F0E08) into $7F0D78 (pieces), $7F0D90 (attributes + palette offset $7F0DD8), $7F0DA8 and on; a duration of 0 ends the animation."
 }
