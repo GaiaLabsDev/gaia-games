@@ -6,7 +6,7 @@ _Deep-audited ops: `[60]`, `[61]`_
 
 ## Overview
 
-**Experience / level system** — award EXP ("Megs of data"), compute level from EXP thresholds, and branch on level tests. Uses BCD-encoded EXP at `$06DE`/`$06E0` and level at `$0686`, with a level threshold table at `unk32_08D15C`.
+**Experience / level system** — award EXP ("Megs of data"), compute level from EXP thresholds, and branch on level tests. Uses BCD-encoded EXP at `$06DE`/`$06E0` and level at `$0686`, with a level threshold table at `level_exp`.
 
 ## Shared state
 
@@ -29,13 +29,13 @@ _Deep-audited ops: `[60]`, `[61]`_
 | Routine | Purpose |
 |---------|---------|
 | `code_08EE51` | BCD add to EXP (`$06DE`/`$06E0`) |
-| `code_08EEBD` | Recompute level from EXP; updates `$0686`, `$06E2`/`$06E4`, `$0688` |
+| `UpdateExpToNext` | Recompute level from EXP; updates `$0686`, `$06E2`/`$06E4`, `$0688` |
 | `code_049288` | Text display engine |
 | `code_list_0BE679` | Mode dispatch table; entry `#$0014/2 = 0xA` = level-up handler |
 
 ### Level threshold table
 
-`unk32_08D15C` — array of 4-byte BCD EXP thresholds indexed by level. `code_08EEBD` iterates through the table until EXP < threshold[level+1], determining the current level.
+`level_exp` — array of 4-byte BCD EXP thresholds indexed by level. `UpdateExpToNext` iterates through the table until EXP < threshold[level+1], determining the current level.
 
 ## Family notes
 
@@ -82,7 +82,7 @@ CopAwardExp {
     PLA  STA $06           ; restore flags
     LDA $05EA
     JSL $@code_08EE51      ; BCD add to EXP
-    JSL $@code_08EEBD      ; recalculate level
+    JSL $@UpdateExpToNext      ; recalculate level
     BCS no_levelup         ; CLC = leveled up
     PHX
     LDX #$0014
@@ -193,7 +193,7 @@ All 35 actors follow the same treasure-chest pattern at line 23 of their respect
   │  $06DE/$06E0 (EXP)  ← code_08EE51 ← [60] award_exp      │
   │       │                                                   │
   │       ▼                                                   │
-  │  code_08EEBD ──► $0686 (level) ◄── [61] branch_if_level  │
+  │  UpdateExpToNext ──► $0686 (level) ◄── [61] branch_if_level  │
   │       │              │                                    │
   │       ▼              ▼                                    │
   │  $06E2/$06E4    $0688 (stat)                              │

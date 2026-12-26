@@ -21,7 +21,7 @@ Operands and the counter itself use **binary-coded decimal**. `#$5000` means 500
 
 ### Parallel EXP counter
 
-`$06DE`/`$06E0` hold EXP in the same BCD format, with parallel helpers `code_08EE51` (add EXP) and `code_08EEBD` (level calc). COP `[0D]` (`give_reward`) touches EXP; `[5C]`/`[5D]` are GP-only.
+`$06DE`/`$06E0` hold EXP in the same BCD format, with parallel helpers `code_08EE51` (add EXP) and `UpdateExpToNext` (level calc). COP `[0D]` (`give_reward`) touches EXP; `[5C]`/`[5D]` are GP-only.
 
 ## Family notes
 

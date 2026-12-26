@@ -553,5 +553,17 @@
             "Byte",
             "Byte"
         ]
+    },
+    "level-exp": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "xy": {
+        "types": [
+            "Word",
+            "Word"
+        ]
     }
 }

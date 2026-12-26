@@ -223,7 +223,7 @@
         "chunk_08D15C": {
             "movable": false,
             "parts": {
-                "unk32_08D15C": { "start": 577884, "end": 578284, "type": "unk32" },
+                "level_exp": { "start": 577884, "end": 578284, "type": "level-exp" },
                 "unk33_08D2EC": { "start": 578284, "end": 578644, "type": "unk33" },
                 "byte_08D454": { "start": 578644, "end": 578900, "type": "Byte" },
                 "byte_08D554": { "start": 578900, "end": 579530, "type": "Byte" },
