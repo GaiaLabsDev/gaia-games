@@ -4099,7 +4099,7 @@
                 "binary_10D088": { "start": 1101960, "end": 1102007, "type": "Code" },
                 "binary_10D0B7": { "start": 1102007, "end": 1102010, "type": "Code" },
                 "binary_10D0BA": { "start": 1102010, "end": 1102023, "type": "Code" },
-                "binary_10D0C7": { "start": 1102023, "end": 1102115, "type": "Binary" },
+                "binary_10D0C7": { "start": 1102023, "end": 1102115, "type": "Code" },
                 "code_10D123": { "start": 1102115, "end": 1102212, "type": "Code" },
                 "binary_10D184": { "start": 1102212, "end": 1102252, "type": "Text" },
                 "binary_10D1AC": { "start": 1102252, "end": 1102257, "type": "actor_header" },
