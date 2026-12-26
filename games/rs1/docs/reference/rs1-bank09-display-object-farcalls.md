@@ -35,7 +35,7 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C524` | `DisplayObjectOp_QueueAnimation`, `Palette820C_Rotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
 | `$02:C52E` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `Palette820C_Save`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
 | `$02:C53D` | `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB`, `DisplayObjectOp_DrawSprite`, `DisplayObjectOp_LinkSprite` | `$09:E373` | `$09:E377-$09:E3DC` (`ObjectPaletteCopy`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
-| `$02:C565` | `DisplayObjectOp_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`QueueDescriptorUpload`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
+| `$02:C565` | `DisplayObjectOp_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
 | `$02:C56F` | `DisplayObjectOp_PaletteB` | `$09:E976` | `$09:E97A-$09:E9BD` (`PaletteB`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
 | `$02:C574` | `DisplayObjectOp_PaletteA`, `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`ObjectSpriteRebuild`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
 | `$02:C579` | `DisplayObjectOp_AssignLinkIndex11`, `DisplayObjectOp_AssignLinkIndex12`, `DisplayObjectOp_AssignLinkIndex00` | `$09:E9FF` | `$09:EA03-$09:EA3B` (`Class2AssignLinkIndex`) | Class-2 C579 body: calls `$F540` and `$02:C6C3`, increments the result unless `$FF`, stores it at `X+$17`. |
@@ -98,7 +98,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:E020-$09:E045` | 38 | Body | `PaletteSave` | Existing tile-row save helper; 32 bytes to handle+`$200`. |
 | `$09:E046-$09:E049` | 4 | Thunk | `PaletteRestore_Entry` | `JSR $09:E04A; RTL` -> `PaletteRestore` |
 | `$09:E04A-$09:E070` | 39 | Body | `PaletteRestore` | Existing tile-row restore helper; 32 bytes from handle+`$200`. |
-| `$09:E373-$09:E376` | 4 | Thunk | `UploadDescriptorToVram_Entry` | `JSR $09:E377; RTL` -> `ObjectPaletteCopy` |
+| `$09:E373-$09:E376` | 4 | Thunk | `ObjectPaletteCopy_Entry` | `JSR $09:E377; RTL` -> `ObjectPaletteCopy` |
 | `$09:E377-$09:E3DC` | 102 | Body | `ObjectPaletteCopy` | Uploads a 32-byte descriptor to VRAM `$AC40 + index*$20` through `$EED4` (`MemCopyChunked`) and enqueues a wait record through `$DEAF` (`PaletteQueueUpload`). |
 | `$09:E47C-$09:E47F` | 4 | Thunk | `Class2Enter_Entry` | `JSR $09:E480; RTL` -> `Class2Enter` |
 | `$09:E480-$09:E53F` | 192 | Body | `Class2Enter` | Class-2 toggle/enter body. |

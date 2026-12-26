@@ -1286,8 +1286,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | kept |
 | $A4E6 | `Bank02_DisplayObject_FadeOut` | `DisplayObjectOp_FadeOut` | `DisplayObjectOp_FadeOut` | kept |
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
-| $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_TileRowUpload_819A` | `DisplayObjectOp_TileRowUpload_819A` | probable |
-| $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_TileRowUpload_819C` | `DisplayObjectOp_TileRowUpload_819C` | probable |
+| $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_Palette819ALoad` | `DisplayObjectOp_Palette819ALoad` | probable |
+| $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_Palette819CLoad` | `DisplayObjectOp_Palette819CLoad` | probable |
 | $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_VramTilemapUpload` | `DisplayObjectOp_VramTilemapUpload` | kept |
 | $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_DescriptorHide` | `DisplayObjectOp_DescriptorHide` | kept |
 | $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | kept |
@@ -1329,8 +1329,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AA8B | `Bank02_FarCall_CA67` | `Palette819C_Rotate_Far` | `Palette819C_Rotate_Far` | read |
 | $AA90 | `Bank02_FarCall_CA8E` | `Palette819C_Save_Far` | `Palette819C_Save_Far` | read |
 | $AA95 | `Bank02_FarCall_CAAF` | `Palette819C_Restore_Far` | `Palette819C_Restore_Far` | read |
-| $AA9A | `Bank02_FarCall_CAD6` | `TileRowQueue819A_Far` | `TileRowQueue819A_Far` | read |
-| $AA9F | `Bank02_FarCall_CAF4` | `TileRowQueue819C_Far` | `TileRowQueue819C_Far` | read |
+| $AA9A | `Bank02_FarCall_CAD6` | `Palette819A_LoadObject_Far` | `Palette819A_LoadObject_Far` | read |
+| $AA9F | `Bank02_FarCall_CAF4` | `Palette819C_LoadObject_Far` | `Palette819C_LoadObject_Far` | read |
 | $AAA4 | `Bank02_FarCall_CB14` | `InitTilemapBuffer_Far` | `InitTilemapBuffer_Far` | read |
 | $AAAE | `Bank02_FarCall_CD9E` | `ResolveTilemapAddress_Far` | `ResolveTilemapAddress_Far` | read |
 | $AAB3 | `Bank02_FarCall_CE8E` | `FreeTilemapBlock_Far` | `FreeTilemapBlock_Far` | read |
@@ -1381,7 +1381,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C529 | `Bank02_FarCall_DFF2` | `PaletteIndexOf_Far` | `PaletteIndexOf_Far` | read |
 | $C52E | `FUN_00c52e` | `PaletteSave_Far` | `PaletteSave_Far` | read |
 | $C533 | `Bank02_FarCall_E071` | `InitDisplayObjectPool_Far` | `InitDisplayObjectPool_Far` | read |
-| $C53D | `FUN_00c53d` | `UploadDescriptorToVram_Far` | `UploadDescriptorToVram_Far` | kept |
+| $C53D | `FUN_00c53d` | `ObjectPaletteCopy_Far` | `ObjectPaletteCopy_Far` | kept |
 | $C542 | `Bank02_FarCall_E406` | `CreateDisplayObject_Far` | `CreateDisplayObject_Far` | read |
 | $C547 | `FUN_00c547` | `RebuildDisplayObjectPair_Far` | `RebuildDisplayObjectPair_Far` | kept |
 | $C54C | `Bank02_FarCall_E7A9` | `UpdateDisplayObject_Far` | `UpdateDisplayObject_Far` | read |
@@ -1390,7 +1390,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C565 | `FUN_00c565` | `Class2Enter_Far` | `Class2Enter_Far` | probable |
 | $C56A | `Bank02_FarCall_E939` | `FindDisplayObject_Far` | `FindDisplayObject_Far` | read |
 | $C56F | `FUN_00c56f` | `PaletteB_Far` | `PaletteB_Far` | probable |
-| $C574 | `FUN_00c574` | `PaletteA_Far` | `PaletteA_Far` | probable |
+| $C574 | `FUN_00c574` | `ObjectSpriteRebuild_Far` | `ObjectSpriteRebuild_Far` | probable |
 | $C579 | `FUN_00c579` | `Class2AssignLinkIndex_Far` | `Class2AssignLinkIndex_Far` | probable |
 | $C57E | `FUN_00c57e` | `LinkSpriteFirstPass_Far` | `LinkSpriteFirstPass_Far` | kept |
 | $C583 | `FUN_00c583` | `LinkSpriteSecondPass_Far` | `LinkSpriteSecondPass_Far` | kept |
@@ -1570,8 +1570,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 |---|---|---|---|---|
 | $C000 | `Bank09_Thunk_C000` | `InitTileRowBuffer_Entry` | `InitTileRowBuffer_Entry` | kept |
 | $C004 | `Bank09_InitTileRowBuffer` | `InitTileRowBuffer` | `InitTileRowBuffer` | kept |
-| $C037 | `Bank09_TileRowUpload_819C` | `TileRowUpload_819C` | `TileRowUpload_819C` | probable |
-| $C086 | `Bank09_TileRowUpload_819A` | `TileRowUpload_819A` | `TileRowUpload_819A` | probable |
+| $C037 | `Bank09_TileRowUpload_819C` | `Palette819C_LoadObject` | `Palette819C_LoadObject` | probable |
+| $C086 | `Bank09_TileRowUpload_819A` | `Palette819A_LoadObject` | `Palette819A_LoadObject` | probable |
 | $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
 | $C115 | `Bank09_QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | kept |
 | $C155 | `Bank09_ExpandCompressedTiles` | `ExpandCompressedTiles` | `ExpandCompressedTiles` | kept |
@@ -1629,10 +1629,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $CA92 | `Bank09_TileRowSaveB` | `Palette819C_Save` | `Palette819C_Save` | read |
 | $CAAF | `Bank09_Thunk_CAAF` | `Palette819C_Restore_Entry` | `Palette819C_Restore_Entry` | read |
 | $CAB3 | `Bank09_TileRowRestoreB` | `Palette819C_Restore` | `Palette819C_Restore` | read |
-| $CAD6 | `Bank09_Thunk_CAD6` | `TileRowQueue819A_Entry` | `TileRowQueue819A_Entry` | probable |
-| $CADA | `Bank09_TileRowQueue819A` | `TileRowQueue819A` | `TileRowQueue819A` | probable |
-| $CAF4 | `Bank09_Thunk_CAF4` | `TileRowQueue819C_Entry` | `TileRowQueue819C_Entry` | probable |
-| $CAF8 | `Bank09_TileRowQueue819C` | `TileRowQueue819C` | `TileRowQueue819C` | probable |
+| $CAD6 | `Bank09_Thunk_CAD6` | `Palette819A_LoadObjectDb7F_Entry` | `Palette819A_LoadObjectDb7F_Entry` | probable |
+| $CADA | `Bank09_TileRowQueue819A` | `Palette819A_LoadObjectDb7F` | `Palette819A_LoadObjectDb7F` | probable |
+| $CAF4 | `Bank09_Thunk_CAF4` | `Palette819C_LoadObjectDb7F_Entry` | `Palette819C_LoadObjectDb7F_Entry` | probable |
+| $CAF8 | `Bank09_TileRowQueue819C` | `Palette819C_LoadObjectDb7F` | `Palette819C_LoadObjectDb7F` | probable |
 | $CB14 | `Bank09_Thunk_CB14` | `InitTilemapBuffer_Entry` | `InitTilemapBuffer_Entry` | kept |
 | $CB18 | `Bank09_InitTilemapBuffer` | `InitTilemapBuffer` | `InitTilemapBuffer` | kept |
 | $CB4E | `Bank09_Thunk_CB4E` | `FreeTilemapBuffer_Entry` | `FreeTilemapBuffer_Entry` | kept |
@@ -1754,9 +1754,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
 | $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
 | $E323 | `Bank09_BuildDisplayObjectPair` | `BuildDisplayObjectPair` | `BuildDisplayObjectPair` | kept |
-| $E373 | `Bank09_Thunk_E373` | `UploadDescriptorToVram_Entry` | `UploadDescriptorToVram_Entry` | kept |
+| $E373 | `Bank09_Thunk_E373` | `ObjectPaletteCopy_Entry` | `ObjectPaletteCopy_Entry` | kept |
 | $E377 | `Bank09_UploadDescriptorToVram` | `ObjectPaletteCopy` | `ObjectPaletteCopy` | kept |
-| $E3DD | `Bank09_QueueDescriptorUpload` | `QueueDescriptorUpload` | `QueueDescriptorUpload` | kept |
+| $E3DD | `Bank09_QueueDescriptorUpload` | `ObjectPaletteLoad` | `ObjectPaletteLoad` | kept |
 | $E406 | `Bank09_Thunk_E406` | `CreateDisplayObject_Entry` | `CreateDisplayObject_Entry` | kept |
 | $E40A | `Bank09_CreateDisplayObject` | `CreateDisplayObject` | `CreateDisplayObject` | kept |
 | $E47C | `Bank09_Thunk_E47C` | `Class2Enter_Entry` | `Class2Enter_Entry` | probable |
@@ -1829,9 +1829,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $F0CE | `Bank09_UploadObjectTiles` | `UploadObjectTiles` | `UploadObjectTiles` | kept |
 | $F128 | `Bank09_ComputeObjectTileAddress` | `ComputeObjectTileAddress` | `ComputeObjectTileAddress` | kept |
 | $F15D | `Bank09_CopyObjectTileData` | `CopyObjectTileData` | `CopyObjectTileData` | kept |
-| $F1ED | `Bank09_ComputeObjectVramAddress` | `ComputeObjectVramAddress` | `ComputeObjectVramAddress` | kept |
+| $F1ED | `Bank09_ComputeObjectVramAddress` | `ValueRandomReduce` | `ValueRandomReduce` | kept |
 | $F241 | `Bank09_UploadObjectPalette` | `UploadObjectPalette` | `UploadObjectPalette` | kept |
-| $F299 | `Bank09_UploadObjectDescriptor` | `UploadObjectDescriptor` | `UploadObjectDescriptor` | kept |
+| $F299 | `Bank09_UploadObjectDescriptor` | `MonsterNameCopy` | `MonsterNameCopy` | kept |
 | $F2DF | `Bank09_Thunk_F2DF` | `ComputeObjectBounds_Entry` | `ComputeObjectBounds_Entry` | kept |
 | $F2E3 | `Bank09_ComputeObjectBounds` | `ComputeObjectBounds` | `ComputeObjectBounds` | kept |
 | $F33A | `Bank09_BuildTileObject` | `BuildTileObject` | `BuildTileObject` | kept |

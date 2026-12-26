@@ -777,7 +777,7 @@
                 "FreeSpriteOrderTable_Far": { "start": 83206, "end": 83211, "type": "Code" },
                 "PaletteAlloc_Far": { "start": 83211, "end": 83256, "type": "Code" },
                 "FreeDisplayObjectPool_Far": { "start": 83256, "end": 83261, "type": "Code" },
-                "UploadDescriptorToVram_Far": { "start": 83261, "end": 83281, "type": "Code" },
+                "ObjectPaletteCopy_Far": { "start": 83261, "end": 83281, "type": "Code" },
                 "RenderDisplayObject_Far": { "start": 83281, "end": 83291, "type": "Code" },
                 "FreeDisplayObject_Far": { "start": 83291, "end": 83366, "type": "Code" },
                 "AddSignedPositionPair_Far": { "start": 83366, "end": 83386, "type": "Code" },
@@ -1016,7 +1016,7 @@
             "scene": "display_objects",
             "parts": {
                 "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
-                "TileRowUpload_819C": { "start": 311351, "end": 313022, "type": "Code" },
+                "Palette819C_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
                 "RecordDispatch_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
