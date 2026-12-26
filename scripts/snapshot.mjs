@@ -1,0 +1,151 @@
+// Measures one commit of dev while others go on working, and leaves a branch that can go to main.
+//
+//   npm run snapshot [-- "<paragraph>" ...]    each text goes below the message of the commits, such as Co-Authored-By
+//     --dry-run          only says which games have an older report than their map
+//     --ref=<commit>     another commit than the newest of dev
+//     --base=<commit>    what it goes to: origin/main, which is fetched first
+//     --all              measures every game, also those whose report is up to date
+//     --jobs=<n>         how many games at a time (3)
+//
+// Everything happens in a worktree in the temp folder, with a local/ of its own and the packages of package.json, which
+// are those that main is tested with. So files that agents have not committed do not count, and nothing here changes:
+// not the files, not the index, not dev, not local/. It ends with a branch snapshot/<date>-<commit>, or with none when
+// anything failed. It never pushes. dev does not need the branch back: the next snapshot takes over what main has.
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { toolBuilds, toolState } from './tools.mjs';
+
+function git(cwd, args, { input, may = false } = {}) {
+    const run = spawnSync('git', args, { cwd, input, encoding: 'utf-8', maxBuffer: 1 << 28 });
+    if (run.status !== 0 && !may) throw new Error(`git ${args[0]} failed: ${`${run.stdout ?? ''}${run.stderr ?? run.error?.message ?? ''}`.trim()}`);
+    return run.status === 0 ? run.stdout.trimEnd() : null;   // `status` lines may begin with a space
+}
+const list = text => (text ?? '').split('\0').filter(Boolean);
+const romVariable = (id, region) => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
+
+/**
+ * The regions whose report does not belong to the map of `commit`: [{ id, region, why }]. Reads only what is committed.
+ * With `core`, also those measured with another build of gaia-core: agents run the newest one, and a map can need what is
+ * not published yet. The version alone does not say it.
+ */
+export function outdated(root, commit, { all = false, core = null } = {}) {
+    const json = path => JSON.parse(git(root, ['show', `${commit}:${path}`], { may: true }) ?? 'null'), found = [];
+    const files = path => list(git(root, ['ls-tree', '-z', '--name-only', commit, '--', path]));
+    for (const id of files('games/').map(path => path.slice('games/'.length))) {
+        const manifest = json(`games/${id}/game.json`);
+        if (!manifest) continue;
+        const folder = git(root, ['rev-parse', `${commit}:games/${id}`]), traces = files(`metrics/${id}/traces/`).filter(f => f.endsWith('.json'));
+        for (const region of Object.keys(manifest.regions)) {
+            const report = json(`metrics/${id}/${region}.json`), own = traces.filter(f => json(f).region === region).map(f => f.split('/').at(-1)).sort();
+            const why = !report ? 'was never measured' : report.folder !== folder ? `its map changed after ${report.date}`
+                : JSON.stringify(own) !== JSON.stringify([...report.traces ?? []].sort()) ? 'its traces changed' : core && report.core?.build !== core ? 'was measured with another build of gaia-core' : all ? 'measured again (--all)' : null;
+            if (why) found.push({ id, region, why });
+        }
+    }
+    return found;
+}
+
+/**
+ * Merges `base` into the worktree. A report and its history are one thing: when both sides measured a region, those of
+ * the worktree stay, and not a mixture of both.
+ */
+export function mergeBase(dir, base, message) {
+    if (git(dir, ['merge-base', '--is-ancestor', base, 'HEAD'], { may: true }) !== null) return false;
+    const from = git(dir, ['merge-base', base, 'HEAD']);
+    git(dir, ['merge', '--quiet', '--no-ff', '--no-commit', base], { may: true });
+    if (git(dir, ['rev-parse', '--verify', '--quiet', 'MERGE_HEAD'], { may: true }) === null) throw new Error(`cannot merge ${base}`);
+    const reports = new Set(list(git(dir, ['diff', '-z', '--name-only', from, 'HEAD', '--', 'metrics'])).filter(f => /^metrics\/[^/]+\/[^/]+\.json$/.test(f)).map(f => f.replace(/(\.history)?\.json$/, '')));
+    for (const name of reports) for (const path of list(git(dir, ['ls-tree', '-z', '--name-only', 'HEAD', '--', `${name}.json`, `${name}.history.json`]))) git(dir, ['checkout', 'HEAD', '--', path]);
+    const left = list(git(dir, ['diff', '-z', '--name-only', '--diff-filter=U']));
+    if (left.length) throw new Error(`${base} has changes that dev does not have, and they conflict: ${left.join(', ')}. Merge it into dev first`);
+    git(dir, ['commit', '--quiet', '--file=-'], { input: message });
+    return true;
+}
+
+/** Runs a script of the worktree. { ok, out } */
+const node = (dir, env, ...args) => new Promise(done => {
+    const run = spawn(process.execPath, args, { cwd: dir, env: { ...process.env, ...env } });
+    let out = '';
+    for (const stream of [run.stdout, run.stderr]) stream.setEncoding('utf-8').on('data', text => { out += text; });
+    run.on('error', error => done({ ok: false, out: error.message })).on('close', status => done({ ok: status === 0, out }));
+});
+
+const STEPS = {
+    install(dir) {
+        const run = spawnSync('npm install --ignore-scripts --no-package-lock --no-audit --no-fund --prefer-offline', { cwd: dir, shell: true, encoding: 'utf-8' });
+        if (run.status !== 0) throw new Error(`npm install failed: ${run.stdout}${run.stderr}`);
+    },
+    measure: (dir, env, id) => node(dir, env, 'scripts/metrics.mjs', 'run', id, '--write'),
+    check: (dir, env, base) => node(dir, env, 'scripts/metrics.mjs', 'check', `--base=${base}`, '--branch=main'),
+};
+
+/** Returns { branch, commit, measured }, or null when `dryRun`. `steps` replaces what needs npm or a ROM */
+export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = false, dryRun = false, jobs = 3, texts = [], steps = {}, env = process.env, log = console.log } = {}) {
+    const { install, measure, check } = { ...STEPS, ...steps }, started = Date.now(), commit = git(root, ['rev-parse', '--verify', `${ref}^{commit}`]), short = commit.slice(0, 7);
+    git(root, ['rev-parse', '--verify', `${base}^{commit}`]);
+    const show = regions => { for (const { id, region, why } of regions) log(`  ${`${id} ${region}`.padEnd(16)} ${why}`); if (!regions.length) log('  every report is up to date'); };
+    log(`${ref} is at ${short}: ${git(root, ['log', '-1', '--format=%s', commit])}`);
+    if (dryRun) {
+        show(outdated(root, commit, { all }));
+        log('A real run also measures what was measured with another gaia-core than the published one');
+        return null;
+    }
+
+    const branch = `snapshot/${new Date().toISOString().slice(0, 10)}-${short}`;
+    if (git(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`], { may: true })) throw new Error(`there is a branch ${branch} already. To make it again: git branch -D ${branch}`);
+    const temp = mkdtempSync(join(tmpdir(), 'gaia-snapshot-')), dir = join(temp, 'games'), local = join(temp, 'local'), message = text => [text, ...texts].join('\n\n');
+    let done = false, added = false;
+    try {
+        git(root, ['worktree', 'add', '--quiet', '-b', branch, dir, commit]);
+        added = true;
+        mkdirSync(local);
+        install(dir);   // before the first commit: its check needs a package
+        if (mergeBase(dir, base, message(`Merge ${base} into the snapshot of ${ref} at ${short}`))) log(`Merged ${base}`);
+        const regions = outdated(dir, 'HEAD', { all, core: toolBuilds(toolState(dir)).core }), games = [...new Set(regions.map(r => r.id))];
+        show(regions);
+        const without = regions.filter(({ id, region }) => !env[romVariable(id, region)]);
+        if (without.length) throw new Error(`these have to be measured, and their ROM is not set in .env.local: ${without.map(r => `${r.id} ${r.region}`).join(', ')}`);
+        const failed = [], queue = [...games];
+        await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => {
+            for (let id; (id = queue.shift());) {
+                const from = Date.now(), { ok, out } = await measure(dir, { GAIA_LOCAL: local }, id);
+                log(`  ${id}: ${ok ? 'measured' : 'FAILED'} in ${Math.round((Date.now() - from) / 1000)} s`);
+                if (!ok) failed.push(`${id}: ${out.trim().split('\n').slice(-6).join('\n    ')}`);
+            }
+        }));
+        if (failed.length) throw new Error(`could not measure with the published packages of package.json\n  ${failed.join('\n  ')}\nIf it passes in this folder, the map needs a gaia-kit that is not published yet: release that, and change package.json`);
+        const changed = list(git(dir, ['status', '--porcelain', '-z', '--no-renames', '--untracked-files=all'])).map(line => line.slice(3)), other = changed.filter(f => !f.startsWith('metrics/'));
+        if (other.length) throw new Error(`measuring changed more than the reports: ${other.join(', ')}`);
+        if (changed.length) {
+            git(dir, ['add', '--', 'metrics']);
+            git(dir, ['commit', '--quiet', '--file=-'], { input: message(`Metrics of ${games.join(', ')}, measured at ${short}`) });
+        }
+        const result = await check(dir, { GAIA_LOCAL: local }, base);
+        log(`\nAs a pull request to main:\n${result.out.trimEnd()}`);
+        if (!result.ok) throw new Error('main would refuse this. Repair it on dev, commit, and make a new snapshot');
+        done = true;
+        log(`\nReady after ${Math.round((Date.now() - started) / 1000)} s: ${branch}. Nothing was pushed. To send it to main:\n  git push origin ${branch}\n  then open a pull request from it to main`);
+        return { branch, commit: git(dir, ['rev-parse', 'HEAD']), measured: games };
+    } finally {
+        if (added && git(root, ['worktree', 'remove', '--force', dir], { may: true }) === null) log(`Could not remove the worktree ${dir}: close what uses it, then git worktree remove --force "${dir}"`);
+        else rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+        if (added && !done) git(root, ['branch', '--quiet', '-D', branch], { may: true });
+    }
+}
+
+if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
+    const root = resolve(import.meta.dirname, '..'), args = process.argv.slice(2), value = name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+    if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
+    try {
+        const unknown = args.find(a => a.startsWith('--') && !/^--(dry-run|all|(ref|base|jobs)=.+)$/.test(a)), jobs = Number(value('jobs') ?? 3);
+        if (unknown) throw new Error(`unknown option ${unknown}`);
+        if (!Number.isInteger(jobs) || jobs < 1) throw new Error('--jobs= needs a number from 1');
+        for (const [name, path] of Object.entries(process.env)) if (/_ROM$/.test(name) && path) process.env[name] = resolve(root, path);   // the worktree is elsewhere
+        const dryRun = args.includes('--dry-run');
+        if (!dryRun && !value('base') && git(root, ['fetch', '--quiet', 'origin', 'main'], { may: true }) === null) throw new Error('cannot fetch origin/main. Without a network: --base=origin/main takes the one that is here');
+        await snapshot(root, { ref: value('ref'), base: value('base'), all: args.includes('--all'), dryRun, jobs, texts: args.filter(a => !a.startsWith('--')) });
+    } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
+}

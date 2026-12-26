@@ -1,0 +1,79 @@
+// A snapshot measures a commit, whatever lies in the folder, and leaves the folder as it is.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { folderId } from '../scripts/results.mjs';
+import { outdated, snapshot } from '../scripts/snapshot.mjs';
+
+function repository(t) {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-snap-test-')), logged = [];
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe', encoding: 'utf-8' }).trim();
+    const put = (at, path, data) => { mkdirSync(dirname(join(at, path)), { recursive: true }); writeFileSync(join(at, path), typeof data === 'string' ? data : JSON.stringify(data, null, 2)); };
+    const write = (path, data) => put(root, path, data), save = text => { git('add', '--all'); git('commit', '-qm', text); };
+    const report = (at, id, note) => { put(at, `metrics/${id}/us.json`, { date: '2026-12-26', folder: folderId(at, id), traces: [], note }); put(at, `metrics/${id}/us.history.json`, { note }); };
+    git('init', '-q', '-b', 'dev'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid'); git('config', 'core.autocrlf', 'false');
+    for (const id of ['one', 'two']) { write(`games/${id}/game.json`, { regions: { us: {} } }); write(`games/${id}/a.json`, '1'); report(root, id, 'start'); }
+    save('start'); git('branch', 'main');
+    const steps = { install() {}, check: () => ({ ok: true, out: 'fine' }), measure: (dir, env, id) => { report(dir, id, `measured ${readFileSync(join(dir, `games/${id}/a.json`), 'utf-8')}`); return { ok: true, out: '' }; } };
+    const run = (options = {}) => snapshot(root, { base: 'main', env: { ONE_US_ROM: 'x', TWO_US_ROM: 'x' }, log: text => logged.push(text), ...options, steps: { ...steps, ...options.steps } });
+    const at = (ref, path) => git('show', `${ref}:${path}`), left = () => [git('worktree', 'list').split('\n').length, git('branch', '--list', 'snapshot/*')];
+    return { git, write, save, report, run, at, left, root, logged };
+}
+
+test('a snapshot measures what is committed, and only what is outdated; the folder stays as it is', async t => {
+    const { git, write, save, run, at, root, left } = repository(t);
+    write('games/one/a.json', '2'); save('one: work');
+    write('games/one/a.json', '3'); write('games/two/a.json', '3'); git('add', 'games/two');   // two agents at work
+    const before = [git('status', '--porcelain'), git('rev-parse', 'dev')];
+    let local;
+    const { branch, measured } = await run({ texts: ['Co-Authored-By: X <x@example.invalid>'], steps: { install: dir => { local = dir; } } });
+    assert.deepEqual(measured, ['one']);
+    assert.equal(JSON.parse(at(branch, 'metrics/one/us.json')).note, 'measured 2');
+    assert.equal(at(branch, 'games/one/a.json'), '2');
+    assert.match(git('log', '-1', '--format=%B', branch), /^Metrics of one, measured at \w{7}\n\nCo-Authored-By: X/);
+    assert.deepEqual([git('status', '--porcelain'), git('rev-parse', 'dev')], before);
+    assert.deepEqual([outdated(root, branch), existsSync(local), left()[0]], [[], false, 1]);
+    await assert.rejects(run(), /there is a branch snapshot/);
+});
+
+test('a dry run says what is outdated and makes nothing', async t => {
+    const { write, save, run, left, logged } = repository(t);
+    write('games/two/a.json', '2'); write('metrics/one/traces/us-title.json', { region: 'us' }); save('work');
+    assert.equal(await run({ dryRun: true }), null);
+    assert.match(logged.join('\n'), /one us +its traces changed\n +two us +its map changed after 2026-12-26/);
+    assert.deepEqual(left(), [1, '']);
+});
+
+test('a report of another gaia-core is outdated, also when the map is the same', t => {
+    const { root } = repository(t);
+    assert.deepEqual(outdated(root, 'dev'), []);
+    assert.deepEqual(outdated(root, 'dev', { core: 'published' }).map(r => `${r.id}: ${r.why}`), ['one: was measured with another build of gaia-core', 'two: was measured with another build of gaia-core']);
+});
+
+test('what main measured meanwhile never mixes with a report of dev, and main can take the branch', async t => {
+    const { git, write, save, report, run, at, root } = repository(t);
+    // The snapshot before this one, on main only
+    git('switch', '-q', 'main'); report(root, 'one', 'main'); report(root, 'two', 'main'); write('fix.txt', 'x'); save('snapshot before');
+    git('switch', '-q', 'dev'); write('games/one/a.json', '2'); report(root, 'one', 'dev'); save('one: work');
+    const { branch, measured } = await run();
+    assert.deepEqual(measured, []);
+    assert.deepEqual(['one/us', 'one/us.history', 'two/us', 'two/us.history'].map(f => JSON.parse(at(branch, `metrics/${f}.json`)).note), ['dev', 'dev', 'main', 'main']);
+    assert.equal(at(branch, 'fix.txt'), 'x');
+    git('switch', '-q', 'main'); git('merge', '-q', '--ff-only', branch);
+});
+
+test('when something fails, no branch and no worktree stay', async t => {
+    const { git, write, save, run, left } = repository(t);
+    write('games/one/a.json', '2'); save('one: work');
+    await assert.rejects(run({ steps: { measure: () => ({ ok: false, out: 'bytes differ' }) } }), /could not measure with .*\n +one: bytes differ/);
+    await assert.rejects(run({ steps: { check: () => ({ ok: false, out: '' }) } }), /main would refuse this/);
+    await assert.rejects(run({ steps: { measure: (dir) => { writeFileSync(join(dir, 'games/one/a.json'), '9'); return { ok: true }; } } }), /more than the reports: games\/one\/a\.json/);
+    await assert.rejects(run({ env: {} }), /ROM is not set in \.env\.local: one us/);
+    git('switch', '-q', 'main'); write('games/one/a.json', '7'); save('only on main'); git('switch', '-q', 'dev');
+    await assert.rejects(run(), /they conflict: games\/one\/a\.json/);
+    assert.deepEqual(left(), [1, '']);
+});

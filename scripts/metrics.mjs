@@ -113,7 +113,7 @@ export function testAndMeasure(root, id, only, { top, quiet = false } = {}) {
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
             const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top });
-            if (!report) throw new Error(`${id} ${region}: ${out.trim()}`);
+            if (!report) throw new Error(`${id} ${region}: ${out.trim()}${state === 'PASS' ? '' : `\nThe byte-exact test before it: ${`${run.stdout}${run.stderr}`.trim().split('\n').at(-1)}`}`);
             if (!quiet) console.log(`${out.trimEnd()}\n  Byte-exact test: ${state}`);
             reports.push(report);
         }
