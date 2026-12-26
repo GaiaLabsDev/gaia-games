@@ -64,16 +64,16 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 
 | Type | List | Body after the type byte | What the handler does |
 |---|---|---|---|
-| `03` `trigger_scene_change` | trigger | Byte, `@map_entry` | `Trigger03SceneChange` → `TriggerStartSceneChange` puts `SceneChangeFromRecord` in slot `$0F00`, which copies body +4 to `$03A8` and sets `$03AC`. 514 records |
-| `04` | trigger | Byte, `@map_entry` | `Trigger04OpenDoor`: plays sound `$30`, steps through the tile changes of the list `$C5:56F2`[argument] (3-byte pointers), then the scene change |
-| `05` | trigger | Byte, `@map_entry` | `Trigger05LockedDoor`: scene change if flag 500 + argument is set, otherwise `$A9` = `$0204` |
-| `19` | trigger | Byte, `@map_entry` | `Trigger19`: as `05`, with the flag number read from the byte table `$C5:5D12` (argument × 2), then like `04` |
-| `0B` `23` | trigger | Byte, `@map_entry` | `Trigger0B`, `Trigger23`: scene change if `$80` = 0, otherwise `$A9` = `$0205` / `$0204` (`$80` is the search mode: 0 the player stands on the cell, `TriggerFindAt`; `$FFFF` the player walks against the cell ahead, `TriggerFindStep`; 1 the X button is pressed facing it, `TriggerFindType`) |
-| `2D` | trigger | Byte, `@map_entry` | `Trigger2D`: `$80` = 0 scene change, `$FFFF` sets `$A9` = `$0204`, 1 spawns an object |
+| `03` `trigger_scene_change` | trigger | Byte, `@map_entry` | `SceneChangeTrigger` → `TriggerStartSceneChange` puts `SceneChangeFromRecord` in slot `$0F00`, which copies body +4 to `$03A8` and sets `$03AC`. 514 records |
+| `04` | trigger | Byte, `@map_entry` | `OpenDoorTrigger`: plays sound `$30`, steps through the tile changes of the list `$C5:56F2`[argument] (3-byte pointers), then the scene change |
+| `05` | trigger | Byte, `@map_entry` | `LockedDoorTrigger`: scene change if flag 500 + argument is set, otherwise `$A9` = `$0204` |
+| `19` | trigger | Byte, `@map_entry` | `FlagTileStepTrigger`: as `05`, with the flag number read from the byte table `$C5:5D12` (argument × 2), then like `04` |
+| `0B` `23` | trigger | Byte, `@map_entry` | `SwitchDoorTrigger`, `OnceSwitchDoorTrigger`: scene change if `$80` = 0, otherwise `$A9` = `$0205` / `$0204` (`$80` is the search mode: 0 the player stands on the cell, `TriggerFindAt`; `$FFFF` the player walks against the cell ahead, `TriggerFindStep`; 1 the X button is pressed facing it, `TriggerFindType`) |
+| `2D` | trigger | Byte, `@map_entry` | `TileStepTrigger`: `$80` = 0 scene change, `$FFFF` sets `$A9` = `$0204`, 1 spawns an object |
 | `25` | trigger | Byte, `@map_entry` | `QuakeSceneChange`: once (`$08F3`), waits `$40` frames in slot `$0F00`, then the scene change |
 | `33` | trigger | Byte, `@map_entry` | `QuakeSceneChangeIfFlag`: as `25`, only if flag argument is set |
 | `21` | trigger | Byte, `@map_entry` | the shared empty handler: 5 records, no effect |
-| `02` | trigger | Byte, `@Binary` | 125 records, all pointing into the `$D7` text bank (`Trigger02Text`, not read yet) |
+| `02` | trigger | Byte, `@Binary` | 125 records, all pointing into the `$D7` text bank (`TextTrigger`, not read yet) |
 | `05` | event | Byte, `@map_entry` | `ShowOpenDoor`: only if flag 500 + argument is set; reads the list `$C5:5759`[argument] |
 | `0B` `19` `23` | event | Byte, `@map_entry` | spawn an object that keeps the record pointer in +`$60` |
 | `33` | event | Byte, `@map_entry` | `SpriteIfFlag`: spawns an object if flag argument is set |
@@ -85,6 +85,8 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `06` `event_person` | event | Byte direction, Byte person number, Word | `PersonEvent`: spawns a person; the number selects text and look ([text.md](text.md)). 200 records |
 | `1D` `29` `0E` `18` | event | Byte, `@Text` | a text; zero in most `0E` and `18` records |
 | `02` | trigger | Byte, `@Text` | a text (signs, books). 125 records |
+
+Player action `$0204` shows `text_it_is_locked` ("It is locked.") and `$0205` shows `text_chest_is_locked`: the high byte picks text table 2 of `text_tables_050007`, the low byte the entry (`MenuFieldTalkStart`).
 
 Other types keep five raw bytes (`trigger_body`, `event_body`). Trigger type `2C` (20 records) has the empty handler in the trigger table.
 

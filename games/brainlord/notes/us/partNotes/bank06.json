@@ -17,7 +17,9 @@
     "return_point_table": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
     "room_buffer_routine_sets": "Two records for room header +48 (struct room_buffer_routines): RoomBufferRoutinesStart copies $800 bytes from the source to $7E:9800, and RoomBufferRoutinesObject runs the four routines each frame on $7E:9800, 9840, 9C00 and 9C40, then uploads to the VRAM word. No room header points here (+48 is 0 in every room), so neither record is used.",
     "shields_table_0603E1": "Record by shield id.",
+    "text_chest_is_locked": "Player action $0205 (text table 2, entry 5).",
     "text_empty": "An empty text. Texts branch to it to say nothing ([IF:n,] in about 200 texts), and the text engine and persons compare a text pointer with it to mean no text.",
+    "text_it_is_locked": "Player action $0204 (text table 2, entry 4).",
     "text_person_unused": "A blank text: the person texts $C9-$CC point here.",
     "text_question_end": "An empty text: the yes/no questions of the item menu and the name entry end with [IF:0,] to it.",
     "weapons_table_060348": "Record by weapon id."

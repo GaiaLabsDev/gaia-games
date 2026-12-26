@@ -1707,7 +1707,7 @@
                 "anim_def_027A0F": { "start": 162319, "end": 162352, "type": "anim_def" },
                 "DoorCheckObject": { "start": 162352, "end": 162752, "type": "Code" },
                 "trigger_direction_bits": { "start": 162752, "end": 162756, "type": "Byte" },
-                "Trigger02Text": { "start": 162756, "end": 163843, "type": "Code" }
+                "TextTrigger": { "start": 162756, "end": 163843, "type": "Code" }
             }
         },
         "floor_switches_and_doors": {
@@ -1951,12 +1951,12 @@
                 "BlockDrop": { "start": 164060, "end": 164952, "type": "Code" }
             }
         },
-        "trigger_2d": {
+        "tile_step_trigger": {
             "scene": "castle_2",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Trigger2D": { "start": 169572, "end": 169794, "type": "Code" }
+                "TileStepTrigger": { "start": 169572, "end": 169794, "type": "Code" }
             }
         },
         "giant_skeleton": {

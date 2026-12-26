@@ -205,7 +205,7 @@ Used only in this area
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
 | `$C2:80DC` | 892 | `block_drop` | yes |  | load event 13 |
-| `$C2:9664` | 222 | `trigger_2d` | yes | castle_2 | tile trigger 2D |
+| `$C2:9664` | 222 | `tile_step_trigger` | yes | castle_2 | tile trigger 2D |
 | `$C3:537F` | 2067 | `giant_skeleton` | yes |  | type 15 |
 | `$C3:9C83` | 612 | `pig_drummer_2` |  |  | type 22 |
 | `$D4:4FC9` | 719 | `ice_block` | yes |  | load event 14 |
