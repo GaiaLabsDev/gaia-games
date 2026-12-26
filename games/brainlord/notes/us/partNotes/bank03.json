@@ -570,6 +570,7 @@
     "WallTest": "Property at $72, $74 with the special case of wall mask $50.",
     "WallTestCenter": "WallTest at the object's own position.",
     "woodnor_arrow_anims": "The arrow animations of the player's bow (arrow_anims) by direction, for the shot of WoodnorSpawnShotObject.",
+    "woodnor_shot_start_offsets": "X and Y offset from the woodnor at which its shot starts, by direction (up, right, down, left).",
     "Woodnor2Object": "Object spawned by Woodnor2.",
     "WoodnorAnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "WoodnorHitCheck": "Sets its hit box; unless its hit timer runs, the attack, magic and shield checks, and hits the player when none of them hit it.",

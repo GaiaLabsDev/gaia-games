@@ -430,6 +430,7 @@
     "226072": "woodnor_anims",
     "226080": "woodnor_shoot_anims",
     "226088": "woodnor_arrow_anims",
+    "226112": "woodnor_shot_start_offsets",
     "226999": "armored_giant_down_anim",
     "227016": "armored_giant_left_anim",
     "227033": "armored_giant_right_anim",

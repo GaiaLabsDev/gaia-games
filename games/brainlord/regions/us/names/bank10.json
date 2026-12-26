@@ -57,6 +57,7 @@
     "1055052": "jade_touch_box",
     "1055092": "jade_beside_player_offsets",
     "1055096": "jade_beside_player_offsets_vram",
+    "1055112": "jade_walk_speeds",
     "1055128": "jade_react_box",
     "1055136": "jade_near_player_box",
     "1055146": "jade_anim_lists",

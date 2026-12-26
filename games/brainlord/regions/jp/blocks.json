@@ -923,7 +923,7 @@
                 "tile_box_1010F9": { "start": 1052921, "end": 1052953, "type": "tile_box" },
                 "jade_beside_player_offsets": { "start": 1052953, "end": 1052957, "type": "Word" },
                 "jade_beside_player_offsets_vram": { "start": 1052957, "end": 1052973, "type": "Word" },
-                "words_10112D": { "start": 1052973, "end": 1052989, "type": "Word" },
+                "jade_walk_speeds": { "start": 1052973, "end": 1052989, "type": "vector" },
                 "jade_react_box": { "start": 1052989, "end": 1052997, "type": "box" },
                 "jade_near_player_box": { "start": 1052997, "end": 1053005, "type": "box" },
                 "words_10114D": { "start": 1053005, "end": 1053007, "type": "Word" },
@@ -1791,7 +1791,7 @@
                 "Event07Object": { "start": 1325571, "end": 1326251, "type": "Code" },
                 "speeds_2px_by_direction": { "start": 1326251, "end": 1326253, "type": "Word" },
                 "speeds_2px_by_direction_y": { "start": 1326253, "end": 1326267, "type": "Word" },
-                "words_143CBB": { "start": 1326267, "end": 1326283, "type": "Word" },
+                "events0731_block_probe_offsets": { "start": 1326267, "end": 1326283, "type": "vector" },
                 "frame_def_143CCB": { "start": 1326283, "end": 1326314, "type": "frame_def" }
             }
         },
@@ -2019,8 +2019,8 @@
             "index": 3840,
             "parts": {
                 "Event12": { "start": 1332980, "end": 1333573, "type": "Code" },
-                "words_145945": { "start": 1333573, "end": 1333589, "type": "Word" },
-                "words_145955": { "start": 1333589, "end": 1333605, "type": "Word" },
+                "event12_block_speeds": { "start": 1333573, "end": 1333589, "type": "vector" },
+                "event12_block_probe_offsets": { "start": 1333589, "end": 1333605, "type": "vector" },
                 "event12_direction_bits": { "start": 1333605, "end": 1333609, "type": "Byte" }
             }
         },
@@ -2319,7 +2319,7 @@
                 "woodnor_arrow_anims": { "start": 226088, "end": 226096, "type": "&anim_def$C2" },
                 "box_037330": { "start": 226096, "end": 226104, "type": "box" },
                 "box_037338": { "start": 226104, "end": 226112, "type": "box" },
-                "words_037340": { "start": 226112, "end": 226128, "type": "Word" },
+                "woodnor_shot_start_offsets": { "start": 226112, "end": 226128, "type": "vector" },
                 "box_037350": { "start": 226128, "end": 226160, "type": "box" }
             }
         },
@@ -2476,9 +2476,9 @@
                 "scorpion_attack_anims": { "start": 1342544, "end": 1342552, "type": "&anim_def$D4" },
                 "scorpion_start_box_a": { "start": 1342552, "end": 1342560, "type": "box" },
                 "scorpion_start_box_b": { "start": 1342560, "end": 1342568, "type": "box" },
-                "words_147C68": { "start": 1342568, "end": 1342584, "type": "Word" },
+                "scorpion_shot_start_offsets": { "start": 1342568, "end": 1342584, "type": "vector" },
                 "scorpion_shot_hit_box": { "start": 1342584, "end": 1342616, "type": "box" },
-                "words_147C98": { "start": 1342616, "end": 1342632, "type": "Word" }
+                "scorpion_shot_speeds": { "start": 1342616, "end": 1342632, "type": "vector" }
             }
         }
     },
