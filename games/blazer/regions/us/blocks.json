@@ -6,6 +6,7 @@
             }
         },
         "engine_unreferenced_code": {
+            "movable": true,
             "parts": {
                 "DebugPollPad2": { "start": 517, "end": 781, "type": "Code" },
                 "DebugHexDigits": { "start": 781, "end": 797, "type": "Binary" },
@@ -224,6 +225,7 @@
             }
         },
         "unreferenced_stubs_bank1f": {
+            "movable": true,
             "parts": {
                 "KillSelfStubA": { "start": 1040320, "end": 1040323, "type": "Code" },
                 "KillSelfStubB": { "start": 1042281, "end": 1042284, "type": "Code" }
@@ -239,6 +241,7 @@
     "grass_valley": {
         "gv_boss_metal_mantis": {
             "scene": "leos_paintings",
+            "movable": true,
             "parts": {
                 "gv_boss_metal_mantis_0031AD": { "start": 12717, "end": 13254, "type": "Code" }
             }
@@ -402,6 +405,7 @@
             }
         },
         "gv_multi_area_actors": {
+            "movable": true,
             "parts": {
                 "gv_obj_push_zone_setup_01AFFD": { "start": 110589, "end": 110658, "type": "Code" },
                 "gv_push_zones_underground_west_01B042": { "start": 110658, "end": 110945, "type": "PushZone" },
@@ -409,6 +413,7 @@
             }
         },
         "gv_enemy_green_humanoid": {
+            "movable": true,
             "parts": {
                 "gv_enemy_green_humanoid_0FAA49": { "start": 1026633, "end": 1026703, "type": "Code" }
             }
@@ -425,6 +430,7 @@
         },
         "gv_leos_paintings_enemies": {
             "scene": "leos_paintings",
+            "movable": true,
             "parts": {
                 "gv_enemy_yellow_knight_0FAD2A": { "start": 1027370, "end": 1027813, "type": "Code" },
                 "gv_enemy_metal_crawler_0FAEE5": { "start": 1027813, "end": 1027908, "type": "Code" },
@@ -438,6 +444,7 @@
     "greenwood": {
         "gw_boss_light_water_fire_statues": {
             "scene": "lostside_marsh",
+            "movable": true,
             "parts": {
                 "gw_boss_light_water_fire_statues_0033C6": { "start": 13254, "end": 15939, "type": "Code" }
             }
@@ -515,6 +522,7 @@
             }
         },
         "gw_actor_fixed_gem_pickup": {
+            "movable": true,
             "parts": {
                 "gw_actor_fixed_gem_pickup_01E4BB": { "start": 124091, "end": 124099, "type": "Code" }
             }
@@ -542,6 +550,7 @@
             }
         },
         "gw_enemies_without_placement": {
+            "movable": true,
             "parts": {
                 "gw_unused_enemy_still_0FB680": { "start": 1029760, "end": 1029781, "type": "Code" },
                 "gw_unused_enemy_turret_0FB6F8": { "start": 1029880, "end": 1030296, "type": "Code" }
@@ -551,6 +560,7 @@
     "st_elles": {
         "se_boss_floating_skull": {
             "scene": "ghost_ship",
+            "movable": true,
             "parts": {
                 "se_boss_floating_skull_003E43": { "start": 15939, "end": 16635, "type": "Code" },
                 "se_boss_skull_halt_0040FB": { "start": 16635, "end": 16642, "type": "Code" }
@@ -558,6 +568,7 @@
         },
         "se_ghost_ship_enemies": {
             "scene": "ghost_ship",
+            "movable": true,
             "parts": {
                 "se_enemy_purple_worm_004102": { "start": 16642, "end": 16800, "type": "Code" },
                 "se_enemy_ghost_ship_torch_0041A0": { "start": 16800, "end": 16968, "type": "Code" },
@@ -646,6 +657,7 @@
             }
         },
         "w2_effect_player_overlay": {
+            "movable": true,
             "parts": {
                 "w2_effect_player_overlay_0FA6F5": { "start": 1025781, "end": 1025953, "type": "Code" }
             }
@@ -657,6 +669,7 @@
         },
         "se_seabed_of_st_elles_enemies": {
             "scene": "seabed_of_st_elles",
+            "movable": true,
             "parts": {
                 "se_enemy_sea_urchin_0FBB1F": { "start": 1030943, "end": 1031032, "type": "Code" },
                 "se_enemy_jellyfish_0FBBA3": { "start": 1031075, "end": 1031202, "type": "Code" },
@@ -666,12 +679,14 @@
             }
         },
         "se_unused_enemy_drifting": {
+            "movable": true,
             "parts": {
                 "se_unused_enemy_drifting_0FBB78": { "start": 1031032, "end": 1031075, "type": "Code" }
             }
         },
         "se_st_elles_coast_enemies": {
             "scene": "st_elles_coast",
+            "movable": true,
             "parts": {
                 "se_obj_lightning_pyramid_0FBF25": { "start": 1031973, "end": 1032097, "type": "Code" },
                 "se_obj_durean_vent_0FBFA1": { "start": 1032097, "end": 1032119, "type": "Code" },
@@ -688,6 +703,7 @@
     "mountain_of_souls": {
         "ms_boss_poseidon": {
             "scene": "mountain_of_souls_dungeon",
+            "movable": true,
             "parts": {
                 "ms_boss_poseidon_004299": { "start": 17049, "end": 18009, "type": "Code" }
             }
@@ -777,12 +793,14 @@
         },
         "ms_enemy_ice_maker": {
             "scene": "mountain_of_souls_dungeon",
+            "movable": true,
             "parts": {
                 "ms_enemy_ice_maker_0FCFD6": { "start": 1036246, "end": 1036376, "type": "Code" }
             }
         },
         "ms_enemy_ice_crystal": {
             "scene": "snow_mountain",
+            "movable": true,
             "parts": {
                 "ms_enemy_ice_crystal_0FD058": { "start": 1036376, "end": 1036571, "type": "Code" }
             }
@@ -853,6 +871,7 @@
         },
         "ll_laboratory_dungeon_enemies": {
             "scene": "laboratory_dungeon",
+            "movable": true,
             "parts": {
                 "ll_enemy_mini_race_car_0FD275": { "start": 1036917, "end": 1037125, "type": "Code" },
                 "ll_enemy_mini_bulldozer_0FD345": { "start": 1037125, "end": 1037314, "type": "Code" },
@@ -864,6 +883,7 @@
         },
         "ll_town_models_enemies": {
             "scene": "town_models",
+            "movable": true,
             "parts": {
                 "ll_enemy_toy_soldier_0FD944": { "start": 1038660, "end": 1038822, "type": "Code" },
                 "ll_enemy_toy_spear_0FD9E6": { "start": 1038822, "end": 1039085, "type": "Code" },
@@ -876,6 +896,7 @@
     "magridds_castle": {
         "mc_boss_demon_falcon": {
             "scene": "airship_dock",
+            "movable": true,
             "parts": {
                 "mc_boss_demon_falcon_004BEE": { "start": 19438, "end": 19851, "type": "Code" }
             }
@@ -986,6 +1007,7 @@
     "world_of_evil": {
         "we_deathtolls_shrine_actors": {
             "scene": "deathtolls_shrine",
+            "movable": true,
             "parts": {
                 "we_boss_deathtoll_mage_004D8B": { "start": 19851, "end": 20301, "type": "Code" },
                 "we_boss_deathtoll_mage_handover_004F4D": { "start": 20301, "end": 20547, "type": "Code" },
@@ -996,6 +1018,7 @@
         },
         "we_obj_master_shrine_event": {
             "scene": "up_above",
+            "movable": true,
             "parts": {
                 "we_obj_master_shrine_event_01EC4B": { "start": 126027, "end": 126573, "type": "Code" },
                 "asciistring_01EEC5": { "start": 126661, "end": 126666, "type": "ASCIIString" }
@@ -1003,6 +1026,7 @@
         },
         "we_evil_world_actors": {
             "scene": "evil_world",
+            "movable": true,
             "parts": {
                 "we_obj_phoenix_call_scene_01EE6D": { "start": 126573, "end": 126661, "type": "Code" },
                 "we_obj_dazzling_space_hazard_01EECA": { "start": 126666, "end": 126707, "type": "Code" },
@@ -1014,6 +1038,7 @@
         },
         "we_fx_battle_bg2_hofs_bands": {
             "scene": "deathtolls_shrine",
+            "movable": true,
             "parts": {
                 "we_fx_battle_bg2_hofs_bands_01F14F": { "start": 127311, "end": 127482, "type": "Code" }
             }
@@ -1160,6 +1185,7 @@
     },
     "library": {
         "lib_map_scroll_and_redraw": {
+            "movable": true,
             "order": -1,
             "parts": {
                 "AimCameraAtPlayer": { "start": 65536, "end": 65641, "type": "Code" },
@@ -1220,6 +1246,7 @@
             }
         },
         "lib_system_helpers": {
+            "movable": true,
             "order": -1,
             "parts": {
                 "ResetHdmaQueue": { "start": 71774, "end": 71790, "type": "Code" },
@@ -1260,6 +1287,7 @@
             }
         },
         "lib_inventory_store": {
+            "movable": true,
             "order": -1,
             "parts": {
                 "StoreInventoryEntry": { "start": 73977, "end": 74040, "type": "Code" }
@@ -1314,6 +1342,7 @@
             }
         },
         "lib_arithmetic": {
+            "movable": true,
             "order": -1,
             "parts": {
                 "Multiply8x8": { "start": 78289, "end": 78312, "type": "Code" },
@@ -1342,6 +1371,7 @@
             }
         },
         "lib_save_system": {
+            "movable": true,
             "parts": {
                 "SaveGameToSlot": { "start": 159972, "end": 160050, "type": "Code" },
                 "LoadGameFromSlot": { "start": 160050, "end": 160110, "type": "Code" },
@@ -1370,6 +1400,7 @@
             }
         },
         "lib_map_index_helpers": {
+            "movable": true,
             "parts": {
                 "PixelToMapIndex": { "start": 160440, "end": 160486, "type": "Code" },
                 "PixelToBg1VramAddr": { "start": 160486, "end": 160538, "type": "Code" },
@@ -1378,6 +1409,7 @@
             }
         },
         "lib_bit_array": {
+            "movable": true,
             "parts": {
                 "SetBitInArray": { "start": 160584, "end": 160628, "type": "Code" },
                 "ClearBitInArray": { "start": 160628, "end": 160674, "type": "Code" },
