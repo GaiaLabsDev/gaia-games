@@ -149,7 +149,7 @@
     "SignExtendByteToX": "Returns in X the low byte of A, sign-extended to 16 bits.",
     "SpawnTableLookup": "Returns in X the word of battle unit X (its number, (X - $6000) >> 8) in the word table at $7F:6F00. battle_status_display also lists numbers to draw at $7F:6F00; whether the two are the same table at different times is open.",
     "sprite_frame_pointers": "105 pointers to sprite frames (96 different ones), indexed by frame number x 2 (ObjectLoadFrame, SpriteCanvasBuild).",
-    "sprite_frames": "The sprite frames, from $09:B0D2: each is a count byte (bit 7: palette objectPaletteAlt), two origin bytes, then 3 bytes per piece (tile, x, y). The last frame is at $09:BAA1-$09:BAAF.",
+    "sprite_frames": "The sprite frames, from $09:B0D2, typed sprite_frame: a count byte (bits 0-6: the number of pieces; bit 7: palette objectPaletteAlt), two origin bytes, then the pieces, sprite_piece: tile, x, y. 98 frames run back to back to $09:BAAF; 96 of them have a pointer in sprite_frame_pointers. The count byte keeps bit 7, so a frame with it set ends at the next frame label: all 24 such frames are followed by one.",
     "sprite_frames_fill": "Zeros from the end of the last frame to $09:BBFF.",
     "sprite_layouts": "16 sprite layouts (sprite-layout-3x3, 10 bytes): 9 tile numbers of a 3 x 3 sprite by rows (0 = no tile there), then the offsets byte (high nibble x, low nibble y, each minus 8). SpriteLayoutAddress picks layout n at 10 * n for an object whose sheet byte has bit 7 clear; FaceViewIndex and FaceSpritesWrite read them for the party portraits.",
     "SpriteCountForRect": "Returns in A the number of 16 x 16 sprites that cover a rectangle of Y-low by Y-high tiles: each rounded up to even, halved, and multiplied. Was ComputeRowFactor.",
