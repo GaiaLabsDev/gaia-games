@@ -3644,25 +3644,9 @@
     },
     "MapHeader": {"types":["Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Word","Word","Word"]},
     "MapTrigger": {"types":["Byte","Byte","Byte","Byte","Word"]},
-    "MapPaletteList": {
-        "types": [
-            "Byte",
-            "Word[@0]"
-        ]
-    },
-    "MapSlotEntry": {
-        "types": [
-            "Byte",
-            "Byte",
-            "Byte"
-        ]
-    },
-    "MapSlotList": {
-        "types": [
-            "Byte",
-            "MapSlotEntry[@0]"
-        ]
-    },
+    "MapPaletteList": {"types":["Byte","Word[@0]"]},
+    "MapSlotEntry": {"types":["Byte","Byte","Byte"]},
+    "MapSlotList": {"types":["Byte","MapSlotEntry[@0]"]},
     "Script29CallLong2": {
         "parent": "Script",
         "discriminator": 41,
@@ -3910,6 +3894,12 @@
         "types": [
             "Word",
             "SoundBlock[@0]"
+        ]
+    },
+    "MapWordList": {
+        "types": [
+            "Byte",
+            "Word[@0]"
         ]
     }
 }
