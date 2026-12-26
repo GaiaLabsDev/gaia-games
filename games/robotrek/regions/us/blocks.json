@@ -25,9 +25,8 @@
                 "binary_0095C6": { "start": 38342, "end": 38351, "type": "Binary" },
                 "code_0095CF": { "start": 38351, "end": 38468, "type": "Code" },
                 "word_009644": { "start": 38468, "end": 38596, "type": "Word" },
-                "code_0096C4": { "start": 38596, "end": 47658, "type": "Code" },
+                "code_0096C4": { "start": 38596, "end": 41222, "type": "Code" },
                 "word_00BA2A": { "start": 47658, "end": 47670, "type": "Word" },
-                "CopNpcSpawnGate": { "start": 47670, "end": 56350, "type": "Code" },
                 "byte_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
                 "code_00DC26": { "start": 56358, "end": 61732, "type": "Code" },
                 "word_00F124": { "start": 61732, "end": 61796, "type": "Word" },
@@ -284,7 +283,509 @@
         "unk13_list_0CEDA8": { "start": 847272, "end": 847596, "type": "&unk13", "movable": true },
         "string_table_0FB654": { "start": 1029716, "end": 1032105, "type": "&String!", "base": 0 },
         "unk36_list_108000": { "start": 1081344, "end": 1101232, "type": "&unk36" },
-        "unk36_list_10D000": { "start": 1101824, "end": 1112900, "type": "&unk36" }
+        "unk36_list_10D000": { "start": 1101824, "end": 1112900, "type": "&unk36" },
+        "cop_handlers_control_flow": {
+            "parts": {
+                "CopGosub": { "start": 41222, "end": 41238, "type": "Code" },
+                "CopReturn": { "start": 41238, "end": 41258, "type": "Code" },
+                "CopReturnMain": { "start": 41258, "end": 41265, "type": "Code" },
+                "CopGosubFar": { "start": 41265, "end": 41300, "type": "Code" },
+                "CopReturnFar": { "start": 41300, "end": 41332, "type": "Code" },
+                "CopRepeatBegin": { "start": 41332, "end": 41352, "type": "Code" },
+                "CopRepeatYield": { "start": 41352, "end": 41378, "type": "Code" },
+                "CopRepeatContinue": { "start": 41378, "end": 41404, "type": "Code" },
+                "CopGotoFar": { "start": 41433, "end": 41460, "type": "Code" },
+                "CopQueuePlayerScript": { "start": 42899, "end": 42933, "type": "Code" }
+            }
+        },
+        "cop_handlers_event_flags": {
+            "parts": {
+                "CopWaitFlag": { "start": 41404, "end": 41433, "type": "Code" },
+                "CopSetFlag": { "start": 41460, "end": 41475, "type": "Code" },
+                "CopBranchIfFlag": { "start": 41475, "end": 41504, "type": "Code" },
+                "CopBranchIfFlags": { "start": 41504, "end": 41643, "type": "Code" },
+                "CopGiveReward": { "start": 41643, "end": 41729, "type": "Code" },
+                "CopApplyFlagReset": { "start": 42368, "end": 42391, "type": "Code" }
+            }
+        },
+        "cop_handlers_proximity": {
+            "parts": {
+                "CopBranchIfInRect": { "start": 41729, "end": 41815, "type": "Code" },
+                "CopBranchIfNear": { "start": 41815, "end": 41939, "type": "Code" },
+                "CopBranchIfAtXyFacing": { "start": 41939, "end": 41985, "type": "Code" },
+                "CopBranchIfRelXyFacing": { "start": 41985, "end": 42018, "type": "Code" },
+                "CopBranchIfXFacing": { "start": 42018, "end": 42054, "type": "Code" },
+                "CopBranchIfRelXFacing": { "start": 42054, "end": 42072, "type": "Code" },
+                "CopBranchIfYFacing": { "start": 42072, "end": 42108, "type": "Code" },
+                "CopBranchIfRelYFacing": { "start": 42108, "end": 42126, "type": "Code" },
+                "CopBranchIfActorAtXy": { "start": 42126, "end": 42190, "type": "Code" }
+            }
+        },
+        "cop_handlers_map_placement": {
+            "parts": {
+                "CopTeleportXyFacing": { "start": 42190, "end": 42230, "type": "Code" },
+                "CopRequestMap": { "start": 42230, "end": 42283, "type": "Code" },
+                "CopQueueMapAlt": { "start": 42283, "end": 42330, "type": "Code" },
+                "CopBranchIfMap": { "start": 42330, "end": 42368, "type": "Code" }
+            }
+        },
+        "cop_handlers_dialog": {
+            "parts": {
+                "CopChoiceMenu": { "start": 42391, "end": 42451, "type": "Code" },
+                "CopShowDialog": { "start": 42451, "end": 42518, "type": "Code" },
+                "CopChoiceMenuNoBank": { "start": 42518, "end": 42559, "type": "Code" },
+                "CopShowDialogNow": { "start": 42559, "end": 42592, "type": "Code" },
+                "CopShowDialogBank8": { "start": 42592, "end": 42659, "type": "Code" },
+                "CopShowDialogFar": { "start": 42659, "end": 42707, "type": "Code" }
+            }
+        },
+        "cop_handlers_interact": {
+            "parts": {
+                "CopSetInteract": { "start": 42707, "end": 42723, "type": "Code" },
+                "CopSetInteractAlt": { "start": 42723, "end": 42739, "type": "Code" }
+            }
+        },
+        "cop_handlers_bg_tile_attrs": {
+            "parts": {
+                "CopPaintTileAttrs": { "start": 42739, "end": 42803, "type": "Code" }
+            }
+        },
+        "cop_handlers_switch": {
+            "parts": {
+                "CopSwitchParam": { "start": 42803, "end": 42850, "type": "Code" },
+                "CopSwitchCounter": { "start": 42850, "end": 42899, "type": "Code" }
+            }
+        },
+        "cop_handlers_wander": {
+            "parts": {
+                "CopWanderRectAnim": { "start": 42933, "end": 42960, "type": "Code" },
+                "CopWanderRect": { "start": 42960, "end": 43126, "type": "Code" },
+                "CopSetMoveProfile": { "start": 43126, "end": 43143, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_follow": {
+            "parts": {
+                "CopSnapToPlayerIfFlag": { "start": 43143, "end": 43197, "type": "Code" },
+                "CopClaimFollowerSlot": { "start": 43197, "end": 43358, "type": "Code" },
+                "CopFollowerStep": { "start": 43358, "end": 43678, "type": "Code" },
+                "CopFollowerStepAnim": { "start": 43678, "end": 43706, "type": "Code" }
+            }
+        },
+        "cop_handlers_chase": {
+            "parts": {
+                "CopChaseStepAnim": { "start": 43706, "end": 43734, "type": "Code" },
+                "CopChaseStep": { "start": 43734, "end": 44208, "type": "Code" }
+            }
+        },
+        "cop_handlers_rng": {
+            "parts": {
+                "CopRngTick": { "start": 44208, "end": 44218, "type": "Code" }
+            }
+        },
+        "cop_handlers_ui_focus": {
+            "parts": {
+                "CopSetFocusId": { "start": 44218, "end": 44239, "type": "Code" }
+            }
+        },
+        "cop_handlers_input": {
+            "parts": {
+                "CopUnmaskInput": { "start": 44239, "end": 44254, "type": "Code" },
+                "CopMaskInput": { "start": 44254, "end": 44272, "type": "Code" },
+                "CopBindPadHandler": { "start": 44272, "end": 44295, "type": "Code" },
+                "CopInstallPadProfile": { "start": 44295, "end": 44311, "type": "Code" },
+                "CopDispatchPad": { "start": 44311, "end": 44545, "type": "Code" },
+                "CopWaitPad": { "start": 44545, "end": 44573, "type": "Code" },
+                "CopWaitPadAck": { "start": 44573, "end": 44604, "type": "Code" },
+                "CopBranchIfPad": { "start": 44604, "end": 44624, "type": "Code" },
+                "CopBranchIfPadClear": { "start": 44624, "end": 44644, "type": "Code" }
+            }
+        },
+        "cop_handlers_audio": {
+            "parts": {
+                "CopPlayMusic": { "start": 44644, "end": 44689, "type": "Code" },
+                "CopPlayMusicFade": { "start": 44689, "end": 44734, "type": "Code" },
+                "CopRestoreMusic": { "start": 44734, "end": 44791, "type": "Code" },
+                "CopApuWrite0": { "start": 44791, "end": 44811, "type": "Code" },
+                "CopApuWrite1": { "start": 44811, "end": 44831, "type": "Code" },
+                "CopQueueSfx3": { "start": 44831, "end": 44851, "type": "Code" },
+                "CopQueueSfx2": { "start": 44851, "end": 44871, "type": "Code" },
+                "CopQueueSfxWord": { "start": 44871, "end": 44886, "type": "Code" }
+            }
+        },
+        "cop_handlers_collision": {
+            "parts": {
+                "CopSolidOn": { "start": 44886, "end": 44903, "type": "Code" },
+                "CopSolidOff": { "start": 44903, "end": 44920, "type": "Code" },
+                "CopSolidOnAt": { "start": 44920, "end": 44945, "type": "Code" },
+                "CopSolidOffAt": { "start": 44945, "end": 44970, "type": "Code" },
+                "CopSampleTileAt": { "start": 44970, "end": 44995, "type": "Code" },
+                "CopProbeBlocked": { "start": 44995, "end": 45012, "type": "Code" }
+            }
+        },
+        "cop_handlers_metatiles": {
+            "parts": {
+                "CopBranchIfTile": { "start": 45012, "end": 45064, "type": "Code" },
+                "CopBranchIfTileAt": { "start": 45064, "end": 45124, "type": "Code" },
+                "CopSetTile": { "start": 45124, "end": 45151, "type": "Code" },
+                "CopSetTileAt": { "start": 45151, "end": 45223, "type": "Code" },
+                "CopDrawTileAt": { "start": 45223, "end": 45233, "type": "Code" },
+                "CopRefreshTileAt": { "start": 45233, "end": 45321, "type": "Code" },
+                "CopRedrawTileRows": { "start": 45321, "end": 45469, "type": "Code" }
+            }
+        },
+        "cop_handlers_movement": {
+            "parts": {
+                "CopStepBegin": { "start": 45469, "end": 45582, "type": "Code" },
+                "CopStepEnd": { "start": 45582, "end": 45691, "type": "Code" },
+                "CopWalkToX": { "start": 45691, "end": 45804, "type": "Code" },
+                "CopWalkToY": { "start": 45804, "end": 45889, "type": "Code" },
+                "CopWalkSeeks": { "start": 45889, "end": 46173, "type": "Code" }
+            }
+        },
+        "cop_handlers_tracked_ids": {
+            "parts": {
+                "CopClaimId": { "start": 46173, "end": 46198, "type": "Code" },
+                "CopReleaseId": { "start": 46198, "end": 46235, "type": "Code" },
+                "CopBranchIfSlotsBelow": { "start": 46235, "end": 46265, "type": "Code" },
+                "CopBranchIfIdClaimed": { "start": 46320, "end": 46366, "type": "Code" },
+                "CopBranchIfFocusId": { "start": 46366, "end": 46387, "type": "Code" }
+            }
+        },
+        "cop_handlers_focus_interact": {
+            "parts": {
+                "CopSetFocusBind": { "start": 46265, "end": 46298, "type": "Code" },
+                "CopResumeDeferredInteract": { "start": 46298, "end": 46320, "type": "Code" }
+            }
+        },
+        "cop_handlers_currency": {
+            "parts": {
+                "CopAddGp": { "start": 46387, "end": 46403, "type": "Code" },
+                "CopSpendGp": { "start": 46403, "end": 46438, "type": "Code" },
+                "CopBranchIfCanAfford": { "start": 46438, "end": 46463, "type": "Code" }
+            }
+        },
+        "cop_handlers_shop": {
+            "parts": {
+                "CopLoadShopInventory": { "start": 46463, "end": 46546, "type": "Code" }
+            }
+        },
+        "cop_handlers_progression": {
+            "parts": {
+                "CopAwardExp": { "start": 46546, "end": 46620, "type": "Code" },
+                "CopBranchIfLevelGe": { "start": 46620, "end": 46643, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_check": {
+            "parts": {
+                "CopBranchIfCompanions": { "start": 46643, "end": 46692, "type": "Code" }
+            }
+        },
+        "cop_handlers_interact_wait": {
+            "parts": {
+                "CopWaitFacingAnim": { "start": 46692, "end": 46704, "type": "Code" },
+                "CopWaitFacing": { "start": 46704, "end": 46845, "type": "Code" }
+            }
+        },
+        "cop_handlers_menu": {
+            "parts": {
+                "CopOpenStatusMenu": { "start": 46845, "end": 46871, "type": "Code" },
+                "CopOpenRobotConfigMenu": { "start": 46871, "end": 46897, "type": "Code" },
+                "CopSaveGame": { "start": 46897, "end": 46916, "type": "Code" }
+            }
+        },
+        "cop_handlers_camera": {
+            "parts": {
+                "CopCameraScroll": { "start": 46916, "end": 47042, "type": "Code" },
+                "CopCameraReturn": { "start": 47042, "end": 47111, "type": "Code" },
+                "CopScreenShake": { "start": 47111, "end": 47366, "type": "Code" },
+                "CopCameraScrollAwait": { "start": 47366, "end": 47570, "type": "Code" },
+                "CopSpawnScreenEffect": { "start": 47570, "end": 47620, "type": "Code" },
+                "CopCameraYShake": { "start": 47620, "end": 47658, "type": "Code" }
+            }
+        },
+        "cop_handlers_npc_lifecycle": {
+            "parts": {
+                "CopNpcSpawnGate": { "start": 47670, "end": 47691, "type": "Code" },
+                "CopNpcIdleGuard": { "start": 47691, "end": 47746, "type": "Code" },
+                "CopNpcBusyWait": { "start": 47746, "end": 47779, "type": "Code" }
+            }
+        },
+        "cop_handlers_combat": {
+            "parts": {
+                "CopCombatSolidGate": { "start": 47779, "end": 47810, "type": "Code" },
+                "CopCombatResultPoll": { "start": 47810, "end": 47874, "type": "Code" },
+                "CopEncounterGate": { "start": 47874, "end": 48041, "type": "Code" }
+            }
+        },
+        "cop_handlers_spawn_gate": {
+            "parts": {
+                "CopGateFlagExpr": { "start": 48041, "end": 48186, "type": "Code" },
+                "CopGateFlag": { "start": 48186, "end": 48213, "type": "Code" },
+                "CopGateMap": { "start": 48213, "end": 48258, "type": "Code" }
+            }
+        },
+        "cop_handlers_bcd_counter": {
+            "parts": {
+                "CopBranchIfCounter": { "start": 48258, "end": 48306, "type": "Code" },
+                "CopSetCounter": { "start": 48306, "end": 48395, "type": "Code" }
+            }
+        },
+        "cop_handlers_spawn_effect": {
+            "parts": {
+                "CopSpawnEffect": { "start": 48395, "end": 48479, "type": "Code" }
+            }
+        },
+        "cop_handlers_proximity_3way": {
+            "parts": {
+                "CopBranchX3way": { "start": 48479, "end": 48522, "type": "Code" },
+                "CopBranchY3way": { "start": 48522, "end": 48565, "type": "Code" }
+            }
+        },
+        "cop_handlers_companion_sprite": {
+            "parts": {
+                "CopCompanionSpriteReset": { "start": 48565, "end": 48622, "type": "Code" },
+                "CopCompanionSpriteSet": { "start": 48622, "end": 48702, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_setup": {
+            "parts": {
+                "CopSetAnim": { "start": 48702, "end": 48723, "type": "Code" },
+                "CopSetAnimVx": { "start": 48723, "end": 48756, "type": "Code" },
+                "CopSetAnimVy": { "start": 48756, "end": 48789, "type": "Code" },
+                "CopSetAnimVxy": { "start": 48789, "end": 48834, "type": "Code" },
+                "CopSetAnimSpd": { "start": 48834, "end": 48864, "type": "Code" },
+                "CopSetAnimSpdVx": { "start": 48864, "end": 48906, "type": "Code" },
+                "CopSetAnimSpdVy": { "start": 48906, "end": 48948, "type": "Code" },
+                "CopSetAnimSpdVxy": { "start": 48948, "end": 49002, "type": "Code" },
+                "CopSetAnimStep": { "start": 49002, "end": 49029, "type": "Code" },
+                "CopSetAnimSpdFacing": { "start": 49029, "end": 49038, "type": "Code" },
+                "CopSetAnimFacing": { "start": 49038, "end": 49069, "type": "Code" },
+                "CopSetAnimSprmap": { "start": 49069, "end": 49106, "type": "Code" },
+                "CopSetAnimAccel": { "start": 49106, "end": 49147, "type": "Code" }
+            }
+        },
+        "cop_handlers_child_sprite": {
+            "parts": {
+                "CopSpawnChildGuarded": { "start": 49147, "end": 49250, "type": "Code" },
+                "CopSpawnChildGuardedW": { "start": 49250, "end": 49308, "type": "Code" },
+                "CopSpawnChild": { "start": 49308, "end": 49405, "type": "Code" },
+                "CopSpawnChildW": { "start": 49405, "end": 49455, "type": "Code" }
+            }
+        },
+        "cop_handlers_render_config": {
+            "parts": {
+                "CopSetSprmapRenderSpd": { "start": 49455, "end": 49464, "type": "Code" },
+                "CopSetSprmapRender": { "start": 49464, "end": 49520, "type": "Code" },
+                "CopSpawnRenderActorSpd": { "start": 49520, "end": 49529, "type": "Code" },
+                "CopSpawnRenderActor": { "start": 49529, "end": 49617, "type": "Code" },
+                "CopSetBitmapOverlaySpd": { "start": 49617, "end": 49626, "type": "Code" },
+                "CopSetBitmapOverlay": { "start": 49626, "end": 49695, "type": "Code" },
+                "CopCopyOamBlock": { "start": 49841, "end": 49892, "type": "Code" },
+                "CopSprmapRenderWait": { "start": 49892, "end": 49925, "type": "Code" },
+                "CopSprmapRenderWaitMulti": { "start": 49925, "end": 49962, "type": "Code" },
+                "CopBitmapRenderWait": { "start": 49962, "end": 49977, "type": "Code" },
+                "CopBitmapRenderWaitMulti": { "start": 49977, "end": 49996, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_wait": {
+            "parts": {
+                "CopWaitAnimDone": { "start": 49695, "end": 49714, "type": "Code" },
+                "CopWaitAnimFrames": { "start": 49714, "end": 49737, "type": "Code" },
+                "CopWaitAnimClearSprmap": { "start": 49737, "end": 49761, "type": "Code" },
+                "CopAnimUntilInteractDestroy": { "start": 49761, "end": 49786, "type": "Code" },
+                "CopAnimStepTick": { "start": 49786, "end": 49827, "type": "Code" },
+                "CopChildWait": { "start": 49827, "end": 49841, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_spawn": {
+            "parts": {
+                "CopSpawnActorHead": { "start": 49996, "end": 50070, "type": "Code" },
+                "CopSpawnActorChild": { "start": 50070, "end": 50108, "type": "Code" },
+                "CopSpawnActorChildFlags": { "start": 50108, "end": 50155, "type": "Code" },
+                "CopSpawnActorChildOffset": { "start": 50155, "end": 50230, "type": "Code" },
+                "CopSpawnActorChildOffsetFlags": { "start": 50230, "end": 50314, "type": "Code" },
+                "CopSpawnActorChildXy": { "start": 50314, "end": 50370, "type": "Code" },
+                "CopSpawnActorChildXyFlags": { "start": 50370, "end": 50435, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_spawn_render": {
+            "parts": {
+                "CopSpawnRenderHead": { "start": 50435, "end": 50506, "type": "Code" },
+                "CopSpawnRenderChild": { "start": 50506, "end": 50544, "type": "Code" },
+                "CopSpawnRenderChildCounter": { "start": 50544, "end": 50591, "type": "Code" },
+                "CopSpawnRenderChildFlags": { "start": 50591, "end": 50638, "type": "Code" },
+                "CopSpawnRenderChildOffset": { "start": 50638, "end": 50713, "type": "Code" },
+                "CopSpawnRenderChildOffsetFlags": { "start": 50713, "end": 50797, "type": "Code" },
+                "CopSpawnRenderChildXy": { "start": 50797, "end": 50853, "type": "Code" },
+                "CopSpawnRenderChildXyFlags": { "start": 50853, "end": 50918, "type": "Code" },
+                "CopSpawnRenderChildOffsetCounter": { "start": 50918, "end": 51002, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_destroy": {
+            "parts": {
+                "CopDestroySelf": { "start": 51002, "end": 51012, "type": "Code" },
+                "CopDestroySelfAndChildren": { "start": 51012, "end": 51022, "type": "Code" }
+            }
+        },
+        "cop_handlers_velocity_set": {
+            "parts": {
+                "CopSetVelocityX": { "start": 51022, "end": 51042, "type": "Code" },
+                "CopSetVelocityY": { "start": 51042, "end": 51062, "type": "Code" },
+                "CopSetVelocityXy": { "start": 51062, "end": 51096, "type": "Code" }
+            }
+        },
+        "cop_handlers_position_adjust": {
+            "parts": {
+                "CopAdjustPosX": { "start": 51096, "end": 51123, "type": "Code" },
+                "CopAdjustPosY": { "start": 51123, "end": 51140, "type": "Code" },
+                "CopAdjustPosXy": { "start": 51140, "end": 51178, "type": "Code" }
+            }
+        },
+        "cop_handlers_tile_collision": {
+            "parts": {
+                "CopCheckTileRight": { "start": 51178, "end": 51203, "type": "Code" },
+                "CopCheckTileLeft": { "start": 51203, "end": 51228, "type": "Code" },
+                "CopCheckTileUp": { "start": 51228, "end": 51253, "type": "Code" },
+                "CopCheckTileDown": { "start": 51253, "end": 51278, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_move_response": {
+            "parts": {
+                "CopMoveResponseHoriz": { "start": 51278, "end": 51405, "type": "Code" },
+                "CopMoveResponseVert": { "start": 51405, "end": 51532, "type": "Code" },
+                "CopMoveResponseIdle": { "start": 51532, "end": 51649, "type": "Code" }
+            }
+        },
+        "cop_handlers_screen_edge_branch": {
+            "parts": {
+                "CopBranchScreenTop": { "start": 51649, "end": 51682, "type": "Code" },
+                "CopBranchScreenBottom": { "start": 51682, "end": 51707, "type": "Code" },
+                "CopBranchScreenLeft": { "start": 51707, "end": 51740, "type": "Code" },
+                "CopBranchScreenRight": { "start": 51740, "end": 51769, "type": "Code" }
+            }
+        },
+        "cop_handlers_sprite_attribs": {
+            "parts": {
+                "CopSetSpritePriority": { "start": 51769, "end": 51794, "type": "Code" },
+                "CopSetSpritePalette": { "start": 51794, "end": 51819, "type": "Code" },
+                "CopSetSpriteNametable": { "start": 51819, "end": 51844, "type": "Code" }
+            }
+        },
+        "cop_handlers_render_source_load": {
+            "parts": {
+                "CopLoadSpritemap": { "start": 51844, "end": 51899, "type": "Code" },
+                "CopLoadBitmap": { "start": 51899, "end": 51931, "type": "Code" },
+                "CopLoadPortrait": { "start": 51931, "end": 52024, "type": "Code" }
+            }
+        },
+        "cop_handlers_script_yield": {
+            "parts": {
+                "CopMarkResume": { "start": 52024, "end": 52036, "type": "Code" },
+                "CopYield": { "start": 52036, "end": 52048, "type": "Code" },
+                "CopYieldToDelay": { "start": 52048, "end": 52077, "type": "Code" },
+                "CopYieldTo": { "start": 52077, "end": 52100, "type": "Code" },
+                "CopSetResume": { "start": 52100, "end": 52125, "type": "Code" },
+                "CopDelayFrames": { "start": 52125, "end": 52145, "type": "Code" }
+            }
+        },
+        "cop_handlers_screen_effect": {
+            "parts": {
+                "CopStartScreenEffect": { "start": 52145, "end": 52204, "type": "Code" },
+                "CopStartScreenEffectVx": { "start": 52204, "end": 52273, "type": "Code" },
+                "CopStartScreenEffectVy": { "start": 52273, "end": 52342, "type": "Code" },
+                "CopWaitScreenEffect": { "start": 52342, "end": 52362, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_source_init": {
+            "parts": {
+                "CopInitAnimSpritemap": { "start": 52362, "end": 52409, "type": "Code" },
+                "CopInitAnimSpritemapSpd": { "start": 52409, "end": 52465, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_idle": {
+            "parts": {
+                "CopPlayerIdleFacing": { "start": 52465, "end": 52591, "type": "Code" },
+                "CopPlayerIdle": { "start": 52591, "end": 52950, "type": "Code" },
+                "CopPlayerIdleBase": { "start": 52950, "end": 52976, "type": "Code" }
+            }
+        },
+        "cop_handlers_smooth_move": {
+            "parts": {
+                "CopCalcTargetPos": { "start": 52976, "end": 53238, "type": "Code" },
+                "CopSetupSmoothMove": { "start": 53238, "end": 53393, "type": "Code" },
+                "CopExecSmoothMove": { "start": 53393, "end": 53631, "type": "Code" }
+            }
+        },
+        "cop_handlers_facing_control": {
+            "parts": {
+                "CopToggleFacing": { "start": 53631, "end": 53654, "type": "Code" },
+                "CopToggleVflip": { "start": 53654, "end": 53677, "type": "Code" },
+                "CopFaceRight": { "start": 53677, "end": 53698, "type": "Code" },
+                "CopFaceLeft": { "start": 53698, "end": 53719, "type": "Code" },
+                "CopFaceToward": { "start": 53719, "end": 53825, "type": "Code" },
+                "CopProximityBranchToward": { "start": 53825, "end": 53945, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_ai": {
+            "parts": {
+                "CopBranchPartySlot": { "start": 53945, "end": 54084, "type": "Code" },
+                "CopBranchNoPrevPartner": { "start": 54084, "end": 54112, "type": "Code" },
+                "CopBranchNoNextPartner": { "start": 54112, "end": 54180, "type": "Code" },
+                "CopBranchIfState": { "start": 54180, "end": 54216, "type": "Code" },
+                "CopSetStateYield": { "start": 54216, "end": 54244, "type": "Code" },
+                "CopBranchPartyNear": { "start": 54244, "end": 54388, "type": "Code" },
+                "CopBranchPartyNearBehind": { "start": 54388, "end": 54458, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_step": {
+            "parts": {
+                "CopTileScanClassify": { "start": 54458, "end": 54584, "type": "Code" },
+                "CopPartyStepStart": { "start": 54584, "end": 54707, "type": "Code" },
+                "CopPartyStepTick": { "start": 54707, "end": 54748, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_swap": {
+            "parts": {
+                "CopSwapPrevStart": { "start": 54748, "end": 54865, "type": "Code" },
+                "CopSwapNextStart": { "start": 54865, "end": 54925, "type": "Code" },
+                "CopSwapPrevExec": { "start": 54925, "end": 55166, "type": "Code" },
+                "CopSwapNextExec": { "start": 55166, "end": 55255, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_render": {
+            "parts": {
+                "CopBranchPartyType": { "start": 55255, "end": 55303, "type": "Code" },
+                "CopInitPartyRenderFacing": { "start": 55303, "end": 55393, "type": "Code" },
+                "CopInitPartyRenderSfx": { "start": 55393, "end": 55479, "type": "Code" },
+                "CopInitPartyRender": { "start": 55479, "end": 55535, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_register": {
+            "parts": {
+                "CopRegisterPartyMember": { "start": 55535, "end": 55760, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_frame_remap": {
+            "parts": {
+                "CopInitAnimWithRemap": { "start": 55760, "end": 56014, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_state_reset": {
+            "parts": {
+                "CopResetPartyState": { "start": 56014, "end": 56072, "type": "Code" }
+            }
+        },
+        "cop_handlers_orbital_motion": {
+            "parts": {
+                "CopSetOrbitAccum": { "start": 56072, "end": 56098, "type": "Code" },
+                "CopOrbitStep": { "start": 56098, "end": 56198, "type": "Code" }
+            }
+        },
+        "cop_handlers_child_render_tick": {
+            "parts": {
+                "CopChildRenderYield": { "start": 56198, "end": 56350, "type": "Code" }
+            }
+        }
     },
     "shared": {
         "string_07DE19": { "start": 515609, "end": 515627, "type": "String" }
