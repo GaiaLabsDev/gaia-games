@@ -15,11 +15,6 @@
         "end": 589824,
         "type": "Filler"
       },
-      "filler_09F220": {
-        "start": 651808,
-        "end": 655360,
-        "type": "Filler"
-      },
       "filler_0F1CC9": {
         "start": 990409,
         "end": 1015808,
@@ -7165,6 +7160,11 @@
         "start": 2973908,
         "end": 2974032,
         "type": "PackedGraphics"
+      },
+      "filler_09F227": {
+        "start": 651815,
+        "end": 655360,
+        "type": "Filler"
       }
     }
   }
