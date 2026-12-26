@@ -395,6 +395,7 @@
     "157242": "TextFn4DObject2",
     "157323": "TextFn4DPowerRaiseSparkle",
     "157408": "TextFn4DObject3",
+    "157732": "gate_idle_anim",
     "157745": "gate_form_anim",
     "157782": "gate_anim",
     "158884": "warp_gate_use_anim",

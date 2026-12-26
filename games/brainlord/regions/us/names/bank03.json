@@ -296,6 +296,7 @@
     "214219": "eye_hop_speeds",
     "214285": "skull_rest_anim",
     "214294": "skull_rush_anim",
+    "214299": "skull_anim",
     "214304": "SpawnSkull",
     "214347": "SkullObject",
     "214445": "SkullFly",

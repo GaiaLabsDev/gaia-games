@@ -545,10 +545,10 @@
             "indexY": 3840,
             "parts": {
                 "frame_def_00598E": { "start": 22926, "end": 23135, "type": "frame_def" },
-                "anim_def_005A5F": { "start": 23135, "end": 23180, "type": "anim_def" },
+                "player_collapse_anim": { "start": 23135, "end": 23180, "type": "anim_def" },
                 "player_fall_anim": { "start": 23180, "end": 23205, "type": "anim_def" },
                 "player_die_anim": { "start": 23205, "end": 23210, "type": "anim_def" },
-                "anim_def_005AAA": { "start": 23210, "end": 23215, "type": "anim_def" },
+                "staff_roll_player_anim": { "start": 23210, "end": 23215, "type": "anim_def" },
                 "PlayerStart": { "start": 23215, "end": 27327, "type": "Code" }
             }
         },
@@ -1687,7 +1687,7 @@
                 "anim_def_026456": { "start": 156758, "end": 156767, "type": "anim_def" },
                 "TextFn4DPowerRaise": { "start": 156767, "end": 157349, "type": "Code" },
                 "frame_def_0266A5": { "start": 157349, "end": 157592, "type": "frame_def" },
-                "anim_def_026798": { "start": 157592, "end": 157605, "type": "anim_def" },
+                "gate_idle_anim": { "start": 157592, "end": 157605, "type": "anim_def" },
                 "gate_form_anim": { "start": 157605, "end": 157642, "type": "anim_def" },
                 "gate_anim": { "start": 157642, "end": 157651, "type": "anim_def" },
                 "frame_def_0267D3": { "start": 157651, "end": 158413, "type": "frame_def" },
@@ -1775,7 +1775,7 @@
             "parts": {
                 "PushObjectVanish": { "start": 1325019, "end": 1325057, "type": "Code" },
                 "frame_def_143801": { "start": 1325057, "end": 1325098, "type": "frame_def" },
-                "anim_def_14382A": { "start": 1325098, "end": 1325103, "type": "anim_def" },
+                "save_point_anim": { "start": 1325098, "end": 1325103, "type": "anim_def" },
                 "SavePoint": { "start": 1325103, "end": 1325332, "type": "Code" },
                 "frame_def_143914": { "start": 1325332, "end": 1325353, "type": "frame_def" },
                 "anim_def_143929": { "start": 1325353, "end": 1325358, "type": "anim_def" },
@@ -2029,7 +2029,7 @@
                 "FlagRemovedObject": { "start": 1333609, "end": 1333700, "type": "Code" },
                 "frame_def_1459C4": { "start": 1333700, "end": 1333793, "type": "frame_def" },
                 "anim_def_145A21": { "start": 1333793, "end": 1333798, "type": "anim_def" },
-                "anim_def_145A26": { "start": 1333798, "end": 1333815, "type": "anim_def" },
+                "patrol_bumper_anim": { "start": 1333798, "end": 1333815, "type": "anim_def" },
                 "PatrolBumper": { "start": 1333815, "end": 1334044, "type": "Code" }
             }
         },
@@ -2091,8 +2091,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_14F424": { "start": 1373220, "end": 1373350, "type": "frame_def" },
-                "anim_def_14F4A6": { "start": 1373350, "end": 1373367, "type": "anim_def" },
-                "anim_def_14F4B7": { "start": 1373367, "end": 1373372, "type": "anim_def" },
+                "enemy_54_anim": { "start": 1373350, "end": 1373367, "type": "anim_def" },
+                "enemy_54_child_anim": { "start": 1373367, "end": 1373372, "type": "anim_def" },
                 "SpawnType54": { "start": 1373372, "end": 1373858, "type": "Code" },
                 "box_14F6A2": { "start": 1373858, "end": 1373866, "type": "box" },
                 "box_14F6AA": { "start": 1373866, "end": 1373874, "type": "box" },
@@ -2156,7 +2156,7 @@
                 "cell_burst_debris_anim": { "start": 1334050, "end": 1334055, "type": "anim_def" },
                 "CellBurst": { "start": 1334055, "end": 1334377, "type": "Code" },
                 "frame_def_145C69": { "start": 1334377, "end": 1334446, "type": "frame_def" },
-                "anim_def_145CAE": { "start": 1334446, "end": 1334463, "type": "anim_def" },
+                "cell_burst_mark_anim": { "start": 1334446, "end": 1334463, "type": "anim_def" },
                 "CellBurstGfxShare": { "start": 1334463, "end": 1334774, "type": "Code" },
                 "cell_burst_debris_box": { "start": 1334774, "end": 1334782, "type": "box" },
                 "cell_burst_cell_offsets": { "start": 1334782, "end": 1334818, "type": "Word" }
@@ -2511,7 +2511,7 @@
                 "frame_def_0344EB": { "start": 214251, "end": 214285, "type": "frame_def" },
                 "skull_rest_anim": { "start": 214285, "end": 214294, "type": "anim_def" },
                 "skull_rush_anim": { "start": 214294, "end": 214299, "type": "anim_def" },
-                "anim_def_03451B": { "start": 214299, "end": 214304, "type": "anim_def" },
+                "skull_anim": { "start": 214299, "end": 214304, "type": "anim_def" },
                 "SpawnSkull": { "start": 214304, "end": 214778, "type": "Code" },
                 "skull_tile_box": { "start": 214778, "end": 214794, "type": "tile_box" },
                 "skull_body_box": { "start": 214794, "end": 214802, "type": "box" }

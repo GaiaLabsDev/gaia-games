@@ -531,7 +531,7 @@
     "TextEventsGateFlickerWait": "After the wait palettes 2-4 to $0D-$0F again.",
     "TextEventsGateForm": "Plays gate_anim over and over, $40 times, then gate_form_anim with sound $11 (TextEventsGateFormEnd).",
     "TextEventsGateFormEnd": "Plays gate_form_anim to its end, puts palettes 2-4 back from +$60-$62, then the idle animation (TextEventsGateIdle).",
-    "TextEventsGateIdle": "The finished gate: anim_def_026824 drawn for good. Also where a gate already built starts (TextEventsGfxShare).",
+    "TextEventsGateIdle": "The finished gate: gate_idle_anim drawn for good. Also where a gate already built starts (TextEventsGfxShare).",
     "TextEventsGateObject": "The warp gate that Ferris builds (spawned by TextEventsStep9): sets palettes 2-4 to $0A-$0C, waits $6C frames, loads the gate sprite and forms it (TextEventsGateForm).",
     "TextEventsGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "TextEventsPalettesSet1": "Sets palettes 2, 3 and 4 to $0A, $0B and $0C.",

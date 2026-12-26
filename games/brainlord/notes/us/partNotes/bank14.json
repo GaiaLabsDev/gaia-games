@@ -212,7 +212,7 @@
     "CellBurstDebrisFly": "Flies on its arc for +$60 frames and hurts the player on touch (attack $14), then frees its sheet and palette and deletes itself.",
     "CellBurstDebrisObject": "A piece thrown up (height speed $FD80) with a random speed of $100-$1FE either way on both axes, for $20 frames (CellBurstDebrisFly).",
     "CellBurstGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
-    "CellBurstMarkAnim": "Plays anim_def_145CBD to its end, then deletes itself.",
+    "CellBurstMarkAnim": "Plays cell_burst_mark_anim to its end, then deletes itself.",
     "CellBurstNothing": "Not called. RTL.",
     "CellBurstObject": "Object spawned by CellBurst.",
     "CellBurstPickCellWait": "Every $40-$13F frames (random): tries up to 8 cells around the player from the offset list cell_burst_cell_offsets (on 32-pixel cells) and, on one with cell property 8, spawns CellBurstBlast there.",
