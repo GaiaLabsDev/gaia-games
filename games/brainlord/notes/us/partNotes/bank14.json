@@ -382,7 +382,7 @@
     "RiddenPathPlatformGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "RiddenPathPlatformMove": "Follows its move script and carries the player (its movement goes into player_push_x and y); at the end of the script sets +$64 and waits, so it moves again only after the player stepped off and back on.",
     "RiddenPathPlatformWait": "A moving platform: drawn while on screen. When the player rides it (player_carrier) and +$64 is clear, it starts moving (RiddenPathPlatformMove); when the player steps off, +$64 is cleared.",
-    "sand_worm_anims": "Animation by direction, started through SandWormAnimByDirection from SandWormPlayerInBoxes.",
+    "sand_worm_anims": "Four bites by the direction to the player (DirectionTo4: 0 up, 1 right, 2 down, 3 left), started through SandWormAnimByDirection from SandWormPlayerInBoxes. Each frame reaches out toward its side; the left bite is the right one flipped.",
     "sand_worm_emerge_anim": "The sand worm comes out of the sand (started by SandWormSpawnPartObject), then sand_worm_out_loop_anim.",
     "sand_worm_part_offsets": "X and Y offset, picked by +$68, that SandWormSpawnPartObject adds to the part's position.",
     "sand_worm_sink_anim": "The sand worm goes back into the sand: started by SandWormEmerge after three loops and by SandWormBite at its end; SandWormSink waits for its end.",

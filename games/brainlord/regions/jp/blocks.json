@@ -2121,7 +2121,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_03B828": { "start": 243752, "end": 243920, "type": "frame_def" },
-                "anim_def_03B8D0": { "start": 243920, "end": 243960, "type": "anim_def" },
+                "stone_head_face_down_anim": { "start": 243920, "end": 243960, "type": "anim_def" },
                 "SpawnStoneHead": { "start": 243960, "end": 244542, "type": "Code" },
                 "stone_head_tile_box": { "start": 244542, "end": 244558, "type": "tile_box" },
                 "stone_head_shot_tile_box": { "start": 244558, "end": 244574, "type": "tile_box" },
@@ -2138,7 +2138,7 @@
                 "frame_def_03BB9E": { "start": 244638, "end": 245295, "type": "frame_def" },
                 "bomb_skull_appear_anim": { "start": 245295, "end": 245352, "type": "anim_def" },
                 "bomb_skull_anim": { "start": 245352, "end": 245377, "type": "anim_def" },
-                "anim_def_03BE81": { "start": 245377, "end": 245422, "type": "anim_def" },
+                "bomb_skull_explode_anim": { "start": 245377, "end": 245422, "type": "anim_def" },
                 "SpawnBombSkull": { "start": 245422, "end": 246030, "type": "Code" },
                 "box_03C10E": { "start": 246030, "end": 246038, "type": "box" },
                 "box_03C116": { "start": 246038, "end": 246046, "type": "box" },
@@ -2574,7 +2574,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_035B92": { "start": 220050, "end": 220243, "type": "frame_def" },
-                "anim_def_035C53": { "start": 220243, "end": 220279, "type": "anim_def" },
+                "drag_queen_face_down_anim": { "start": 220243, "end": 220279, "type": "anim_def" },
                 "SpawnDragQueen": { "start": 220279, "end": 221483, "type": "Code" },
                 "drag_queen_near_box": { "start": 221483, "end": 221491, "type": "box" },
                 "drag_queen_twin_near_box": { "start": 221491, "end": 221499, "type": "box" },
