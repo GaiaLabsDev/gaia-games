@@ -45,6 +45,8 @@
     "field1835": "coldataStepDelay",
     "field187C": "npcCount",
     "field187E": "npcTurn",
+    "field1883": "streamCommand",
+    "field1885": "streamPosition",
     "field188B": "recordedTileBytes",
     "field188C": "temp188C",
     "field1899": "temp1899",
