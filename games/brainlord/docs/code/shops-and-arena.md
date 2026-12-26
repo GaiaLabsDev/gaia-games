@@ -32,11 +32,11 @@ Which room each other list belongs to needs the dialogue text.
 
 ## The table of text routines
 
-`text_call_routines`: 140 long code pointers. Unused numbers point to the shared empty routine `$C2:C63F`. The routines from `$C2:1BDA` to `$C2:77..` are inns, shops, the arena and events; most were never run in a logged play and are decoded from this table and the menu tables (`JSL $C0:153C`, handler list in `$88`).
+`text_call_routines`: 140 long code pointers. Unused numbers point to the shared empty routine `TextFnNothing`. The routines from `$C2:1BDA` to `$C2:77..` are inns, shops, the arena and events; most were never run in a logged play and are decoded from this table and the menu tables (`JSL $C0:153C`, handler list in `$88`).
 
 ## The arena
 
-52 matches, table `$C6:05AC`, records from `$C1:70D4` (`arena_match`, 6 bytes). The match is picked at random (`$C2:5339`, 0 to `$33`).
+52 matches, table `$C6:05AC`, records from `$C1:70D4` (`arena_match`, 6 bytes). `ArenaMatchStart` picks the match at random (0 to `$33`).
 
 | Offset | Meaning |
 |---|---|
@@ -68,6 +68,18 @@ Which room each other list belongs to needs the dialogue text.
 | `0A` | holds still `$40` frames (`ArenaMoveHold`) |
 | `0B` | holds still for a random time (`ArenaMoveHoldRandom`) |
 | `0C` | picks the next move at once |
+
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `BaseFlagsSet` | Sets the flags every shop and inn text relies on: 2 (always), 1 cleared (never), 600 + jade and 620 + magic for those the player owns, 8 and 9 for the two illnesses, 67 when the item list is full |
+| `ShopListBuild` | Copies the entries of a shop list whose flag is set to `$0100` |
+| `GoldPay` | Takes the price from the gold; carry set when there is not enough |
+| `ShieldSellPrice` | Half the price of a shield, scaled by the endurance left |
+| `ArenaMatchStart` | Picks one of the 52 matches and sets the two fighters up |
+| `ArenaPayoutFind` | The payout of the fighter the player backed, times the stake |
+| `ArenaMovesFind`, `ArenaMoveChoose` | Find the move table of a fighter, and pick one of its 100 moves at random |
 
 ## See also
 
