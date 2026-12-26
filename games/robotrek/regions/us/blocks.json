@@ -138,7 +138,7 @@
         "chunk_048000": {
             "parts": {
                 "WaitFrameReadPad": { "start": 294912, "end": 298379, "type": "Code" },
-                "addr_list_048D8B": { "start": 298379, "end": 298385, "type": "Address" },
+                "map_meta_lists": { "start": 298379, "end": 298385, "type": "Address" },
                 "code_048D91": { "start": 298385, "end": 299732, "type": "Code" },
                 "code_list_0492D4": { "start": 299732, "end": 300609, "type": "&Code" },
                 "byte_049641": { "start": 300609, "end": 300625, "type": "Byte" },

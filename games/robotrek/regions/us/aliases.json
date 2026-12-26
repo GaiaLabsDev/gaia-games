@@ -1,6 +1,7 @@
 {
   "unreleased": {
     "addr_list_038000": "battle_spawn_lists",
+    "addr_list_048D8B": "map_meta_lists",
     "binary_008A50": "hdma_tm_008A50",
     "binary_0095C6": "hdma_tm_0095C6",
     "byte_00DC1E": "bit_masks_00DC1E",
@@ -299,6 +300,8 @@
     "code_04812A": "NextRandom",
     "code_0481EE": "AllocateActorSlot",
     "code_04820B": "FreeActorSlot",
+    "code_048D23": "ReadMapMetaByte",
+    "code_048D2E": "FindMapMeta",
     "code_049046": "SetMapScrollArea",
     "code_049104": "UploadSoundDriver",
     "code_049212": "UploadToApu",
