@@ -800,7 +800,8 @@
                 "MemCopyFar_Done": { "start": 84314, "end": 84364, "type": "Code" },
                 "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
                 "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" },
-                "data_02CBDE": { "start": 84958, "end": 84994, "type": "Byte" }
+                "data_02CBDE": { "start": 84958, "end": 84962, "type": "Word" },
+                "map_layer_palette_init": { "start": 84962, "end": 84994, "type": "Word" }
             }
         },
         "window_tiles": {
