@@ -1233,7 +1233,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $98CA | `Bank02_DisplayObject_MoveLeft` | `DisplayObjectOp_MoveLeft` | `DisplayObjectOp_MoveLeft` | kept |
 | $990E | `Bank02_DisplayObject_BlitSprite` | `DisplayObjectOp_BlitSprite` | `DisplayObjectOp_BlitSprite` | kept |
 | $9961 | `Bank02_DisplayObject_Wait` | `DisplayObjectOp_Wait` | `DisplayObjectOp_Wait` | kept |
-| $99BD | `Bank02_DisplayObject_DrawSprite` | `DisplayObjectOp_DrawSprite` | `DisplayObjectOp_DrawSprite` | kept |
+| $99BD | `Bank02_DisplayObject_DrawSprite` | `DisplayObjectOp_PaletteCopy` | `DisplayObjectOp_PaletteCopy` | kept |
 | $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | kept |
 | $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_DetachChildren` | `DisplayObjectOp_DetachChildren` | kept |
 | $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_LinkSprite` | `DisplayObjectOp_LinkSprite` | kept |
@@ -1288,14 +1288,14 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
 | $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_Palette819ALoad` | `DisplayObjectOp_Palette819ALoad` | probable |
 | $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_Palette819CLoad` | `DisplayObjectOp_Palette819CLoad` | probable |
-| $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_VramTilemapUpload` | `DisplayObjectOp_VramTilemapUpload` | kept |
-| $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_DescriptorHide` | `DisplayObjectOp_DescriptorHide` | kept |
+| $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_PaletteLoadPreset` | `DisplayObjectOp_PaletteLoadPreset` | kept |
+| $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_SpriteFree` | `DisplayObjectOp_SpriteFree` | kept |
 | $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | kept |
 | $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | probable |
 | $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | probable |
 | $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | kept |
-| $A691 | `Bank02_DisplayObject_DescriptorCopy` | `DisplayObjectOp_DescriptorCopy` | `DisplayObjectOp_DescriptorCopy` | kept |
-| $A6BB | `Bank02_DisplayObject_DescriptorRefresh` | `DisplayObjectOp_DescriptorRefresh` | `DisplayObjectOp_DescriptorRefresh` | kept |
+| $A691 | `Bank02_DisplayObject_DescriptorCopy` | `DisplayObjectOp_MoveStep` | `DisplayObjectOp_MoveStep` | kept |
+| $A6BB | `Bank02_DisplayObject_DescriptorRefresh` | `DisplayObjectOp_SpriteRefresh` | `DisplayObjectOp_SpriteRefresh` | kept |
 | $A6E3 | `Bank02_DisplayObject_ActorCallF510` | `DisplayObjectOp_ObjectSetFrame` | `DisplayObjectOp_ObjectSetFrame` | read |
 | $A708 | `Bank02_DisplayObject_BlitA` | `DisplayObjectOp_BlitA` | `DisplayObjectOp_BlitA` | probable |
 | $A74F | `Bank02_DisplayObject_BlitC` | `DisplayObjectOp_BlitC` | `DisplayObjectOp_BlitC` | probable |

@@ -669,7 +669,7 @@
         "display_object_descriptors": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_VramTilemapUpload": { "start": 75173, "end": 76284, "type": "Code" }
+                "DisplayObjectOp_PaletteLoadPreset": { "start": 75173, "end": 76284, "type": "Code" }
             }
         },
         "display_object_far_calls": {
