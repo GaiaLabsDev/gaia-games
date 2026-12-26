@@ -115,7 +115,7 @@
     "enemy_1f_attack_boxes": "By direction: on anim step 2 of the attack Enemy1FFrame2 uses the box of its direction in place of the body box, so the reaching weapon hits.",
     "enemy_1f_attack_reach_boxes": "By direction (up, right, down, left, from +$60): while the player stands in the box of its direction, Enemy1FFrame starts the attack.",
     "enemy_death_sounds_032C92": "Death sound by the low nibble of +$3E.",
-    "enemy_default_tile_box": "Tile box that EnemyLoadStats gives an enemy whose tile box (+$0C) is still empty. Each other tile_box is named after the object whose start or object routine stores it in +$0C.",
+    "enemy_default_tile_box": "Tile box that EnemyLoadStats gives an enemy whose tile box (+$7D) is still empty. Each other tile_box is named after the object whose start or object routine stores it in +$7D.",
     "enemy_graphics_03375E": "Sprite graphics by enemy id, long pointers.",
     "enemy_hit_sounds_032CA3": "Hit sound by the high nibble of +$3E.",
     "enemy_nearby_box": "$20 on each side: EnemyNearbyNext looks for an enemy object inside it.",
