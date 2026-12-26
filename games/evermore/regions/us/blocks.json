@@ -336,9 +336,13 @@
         "chunk_0C8000": {
             "parts": {
                 "SoundUploadLoader": { "start": 819200, "end": 819939, "type": "Code" },
-                "binary_0C82E3": { "start": 819939, "end": 819997, "type": "Binary" },
+                "code_0C82E3": { "start": 819939, "end": 819997, "type": "Code" },
                 "code_0C831D": { "start": 819997, "end": 820008, "type": "Code" },
-                "binary_0C8328": { "start": 820008, "end": 820761, "type": "Binary" },
+                "code_0C8328": { "start": 820008, "end": 820066, "type": "Code" },
+                "sound_effect_ids": { "start": 820066, "end": 820290, "type": "Word" },
+                "music_ids": { "start": 820290, "end": 820440, "type": "Word" },
+                "binary_0C84D8": { "start": 820440, "end": 820617, "type": "Binary" },
+                "code_0C8589": { "start": 820617, "end": 820761, "type": "Code" },
                 "code_0C8619": { "start": 820761, "end": 820824, "type": "Code" },
                 "code_0C8658": { "start": 820824, "end": 821788, "type": "Code" },
                 "binary_0C8A1C": { "start": 821788, "end": 822143, "type": "Binary" },
