@@ -18,7 +18,7 @@
     "binary_18A396": "1 bytes of $6B.",
     "binary_18A447": "1 bytes of $6B.",
     "binary_18B259": "1 bytes of $6B.",
-    "binary_18B4C2": "A speaker tag (Tera: ...) ending $D4, then an actor header of the form 00 00 50 00 20. Not split yet.",
+    "binary_18B4C2": "A speaker name tag, followed by its actor header.",
     "binary_18C4DE": "Five bytes (03 30 C0 00 00), like an actor header with first byte 3, after a dialog.",
     "binary_18E3B4": "Eleven $FF and one $F7."
 }

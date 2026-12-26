@@ -4,7 +4,7 @@
     "binary_0C91F0": "1 bytes of $6B.",
     "binary_0C98D0": "1 bytes of $6B.",
     "binary_0C9B9B": "1 bytes of $6B.",
-    "binary_0C9E67": "A dialog (... Yeah ... Don't know) ending $D4 and an actor header, then script commands. Not split yet.",
+    "binary_0C9E67": "A dialog line, then the actor header and the script of its actor (code_0C9E80). The choice table at binary_0C9E99 that ChoiceJump reads stays hex.",
     "binary_0CA024": "1 bytes of $6B.",
     "binary_0CAAF0": "1 bytes of $6B.",
     "binary_0CB547": "Two bytes (80 22).",
