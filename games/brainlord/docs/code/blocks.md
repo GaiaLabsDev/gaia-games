@@ -114,9 +114,9 @@ Bytes without a known reader
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C1:2000` | 1024 | `raw_012000` |  |  | raw bytes, no reader known |
-| `$C1:4400` | 3072 | `raw_014400` |  |  | raw bytes, no reader known |
-| `$CB:D800` | 1024 | `raw_0BD800` |  |  | raw bytes, no reader known |
+| `$C1:2000` | 1024 | `raw_012000` |  |  | raw bytes, no reader known; probably unused: no read in any watched run (2026-12-25 and 26) |
+| `$C1:4400` | 3072 | `raw_014400` |  |  | raw bytes, no reader known; probably unused: no read in any watched run (2026-12-25 and 26) |
+| `$CB:D800` | 1024 | `raw_0BD800` |  |  | raw bytes, no reader known; probably unused: no read in any watched run (2026-12-25 and 26) |
 
 ## tables
 
