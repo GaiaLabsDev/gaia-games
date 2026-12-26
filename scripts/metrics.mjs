@@ -70,6 +70,13 @@ export function explained(changelog, older, region) {
     return lines(changelog).some(l => !known.has(l));
 }
 
+/** What the gate says about a step that made something worse, or null. Later, a pull request to main fails on it */
+export function setbackWarning(before, now, changelog, older) {
+    const worse = before && before.rom.sha1 === now.rom.sha1 ? setbacks(before, now) : [];
+    if (!worse.length || explained(changelog, older, now.region)) return null;
+    return `${worse.join('; ')}. Repair it, or if the map was wrong before, add this line to games/${now.game}/CHANGELOG.md under "## Unreleased", or main will refuse it: "- Metrics ${now.region}: <why>"`;
+}
+
 /** One top-level value per line, and one line per entry of a list: a diff shows what changed */
 const jsonLines = value => `{\n${Object.entries(value).map(([key, v]) => {
     const inner = Array.isArray(v) && v.length ? `[\n${v.map(e => `    ${JSON.stringify(e)}`).join(',\n')}\n  ]`
@@ -113,7 +120,7 @@ export function testAndMeasure(root, id, only, { top, quiet = false } = {}) {
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
             const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top });
-            if (!report) throw new Error(`${id} ${region}: ${out.trim()}`);
+            if (!report) throw new Error(`${id} ${region}: ${out.trim()}${state === 'PASS' ? '' : `\nThe byte-exact test before it: ${`${run.stdout}${run.stderr}`.trim().split('\n').at(-1)}`}`);
             if (!quiet) console.log(`${out.trimEnd()}\n  Byte-exact test: ${state}`);
             reports.push(report);
         }

@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import * as analysis from '@gaialabs/analysis';
-import { checkMetrics, explained, gamesIn, metricsLine, percent, readHistory, readReport, setbacks, writeReport } from '../scripts/metrics.mjs';
+import { checkMetrics, explained, gamesIn, metricsLine, percent, readHistory, readReport, setbacks, setbackWarning, writeReport } from '../scripts/metrics.mjs';
 import { folderId } from '../scripts/results.mjs';
 
 const ROM = 'a'.repeat(40), GUARDS = { format: 1, guards: { main: 'fail', dev: 'warn' }, stale: { main: 'fail', dev: 'warn' }, failFrom: '2027-01-03' };
@@ -34,6 +34,15 @@ test('percentages and the line of the gate', () => {
     assert.equal(metricsLine(make(500, 250)), 'Mapped 50.0 %, accuracy 50.0 %, named 25.0 %');
     assert.equal(metricsLine(make(600, 240, { verified: { bytes: 240, disputed: 3 } }), make(500, 250)), 'Mapped 60.0 % (+10.0), accuracy 40.0 % (-10.0), named 25.0 %, 3 bytes disputed (+3)');
     assert.equal(metricsLine(make(64, 64, { stage: 'setup' })), 'Set up, mapping not started');
+});
+
+test('the gate warns about what main would refuse, until the changelog says why', () => {
+    const older = '## Unreleased\n', why = `${older}- Metrics us: a table was no table\n`;
+    assert.equal(setbackWarning(null, make(500, 250), '', null), null);
+    assert.equal(setbackWarning(make(500, 250), make(510, 260), older, older), null);
+    assert.match(setbackWarning(make(500, 250), make(500, 240), older, older), /^10 fewer bytes are verified.*"- Metrics us: <why>"$/);
+    assert.equal(setbackWarning(make(500, 250), make(500, 240), why, older), null);
+    assert.match(setbackWarning(make(500, 250), make(500, 240), why, why), /fewer/, 'a line of an earlier step does not explain this one');
 });
 
 test('the history gets an entry when a number changed, and only then', t => {

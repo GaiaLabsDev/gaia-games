@@ -6,7 +6,8 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 
 1. Run `npm start <game>` before anything else, in every session. It checks the setup, says whether the tools changed, shows the state of the game, and lists what to read. Do each `FIX` it prints first, then each message under "MESSAGES" ([below](#messages)).
 2. Read what it lists, in that order. The commands and the guide are the way to work: do not read the source of gaia-kit to find out how to map, and do not write a tool of your own for something a command does.
-3. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
+3. See what the map lacks: `npm run metrics <game> [<region>]` tests and measures, and lists the places behind the numbers (`-- --top=50` for more). Settle **Disputed** first: there the bytes speak against the type. Then what **does not fit** its type, mostly a wrong end. Then the largest entries under **nothing refers to**: mostly a link that the map lacks, such as a table whose pointers are still numbers, and one link can support everything behind it. Put them into the plan. It writes nothing; `npm run commit` keeps the reports.
+4. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
 
 ## What the work is for
 
@@ -16,7 +17,7 @@ A map says **what every byte is**, so that somebody who does not know the ROM ca
 - **`Binary` means "nobody has looked".** It is where you start, not a decision. What stays has a note: what it looks like, and what would settle it.
 - **Illusion of Gaia is the model:** few large parts, each typed for what it is, 6 `Binary` parts, 67 entries in `types.json`.
 - **The same repair twice means that the cause is somewhere else.** Stop, find it, and repair it, or write a request.
-- **Check yourself** every ten steps, and before you call anything done: `npm run audit -- --sanity --game=<game> --region=<region>`, and the five questions of [guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#check-yourself). Write the answers in the plan. `wrong` counts come before new ground.
+- **Check yourself** every ten steps, and before you call anything done: `npm run audit -- --sanity --game=<game> --region=<region>`, and the five questions of [guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#check-yourself). Write the answers in the plan. `wrong` counts come before new ground, and so does what `npm run metrics` calls disputed.
 
 ## The loop
 
@@ -41,7 +42,8 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 | Tools that changed (`npm start` says so) | Read what is new (`npm start` prints it from `CHANGES.md`), run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
 | A name or note that is wrong or thin, in a block you work on | Fix it. What you cannot settle now goes into `local/<game>/plans/revisit.md`: the label, what is doubtful, what would settle it |
 | A `wrong` count of `audit --sanity` | Settle it before you map new ground. It is above 0 from earlier work: that is an item of the plan, near the top |
-| A number of `metrics` that has to go down, because the map was wrong | A line `- Metrics <region>: <why>` under `## Unreleased` in `games/<game>/CHANGELOG.md`, in the same commit |
+| A number of `metrics` that has to go down, because the map was wrong (the gate warns) | A line `- Metrics <region>: <why>` under `## Unreleased` in `games/<game>/CHANGELOG.md`, in the same commit |
+| Something read closely, or a Mesen2 code/data log of the original ROM | It is evidence: record it with `npm run review` or `npm run trace` (gaia-analysis `AGENTS.md`). Only what you read yourself |
 | A step that fails the gate | Repair it, or take back your own change with the same commands. Never loosen a check |
 
 **Test your premise.** Most requests so far were not needed. Look at the raw bytes, the same place in the other region, and a similar case in this ROM. Is it padding? Is it a mistake in the game itself? Does the [list of existing features](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/13-core-changes-and-regression.md#before-you-ask-for-a-feature) have it?

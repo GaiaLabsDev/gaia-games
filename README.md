@@ -91,6 +91,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `metrics`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
 | `npm run metrics terranigma eu` | How much is mapped, supported and named, and the places to work on. `-- --write` also writes the reports |
 | `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
+| `npm run snapshot` | Measure the newest commit of `dev` while others work, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
 | `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
@@ -119,6 +120,14 @@ The byte-exact test says that nothing was lost, not that the map is right: a ROM
 `npm run commit` writes them to `metrics/<game>/<region>.json`, and to `<region>.history.json` when a number changed. Nobody writes these by hand, and nobody marks a region as finished: it is "set up" until its map says more than the header, and "started" from then on. It must pass the byte-exact test from the first time it did.
 
 GitHub has no ROM. It computes Mapped again from the map, which has to match, and finds reports that are older than their map: a warning on `dev`, an error in a pull request to `main`. There, fewer verified bytes, more disputed or more `Binary` bytes are an error too, unless `games/<game>/CHANGELOG.md` says why, in a line `- Metrics <region>: <why>` under `## Unreleased`. [metrics/settings.json](metrics/settings.json) says what fails where, and from which day.
+
+A report belongs to one state of its game folder, so a merge, or a commit made without `npm run commit`, leaves it outdated. When a merge stops at files in `metrics/<game>/`, keep either side (`git checkout --ours -- metrics/<game>`), finish the merge, and then run `npm run metrics <game> -- --write`.
+
+### Send dev to main while agents work
+
+`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count, and nothing in this folder changes, so nobody has to stop.
+
+It ends with a branch `snapshot/<date>-<commit>`: push it and open a pull request from it to `main`. When something fails, no branch stays: repair it on `dev` and run it again. `dev` does not need the branch back.
 
 ### See what a change does to the asm
 
