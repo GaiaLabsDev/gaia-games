@@ -25,7 +25,7 @@
     "DisplayObjectOp_AssignLinkIndex00": "Class-2 call $C579 A=$00 (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
     "DisplayObjectOp_AssignLinkIndex11": "Class-2 call $C579 A=$11 (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
     "DisplayObjectOp_AssignLinkIndex12": "Class-2 call $C579 A=$12 (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
-    "DisplayObjectOp_Bank09TwoWordCall": "Tile-record dispatch + upload (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
+    "DisplayObjectOp_BackdropLoad": "Op $D8 (4 bytes): loads backdrop <byte 3> with strip argument <bytes 1-2> (BackdropLoad) and queues tilePatternBuffer to VRAM $4000 (QueueVramUpload_4000). Was Bank09TwoWordCall.",
     "DisplayObjectOp_BG1ScrollXAdd": "Bank-9 X scroll +arg (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
     "DisplayObjectOp_BG1ScrollXAddGated": "Gated X scroll +arg (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",
     "DisplayObjectOp_BG1ScrollXSub": "Bank-9 X scroll -arg (docs/reference/rs1-bank02-display-object-opcodes.md, Opcode table: `$40-$FF`)",

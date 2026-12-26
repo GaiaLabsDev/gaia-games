@@ -1283,7 +1283,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A41D | `Bank02_DisplayObject_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | kept |
 | $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | kept |
 | $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | kept |
-| $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | kept |
+| $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_BackdropLoad` | `DisplayObjectOp_BackdropLoad` | kept |
 | $A4E6 | `Bank02_DisplayObject_FadeOut` | `DisplayObjectOp_FadeOut` | `DisplayObjectOp_FadeOut` | kept |
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
 | $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_Palette819ALoad` | `DisplayObjectOp_Palette819ALoad` | probable |

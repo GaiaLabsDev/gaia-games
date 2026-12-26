@@ -177,7 +177,7 @@
     "74781": "DisplayObjectOp_BG1ScrollXAddGated",
     "74809": "DisplayObjectOp_TimedAlternateGatedYScroll",
     "74870": "DisplayObjectOp_TimedAlternateYScroll",
-    "74946": "DisplayObjectOp_Bank09TwoWordCall",
+    "74946": "DisplayObjectOp_BackdropLoad",
     "74982": "DisplayObjectOp_FadeOut",
     "75051": "DisplayObjectOp_FadeIn",
     "75117": "DisplayObjectOp_Palette819ALoad",

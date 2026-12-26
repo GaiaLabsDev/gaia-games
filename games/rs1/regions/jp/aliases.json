@@ -19,6 +19,7 @@
     "CreateObject": "BattleUnitCreate",
     "CreateObject_Entry": "BattleUnitCreate_Entry",
     "CreateObject_Far": "BattleUnitCreate_Far",
+    "DisplayObjectOp_Bank09TwoWordCall": "DisplayObjectOp_BackdropLoad",
     "DisplayObjectOp_DescriptorCopy": "DisplayObjectOp_MoveStep",
     "DisplayObjectOp_DescriptorHide": "DisplayObjectOp_SpriteFree",
     "DisplayObjectOp_DescriptorRefresh": "DisplayObjectOp_SpriteRefresh",
