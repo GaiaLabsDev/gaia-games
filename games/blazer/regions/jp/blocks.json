@@ -11,20 +11,6 @@
                 "EndSpellActor": { "start": 9737, "end": 9749, "type": "Code" },
                 "RunTornadoBody": { "start": 9749, "end": 9767, "type": "Code" },
                 "code_002696": { "start": 9878, "end": 9890, "type": "Code" },
-                "code_0026A2": { "start": 9890, "end": 10057, "type": "Code" },
-                "code_002749": { "start": 10057, "end": 10066, "type": "Code" },
-                "code_002752": { "start": 10066, "end": 10113, "type": "Code" },
-                "RunLairSpawnAllFlipping": { "start": 10113, "end": 10199, "type": "Code" },
-                "LairProximitySpawn": { "start": 10199, "end": 10225, "type": "Code" },
-                "RequireLairTile": { "start": 10225, "end": 10572, "type": "Code" },
-                "RunAppearPuff": { "start": 10572, "end": 10647, "type": "Code" },
-                "code_002997": { "start": 10647, "end": 10651, "type": "Code" },
-                "RunHazardPuff": { "start": 10651, "end": 10687, "type": "Code" },
-                "RunEnemyDeath": { "start": 10687, "end": 11043, "type": "Code" },
-                "code_list_002B23": { "start": 11043, "end": 11053, "type": "&Code" },
-                "chunk_002B2D": { "start": 11053, "end": 11308, "type": "Code" },
-                "KillAllProjectiles": { "start": 11308, "end": 11503, "type": "Code" },
-                "loc_002CEF": { "start": 11503, "end": 11542, "type": "Code" },
                 "RunFixedGemPickup": { "start": 11887, "end": 12239, "type": "Code" },
                 "code_002FCF": { "start": 12239, "end": 12250, "type": "Code" },
                 "code_002FDA": { "start": 12250, "end": 12255, "type": "Code" },
@@ -80,7 +66,6 @@
                 "code_004E57": { "start": 20055, "end": 20069, "type": "Code" },
                 "asciistring_004E65": { "start": 20069, "end": 20153, "type": "ASCIIString" },
                 "code_004F7F": { "start": 20351, "end": 21136, "type": "Code" },
-                "RunEnding": { "start": 21136, "end": 21713, "type": "Code" },
                 "Cop00_Yield": { "start": 22185, "end": 22189, "type": "Code" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
                 "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
@@ -150,6 +135,24 @@
         "player_spells_level_up": {
             "parts": {
                 "PublishPlayerAnim": { "start": 8012, "end": 8149, "type": "Code" }
+            }
+        },
+        "engine_spawn_lairs_death_drops": {
+            "parts": {
+                "RunLairRespawn": { "start": 9890, "end": 10057, "type": "Code" },
+                "code_002749": { "start": 10057, "end": 10066, "type": "Code" },
+                "code_002752": { "start": 10066, "end": 10113, "type": "Code" },
+                "RunLairSpawnAllFlipping": { "start": 10113, "end": 10199, "type": "Code" },
+                "LairProximitySpawn": { "start": 10199, "end": 10225, "type": "Code" },
+                "RequireLairTile": { "start": 10225, "end": 10572, "type": "Code" },
+                "RunAppearPuff": { "start": 10572, "end": 10647, "type": "Code" },
+                "RunHazardPuff": { "start": 10651, "end": 10687, "type": "Code" },
+                "RunEnemyDeath": { "start": 10687, "end": 11043, "type": "Code" },
+                "code_list_002B23": { "start": 11043, "end": 11053, "type": "&Code" },
+                "FinishEnemyDeath": { "start": 11053, "end": 11308, "type": "Code" },
+                "KillAllProjectiles": { "start": 11308, "end": 11503, "type": "Code" },
+                "RespawnOrKillActor": { "start": 11503, "end": 11542, "type": "Code" },
+                "RunEnding": { "start": 21136, "end": 21713, "type": "Code" }
             }
         },
         "engine_player_death_and_actor_helpers": {
@@ -807,6 +810,7 @@
     "actor_shared": {
         "shared_actor_helpers_bank0": {
             "parts": {
+                "cm_fx_palette_cycle_loop_002997": { "start": 10647, "end": 10651, "type": "Code" },
                 "code_002D16": { "start": 11542, "end": 11887, "type": "Code" },
                 "cm_npc_master_shrine_menu_007399": { "start": 29593, "end": 29696, "type": "Code" },
                 "cm_data_master_move_hub_positions_007400": { "start": 29696, "end": 29724, "type": "HubPosition" }
