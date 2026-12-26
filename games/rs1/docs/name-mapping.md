@@ -1394,8 +1394,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C579 | `FUN_00c579` | `DisplayObjectPoseSet_Far` | `DisplayObjectPoseSet_Far` | probable |
 | $C57E | `FUN_00c57e` | `DisplayObjectPoseShow_Far` | `DisplayObjectPoseShow_Far` | kept |
 | $C583 | `FUN_00c583` | `DisplayObjectPoseShowB_Far` | `DisplayObjectPoseShowB_Far` | kept |
-| $C588 | `Bank02_FarCall_EAF1` | `DecrementObjectCounter_Far` | `DecrementObjectCounter_Far` | read |
-| $C58D | `Bank02_FarCall_EB19` | `IncrementObjectCounter_Far` | `IncrementObjectCounter_Far` | read |
+| $C588 | `Bank02_FarCall_EAF1` | `ActorRowForward_Far` | `ActorRowForward_Far` | read |
+| $C58D | `Bank02_FarCall_EB19` | `ActorRowBack_Far` | `ActorRowBack_Far` | read |
 | $C592 | `FUN_00c592` | `Class2MoveUp_Far` | `Class2MoveUp_Far` | probable |
 | $C597 | `FUN_00c597` | `Class2MoveDown_Far` | `Class2MoveDown_Far` | probable |
 | $C59C | `FUN_00c59c` | `Class2MoveLeft_Far` | `Class2MoveLeft_Far` | probable |
@@ -1791,10 +1791,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $EA66 | `Bank09_LinkSpriteFirstPass` | `DisplayObjectPoseShow` | `DisplayObjectPoseShow` | kept |
 | $EAB3 | `Bank09_Thunk_EAB3` | `DisplayObjectPoseShowB_Entry` | `DisplayObjectPoseShowB_Entry` | kept |
 | $EAB7 | `Bank09_LinkSpriteSecondPass` | `DisplayObjectPoseShowB` | `DisplayObjectPoseShowB` | kept |
-| $EAF1 | `Bank09_Thunk_EAF1` | `DecrementObjectCounter_Entry` | `DecrementObjectCounter_Entry` | kept |
-| $EAF5 | `Bank09_DecrementObjectCounter` | `DecrementObjectCounter` | `DecrementObjectCounter` | kept |
-| $EB19 | `Bank09_Thunk_EB19` | `IncrementObjectCounter_Entry` | `IncrementObjectCounter_Entry` | kept |
-| $EB1D | `Bank09_IncrementObjectCounter` | `IncrementObjectCounter` | `IncrementObjectCounter` | kept |
+| $EAF1 | `Bank09_Thunk_EAF1` | `ActorRowForward_Entry` | `ActorRowForward_Entry` | kept |
+| $EAF5 | `Bank09_DecrementObjectCounter` | `ActorRowForward` | `ActorRowForward` | kept |
+| $EB19 | `Bank09_Thunk_EB19` | `ActorRowBack_Entry` | `ActorRowBack_Entry` | kept |
+| $EB1D | `Bank09_IncrementObjectCounter` | `ActorRowBack` | `ActorRowBack` | kept |
 | $EB41 | `Bank09_Thunk_EB41` | `Class2MoveUp_Entry` | `Class2MoveUp_Entry` | probable |
 | $EB45 | `Bank09_Class2MoveUp` | `Class2MoveUp` | `Class2MoveUp` | probable |
 | $EB6B | `Bank09_Thunk_EB6B` | `Class2MoveDown_Entry` | `Class2MoveDown_Entry` | probable |

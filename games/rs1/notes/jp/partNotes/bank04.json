@@ -1,4 +1,6 @@
 {
+    "ActorRowBack": "Moves actor object X A rows back (row +$18 plus A), as ActorRowForward. Was IncrementObjectCounter.",
+    "ActorRowForward": "Moves actor object X A rows forward (row +$18 minus A) and runs BattleUnitPlaceAdd with 0 on its unit, which refreshes the status display. Was DecrementObjectCounter.",
     "AllocDisplayObject": "Finds a free display object (kind +0 = 0) among the 6 of displayObjectTable, gives it 8 sprite records of kind 3 (+$20-+$2E, AllocSpriteRecord), sets +$08 = $10, +$09 = $18 and kind 2. Returns it in X, or 0 when all 6 are in use.",
     "AllocSpriteRecord": "Takes a free sprite record for priority A (FindFreeSpriteRecord, which prefers one that already has it) and marks it in use (+$0A = 1). Returns it in X, or 0 when none is free.",
     "AllocSpriteWindowRecord": "Finds a free record of $20 bytes in spriteWindowRecords (FindFreeRecord, one record) and marks it kind 7, a sprite window. Returns it in X, or 0.",
