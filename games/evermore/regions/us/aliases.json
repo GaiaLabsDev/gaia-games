@@ -203,6 +203,8 @@
     "binary_0F856D": "reaches_level_text_2",
     "binary_0F86FA": "received_text",
     "binary_0F8704": "currency_name_pointers",
+    "binary_0F9104": "pixel_masks",
+    "binary_0F9720": "white_colours",
     "binary_0F97B1": "is_now_level_text",
     "binary_0F9801": "dog_attack_level_text",
     "binary_0F9926": "code_0F9926",

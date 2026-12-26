@@ -1,12 +1,17 @@
 {
     "ActorDamageAdd": "Adds the damage in A to the actor record at Y (+$76), at most 999, and keeps it in $0EA0. Nothing is added when flags at +$10 or +$14 say the actor cannot be hit; one flag at +$14 only sets bit 7 of +$12, and bit $2000 of +$12 halves the damage. The flag meanings are not traced.",
     "binary_0F9E76": "One $00 byte (BRK) after the RTL of code_0F9E49, which branches here when the value it checks is negative or $2D or more: a trap that stops the game through the BRK vector. Data because the assembler builds BRK with a signature byte (request R6).",
+    "binary_0FA6A8": "Step lists of words ending $FFFF, picked by the routine at $0F:A640 from the flags of the record at Y (bit $0400: word_0FA6BA, bit $0800: this one, otherwise by the sign of randomState: word_0FA6EE or word_0FA6CC). word_0FA6DE and word_0FA700 lie 18 bytes after the last two and hold values $0400/$0800 in the same rhythm, so they are probably read in parallel.",
     "binary_0FB2AB": "One $00 byte (BRK) that code_0FB29B branches to when the list at +$5E is empty: a trap through the BRK vector. Data until R6.",
     "binary_0FB2DD": "One $00 byte (BRK) that code_0FB2BE branches to when no free entry is left at $3DE3: a trap through the BRK vector. Data until R6.",
+    "binary_0FD821": "7 words: 0, 50, 70, 90, 110, 130, 150, read by index and kept in $12 by the routine at $0F:D78F.",
+    "binary_0FDDB3": "4 words $0040, $0400, $0800, $0C00: limits compared with $4EB7, indexed by $0B0B.",
     "BoyStatsUpdate": "Sets the Boy stats from his level ($0A50): max HP $0A35 (at most 999), attack $0A3F, defense $0A41, magic defense $0A43, evade $0A45 and hit rate $0A47 (both at most 99), each from its curve plus a bonus word ($4F29-$4F31). A flag bit in $7E2261-$7E2263 per stat reads the curve 5 levels further on (10 bytes). The flags are probably equipment effects; not traced.",
     "currency_name_pointers": "Long pointers to the four currency names (talons, jewels, gold pieces, credits), indexed by the byte at $2348; the routine before it prints received_text, then the name, when money is received. One currency per world in the walkthrough: talons (Prehistoria), jewels (Antiqua), gold coins (Gothica; the ROM says gold pieces), credits (Omnitopia).",
     "curve_pointers": "26 pointers to 26 lists of 26 words that rise from $0000 to $8000 (1.0 in fixed point), at different rates: the first jumps to $8000 almost at once, the second goes 0, $4000, $5A59 (0, 0.5, 0.707: a square-root shape). The routine before it picks a list by (byte $1F of the actor's record in bank $8E, plus 1) / 2. What the curve scales is not read.",
     "DirectionFromDelta": "Returns one of eight directions (0-14, even) from the signs of the two bytes of A (low byte and high byte, one step each way).",
     "DogStatsUpdate": "Like BoyStatsUpdate for the Dog: level $0A9A, max HP $0A7F, attack $0A89, defense $0A8B, magic defense $0A8D, hit rate $0A91, evade $0A8F.",
-    "received_text": "Printed before an amount and the currency name from currency_name_pointers."
+    "pixel_masks": "Four lists of 8 words, indexed by (value at $02 / 8) AND 7: masks that fill from the left ($8000, $C000 ... $FF00), and three more forms; the first and the third list are read and stored at +4/+A and +6 of the record at Y. What draws with them is not read.",
+    "received_text": "Printed before an amount and the currency name from currency_name_pointers.",
+    "white_colours": "15 words of $7FFF (white in 15-bit colour). Two routines set $8F:9720 as a source and $7E:3274 as a target before a copy."
 }
