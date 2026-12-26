@@ -147,8 +147,8 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
-- `temp` + address (129): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, the sprite build bytes of field_npc_sprites, and field bytes ($1802, $1899-$18CC) that each routine using them writes before it reads them (map plotting, tile atlas, row and column writers, NPC steps). Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1802, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $188C, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B5, $18B7, $18C2, $18C4, $18C6, $18CC, $18FA.
-- `field` + address (19): field variables (D = $1800) whose role is not read yet. Some are set by one routine and read by the routines it calls or dispatches to ($1887, $1896, $18B4, $18B6, $18B8, $18C8, $18CA): their names wait until that hand-over is read. Addresses: $1800, $1806, $1836, $1845, $1847, $1880, $1887, $1896, $18B4, $18B6, $18B8, $18C8, $18CA, $18D9, $18DD, $18E6-$18E7, $18ED, $18FF.
+- `temp` + address (136): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, the sprite build bytes of field_npc_sprites, and field bytes ($1800, $1802, $1896, $1899-$18CC) that each routine using them writes before it reads them, or that one routine hands to the ones it calls (map plotting, the tile animation, the NPC drawing) (map plotting, tile atlas, row and column writers, NPC steps). Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1800, $1802, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18FA.
+- `field` + address (6): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18D9 (the map record byte the row writers use for tiles outside the map, not proven), $18E6-$18E7, $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -219,6 +219,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$17E0` | `$E0` | `samplesNeeded` | Samples the song needs |
 | `$1804` | `$04` | `fieldFlags` | Field state bits: bit 7 input on, bit 6 layer mode |
 | `$1805` | `$05` | `stepScrollLeft` | Pixels of scroll left in the current step: the leader step routines set it to $10, the scroll handlers do nothing at 0 and take stepSpeed off it |
+| `$1806` | `$06` | `stepScrollPending` | Pixels of the step still to scroll after this frame (stepScrollLeft - stepSpeed): set by the leader step routines and FieldScrollRight; NpcDraw shifts the NPC sprites by it so they stay on their tiles while the screen scrolls |
 | `$1807` | `$07` | `stepSpeed` | Pixels per frame of a step (1 or 2) |
 | `$1808` | `$08` | `fieldHandlerIndex` | Index into field_scroll_handlers and field_input_handlers |
 | `$180A` | `$0A` | `fieldFrameMode` | Index into field_frame_modes |
@@ -241,12 +242,14 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1832` | `$32` | `fieldFadeLevel` | Brightness of the field fade, 0 to 15 |
 | `$1833` | `$33` | `fieldColdata` | Color math level of ColdataRaise/ColdataLower |
 | `$1835` | `$35` | `coldataStepDelay` | Frames left before the next COLDATA step of FieldColdataRaiseStep / FieldColdataLowerStep (reloaded with 4) |
+| `$1836` | `$36` | `leaderTileBase` | Tile word of the leader sprites ($01F0, set by LeaderDraw); the four sprite writers add 8 to $0B to it |
 | `$1838` | `$38` | `leaderTileTop` | Tile of the leader's upper sprite |
 | `$183A` | `$3A` | `leaderTileBottom` | Tile of the lower sprite |
 | `$183C` | `$3C` | `leaderAttrTop` | Attributes of the upper sprite |
 | `$183E` | `$3E` | `leaderAttrBottom` | Attributes of the lower sprite |
 | `$1844` | `$44` | `newLineVram4000` | VRAM address of the row or column a step brings in, map at $4000 |
 | `$1846` | `$46` | `newLineVram4400` | The same in the map at $4400 |
+| `$1845`, `$1847` | `$45`, `$47` | `newLineVram4000+1`, `newLineVram4400+1` | The high bytes, written to VMADDH by MapRowUploadB and MapRowUploadA |
 | `$1850` | `$50` | `tileQueueVram0` | VRAM address of tile queue slot 0 (slots 1-3 follow) |
 | `$1852` | `$52` | `tileQueueVram1` | Slot 1 of the tile queue (map at $4400) |
 | `$1854` | `$54` | `tileQueueVram2` | Slot 2 (map at $4000) |
@@ -261,6 +264,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1860` | `$60` | `tileQueueVramAlt3` | Second address of slot 3 |
 | `$187C` | `$7C` | `npcCount` | Number of NPC slots in use on the map: FieldCmd_Map starts it at 6, MapNpcsFinish counts the record's NPCs on; NpcFindAtTile, NpcFindNearTile and NpcsPlaceOnMap loop up to it |
 | `$187E` | `$7E` | `npcTurn` | NPC slot a loop over the NPCs is at: NpcsPlaceOnMap counts it from 0, NpcPathStep moves one NPC per call and steps it on (0 to $1E, then 0), and the NPC step routines read it |
+| `$1880` | `$80` | `fieldRunFlags` | Field run bits: 7 the field is being entered (FieldStart sets $80; FieldCmd_Map skips placing NPCs and keeps the entry while it is set, and clears it at the end), 5 a field command runs (FieldCmd_Kind0to3 sets it; the world browser and the event reload clear it), 4 the per-frame work may run (scroll, counters, tile animation, sprites: FieldFrameRefresh needs 5 and 4), 3 a party path runs, 2 the Start menu is open (no NPC and leader drawing), 1 the field state was reset (FieldCmd_Map), 6 read by FieldCmd_EventReload (no writer found by name) |
 | `$1881` | `$81` | `mapRowSource` | Map buffer a row is built from ($7E:6000 or $7E:2000) |
 | `$1883` | `$83` | `streamCommand` | Command byte the running stream is at: the map drawing stream (MapBuildRun; the map_build ops read its low nibble and bits) or the party path (PartyPathStep; the PartyPath handlers read its low nibble) |
 | `$1885` | `$85` | `streamPosition` | Read position of the running stream: the address of the map drawing stream (MapBuild sets it, MapBuildRun and the ops read through it and step it on), or the offset in the party path at $7E:A300 (Field_RunPartyPath, PartyPathStep, the PartyPath handlers) |
@@ -285,6 +289,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18D6` | `$D6` | `leaderOamIndex` | OAM offset of the leader's sprites |
 | `$18D8` | `$D8` | `mapTileset` | Tileset of the map (record byte 4); FieldCmd_Map sets mapAtlasStart and tileAtlasOffset to it x $100 |
 | `$18DA` | `$DA` | `mapPaletteSet` | Palette set of the map (record byte 6); x $100 gives paletteSource for FieldBgPaletteLoad and the tile animation palettes |
+| `$18DD` | `$DD` | `screenShakeX` | Horizontal shake of the field: while bit 7 of $11AD is set, FieldFrameCountersStep sets it to 2 or 0 every 4 frames; it is added to BG2HOFS (FieldScrollApply, FieldScrollApplyH) and to the x of the NPC and leader sprites; FieldSub_ScreenEffect clears it with the bit. Read as a word, so $18DE stays 0 |
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
 | `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
