@@ -202,7 +202,7 @@ function namePointer() {
 function longPointer(target = 'Binary') {
     return {
         size: 3,
-        target,
+        ...(target ? { target } : {}),
         read(rom, position) {
             const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
             if (value < 0xC00000) return value;
@@ -372,6 +372,7 @@ export default () => ({
     Number24: number24,
     LongPointer: longPointer(),
     ObjectScriptPointer: longPointer('ObjectScript'),
+    FrameLongPointer: longPointer(null),
     ObjectJump: objectJump(),
     FrameCA: framePointer(0xCA),
     FrameCB: framePointer(0xCB),

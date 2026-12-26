@@ -3968,5 +3968,10 @@
         "types": [
             "FrameD0"
         ]
+    },
+    "FrameRef": {
+        "types": [
+            "FrameLongPointer"
+        ]
     }
 }
