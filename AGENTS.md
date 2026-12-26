@@ -4,14 +4,24 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 
 ## Start here
 
-1. Run `npm start <game>` before anything else, in every session. It checks the setup, says whether the tools changed, shows the state of the game, and lists what to read. Do each `FIX` it prints first.
+1. Run `npm start <game>` before anything else, in every session. It checks the setup, says whether the tools changed, shows the state of the game, and lists what to read. Do each `FIX` it prints first, then each message under "MESSAGES" ([below](#messages)).
 2. Read what it lists, in that order. The commands and the guide are the way to work: do not read the source of gaia-kit to find out how to map, and do not write a tool of your own for something a command does.
 3. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
+
+## What the work is for
+
+A map says **what every byte is**, so that somebody who does not know the ROM can read it. The gate cannot check that: a ROM that is one `Binary` part passes it. A review of all games found maps that passed every step and still hid routines as hex, cut code into pieces where a playthrough had ended, and carried thousands of entries that did nothing. So:
+
+- **Read the bytes, then type them.** Not run, not reached, "the decoder complained" and "now the test passes" say something about a log or a tool, never about what the bytes are. A log, a census or a script gives candidates.
+- **`Binary` means "nobody has looked".** It is where you start, not a decision. What stays has a note: what it looks like, and what would settle it.
+- **Illusion of Gaia is the model:** few large parts, each typed for what it is, 6 `Binary` parts, 67 entries in `types.json`.
+- **The same repair twice means that the cause is somewhere else.** Stop, find it, and repair it, or write a request.
+- **Check yourself** every ten steps, and before you call anything done: `npm run audit -- --sanity --game=<game> --region=<region>`, and the five questions of [guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#check-yourself). Write the answers in the plan. `wrong` counts come before new ground.
 
 ## The loop
 
 1. **Change** one kind of thing, with `names`, `merge`, `blocks` or `json` and a spec in `local/<game>/specs/`. Always pass `--game=<id> --region=<region>`, and `--dry-run` first. Read the whole output, also when it exits with 0.
-2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
+2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
 3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` alone, and `local/<game>/` with the same message.
 4. **Note** the result in the plan, and take the next item. Do not wait for an answer: a finished step and a progress report are not reasons to stop.
 
@@ -30,6 +40,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 | A tool that misbehaves, or a warning you cannot explain | Write a request with the command, the spec, what you expected and what happened. Do not work around it. Park what depends on it, go on |
 | Tools that changed (`npm start` says so) | Read what is new (`npm start` prints it from `CHANGES.md`), run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
 | A name or note that is wrong or thin, in a block you work on | Fix it. What you cannot settle now goes into `local/<game>/plans/revisit.md`: the label, what is doubtful, what would settle it |
+| A `wrong` count of `audit --sanity` | Settle it before you map new ground. It is above 0 from earlier work: that is an item of the plan, near the top |
 | A step that fails the gate | Repair it, or take back your own change with the same commands. Never loosen a check |
 
 **Test your premise.** Most requests so far were not needed. Look at the raw bytes, the same place in the other region, and a similar case in this ROM. Is it padding? Is it a mistake in the game itself? Does the [list of existing features](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/13-core-changes-and-regression.md#before-you-ask-for-a-feature) have it?
@@ -56,6 +67,17 @@ A tool agent answers in the entry: it changes the tag and adds `Kit (<date>, <st
 | `{released <commit>}` | In the tools you run | Retest |
 
 **When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: tick `[x]` and unpark the plan item. It does not: write what you saw under the entry, set `{open}`, and go on. Only you tick `[x]` on your own requests.
+
+## Messages
+
+`local/<game>/plans/messages.md` holds messages for whoever works on the game next: findings of a review, or instructions. `npm start <game>` prints the open ones in full. User writes them, or an agent that User asked to.
+
+```markdown
+- [ ] M1 (2026-12-25): `types.json` holds dead entries
+  What was found, what to do, and how to see that it is done.
+```
+
+Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, write under it what you saw. Done: tick `[x]` and add a line on what you did. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
 
 ## Stop and ask User only when
 

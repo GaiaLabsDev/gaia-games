@@ -4,14 +4,18 @@
 //
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
-// the game: `npm run check <game>`. Prints one line per step, the output of a step when it fails, all its warnings when
+// the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
+// (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
 // A region that game.json calls unfinished may fail its test: the line says "fail ... (unfinished region: allowed)".
 // `npm run commit` runs it with --json=<file> and gets there which step passed in which region.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
+import { sanityGrowth, sanityLine, sanityOf } from './sanity.mjs';
 import { warningsOf } from './warnings.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -21,6 +25,7 @@ const [id, only] = args;
 const noCompare = process.argv.includes('--no-compare');
 const jsonFile = process.argv.find(a => a.startsWith('--json='))?.slice(7);
 const results = {};   // region -> step -> passed
+const sanity = {};    // region -> counts of audit --sanity
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
@@ -49,6 +54,21 @@ function step(label, argv, { show = null, skip = null, unfinished = null } = {})
     return ok;
 }
 
+/** Counts what the other steps cannot see, on the extract of the byte-exact test. Never fails the gate */
+function countSanity(region) {
+    const dir = mkdtempSync(join(tmpdir(), 'gaia-sanity-')), json = join(dir, 'sanity.json');
+    try {
+        step('audit --sanity', [analysis, 'audit', '--sanity', `--json=${json}`, `--game=${id}`, `--region=${region}`], {
+            skip: out => /Unknown option '--sanity'/.test(out) ? 'these tools do not have it yet' : /no \.asm files|is incomplete/.test(out) ? 'no complete extract' : null,
+        });
+        if (!existsSync(json)) return;
+        const now = sanity[region] = sanityOf(JSON.parse(readFileSync(json, 'utf-8'))), grew = sanityGrowth(lastCommit(root, id)?.sanity?.[region], now);
+        console.log(`      ${sanityLine(now)}`);
+        if (Object.entries(now.counts).some(([check, n]) => n && now.levels[check] === 'wrong')) console.log(`      Reasons, places and what to do: npm run audit -- --sanity --game=${id} --region=${region}`);
+        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step, or say in the plan why not`); }
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 try {
     const gameJson = join(root, 'games', id ?? '', 'game.json');
     if (!id || !existsSync(gameJson)) throw new Error('usage: npm run gate <game> [<region>] [-- --no-compare]');
@@ -69,6 +89,7 @@ try {
         // a region with no code yet has no address tags: nothing to check
         ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
         ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
+        countSanity(region);
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
         ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
@@ -78,7 +99,8 @@ try {
     console.log('');
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
-    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results }));
+    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity }));
+    if (ok) console.log('\nThe gate proves the bytes, not the meaning: see the audit --sanity lines for that.');
     console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
     if (!ok) process.exitCode = 1;
 } catch (error) {
