@@ -45,6 +45,8 @@
     "field187C": "npcCount",
     "field187E": "npcTurn",
     "field188B": "recordedTileBytes",
+    "field18D0": "tileAnimDmaDest",
+    "field18D2": "tileAnimDmaSource",
     "field18D8": "mapTileset",
     "field18DA": "mapPaletteSet",
     "field18E2": "mapAtlasStart",
