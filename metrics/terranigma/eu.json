@@ -3,22 +3,22 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-26",
-  "folder": "aed3cf814078bff74d9ffe9fcabb7d69a51511d5",
+  "folder": "57938d86191df0e0ce9657bb7b141db1b4833c70",
   "core": {"version":"1.0.20","build":"d566d791"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":3959699,"of":4194304,"binary":234605},
-  "verified": {"bytes":1129578,"byTrace":0,"byReference":1129497,"byCheck":81,"byReview":0,"disputed":739},
+  "verified": {"bytes":1132010,"byTrace":0,"byReference":1131929,"byCheck":81,"byReview":0,"disputed":739},
   "documented": {
-    "named": {"labels":347,"of":24700},
+    "named": {"labels":350,"of":24842},
     "described": {"blocks":102,"ofBlocks":143,"routines":16,"ofRoutines":9224},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":978178,"mapped":946906,"verified":291284,"named":347,"of":24700,"noted":16,"routines":9224,"reviewed":0,"parts":7738,"unnamedRefs":36639},
+    "system": {"bytes":978178,"mapped":946906,"verified":293716,"named":350,"of":24842,"noted":16,"routines":9224,"reviewed":0,"parts":7745,"unnamedRefs":37184},
     "unsorted": {"bytes":3114358,"mapped":2911025,"verified":736526,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1507,"unnamedRefs":0}
   },
   "lists": {
@@ -31,8 +31,6 @@
       {"name":"code_0DC75E","at":903006,"bytes":67,"why":"has a BRK, which no game runs"}
     ],
     "unfit": [
-      {"name":"text_12BE4F","at":1228367,"bytes":7,"why":"the text has a byte without a character, [00]"},
-      {"name":"text_12C3E8","at":1229800,"bytes":248,"why":"the text has a byte without a character, [00]"},
       {"name":"text_1680A6","at":1474726,"bytes":1,"why":"the text has a byte without a character, [00]"}
     ],
     "conflicts": [],
@@ -167,7 +165,7 @@
       "filler_3DFFF3"
     ]
   },
-  "unreferenced": {"places":3266,"bytes":1465953},
+  "unreferenced": {"places":3221,"bytes":1463922},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvddvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -188,7 +186,7 @@
     "vvtvvvtvvvvttv..................................................ttttttttttttttttttttttttttttttttttttttttttttttttttttt...........",
     "vvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.",
-    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvttttttt..........",
+    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvtvvvvvvvvvvvttttttt..........",
     "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt..............",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.",
     "ttttttttttttttttttvvvttttttvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt..........",
