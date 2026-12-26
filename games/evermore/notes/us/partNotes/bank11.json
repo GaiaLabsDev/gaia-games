@@ -1,4 +1,5 @@
 {
+    "binary_11C52E": "128 bytes at the end of code_11C179: rows of falling powers of two ($80, $40, $20 ... $00); probably a fade or wave pattern. No reader found by address yet.",
     "text_chars": "64 characters for the packed codes $00-$3F. Its last two bytes are also read as the unused first entry of text_word_offsets.",
     "text_long_word_offsets": "256 offsets into text_long_words, for the packed code $C0 and its byte.",
     "text_long_words": "The words of the code $C0, each ending with 0.",
