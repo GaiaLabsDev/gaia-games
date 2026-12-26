@@ -1021,7 +1021,7 @@
                 "code_06F3E3": { "start": 455651, "end": 455679, "type": "Code" },
                 "binary_06F3FF": { "start": 455679, "end": 455682, "type": "Binary" },
                 "code_06F402": { "start": 455682, "end": 455698, "type": "Code" },
-                "binary_06F412": { "start": 455698, "end": 457032, "type": "Binary" },
+                "binary_06F412": { "start": 455698, "end": 457032, "type": "Code" },
                 "code_06F948": { "start": 457032, "end": 457057, "type": "Code" },
                 "binary_06F961": { "start": 457057, "end": 457062, "type": "Binary" },
                 "code_06F966": { "start": 457062, "end": 457256, "type": "Code" },
