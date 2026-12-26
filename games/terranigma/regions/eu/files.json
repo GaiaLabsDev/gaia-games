@@ -1443,7 +1443,8 @@
             "binary_1DA6E0": {"start":1943264,"end":1965024,"type":"Graphics"},
             "binary_28EF9B": {"start":2682779,"end":2686875,"type":"Graphics"},
             "binary_2CEE24": {"start":2944548,"end":2947108,"type":"Graphics"},
-            "binary_2D814E": {"start":2982222,"end":2984782,"type":"Graphics"}
+            "binary_2D814E": {"start":2982222,"end":2984782,"type":"Graphics"},
+            "binary_1AE665": {"start":1762917,"end":1769061,"type":"Tilemap"}
         }
     }
 }

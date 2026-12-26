@@ -7597,7 +7597,24 @@
         },
         "chunk_1A8000": {
             "parts": {
-                "binary_1A8000": { "start": 1736704, "end": 1769472, "type": "Binary" }
+                "binary_1A8000": { "start": 1736704, "end": 1741256, "type": "Binary" },
+                "binary_1AFFF7": { "start": 1769463, "end": 1769472, "type": "Binary" }
+            }
+        },
+        "sprite_set_1A91C8": {
+            "origin": "sprite_set_1A91C8",
+            "parts": {
+                "binary_1A91C8": { "start": 1741256, "end": 1741272, "type": "&anim_seq" },
+                "frames_1A91D8": { "start": 1741272, "end": 1741274, "type": "&sprite_frame" },
+                "anim_1A91DA": { "start": 1741274, "end": 1762917, "type": "Binary" }
+            }
+        },
+        "sprite_set_1AFE65": {
+            "origin": "sprite_set_1AFE65",
+            "parts": {
+                "binary_1AFE65": { "start": 1769061, "end": 1769071, "type": "&anim_seq" },
+                "frames_1AFE6F": { "start": 1769071, "end": 1769073, "type": "&sprite_frame" },
+                "anim_1AFE71": { "start": 1769073, "end": 1769463, "type": "Binary" }
             }
         },
         "chunk_1B0000": {

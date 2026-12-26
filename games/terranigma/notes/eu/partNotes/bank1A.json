@@ -1,6 +1,7 @@
 {
     "binary_1A09E0": "512 bytes after the map flag patch lists, words such as $645A $3408 and runs of zeros. No reader found.",
     "binary_1A5D06": "250 bytes after the map flag patch lists. No reader found.",
-    "binary_1A8000": "Map metadata streams, read by MapMetaRun and its MapMetaCmd handlers in bank $06; the pointers at binary_06959C lead into it (labels binary_1A8002 ...). Stays hex until the command format is typed.",
+    "binary_1A8000": "Map metadata scripts, read by MapMetaRun and its MapMetaCmd handlers in bank $06; the pointers of binary_06959C and binary_06A28C lead into it. A script of binary_06959C has its own number as a word in front of it; the scripts end with $00. After the last one, FF FF 00 21 21, the same five bytes that end the script parts at $1B:13C7, $35:8FFC, $2E:0C42 and $10:0AFC. Stays hex until the command format is typed.",
+    "binary_1AFFF7": "Nine zero bytes up to the end of the bank.",
     "MapFlagPatchLists": "257 offsets counted from this table (the block is its own origin): entry 0 is the end of the lists, the others lead to lists of scene_flag_entry or are 0. The bytes the entries copy follow the lists."
 }
