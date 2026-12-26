@@ -149,6 +149,8 @@
     "binary_19CE26": "SceneObjects",
     "binary_19D859": "TileTriggerLists",
     "binary_1A0000": "MapFlagPatchLists",
+    "binary_1C8000": "PaletteAnimSets",
+    "binary_208000": "PaletteAnimSets20",
     "chunk_008000": "engine_cop_core",
     "chunk_018000": "scene_areas",
     "chunk_028000": "actor_spawn_lists_02",
