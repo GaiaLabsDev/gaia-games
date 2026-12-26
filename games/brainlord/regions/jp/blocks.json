@@ -1841,13 +1841,13 @@
             "index": 3840,
             "parts": {
                 "frame_def_144C07": { "start": 1330183, "end": 1330225, "type": "frame_def" },
-                "anim_def_144C31": { "start": 1330225, "end": 1330234, "type": "anim_def" },
-                "anim_def_144C3A": { "start": 1330234, "end": 1330239, "type": "anim_def" },
+                "steered_platform_anim": { "start": 1330225, "end": 1330234, "type": "anim_def" },
+                "steered_platform_ridden_anim": { "start": 1330234, "end": 1330239, "type": "anim_def" },
                 "Event1F": { "start": 1330239, "end": 1331066, "type": "Code" },
-                "words_144F7A": { "start": 1331066, "end": 1331082, "type": "Word" },
-                "words_144F8A": { "start": 1331082, "end": 1331098, "type": "Word" },
-                "words_144F9A": { "start": 1331098, "end": 1331114, "type": "Word" },
-                "words_144FAA": { "start": 1331114, "end": 1331130, "type": "Word" }
+                "steered_platform_speeds": { "start": 1331066, "end": 1331082, "type": "vector" },
+                "steered_platform_probe_offsets": { "start": 1331082, "end": 1331098, "type": "vector" },
+                "steered_platform_push_probe_offsets": { "start": 1331098, "end": 1331114, "type": "vector" },
+                "steered_platform_push_speeds": { "start": 1331114, "end": 1331130, "type": "vector" }
             }
         },
         "chests": {
@@ -2648,11 +2648,11 @@
             "index": 3840,
             "parts": {
                 "frame_def_1449C5": { "start": 1329605, "end": 1329647, "type": "frame_def" },
-                "anim_def_1449EF": { "start": 1329647, "end": 1329656, "type": "anim_def" },
-                "anim_def_1449F8": { "start": 1329656, "end": 1329661, "type": "anim_def" },
+                "moving_platform_anim": { "start": 1329647, "end": 1329656, "type": "anim_def" },
+                "moving_platform_ridden_anim": { "start": 1329656, "end": 1329661, "type": "anim_def" },
                 "Event1E": { "start": 1329661, "end": 1330151, "type": "Code" },
-                "words_144BE7": { "start": 1330151, "end": 1330167, "type": "Word" },
-                "words_144BF7": { "start": 1330167, "end": 1330183, "type": "Word" }
+                "moving_platform_speeds": { "start": 1330151, "end": 1330167, "type": "vector" },
+                "moving_platform_probe_offsets": { "start": 1330167, "end": 1330183, "type": "vector" }
             }
         },
         "laser_turret": {
