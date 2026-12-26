@@ -201,6 +201,8 @@
     "82316": "IrisFrameStep",
     "82424": "IrisAdvanceIn",
     "82441": "IrisDone",
+    "96255": "FlagMapPatchTable",
+    "96904": "MapPatchRectsAndMapSizes",
     "99469": "asciistring_01848D",
     "102800": "code_019190",
     "103851": "gv_obj_water_mill_anim_1C_0195AB",

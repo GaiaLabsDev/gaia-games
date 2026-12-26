@@ -274,7 +274,7 @@
         },
         "data_scene_placements": {
             "parts": {
-                "table_0099B4": { "start": 39348, "end": 43486, "type": "ScenePlacementIndexRow" }
+                "ScenePlacementIndex": { "start": 39348, "end": 43486, "type": "ScenePlacementIndexRow" }
             }
         },
         "data_chest_lists": {
@@ -284,27 +284,27 @@
         },
         "data_exit_lists": {
             "parts": {
-                "table_00AC96": { "start": 44182, "end": 46746, "type": "&ExitRecord" }
+                "ExitListPointers": { "start": 44182, "end": 46746, "type": "&ExitRecord" }
             }
         },
         "data_plate_lists": {
             "parts": {
-                "table_00B69A": { "start": 46746, "end": 47629, "type": "&PlateRecord" }
+                "PlateListPointers": { "start": 46746, "end": 47629, "type": "&PlateRecord" }
             }
         },
         "data_lair_records": {
             "parts": {
-                "binary_00BA0D": { "start": 47629, "end": 61070, "type": "LairRecord" }
+                "LairRecords": { "start": 47629, "end": 61070, "type": "LairRecord" }
             }
         },
         "data_lair_formations": {
             "parts": {
-                "table_00EE8E": { "start": 61070, "end": 63898, "type": "&FormationSlot" }
+                "FormationPointers": { "start": 61070, "end": 63898, "type": "&FormationSlot" }
             }
         },
         "data_scene_variant_rules": {
             "parts": {
-                "table_00F99A": { "start": 63898, "end": 63991, "type": "SceneVariantRule" }
+                "SceneVariantRules": { "start": 63898, "end": 63991, "type": "SceneVariantRule" }
             }
         },
         "data_engine_tables": {
@@ -402,7 +402,7 @@
                 "StaffRollText": { "start": 92214, "end": 93715, "type": "StaffString" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
                 "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
-                "table_0177FF": { "start": 96255, "end": 96904, "type": "FlagMapPatch" }
+                "FlagMapPatchTable": { "start": 96255, "end": 96904, "type": "FlagMapPatch" }
             }
         },
         "chunk_018000": {
@@ -764,7 +764,7 @@
         "data_iris_and_icon_tiles": {
             "parts": {
                 "binary_048000": { "start": 294912, "end": 295424, "type": "Binary(10)" },
-                "table_048800": { "start": 296960, "end": 297984, "type": "IconTiles" }
+                "IconTileRecords": { "start": 296960, "end": 297984, "type": "IconTiles" }
             }
         },
         "data_menu_palettes_and_groups": {
@@ -777,17 +777,17 @@
         },
         "data_anim_player_unarmed": {
             "parts": {
-                "binary_050000": { "start": 327680, "end": 330952, "type": "&AnimStep" }
+                "PlayerUnarmedAnims": { "start": 327680, "end": 330952, "type": "&AnimStep" }
             }
         },
         "data_anim_player": {
             "parts": {
-                "table_058000": { "start": 360448, "end": 365596, "type": "&AnimStep" }
+                "PlayerAnims": { "start": 360448, "end": 365596, "type": "&AnimStep" }
             }
         },
         "data_anim_weapon_overlay": {
             "parts": {
-                "table_060000": { "start": 393216, "end": 395766, "type": "&AnimStep" }
+                "WeaponOverlayAnims": { "start": 393216, "end": 395766, "type": "&AnimStep" }
             }
         },
         "data_anim_palette_cycles": {
@@ -797,12 +797,12 @@
         },
         "data_anim_effects": {
             "parts": {
-                "binary_070000": { "start": 458752, "end": 460527, "type": "&AnimStep" }
+                "EffectAnims": { "start": 458752, "end": 460527, "type": "&AnimStep" }
             }
         },
         "data_anim_magic": {
             "parts": {
-                "binary_078000": { "start": 491520, "end": 500834, "type": "&AnimStep" }
+                "MagicAnims": { "start": 491520, "end": 500834, "type": "&AnimStep" }
             }
         },
         "chunk_0F8000": {
@@ -1157,7 +1157,7 @@
         "shared_actor_helpers_bank0": {
             "parts": {
                 "code_002D16": { "start": 11542, "end": 11887, "type": "Code" },
-                "data_007400": { "start": 29696, "end": 29724, "type": "HubPosition" }
+                "cm_data_master_move_hub_positions_007400": { "start": 29696, "end": 29724, "type": "HubPosition" }
             }
         },
         "shared_actor_helpers_bank3": {
@@ -1292,7 +1292,7 @@
                 "se_obj_statue_gate_rockbird_0F9FB4": { "start": 1023924, "end": 1023942, "type": "Code" },
                 "se_obj_statue_gate_ghost_ship_0FA0A4": { "start": 1024164, "end": 1024182, "type": "Code" },
                 "se_obj_water_current_0FA659": { "start": 1025625, "end": 1025643, "type": "Code" },
-                "code_0FA66B": { "start": 1025643, "end": 1025660, "type": "PushZone" },
+                "se_push_zones_water_current_0FA66B": { "start": 1025643, "end": 1025660, "type": "PushZone" },
                 "se_effect_seabed_wave_hdma_0FA92B": { "start": 1026347, "end": 1026492, "type": "Code" }
             }
         },
@@ -1340,7 +1340,7 @@
                 "SetMetatileBg1": { "start": 67313, "end": 67500, "type": "Code" },
                 "ApplyMapPatchRect": { "start": 67771, "end": 68054, "type": "Code" },
                 "SetHeldLairTileType": { "start": 70549, "end": 71266, "type": "Code" },
-                "table_017A88": { "start": 96904, "end": 97200, "type": "MapPatchRect" }
+                "MapPatchRectsAndMapSizes": { "start": 96904, "end": 97200, "type": "MapPatchRect" }
             }
         },
         "lib_tile_triggers_and_lair_return": {
@@ -1417,7 +1417,7 @@
         "ms_snow_mountain_actors": {
             "parts": {
                 "code_021E67": { "start": 138855, "end": 139074, "type": "Code" },
-                "data_021F42": { "start": 139074, "end": 139168, "type": "IceMarker" },
+                "ms_ice_markers_summit_021F42": { "start": 139074, "end": 139168, "type": "IceMarker" },
                 "ms_obj_ice_slide_021FA0": { "start": 139168, "end": 139211, "type": "Code" },
                 "data_021FCB": { "start": 139211, "end": 139275, "type": "Byte" },
                 "ms_obj_ice_slide_move_02200B": { "start": 139275, "end": 139686, "type": "Code" }
@@ -1426,7 +1426,7 @@
         "ms_multi_area_actors": {
             "parts": {
                 "ms_obj_push_zone_setup_0221A6": { "start": 139686, "end": 139734, "type": "Code" },
-                "code_0221D6": { "start": 139734, "end": 139810, "type": "PushZone" }
+                "ms_push_zones_north_slope_0221D6": { "start": 139734, "end": 139810, "type": "PushZone" }
             }
         },
         "ms_dungeon_actors": {

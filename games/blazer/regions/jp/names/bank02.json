@@ -1,11 +1,13 @@
 {
     "135360": "code_0210C0",
     "138987": "ms_obj_ice_marker_scan_021EEB",
+    "139074": "ms_ice_markers_summit_021F42",
     "139168": "ms_obj_ice_slide_021FA0",
     "139275": "ms_obj_ice_slide_move_02200B",
     "139316": "ms_obj_ice_slide_step_022034",
     "139667": "ms_obj_ice_tile_blocked_022193",
     "139686": "ms_obj_push_zone_setup_0221A6",
+    "139734": "ms_push_zones_north_slope_0221D6",
     "139824": "code_022230",
     "139925": "ms_effect_hdma_bg2_shear_022295",
     "140041": "ms_effect_hdma_bg2_wave_022309",
