@@ -707,7 +707,7 @@
                 "code_05E7AE": { "start": 386990, "end": 387446, "type": "Code" },
                 "binary_05E976": { "start": 387446, "end": 387454, "type": "Word" },
                 "binary_05E97E": { "start": 387454, "end": 387478, "type": "block_copy_cd_7f" },
-                "binary_05E996": { "start": 387478, "end": 387542, "type": "Binary" },
+                "binary_05E996": { "start": 387478, "end": 387542, "type": "Word" },
                 "code_05E9D6": { "start": 387542, "end": 387857, "type": "Code" },
                 "binary_05EB11": { "start": 387857, "end": 387889, "type": "Word" },
                 "code_05EB31": { "start": 387889, "end": 388093, "type": "Code" },
@@ -3215,7 +3215,6 @@
         },
         "chunk_0D0000": {
             "parts": {
-                "binary_0D2CF5": { "start": 863477, "end": 864181, "type": "Binary" },
                 "binary_0D7A98": { "start": 883352, "end": 883864, "type": "Binary" },
                 "binary_0D7FF9": { "start": 884729, "end": 884736, "type": "Binary" }
             }
