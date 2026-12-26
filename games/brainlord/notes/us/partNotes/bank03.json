@@ -517,6 +517,7 @@
     "SpellLightning": "Magic 7.",
     "SpellLightningObject": "Object spawned by SpellLightning.",
     "SpellMagicMissile": "Magic 8.",
+    "SpellMagicMissileDelete": "Reached from SpellMagicMissileFly and SpellMagicMissileEnd: SpellTargetClearBit3, then deletes the object.",
     "SpellMagicMissileEnd": "Draws the hit animation to its end, frees the target (SpellTargetClearBit3) and deletes itself.",
     "SpellMagicMissileFly": "Magic missile: flies on its move script and steers towards its target in turns, with the attack box; ends off screen or on a hit (SpellMagicMissileEnd).",
     "SpellMagicMissileSpawn": "Spawns SpellMagicMissileSpawnObject in the move direction and turns its own direction 6 on.",

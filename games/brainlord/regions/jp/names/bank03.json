@@ -860,6 +860,7 @@
     "252019": "SpellMagicMissileSpawnObject",
     "252110": "SpellMagicMissileFly",
     "252312": "SpellMagicMissileEnd",
+    "252334": "SpellMagicMissileDelete",
     "252342": "SpellFindEnemy",
     "252359": "SpellFindEnemyNext",
     "252459": "SpellTargetCheck",
