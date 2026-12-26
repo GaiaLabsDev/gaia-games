@@ -1,0 +1,4 @@
+{
+    "chunk_120000": "The last 4 bytes of bank $12, after binary_127E10 (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_127E10, and look for references to $D27FFC.",
+    "chunk_128000": "Item and shop text: item_name_pointers and item_names, the shop message tables (greeting, instruction, no money, no space, purchase, nothing for sale), and TextWordPointers and TextPhrasePointers, the dictionary that the text commands expand.\nBinary parts left: text tables not read yet."
+}

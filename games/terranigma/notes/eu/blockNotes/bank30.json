@@ -1,0 +1,4 @@
+{
+    "chunk_300000": "The last 7 bytes of bank $30, after binary_307DF7 (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_307DF7, and look for references to $F07FF9.",
+    "chunk_308000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_30996A (1549 bytes): a table of 3 word offsets from the part's start, then the records they lead to.\nbinary_30FCA8 (856 bytes): a table of 4 word offsets from the part's start, then the records they lead to.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json."
+}

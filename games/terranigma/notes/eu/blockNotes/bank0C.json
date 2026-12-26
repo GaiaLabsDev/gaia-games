@@ -1,0 +1,4 @@
+{
+    "chunk_0C0000": "The last 3 bytes of bank $0C, after binary_0C7FDA (PackedActorTable). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_0C7FDA, and look for references to $CC7FFD.",
+    "chunk_0C8000": "Actor scripts of bank $0C: 81 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 63 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 4396 bytes of code, 0 of text; 28372 bytes are still Binary, mostly scripts that nothing typed points at yet."
+}

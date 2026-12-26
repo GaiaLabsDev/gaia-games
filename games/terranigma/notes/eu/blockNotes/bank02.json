@@ -1,0 +1,4 @@
+{
+    "chunk_020000": "The last 12 bytes of bank $02, after binary_027019 (PackedActor). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_027019, and look for references to $C27FF4.",
+    "chunk_028000": "Actor spawn lists, first table: ActorSpawnLists02 (1,110 pointers by scene index $0480) and the lists it leads to. ActorsSpawnMap takes this entry when it is not 0, else the one of ActorSpawnLists03.\nThe lists are still one Binary part: their records (read by ActorSpawnRecord) are shown as spawn_ lines by the extract, but the part is not typed. local/terranigma/scripts/analysis/scene-banks.mjs reads them."
+}

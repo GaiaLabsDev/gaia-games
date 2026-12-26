@@ -1,0 +1,4 @@
+{
+    "chunk_010000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_017F9E (98 bytes): no table head; most common bytes $10 (8 %) and $00.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
+    "chunk_018000": "Scene areas: SceneAreaLists (1,110 pointers by scene index $0480) and the scene_area lists they lead to, read by SceneAreaFind in bank $0D.\nThe Binary rest of the bank has not been read."
+}

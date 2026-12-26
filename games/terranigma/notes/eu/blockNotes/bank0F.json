@@ -1,0 +1,3 @@
+{
+    "chunk_0F8000": "Actor scripts of bank $0F: 14 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 10 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 14874 bytes of code, 45 of text; 12505 bytes are still Binary, mostly scripts that nothing typed points at yet."
+}

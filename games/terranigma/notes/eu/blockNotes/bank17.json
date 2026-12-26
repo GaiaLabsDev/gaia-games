@@ -1,0 +1,4 @@
+{
+    "chunk_170000": "The last 11 bytes of bank $17, after binary_177F69 (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_177F69, and look for references to $D77FF5.",
+    "chunk_178000": "Actor scripts of bank $17: 60 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 55 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 5464 bytes of code, 4588 of text; 16220 bytes are still Binary, mostly scripts that nothing typed points at yet."
+}
