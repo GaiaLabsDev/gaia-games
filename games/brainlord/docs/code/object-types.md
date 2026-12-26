@@ -129,13 +129,13 @@ HP and attack are the record with the type's own number. `0B` and `0E` load the 
 | `3C`–`47` | `SpawnArena…A` / `B` | arena fighters, below |
 | `5B`, `5C` | `SpawnType5BFallingObject`, `SpawnType5CFallingObject` | *falling objects* like `5D` |
 
-All other types up to `62` point at the empty handler `$C1:6E00`.
+All other types up to `62` point at the empty handler `SpawnNothing`.
 
 ## The arena
 
 The game's own names of the twelve fighters, the matches and the payouts: [shops-and-arena.md](shops-and-arena.md).
 
-`IsArenaEntry` (`$C2:0A76`) is true for the map entries `$C6:46DD` and `$C6:46F4`. There `SpawnListLoad` does not use the room's list. It copies 32 bytes from the pointer at `$0110` (set to `$C5:7BA7` by `ArenaMatchStart`) to `$7E:88E8` and overwrites the types of the first two records with `$3C` + `$0114` and `$3C` + `$0116`. Checked in the emulator: with 0 and 1 there, fighters `3C` and `3D` appear in the arena.
+`IsArenaEntry` is true for the map entries `$C6:46DD` and `$C6:46F4`. There `SpawnListLoad` does not use the room's list. It copies 32 bytes from the pointer at `$0110` (set to `$C5:7BA7` by `ArenaMatchStart`) to `$7E:88E8` and overwrites the types of the first two records with `$3C` + `$0114` and `$3C` + `$0116`. Checked in the emulator: with 0 and 1 there, fighters `3C` and `3D` appear in the arena.
 
 | Type | Fighter | HP | Attack | Gold field |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ The game's own names of the twelve fighters, the matches and the payouts: [shops
 
 ## Looks of the people
 
-`character_looks_050B79`: 230 records (`character_look`, 7 bytes) of graphics address, animation set and sprite palette. An object of this kind keeps the number of its look, which is also the number of its text ([text.md](text.md)), in +`$5D` and its direction in +`$5C` (`$D4:684C`, not decoded as code yet). An animation set is 8 pointers, two groups of four directions: the first four animations have several steps (walking), the last four a single one (standing). There are 10 sets and 17 different combinations of graphics, set and palette.
+`character_looks_050B79`: 230 records (`character_look`, 7 bytes) of graphics address, animation set and sprite palette. An object of this kind keeps the number of its look, which is also the number of its text ([text.md](text.md)), in +`$5D` and its direction in +`$5C` (`PersonSpawnObject`). An animation set is 8 pointers, two groups of four directions: the first four animations have several steps (walking), the last four a single one (standing). There are 10 sets and 17 different combinations of graphics, set and palette. Six sets walk alike (eight steps per walk); three have only standing frames, for people who never walk; `character_anims_050B61` uses the animations of the boss child `2C`. The sets differ in their frames, so they are named by number until the frames are looked at.
 
 ## See also
 
