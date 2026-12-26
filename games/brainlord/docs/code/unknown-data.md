@@ -29,7 +29,7 @@ Only zeros; the code never reads it. Room for additions. The ranges between bloc
 
 ## Data without a reader
 
-No instruction with this address was found, and no logged play read it. A Mesen2 read watch on 2026-12-25 (US, from power-on through the title, intro, first town, menus and 20,000 frames of random play; its control on `$CA`–`$CB` counted 49,152 reads) saw no read of `$C1:2000`, `$C1:4400` or `$CB:D800`. Later areas were not played.
+No instruction with this address was found, and no logged play read it. A Mesen2 read watch on 2026-12-25 (US, from power-on through the title, intro, first town, menus and 20,000 frames of random play; its control on `$CA`–`$CB` counted 49,152 reads) saw no read of `$C1:2000`, `$C1:4400` or `$CB:D800`. A second watch on 2026-12-25 warped to every 31st map entry (25 rooms from the first to the last record, walking and talking 500 frames in each), with the palette table `$C1:0000` as control (2,688 reads), and also watched the `$41` mirror: again no read of the three pieces. Bosses that need a fight to start were not reached.
 
 | Address | Bytes | What it looks like |
 |---|---|---|
