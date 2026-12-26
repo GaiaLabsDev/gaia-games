@@ -442,7 +442,7 @@
                 "binary_0CD029": { "start": 839721, "end": 839723, "type": "Word" },
                 "binary_0CD02B": { "start": 839723, "end": 839735, "type": "&Code" },
                 "code_0CD037": { "start": 839735, "end": 839772, "type": "Code" },
-                "binary_0CD05C": { "start": 839772, "end": 839781, "type": "Code" },
+                "code_0CD05C": { "start": 839772, "end": 839781, "type": "Code" },
                 "code_0CD065": { "start": 839781, "end": 839814, "type": "Code" },
                 "code_0CD086": { "start": 839814, "end": 839830, "type": "Code" },
                 "ScriptRun": { "start": 839830, "end": 839875, "type": "Code" },
