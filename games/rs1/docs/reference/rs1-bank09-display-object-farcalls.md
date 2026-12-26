@@ -21,12 +21,12 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:AB02` | `DisplayObjectOp_WaitCounterDelta` | `$09:D3E5` | `$09:D3E9-$09:D409` (`WaitCounterDelta`) | WaitOnAB02 helper: returns `A = $7F:81CC - $7F:81CE + 8`. |
 | `$02:C3C1` | `DisplayObjectOp_OpenSpriteWindow` | `$09:D650` | `$09:D654-$09:D6F6` (`SpriteWindowOpen`) | OpenSpriteWindow setup: allocates the screen record, copies `$800` bytes, fills the window/sprite fields and calls the `$D495`, `$D542` and `$D5B0` helpers. |
 | `$02:C3C6` | `DisplayObjectOp_CloseSpriteWindow` | `$09:D6F7` | `$09:D6FB-$09:D732` (`SpriteWindowClose`) | CloseSpriteWindow teardown: frees the child chain through `$D510`, releases the screen record through `$02:DD82`/`$02:C785`. |
-| `$02:C3CB` | `DisplayObjectOp_WindowLayoutParams` | `$09:D828` | `$09:D82C-$09:D8A0` (`SpriteWindowSetLayout`) | WindowLayoutParams: maps X/Y through `$D810`, writes `X+$04/$06`, refreshes children, and calls `$F4CB`/`$F2E3`. |
-| `$02:C3D0` | `DisplayObjectOp_WindowLayoutParams` | `$09:D8A1` | `$09:D8A5-$09:D8C1` (`SpriteWindowGetLayoutWord`) | WindowLayoutParams helper: returns the 16-bit word at `X+$18` in `X`. |
-| `$02:C3D5` | `DisplayObjectOp_MoveUp` | `$09:D8C2` | `$09:D8C6-$09:D8E8` (`Class7MoveUp`) | Class-7 MoveUp: subtracts the masked argument from `X+$06` (Y), then calls `$D733`/`$D7EC`. |
-| `$02:C3DA` | `DisplayObjectOp_MoveDown` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`Class7MoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$D733`/`$D7EC`. |
-| `$02:C3DF` | `DisplayObjectOp_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`Class7MoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$D733`/`$D7EC`. |
-| `$02:C3E4` | `DisplayObjectOp_MoveRight` | `$09:D937` | `$09:D93B-$09:D95D` (`Class7MoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$04` (X), then calls `$D733`/`$D7EC`. |
+| `$02:C3CB` | `DisplayObjectOp_SpriteWindowPlace` | `$09:D828` | `$09:D82C-$09:D8A0` (`SpriteWindowPlace`) | WindowLayoutParams: maps X/Y through `$D810`, writes `X+$04/$06`, refreshes children, and calls `$F4CB`/`$F2E3`. |
+| `$02:C3D0` | `DisplayObjectOp_SpriteWindowPlace` | `$09:D8A1` | `$09:D8A5-$09:D8C1` (`SpriteWindowGetSize`) | WindowLayoutParams helper: returns the 16-bit word at `X+$18` in `X`. |
+| `$02:C3D5` | `DisplayObjectOp_MoveUp` | `$09:D8C2` | `$09:D8C6-$09:D8E8` (`SpriteWindowMoveUp`) | Class-7 MoveUp: subtracts the masked argument from `X+$06` (Y), then calls `$D733`/`$D7EC`. |
+| `$02:C3DA` | `DisplayObjectOp_MoveDown` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`SpriteWindowMoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$D733`/`$D7EC`. |
+| `$02:C3DF` | `DisplayObjectOp_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`SpriteWindowMoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$D733`/`$D7EC`. |
+| `$02:C3E4` | `DisplayObjectOp_MoveRight` | `$09:D937` | `$09:D93B-$09:D95D` (`SpriteWindowMoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$04` (X), then calls `$D733`/`$D7EC`. |
 | `$02:C3FD` | `SpriteChainPlace` | `$09:DBED` | `$09:DBF1-$09:DC14` (`SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$02:C402` | `SpriteChainCommit` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
 | `$02:C411` | `SpriteChainAlloc` | `$09:DB2C` | `$09:DB30-$09:DB53` (`AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
@@ -35,12 +35,12 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C524` | `DisplayObjectOp_QueueAnimation`, `MapLayerPaletteRotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
 | `$02:C52E` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `MapLayerPaletteSave`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
 | `$02:C53D` | `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB`, `DisplayObjectOp_PaletteCopy`, `DisplayObjectOp_LinkSprite` | `$09:E373` | `$09:E377-$09:E3DC` (`ObjectPaletteCopy`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
-| `$02:C565` | `DisplayObjectOp_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
+| `$02:C565` | `DisplayObjectOp_Reload` | `$09:E47C` | `$09:E480-$09:E53F` (`DisplayObjectReload`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
 | `$02:C56F` | `DisplayObjectOp_PaletteB` | `$09:E976` | `$09:E97A-$09:E9BD` (`PaletteB`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
 | `$02:C574` | `DisplayObjectOp_PaletteA`, `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`ObjectSpriteRebuild`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
 | `$02:C579` | `DisplayObjectOp_AssignLinkIndex11`, `DisplayObjectOp_AssignLinkIndex12`, `DisplayObjectOp_AssignLinkIndex00` | `$09:E9FF` | `$09:EA03-$09:EA3B` (`Class2AssignLinkIndex`) | Class-2 C579 body: calls `$F540` and `$02:C6C3`, increments the result unless `$FF`, stores it at `X+$17`. |
 | `$02:C57E` | `DisplayObjectOp_LinkSprite` | `$09:EA62` | `$09:EA66-$09:EAB2` (`LinkSpriteFirstPass`) | LinkSprite first-pass: calls `$EA03`, looks up `$09:EA3C[(X+$17)*2]`, calls `$E9C2` and `$E377`. |
-| `$02:C583` | `DisplayObjectOp_LinkSprite`, `DisplayObjectOp_ToggleClass2Flag` | `$09:EAB3` | `$09:EAB7-$09:EAF0` (`LinkSpriteSecondPass`) | LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. |
+| `$02:C583` | `DisplayObjectOp_LinkSprite`, `DisplayObjectOp_Reload` | `$09:EAB3` | `$09:EAB7-$09:EAF0` (`LinkSpriteSecondPass`) | LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. |
 | `$02:C592` | `DisplayObjectOp_MoveUp`, `DisplayObjectOp_Hop4` | `$09:EB41` | `$09:EB45-$09:EB6A` (`Class2MoveUp`) | Class-2 MoveUp: subtracts the masked argument from `X+$06` (Y), then calls `$E571`/`$E653`. |
 | `$02:C597` | `DisplayObjectOp_MoveDown`, `DisplayObjectOp_Hop4` | `$09:EB6B` | `$09:EB6F-$09:EB94` (`Class2MoveDown`) | Class-2 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$E571`/`$E653`. |
 | `$02:C59C` | `DisplayObjectOp_MoveLeft` | `$09:EB95` | `$09:EB99-$09:EBBE` (`Class2MoveLeft`) | Class-2 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$E571`/`$E653`. |
@@ -72,18 +72,18 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D733-$09:D7EB` | 185 | Helper | `RefreshChildPositions` | Refreshes child sprite positions and calls `$DBF1` per child. |
 | `$09:D7EC-$09:D80F` | 36 | Helper | `CommitChildChain` | Commits the child chain through `$DBD3` per child. |
 | `$09:D810-$09:D827` | 24 | Helper | `SignExtend8To16` | Sign-extends 8-bit `A` to 16-bit. |
-| `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowSetLayout_Entry` | `JSR $09:D82C; RTL` -> `SpriteWindowSetLayout` |
-| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`BattleUnitAddress`), `$F2E3` (`BattleUnitPlaceInWindow`). |
-| `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetLayoutWord_Entry` | `JSR $09:D8A5; RTL` -> `SpriteWindowGetLayoutWord` |
-| `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetLayoutWord` | WindowLayoutParams helper; returns word `X+$18` in X. |
-| `$09:D8C2-$09:D8C5` | 4 | Thunk | `Class7MoveUp_Entry` | `JSR $09:D8C6; RTL` -> `Class7MoveUp` |
-| `$09:D8C6-$09:D8E8` | 35 | Body | `Class7MoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
-| `$09:D8E9-$09:D8EC` | 4 | Thunk | `Class7MoveDown_Entry` | `JSR $09:D8ED; RTL` -> `Class7MoveDown` |
-| `$09:D8ED-$09:D90F` | 35 | Body | `Class7MoveDown` | Class-7 MoveDown; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
-| `$09:D910-$09:D913` | 4 | Thunk | `Class7MoveLeft_Entry` | `JSR $09:D914; RTL` -> `Class7MoveLeft` |
-| `$09:D914-$09:D936` | 35 | Body | `Class7MoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
-| `$09:D937-$09:D93A` | 4 | Thunk | `Class7MoveRight_Entry` | `JSR $09:D93B; RTL` -> `Class7MoveRight` |
-| `$09:D93B-$09:D95D` | 35 | Body | `Class7MoveRight` | Class-7 MoveRight; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowPlace_Entry` | `JSR $09:D82C; RTL` -> `SpriteWindowPlace` |
+| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowPlace` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`BattleUnitAddress`), `$F2E3` (`BattleUnitPlaceInWindow`). |
+| `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetSize_Entry` | `JSR $09:D8A5; RTL` -> `SpriteWindowGetSize` |
+| `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetSize` | WindowLayoutParams helper; returns word `X+$18` in X. |
+| `$09:D8C2-$09:D8C5` | 4 | Thunk | `SpriteWindowMoveUp_Entry` | `JSR $09:D8C6; RTL` -> `SpriteWindowMoveUp` |
+| `$09:D8C6-$09:D8E8` | 35 | Body | `SpriteWindowMoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D8E9-$09:D8EC` | 4 | Thunk | `SpriteWindowMoveDown_Entry` | `JSR $09:D8ED; RTL` -> `SpriteWindowMoveDown` |
+| `$09:D8ED-$09:D90F` | 35 | Body | `SpriteWindowMoveDown` | Class-7 MoveDown; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D910-$09:D913` | 4 | Thunk | `SpriteWindowMoveLeft_Entry` | `JSR $09:D914; RTL` -> `SpriteWindowMoveLeft` |
+| `$09:D914-$09:D936` | 35 | Body | `SpriteWindowMoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D937-$09:D93A` | 4 | Thunk | `SpriteWindowMoveRight_Entry` | `JSR $09:D93B; RTL` -> `SpriteWindowMoveRight` |
+| `$09:D93B-$09:D95D` | 35 | Body | `SpriteWindowMoveRight` | Class-7 MoveRight; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
 | `$09:DB2C-$09:DB2F` | 4 | Thunk | `AllocSpriteRecord_Entry` | `JSR $09:DB30; RTL` -> `AllocSpriteRecord` |
 | `$09:DB30-$09:DB53` | 36 | Body | `AllocSpriteRecord` | Allocates a sprite record from the `$7F:81EE` pool with type `A` and marks `+$0A` active. |
 | `$09:DBCF-$09:DBD2` | 4 | Thunk | `CommitSpriteRecord_Entry` | `JSR $09:DBD3; RTL` -> `CommitSpriteRecord` |
@@ -100,8 +100,8 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:E04A-$09:E070` | 39 | Body | `PaletteRestore` | Existing tile-row restore helper; 32 bytes from handle+`$200`. |
 | `$09:E373-$09:E376` | 4 | Thunk | `ObjectPaletteCopy_Entry` | `JSR $09:E377; RTL` -> `ObjectPaletteCopy` |
 | `$09:E377-$09:E3DC` | 102 | Body | `ObjectPaletteCopy` | Uploads a 32-byte descriptor to VRAM `$AC40 + index*$20` through `$EED4` (`MemCopyChunked`) and enqueues a wait record through `$DEAF` (`PaletteQueueUpload`). |
-| `$09:E47C-$09:E47F` | 4 | Thunk | `Class2Enter_Entry` | `JSR $09:E480; RTL` -> `Class2Enter` |
-| `$09:E480-$09:E53F` | 192 | Body | `Class2Enter` | Class-2 toggle/enter body. |
+| `$09:E47C-$09:E47F` | 4 | Thunk | `DisplayObjectReload_Entry` | `JSR $09:E480; RTL` -> `DisplayObjectReload` |
+| `$09:E480-$09:E53F` | 192 | Body | `DisplayObjectReload` | Class-2 toggle/enter body. |
 | `$09:E976-$09:E979` | 4 | Thunk | `PaletteB_Entry` | `JSR $09:E97A; RTL` -> `PaletteB` |
 | `$09:E97A-$09:E9BD` | 68 | Body | `PaletteB` | Palette B body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`BuildDisplayObject`), `$E7AD` (`UpdateDisplayObject`). |
 | `$09:E9BE-$09:E9C1` | 4 | Thunk | `ObjectSpriteRebuild_Entry` | `JSR $09:E9C2; RTL` -> `ObjectSpriteRebuild` |
@@ -143,9 +143,9 @@ These call-discovered routines are reached by `JSR` from the newly mapped bodies
 | `$09:D542-$09:D57E` | 61 | 40 | `SpriteWindowOpen` | none | Computes `((A*$20 + X)*2 + Y)` with the PPU multiplier and returns the tilemap offset in X. |
 | `$09:D57F-$09:D5AF` | 49 | 32 | `EmitTileRecordRect` | none | Rounds the 16-bit argument with `ADC #$0101`/`AND #$FEFE`, halves it, multiplies through `$4202`/`$4216`, and returns the row factor. |
 | `$09:D5B0-$09:D64F` | 160 | 93 | `SpriteWindowOpen` | `$D57F` (`ComputeRowFactor`), `$D4B5` (`AllocNodeChain`) | Emits a rectangle of tile records: loops over row and column counts, reads a word per source entry at Y, fills X-linked record fields, and advances Y by 4 or `$80` per row. |
-| `$09:D733-$09:D7EB` | 185 | 91 | `SpriteWindowSetLayout`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBF1` (`SetSpriteAttr`) | Refreshes child sprite positions: applies `X+$01` bit-`$40`/`$80` centering to the Y=`X+$1C` child chain and calls `$DBF1` per child. |
-| `$09:D7EC-$09:D80F` | 36 | 22 | `SpriteWindowSetLayout`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBD3` (`CommitSpriteRecord`) | Commits the child chain at `X+$1C`: walks the chain, calls `$DBD3` for each child, and advances through `+$06`. |
-| `$09:D810-$09:D827` | 24 | 16 | `SpriteWindowSetLayout` | none | Sign-extends 8-bit A: masks A to `$00FF` and sets the high byte to `$FF` when bit 7 is set. |
+| `$09:D733-$09:D7EB` | 185 | 91 | `SpriteWindowPlace`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBF1` (`SetSpriteAttr`) | Refreshes child sprite positions: applies `X+$01` bit-`$40`/`$80` centering to the Y=`X+$1C` child chain and calls `$DBF1` per child. |
+| `$09:D7EC-$09:D80F` | 36 | 22 | `SpriteWindowPlace`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBD3` (`CommitSpriteRecord`) | Commits the child chain at `X+$1C`: walks the chain, calls `$DBD3` for each child, and advances through `+$06`. |
+| `$09:D810-$09:D827` | 24 | 16 | `SpriteWindowPlace` | none | Sign-extends 8-bit A: masks A to `$00FF` and sets the high byte to `$FF` when bit 7 is set. |
 
 ## Reverse bank-2 targets
 
@@ -191,7 +191,7 @@ Each probe used a WRAM stub and stopped at the routine's final `RTS`; the snapsh
 | `RenderDisplayObject` | `$09:E81C` via `$09:E818` | `X = $7F:AF80` (active display-object record, id `$6000`), `JSL $09:E818` | `$09:E83D` (final `RTS`) | No net WRAM change beyond the stack; an idempotent re-render because the child sprite outputs already matched the active record. |
 | `SetDisplayObjectAttr` | `$09:E842` via `$09:E83E` | `X = $7F:AF80`, `JSL $09:E83E` | `$09:E862` (final `RTS`) | `$7F:AF96` 3->1; eight child sprite records at `$7F:9309 + n*$10` (`+$09`) 3->1; eight OAM shadow bytes at `$7F:9563 + n*4` `$30`->`$10`; dirty flag `$7F:81F2` 0->1. |
 | `FreeDisplayObject` | `$09:E867` via `$09:E863` | `X = $7F:AF80`, `JSL $09:E863` | `$09:E8C3` (final `RTS`) | 80-byte record `$7F:AF80-$7F:AFCF` zeroed; slot `$7F:8501` 0->`$80`; tilemap/sprite records at `$7F:8980` and `$7F:9309` cleared; OAM shadow at `$7F:9561 + n*4` `$37`/`$3F`/`$47`->`$F0`. |
-| `DestroyDisplayObject` | `$09:E8C8` via `$09:E8C4` | `X = $7F:AF80`, `JSL $09:E8C4` | `$09:E938` (final `RTS`) | `$7F:AF81` `$10`->`$18` (OR `#$08` destroy flag); pointer fields at `+$12`, `+$3C`, `+$4C` zeroed; child pointers `$7F:AFA0-$7F:AFAF` zeroed; sprite/tilemap slots and OAM shadow cleared in the same regions. |
+| `DisplayObjectUnload` | `$09:E8C8` via `$09:E8C4` | `X = $7F:AF80`, `JSL $09:E8C4` | `$09:E938` (final `RTS`) | `$7F:AF81` `$10`->`$18` (OR `#$08` destroy flag); pointer fields at `+$12`, `+$3C`, `+$4C` zeroed; child pointers `$7F:AFA0-$7F:AFAF` zeroed; sprite/tilemap slots and OAM shadow cleared in the same regions. |
 
 ### Status of the six routines
 

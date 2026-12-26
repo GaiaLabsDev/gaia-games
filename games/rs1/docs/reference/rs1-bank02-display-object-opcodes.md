@@ -131,15 +131,15 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:99F1-$02:9A6D` | 125 | Opcode | Queue animation | $0B |
 | `$02:9A6E-$02:9AAC` | 63 | Opcode | Detach children | $0D |
 | `$02:9AAD-$02:9B37` | 139 | Opcode | Link sprite | $0E |
-| `$02:9B38-$02:9B85` | 78 | Opcode | Toggle class-2 flag | $83 |
-| `$02:9B86-$02:9BB2` | 45 | Opcode | Class-2 call $C55B | $81 |
-| `$02:9BB3-$02:9BDF` | 45 | Opcode | Class-2 call $C560 | $82 |
+| `$02:9B38-$02:9B85` | 78 | Opcode | Reload graphics (two passes) | $83 |
+| `$02:9B86-$02:9BB2` | 45 | Opcode | Free object | $81 |
+| `$02:9BB3-$02:9BDF` | 45 | Opcode | Unload graphics | $82 |
 | `$02:9BE0-$02:9C3E` | 95 | Opcode | Hop 4 | $8F |
-| `$02:9C3F-$02:9C66` | 40 | Opcode | Display data call | $80 |
+| `$02:9C3F-$02:9C66` | 40 | Opcode | Actors setup | $80 |
 | `$02:9C67-$02:9CCA` | 100 | Data | Embedded bytecode streams (4 streams) | - |
 | `$02:9CCB-$02:9CEE` | 36 | Opcode | Call sub-script $9C7D | $50 |
 | `$02:9CEF-$02:9D1C` | 46 | Opcode | Open sprite window | $90 |
-| `$02:9D1D-$02:9D5A` | 62 | Opcode | Window layout params | $92 |
+| `$02:9D1D-$02:9D5A` | 62 | Opcode | Place sprite window | $92 |
 | `$02:9D5B-$02:9D80` | 38 | Opcode | Close sprite window | $91 |
 | `$02:9D81-$02:9DA3` | 35 | Opcode | Call sub-script $9CB3 | $5F |
 | `$02:9DA4-$02:9DD5` | 50 | Opcode | Actor draw | $2A |
@@ -308,15 +308,15 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$7D` | `$02:8EC3` | 1 | Busy 1 | Sets `+$03=1`; advances 1. |
 | `$7E` | `$02:8E8C` | 2 | Busy arg | Sets `+$03` via hardware multiply from arg; advances 2. |
 | `$7F` | `$02:8EE2` | 1 | Busy 2 | Sets `+$03=2`; advances 1. |
-| `$80` | `$02:9C3F` | 1 | Display data call | Calls `$AF20`, packs `$7F:15FB` byte and `$7F:119D` byte, calls `$AF42`; advances 1. |
-| `$81` | `$02:9B86` | 1 | Class-2 call $C55B | Aux class 2: `$C55B` with X=aux pointer; advances 1. |
-| `$82` | `$02:9BB3` | 1 | Class-2 call $C560 | Aux class 2: `$C560` with X=aux pointer; advances 1. |
-| `$83` | `$02:9B38` | 1 | Toggle class-2 flag | Aux class 2: toggles `+$02`; first pass calls `$C565`, second pass calls `$C583`; advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
+| `$80` | `$02:9C3F` | 1 | Actors setup | ActorSlotsClear (`$AF20`), then ActorsSetup (`$AF42`) with A low byte from `$0015FB` and high byte from `$00119D`; advances 1. |
+| `$81` | `$02:9B86` | 1 | Free object | Aux class 2: FreeDisplayObject (`$C55B`) with X=aux pointer; advances 1. |
+| `$82` | `$02:9BB3` | 1 | Unload graphics | Aux class 2: DisplayObjectUnload (`$C560`) with X=aux pointer; advances 1. |
+| `$83` | `$02:9B38` | 1 | Reload graphics (two passes) | Aux class 2: counter `+$02`; first pass DisplayObjectReload (`$C565`) and stays, second pass LinkSpriteSecondPass (`$C583`); advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
 | `$84-$8E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$8F` | `$02:9BE0` | 1 | Hop 4 | Aux class 2 only: moves the object up 4 pixels (`$C592`), and on the next pass down 4 (`$C597`), counter `+$02` from 2; holds the script (busy) between the two and advances 1 after the second. |
-| `$90` | `$02:9CEF` | 1 | Open sprite window | `$FFCA`, `$C3C1` stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
+| `$90` | `$02:9CEF` | 1 | Open sprite window | BattleUnit0GetField0A (`$FFCA`, the monster of unit 0), SpriteWindowOpen (`$C3C1`) stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
 | `$91` | `$02:9D5B` | 1 | Close sprite window | `$C3C6` with X=`$7F:8182`, `$FFBB` with X=`$6000`, clears `$7F:8182`; advances 1. |
-| `$92` | `$02:9D1D` | 3 | Window layout params | Uses `$7F:8182`; `$C3D0`, then `$C3CB` with A=`$0F` and args data[1..2] plus computed coordinates; advances 3. |
+| `$92` | `$02:9D1D` | 3 | Place sprite window | Uses `$7F:8182`; SpriteWindowGetSize (`$C3D0`), then SpriteWindowPlace (`$C3CB`) with A=`$0F`, column `$13` + data[1], row `$0E` + data[2] - height / 2; advances 3. |
 | `$93-$9F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$A0` | `$02:A6E3` | 2 | Actor call F510 | `$F510` with X=`aux+$12`, A=arg; advances 2. |
 | `$A1-$B7` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
