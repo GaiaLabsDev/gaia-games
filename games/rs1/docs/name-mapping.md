@@ -1639,7 +1639,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $CB52 | `Bank09_FreeTilemapBuffer` | `FreeTilemapBuffer` | `FreeTilemapBuffer` | kept |
 | $CB70 | `Bank09_AllocTileSlot` | `AllocTileSlot` | `AllocTileSlot` | kept |
 | $CBAB | `Bank09_FreeTileSlot` | `FreeTileSlot` | `FreeTileSlot` | kept |
-| $CBE1 | `Bank09_TextWindowRender_81C6` | `TextWindowRender_81C6` | `TextWindowRender_81C6` | probable |
+| $CBE1 | `Bank09_TextWindowRender_81C6` | `AllocTilemapRect` | `AllocTilemapRect` | probable |
 | $CD05 | `Bank09_AllocTilemapBlock` | `AllocTilemapBlock` | `AllocTilemapBlock` | kept |
 | $CD9E | `Bank09_Thunk_CD9E` | `ResolveTilemapAddress_Entry` | `ResolveTilemapAddress_Entry` | kept |
 | $CDA2 | `Bank09_ResolveTilemapAddress` | `ResolveTilemapAddress` | `ResolveTilemapAddress` | kept |

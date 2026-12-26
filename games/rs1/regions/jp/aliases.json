@@ -122,6 +122,8 @@
     "TextCmd_Toggle1686": "TextCmd_ToggleUnreadByte",
     "TextSys_Clear16d5": "TextSys_TopWindowShiftClear",
     "TextSys_Set16d5": "TextSys_TopWindowShiftSet",
+    "TextWindowRender_81C6": "AllocTilemapRect",
+    "TextWindowRender_Exit": "AllocTilemapRect_Fail",
     "TileRowQueue819A": "StripPalette_LoadObjectDb7F",
     "TileRowQueue819A_Entry": "StripPalette_LoadObjectDb7F_Entry",
     "TileRowQueue819A_Far": "StripPalette_LoadObject_Far",
