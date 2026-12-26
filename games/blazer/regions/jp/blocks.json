@@ -725,11 +725,7 @@
                 "code_0F9E99": { "start": 1023641, "end": 1023648, "type": "Code" },
                 "code_0F9EA0": { "start": 1023648, "end": 1023924, "type": "Code" },
                 "code_0F9FC6": { "start": 1023942, "end": 1024004, "type": "Code" },
-                "se_obj_statue_gate_blester_0FA004": { "start": 1024004, "end": 1024084, "type": "Code" },
-                "se_obj_statue_gate_durean_0FA054": { "start": 1024084, "end": 1024164, "type": "Code" },
                 "code_0FA0B6": { "start": 1024182, "end": 1024244, "type": "Code" },
-                "se_npc_statue_arrival_hint_0FA0F4": { "start": 1024244, "end": 1024499, "type": "Code" },
-                "se_npc_dolphin_big_pearl_0FA1F3": { "start": 1024499, "end": 1024833, "type": "Code" },
                 "code_0FA341": { "start": 1024833, "end": 1024849, "type": "Code" },
                 "code_0FA351": { "start": 1024849, "end": 1025122, "type": "Code" },
                 "code_0FA462": { "start": 1025122, "end": 1025131, "type": "Code" },
@@ -742,7 +738,6 @@
                 "code_0FA5B0": { "start": 1025456, "end": 1025497, "type": "Code" },
                 "code_0FA5D9": { "start": 1025497, "end": 1025504, "type": "Code" },
                 "code_0FA5E0": { "start": 1025504, "end": 1025625, "type": "Code" },
-                "se_obj_durean_hot_coals_0FA67C": { "start": 1025660, "end": 1025683, "type": "Code" },
                 "code_0FA693": { "start": 1025683, "end": 1025707, "type": "Code" },
                 "code_0FA6AB": { "start": 1025707, "end": 1025794, "type": "Code" },
                 "code_0FA8EB": { "start": 1026283, "end": 1026347, "type": "Code" },
@@ -1065,17 +1060,26 @@
         },
         "se_seabed_sanctuary_queen_actors": {
             "parts": {
-                "se_npc_dolphin_pearl_ride_0F8F98": { "start": 1019800, "end": 1019807, "type": "Code" }
+                "se_npc_dolphin_pearl_ride_0F8F98": { "start": 1019800, "end": 1019807, "type": "Code" },
+                "se_npc_statue_arrival_hint_0FA0F4": { "start": 1024244, "end": 1024499, "type": "Code" }
             }
         },
         "se_seabed_of_st_elles_actors": {
             "parts": {
                 "se_obj_statue_gate_rockbird_0F9FB4": { "start": 1023924, "end": 1023942, "type": "Code" },
+                "se_obj_statue_gate_blester_0FA004": { "start": 1024004, "end": 1024084, "type": "Code" },
+                "se_obj_statue_gate_durean_0FA054": { "start": 1024084, "end": 1024164, "type": "Code" },
                 "se_obj_statue_gate_ghost_ship_0FA0A4": { "start": 1024164, "end": 1024182, "type": "Code" },
+                "se_npc_dolphin_big_pearl_0FA1F3": { "start": 1024499, "end": 1024833, "type": "Code" },
                 "se_obj_water_current_0FA659": { "start": 1025625, "end": 1025643, "type": "Code" },
                 "se_push_zones_water_current_0FA66B": { "start": 1025643, "end": 1025660, "type": "PushZone" },
                 "se_effect_underwater_breath_0FA702": { "start": 1025794, "end": 1025964, "type": "Code" },
                 "se_effect_seabed_wave_hdma_0FA92B": { "start": 1026347, "end": 1026492, "type": "Code" }
+            }
+        },
+        "se_st_elles_coast_actors": {
+            "parts": {
+                "se_obj_durean_hot_coals_0FA67C": { "start": 1025660, "end": 1025683, "type": "Code" }
             }
         },
         "w2_effect_player_overlay": {
