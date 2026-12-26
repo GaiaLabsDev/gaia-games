@@ -4,6 +4,7 @@
     "binary_007FFF": "1 bytes of $2F.",
     "code_00BE8E": "Sets bit 15 of the tile words of $7EA000 under an actor. Width and height in 16-pixel tiles come from $7F002A/$7F002E of the actor (shifted right 4). When they add up to less than 3, one tile at ($1C-8, $22-16); otherwise a rectangle from ($1C+$7F0028, $22+$7F002C). code_0D8C7E turns the position into the tile index, code_0D8CE1 steps to the next tile in the row.",
     "code_00BF0E": "Clears bit 15 of the same tile words as code_00BE8E.",
+    "Cop21Handler": "COP [Cop21] ( #addr ): stores a script address of the actor's own bank in $7F0020,X; 0 clears it. code_079313 runs that script (with the actor's bank) when the player stands facing the actor, which is how the game's people get what they say when talked to.",
     "Cop3BHandler": "MarkActorTiles: takes the actor's position words $0000/$0002 into $1C/$22 and sets bit 15 of each word of the tile map at $7EA000 that the actor covers (code_00BE8E). No operands; the script goes on after the COP.",
     "Cop3CHandler": "UnmarkActorTiles: as MarkActorTiles, but clears bit 15 of those tile words (code_00BF0E).",
     "Cop3DHandler": "MarkTilesAt: a flag byte and two tile offsets (ScriptReadTileOffset). Flag 0: the offsets are added to the actor's position; otherwise they are the position. Then sets bit 15 of the covered tile words as MarkActorTiles.",
