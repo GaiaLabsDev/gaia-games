@@ -73,8 +73,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_01A9C4": { "start": 108996, "end": 109153, "type": "frame_def" },
-                "anim_def_01AA61": { "start": 109153, "end": 109158, "type": "anim_def" },
-                "anim_def_01AA66": { "start": 109158, "end": 109163, "type": "anim_def" },
+                "copyright_line_anim": { "start": 109153, "end": 109158, "type": "anim_def" },
+                "fin_logo_anim": { "start": 109158, "end": 109163, "type": "anim_def" },
                 "DelayedShowObjects": { "start": 109163, "end": 109547, "type": "Code" }
             }
         },

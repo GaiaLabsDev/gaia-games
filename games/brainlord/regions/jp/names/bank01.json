@@ -384,6 +384,8 @@
     "108906": "EnixLogoFlash2",
     "108955": "EnixLogoHold",
     "108974": "TitleScreenObjectDraw",
+    "109153": "copyright_line_anim",
+    "109158": "fin_logo_anim",
     "109163": "DelayedShowObjects",
     "109201": "DelayedShowObjectsObject",
     "109362": "DelayedShowObjectsHiddenWait",
