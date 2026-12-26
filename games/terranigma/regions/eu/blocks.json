@@ -703,7 +703,7 @@
                 "binary_05C06C": { "start": 376940, "end": 377454, "type": "Code" },
                 "binary_05C26E": { "start": 377454, "end": 377459, "type": "Binary" },
                 "binary_05C273": { "start": 377459, "end": 377804, "type": "Code" },
-                "binary_05C3CC": { "start": 377804, "end": 377818, "type": "Binary" },
+                "binary_05C3CC": { "start": 377804, "end": 377818, "type": "Code" },
                 "binary_05C3DA": { "start": 377818, "end": 377834, "type": "Code" },
                 "code_05C3EA": { "start": 377834, "end": 381584, "type": "Code" },
                 "code_05D290": { "start": 381584, "end": 381686, "type": "Code" },
