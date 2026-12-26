@@ -404,7 +404,7 @@
     "18603": "TextSys_Load",
     "18619": "TextSys_Window",
     "18652": "TextSys_TextAreaEnd",
-    "18659": "TextSys_14",
+    "18659": "TextSys_TextAreaStart",
     "18709": "TextSys_WindowSkipRedraw",
     "18717": "TextSys_MenuScreenOn",
     "18753": "TextSys_MenuScreenOn2",

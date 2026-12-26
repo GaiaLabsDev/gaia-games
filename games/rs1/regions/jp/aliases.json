@@ -327,6 +327,7 @@
     "TextCmd_Linespace": "TextCmd_CursorOrigin",
     "TextCmd_Toggle12ef": "TextCmd_ToggleUnreadBit",
     "TextCmd_Toggle1686": "TextCmd_ToggleUnreadByte",
+    "TextSys_14": "TextSys_TextAreaStart",
     "TextSys_33": "TextSys_FaceAddDraw",
     "TextSys_43": "TextSys_PoolToggle",
     "TextSys_4D": "TextSys_StartExitSet",
