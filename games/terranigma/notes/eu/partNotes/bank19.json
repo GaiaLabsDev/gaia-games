@@ -1,5 +1,4 @@
 {
-    "binary_190000": "A world map: 128 rows of 256 bytes, one byte a cell, $AB for the sea; drawn a byte a pixel the continents show (local artifacts/binview/m1.png, scripts/analysis/byte-view.mjs). No code that loads bank $19/$D9 as a source was found yet. Settle: GaiaMesen's access summary on $D9:0000-$D9:7FFF while the world map is shown.",
     "binary_199007": "An unreached script by its bytes (LDA $7F1E,X ... COP $A7, RTL), but typed Code the label text_1990EA after it is lost. Settle: read what refers to text_1990EA, then type both.",
     "binary_1995B4": "Five bytes (03 30 E2 00 00), as binary_18C4DE.",
     "binary_19C330": "10 bytes of $00: unused space.",

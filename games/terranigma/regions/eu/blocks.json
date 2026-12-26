@@ -7118,7 +7118,6 @@
         },
         "chunk_180000": {
             "parts": {
-                "binary_180000": { "start": 1572864, "end": 1576960, "type": "Binary" },
                 "binary_187FF7": { "start": 1605623, "end": 1605632, "type": "Binary" }
             }
         },
@@ -7473,11 +7472,6 @@
                 "binary_18E3B4": { "start": 1631156, "end": 1631168, "type": "Binary" }
             }
         },
-        "chunk_190000": {
-            "parts": {
-                "binary_190000": { "start": 1638400, "end": 1671168, "type": "Binary" }
-            }
-        },
         "chunk_198000": {
             "parts": {
                 "binary_198000": { "start": 1671168, "end": 1671173, "type": "actor_header" },
@@ -7630,11 +7624,6 @@
                 "binary_1B0000": { "start": 1769472, "end": 1774537, "type": "Word" },
                 "binary_1B13C9": { "start": 1774537, "end": 1774540, "type": "Binary" },
                 "binary_1B7FF8": { "start": 1802232, "end": 1802240, "type": "Binary" }
-            }
-        },
-        "chunk_1B8000": {
-            "parts": {
-                "binary_1B8000": { "start": 1802240, "end": 1835008, "type": "Binary" }
             }
         },
         "chunk_1C0000": {

@@ -1446,7 +1446,10 @@
             "binary_2D814E": {"start":2982222,"end":2984782,"type":"Graphics"},
             "binary_1AE665": {"start":1762917,"end":1769061,"type":"Tilemap"},
             "binary_2EB2CA": {"start":3060426,"end":3062474,"type":"Graphics"},
-            "binary_2EBACA": {"start":3062474,"end":3078858,"type":"Tilemap"}
+            "binary_2EBACA": {"start":3062474,"end":3078858,"type":"Tilemap"},
+            "binary_190000": {"start":1638400,"end":1671168,"type":"Mode7Map"},
+            "binary_1B8000": {"start":1802240,"end":1835008,"type":"Mode7Map"},
+            "binary_180000": {"start":1572864,"end":1576960,"type":"Mode7Map64"}
         }
     }
 }
