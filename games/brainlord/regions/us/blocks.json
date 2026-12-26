@@ -859,7 +859,7 @@
                 "phaser_anims": { "start": 254681, "end": 254697, "type": "anim_slot" },
                 "frame_def_03E2E9": { "start": 254697, "end": 254818, "type": "frame_def" },
                 "spell_slow_anim": { "start": 254818, "end": 254839, "type": "anim_def" },
-                "anim_def_03E377": { "start": 254839, "end": 254872, "type": "anim_def" },
+                "spell_on_target_anim": { "start": 254839, "end": 254872, "type": "anim_def" },
                 "SpellSlow": { "start": 254872, "end": 255282, "type": "Code" },
                 "spell_on_target_time": { "start": 255282, "end": 255284, "type": "Word" },
                 "SpellOnTargetStart": { "start": 255284, "end": 255547, "type": "Code" },
@@ -1530,7 +1530,7 @@
                 "falling_object_5b_anim": { "start": 112273, "end": 112278, "type": "anim_def" },
                 "falling_object_shadow_anim": { "start": 112278, "end": 112283, "type": "anim_def" },
                 "falling_object_5b_shadow_anim": { "start": 112283, "end": 112288, "type": "anim_def" },
-                "anim_def_01B6A0": { "start": 112288, "end": 112329, "type": "anim_def" },
+                "falling_object_5d_break_anim": { "start": 112288, "end": 112329, "type": "anim_def" },
                 "SpawnType5BFallingObject": { "start": 112329, "end": 113125, "type": "Code" }
             }
         },
@@ -1681,8 +1681,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_0261D3": { "start": 156115, "end": 156591, "type": "frame_def" },
-                "anim_def_0263AF": { "start": 156591, "end": 156848, "type": "anim_def" },
-                "anim_def_0264B0": { "start": 156848, "end": 156889, "type": "anim_def" },
+                "power_raise_start_anim": { "start": 156591, "end": 156848, "type": "anim_def" },
+                "power_raise_repeat_anim": { "start": 156848, "end": 156889, "type": "anim_def" },
                 "anim_def_0264D9": { "start": 156889, "end": 156898, "type": "anim_def" },
                 "anim_def_0264E2": { "start": 156898, "end": 156907, "type": "anim_def" },
                 "TextFn4DPowerRaise": { "start": 156907, "end": 157489, "type": "Code" },

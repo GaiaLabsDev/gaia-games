@@ -223,7 +223,7 @@
     "Type5CFall": "As Type5BFall, with another graphic.",
     "Type5CFallWait": "As Type5BFallWait.",
     "Type5CLanded": "Draws the object where it landed.",
-    "Type5DFall": "As Type5BFall; on landing plays a sound and starts the break-up animation anim_def_01B6A0.",
+    "Type5DFall": "As Type5BFall; on landing plays a sound and starts the break-up animation falling_object_5d_break_anim.",
     "Type5DFallWait": "As Type5BFallWait.",
     "Type5DShatter": "Draws the break-up animation until it ends, then frees the sprite sheet and palette and deletes the object.",
     "UploadIcons": "Rows of $74 icons from [$85] to video memory $5000 + place $72.",

@@ -386,6 +386,8 @@
     "156079": "TextFn44BoxPlaceLower",
     "156091": "TextFn45WithoutBox",
     "156096": "TextFn46ReturnPointSet",
+    "156591": "power_raise_start_anim",
+    "156848": "power_raise_repeat_anim",
     "156907": "TextFn4DPowerRaise",
     "156980": "TextFn4DPowerRaiseObject",
     "157038": "TextFn4DPowerRaiseIntro",

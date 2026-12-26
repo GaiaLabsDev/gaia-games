@@ -949,6 +949,7 @@
     "254673": "spell_phaser_attack_box",
     "254681": "phaser_anims",
     "254818": "spell_slow_anim",
+    "254839": "spell_on_target_anim",
     "254872": "SpellSlow",
     "254917": "SpellSlowObject",
     "255174": "SpellSlowCastAnim",
