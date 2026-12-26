@@ -333,6 +333,7 @@
     "TextSys_59": "TextSys_GotoIfB",
     "TextSys_67": "TextSys_SongStart",
     "TextSys_Clear16d5": "TextSys_TopWindowShiftClear",
+    "TextSys_PathCount": "TextSys_PartyPathByte",
     "TextSys_Set16d5": "TextSys_TopWindowShiftSet",
     "TextWindowRender_81C6": "VramTilesAllocRect",
     "TextWindowRender_Exit": "AllocTilemapRect_Fail",

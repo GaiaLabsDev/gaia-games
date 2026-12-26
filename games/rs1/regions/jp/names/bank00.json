@@ -310,7 +310,7 @@
     "14846": "TextSys_StoreMenu",
     "14869": "TextSys_LoadMenu",
     "14902": "TextCmd_SetChoice",
-    "14915": "TextSys_PathCount",
+    "14915": "TextSys_PartyPathByte",
     "14926": "TextSys_LoadChoice",
     "14941": "TextSys_SaveChoice",
     "14953": "TextSys_MessageSound",
