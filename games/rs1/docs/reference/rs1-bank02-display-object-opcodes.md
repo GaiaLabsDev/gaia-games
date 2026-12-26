@@ -231,11 +231,11 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$05` | `$02:9842` | 2 | Move right | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
 | `$06` | `$02:9886` | 2 | Move down | Aux class 2: `$C597`; aux class 7: `$C3DA`; arg byte; advances 2. |
 | `$07` | `$02:98CA` | 2 | Move left | Aux class 2: `$C59C`; aux class 7: `$C3DF`; arg byte; advances 2. |
-| `$08` | `$02:97CA` | 2 | Set frame | Aux class 2: `$C41B` with arg, then `$C54C`; advances 2. |
+| `$08` | `$02:97CA` | 2 | Flags update | Kind 2: changes the flags +$01 of the record object by byte 1 (BitsRegroup, then UpdateDisplayObject: set, clear or flip bits 4-7; bit 4 is the frame shown); advances 2. |
 | `$09` | `$02:9961` | 2 | Palette flash | Kind 2: for arg x 2 frames uploads the all-black palette (PaletteUploadMono) and the object palette (`+$12`) by turns, busy each frame; advances 2 at the end. |
 | `$0A` | `$02:99BD` | 2 | Draw sprite | Aux class 2: `$C53D` on `aux+$12` with arg; advances 2. |
 | `$0B` | `$02:99F1` | 2 | Palette cycle | Kind 2: saves the object palette (`+$12`), then for arg x 2 frames rotates colors 1-15 and uploads it, busy each frame; at the end restores and uploads it; advances 2. |
-| `$0C` | `$02:990E` | 5 | Blit sprite | Aux class 2: `$C41B` with data[4]; packs data[1..3] and calls `$F53F`; aux class 4 ORs `#$11` into flags; advances 5. |
+| `$0C` | `$02:990E` | 5 | Frame and move, kind 2 | Kind 2 only: as `$14`; advances 5. |
 | `$0D` | `$02:9A6E` | 1 | Sync object position | Kind 2: record position from its slot (DisplayRecordPosFromObject), object position from the record (DisplayObjectPosFromRecord), UpdateDisplayObject with A=`$0F`; advances 1. |
 | `$0E` | `$02:9AAD` | 1 | Unit refresh (status, palette, pose) | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
 | `$0F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
@@ -243,14 +243,14 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$11` | `$02:A642` | 3 | Sheet add (SpriteSheetSlotAdd) | `$F1AE` from word at data+1; advances 3. |
 | `$12` | `$02:A61C` | 3 | Sheet add B (SpriteSheetSlotAddB, same code) | `$F1E2` from word at data+1; advances 3. |
 | `$13` | `$02:A691` | 3 | Descriptor copy | `$FD20` with X=`aux+$12`, from word at data+1; advances 3. |
-| `$14` | `$02:A708` | 5 | Blit A | `$C41B` with data[4], packs data[1..3], calls `$F53F`; aux class 4 ORs `#$11`; advances 5. |
-| `$15` | `$02:A7DD` | 5 | Blit B | Same wrapper as `$14`, calls `$F665`; advances 5. |
-| `$16` | `$02:A74F` | 5 | Blit C | Same wrapper as `$14`, calls `$F5A7`; advances 5. |
-| `$17` | `$02:A796` | 5 | Blit D | Same wrapper as `$14`, calls `$F60E`; advances 5. |
-| `$18` | `$02:A824` | 5 | Blit A centered | Adds `+$09 / 2` to the first coordinate, then `$F53F`; advances 5. |
-| `$19` | `$02:A873` | 5 | Blit B centered | Same centering, then `$F60E`; advances 5. |
-| `$1A` | `$02:A8C2` | 5 | Blit A mirrored | Subtracts the centered coordinate and negates it, then `$F53F`; advances 5. |
-| `$1B` | `$02:A914` | 5 | Blit B mirrored | Same mirroring, then `$F60E`; advances 5. |
+| `$14` | `$02:A708` | 5 | Frame and move | ObjectSetFrameMoveBy on the record slot: byte 1 the frame, byte 2 x and byte 3 y (signed), byte 4 a flag change for +$01 (BitsRegroup; kind 4 adds $11, frame B shown); moves by x/y; advances 5. |
+| `$15` | `$02:A7DD` | 5 | Frame at | As `$14` with ObjectSetFrameAt: places at x/y; advances 5. |
+| `$16` | `$02:A74F` | 5 | Frame, move x, set y | As `$14` with ObjectSetFrameMoveXSetY; advances 5. |
+| `$17` | `$02:A796` | 5 | Frame, set x, move y | As `$14` with ObjectSetFrameSetXMoveY; advances 5. |
+| `$18` | `$02:A824` | 5 | Frame and move, down half | As `$14` with y + half the record height (`+$09`); advances 5. |
+| `$19` | `$02:A873` | 5 | Frame, set x, move y down half | As `$17` with y + half the record height; advances 5. |
+| `$1A` | `$02:A8C2` | 5 | Frame and move, up half | As `$14` with y - half the record height; advances 5. |
+| `$1B` | `$02:A914` | 5 | Frame, set x, move y up half | As `$17` with y - half the record height; advances 5. |
 | `$1C` | `$02:A5C9` | 1 | Descriptor hide | `$F48A` on `aux+$12`; advances 1. |
 | `$1D` | `$02:A5E9` | 1 | Centre on linked record (DisplayRecordCenterOnLinked, DisplayRecordPosToObject, ObjectSpriteRefresh) | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
 | `$1E` | `$02:A6BB` | 2 | Descriptor refresh | `$C41B` with arg, then `$F4AF`; advances 2. |
@@ -302,8 +302,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$77` | `$02:948D` | 2 | Adjust brightness | Adds signed arg to nibble of `$7F:8184` (bit 7 selects high nibble); clamps; advances 2. |
 | `$78` | `$02:94D0` | 1 | Reset fixed color | `$7F:8186 = $E0`; advances 1. Verified against 18 real `$1E` opcode occurrences; all parse with width 1. |
 | `$79` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
-| `$7A` | `$02:A966` | 2 | Timed effect A=6 | First pass `$FF37` with A=6, `+$02=arg*2`; while counter nonzero calls `$FF0E` with A=6; at zero calls `$FF5B` with A=6; advances 2. |
-| `$7B` | `$02:A9B1` | 2 | Timed effect A=7 | First pass `$FF37` with A=7, `+$02=arg*2`; while counter nonzero calls `$FF0E` with A=7; at zero calls `$FF5B` with A=7; advances 2. |
+| `$7A` | `$02:A966` | 2 | Palette 6 cycle | For byte 1 x 2 frames rotates object palette 6 (ObjectPaletteSave first, ObjectPaletteRotate each frame, busy), then restores it; advances 2. |
+| `$7B` | `$02:A9B1` | 2 | Palette 7 cycle | As `$7A` for object palette 7; advances 2. |
 | `$7C` | `$02:9502` | 2 | Timed spawn loop | First pass `+$02=arg`, spawns child id 2 on script `$94F7` via `$8552`; busy while counter is nonzero; at zero frees children through `$84E2`; advances 2. |
 | `$7D` | `$02:8EC3` | 1 | Busy 1 | Sets `+$03=1`; advances 1. |
 | `$7E` | `$02:8E8C` | 2 | Busy arg | Sets `+$03` via hardware multiply from arg; advances 2. |
@@ -318,7 +318,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$91` | `$02:9D5B` | 1 | Close sprite window | `$C3C6` with X=`$7F:8182`, `$FFBB` with X=`$6000`, clears `$7F:8182`; advances 1. |
 | `$92` | `$02:9D1D` | 3 | Place sprite window | Uses `$7F:8182`; SpriteWindowGetSize (`$C3D0`), then SpriteWindowPlace (`$C3CB`) with A=`$0F`, column `$13` + data[1], row `$0E` + data[2] - height / 2; advances 3. |
 | `$93-$9F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$A0` | `$02:A6E3` | 2 | Actor call F510 | `$F510` with X=`aux+$12`, A=arg; advances 2. |
+| `$A0` | `$02:A6E3` | 2 | Object set frame | ObjectSetFrame on the record slot with frame byte 1 (no flag change, not placed); advances 2. |
 | `$A1-$B7` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$B8` | `$02:A17D` | 1 | Actor call D7AF | Aux class 4: `$D7AF` with X=`aux+$12`; advances 1. |
 | `$B9` | `$02:A1A7` | 2 | Timed actor call D832 | Aux class 4: maintains a stack frame and calls `$D832`; if nonzero, sets busy from arg multiply; advances 2 when zero. |

@@ -642,7 +642,7 @@
         "display_object_motion": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_SetFrame": { "start": 71626, "end": 72504, "type": "Code" }
+                "DisplayObjectOp_FlagsUpdate": { "start": 71626, "end": 72504, "type": "Code" }
             }
         },
         "display_object_windows": {
