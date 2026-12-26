@@ -105,7 +105,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:9307-$02:936C` | 102 | Opcode | Spawn fixed-offset child | $42 |
 | `$02:936D-$02:9411` | 165 | Opcode | Spawn rectangle children | $43 |
 | `$02:9412-$02:9424` | 19 | Helper | Call $04:8004 | - |
-| `$02:9425-$02:946C` | 72 | Opcode | Bank-4 command | $22 |
+| `$02:9425-$02:946C` | 72 | Opcode | Play song | $22 |
 | `$02:946D-$02:948C` | 32 | Opcode | Set fixed color | $76 |
 | `$02:948D-$02:94CF` | 67 | Opcode | Adjust brightness | $77 |
 | `$02:94D0-$02:94EC` | 29 | Opcode | Reset fixed color | $78 |
@@ -160,7 +160,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A0D5-$02:A0F0` | 28 | Opcode | Buffer call E53A | $EA |
 | `$02:A0F1-$02:A10C` | 28 | Opcode | Buffer call E56E | $EB |
 | `$02:A10D-$02:A130` | 36 | Opcode | Finalize buffer | $EE |
-| `$02:A131-$02:A17C` | 76 | Opcode | Timed +/-4 adjustment | $EF |
+| `$02:A131-$02:A17C` | 76 | Opcode | Shake BG2 (Y +4, -4) | $EF |
 | `$02:A17D-$02:A1A6` | 42 | Opcode | Actor call D7AF | $B8 |
 | `$02:A1A7-$02:A220` | 122 | Opcode | Timed actor call D832 | $B9 |
 | `$02:A221-$02:A24A` | 42 | Opcode | Actor call D8F2 | $BA |
@@ -176,8 +176,8 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A3E5-$02:A400` | 28 | Opcode | Bank-9 wrapper C989 | $D5 |
 | `$02:A401-$02:A41C` | 28 | Opcode | Bank-9 wrapper C925 | $D6 |
 | `$02:A41D-$02:A438` | 28 | Opcode | Bank-9 wrapper C957 | $D7 |
-| `$02:A439-$02:A475` | 61 | Opcode | Timed alternation AA63/AA68 | $DE |
-| `$02:A476-$02:A4C1` | 76 | Opcode | Timed alternation AA4F/AA54 | $DF |
+| `$02:A439-$02:A475` | 61 | Opcode | BG1 Y scroll countdown, gated | $DE |
+| `$02:A476-$02:A4C1` | 76 | Opcode | Shake BG1 (Y +4, -4) | $DF |
 | `$02:A4C2-$02:A4E5` | 36 | Opcode | Bank-9 two-word call | $D8 |
 | `$02:A4E6-$02:A52A` | 69 | Opcode | Fade out | $D9 |
 | `$02:A52B-$02:A56C` | 66 | Opcode | Fade in | $DA |
@@ -257,7 +257,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$1F` | `$02:A5A5` | 3 | VRAM tilemap upload | `$F24B` with word at data+1; advances 3. |
 | `$20` | `$02:9E0F` | 2 | Actor palette A | Aux class 4: `$E5DB` with arg; `$E271` with A=`$10` and X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 2. |
 | `$21` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$22` | `$02:9425` | 2 | Bank-4 command | Writes `$7F:1701=arg`, `$1702=$0F`, `$1703=$2F` (`$6F` if aux class != 4), `$1700=1`, calls `$9412` (`$04:8004`); advances 2. |
+| `$22` | `$02:9425` | 2 | Play song | Writes `$7F:1701=arg`, `$1702=$0F`, `$1703=$2F` (`$6F` if aux class != 4), `$1700=1`, calls `$9412` (`$04:8004`); advances 2. |
 | `$23` | `$02:9E50` | 1 | Actor palette clear | Aux class 4: `$E271` with A=0, X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 1. |
 | `$24` | `$02:A2A6` (`DisplayObjectOp_ActorAnimA`) | 2 | Actor anim A | Timed `$AA81` (`StripPalette_Save_Far`) -> `$09:CA1F` (`StripPalette_Save_Entry`) -> `$CA23` (`StripPalette_Save`), `$AA7C` (`StripPalette_Rotate_Far`) -> `$09:C9F8` (`StripPalette_Rotate_Entry`) -> `$C9FC` (`StripPalette_Rotate`), and `$AA86` (`StripPalette_Restore_Far`) -> `$09:CA40` (`StripPalette_Restore_Entry`) -> `$CA44` (`StripPalette_Restore`) with `+$02=arg*2`; advances 2 when done. |
 | `$25` | `$02:A2EB` (`DisplayObjectOp_ActorAnimB`) | 2 | Actor anim B | Timed `$AA90` (`BackdropPalette_Save_Far`) -> `$09:CA8E` (`BackdropPalette_Save_Entry`) -> `$CA92` (`BackdropPalette_Save`), `$AA8B` (`BackdropPalette_Rotate_Far`) -> `$09:CA67` (`BackdropPalette_Rotate_Entry`) -> `$CA6B` (`BackdropPalette_Rotate`), and `$AA95` (`BackdropPalette_Restore_Far`) -> `$09:CAAF` (`BackdropPalette_Restore_Entry`) -> `$CAB3` (`BackdropPalette_Restore`) with `+$02=arg*2`; advances 2 when done. |
@@ -344,8 +344,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$DB` | `$02:A56D` (`DisplayObjectOp_StripPaletteLoad`) | 2 | Tile-row upload on $819A | Calls `$AA9A` (`StripPalette_LoadObject_Far`) -> `$09:CAD6` (`StripPalette_LoadObjectDb7F_Entry`) -> `$CADA` (`StripPalette_LoadObjectDb7F`) -> `$C086` (`StripPalette_LoadObject`); advances 2. |
 | `$DC` | `$02:A589` (`DisplayObjectOp_BackdropPaletteLoad`) | 2 | Tile-row upload on $819C | Calls `$AA9F` (`BackdropPalette_LoadObject_Far`) -> `$09:CAF4` (`BackdropPalette_LoadObjectDb7F_Entry`) -> `$CAF8` (`BackdropPalette_LoadObjectDb7F`) -> `$C037` (`BackdropPalette_LoadObject`); advances 2. |
 | `$DD` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$DE` | `$02:A439` (`DisplayObjectOp_TimedAlternateGatedYScroll`) | 1 | Timed alternation AA63/AA68 | Alternates `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`) and `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`) by counter `+$02`; advances 1 when zero. The handler does not initialize `+$02`; first entry at zero wraps to `$FF`. |
-| `$DF` | `$02:A476` (`DisplayObjectOp_TimedAlternateYScroll`) | 1 | Timed alternation AA4F/AA54 | Initializes `+$02=2`; alternates `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`) and `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`) with A=4; busy; advances 1 when zero. |
+| `$DE` | `$02:A439` (`DisplayObjectOp_BG1ScrollYCountdownGated`) | 1 | BG1 Y scroll countdown, gated | Does not set the counter; each pass subtracts 2 x counter from the BG1 Y scroll (the add path only when the shift carries). Calls `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`) and `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`) by counter `+$02`; advances 1 when zero. The handler does not initialize `+$02`; first entry at zero wraps to `$FF`. |
+| `$DF` | `$02:A476` (`DisplayObjectOp_ShakeBg1Y`) | 1 | Shake BG1 (Y +4, -4) | Initializes `+$02=2`; alternates `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`) and `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`) with A=4; busy; advances 1 when zero. |
 | `$E0` | `$02:9F4D` | 2 | Class-4 timed actor sequence | Aux class 4 actor sequence using `$E3FA`, `$BBB2`, `$BBF6`; `+$03` busy comes from hardware multiply of arg; advances 2 when counter is zero. |
 | `$E1` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$E2` | `$02:9FF9` | 1 | Commit buffer | `$E28B`; advances 1. |
@@ -360,7 +360,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$EB` | `$02:A0F1` | 2 | Buffer call E56E | `$E56E` with arg byte; advances 2. |
 | `$EC-$ED` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$EE` | `$02:A10D` | 1 | Finalize buffer | `$E85E`, `$E28B`, clears `$212D`; advances 1. |
-| `$EF` | `$02:A131` | 1 | Timed +/-4 adjustment | Timed two-frame `$E44E`/`$E46F` with A=`$04`; busy counter `+$02`; advances 1. |
+| `$EF` | `$02:A131` | 1 | Shake BG2 (Y +4, -4) | Two passes, `$E44E`/`$E46F` with A=`$04`; busy counter `+$02`; advances 1. |
 | `$F0` | `$02:8C07` | 3 (call) | Call selector | Adds 3 to data pointer, pushes return address on node stack (`+$1D` offset), returns word at data+1 as next X. |
 | `$F1` | `$02:8C39` | flow | Return from selector | Pops saved return address from node stack into X. |
 | `$F2` | `$02:8C63` | 1 | Push node position | `$8B35` pushes 4-byte position record; advances 1. |

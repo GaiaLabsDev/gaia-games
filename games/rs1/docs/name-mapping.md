@@ -1212,7 +1212,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | kept |
 | $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | kept |
 | $9412 | `Bank02_DisplayObject_CallBank04_8004` | `DisplayObjectSoundCommand` | `DisplayObjectSoundCommand` | read |
-| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_SoundCommand` | `DisplayObjectOp_SoundCommand` | read |
+| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_PlaySong` | `DisplayObjectOp_PlaySong` | read |
 | $946D | `Bank02_DisplayObject_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | kept |
 | $948D | `Bank02_DisplayObject_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | kept |
 | $94D0 | `Bank02_DisplayObject_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | kept |
@@ -1265,7 +1265,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A0D5 | `Bank02_DisplayObject_BufferCallE53A` | `DisplayObjectOp_MapBufferShiftDown` | `DisplayObjectOp_MapBufferShiftDown` | read |
 | $A0F1 | `Bank02_DisplayObject_BufferCallE56E` | `DisplayObjectOp_MapBufferShiftLeft` | `DisplayObjectOp_MapBufferShiftLeft` | read |
 | $A10D | `Bank02_DisplayObject_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | kept |
-| $A131 | `Bank02_DisplayObject_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | kept |
+| $A131 | `Bank02_DisplayObject_TimedPlusMinus4Adjustment` | `DisplayObjectOp_ShakeBg2Y` | `DisplayObjectOp_ShakeBg2Y` | kept |
 | $A17D | `Bank02_DisplayObject_ActorCallD7AF` | `DisplayObjectOp_WindowAllocAndDraw` | `DisplayObjectOp_WindowAllocAndDraw` | read |
 | $A1A7 | `Bank02_DisplayObject_TimedActorCallD832` | `DisplayObjectOp_WindowDissolve` | `DisplayObjectOp_WindowDissolve` | read |
 | $A221 | `Bank02_DisplayObject_ActorCallD8F2` | `DisplayObjectOp_WindowFreeImage` | `DisplayObjectOp_WindowFreeImage` | read |
@@ -1281,8 +1281,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A3E5 | `Bank02_DisplayObject_BG1ScrollXSubGated` | `DisplayObjectOp_BG1ScrollXSubGated` | `DisplayObjectOp_BG1ScrollXSubGated` | kept |
 | $A401 | `Bank02_DisplayObject_BG1ScrollYSubGated` | `DisplayObjectOp_BG1ScrollYSubGated` | `DisplayObjectOp_BG1ScrollYSubGated` | kept |
 | $A41D | `Bank02_DisplayObject_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | kept |
-| $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | kept |
-| $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | kept |
+| $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_BG1ScrollYCountdownGated` | `DisplayObjectOp_BG1ScrollYCountdownGated` | kept |
+| $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_ShakeBg1Y` | `DisplayObjectOp_ShakeBg1Y` | kept |
 | $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_BackdropLoad` | `DisplayObjectOp_BackdropLoad` | kept |
 | $A4E6 | `Bank02_DisplayObject_FadeOut` | `DisplayObjectOp_FadeOut` | `DisplayObjectOp_FadeOut` | kept |
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
