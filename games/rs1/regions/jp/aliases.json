@@ -150,6 +150,7 @@
     "field18EA": "mapArgsPointer",
     "field18EC": "mapObjectSet",
     "field18FD": "npcFacingSaved",
+    "tile_objects": "battle_units",
     "unknown1206": "frameWaitFlag",
     "view_palette_index": "view_layout_index",
     "vram_transfers": "mem_copy_chunked"

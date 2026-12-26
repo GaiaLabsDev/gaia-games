@@ -1102,7 +1102,7 @@
                 "MemCopyChunked_Exit": { "start": 323394, "end": 323406, "type": "Code" }
             }
         },
-        "tile_objects": {
+        "battle_units": {
             "scene": "display_objects",
             "parts": {
                 "BattleUnitsInit_Entry": { "start": 323406, "end": 324987, "type": "Code" },

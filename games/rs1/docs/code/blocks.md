@@ -190,7 +190,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `display_object_palettes` | $09:E976-$09:EB40 | 459 | 3 (2 code) | Palette effects, links. |
 | `display_object_movement` | $09:EB41-$09:EED3 | 915 | 1 (1 code) | Moves, positions, animation tick. |
 | `mem_copy_chunked` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Block copy (MVN) of the display engine, was vram_transfers. |
-| `tile_objects` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Objects built from tiles, face sprites. |
+| `battle_units` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Battle units (party members and monsters at $7F:6000), sprite layouts; was tile_objects. |
 | `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
 | `display_unread_data` | $1E:8408-$1E:A207 | 7680 | 2 | bank1e_8408_data and bank1e_20a3_zero: no reader found yet. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
