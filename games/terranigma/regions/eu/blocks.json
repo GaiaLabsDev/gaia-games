@@ -7856,7 +7856,6 @@
         },
         "chunk_288000": {
             "parts": {
-                "binary_28EF9B": { "start": 2682779, "end": 2686875, "type": "Binary" },
                 "binary_28FFFF": { "start": 2686975, "end": 2686976, "type": "Binary" }
             }
         },
@@ -7929,7 +7928,6 @@
         },
         "chunk_2C8000": {
             "parts": {
-                "binary_2CEE24": { "start": 2944548, "end": 2947108, "type": "Binary" },
                 "binary_2CFFF8": { "start": 2949112, "end": 2949120, "type": "Binary" }
             }
         },
@@ -7947,18 +7945,17 @@
                 "anim_2D8006": { "start": 2981894, "end": 2982222, "type": "anim_seq" }
             }
         },
-        "chunk_2D8000": {
-            "parts": {
-                "binary_2D814E": { "start": 2982222, "end": 2984782, "type": "Binary" },
-                "binary_2DFFFD": { "start": 3014653, "end": 3014656, "type": "Binary" }
-            }
-        },
         "sprite_set_2DE8FA": {
             "origin": "sprite_set_2DE8FA",
             "parts": {
                 "binary_2DE8FA": { "start": 3008762, "end": 3008786, "type": "&anim_seq" },
                 "frames_2DE912": { "start": 3008786, "end": 3008788, "type": "&sprite_frame" },
                 "anim_2DE914": { "start": 3008788, "end": 3011042, "type": "anim_seq" }
+            }
+        },
+        "chunk_2D8000": {
+            "parts": {
+                "binary_2DFFFD": { "start": 3014653, "end": 3014656, "type": "Binary" }
             }
         },
         "chunk_2E0000": {
