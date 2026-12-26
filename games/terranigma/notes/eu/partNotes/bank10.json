@@ -2,7 +2,7 @@
     "binary_100000": "Map metadata scripts, as binary_1A8000.",
     "binary_100AFE": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
     "binary_107FFF": "1 bytes of $00.",
-    "binary_10CD03": "Twelve rising values (00 01 02 02 03 04 05 05 06 07 08 08), the table of binary_118483, then an actor header. No reader found.",
     "binary_10CF35": "A dialog start ([CmdC4:1][CmdC1] Big guy: Let's ...) without its end in this part. Not split yet.",
-    "binary_10E0AE": "1 bytes of $D4."
+    "binary_10E0AE": "1 bytes of $D4.",
+    "follow_anims_10CD03": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from binary_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group."
 }
