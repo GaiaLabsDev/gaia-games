@@ -37,7 +37,7 @@ can retype any of them with `npm run blocks`.
 | `event_tail_zero_f4b0` | system/unread_tables_after_items | $1D:F4B0 | 160 | 0.00 | Byte | fill: all $00 | Bank-$1D $F4B0-$F54F: 160 zero bytes after the eight padded rows and before the $F550 lead block; pure zero span (mapped). Base $F4B0 is used by the statically unreachable $877A block: $878A/$8795/$87A9 compute pointers  |
 | `bank1c_tail_padding` | system/unread_name_tables_tail | $1C:FF80 | 128 | 0.30 | Byte | fill with 6 other byte(s): 95% $FF | 128-byte bank-$1C tail at $1C:FF80-$1C:FFFF: 122 bytes $FF, 5 zero bytes and one stray $04 at file 0xE7FFF ($1C:FFFF); residual padding, no reader. |
 | `data_1DBEB4` | system/event_scripts | $1D:BEB4 | 120 | 4.22 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_029C67` | system/display_object_windows | $02:9C67 | 100 | 4.22 | Byte | the code builds a pointer to it (display_object_windows), but its layout is not known |  |
+| `sprite_window_open_script` | system/display_object_windows | $02:9C67 | 100 | 4.22 | Byte | the code builds a pointer to it (display_object_windows), but its layout is not known |  |
 | `formation_scripts` | system/formation_grid | $02:BA9D | 93 | 4.43 | Byte | the code builds a pointer to it (formation_grid), but its layout is not known |  |
 | `data_02AB59` | system/actor_slots | $02:AB59 | 88 | 5.13 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `start_script_2` | system/display_engine_start | $02:C0EF | 81 | 4.62 | Byte | the code builds a pointer to it (display_engine_start), but its layout is not known |  |

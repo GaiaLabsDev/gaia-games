@@ -9,6 +9,7 @@
     "code_020175": "SoundCommandReturn",
     "data_01FEF8": "tile_anim6_row_offsets",
     "data_01FF00": "bit_reverse_table",
+    "data_029C67": "sprite_window_open_script",
     "data_02C837": "MemCopy_AfterMove",
     "data_02C8C2": "MemCopyBackward_AfterMove",
     "data_02C93D": "MemCopyFar_AfterMove",
@@ -19,6 +20,7 @@
     "display_object_lookup_buckets": "formation_value_thresholds",
     "display_object_lookup_tables": "formation_tables",
     "display_object_lookup_words": "formation_fixed",
+    "do_script_011CA0": "sprite_window_close_script",
     "unknown1206": "frameWaitFlag"
   }
 }
