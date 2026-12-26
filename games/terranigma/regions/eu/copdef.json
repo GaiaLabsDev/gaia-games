@@ -1096,24 +1096,76 @@
     "id": 199,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopC8": {
     "id": 200,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopC9": {
     "id": 201,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopCA": {
     "id": 202,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopCB": {
