@@ -3898,5 +3898,18 @@
         "types": [
             "PackedSpriteTilePointer"
         ]
+    },
+    "SoundBlock": {
+        "types": [
+            "Word",
+            "Address",
+            "Word"
+        ]
+    },
+    "SoundList": {
+        "types": [
+            "Word",
+            "SoundBlock[@0]"
+        ]
     }
 }
