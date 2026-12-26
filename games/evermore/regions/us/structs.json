@@ -3668,5 +3668,30 @@
         "types": [
             "Word"
         ]
+    },
+    "MapHeader": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "MapTrigger": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word"
+        ]
     }
 }
