@@ -680,7 +680,7 @@
                 "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
-                "ClearTransferEntryField0F_Far": { "start": 76526, "end": 76531, "type": "Code" },
+                "FreeTransferEntry_Far": { "start": 76526, "end": 76531, "type": "Code" },
                 "CommitTransferEntry_Far": { "start": 76531, "end": 76551, "type": "Code" }
             }
         },

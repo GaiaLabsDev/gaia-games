@@ -8,6 +8,10 @@
     "ClearObjectFields": "BattleUnitHpClear",
     "ClearObjectFields_Entry": "BattleUnitHpClear_Entry",
     "ClearObjectFields_Far": "BattleUnitHpClear_Far",
+    "ClearTransferEntryField0F": "FreeTransferEntry",
+    "ClearTransferEntryField0F_Entry": "FreeTransferEntry_Entry",
+    "ClearTransferEntryField0F_Far": "FreeTransferEntry_Far",
+    "CompareRecordField08": "SpriteRecordOrderCompare",
     "ComputeObjectBounds": "BattleUnitPlaceInWindow",
     "ComputeObjectBounds_Entry": "BattleUnitPlaceInWindow_Entry",
     "ComputeObjectBounds_Far": "BattleUnitPlaceInWindow_Far",
@@ -76,6 +80,8 @@
     "SetObjectBounds": "BattleUnitGridPlace",
     "SetObjectBounds_Entry": "BattleUnitGridPlace_Entry",
     "SetObjectBounds_Far": "BattleUnitGridPlace_Far",
+    "TextCmd_Toggle12ef": "TextCmd_ToggleUnreadBit",
+    "TextCmd_Toggle1686": "TextCmd_ToggleUnreadByte",
     "TileRowQueue819A": "Palette819A_LoadObjectDb7F",
     "TileRowQueue819A_Entry": "Palette819A_LoadObjectDb7F_Entry",
     "TileRowQueue819A_Far": "Palette819A_LoadObject_Far",
@@ -185,6 +191,7 @@
     "oamShadow": "oamBuildBuffer",
     "tile_objects": "battle_units",
     "unknown1206": "frameWaitFlag",
+    "unknown12EF": "textUnreadToggle",
     "view_palette_index": "view_layout_index",
     "vram_transfers": "mem_copy_chunked"
   }

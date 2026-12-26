@@ -190,7 +190,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$12E4` | `$E4` | `spriteBufferOffset` | Write offset into the sprite buffer (FaceSpritesWrite) |
 | `$12EA` | `$EA` | `spriteBufferPointer` | Long pointer to the sprite set being written ($0708 or $0928) |
 | `$12ED` | `$ED` | `choiceStackPointer` | Stack of saved menu choices (TextCmd_PushChoice, TextCmd_PopChoice) |
-| `$12EF` | `$EF` | `unknown12EF` | Toggled by TextCmd_Toggle12ef, cleared by RunSystemTextStream; no reader found |
+| `$12EF` | `$EF` | `textUnreadToggle` | Toggled by TextCmd_ToggleUnreadBit, cleared by RunSystemTextStream; no reader found |
 | `$12F0` | `$F0` | `cursorBlinkTimer` | Frames to the next cursor blink (MenuInput) |
 | `$12F1` | `$F1` | `cursorBlinkState` | Cursor shown or hidden |
 | `$12F2` | `$F2` | `currentMember` | Party slot most $40 text commands use |

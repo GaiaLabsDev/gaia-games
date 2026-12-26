@@ -167,7 +167,7 @@
     "4842": "spriteBufferPointer",
     "4844": "spriteBufferPointer+2",
     "4845": "choiceStackPointer",
-    "4847": "unknown12EF",
+    "4847": "textUnreadToggle",
     "4848": "cursorBlinkTimer",
     "4849": "cursorBlinkState",
     "4850": "currentMember",

@@ -769,7 +769,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A606 | `Bank00_Routine_A606` |  | `TextCmd_SkipIfFlagBits` | derived |
 | $A632 | `Bank00_Routine_A632` |  | `TextCmd_MaskFlag` | derived |
 | $A65F | `Bank00_Routine_A65F` |  | `TextCmd_SkipIfFlagIn` | derived |
-| $A68C | `Bank00_Routine_A68C` |  | `TextCmd_Toggle1686` | derived |
+| $A68C | `Bank00_Routine_A68C` |  | `TextCmd_ToggleUnreadByte` | derived |
 | $A69B | `Bank00_Routine_A69B` |  | `TextCmd_SetFlag` | derived |
 | $A6AA | `Bank00_Routine_A6AA` |  | `TextCmd_IncFlag` | derived |
 | $A6C4 | `Bank00_Routine_A6C4` |  | `TextCmd_DecFlag` | derived |
@@ -871,7 +871,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $B9D1 | `Bank00_Routine_B9D1` |  | `TextCmd_MenuKeep` | derived |
 | $B9DB | `Bank00_Routine_B9DB` |  | `TextCmd_PushChoice` | derived |
 | $B9E6 | `Bank00_Routine_B9E6` |  | `TextCmd_PopChoice` | derived |
-| $B9F4 | `Bank00_Routine_B9F4` |  | `TextCmd_Toggle12ef` | derived |
+| $B9F4 | `Bank00_Routine_B9F4` |  | `TextCmd_ToggleUnreadBit` | derived |
 | $B9FE | `Bank00_Routine_B9FE` |  | `TextSys_StoreMenu` | derived |
 | $BA15 | `Bank00_Routine_BA15` |  | `TextSys_LoadMenu` | derived |
 | $BA36 | `Bank00_Routine_BA36` |  | `TextCmd_SetChoice` | derived |
@@ -1656,8 +1656,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $D031 | `Bank09_FreeTransferQueueBuffers` | `FreeTransferQueueBuffers` | `FreeTransferQueueBuffers` | kept |
 | $D056 | `Bank09_Thunk_D056` | `AllocTransferEntry_Entry` | `AllocTransferEntry_Entry` | kept |
 | $D05A | `Bank09_AllocTransferEntry` | `AllocTransferEntry` | `AllocTransferEntry` | kept |
-| $D09A | `Bank09_Thunk_D09A` | `ClearTransferEntryField0F_Entry` | `ClearTransferEntryField0F_Entry` | probable |
-| $D09E | `Bank09_ClearTransferEntryField0F` | `ClearTransferEntryField0F` | `ClearTransferEntryField0F` | probable |
+| $D09A | `Bank09_Thunk_D09A` | `FreeTransferEntry_Entry` | `FreeTransferEntry_Entry` | probable |
+| $D09E | `Bank09_ClearTransferEntryField0F` | `FreeTransferEntry` | `FreeTransferEntry` | probable |
 | $D0B8 | `Bank09_Thunk_D0B8` | `CommitTransferEntry_Entry` | `CommitTransferEntry_Entry` | kept |
 | $D0BC | `Bank09_CommitTransferEntry` | `CommitTransferEntry` | `CommitTransferEntry` | kept |
 | $D152 | `Bank09_FlushTransferQueue` | `FlushTransferQueue` | `FlushTransferQueue` | kept |
@@ -1718,7 +1718,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DC19 | `Bank09_UploadOamShadow` | `OamBuildCopy` | `OamBuildCopy` | kept |
 | $DC71 | `Bank09_Thunk_DC71` | `RefreshAllSpriteRecords_Entry` | `RefreshAllSpriteRecords_Entry` | kept |
 | $DC75 | `Bank09_RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | kept |
-| $DCDF | `Bank09_CompareRecordField08` | `CompareRecordField08` | `CompareRecordField08` | probable |
+| $DCDF | `Bank09_CompareRecordField08` | `SpriteRecordOrderCompare` | `SpriteRecordOrderCompare` | probable |
 | $DCEE | `Bank09_Thunk_DCEE` | `RebuildOamShadow_Entry` | `RebuildOamShadow_Entry` | kept |
 | $DCF2 | `Bank09_RebuildOamShadow` | `RebuildOamShadow` | `RebuildOamShadow` | kept |
 | $DDA1 | `Bank09_Thunk_DDA1` | `InitSpriteOrderTable_Entry` | `InitSpriteOrderTable_Entry` | kept |

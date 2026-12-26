@@ -235,7 +235,7 @@
     "76511": "InitTransferQueue_Far",
     "76516": "FreeTransferQueueBuffers_Far",
     "76521": "AllocTransferEntry_Far",
-    "76526": "ClearTransferEntryField0F_Far",
+    "76526": "FreeTransferEntry_Far",
     "76531": "CommitTransferEntry_Far",
     "76536": "ProcessTransferQueue_Far",
     "76541": "ReleaseTransferEntries_Far",
