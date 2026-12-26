@@ -7,5 +7,7 @@
     "899370": "LevelStats",
     "900291": "EnemyDataPointers",
     "900489": "EnemyData",
-    "903073": "item_use_handlers"
+    "903073": "item_use_handlers",
+    "907965": "item_effect_rts_targets",
+    "907997": "item_effect_bytes"
 }

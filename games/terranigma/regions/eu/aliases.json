@@ -121,6 +121,7 @@
     "binary_0DBCC3": "EnemyDataPointers",
     "binary_0DBD89": "EnemyData",
     "binary_0DC7A1": "item_use_handlers",
+    "binary_0DDADD": "item_effect_bytes",
     "binary_1181FE": "choice_table_1181FE",
     "binary_118895": "choice_table_118895",
     "binary_11D222": "choice_table_11D222",
@@ -353,6 +354,7 @@
     "code_06902C": "MapMetaGoto",
     "code_0690E7": "MapMetaReadPointer",
     "code_0D855D": "MapFlagPatches",
-    "code_0D8756": "SceneAreaFind"
+    "code_0D8756": "SceneAreaFind",
+    "code_0DDABD": "item_effect_rts_targets"
   }
 }
