@@ -126,6 +126,7 @@
     "binary_0CE125": "code_0CE125",
     "binary_0CE156": "code_0CE156",
     "binary_0CE17A": "ScriptOpNameInput",
+    "binary_0CE1FD": "name_buffer_pointers",
     "binary_0CE2AA": "ScriptOpShopClear",
     "binary_0CE2B5": "ScriptOpShopAddItem",
     "binary_0CE2D8": "code_0CE2D8",

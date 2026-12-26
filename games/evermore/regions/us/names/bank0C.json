@@ -147,6 +147,7 @@
     "844069": "code_0CE125",
     "844118": "code_0CE156",
     "844154": "ScriptOpNameInput",
+    "844285": "name_buffer_pointers",
     "844359": "ScriptOpUpdateLayers",
     "844458": "ScriptOpShopClear",
     "844469": "ScriptOpShopAddItem",
