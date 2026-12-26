@@ -1,3 +1,5 @@
 {
+    "binary_2D66C7": "128 bytes, mostly zeros with a few BGR555-like words ($7F36, $6545). Next to the palettes of this bank; no reader found.",
+    "binary_2D6811": "BGR555 ramps ($1104 $0421 $14A5 $18C6) with zero runs between them: palettes, but not of 16 or 32 colours each. Not made a file until the reader is found.",
     "binary_2DFFFD": "The last 3 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
 }

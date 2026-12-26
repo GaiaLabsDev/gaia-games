@@ -6,5 +6,6 @@
     "binary_08C0E9": "1 bytes of $6B.",
     "binary_08C8E4": "1 bytes of $6B.",
     "binary_08D606": "An actor header; the script it starts follows at binary_08D60B, its dialog at text_08D61B.",
+    "binary_08DECA": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_08E48D": "19 bytes of $FF: unused space."
 }

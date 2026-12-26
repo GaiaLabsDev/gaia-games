@@ -1,7 +1,10 @@
 {
     "binary_337FFE": "2 bytes of $00.",
     "binary_33C408": "Data of COP [CopB0] (#$FF, @this): CopB0Handler stores this address for the actor ($7F0022/$7F0024), and code_00B6F9 and code_00BBE4 later read entry n of it, 4 bytes at +n*4: two words into $7F0010 and $7F0012. The words are small offsets inside this part, and the lists they lead to end with $FFFF. Not typed: how many entries each table has and what the lists hold is not read yet.",
+    "binary_33C43F": "Offsets ($FC00 $0800 $0001 $1000 ...) and records ending $FFFF, after the COP B0 table binary_33C408. Probably its lists.",
     "binary_33CE5E": "Data of COP [CopB0] (#$FF, @this): CopB0Handler stores this address for the actor ($7F0022/$7F0024), and code_00B6F9 and code_00BBE4 later read entry n of it, 4 bytes at +n*4: two words into $7F0010 and $7F0012. The words are small offsets inside this part, and the lists they lead to end with $FFFF. Not typed: how many entries each table has and what the lists hold is not read yet.",
+    "binary_33D0D2": "Zeros, then words rising by 8 ($50 $58 $60 ... $D8). No reader found.",
+    "binary_33DEB2": "512 bytes of short records (03 02 00 00 0C 00 7E FF F8 ...), the form of binary_32DFE0.",
     "binary_33EA22": "Data of COP [CopB0] (#$FF, @this): CopB0Handler stores this address for the actor ($7F0022/$7F0024), and code_00B6F9 and code_00BBE4 later read entry n of it, 4 bytes at +n*4: two words into $7F0010 and $7F0012. The words are small offsets inside this part, and the lists they lead to end with $FFFF. Not typed: how many entries each table has and what the lists hold is not read yet.",
     "binary_33FFE6": "The last 26 bytes before $34:0000, after the last item of the half bank, ending in 00 00 00 0C. Nothing found reads them; leftovers of an earlier build or padding."
 }

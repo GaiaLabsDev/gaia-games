@@ -1,3 +1,4 @@
 {
-    "binary_127FFC": "4 bytes of $00: unused space."
+    "binary_127FFC": "4 bytes of $00: unused space.",
+    "binary_12EBEF": "81 bytes of small words ($006F, 1, 2, 1, 2, 2, 3 ...) then zeros, after the item shop texts. No reader found."
 }
