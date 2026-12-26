@@ -1,4 +1,3 @@
 {
-    "binary_3B7FF5": "The last 11 bytes before $3B:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_3B8000": "BRR sound samples, the end of 0E to the start of 21 (which goes on at $3C:8000); see binary_3A8000."
+    "binary_3B7FF5": "The last 11 bytes before $3B:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding."
 }
