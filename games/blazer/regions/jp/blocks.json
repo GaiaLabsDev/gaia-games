@@ -468,13 +468,6 @@
                 "w2_obj_fairy_idle_loop_0FA9FC": { "start": 1026556, "end": 1026570, "type": "Code" },
                 "code_0FAA0A": { "start": 1026570, "end": 1026819, "type": "Code" },
                 "gv_enemy_torch_fireball_0FADCE": { "start": 1027534, "end": 1027556, "type": "Code" },
-                "gv_enemy_yellow_knight_0FADE4": { "start": 1027556, "end": 1027761, "type": "Code" },
-                "code_0FAEB1": { "start": 1027761, "end": 1027777, "type": "Code" },
-                "code_0FAEC1": { "start": 1027777, "end": 1027797, "type": "Code" },
-                "code_0FAED5": { "start": 1027797, "end": 1027853, "type": "Code" },
-                "code_0FAF0D": { "start": 1027853, "end": 1027863, "type": "Code" },
-                "code_0FAF17": { "start": 1027863, "end": 1028190, "type": "Code" },
-                "code_0FB05E": { "start": 1028190, "end": 1028199, "type": "Code" },
                 "gw_enemy_purple_flower_0FB61B": { "start": 1029659, "end": 1029772, "type": "Code" },
                 "code_0FB68C": { "start": 1029772, "end": 1029789, "type": "Code" },
                 "gw_enemy_metal_scorpion_0FBB76": { "start": 1031030, "end": 1031156, "type": "Code" },
@@ -713,6 +706,13 @@
         "gv_leos_paintings_enemies": {
             "movable": true,
             "parts": {
+                "gv_enemy_yellow_knight_0FADE4": { "start": 1027556, "end": 1027761, "type": "Code" },
+                "code_0FAEB1": { "start": 1027761, "end": 1027777, "type": "Code" },
+                "code_0FAEC1": { "start": 1027777, "end": 1027797, "type": "Code" },
+                "code_0FAED5": { "start": 1027797, "end": 1027853, "type": "Code" },
+                "code_0FAF0D": { "start": 1027853, "end": 1027863, "type": "Code" },
+                "code_0FAF17": { "start": 1027863, "end": 1028190, "type": "Code" },
+                "code_0FB05E": { "start": 1028190, "end": 1028199, "type": "Code" },
                 "gv_enemy_green_torch_0FB067": { "start": 1028199, "end": 1028361, "type": "Code" },
                 "gv_enemy_monster_blocks_0FB109": { "start": 1028361, "end": 1028496, "type": "Code" },
                 "gv_enemy_spikes_0FB190": { "start": 1028496, "end": 1028527, "type": "Code" }
