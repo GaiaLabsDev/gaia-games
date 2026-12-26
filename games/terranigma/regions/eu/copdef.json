@@ -1266,8 +1266,6 @@
       "Byte",
       "Byte",
       "Byte",
-      "Byte",
-      "Byte",
       "Byte"
     ],
     "conditions": [
@@ -1275,6 +1273,8 @@
         "offset": 0,
         "value": 0,
         "parts": [
+          "Byte",
+          "Byte",
           "Byte",
           "Byte",
           "Byte",
