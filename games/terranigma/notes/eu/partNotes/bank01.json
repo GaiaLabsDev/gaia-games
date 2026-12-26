@@ -1,3 +1,5 @@
 {
-    "SceneAreaLists": "1110 pointers, one per scene index ($0480), to lists of scene_area ended by $FF; 0 for a scene without areas. Read by SceneAreaFind."
+    "SceneAreaLists": "1110 pointers, one per scene index ($0480), to lists of scene_area ended by $FF; 0 for a scene without areas. Read by SceneAreaFind.",
+    "sine_bytes": "Signed sine, one byte per step: 320 entries for 256 steps a turn, so that the cosine is the same list 64 entries on (sine_bytes+$40). Values -127 to 127. Read with LDA $F422,Y and $F462,Y in routines of banks $07, $0F and $19 that run with the data bank $01.",
+    "sine_words": "Signed sine, one word per step: 640 entries for 512 steps a turn (32767 at step 128), with the cosine 128 entries on. Routines in banks $07 and $18 read its high byte (sine_words+1)."
 }

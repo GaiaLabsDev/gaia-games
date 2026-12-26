@@ -411,7 +411,10 @@
             "parts": {
                 "SceneAreaLists": { "start": 98304, "end": 100524, "type": "&Binary" },
                 "binary_0188AC": { "start": 100524, "end": 126604, "type": "scene_area" },
-                "binary_01EE8C": { "start": 126604, "end": 131072, "type": "Binary" }
+                "binary_01EE8C": { "start": 126604, "end": 128034, "type": "Binary" },
+                "sine_bytes": { "start": 128034, "end": 128354, "type": "Byte" },
+                "sine_words": { "start": 128354, "end": 129634, "type": "Word" },
+                "binary_01FA62": { "start": 129634, "end": 131072, "type": "Binary" }
             }
         },
         "chunk_020000": {
