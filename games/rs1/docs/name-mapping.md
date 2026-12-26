@@ -987,24 +987,24 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DFD4 | `EventOp_03_CallScript` | `EventOp_03_CallCode` | `EventOp_CallCode` | read |
 | $E007 | `Bank00_Thunk_E007` | `EventStep_Far` | `EventStep_Far` | read |
 | $E00A | `EventOp_04_SetOperandBank` | same | `EventOp_SetBank` | read |
-| $E058 | `EventExecute_Entry_31` | same | `EventExpr_Store` | read |
+| $E058 | `EventExpr_Store` | same | `EventExpr_Store` | read |
 | $E0BB | `EventInterpreter_CopyHandler` | same | `EventInterpreter_CopyHandler` | kept |
 | $E13E | `Bank00_Routine_E13E` |  | `AdvanceEventPointer1_Far_00E13E` | read |
 | $E174 | `Bank00_Routine_E174` |  | `AdvanceEventPointer1_Far_00E174` | read |
 | $E177 | `Bank00_Routine_E177` |  | `AdvanceEventPointer1_Far_00E177` | read |
-| $E17D | `EventExecute_Entry_00` | same | `EventExpr_Push` | read |
-| $E18F | `EventExecute_Entry_01` | same | `EventExpr_Mul` | read |
-| $E223 | `EventExecute_Entry_02` | same | `EventExpr_Div` | read |
-| $E274 | `EventExecute_Entry_03` | same | `EventExpr_Add` | read |
-| $E291 | `EventExecute_Entry_04` | same | `EventExpr_Sub` | read |
-| $E29A | `EventExecute_Entry_17` | same | `EventExpr_SubClampZero` | read |
-| $E2AE | `EventExecute_Entry_05` | same | `EventExpr_And` | read |
-| $E2CA | `EventExecute_Entry_06` | same | `EventExpr_Or` | read |
-| $E2E6 | `EventExecute_Entry_07` | same | `EventExpr_AndNot` | read |
-| $E307 | `EventExecute_Entry_08` | same | `EventExpr_Xor` | read |
-| $E323 | `EventExecute_Entry_09` | same | `EventExpr_Not` | read |
-| $E33E | `EventExecute_Entry_10` | same | `EventExpr_Shr` | read |
-| $E357 | `EventExecute_Entry_11` | same | `EventExpr_Shl` | read |
+| $E17D | `EventExpr_Load` | same | `EventExpr_Load` | read |
+| $E18F | `EventExpr_Mul` | same | `EventExpr_Mul` | read |
+| $E223 | `EventExpr_Div` | same | `EventExpr_Div` | read |
+| $E274 | `EventExpr_Add` | same | `EventExpr_Add` | read |
+| $E291 | `EventExpr_Sub` | same | `EventExpr_Sub` | read |
+| $E29A | `EventExpr_SubClampZero` | same | `EventExpr_SubClampZero` | read |
+| $E2AE | `EventExpr_And` | same | `EventExpr_And` | read |
+| $E2CA | `EventExpr_Or` | same | `EventExpr_Or` | read |
+| $E2E6 | `EventExpr_Nand` | same | `EventExpr_Nand` | read |
+| $E307 | `EventExpr_Xor` | same | `EventExpr_Xor` | read |
+| $E323 | `EventExpr_Not` | same | `EventExpr_Not` | read |
+| $E33E | `EventExpr_Shr` | same | `EventExpr_Shr` | read |
+| $E357 | `EventExpr_Shl` | same | `EventExpr_Shl` | read |
 | $E36D | `EventExecute_Default` | same | `EventExpr_Variable` | read |
 | $E42A | `EventOperand_Decode` | same | `ReadEventOperand` | read |
 | $E4A9 | `Bank00_Routine_E4A9` |  | `ReadEventByte` | read |

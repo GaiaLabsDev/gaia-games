@@ -314,7 +314,7 @@
             "direct": 4608,
             "parts": {
                 "event_op_handlers": { "start": 24600, "end": 24664, "type": "&Code" },
-                "EventExecute_Entry_31": { "start": 24664, "end": 24898, "type": "Code" },
+                "EventExpr_Store": { "start": 24664, "end": 24898, "type": "Code" },
                 "event_subop_handlers": { "start": 24898, "end": 24924, "type": "&Code" },
                 "EventSubopSkipNext": { "start": 24924, "end": 26069, "type": "Code" }
             }
