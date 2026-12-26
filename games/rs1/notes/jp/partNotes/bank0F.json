@@ -9,6 +9,7 @@
     "battle_sprite_records_b": "Large battle sprite records, 20 x 35 bytes ($1E:B6A8-$1E:B963): a long pointer and 16 rows of 2-byte masks (16 columns). ObjectImageHeader gives X = $B3E8 + $2C0 + 35*(id & $3F) when bit $40 is set. Slots 16-19 are empty (pointer $11:C840).",
     "battle_sprite_records_c": "Battle sprite records, 85 x 11 bytes ($1E:B968-$1E:BD0E), same layout as `battle_sprite_records_a`; nearly all point into bank $12, record 83 at $0F:FEA0 and 84 at $11:C3A0. Records 76-82 reuse the tiles of other records. Readers: WindowDrawParts ($02:D153), $02:D2xx (ADC #$B968 at {86816}) and MapPlaceParts (ADC #$B96B, the mask bytes): a battler whose word at $1E:000C,X points to a piece list (count byte, then piece ids; ids below $80 index this table, X = $B968 + 11*id) is drawn from several pieces, so table c holds the pieces of composite battle sprites.",
     "character_table": "60-slot character record table, 64 bytes per record, HP at +1, defense at +58, weight at +59. The next table begins at 0x0F3108.",
+    "data_1EB964": "4 zero bytes in front of the battle sprite records at $1E:B968; nothing reads them (the readers add $B968 or $B96B).",
     "data_1EBD0F": "25 zero bytes between battle_sprite_records_c (85 records of 11 bytes) and tile_masks_8x8. No reader found.",
     "data_1ED380": "Display script with no pointer to it; it has no end of its own and runs on into do_script_0F5394 (the end).",
     "data_1ED3DE": "Display script with no pointer to it: 32 children of display_object_18, waits for them, ends.",
