@@ -1,5 +1,6 @@
 {
     "accessories_table_0601F2": "Record by accessory id.",
+    "arena_fighter_names": "Name text of each arena fighter, 0-11 (object types $3C-$47).",
     "arena_match_table_0605AC": "The two fighters by arena match.",
     "armor_table_0603A5": "Record by armor id.",
     "dictionary_table_06045C": "Words of the text codes $88 and up, long pointers.",

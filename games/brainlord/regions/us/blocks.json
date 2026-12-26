@@ -1085,7 +1085,7 @@
         "arena_match_records": {
             "movable": true,
             "parts": {
-                "arena_match_0170D4": { "start": 94420, "end": 94732, "type": "arena_match" }
+                "arena_match_king_bull_vs_iron_bear": { "start": 94420, "end": 94732, "type": "arena_match" }
             }
         },
         "jade_records": {
@@ -1117,24 +1117,24 @@
         "arena_moves_a": {
             "movable": true,
             "parts": {
-                "arena_moves_0175A6": { "start": 95654, "end": 95955, "type": "arena_moves" },
-                "arena_moves_0176D3": { "start": 95955, "end": 96256, "type": "arena_moves" },
-                "arena_moves_017800": { "start": 96256, "end": 96557, "type": "arena_moves" },
-                "arena_moves_01792D": { "start": 96557, "end": 96858, "type": "arena_moves" },
-                "arena_moves_017A5A": { "start": 96858, "end": 97159, "type": "arena_moves" },
-                "arena_moves_017B87": { "start": 97159, "end": 97460, "type": "arena_moves" },
-                "arena_moves_017CB4": { "start": 97460, "end": 97761, "type": "arena_moves" },
-                "arena_moves_017DE1": { "start": 97761, "end": 98062, "type": "arena_moves" },
-                "arena_moves_017F0E": { "start": 98062, "end": 98304, "type": "Byte" }
+                "arena_moves_morguai": { "start": 95654, "end": 95955, "type": "arena_moves" },
+                "arena_moves_blustowk": { "start": 95955, "end": 96256, "type": "arena_moves" },
+                "arena_moves_bug_aug": { "start": 96256, "end": 96557, "type": "arena_moves" },
+                "arena_moves_sabarri": { "start": 96557, "end": 96858, "type": "arena_moves" },
+                "arena_moves_dk_hirai": { "start": 96858, "end": 97159, "type": "arena_moves" },
+                "arena_moves_chocoff": { "start": 97159, "end": 97460, "type": "arena_moves" },
+                "arena_moves_dragonite": { "start": 97460, "end": 97761, "type": "arena_moves" },
+                "arena_moves_gr_lance": { "start": 97761, "end": 98062, "type": "arena_moves" },
+                "arena_moves_bachoff": { "start": 98062, "end": 98304, "type": "Byte" }
             }
         },
         "arena_moves_b": {
             "movable": true,
             "parts": {
                 "arena_moves_017F0E_rest": { "start": 98304, "end": 98363, "type": "Byte" },
-                "arena_moves_01803B": { "start": 98363, "end": 98664, "type": "arena_moves" },
-                "arena_moves_018168": { "start": 98664, "end": 98965, "type": "arena_moves" },
-                "arena_moves_018295": { "start": 98965, "end": 99266, "type": "arena_moves" }
+                "arena_moves_ball_man": { "start": 98363, "end": 98664, "type": "arena_moves" },
+                "arena_moves_iron_bear": { "start": 98664, "end": 98965, "type": "arena_moves" },
+                "arena_moves_king_bull": { "start": 98965, "end": 99266, "type": "arena_moves" }
             }
         },
         "shop_lists": {
@@ -1363,7 +1363,7 @@
                 "dictionary_table_06045C": { "start": 394332, "end": 394668, "type": "@Text!" },
                 "arena_match_table_0605AC": { "start": 394668, "end": 394824, "type": "@arena_match" },
                 "arena_opponents": { "start": 394824, "end": 394840, "type": "Byte" },
-                "arena_names_060658": { "start": 394840, "end": 394876, "type": "@Text!" },
+                "arena_fighter_names": { "start": 394840, "end": 394876, "type": "@Text!" },
                 "arena_moves_table": { "start": 394876, "end": 394912, "type": "data_pointer" }
             }
         },

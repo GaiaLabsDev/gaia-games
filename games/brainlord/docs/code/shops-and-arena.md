@@ -46,6 +46,8 @@ Which room each other list belongs to needs the dialogue text.
 | +2 Word | payout for the first fighter × 100 (`$00D2` = 2.10) |
 | +4 Word | payout for the second fighter × 100 |
 
+Each record and each move table is named after its fighters (`arena_match_king_bull_vs_iron_bear`, `arena_moves_morguai`), with the names of `arena_fighter_names`.
+
 `ArenaPayoutFind` takes +2 or +4 by the fighter the player backed and multiplies it by the two-digit stake (`+$52` × 10 + `+$50` of the menu object), so one stake unit is worth 100 gold at 1.00.
 
 | Fighter | Object type | Name (`$C6:0658`) | Fighter | Object type | Name |

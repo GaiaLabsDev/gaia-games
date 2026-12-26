@@ -28,6 +28,7 @@
     "AnimStartNoUpload": "As AnimStart, without the sprite sheet upload.",
     "AnimTimeStep": "Counts down the frame time ($FE holds the frame) and clears the new frame and end flags.",
     "AnimTimeStepWait": "Waits one more frame (time 1, no new frame) while two sheets are queued.",
+    "arena_match_king_bull_vs_iron_bear": "Each match is named after its two fighters (+0, +1) with the names of arena_fighter_names, in the order of the record.",
     "ClearVramDmaQueue": "Zeroes both queues and both counts.",
     "ColorFade": "Moves one color one step toward the new one.",
     "ColorFadeComponent": "Steps one color component toward its target.",
