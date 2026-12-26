@@ -1,3 +1,3 @@
 {
-    "chunk_158000": "Actor scripts of bank $15: 85 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 64 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 3722 bytes of code, 615 of text; 23055 bytes are still Binary, mostly scripts that nothing typed points at yet."
+    "actor_scripts_15": "Actor scripts of bank $15: 85 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 64 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 3722 bytes of code, 615 of text; 23055 bytes are still Binary, mostly scripts that nothing typed points at yet."
 }
