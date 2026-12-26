@@ -202,6 +202,7 @@
     "unknown100D": "vehiclePlaces",
     "unknown1206": "frameWaitFlag",
     "unknown12EF": "textUnreadToggle",
+    "unknown12FA": "menuScrollLock",
     "view_palette_index": "view_layout_index",
     "vram_transfers": "mem_copy_chunked"
   }
