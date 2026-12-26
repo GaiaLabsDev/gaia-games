@@ -2505,7 +2505,10 @@
                 "loc_0E8E35": { "start": 953909, "end": 953961, "type": "Code" },
                 "binary_0E8E69": { "start": 953961, "end": 954439, "type": "Binary" },
                 "code_0E9047": { "start": 954439, "end": 954459, "type": "Code" },
-                "binary_0E905B": { "start": 954459, "end": 955384, "type": "Binary" },
+                "binary_0E905B": { "start": 954459, "end": 954599, "type": "Code" },
+                "binary_0E90E7": { "start": 954599, "end": 955172, "type": "Binary" },
+                "binary_0E9324": { "start": 955172, "end": 955185, "type": "Code" },
+                "binary_0E9331": { "start": 955185, "end": 955384, "type": "Binary" },
                 "code_0E93F8": { "start": 955384, "end": 955395, "type": "Code" },
                 "binary_0E9403": { "start": 955395, "end": 955400, "type": "Binary" },
                 "code_0E9408": { "start": 955400, "end": 955452, "type": "Code" },
@@ -2520,7 +2523,9 @@
                 "code_0E9619": { "start": 955929, "end": 955972, "type": "Code" },
                 "code_0E9644": { "start": 955972, "end": 956026, "type": "Code" },
                 "binary_0E967A": { "start": 956026, "end": 956056, "type": "Code" },
-                "binary_0E9698": { "start": 956056, "end": 956650, "type": "Binary" },
+                "binary_0E9698": { "start": 956056, "end": 956073, "type": "Code" },
+                "binary_0E96A9": { "start": 956073, "end": 956102, "type": "Text" },
+                "binary_0E96C6": { "start": 956102, "end": 956650, "type": "Binary" },
                 "code_0E98EA": { "start": 956650, "end": 956660, "type": "Code" },
                 "binary_0E98F4": { "start": 956660, "end": 956665, "type": "Binary" },
                 "code_0E98F9": { "start": 956665, "end": 956736, "type": "Code" },
@@ -2916,7 +2921,8 @@
                 "binary_0EFE00": { "start": 982528, "end": 982551, "type": "Code" },
                 "binary_0EFE17": { "start": 982551, "end": 982557, "type": "Code" },
                 "code_0EFE1D": { "start": 982557, "end": 982587, "type": "Code" },
-                "binary_0EFE3B": { "start": 982587, "end": 983040, "type": "Binary" }
+                "binary_0EFE3B": { "start": 982587, "end": 982623, "type": "Code" },
+                "binary_0EFE5F": { "start": 982623, "end": 983040, "type": "Binary" }
             }
         },
         "chunk_0F8000": {
