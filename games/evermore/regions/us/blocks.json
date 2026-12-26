@@ -1408,7 +1408,8 @@
         },
         "chunk_180000": {
             "parts": {
-                "binary_180000": { "start": 1572864, "end": 1605632, "type": "Binary" }
+                "binary_180000": { "start": 1572864, "end": 1591662, "type": "SmallSpriteTileRef" },
+                "binary_18496E": { "start": 1591662, "end": 1605632, "type": "Binary" }
             }
         },
         "chunk_188000": {

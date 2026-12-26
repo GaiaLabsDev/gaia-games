@@ -219,21 +219,22 @@ function longPointer(target = 'Binary') {
 /**
  * SpriteTilePointer: an entry of sprite_tile_directory ($EC:0000), read by SpriteTileUnpack ($80:96FE).
  * Bits 0-15 the address in a lower half, bits 16-22 the bank counted from $D9, bit 23 set when the tile is packed.
- * Struct variants on bit 23 pick the member type with or without the flag.
+ * Struct variants on bit 23 pick the member type with or without the flag. The 8×8 tiles have a directory of the
+ * same form at $D8:0000 (6,266 entries, read at $80:A4FC), with banks counted from $D1 and 32-byte tiles.
  *
  * @param {boolean} packed
  * @returns {import("@gaialabs/core").DbMemberType}
  */
-function spriteTilePointer(packed) {
+function spriteTilePointer(packed, base = 0x19) {
     return {
         size: 3,
         target: 'Binary',
         read(rom, position) {
             const value = rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16;
-            return { target: (0x19 + (value >> 16 & 0x7F)) << 16 | value & 0xFFFF };
+            return { target: (base + (value >> 16 & 0x7F)) << 16 | value & 0xFFFF };
         },
         write(target) {
-            const location = target.location, bank = (location >> 16) - 0x19;
+            const location = target.location, bank = (location >> 16) - base;
             if (bank < 0 || bank > 0x7F || location & 0x8000) throw new Error(`sprite tile at ${location.toString(16)} is out of reach`);
             return [location & 0xFF, location >> 8 & 0xFF, bank | (packed ? 0x80 : 0)];
         },
@@ -352,6 +353,8 @@ export default () => ({
     MapTileAnimOffset: mapAnimOffset('MapTileAnimFrame'),
     SpriteTilePointer: spriteTilePointer(false),
     PackedSpriteTilePointer: spriteTilePointer(true),
+    SmallSpriteTilePointer: spriteTilePointer(false, 0x11),
+    PackedSmallSpriteTilePointer: spriteTilePointer(true, 0x11),
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'Binary'),
 });

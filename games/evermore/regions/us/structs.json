@@ -3928,5 +3928,19 @@
             "Byte",
             "Word"
         ]
+    },
+    "SmallSpriteTileRef": {
+        "discriminator": 2,
+        "discriminatorLogic": "&",
+        "types": [
+            "SmallSpriteTilePointer"
+        ]
+    },
+    "PackedSmallSpriteTileRef": {
+        "parent": "SmallSpriteTileRef",
+        "discriminator": 128,
+        "types": [
+            "PackedSmallSpriteTilePointer"
+        ]
     }
 }
