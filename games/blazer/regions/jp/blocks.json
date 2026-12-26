@@ -400,13 +400,17 @@
                 "asciistring_014BCB": { "start": 84939, "end": 84965, "type": "ASCIIString" },
                 "asciistring_014BE5": { "start": 84965, "end": 85048, "type": "ASCIIString" },
                 "asciistring_014C38": { "start": 85048, "end": 85060, "type": "ASCIIString" },
-                "asciistring_014C44": { "start": 85060, "end": 85090, "type": "ASCIIString" }
+                "asciistring_014C44": { "start": 85060, "end": 85182, "type": "ASCIIString" },
+                "TextListPointers": { "start": 85182, "end": 85198, "type": "&Binary" },
+                "ListHudBarLabelTiles": { "start": 85198, "end": 85205, "type": "Binary" },
+                "ListEnemyBarLabelTiles": { "start": 85205, "end": 85212, "type": "Binary" },
+                "asciistring_014CDC": { "start": 85212, "end": 85301, "type": "ASCIIString" }
             }
         },
         "chunk_014C62": {
             "parts": {
-                "binary_014C62": { "start": 85090, "end": 85125, "type": "Binary" },
-                "binary_014C85": { "start": 85125, "end": 91824, "type": "Binary" },
+                "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" },
+                "binary_015305": { "start": 86789, "end": 91824, "type": "Binary" },
                 "word_0166B0": { "start": 91824, "end": 91952, "type": "Word" },
                 "binary_016730": { "start": 91952, "end": 91986, "type": "Binary(11)" },
                 "word_016752": { "start": 91986, "end": 92002, "type": "Word" },
