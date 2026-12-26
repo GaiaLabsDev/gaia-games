@@ -53,6 +53,7 @@
     "boss_platinum_shrine_left_still_anim": "One held frame: the left part stands (BossPlatinumShrineLeftMove when its timer runs out, BossPlatinumShrineMove at HP 0).",
     "boss_platinum_shrine_right_start_anim": "First animation of the right part (BossPlatinumShrineRightGfxAlloc).",
     "boss_platinum_shrine_shot_anim": "Animation of the boss's shot (BossPlatinumShrineShotGfxAlloc).",
+    "boss_platinum_shrine_shot_box": "Box of the shot that BossPlatinumShrineShotArc moves: takes attacks and hurts the player.",
     "BossAbellRuinsAnimAt": "Carry by the animation step for +$62: step 1 for 1, step 5 for 2, clear otherwise.",
     "BossAbellRuinsBg2Follow": "Sets the BG2 scroll from the object's screen position.",
     "BossAbellRuinsBoxTest": "When +$64 is 0, tests the box abell_boss_part_box for the object in +$62, and lowers +$64 when it is inside.",

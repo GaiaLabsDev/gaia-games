@@ -1597,7 +1597,7 @@
                 "tile_box_14C57E": { "start": 1361278, "end": 1361294, "type": "tile_box" },
                 "boss_platinum_shrine_phase2_box": { "start": 1361294, "end": 1361302, "type": "box" },
                 "box_14C596": { "start": 1361302, "end": 1361310, "type": "box" },
-                "box_14C59E": { "start": 1361310, "end": 1361318, "type": "box" },
+                "boss_platinum_shrine_shot_box": { "start": 1361310, "end": 1361318, "type": "box" },
                 "boss_platinum_shrine_left_box": { "start": 1361318, "end": 1361326, "type": "box" },
                 "box_14C5AE": { "start": 1361326, "end": 1361334, "type": "box" },
                 "boss_platinum_shrine_right_box": { "start": 1361334, "end": 1361342, "type": "box" },
@@ -2069,7 +2069,7 @@
                 "ice_castle_boss_target_box_b": { "start": 1351226, "end": 1351234, "type": "box" },
                 "steer_speed_tables": { "start": 1351234, "end": 1351236, "type": "&speed_table$D4" },
                 "player_steps_149E44": { "start": 1351236, "end": 1351276, "type": "player_step" },
-                "box_149E6C": { "start": 1351276, "end": 1351284, "type": "box" },
+                "boss_ice_castle_copy_body_box": { "start": 1351276, "end": 1351284, "type": "box" },
                 "boss_ice_castle_end": { "start": 1351284, "end": 1351312, "type": "boss_end" },
                 "binary_149E90": { "start": 1351312, "end": 1351315, "type": "Binary" },
                 "platinum_boss_phase1_tiles": { "start": 1351315, "end": 1351494, "type": "tile_frames" },
@@ -2128,7 +2128,7 @@
                 "tile_box_03BB3E": { "start": 244542, "end": 244558, "type": "tile_box" },
                 "tile_box_03BB4E": { "start": 244558, "end": 244574, "type": "tile_box" },
                 "stone_head_body_box": { "start": 244574, "end": 244582, "type": "box" },
-                "box_03BB66": { "start": 244582, "end": 244590, "type": "box" },
+                "stone_head_shot_box": { "start": 244582, "end": 244590, "type": "box" },
                 "anim_table_03BB6E": { "start": 244590, "end": 244606, "type": "&anim_def$C3" },
                 "words_03BB7E": { "start": 244606, "end": 244638, "type": "Word" }
             }
@@ -2146,7 +2146,7 @@
                 "box_03C116": { "start": 246038, "end": 246046, "type": "box" },
                 "tile_box_03C11E": { "start": 246046, "end": 246062, "type": "tile_box" },
                 "bomb_skull_body_box": { "start": 246062, "end": 246070, "type": "box" },
-                "box_03C136": { "start": 246070, "end": 246078, "type": "box" },
+                "bomb_skull_blast_box": { "start": 246070, "end": 246078, "type": "box" },
                 "anim_table_03C13E": { "start": 246078, "end": 246086, "type": "&anim_def$C3" }
             }
         },
@@ -2160,7 +2160,7 @@
                 "frame_def_145C69": { "start": 1334377, "end": 1334446, "type": "frame_def" },
                 "anim_def_145CAE": { "start": 1334446, "end": 1334463, "type": "anim_def" },
                 "Event27GfxShare": { "start": 1334463, "end": 1334774, "type": "Code" },
-                "box_145DF6": { "start": 1334774, "end": 1334782, "type": "box" },
+                "event27_debris_box": { "start": 1334774, "end": 1334782, "type": "box" },
                 "event27_cell_offsets": { "start": 1334782, "end": 1334818, "type": "Word" }
             }
         },
@@ -2251,7 +2251,7 @@
                 "mouse_up_anim": { "start": 212268, "end": 212340, "type": "anim_def" },
                 "SpawnMouse2": { "start": 212340, "end": 212776, "type": "Code" },
                 "tile_box_033F28": { "start": 212776, "end": 212792, "type": "tile_box" },
-                "box_033F38": { "start": 212792, "end": 212808, "type": "box" },
+                "mouse_body_box": { "start": 212792, "end": 212808, "type": "box" },
                 "mouse_anims": { "start": 212808, "end": 212816, "type": "&anim_def$C3" },
                 "mouse_stand_anims": { "start": 212816, "end": 212824, "type": "&anim_def$C3" }
             }
@@ -2264,7 +2264,7 @@
                 "blue_bat_up_anim": { "start": 215320, "end": 215516, "type": "anim_def" },
                 "SpawnBlueBat": { "start": 215516, "end": 215745, "type": "Code" },
                 "tile_box_034AC1": { "start": 215745, "end": 215761, "type": "tile_box" },
-                "box_034AD1": { "start": 215761, "end": 215769, "type": "box" },
+                "blue_bat_body_box": { "start": 215761, "end": 215769, "type": "box" },
                 "blue_bat_anims": { "start": 215769, "end": 215777, "type": "&anim_def$C3" }
             }
         },
@@ -2275,13 +2275,13 @@
                 "fire_ball_anim": { "start": 215882, "end": 215915, "type": "anim_def" },
                 "SpawnFireBall": { "start": 215915, "end": 216128, "type": "Code" },
                 "tile_box_034C40": { "start": 216128, "end": 216144, "type": "tile_box" },
-                "box_034C50": { "start": 216144, "end": 216152, "type": "box" },
+                "fire_ball_bounce_hit_box": { "start": 216144, "end": 216152, "type": "box" },
                 "frame_def_034C58": { "start": 216152, "end": 216170, "type": "frame_def" },
                 "fire_ball_flame_anim": { "start": 216170, "end": 216183, "type": "anim_def" },
                 "fire_ball_flame_still_anim": { "start": 216183, "end": 216188, "type": "anim_def" },
                 "FireBallSpawn": { "start": 216188, "end": 216655, "type": "Code" },
                 "tile_box_034E4F": { "start": 216655, "end": 216671, "type": "tile_box" },
-                "box_034E5F": { "start": 216671, "end": 216687, "type": "box" },
+                "fire_ball_body_box": { "start": 216671, "end": 216687, "type": "box" },
                 "frame_def_034E6F": { "start": 216687, "end": 217191, "type": "frame_def" },
                 "giant_beetle_up_anim": { "start": 217191, "end": 217347, "type": "anim_def" }
             }
@@ -2330,7 +2330,7 @@
                 "armored_giant_down_anim": { "start": 226999, "end": 227143, "type": "anim_def" },
                 "SpawnArmoredGiant": { "start": 227143, "end": 227917, "type": "Code" },
                 "tile_box_037A4D": { "start": 227917, "end": 227933, "type": "tile_box" },
-                "box_037A5D": { "start": 227933, "end": 227965, "type": "box" },
+                "armored_giant_back_boxes": { "start": 227933, "end": 227965, "type": "box" },
                 "armored_giant_body_box": { "start": 227965, "end": 227973, "type": "box" },
                 "armored_giant_anims": { "start": 227973, "end": 227981, "type": "&anim_def$C3" },
                 "armored_giant_attack_anims": { "start": 227981, "end": 227989, "type": "&anim_def$C3" },
@@ -2470,7 +2470,7 @@
                 "SpawnScorpion": { "start": 1341682, "end": 1342456, "type": "Code" },
                 "tile_box_147BF8": { "start": 1342456, "end": 1342472, "type": "tile_box" },
                 "scorpion_shot_tile_box": { "start": 1342472, "end": 1342488, "type": "tile_box" },
-                "box_147C18": { "start": 1342488, "end": 1342496, "type": "box" },
+                "scorpion_body_box": { "start": 1342488, "end": 1342496, "type": "box" },
                 "scorpion_boxes": { "start": 1342496, "end": 1342536, "type": "box" },
                 "scorpion_anims": { "start": 1342536, "end": 1342544, "type": "&anim_def$D4" },
                 "scorpion_attack_anims": { "start": 1342544, "end": 1342552, "type": "&anim_def$D4" },
@@ -2516,7 +2516,7 @@
                 "anim_def_03451B": { "start": 214299, "end": 214304, "type": "anim_def" },
                 "SpawnSkull": { "start": 214304, "end": 214778, "type": "Code" },
                 "tile_box_0346FA": { "start": 214778, "end": 214794, "type": "tile_box" },
-                "box_03470A": { "start": 214794, "end": 214802, "type": "box" }
+                "skull_body_box": { "start": 214794, "end": 214802, "type": "box" }
             }
         },
         "boss_tower_of_light": {
@@ -2534,7 +2534,7 @@
                 "words_03C751": { "start": 247633, "end": 247635, "type": "Word" },
                 "words_03C753": { "start": 247635, "end": 247649, "type": "Word" },
                 "tile_box_03C761": { "start": 247649, "end": 247665, "type": "tile_box" },
-                "box_03C771": { "start": 247665, "end": 247673, "type": "box" },
+                "boss_tower_of_light_body_box": { "start": 247665, "end": 247673, "type": "box" },
                 "box_03C779": { "start": 247673, "end": 247681, "type": "box" },
                 "boss_tower_of_light_end": { "start": 247681, "end": 247695, "type": "boss_end" },
                 "tile_pieces_table_03C78F": { "start": 247695, "end": 247719, "type": "@tile_pieces" },
@@ -2664,7 +2664,7 @@
                 "SpawnLaserTurretB": { "start": 1344213, "end": 1345159, "type": "Code" },
                 "tile_box_148687": { "start": 1345159, "end": 1345175, "type": "tile_box" },
                 "tile_box_148697": { "start": 1345175, "end": 1345191, "type": "tile_box" },
-                "box_1486A7": { "start": 1345191, "end": 1345199, "type": "box" },
+                "laser_turret_body_box": { "start": 1345191, "end": 1345199, "type": "box" },
                 "anim_table_1486AF": { "start": 1345199, "end": 1345203, "type": "&anim_def$D4" },
                 "laser_turret_shot_anims": { "start": 1345203, "end": 1345215, "type": "@anim_def" },
                 "words_1486BF": { "start": 1345215, "end": 1345231, "type": "Word" },
@@ -2709,7 +2709,7 @@
                 "SpawnHarpy": { "start": 229319, "end": 229977, "type": "Code" },
                 "harpy_b_near_box": { "start": 229977, "end": 229985, "type": "box" },
                 "harpy_b_far_box": { "start": 229985, "end": 229993, "type": "box" },
-                "box_038269": { "start": 229993, "end": 230001, "type": "box" },
+                "harpy_b_body_box": { "start": 229993, "end": 230001, "type": "box" },
                 "tile_box_038271": { "start": 230001, "end": 230017, "type": "tile_box" }
             }
         },
