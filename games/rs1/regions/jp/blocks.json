@@ -114,7 +114,7 @@
                 "StatusIconsInit_Jump": { "start": 6183, "end": 6189, "type": "Code" },
                 "MapScreenSelectStart_Far": { "start": 6189, "end": 6195, "type": "Code" },
                 "GameStartContinue_Jump": { "start": 6195, "end": 6201, "type": "Code" },
-                "CloseAllWindows_Far_9839": { "start": 6201, "end": 6204, "type": "Code" },
+                "CloseAllWindows_Jump": { "start": 6201, "end": 6204, "type": "Code" },
                 "CloseAllWindows_FarJump": { "start": 6204, "end": 6216, "type": "Code" }
             }
         },

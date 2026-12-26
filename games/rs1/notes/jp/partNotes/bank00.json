@@ -31,6 +31,7 @@
     "ClearOamShadow": "Fills the OAM shadow $1A00-$1BFF from system_stream_table.system_stream_index (a pattern of 4 bytes repeated by MVN), clears $1C00-$1C1F, copies the result to the two OAM buffers $7F:0708 and $7F:0928 and clears $12F4. Name from the mapping (read).",
     "CloseAllWindows": "Closes both text windows: CloseAllWindowsCore clears $1600 and $1620 and resets the window HDMA table at $7F:0000. Name from the mapping (read).",
     "CloseAllWindows_FarJump": "Long entry (JSL) to CloseAllWindows_Far for code in other banks: the title screen and the opening scenes close every window through it.",
+    "CloseAllWindows_Jump": "Stub that jumps to CloseAllWindows, which returns with RTS, so only code in bank $00 could use it; no caller was found. Other banks use CloseAllWindows_FarJump.",
     "ColorDarkenStep": "Lowers each of the three 5-bit components of the colour in A by one (components already at zero stay at zero).",
     "CursorPixelPos": "Pixel position of the text cursor of window Y: $1C = (left column + textCursorX) * 8, $1D = (top row + textCursorY) * 8; also sets textLeftColumn.",
     "data_008033": "205 bytes up to $00:8100, nearly all $FF with single bits clear. No reader found (no code, pointer or +N reaches it): the look of space the program never wrote.",

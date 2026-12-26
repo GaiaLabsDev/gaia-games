@@ -11,6 +11,7 @@
     "ClearTransferEntryField0F": "FreeTransferEntry",
     "ClearTransferEntryField0F_Entry": "FreeTransferEntry_Entry",
     "ClearTransferEntryField0F_Far": "FreeTransferEntry_Far",
+    "CloseAllWindows_Far_9839": "CloseAllWindows_Jump",
     "CompareRecordField08": "SpriteRecordOrderCompare",
     "ComputeObjectBounds": "BattleUnitPlaceInWindow",
     "ComputeObjectBounds_Entry": "BattleUnitPlaceInWindow_Entry",

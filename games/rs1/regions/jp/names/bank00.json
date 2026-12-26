@@ -118,7 +118,7 @@
     "6192": "MapScreen_Load_Jump",
     "6195": "GameStartContinue_Jump",
     "6198": "GameStartNew_Jump",
-    "6201": "CloseAllWindows_Far_9839",
+    "6201": "CloseAllWindows_Jump",
     "6204": "CloseAllWindows_FarJump",
     "6207": "UploadFont_FarJump",
     "6210": "SystemStreamBLoop_Jump",
