@@ -1,4 +1,5 @@
 {
+    "binary_190000": "A world map: 128 rows of 256 bytes, one byte a cell, $AB for the sea; drawn a byte a pixel the continents show (local artifacts/binview/m1.png, scripts/analysis/byte-view.mjs). No code that loads bank $19/$D9 as a source was found yet. Settle: GaiaMesen's access summary on $D9:0000-$D9:7FFF while the world map is shown.",
     "binary_19EA76": "One record per scene from $100 on, indexed by ($047E - $100) * 2. The first byte picks a record of binary_19F046 (0: none); binary_0DA0BC then unpacks that record's data. The second byte, when below $28, is added to $258 and passed to code_00BBC7 by binary_0DA080 (a flag test).",
     "binary_19F046": "Near addresses in bank $19 of the records that binary_19EA76 picks (index 1 to 24; entry 0 and the last five are 0). Kept as words because a pointer list would turn the zeros into labels at $19:0000.",
     "binary_19F082": "Records reached through binary_19F046: two long addresses (packed data unpacked to $7E:3000, then a block whose first word goes to $0827-$082D), then a list read by the scene loader. Not read further yet.",

@@ -1,0 +1,3 @@
+{
+    "binary_208000": "10 near pointers, then lists of 6-byte records (01, a near pointer into the lists, 01, two bytes), ending where graphics_20885E begins; actor_sprite_sources pairs graphics_20885E with sprite_set_26A1E4. Reader not found."
+}

@@ -1,0 +1,4 @@
+{
+    "binary_2E0000": "Map metadata streams, as binary_1A8000.",
+    "binary_2EB2CA": "After sprite_set_2EAAC7: about 1 KB that draws as 4bpp tiles, then words that look like a tile map (repeating high bytes). Split and type once a reader is known."
+}

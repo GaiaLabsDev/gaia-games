@@ -1,0 +1,3 @@
+{
+    "binary_1D807E": "8-byte records (08 DF 00 90 00 80 00 07 ...), the first item after the word table at $9D:8000 (its first word, $007E, points here). Reader not found."
+}
