@@ -1572,9 +1572,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C004 | `Bank09_InitTileRowBuffer` | `BackdropBuffersInit` | `BackdropBuffersInit` | kept |
 | $C037 | `Bank09_TileRowUpload_819C` | `BackdropPalette_LoadObject` | `BackdropPalette_LoadObject` | probable |
 | $C086 | `Bank09_TileRowUpload_819A` | `StripPalette_LoadObject` | `StripPalette_LoadObject` | probable |
-| $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
+| $C0D5 | `Bank09_QueueBank03TileTransfer` | `BackdropFarTilesQueue` | `BackdropFarTilesQueue` | kept |
 | $C115 | `Bank09_QueueTileGraphicsUpload` | `BackdropTilesQueue` | `BackdropTilesQueue` | kept |
-| $C155 | `Bank09_ExpandCompressedTiles` | `ExpandCompressedTiles` | `ExpandCompressedTiles` | kept |
+| $C155 | `Bank09_ExpandCompressedTiles` | `BackdropMapExpand` | `BackdropMapExpand` | kept |
 | $C1C0 | `Bank09_BuildTileBlockPattern` | `BackdropFarExpand` | `BackdropFarExpand` | kept |
 | $C22C | `Bank09_DrawTileColumnForward` | `DrawTileBand` | `DrawTileBand` | kept |
 | $C2DB | `Bank09_DrawTileColumnBackward` | `DrawTileBandReversed` | `DrawTileBandReversed` | kept |
@@ -1584,7 +1584,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C51B | `Bank09_RecordTilePatternA` | `BackdropFarTwoBlocks` | `BackdropFarTwoBlocks` | probable |
 | $C537 | `Bank09_RecordTilePatternB` | `BackdropFarAlternate` | `BackdropFarAlternate` | probable |
 | $C553 | `Bank09_RecordTilePatternC` | `BackdropFarRepeat` | `BackdropFarRepeat` | probable |
-| $C56F | `Bank09_RecordTilePatternD` | `RecordTilePatternD` | `RecordTilePatternD` | probable |
+| $C56F | `Bank09_RecordTilePatternD` | `BackdropFarFill` | `BackdropFarFill` | probable |
 | $C5AF | `Bank09_ExpandTileBlock` | `BackdropBlockExpand` | `BackdropBlockExpand` | kept |
 | $C5F7 | `Bank09_DrawTileBlock` | `BackdropDraw` | `BackdropDraw` | kept |
 | $C699 | `Bank09_SetTileRowFlag` | `BackdropSetWindowPriority` | `BackdropSetWindowPriority` | kept |
