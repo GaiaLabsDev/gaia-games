@@ -841,7 +841,7 @@
         "palette_presets": {
             "scene": "display_objects",
             "parts": {
-                "Palette820C_LoadPreset": { "start": 91611, "end": 91839, "type": "Code" }
+                "MapLayerPaletteLoadPreset": { "start": 91611, "end": 91839, "type": "Code" }
             }
         },
         "tilemap_rows": {
