@@ -1,5 +1,6 @@
 {
     "ActorDamageAdd": "Adds the damage in A to the actor record at Y (+$76), at most 999, and keeps it in $0EA0. Nothing is added when flags at +$10 or +$14 say the actor cannot be hit; one flag at +$14 only sets bit 7 of +$12, and bit $2000 of +$12 halves the damage. The flag meanings are not traced.",
+    "binary_0F936D": "254 bytes of records that hold long pointers into banks $CB and $CC ($CC:3C8E, $CB:7218 ...), a word, the value $0020, and runs of words around $42xx-$45xx. No reader found by its address; settled by the routine that walks it.",
     "binary_0F9E76": "One $00 byte (BRK) after the RTL of code_0F9E49, which branches here when the value it checks is negative or $2D or more: a trap that stops the game through the BRK vector. Data because the assembler builds BRK with a signature byte (request R6).",
     "binary_0FA6A8": "Step lists of words ending $FFFF, picked by the routine at $0F:A640 from the flags of the record at Y (bit $0400: word_0FA6BA, bit $0800: this one, otherwise by the sign of randomState: word_0FA6EE or word_0FA6CC). word_0FA6DE and word_0FA700 lie 18 bytes after the last two and hold values $0400/$0800 in the same rhythm, so they are probably read in parallel.",
     "binary_0FB2AB": "One $00 byte (BRK) that code_0FB29B branches to when the list at +$5E is empty: a trap through the BRK vector. Data until R6.",
