@@ -1136,6 +1136,7 @@
     "arena_moves_table_17067C": "arena_moves_table",
     "arena_names_170658": "arena_fighter_names",
     "binary_01CEE7": "sprite_buffer_init",
+    "binary_065CAE": "room_buffer_routine_sets",
     "boss_end_03C781": "boss_tower_of_light_end",
     "boss_end_149E74": "boss_ice_castle_end",
     "boss_end_14CB77": "boss_platinum_shrine_end",

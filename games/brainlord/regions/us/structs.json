@@ -1056,5 +1056,15 @@
         ]
     },
     "arena_moves": {"types":["Byte[64]","Byte[64]","Byte[64]","Byte"]},
-    "boss_explosions": {"types":["Word","Word","Word","Word","Word","Word"]}
+    "boss_explosions": {"types":["Word","Word","Word","Word","Word","Word"]},
+    "room_buffer_routines": {
+        "types": [
+            "Address",
+            "@Code",
+            "@Code",
+            "@Code",
+            "@Code",
+            "Word"
+        ]
+    }
 }

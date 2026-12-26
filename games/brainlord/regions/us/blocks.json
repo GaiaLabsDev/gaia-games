@@ -1457,7 +1457,7 @@
                 "ruins_boss_palettes": { "start": 418590, "end": 418598, "type": "palette_list" },
                 "platinum_boss_room": { "start": 418598, "end": 418653, "type": "room_header" },
                 "platinum_boss_palettes": { "start": 418653, "end": 418661, "type": "palette_list" },
-                "binary_066365": { "start": 418661, "end": 418695, "type": "Binary" },
+                "room_buffer_routine_sets": { "start": 418661, "end": 418695, "type": "room_buffer_routines" },
                 "tile_anim_066387": { "start": 418695, "end": 418731, "type": "tile_anim" },
                 "tile_upload_0663AB": { "start": 418731, "end": 418741, "type": "tile_upload" },
                 "door_list_0663B5": { "start": 418741, "end": 419125, "type": "door_list" },

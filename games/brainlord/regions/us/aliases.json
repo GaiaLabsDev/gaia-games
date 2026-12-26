@@ -1140,6 +1140,7 @@
     "arena_names_060658": "arena_fighter_names",
     "binary_01C83A": "sprite_buffer_init",
     "binary_02D99E": "text_fill_tiles",
+    "binary_066365": "room_buffer_routine_sets",
     "binary_08B9E9": "sound_ids",
     "boss_end_03C781": "boss_tower_of_light_end",
     "boss_end_149EB0": "boss_ice_castle_end",

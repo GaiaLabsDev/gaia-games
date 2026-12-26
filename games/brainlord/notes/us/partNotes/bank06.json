@@ -13,6 +13,7 @@
     "magic_records_by_id": "Record by magic id.",
     "map_entry_fall_default": "The fall entry (+5) of about 170 map entries, its own included; a room whose holes lead elsewhere names another entry or a trigger of type $21.",
     "return_point_table": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
+    "room_buffer_routine_sets": "Two records for room header +48 (struct room_buffer_routines): RoomBufferRoutinesStart copies $800 bytes from the source to $7E:9800, and RoomBufferRoutinesObject runs the four routines each frame on $7E:9800, 9840, 9C00 and 9C40, then uploads to the VRAM word. No room header points here (+48 is 0 in every room), so neither record is used.",
     "shields_table_0603E1": "Record by shield id.",
     "text_empty": "An empty text. Texts branch to it to say nothing ([IF:n,] in about 200 texts), and the text engine and persons compare a text pointer with it to mean no text.",
     "text_person_unused": "A blank text: the person texts $C9-$CC point here.",
