@@ -18,14 +18,7 @@
     "Tileset": {
         "extension": "set",
         "type": "Tileset",
-        "view": {
-            "codec": "snes-tilemap",
-            "width": 32,
-            "block": [
-                2,
-                2
-            ]
-        }
+        "view": {"codec":"metatiles"}
     },
     "Spritemap": {
         "extension": "spm",
