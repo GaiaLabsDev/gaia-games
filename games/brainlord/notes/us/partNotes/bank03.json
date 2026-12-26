@@ -406,6 +406,7 @@
     "ObjectsWithinRange": "Carry set when |x| and |y| distance of objects X and Y (+$21, +$24) are within $72.",
     "ObjectToScreen": "Position minus camera (camera_x, camera_y) -> +$10, +$12, +$14.",
     "pig_drummer_2_move_anims": "Animations of PigDrummer2 by direction (up, right, down, left): attack 0-3, retreat 4-7, stand 8-11.",
+    "pig_drummer_retreat_anims": "By direction (up, right, down, left). Each one plays the four walk frames of the opposite direction (pig_drummer_retreat_up_anim has the frames of pig_drummer_down_anim), 5 frames a step instead of 12, so the pig backs off facing the way it came. PigDrummer2 (castle) uses the same four animations as its walk (pig_drummer_2_anims, pig_drummer_2_move_anims 4-7). Read from the frame defs 2026-12-26.",
     "PigDrummer2AnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "PigDrummer2Chase": "Each time its animation ends, turns towards the player (16 directions) and adds the speed of that direction to the speed it had (each axis at most $200), then moves with collisions. When the player comes into pig_drummer_2_near_box it sets +$50 and starts the animation of pig_drummer_2_move_anims for its direction (carry set).",
     "PigDrummer2Clamp200": "Limits A to -$200 to $200.",
