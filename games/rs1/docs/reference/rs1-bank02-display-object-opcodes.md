@@ -186,9 +186,9 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A5A5-$02:A5C8` | 36 | Opcode | VRAM tilemap upload | $1F |
 | `$02:A5C9-$02:A5E8` | 32 | Opcode | Descriptor hide | $1C |
 | `$02:A5E9-$02:A61B` | 51 | Opcode | Descriptor release | $1D |
-| `$02:A61C-$02:A641` | 38 | Opcode | Descriptor load B | $12 |
-| `$02:A642-$02:A667` | 38 | Opcode | Descriptor load A | $11 |
-| `$02:A668-$02:A690` | 41 | Opcode | Descriptor clear and load | $10 |
+| `$02:A61C-$02:A641` | 38 | Opcode | Sheet add B | $12 |
+| `$02:A642-$02:A667` | 38 | Opcode | Sheet add | $11 |
+| `$02:A668-$02:A690` | 41 | Opcode | Sheets reset and add | $10 |
 | `$02:A691-$02:A6BA` | 42 | Opcode | Descriptor copy | $13 |
 | `$02:A6BB-$02:A6E2` | 40 | Opcode | Descriptor refresh | $1E |
 | `$02:A6E3-$02:A707` | 37 | Opcode | Actor call F510 | $A0 |
@@ -239,9 +239,9 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$0D` | `$02:9A6E` | 1 | Detach children | Aux class 2: `$8A22`, `$8A3E`, `$C54C` with A=`$0F`; advances 1. |
 | `$0E` | `$02:9AAD` | 1 | Link sprite | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
 | `$0F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$10` | `$02:A668` | 3 | Descriptor clear and load | `$F2E9`, then `$F1AE` from word at data+1; advances 3. |
-| `$11` | `$02:A642` | 3 | Descriptor load A | `$F1AE` from word at data+1; advances 3. |
-| `$12` | `$02:A61C` | 3 | Descriptor load B | `$F1E2` from word at data+1; advances 3. |
+| `$10` | `$02:A668` | 3 | Sheets reset and add (SpriteSystemReset, SpriteSheetSlotAdd) | `$F2E9`, then `$F1AE` from word at data+1; advances 3. |
+| `$11` | `$02:A642` | 3 | Sheet add (SpriteSheetSlotAdd) | `$F1AE` from word at data+1; advances 3. |
+| `$12` | `$02:A61C` | 3 | Sheet add B (SpriteSheetSlotAddB, same code) | `$F1E2` from word at data+1; advances 3. |
 | `$13` | `$02:A691` | 3 | Descriptor copy | `$FD20` with X=`aux+$12`, from word at data+1; advances 3. |
 | `$14` | `$02:A708` | 5 | Blit A | `$C41B` with data[4], packs data[1..3], calls `$F53F`; aux class 4 ORs `#$11`; advances 5. |
 | `$15` | `$02:A7DD` | 5 | Blit B | Same wrapper as `$14`, calls `$F665`; advances 5. |

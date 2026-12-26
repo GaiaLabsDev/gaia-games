@@ -1291,9 +1291,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_PaletteLoadPreset` | `DisplayObjectOp_PaletteLoadPreset` | kept |
 | $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_SpriteFree` | `DisplayObjectOp_SpriteFree` | kept |
 | $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | kept |
-| $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | probable |
-| $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | probable |
-| $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | kept |
+| $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_SheetAddB` | `DisplayObjectOp_SheetAddB` | probable |
+| $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_SheetAdd` | `DisplayObjectOp_SheetAdd` | probable |
+| $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_SheetsResetAdd` | `DisplayObjectOp_SheetsResetAdd` | kept |
 | $A691 | `Bank02_DisplayObject_DescriptorCopy` | `DisplayObjectOp_MoveStep` | `DisplayObjectOp_MoveStep` | kept |
 | $A6BB | `Bank02_DisplayObject_DescriptorRefresh` | `DisplayObjectOp_SpriteRefresh` | `DisplayObjectOp_SpriteRefresh` | kept |
 | $A6E3 | `Bank02_DisplayObject_ActorCallF510` | `DisplayObjectOp_ObjectSetFrame` | `DisplayObjectOp_ObjectSetFrame` | read |

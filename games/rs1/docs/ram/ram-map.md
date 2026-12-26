@@ -358,12 +358,12 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8214` | `mapPriorityLimit` | Map buffer address below which tiles get the priority bit |
 | `$7F:8216` | `objectSlots` | $800 bytes (ObjectSlotAllocCore) |
 | `$7F:8218` | `spriteChainNodes` | $280 bytes, $4F nodes of 8; `$821A` (`spriteChainFree`) heads the free list |
-| `$7F:821C` | `spriteDescriptorSlots` | 8 slots of 8 bytes, up to $825B |
+| `$7F:821C` | `spriteSheetSlots` | 8 words: addresses of the sprite sheets (3bpp tiles) a piece picks with bits 5-7; SpriteBuffersInit clears $40 bytes from here |
 | `$7F:825C` | `objectPalette` | Sprite palette; `$825E` (`objectPaletteAlt`) the one a frame picks with bit 7 |
 | `$7F:8260` | `spriteCanvasCache` | $100 bytes |
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
-The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteDescriptorSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
 
 ## Records in RAM (records.json, 2026-12-25)
 

@@ -32,7 +32,7 @@
     "runtime_library": "Helpers of the compiled C code of banks $02 and $09: memory fill, copy, search and replace, bit masks, square root, and RandomBelow with random_table.",
     "scene_tables": "Data of the opening and ending scenes: the opening script, the colour script of Scene1, the scene object templates, the ending's OAM script, slide offsets, sprite tiles and the start values of the scrolling bands.",
     "sprite_canvas": "Sprite buffers, object slots, sprite chains and the sprite canvas cache: a frame is measured, drawn into a canvas and placed as a chain of sprites.",
-    "sprite_descriptors": "Sprite descriptor slots (8 at spriteDescriptorSlots), sprite palette presets, the reset of the sprite system, and the sine table.",
+    "sprite_descriptors": "Sprite descriptor slots (8 at spriteSheetSlots), sprite palette presets, the reset of the sprite system, and the sine table.",
     "sprite_far_calls": "FrameDisplayUpdate and the far stubs into the bank $09 sprite, palette and display object code, with a few small helpers between them.",
     "tilemap_rows": "Tilemap rows of a window: clears tiles or their priority bit, sets the priority, and scrolls a window's contents down a row.",
     "title_data_dc80": "Title palette of 128 colors at $03:DC80-$03:DCFF, the first half of a 256-byte palette that runs on through title_palette_dd00 (chain title_palette keeps the two back to back). TitleRestart, TitleScreenSetup and EndingScreenSetup copy $40, $80 or $100 bytes from its start to $7F:2B90; $03:84AF writes bytes $40-$FF to CGRAM from color $20, so it reads into title_palette_dd00. Until 2026-12-26 it was the Byte part title_data_dc80 of block title_palettes; the free layout then showed the $100-byte read.",
