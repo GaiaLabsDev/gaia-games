@@ -60,7 +60,7 @@ A scene change is requested by writing a 24-bit pointer to a **map entry record*
 | `spawn_list` | `$C5` | 6-byte records (tile X, tile Y, object type, drop, flags, id), end word `$FFFF`; see Spawn lists |
 | `trigger_list`, `event_list` | `$C5` | 7-byte records: Word tile position, then a body (`trigger_body` / `event_body`) whose first byte is the type; end word `$FFFF` |
 
-Record type byte → handler: tile triggers through the table at `$C5:1287`, load events through `$C5:11C4` (3-byte long pointers; `$C5:11C3` is the shared empty handler). The body is a discriminated struct, typed per type where the argument is a pointer:
+Record type byte → handler: tile triggers through the table at `$C5:1287`, load events through `$C5:11C4` (3-byte long pointers; `RoomRecordNothing` is the shared empty handler). The body is a discriminated struct, typed per type where the argument is a pointer:
 
 | Type | List | Body after the type byte | What the handler does |
 |---|---|---|---|
@@ -175,7 +175,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 | `DmaCgramBuffer`, `DmaOamBuffer` | the palette and sprite buffers in RAM |
 | `UploadTextBlocks` | a list of blocks built at `$7E:3280` (length, video memory address, data) |
 
-`uigfx_080000` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tiles_150000` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (code at `$C2:9DAB`).
+`uigfx_080000` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tiles_150000` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (`StatusDisplayTilesCopy`).
 
 Item icons are 2-bit, 16 × 16 pixels: 8 sheets `icongfx_070000`–`073000`, listed in `icon_gfx_table`. `icon_palette_table` lists their palette numbers (`icon_palettes_082200`–`082500`, one byte per tile) in the same order. Bits 8–11 of an icon number pick the sheet, the low byte the icon (`IconsUpload`).
 

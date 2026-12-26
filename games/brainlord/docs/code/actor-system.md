@@ -18,7 +18,7 @@ There is no script interpreter for events, people or cutscenes. The CPU code has
 | `$0880` | player |
 | `$0A00`, `$0A80` | the two companion objects |
 | `$0B00`, `$0B80` | fixed slots |
-| `$0C00`–`$0E00` | five effect slots; free while the handler is `$C0:0E96` (`EffectSpawn`, `EffectDelete`, count `$0398`) |
+| `$0C00`–`$0E00` | five effect slots; free while the handler is `ObjectEmpty` (`EffectSpawn`, `EffectDelete`, count `$0398`) |
 | `$1E80` | handler from `$03E4` |
 | `$0E80` | the room's own handler (room header +45) |
 | from `$0F00` | linked list, sorted by priority |
