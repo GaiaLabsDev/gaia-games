@@ -1527,10 +1527,10 @@
             "parts": {
                 "SpawnType5ATileChange": { "start": 111922, "end": 112034, "type": "Code" },
                 "frame_def_01B5A2": { "start": 112034, "end": 112268, "type": "frame_def" },
-                "anim_def_01B68C": { "start": 112268, "end": 112273, "type": "anim_def" },
-                "anim_def_01B691": { "start": 112273, "end": 112278, "type": "anim_def" },
-                "anim_def_01B696": { "start": 112278, "end": 112283, "type": "anim_def" },
-                "anim_def_01B69B": { "start": 112283, "end": 112288, "type": "anim_def" },
+                "falling_object_anim": { "start": 112268, "end": 112273, "type": "anim_def" },
+                "falling_object_5b_anim": { "start": 112273, "end": 112278, "type": "anim_def" },
+                "falling_object_shadow_anim": { "start": 112278, "end": 112283, "type": "anim_def" },
+                "falling_object_5b_shadow_anim": { "start": 112283, "end": 112288, "type": "anim_def" },
                 "anim_def_01B6A0": { "start": 112288, "end": 112329, "type": "anim_def" },
                 "SpawnType5BFallingObject": { "start": 112329, "end": 113125, "type": "Code" }
             }
