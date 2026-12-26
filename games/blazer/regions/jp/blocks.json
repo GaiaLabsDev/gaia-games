@@ -497,8 +497,6 @@
                 "code_01F341": { "start": 127809, "end": 128092, "type": "Code" },
                 "code_01F45C": { "start": 128092, "end": 128667, "type": "Code" },
                 "code_01F69B": { "start": 128667, "end": 128865, "type": "Code" },
-                "se_npc_servas_father_01F761": { "start": 128865, "end": 129119, "type": "Code" },
-                "se_npc_servas_son_01F85F": { "start": 129119, "end": 129314, "type": "Code" },
                 "code_01F922": { "start": 129314, "end": 129399, "type": "Code" },
                 "code_01F977": { "start": 129399, "end": 129523, "type": "Code" },
                 "code_01F9F3": { "start": 129523, "end": 129661, "type": "Code" },
@@ -512,18 +510,12 @@
             "parts": {
                 "code_020000": { "start": 131072, "end": 131079, "type": "Code" },
                 "code_020007": { "start": 131079, "end": 131328, "type": "Code" },
-                "ms_npc_grandpa_wife_magic_020100": { "start": 131328, "end": 131405, "type": "Code" },
-                "code_02014D": { "start": 131405, "end": 131571, "type": "Code" },
-                "ms_npc_boy_girlfriend_0201F3": { "start": 131571, "end": 131677, "type": "Code" },
-                "code_02025D": { "start": 131677, "end": 131837, "type": "Code" },
-                "ms_npc_grandpa_search_laynole_0202FD": { "start": 131837, "end": 131956, "type": "Code" },
                 "code_020374": { "start": 131956, "end": 131963, "type": "Code" },
                 "code_02037B": { "start": 131963, "end": 132233, "type": "Code" },
                 "code_020489": { "start": 132233, "end": 132240, "type": "Code" },
                 "code_020490": { "start": 132240, "end": 132488, "type": "Code" },
                 "code_020588": { "start": 132488, "end": 132495, "type": "Code" },
                 "code_02058F": { "start": 132495, "end": 134301, "type": "Code" },
-                "ms_npc_mushroom_dream_secret_020C9D": { "start": 134301, "end": 134400, "type": "Code" },
                 "code_020D00": { "start": 134400, "end": 134407, "type": "Code" },
                 "code_020D07": { "start": 134407, "end": 134915, "type": "Code" },
                 "code_020F03": { "start": 134915, "end": 135095, "type": "Code" },
@@ -531,36 +523,18 @@
                 "code_021025": { "start": 135205, "end": 135354, "type": "Code" },
                 "code_0210BA": { "start": 135354, "end": 135360, "type": "Code" },
                 "code_0210C0": { "start": 135360, "end": 135811, "type": "Code" },
-                "ms_npc_grandpa_lucky_blade_021283": { "start": 135811, "end": 135992, "type": "Code" },
                 "code_021338": { "start": 135992, "end": 135999, "type": "Code" },
                 "code_02133F": { "start": 135999, "end": 136363, "type": "Code" },
                 "code_0214AB": { "start": 136363, "end": 136370, "type": "Code" },
                 "code_0214B2": { "start": 136370, "end": 136743, "type": "Code" },
                 "code_021627": { "start": 136743, "end": 136750, "type": "Code" },
                 "code_02162E": { "start": 136750, "end": 137084, "type": "Code" },
-                "ms_npc_mushroom_short_lives_02177C": { "start": 137084, "end": 137249, "type": "Code" },
-                "ms_npc_grandpa_lune_gate_021821": { "start": 137249, "end": 137439, "type": "Code" },
-                "ms_npc_grandpa_dream_rod_0218DF": { "start": 137439, "end": 137604, "type": "Code" },
-                "code_021984": { "start": 137604, "end": 137709, "type": "Code" },
-                "ms_npc_mushroom_prison_0219ED": { "start": 137709, "end": 137809, "type": "Code" },
-                "ms_npc_snail_master_emblem_e_021A51": { "start": 137809, "end": 137929, "type": "Code" },
                 "code_021AC9": { "start": 137929, "end": 137936, "type": "Code" },
                 "code_021AD0": { "start": 137936, "end": 138393, "type": "Code" },
-                "ms_npc_girl_mountain_warm_021C99": { "start": 138393, "end": 138479, "type": "Code" },
-                "ms_npc_old_man_dream_021CEF": { "start": 138479, "end": 138670, "type": "Code" },
-                "code_021DAE": { "start": 138670, "end": 138802, "type": "Code" },
-                "ms_obj_master_emblem_f_021E32": { "start": 138802, "end": 138855, "type": "Code" },
                 "code_022222": { "start": 139810, "end": 139824, "type": "Code" },
                 "code_022230": { "start": 139824, "end": 139925, "type": "Code" },
                 "word_0223A2": { "start": 140194, "end": 140258, "type": "Word" },
                 "asciistring_022425": { "start": 140325, "end": 140476, "type": "ASCIIString" },
-                "ll_npc_drawers_exercise_0224BC": { "start": 140476, "end": 140675, "type": "Code" },
-                "ll_npc_door_silent_022583": { "start": 140675, "end": 140752, "type": "Code" },
-                "ll_npc_door_locked_key_0225D0": { "start": 140752, "end": 140940, "type": "Code" },
-                "ll_npc_mouse_cats_scared_02268C": { "start": 140940, "end": 141149, "type": "Code" },
-                "ll_npc_cat_follower_a_02275D": { "start": 141149, "end": 141390, "type": "Code" },
-                "ll_npc_cat_follower_b_02284E": { "start": 141390, "end": 141623, "type": "Code" },
-                "ll_npc_cat_door_hint_022937": { "start": 141623, "end": 141718, "type": "Code" },
                 "code_022996": { "start": 141718, "end": 141725, "type": "Code" },
                 "code_02299D": { "start": 141725, "end": 142015, "type": "Code" },
                 "code_022ABF": { "start": 142015, "end": 142022, "type": "Code" },
@@ -602,8 +576,6 @@
                 "code_023969": { "start": 145769, "end": 145784, "type": "Code" },
                 "code_023978": { "start": 145784, "end": 145958, "type": "Code" },
                 "ll_dream_scene_023A26": { "start": 145958, "end": 146596, "type": "Code" },
-                "ll_dream_actor_a_023CA4": { "start": 146596, "end": 146621, "type": "Code" },
-                "ll_dream_actor_b_023CBD": { "start": 146621, "end": 146706, "type": "Code" },
                 "code_023D12": { "start": 146706, "end": 146713, "type": "Code" },
                 "code_023D19": { "start": 146713, "end": 146790, "type": "Code" },
                 "code_023D66": { "start": 146790, "end": 146797, "type": "Code" },
@@ -669,9 +641,6 @@
                 "code_025CA5": { "start": 154789, "end": 155256, "type": "Code" },
                 "code_025E78": { "start": 155256, "end": 155263, "type": "Code" },
                 "code_025E7F": { "start": 155263, "end": 158428, "type": "Code" },
-                "mc_obj_harp_string_pickup_026ADC": { "start": 158428, "end": 158513, "type": "Code" },
-                "mc_dream_soldier_dialogue_026B31": { "start": 158513, "end": 159286, "type": "Code" },
-                "mc_dream_actor_a_026E36": { "start": 159286, "end": 159307, "type": "Code" },
                 "mc_dream_actor_b_026E4B": { "start": 159307, "end": 159329, "type": "Code" },
                 "code_026E61": { "start": 159329, "end": 159410, "type": "Code" },
                 "code_026EB2": { "start": 159410, "end": 159417, "type": "Code" },
@@ -821,7 +790,6 @@
                 "code_0FA5E0": { "start": 1025504, "end": 1025625, "type": "Code" },
                 "code_0FA67C": { "start": 1025660, "end": 1025707, "type": "Code" },
                 "code_0FA6AB": { "start": 1025707, "end": 1025794, "type": "Code" },
-                "se_effect_underwater_breath_0FA702": { "start": 1025794, "end": 1025964, "type": "Code" },
                 "code_0FA8EB": { "start": 1026283, "end": 1026347, "type": "Code" },
                 "code_0FA9BC": { "start": 1026492, "end": 1026556, "type": "Code" },
                 "code_0FA9FC": { "start": 1026556, "end": 1026570, "type": "Code" },
@@ -830,7 +798,6 @@
                 "code_0FAB24": { "start": 1026852, "end": 1026861, "type": "Code" },
                 "code_0FAB2D": { "start": 1026861, "end": 1026880, "type": "Code" },
                 "code_0FAB40": { "start": 1026880, "end": 1026889, "type": "Code" },
-                "gv_enemy_blue_liquid_0FAD34": { "start": 1027380, "end": 1027500, "type": "Code" },
                 "code_0FADCE": { "start": 1027534, "end": 1027556, "type": "Code" },
                 "code_0FADE4": { "start": 1027556, "end": 1027761, "type": "Code" },
                 "code_0FAEB1": { "start": 1027761, "end": 1027777, "type": "Code" },
@@ -839,25 +806,16 @@
                 "code_0FAF0D": { "start": 1027853, "end": 1027863, "type": "Code" },
                 "code_0FAF17": { "start": 1027863, "end": 1028190, "type": "Code" },
                 "code_0FB05E": { "start": 1028190, "end": 1028199, "type": "Code" },
-                "gv_enemy_green_torch_0FB067": { "start": 1028199, "end": 1028361, "type": "Code" },
-                "gv_enemy_monster_blocks_0FB109": { "start": 1028361, "end": 1028496, "type": "Code" },
                 "code_0FB190": { "start": 1028496, "end": 1028517, "type": "Code" },
                 "code_0FB1A5": { "start": 1028517, "end": 1028519, "type": "Code" },
                 "code_0FB1A7": { "start": 1028519, "end": 1028525, "type": "Code" },
                 "code_0FB1AD": { "start": 1028525, "end": 1028527, "type": "Code" },
-                "gw_enemy_water_lizard_0FB1AF": { "start": 1028527, "end": 1029052, "type": "Code" },
-                "gw_enemy_mud_man_0FB3BC": { "start": 1029052, "end": 1029122, "type": "Code" },
-                "gw_enemy_walking_plant_0FB402": { "start": 1029122, "end": 1029357, "type": "Code" },
-                "gw_enemy_stone_statue_0FB4ED": { "start": 1029357, "end": 1029659, "type": "Code" },
                 "code_0FB61B": { "start": 1029659, "end": 1029772, "type": "Code" },
                 "code_0FB68C": { "start": 1029772, "end": 1029789, "type": "Code" },
-                "gw_enemy_spirit_ball_0FB69D": { "start": 1029789, "end": 1029946, "type": "Code" },
-                "gw_enemy_ghost_head_0FB74F": { "start": 1029967, "end": 1030066, "type": "Code" },
                 "code_0FB952": { "start": 1030482, "end": 1030515, "type": "Code" },
                 "code_0FB973": { "start": 1030515, "end": 1030524, "type": "Code" },
                 "code_0FB97C": { "start": 1030524, "end": 1030543, "type": "Code" },
                 "code_0FB98F": { "start": 1030543, "end": 1030552, "type": "Code" },
-                "gw_enemy_lizard_man_wanderer_0FB998": { "start": 1030552, "end": 1030800, "type": "Code" },
                 "code_0FBA90": { "start": 1030800, "end": 1031156, "type": "Code" },
                 "code_0FBBF4": { "start": 1031156, "end": 1031218, "type": "Code" },
                 "code_0FBFFA": { "start": 1032186, "end": 1032283, "type": "Code" },
@@ -870,8 +828,6 @@
                 "code_0FC3D0": { "start": 1033168, "end": 1033178, "type": "Code" },
                 "code_0FC3DA": { "start": 1033178, "end": 1033188, "type": "Code" },
                 "code_0FC3E4": { "start": 1033188, "end": 1033378, "type": "Code" },
-                "se_enemy_metal_ape_0FC4A2": { "start": 1033378, "end": 1033712, "type": "Code" },
-                "ms_enemy_green_lizard_0FC7E9": { "start": 1034217, "end": 1034495, "type": "Code" },
                 "code_0FC8FF": { "start": 1034495, "end": 1034498, "type": "Code" },
                 "code_0FC902": { "start": 1034498, "end": 1034870, "type": "Code" },
                 "code_0FCAEF": { "start": 1034991, "end": 1035111, "type": "Code" },
@@ -879,8 +835,6 @@
                 "code_0FCB70": { "start": 1035120, "end": 1035313, "type": "Code" },
                 "code_0FCC31": { "start": 1035313, "end": 1035316, "type": "Code" },
                 "code_0FCC34": { "start": 1035316, "end": 1035417, "type": "Code" },
-                "ms_enemy_purple_wizard_0FCC99": { "start": 1035417, "end": 1035892, "type": "Code" },
-                "ms_enemy_ice_maker_0FD090": { "start": 1036432, "end": 1036562, "type": "Code" },
                 "ms_enemy_ice_crystal_shard_0FD17E": { "start": 1036670, "end": 1036757, "type": "Code" },
                 "code_0FD1D5": { "start": 1036757, "end": 1036768, "type": "Code" },
                 "code_0FD1E0": { "start": 1036768, "end": 1036959, "type": "Code" },
@@ -908,9 +862,6 @@
                 "code_0FD9FE": { "start": 1038846, "end": 1038883, "type": "Code" },
                 "code_0FDA23": { "start": 1038883, "end": 1039008, "type": "Code" },
                 "code_0FDAA0": { "start": 1039008, "end": 1039271, "type": "Code" },
-                "ll_enemy_toy_lunge_0FDBA7": { "start": 1039271, "end": 1039541, "type": "Code" },
-                "ll_enemy_catapult_0FDCB5": { "start": 1039541, "end": 1039798, "type": "Code" },
-                "ll_enemy_spike_launcher_0FDDB6": { "start": 1039798, "end": 1040130, "type": "Code" },
                 "code_0FDF02": { "start": 1040130, "end": 1040169, "type": "Code" },
                 "code_0FDF29": { "start": 1040169, "end": 1040171, "type": "Code" },
                 "code_0FDF2B": { "start": 1040171, "end": 1040203, "type": "Code" },
@@ -919,7 +870,6 @@
                 "code_0FDF97": { "start": 1040279, "end": 1040333, "type": "Code" },
                 "code_0FDFCD": { "start": 1040333, "end": 1040355, "type": "Code" },
                 "code_0FDFE3": { "start": 1040355, "end": 1040509, "type": "Code" },
-                "mc_enemy_bouncing_ball_0FE07D": { "start": 1040509, "end": 1040639, "type": "Code" },
                 "code_0FE208": { "start": 1040904, "end": 1040959, "type": "Code" },
                 "code_0FE23F": { "start": 1040959, "end": 1040969, "type": "Code" },
                 "code_0FE249": { "start": 1040969, "end": 1040979, "type": "Code" },
@@ -968,13 +918,9 @@
                 "code_0FE796": { "start": 1042326, "end": 1042372, "type": "Code" },
                 "code_0FE7C4": { "start": 1042372, "end": 1042394, "type": "Code" },
                 "code_0FE7DA": { "start": 1042394, "end": 1042470, "type": "Code" },
-                "mc_enemy_mimic_0FE826": { "start": 1042470, "end": 1042680, "type": "Code" },
-                "mc_enemy_bronze_robot_0FE8F8": { "start": 1042680, "end": 1042760, "type": "Code" },
-                "mc_enemy_chess_knight_0FE948": { "start": 1042760, "end": 1043159, "type": "Code" },
                 "code_0FEAD7": { "start": 1043159, "end": 1043535, "type": "Code" },
                 "code_0FED93": { "start": 1043859, "end": 1043940, "type": "Code" },
                 "code_0FEDE4": { "start": 1043940, "end": 1044041, "type": "Code" },
-                "we_enemy_arc_jet_0FEE49": { "start": 1044041, "end": 1044319, "type": "Code" },
                 "code_0FEF5F": { "start": 1044319, "end": 1044320, "type": "Code" },
                 "code_0FEF60": { "start": 1044320, "end": 1044598, "type": "Code" },
                 "code_0FF076": { "start": 1044598, "end": 1045000, "type": "Code" }
@@ -1081,7 +1027,14 @@
                 "gv_enemy_yellow_humanoid_0FAB49": { "start": 1026889, "end": 1027156, "type": "Code" },
                 "gv_enemy_walking_bush_0FAC54": { "start": 1027156, "end": 1027307, "type": "Code" },
                 "gv_enemy_fly_0FACEB": { "start": 1027307, "end": 1027380, "type": "Code" },
+                "gv_enemy_blue_liquid_0FAD34": { "start": 1027380, "end": 1027500, "type": "Code" },
                 "gv_enemy_blue_torch_0FADAC": { "start": 1027500, "end": 1027534, "type": "Code" }
+            }
+        },
+        "gv_leos_paintings_enemies": {
+            "parts": {
+                "gv_enemy_green_torch_0FB067": { "start": 1028199, "end": 1028361, "type": "Code" },
+                "gv_enemy_monster_blocks_0FB109": { "start": 1028361, "end": 1028496, "type": "Code" }
             }
         }
     },
@@ -1105,6 +1058,17 @@
                 "word_01E35D": { "start": 123741, "end": 123805, "type": "Word" }
             }
         },
+        "gw_lostside_marsh_enemies": {
+            "parts": {
+                "gw_enemy_water_lizard_0FB1AF": { "start": 1028527, "end": 1029052, "type": "Code" },
+                "gw_enemy_mud_man_0FB3BC": { "start": 1029052, "end": 1029122, "type": "Code" },
+                "gw_enemy_walking_plant_0FB402": { "start": 1029122, "end": 1029357, "type": "Code" },
+                "gw_enemy_stone_statue_0FB4ED": { "start": 1029357, "end": 1029659, "type": "Code" },
+                "gw_enemy_spirit_ball_0FB69D": { "start": 1029789, "end": 1029946, "type": "Code" },
+                "gw_enemy_ghost_head_0FB74F": { "start": 1029967, "end": 1030066, "type": "Code" },
+                "gw_enemy_lizard_man_wanderer_0FB998": { "start": 1030552, "end": 1030800, "type": "Code" }
+            }
+        },
         "gw_enemies_without_placement": {
             "parts": {
                 "gw_unused_enemy_still_0FB73A": { "start": 1029946, "end": 1029967, "type": "Code" },
@@ -1118,6 +1082,12 @@
                 "se_boss_skull_halt_0040AA": { "start": 16554, "end": 16561, "type": "Code" }
             }
         },
+        "se_ghost_ship_actors": {
+            "parts": {
+                "se_npc_servas_father_01F761": { "start": 128865, "end": 129119, "type": "Code" },
+                "se_npc_servas_son_01F85F": { "start": 129119, "end": 129314, "type": "Code" }
+            }
+        },
         "se_seabed_sanctuary_actors_0F8D58": {
             "parts": {
                 "se_npc_dolphin_pearl_ride_0F8F98": { "start": 1019800, "end": 1019807, "type": "Code" }
@@ -1129,6 +1099,7 @@
                 "se_obj_statue_gate_ghost_ship_0FA0A4": { "start": 1024164, "end": 1024182, "type": "Code" },
                 "se_obj_water_current_0FA659": { "start": 1025625, "end": 1025643, "type": "Code" },
                 "se_push_zones_water_current_0FA66B": { "start": 1025643, "end": 1025660, "type": "PushZone" },
+                "se_effect_underwater_breath_0FA702": { "start": 1025794, "end": 1025964, "type": "Code" },
                 "se_effect_seabed_wave_hdma_0FA92B": { "start": 1026347, "end": 1026492, "type": "Code" }
             }
         },
@@ -1155,6 +1126,7 @@
                 "se_obj_lightning_pyramid_0FBFDF": { "start": 1032159, "end": 1032186, "type": "Code" },
                 "se_obj_durean_vent_0FC05B": { "start": 1032283, "end": 1032408, "type": "Code" },
                 "se_enemy_walking_tree_0FC0D8": { "start": 1032408, "end": 1032607, "type": "Code" },
+                "se_enemy_metal_ape_0FC4A2": { "start": 1033378, "end": 1033712, "type": "Code" },
                 "se_enemy_tornadic_eagle_0FC5F0": { "start": 1033712, "end": 1034217, "type": "Code" }
             }
         }
@@ -1280,11 +1252,45 @@
         },
         "we_evil_world_enemies": {
             "parts": {
-                "we_enemy_firefly_0FEC4F": { "start": 1043535, "end": 1043859, "type": "Code" }
+                "we_enemy_firefly_0FEC4F": { "start": 1043535, "end": 1043859, "type": "Code" },
+                "we_enemy_arc_jet_0FEE49": { "start": 1044041, "end": 1044319, "type": "Code" }
             }
         }
     },
     "mountain_of_souls": {
+        "ms_soul_of_mountain_house_actors_020000": {
+            "parts": {
+                "ms_npc_grandpa_wife_magic_020100": { "start": 131328, "end": 131405, "type": "Code" },
+                "code_02014D": { "start": 131405, "end": 131571, "type": "Code" },
+                "ms_npc_boy_girlfriend_0201F3": { "start": 131571, "end": 131677, "type": "Code" },
+                "code_02025D": { "start": 131677, "end": 131837, "type": "Code" },
+                "ms_npc_grandpa_search_laynole_0202FD": { "start": 131837, "end": 131956, "type": "Code" },
+                "ms_npc_mushroom_dream_secret_020C9D": { "start": 134301, "end": 134400, "type": "Code" }
+            }
+        },
+        "ms_soul_of_mountain_house_actors_02100B": {
+            "parts": {
+                "ms_npc_grandpa_lucky_blade_021283": { "start": 135811, "end": 135992, "type": "Code" },
+                "ms_npc_mushroom_short_lives_02177C": { "start": 137084, "end": 137249, "type": "Code" },
+                "ms_npc_grandpa_lune_gate_021821": { "start": 137249, "end": 137439, "type": "Code" },
+                "ms_npc_grandpa_dream_rod_0218DF": { "start": 137439, "end": 137604, "type": "Code" },
+                "code_021984": { "start": 137604, "end": 137709, "type": "Code" },
+                "ms_npc_mushroom_prison_0219ED": { "start": 137709, "end": 137809, "type": "Code" },
+                "ms_npc_snail_master_emblem_e_021A51": { "start": 137809, "end": 137929, "type": "Code" },
+                "ms_npc_girl_mountain_warm_021C99": { "start": 138393, "end": 138479, "type": "Code" }
+            }
+        },
+        "ms_dungeon_actors": {
+            "parts": {
+                "ms_npc_old_man_dream_021CEF": { "start": 138479, "end": 138670, "type": "Code" },
+                "code_021DAE": { "start": 138670, "end": 138802, "type": "Code" },
+                "ms_obj_master_emblem_f_021E32": { "start": 138802, "end": 138855, "type": "Code" },
+                "ms_effect_hdma_bg2_shear_022295": { "start": 139925, "end": 140130, "type": "Code" },
+                "word_022362": { "start": 140130, "end": 140194, "type": "Word" },
+                "ms_effect_hdma_coldata_gradient_0223E2": { "start": 140258, "end": 140284, "type": "Code" },
+                "ms_hdma_coldata_table_0223FC": { "start": 140284, "end": 140325, "type": "Binary" }
+            }
+        },
         "ms_snow_mountain_actors": {
             "parts": {
                 "code_021E67": { "start": 138855, "end": 139074, "type": "Code" },
@@ -1300,18 +1306,17 @@
                 "ms_push_zones_north_slope_0221D6": { "start": 139734, "end": 139810, "type": "PushZone" }
             }
         },
-        "ms_dungeon_actors": {
-            "parts": {
-                "ms_effect_hdma_bg2_shear_022295": { "start": 139925, "end": 140130, "type": "Code" },
-                "word_022362": { "start": 140130, "end": 140194, "type": "Word" },
-                "ms_effect_hdma_coldata_gradient_0223E2": { "start": 140258, "end": 140284, "type": "Code" },
-                "ms_hdma_coldata_table_0223FC": { "start": 140284, "end": 140325, "type": "Binary" }
-            }
-        },
         "ms_multi_area_enemies": {
             "parts": {
+                "ms_enemy_green_lizard_0FC7E9": { "start": 1034217, "end": 1034495, "type": "Code" },
                 "ms_enemy_fire_bat_0FCA76": { "start": 1034870, "end": 1034991, "type": "Code" },
+                "ms_enemy_purple_wizard_0FCC99": { "start": 1035417, "end": 1035892, "type": "Code" },
                 "ms_enemy_red_wizard_0FCE74": { "start": 1035892, "end": 1036432, "type": "Code" }
+            }
+        },
+        "ms_enemy_ice_maker": {
+            "parts": {
+                "ms_enemy_ice_maker_0FD090": { "start": 1036432, "end": 1036562, "type": "Code" }
             }
         },
         "ms_enemy_ice_crystal": {
@@ -1321,16 +1326,55 @@
         }
     },
     "leos_lab": {
+        "ll_laboratory_actors": {
+            "parts": {
+                "ll_npc_drawers_exercise_0224BC": { "start": 140476, "end": 140675, "type": "Code" },
+                "ll_npc_door_silent_022583": { "start": 140675, "end": 140752, "type": "Code" },
+                "ll_npc_door_locked_key_0225D0": { "start": 140752, "end": 140940, "type": "Code" },
+                "ll_npc_mouse_cats_scared_02268C": { "start": 140940, "end": 141149, "type": "Code" },
+                "ll_npc_cat_follower_a_02275D": { "start": 141149, "end": 141390, "type": "Code" },
+                "ll_npc_cat_follower_b_02284E": { "start": 141390, "end": 141623, "type": "Code" },
+                "ll_npc_cat_door_hint_022937": { "start": 141623, "end": 141718, "type": "Code" },
+                "ll_dream_actor_a_023CA4": { "start": 146596, "end": 146621, "type": "Code" },
+                "ll_dream_actor_b_023CBD": { "start": 146621, "end": 146706, "type": "Code" }
+            }
+        },
         "ll_town_models_actors": {
             "parts": {
                 "ll_effect_model_release_023DC6": { "start": 146886, "end": 146893, "type": "Code" }
             }
+        },
+        "ll_town_models_enemies": {
+            "parts": {
+                "ll_enemy_toy_lunge_0FDBA7": { "start": 1039271, "end": 1039541, "type": "Code" },
+                "ll_enemy_catapult_0FDCB5": { "start": 1039541, "end": 1039798, "type": "Code" },
+                "ll_enemy_spike_launcher_0FDDB6": { "start": 1039798, "end": 1040130, "type": "Code" }
+            }
         }
     },
     "magridds_castle": {
+        "mc_castle_dungeon_actors": {
+            "parts": {
+                "mc_obj_harp_string_pickup_026ADC": { "start": 158428, "end": 158513, "type": "Code" }
+            }
+        },
+        "mc_airship_dock_actors": {
+            "parts": {
+                "mc_dream_soldier_dialogue_026B31": { "start": 158513, "end": 159286, "type": "Code" },
+                "mc_dream_actor_a_026E36": { "start": 159286, "end": 159307, "type": "Code" }
+            }
+        },
         "mc_castle_dungeon_enemies": {
             "parts": {
+                "mc_enemy_bouncing_ball_0FE07D": { "start": 1040509, "end": 1040639, "type": "Code" },
                 "mc_enemy_wraithe_0FE0FF": { "start": 1040639, "end": 1040904, "type": "Code" }
+            }
+        },
+        "mc_castle_towers_enemies": {
+            "parts": {
+                "mc_enemy_mimic_0FE826": { "start": 1042470, "end": 1042680, "type": "Code" },
+                "mc_enemy_bronze_robot_0FE8F8": { "start": 1042680, "end": 1042760, "type": "Code" },
+                "mc_enemy_chess_knight_0FE948": { "start": 1042760, "end": 1043159, "type": "Code" }
             }
         }
     }
