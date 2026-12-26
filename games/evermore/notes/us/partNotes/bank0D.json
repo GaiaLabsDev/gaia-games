@@ -1,4 +1,5 @@
 {
+    "binary_0DA040": "2 handlers of code_0DA01D, picked by $0B21 after a window is drawn at 124, 64 (size 58): each passes a different long pointer ($CC:34CB or $CC:355D) to the code that follows. What $0B21 selects is not settled.",
     "byte_0DBEC8": "Ten screen positions in steps of 13 ($A1 down to $2C), indexed by the line of the alchemy setup list (LDA byte_0DBEC8,X).",
     "code_0DC22B": "Four words $034D, $0379, $03A5, $03DD: the window records of the menu at $7E:034D..., as the save menu uses them (LDY #$0379 / JSL code_0CAC8A).",
     "max_level_exp_text": "\"---\", shown instead of the experience to the next level when the Dog is at level 99 (the code before compares dogLevel with 99). It sat inside the code part as data.",
