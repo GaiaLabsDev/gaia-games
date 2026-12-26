@@ -42,7 +42,7 @@ bgm_loop_map [
 ---------------------------------------
 ;SPC init, check for MSU support
 
-code_049104! {
+UploadSoundDriver! {
     REP #$20
 
     LDA $2002
@@ -69,7 +69,7 @@ code_049104! {
     STX $4E
     LDA #$^spc_04A587
     STA $50
-    JSR $&code_049212
+    JSR $&UploadToApu
     RTL 
 }
 

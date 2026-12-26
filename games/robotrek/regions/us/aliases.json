@@ -283,6 +283,8 @@
     "code_04812A": "NextRandom",
     "code_0481EE": "AllocateActorSlot",
     "code_04820B": "FreeActorSlot",
+    "code_049104": "UploadSoundDriver",
+    "code_049212": "UploadToApu",
     "code_0AF26D": "QueueHdmaChannel"
   }
 }
