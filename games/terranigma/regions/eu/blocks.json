@@ -7710,6 +7710,49 @@
                 "binary_1E7FED": { "start": 1998829, "end": 1998848, "type": "Binary" }
             }
         },
+        "tile_anims_1E": {
+            "origin": "tile_anims_1E",
+            "parts": {
+                "tile_anim_table_1E": { "start": 1998848, "end": 1998974, "type": "tile_anim_ref" },
+                "tile_anim_step_1E807E": { "start": 1998974, "end": 1999103, "type": "tile_anim_step" },
+                "tile_anim_step_1E88FF": { "start": 2001151, "end": 2001160, "type": "tile_anim_step" },
+                "tile_anim_step_1E8A28": { "start": 2001448, "end": 2001457, "type": "tile_anim_step" },
+                "tile_anim_step_1E8C31": { "start": 2001969, "end": 2001978, "type": "tile_anim_step" },
+                "tile_anim_step_1E8CBA": { "start": 2002106, "end": 2002123, "type": "tile_anim_step" },
+                "tile_anim_step_1E924B": { "start": 2003531, "end": 2003548, "type": "tile_anim_step" },
+                "tile_anim_step_1E97DC": { "start": 2004956, "end": 2004965, "type": "tile_anim_step" },
+                "tile_anim_step_1E9865": { "start": 2005093, "end": 2005102, "type": "tile_anim_step" },
+                "tile_anim_step_1E98EE": { "start": 2005230, "end": 2005239, "type": "tile_anim_step" },
+                "tile_anim_step_1E9B77": { "start": 2005879, "end": 2005936, "type": "tile_anim_step" },
+                "tile_anim_step_1E9C70": { "start": 2006128, "end": 2006137, "type": "tile_anim_step" },
+                "tile_anim_step_1E9D39": { "start": 2006329, "end": 2006394, "type": "tile_anim_step" },
+                "tile_anim_step_1E9F7A": { "start": 2006906, "end": 2006915, "type": "tile_anim_step" },
+                "tile_anim_step_1EA083": { "start": 2007171, "end": 2007180, "type": "tile_anim_step" },
+                "tile_anim_step_1EA18C": { "start": 2007436, "end": 2007469, "type": "tile_anim_step" },
+                "tile_anim_step_1EA5AD": { "start": 2008493, "end": 2008598, "type": "tile_anim_step" },
+                "tile_anim_step_1EA816": { "start": 2009110, "end": 2009119, "type": "tile_anim_step" },
+                "tile_anim_step_1EA89F": { "start": 2009247, "end": 2009256, "type": "tile_anim_step" },
+                "tile_anim_step_1EA928": { "start": 2009384, "end": 2009449, "type": "tile_anim_step" },
+                "tile_anim_step_1EABE9": { "start": 2010089, "end": 2010122, "type": "tile_anim_step" },
+                "tile_anim_step_1EACCA": { "start": 2010314, "end": 2010339, "type": "tile_anim_step" },
+                "tile_anim_step_1EAE63": { "start": 2010723, "end": 2011236, "type": "tile_anim_step" },
+                "tile_anim_step_1EC064": { "start": 2015332, "end": 2015365, "type": "tile_anim_step" },
+                "tile_anim_step_1EC605": { "start": 2016773, "end": 2016910, "type": "tile_anim_step" },
+                "tile_anim_step_1EC80E": { "start": 2017294, "end": 2017303, "type": "tile_anim_step" },
+                "tile_anim_step_1EC857": { "start": 2017367, "end": 2017432, "type": "tile_anim_step" },
+                "tile_anim_step_1ECA58": { "start": 2017880, "end": 2018009, "type": "tile_anim_step" },
+                "tile_anim_step_1ECCD9": { "start": 2018521, "end": 2018810, "type": "tile_anim_step" },
+                "tile_anim_step_1ED35A": { "start": 2020186, "end": 2020275, "type": "tile_anim_step" },
+                "tile_anim_step_1ED633": { "start": 2020915, "end": 2020924, "type": "tile_anim_step" },
+                "tile_anim_step_1ED8BC": { "start": 2021564, "end": 2021597, "type": "tile_anim_step" },
+                "tile_anim_step_1EDA5D": { "start": 2021981, "end": 2022014, "type": "tile_anim_step" },
+                "tile_anim_step_1EDE7E": { "start": 2023038, "end": 2023071, "type": "tile_anim_step" },
+                "tile_anim_step_1EE09F": { "start": 2023583, "end": 2023616, "type": "tile_anim_step" },
+                "tile_anim_step_1EE240": { "start": 2024000, "end": 2024033, "type": "tile_anim_step" },
+                "tile_anim_step_1EE2E1": { "start": 2024161, "end": 2024354, "type": "tile_anim_step" },
+                "tile_anim_step_1EF422": { "start": 2028578, "end": 2028587, "type": "tile_anim_step" }
+            }
+        },
         "chunk_1E8000": {
             "parts": {
                 "binary_1EFFFC": { "start": 2031612, "end": 2031616, "type": "Binary" }
