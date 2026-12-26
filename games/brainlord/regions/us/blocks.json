@@ -1289,8 +1289,8 @@
                 "tile_steps_055831": { "start": 350257, "end": 350261, "type": "Word" },
                 "tile_steps_055835": { "start": 350261, "end": 350265, "type": "Word" },
                 "tile_words_055839": { "start": 350265, "end": 350281, "type": "Word" },
-                "event13_block_tiles": { "start": 350281, "end": 350297, "type": "Word" },
-                "event0d_block_tiles": { "start": 350297, "end": 350313, "type": "Word" },
+                "block_drop_tiles": { "start": 350281, "end": 350297, "type": "Word" },
+                "light_switch_block_tiles": { "start": 350297, "end": 350313, "type": "Word" },
                 "tile_words_055869": { "start": 350313, "end": 350329, "type": "Word" },
                 "tile_words_055879": { "start": 350329, "end": 350345, "type": "Word" },
                 "tile_steps_table_055889": { "start": 350345, "end": 350369, "type": "data_pointer" },
@@ -1305,12 +1305,12 @@
                 "words_0558EF": { "start": 350447, "end": 350449, "type": "Word" },
                 "tile_steps_0558F1": { "start": 350449, "end": 350457, "type": "Word" },
                 "tile_steps_0558F9": { "start": 350457, "end": 350465, "type": "Word" },
-                "event17_block_tiles": { "start": 350465, "end": 350467, "type": "Word" },
-                "event09_move_scripts": { "start": 350467, "end": 350515, "type": "@move_script" },
+                "random_block_fill_tiles": { "start": 350465, "end": 350467, "type": "Word" },
+                "path_platform_move_scripts": { "start": 350467, "end": 350515, "type": "@move_script" },
                 "move_script_055933": { "start": 350515, "end": 350859, "type": "move_script" },
                 "patrol_bumper_move_scripts": { "start": 350859, "end": 350907, "type": "@move_script" },
                 "move_script_055ABB": { "start": 350907, "end": 351151, "type": "move_script" },
-                "event20_move_scripts": { "start": 351151, "end": 351199, "type": "@move_script" },
+                "ridden_path_platform_move_scripts": { "start": 351151, "end": 351199, "type": "@move_script" },
                 "move_script_055BDF": { "start": 351199, "end": 351433, "type": "move_script" },
                 "cell_collapse_tiles": { "start": 351433, "end": 351485, "type": "Word" },
                 "bytes_055CFD": { "start": 351485, "end": 351506, "type": "Byte" },
@@ -1326,7 +1326,7 @@
                 "words_055D59": { "start": 351577, "end": 351601, "type": "Word" },
                 "random_cell_pairs": { "start": 351601, "end": 351609, "type": "Word" },
                 "words_055D79": { "start": 351609, "end": 351617, "type": "Word" },
-                "event2a_block_sequence": { "start": 351617, "end": 351655, "type": "Word" },
+                "block_cell_burst_sequence": { "start": 351617, "end": 351655, "type": "Word" },
                 "tile_blocks_055DA7": { "start": 351655, "end": 351675, "type": "tile_block" },
                 "door_drop_ids": { "start": 351675, "end": 351739, "type": "Word" },
                 "tile_swap_spawn_words": { "start": 351739, "end": 351751, "type": "Word" },
@@ -2004,8 +2004,8 @@
             "parts": {
                 "BreakableIceBlock": { "start": 1331864, "end": 1332899, "type": "Code" },
                 "words_1456A3": { "start": 1332899, "end": 1332907, "type": "Word" },
-                "event15_block_slide_speeds": { "start": 1332907, "end": 1332923, "type": "Word" },
-                "event15_block_cell_offsets": { "start": 1332923, "end": 1332939, "type": "Word" },
+                "breakable_ice_block_slide_speeds": { "start": 1332907, "end": 1332923, "type": "Word" },
+                "breakable_ice_block_cell_offsets": { "start": 1332923, "end": 1332939, "type": "Word" },
                 "frame_def_1456CB": { "start": 1332939, "end": 1332981, "type": "frame_def" },
                 "ice_block_anim": { "start": 1332981, "end": 1332986, "type": "anim_def" },
                 "breakable_ice_block_hit_anim": { "start": 1332986, "end": 1332995, "type": "anim_def" }
@@ -2017,9 +2017,9 @@
             "index": 3840,
             "parts": {
                 "WanderingIceBlock": { "start": 1332995, "end": 1333588, "type": "Code" },
-                "event12_block_speeds": { "start": 1333588, "end": 1333604, "type": "vector" },
-                "event12_block_probe_offsets": { "start": 1333604, "end": 1333620, "type": "vector" },
-                "event12_direction_bits": { "start": 1333620, "end": 1333624, "type": "Byte" }
+                "wandering_ice_block_speeds": { "start": 1333588, "end": 1333604, "type": "vector" },
+                "wandering_ice_block_probe_offsets": { "start": 1333604, "end": 1333620, "type": "vector" },
+                "wandering_ice_block_direction_bits": { "start": 1333620, "end": 1333624, "type": "Byte" }
             }
         },
         "patrol_bumpers": {
@@ -2113,7 +2113,7 @@
             "index": 3840,
             "parts": {
                 "BlockCellBurst": { "start": 168546, "end": 168885, "type": "Code" },
-                "event2a_cell_offsets": { "start": 168885, "end": 168953, "type": "Word" }
+                "block_cell_burst_cell_offsets": { "start": 168885, "end": 168953, "type": "Word" }
             }
         },
         "stone_head": {
@@ -2153,13 +2153,13 @@
             "index": 3840,
             "parts": {
                 "frame_def_145B2B": { "start": 1334059, "end": 1334065, "type": "frame_def" },
-                "event27_debris_anim": { "start": 1334065, "end": 1334070, "type": "anim_def" },
+                "cell_burst_debris_anim": { "start": 1334065, "end": 1334070, "type": "anim_def" },
                 "CellBurst": { "start": 1334070, "end": 1334392, "type": "Code" },
                 "frame_def_145C78": { "start": 1334392, "end": 1334461, "type": "frame_def" },
                 "anim_def_145CBD": { "start": 1334461, "end": 1334478, "type": "anim_def" },
                 "CellBurstGfxShare": { "start": 1334478, "end": 1334789, "type": "Code" },
-                "event27_debris_box": { "start": 1334789, "end": 1334797, "type": "box" },
-                "event27_cell_offsets": { "start": 1334797, "end": 1334833, "type": "Word" }
+                "cell_burst_debris_box": { "start": 1334789, "end": 1334797, "type": "box" },
+                "cell_burst_cell_offsets": { "start": 1334797, "end": 1334833, "type": "Word" }
             }
         },
         "dragon": {
@@ -2548,7 +2548,7 @@
                 "RandomBlockFill": { "start": 1336346, "end": 1336432, "type": "Code" },
                 "box_146470": { "start": 1336432, "end": 1336440, "type": "box" },
                 "RandomBlockFillGfxShare": { "start": 1336440, "end": 1336856, "type": "Code" },
-                "event17_block_offsets": { "start": 1336856, "end": 1336898, "type": "Byte" },
+                "random_block_fill_offsets": { "start": 1336856, "end": 1336898, "type": "Byte" },
                 "ArenaFighterSpawn": { "start": 1336898, "end": 1337034, "type": "Code" },
                 "arena_fighter_down_anims": { "start": 1337034, "end": 1337082, "type": "@anim_def" }
             }
