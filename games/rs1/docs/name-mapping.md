@@ -1164,10 +1164,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8984 | `Bank02_DisplayObject_PopByte` | `DisplayObjectOp_PopByte` | `PopByte` | kept |
 | $89A5 | `Bank02_DisplayObject_PushWord` | `DisplayObjectOp_PushWord` | `PushWord` | kept |
 | $89CC | `Bank02_DisplayObject_PopWord` | `DisplayObjectOp_PopWord` | `PopWord` | kept |
-| $89F6 | `Bank02_DisplayObject_SetNodeXYFromAux` | `DisplayObjectOp_SetNodeXYFromAux` | `SetNodeXYFromAux` | kept |
-| $8A22 | `Bank02_DisplayObject_CopyNodeXYFromDescriptor` | `DisplayObjectOp_CopyNodeXYFromDescriptor` | `CopyNodeXYFromDescriptor` | kept |
+| $89F6 | `Bank02_DisplayObject_SetNodeXYFromAux` | `DisplayRecordCenterOnLinked` | `SetNodeXYFromAux` | kept |
+| $8A22 | `Bank02_DisplayObject_CopyNodeXYFromDescriptor` | `DisplayRecordPosFromObject` | `CopyNodeXYFromDescriptor` | kept |
 | $8A3E | `Bank02_DisplayObject_SetAuxXYFromNode` | `DisplayObjectOp_SetAuxXYFromNode` | `SetAuxXYFromNode` | kept |
-| $8A71 | `Bank02_DisplayObject_StoreNodeXYToDescriptor` | `DisplayObjectOp_StoreNodeXYToDescriptor` | `StoreNodeXYToDescriptor` | kept |
+| $8A71 | `Bank02_DisplayObject_StoreNodeXYToDescriptor` | `DisplayRecordPosToObject` | `StoreNodeXYToDescriptor` | kept |
 | $8A8D | `Bank02_DisplayObject_PushCallFrameAndSwitch` | `DisplayObjectOp_PushCallFrameAndSwitch` | `PushCallFrameAndSwitch` | kept |
 | $8ACC | `Bank02_DisplayObject_PopCallFrameAndReturn` | `DisplayObjectOp_PopCallFrameAndReturn` | `PopCallFrameAndReturn` | kept |
 | $8B09 | `Bank02_DisplayObject_ReadNodeStackByte` | `DisplayObjectOp_ReadNodeStackByte` | `ReadNodeStackByte` | kept |
@@ -1290,7 +1290,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_BackdropPaletteLoad` | `DisplayObjectOp_BackdropPaletteLoad` | probable |
 | $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_PaletteLoadPreset` | `DisplayObjectOp_PaletteLoadPreset` | kept |
 | $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_SpriteFree` | `DisplayObjectOp_SpriteFree` | kept |
-| $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | kept |
+| $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_CenterOnLinked` | `DisplayObjectOp_CenterOnLinked` | kept |
 | $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_SheetAddB` | `DisplayObjectOp_SheetAddB` | probable |
 | $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_SheetAdd` | `DisplayObjectOp_SheetAdd` | probable |
 | $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_SheetsResetAdd` | `DisplayObjectOp_SheetsResetAdd` | kept |

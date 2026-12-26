@@ -616,7 +616,7 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayObjectOp_PushByte": { "start": 67932, "end": 68209, "type": "Code" },
-                "DisplayObjectOp_StoreNodeXYToDescriptor": { "start": 68209, "end": 68615, "type": "Code" }
+                "DisplayRecordPosToObject": { "start": 68209, "end": 68615, "type": "Code" }
             }
         },
         "display_object_flow": {

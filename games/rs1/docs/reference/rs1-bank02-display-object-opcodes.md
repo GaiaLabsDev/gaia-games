@@ -185,7 +185,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A589-$02:A5A4` | 28 | Opcode | Bank-9 wrapper CAF4 | $DC |
 | `$02:A5A5-$02:A5C8` | 36 | Opcode | VRAM tilemap upload | $1F |
 | `$02:A5C9-$02:A5E8` | 32 | Opcode | Descriptor hide | $1C |
-| `$02:A5E9-$02:A61B` | 51 | Opcode | Descriptor release | $1D |
+| `$02:A5E9-$02:A61B` | 51 | Opcode | Centre on linked record | $1D |
 | `$02:A61C-$02:A641` | 38 | Opcode | Sheet add B | $12 |
 | `$02:A642-$02:A667` | 38 | Opcode | Sheet add | $11 |
 | `$02:A668-$02:A690` | 41 | Opcode | Sheets reset and add | $10 |
@@ -252,7 +252,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$1A` | `$02:A8C2` | 5 | Blit A mirrored | Subtracts the centered coordinate and negates it, then `$F53F`; advances 5. |
 | `$1B` | `$02:A914` | 5 | Blit B mirrored | Same mirroring, then `$F60E`; advances 5. |
 | `$1C` | `$02:A5C9` | 1 | Descriptor hide | `$F48A` on `aux+$12`; advances 1. |
-| `$1D` | `$02:A5E9` | 1 | Descriptor release | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
+| `$1D` | `$02:A5E9` | 1 | Centre on linked record (DisplayRecordCenterOnLinked, DisplayRecordPosToObject, ObjectSpriteRefresh) | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
 | `$1E` | `$02:A6BB` | 2 | Descriptor refresh | `$C41B` with arg, then `$F4AF`; advances 2. |
 | `$1F` | `$02:A5A5` | 3 | VRAM tilemap upload | `$F24B` with word at data+1; advances 3. |
 | `$20` | `$02:9E0F` | 2 | Actor palette A | Aux class 4: `$E5DB` with arg; `$E271` with A=`$10` and X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 2. |
