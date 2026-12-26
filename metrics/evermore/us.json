@@ -3,7 +3,7 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-26",
-  "folder": "bdf365bec966ccee00c1510d78ba32cba5bf1c26",
+  "folder": "cb35f1bb60d0cd5b47b7e8d72d7e3ad1e97d37e9",
   "core": {"version":"1.0.20","build":"d566d791"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
@@ -11,13 +11,13 @@
   "mapped": {"bytes":1966362,"of":3145728,"binary":1179366},
   "verified": {"bytes":163272,"byTrace":0,"byReference":163192,"byCheck":80,"byReview":0,"disputed":13},
   "documented": {
-    "named": {"labels":279,"of":40361},
-    "described": {"blocks":0,"ofBlocks":96,"routines":76,"ofRoutines":1541},
+    "named": {"labels":281,"of":40361},
+    "described": {"blocks":0,"ofBlocks":96,"routines":78,"ofRoutines":1541},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":1966282,"verified":163192,"named":279,"of":40361,"noted":76,"routines":1541,"reviewed":0,"parts":13805,"unnamedRefs":43674}
+    "system": {"bytes":3145648,"mapped":1966282,"verified":163192,"named":281,"of":40361,"noted":78,"routines":1541,"reviewed":0,"parts":13805,"unnamedRefs":43665}
   },
   "lists": {
     "disputed": [

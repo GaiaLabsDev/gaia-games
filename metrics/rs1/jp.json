@@ -3,7 +3,7 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-26",
-  "folder": "7a53bfd228e2df7bd24635525b5606501eae5cf1",
+  "folder": "89877e27439696c140702461f14b7d6269bd07e9",
   "core": {"version":"1.0.20","build":"d566d791"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
@@ -12,7 +12,7 @@
   "verified": {"bytes":750174,"byTrace":0,"byReference":749946,"byCheck":228,"byReview":0,"disputed":0},
   "documented": {
     "named": {"labels":4713,"of":6051},
-    "described": {"blocks":376,"ofBlocks":376,"routines":898,"ofRoutines":1941},
+    "described": {"blocks":376,"ofBlocks":376,"routines":1205,"ofRoutines":1941},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
@@ -72,7 +72,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":837,"named":20,"of":20,"noted":0,"routines":0,"reviewed":0,"parts":26,"unnamedRefs":0},
     "south_cave": {"bytes":409,"mapped":409,"verified":160,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":1656,"named":21,"of":21,"noted":0,"routines":0,"reviewed":0,"parts":27,"unnamedRefs":0},
-    "system": {"bytes":925903,"mapped":925351,"verified":659379,"named":3416,"of":4754,"noted":888,"routines":1927,"reviewed":0,"parts":1265,"unnamedRefs":3284},
+    "system": {"bytes":925903,"mapped":925351,"verified":659379,"named":3416,"of":4754,"noted":1195,"routines":1927,"reviewed":0,"parts":1265,"unnamedRefs":3284},
     "taralian_village": {"bytes":634,"mapped":634,"verified":483,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":672,"named":10,"of":10,"noted":0,"routines":0,"reviewed":0,"parts":12,"unnamedRefs":0},
     "theodore": {"bytes":2180,"mapped":2180,"verified":1475,"named":26,"of":26,"noted":0,"routines":0,"reviewed":0,"parts":36,"unnamedRefs":0},
