@@ -3962,5 +3962,13 @@
             "Word",
             "Word"
         ]
+    },
+    "StatusEffect": {
+        "types": [
+            "&Code$D1",
+            "&Code$D1",
+            "Word",
+            "Word"
+        ]
     }
 }
