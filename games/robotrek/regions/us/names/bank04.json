@@ -24,6 +24,9 @@
     "299891": "PrintDictionaryWord",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
+    "309723": "ApplyColorMath",
+    "309766": "ColorMathHideBg2",
+    "309787": "color_math_04BA1B",
     "314875": "code_04CDFB",
     "314935": "ShowNextCredit"
 }

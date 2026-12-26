@@ -661,5 +661,43 @@
             "Byte",
             "@actor"
         ]
+    },
+    "menu-cursor-row": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Offset",
+            "Offset"
+        ]
+    },
+    "window-insets": {
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "spritemap-ptr": {
+        "types": [
+            "@Binary",
+            "Byte"
+        ]
+    },
+    "item-range": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "color-math": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }
