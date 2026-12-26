@@ -163,7 +163,7 @@ scene_script.ConvertTilesToMode7Pixels! {
     LDX #$A000
     STX $A1T0L
     LDA #$7E
-    STA $A1B0
+    STA $A1B0_
     LDX #$4000
     STX $DAS0L
     LDA #$01
