@@ -31,10 +31,10 @@ Engine: boot, scenes, object lists, palettes, video, sound, text
 | `$C0:C110` | 1875 | `object_lists` | yes |  | ObjectSpawn, ObjectDelete, the find routines |
 | `$C0:F700` | 2224 | `interrupts_and_main_loop` |  |  | COP/BRK stub, IRQ, NMI, reset, main loop |
 | `$C1:A000` | 2500 | `title_screen` | yes |  | title screen frames and code, shared with events 3C and 3D |
-| `$C1:A9C4` | 551 | `event_3d` | yes | start | load event 3D |
-| `$C1:ABEB` | 1526 | `event_3c` | yes | restaurant | load event 3C |
-| `$C1:B1E1` | 849 | `event_3a` | yes | cutscene_house | load event 3A, with the staff roll |
-| `$C1:B9E5` | 1201 | `event_3a_objects` | yes | cutscene_house | objects of load event 3A |
+| `$C1:A9C4` | 551 | `delayed_show_objects` | yes | start | load event 3D |
+| `$C1:ABEB` | 1526 | `upload_list_scene` | yes | restaurant | load event 3C |
+| `$C1:B1E1` | 849 | `staff_roll` | yes | cutscene_house | load event 3A, with the staff roll |
+| `$C1:B9E5` | 1201 | `staff_roll_objects` | yes | cutscene_house | objects of load event 3A |
 | `$C1:BE96` | 1469 | `palettes` | yes |  | palette queue and palette fades |
 | `$C1:C453` | 4854 | `sprite_animation` |  |  | animation steps, sprite graphics, OAM |
 | `$C1:D749` | 1271 | `vram_dma` | yes |  | VRAM upload queue, animated tiles |
@@ -154,7 +154,7 @@ Used only in this area
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
 | `$C1:B532` | 1203 | `falling_objects` | yes | platinum_4 | object types 5A to 5D |
-| `$C2:8458` | 56 | `event_3b` | yes | platinum_4 | load event 3B |
+| `$C2:8458` | 56 | `room_shake` | yes | platinum_4 | load event 3B |
 | `$D4:7CB7` | 568 | `magnet_sphere` | yes |  | type 09 |
 | `$D4:A832` | 9745 | `boss_platinum_shrine` | yes | platinum_boss | type 37 |
 
@@ -263,7 +263,7 @@ Used only in this area
 | `$C3:3F58` | 1427 | `eye` | yes | tower_2 | type 03 |
 | `$C3:44EB` | 551 | `skull` | yes | tower_1 | type 05 |
 | `$C3:C146` | 1803 | `boss_tower_of_light` | yes | tower_boss | type 33 |
-| `$D4:641A` | 736 | `event_17` | yes | tower_3 | load event 17 |
+| `$D4:641A` | 736 | `random_block_fill` | yes | tower_3 | load event 17 |
 
 ## worm
 

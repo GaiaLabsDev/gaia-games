@@ -67,7 +67,7 @@
                 "TitleSeqStartObject": { "start": 108282, "end": 108996, "type": "Code" }
             }
         },
-        "event_3d": {
+        "delayed_show_objects": {
             "scene": "start",
             "movable": true,
             "index": 3840,
@@ -75,28 +75,28 @@
                 "frame_def_01A9C4": { "start": 108996, "end": 109153, "type": "frame_def" },
                 "anim_def_01AA61": { "start": 109153, "end": 109158, "type": "anim_def" },
                 "anim_def_01AA66": { "start": 109158, "end": 109163, "type": "anim_def" },
-                "Event3D": { "start": 109163, "end": 109547, "type": "Code" }
+                "DelayedShowObjects": { "start": 109163, "end": 109547, "type": "Code" }
             }
         },
-        "event_3c": {
+        "upload_list_scene": {
             "scene": "restaurant",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event3C": { "start": 109547, "end": 109723, "type": "Code" },
+                "UploadListScene": { "start": 109547, "end": 109723, "type": "Code" },
                 "upload_steps_01AC9B": { "start": 109723, "end": 109993, "type": "upload_step" },
                 "binary_01ADA9": { "start": 109993, "end": 109996, "type": "Binary" },
-                "Event3CUploadSteps": { "start": 109996, "end": 111073, "type": "Code" }
+                "UploadListSceneUploadSteps": { "start": 109996, "end": 111073, "type": "Code" }
             }
         },
-        "event_3a": {
+        "staff_roll": {
             "scene": "cutscene_house",
             "movable": true,
             "parts": {
-                "Event3AStaffRoll": { "start": 111073, "end": 111922, "type": "Code" }
+                "StaffRoll": { "start": 111073, "end": 111922, "type": "Code" }
             }
         },
-        "event_3a_objects": {
+        "staff_roll_objects": {
             "scene": "cutscene_house",
             "movable": true,
             "index": 3840,
@@ -104,10 +104,10 @@
                 "frame_def_01B9E5": { "start": 113125, "end": 113567, "type": "frame_def" },
                 "anim_def_01BB9F": { "start": 113567, "end": 113572, "type": "anim_def" },
                 "anim_def_01BBA4": { "start": 113572, "end": 113577, "type": "anim_def" },
-                "Event3AStaffRollObject4": { "start": 113577, "end": 114132, "type": "Code" },
+                "StaffRollObject4": { "start": 113577, "end": 114132, "type": "Code" },
                 "frame_def_01BDD4": { "start": 114132, "end": 114213, "type": "frame_def" },
                 "anim_def_01BE25": { "start": 114213, "end": 114218, "type": "anim_def" },
-                "Event3AObjectsGfxShare": { "start": 114218, "end": 114326, "type": "Code" }
+                "StaffRollObjectsGfxShare": { "start": 114218, "end": 114326, "type": "Code" }
             }
         },
         "palettes": {
@@ -1533,12 +1533,12 @@
                 "SpawnType5BFallingObject": { "start": 112329, "end": 113125, "type": "Code" }
             }
         },
-        "event_3b": {
+        "room_shake": {
             "scene": "platinum_4",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event3B": { "start": 164952, "end": 165008, "type": "Code" }
+                "RoomShake": { "start": 164952, "end": 165008, "type": "Code" }
             }
         },
         "magnet_sphere": {
@@ -2540,14 +2540,14 @@
                 "BossTilesAnimate": { "start": 247823, "end": 247889, "type": "Code" }
             }
         },
-        "event_17": {
+        "random_block_fill": {
             "scene": "tower_3",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event17": { "start": 1336346, "end": 1336432, "type": "Code" },
+                "RandomBlockFill": { "start": 1336346, "end": 1336432, "type": "Code" },
                 "box_146470": { "start": 1336432, "end": 1336440, "type": "box" },
-                "Event17GfxShare": { "start": 1336440, "end": 1336856, "type": "Code" },
+                "RandomBlockFillGfxShare": { "start": 1336440, "end": 1336856, "type": "Code" },
                 "event17_block_offsets": { "start": 1336856, "end": 1336898, "type": "Byte" },
                 "ArenaFighterSpawn": { "start": 1336898, "end": 1337034, "type": "Code" },
                 "arena_fighter_down_anims": { "start": 1337034, "end": 1337082, "type": "@anim_def" }
