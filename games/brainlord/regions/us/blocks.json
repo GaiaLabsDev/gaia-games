@@ -2438,14 +2438,14 @@
             "parts": {
                 "frame_def_03B404": { "start": 242692, "end": 242736, "type": "frame_def" },
                 "stone_statue_anim": { "start": 242736, "end": 242741, "type": "anim_def" },
-                "stone_statue_part_anim": { "start": 242741, "end": 242756, "type": "anim_def" },
+                "stone_statue_shadow_anim": { "start": 242741, "end": 242756, "type": "anim_def" },
                 "SpawnStoneStatue": { "start": 242756, "end": 243692, "type": "Code" },
                 "stone_statue_tile_box": { "start": 243692, "end": 243708, "type": "tile_box" },
                 "stone_statue_body_box": { "start": 243708, "end": 243716, "type": "box" },
                 "box_03B804": { "start": 243716, "end": 243724, "type": "box" },
                 "words_03B80C": { "start": 243724, "end": 243740, "type": "Word" },
                 "words_03B81C": { "start": 243740, "end": 243746, "type": "Word" },
-                "stone_statue_part_anims": { "start": 243746, "end": 243752, "type": "&anim_def$C3" }
+                "stone_statue_shadow_anims": { "start": 243746, "end": 243752, "type": "&anim_def$C3" }
             }
         },
         "persons": {
