@@ -1,0 +1,4 @@
+{
+    "raw_012000": "Raw bytes, no reader known (same bytes and place as in US; see unknown-data.md).\n$C1:2000-$C1:23FF: 1 data part.",
+    "raw_014400": "Raw bytes, no reader known (same bytes and place as in US; see unknown-data.md).\n$C1:4400-$C1:4FFF: 1 data part."
+}
