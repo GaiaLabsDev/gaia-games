@@ -150,8 +150,8 @@
                 "we_fx_ending_tm_curtain_0055C6": { "start": 21713, "end": 21760, "type": "Code" },
                 "binary_005500": { "start": 21760, "end": 21767, "type": "Binary" },
                 "native_mode_cop_005529": { "start": 21801, "end": 21949, "type": "Code" },
-                "cop_junk": { "start": 21949, "end": 22083, "type": "Word" },
-                "cop_tail_80": { "start": 22083, "end": 22185, "type": "&Code" },
+                "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
+                "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" },
                 "chunk_0056A9": { "start": 22185, "end": 22189, "type": "Binary" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
                 "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
@@ -764,7 +764,8 @@
                 "code_026EB9": { "start": 159417, "end": 159582, "type": "Code" },
                 "code_026F5E": { "start": 159582, "end": 159589, "type": "Code" },
                 "code_026F65": { "start": 159589, "end": 159609, "type": "Code" },
-                "asciistring_026F79": { "start": 159609, "end": 163840, "type": "ASCIIString" }
+                "asciistring_026F79": { "start": 159609, "end": 159718, "type": "ASCIIString" },
+                "code_026FE6": { "start": 159718, "end": 163840, "type": "Code" }
             }
         },
         "asset_list_028000": {
