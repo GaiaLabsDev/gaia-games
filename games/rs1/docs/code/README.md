@@ -39,4 +39,5 @@ The title starts the game through a system text stream (GameStartContinue: strea
 
 - [blocks.md](blocks.md): every block by scene, with range and note.
 - [unknown-data.md](unknown-data.md): data with no reader found yet.
+- [unreached.md](unreached.md): routines and scripts that nothing in the ROM reaches.
 - [file-notes.md](file-notes.md): notes on the asset files.
