@@ -16,5 +16,7 @@
     "weapon_flag_addresses": "Per weapon number × 2 (as weapon_table): the RAM byte that holds the weapon's owned flag, $22DA for weapons 1-7, $22DB for 8-13; entry 14 is 0 and is also entry 0 of weapon_flag_masks.",
     "weapon_flag_masks": "Per weapon number × 2: the bit of the owned flag at weapon_flag_addresses; $02-$80 for weapons 1-7, $01-$20 for 8-13.",
     "weapon_groups": "Per weapon number × 2: 0 for weapons 1-4, 2 for 5-8, 4 for 9-12, 6 for 13 (the same group for four weapons each; the bazooka of the Casual Run notes is 13). The equipment bonus code compares it with 0. Entry 14 is entry 0 of the descriptions (read from $C4:59F8).",
-    "weapon_table": "Pointers to weapon_data by weapon number × 2; entry 0 (no weapon) is 0."
+    "weapon_table": "Pointers to weapon_data by weapon number × 2; entry 0 (no weapon) is 0.",
+    "word_045AAE": "49 words, one per inventory index (counts at $7E2315); code_0E9B92 copies the word of each index with a non-zero count into the list at $07C8. Values $8E-$EE by twos, index 8 is 0.",
+    "word_045B10": "23 words read by code_0E9C28 for each entry of the byte list at $0B95 (up to the first byte with bit 7 set), into $0BA5."
 }
