@@ -91,7 +91,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `metrics`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
 | `npm run metrics terranigma eu` | How much is mapped, supported and named, and the places to work on. `-- --write` also writes the reports |
 | `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
-| `npm run snapshot` | Measure the newest commit of `dev` while others work, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
+| `npm run snapshot` | Measure the newest commit of `dev` while others work, bring the reports into `dev`, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
 | `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
@@ -125,9 +125,9 @@ A report belongs to one state of its game folder, so a merge, or a commit made w
 
 ### Send dev to main while agents work
 
-`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count, and nothing in this folder changes, so nobody has to stop.
+`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count and stay as they are, so nobody has to stop.
 
-It ends with a branch `snapshot/<date>-<commit>`: push it and open a pull request from it to `main`. When something fails, no branch stays: repair it on `dev` and run it again. `dev` does not need the branch back.
+It ends with a branch `snapshot/<date>-<commit>` and merges it into the local `dev`, so that `dev` and `main` have the same numbers. A report that somebody committed meanwhile is newer and stays. Then push both, and open a pull request from the snapshot branch to `main`, because `dev` may have moved on. Merge it with a merge commit, not a squash. When something fails, no branch stays: repair it on `dev` and run it again. If somebody is writing one of the reports, `dev` stays as it was, and the next snapshot brings it the numbers. `-- --no-merge` leaves `dev` alone.
 
 ### See what a change does to the asm
 
