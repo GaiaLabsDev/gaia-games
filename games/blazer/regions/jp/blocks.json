@@ -3,15 +3,9 @@
         "chunk_000000": {
             "parts": {
                 "emulation_mode_reset_000000": { "start": 0, "end": 517, "type": "Code" },
-                "code_000205": { "start": 517, "end": 716, "type": "Code" },
-                "DebugApplyItem": { "start": 716, "end": 753, "type": "Code" },
-                "native_mode_nmi_0002F1": { "start": 753, "end": 1364, "type": "Code" },
                 "native_mode_irq_000554": { "start": 1364, "end": 5431, "type": "Code" },
-                "code_001537": { "start": 5431, "end": 5519, "type": "Word" },
-                "FinishPlayerMove": { "start": 5519, "end": 6615, "type": "Code" },
                 "InitPlayerActor": { "start": 6615, "end": 6874, "type": "Code" },
                 "code_list_001ADA": { "start": 6874, "end": 7402, "type": "&Code" },
-                "StartIdleUp": { "start": 7402, "end": 7462, "type": "Code" },
                 "code_001D26": { "start": 7462, "end": 7478, "type": "Code" },
                 "binary_001D36": { "start": 7478, "end": 7492, "type": "Code" },
                 "code_001D44": { "start": 7492, "end": 7508, "type": "Code" },
@@ -35,11 +29,9 @@
                 "SwingLeft": { "start": 7914, "end": 7946, "type": "Code" },
                 "SwingRight": { "start": 7946, "end": 7978, "type": "Code" },
                 "PayPhoenixCost": { "start": 7978, "end": 8012, "type": "Code" },
-                "PublishPlayerAnim": { "start": 8012, "end": 8149, "type": "Code" },
                 "RunSoulOrbController": { "start": 8149, "end": 9737, "type": "Code" },
                 "EndSpellActor": { "start": 9737, "end": 9749, "type": "Code" },
                 "RunTornadoBody": { "start": 9749, "end": 9767, "type": "Code" },
-                "PhoenixProjectileUp": { "start": 9767, "end": 9878, "type": "Code" },
                 "binary_002696": { "start": 9878, "end": 9890, "type": "Binary" },
                 "code_0026A2": { "start": 9890, "end": 10057, "type": "Code" },
                 "binary_002749": { "start": 10057, "end": 10066, "type": "Code" },
@@ -56,7 +48,6 @@
                 "chunk_002B2D": { "start": 11053, "end": 11308, "type": "Code" },
                 "KillAllProjectiles": { "start": 11308, "end": 11503, "type": "Code" },
                 "loc_002CEF": { "start": 11503, "end": 11542, "type": "Code" },
-                "code_002D16": { "start": 11542, "end": 11887, "type": "Code" },
                 "RunFixedGemPickup": { "start": 11887, "end": 11961, "type": "Code" },
                 "ApplyGemPickup": { "start": 11961, "end": 12239, "type": "Code" },
                 "binary_002FCF": { "start": 12239, "end": 12250, "type": "Code" },
@@ -65,14 +56,11 @@
                 "code_002FE4": { "start": 12260, "end": 12265, "type": "Code" },
                 "binary_002FE9": { "start": 12265, "end": 12267, "type": "Code" },
                 "ZeroGemsAndDie": { "start": 12267, "end": 12302, "type": "Code" },
-                "HoldActorUntilReleased": { "start": 12302, "end": 12599, "type": "Code" },
-                "RunBossMapPatch": { "start": 12599, "end": 12735, "type": "Code" },
                 "code_0031BF": { "start": 12735, "end": 12897, "type": "Code" },
                 "loc_003261": { "start": 12897, "end": 13023, "type": "Code" },
                 "code_0032DF": { "start": 13023, "end": 13047, "type": "Code" },
                 "gv_boss_mantis_fireball_0032F7": { "start": 13047, "end": 13102, "type": "Code" },
                 "gv_boss_mantis_shot_00332E": { "start": 13102, "end": 13144, "type": "Code" },
-                "gv_boss_mantis_arm_003358": { "start": 13144, "end": 13259, "type": "Code" },
                 "code_0033CB": { "start": 13259, "end": 14049, "type": "Code" },
                 "code_0036E1": { "start": 14049, "end": 14065, "type": "Code" },
                 "binary_0036F1": { "start": 14065, "end": 14066, "type": "Code" },
@@ -90,7 +78,6 @@
                 "code_003DE5": { "start": 15845, "end": 15858, "type": "Code" },
                 "se_boss_floating_skull_003E43": { "start": 15858, "end": 15881, "type": "Code" },
                 "code_003E09": { "start": 15881, "end": 16554, "type": "Code" },
-                "se_boss_skull_halt_0040FB": { "start": 16554, "end": 16561, "type": "Code" },
                 "code_0040B1": { "start": 16561, "end": 16570, "type": "Code" },
                 "binary_0040BA": { "start": 16570, "end": 16719, "type": "Code" },
                 "code_00414F": { "start": 16719, "end": 16741, "type": "Code" },
@@ -167,7 +154,6 @@
                 "cop_tail_80": { "start": 22083, "end": 22185, "type": "&Code" },
                 "chunk_0056A9": { "start": 22185, "end": 22189, "type": "Binary" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
-                "code_0056C8": { "start": 22216, "end": 22272, "type": "Code" },
                 "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
                 "code_00577F": { "start": 22399, "end": 22419, "type": "Code" },
                 "code_005793": { "start": 22419, "end": 22720, "type": "Code" },
@@ -180,7 +166,6 @@
                 "Cop20_JumpIfPlayerOffGrid": { "start": 23048, "end": 23072, "type": "Code" },
                 "Cop21_JumpIfTileAbove": { "start": 23072, "end": 23152, "type": "Code" },
                 "code_005A70": { "start": 23152, "end": 23172, "type": "Code" },
-                "Cop26_PayGemsOrJump": { "start": 23172, "end": 23228, "type": "Code" },
                 "code_005ABC": { "start": 23228, "end": 23286, "type": "Code" },
                 "code_005AF6": { "start": 23286, "end": 23338, "type": "Code" },
                 "code_005B2A": { "start": 23338, "end": 23458, "type": "Code" },
@@ -188,8 +173,6 @@
                 "Cop31_FadeAndLoadMusic": { "start": 23547, "end": 23611, "type": "Code" },
                 "code_005C3B": { "start": 23611, "end": 23646, "type": "Code" },
                 "code_005C5E": { "start": 23646, "end": 23711, "type": "Code" },
-                "Cop36_AddExp": { "start": 23711, "end": 23739, "type": "Code" },
-                "Cop37_HealPlayerToFull": { "start": 23739, "end": 23753, "type": "Code" },
                 "code_005CC9": { "start": 23753, "end": 23766, "type": "Code" },
                 "Cop39_DamagePlayer": { "start": 23766, "end": 24170, "type": "Code" },
                 "code_005E6A": { "start": 24170, "end": 24199, "type": "Code" },
@@ -225,30 +208,14 @@
                 "code_0067C7": { "start": 26567, "end": 26637, "type": "Code" },
                 "binary_00680D": { "start": 26637, "end": 26642, "type": "Binary" },
                 "binary_006812": { "start": 26642, "end": 26647, "type": "Binary" },
-                "gv_obj_title_sprite_motion_006A90": { "start": 26647, "end": 26856, "type": "Code" },
                 "code_0068E8": { "start": 26856, "end": 27101, "type": "Code" },
                 "code_0069DD": { "start": 27101, "end": 27181, "type": "Code" },
                 "code_006A2D": { "start": 27181, "end": 27559, "type": "Code" },
-                "gv_obj_up_above_map_walker_006E28": { "start": 27559, "end": 28210, "type": "Code" },
-                "gv_obj_up_above_scenery_gated_0070B3": { "start": 28210, "end": 28244, "type": "Code" },
-                "code_0070D5": { "start": 28244, "end": 28250, "type": "Code" },
-                "code_0070DB": { "start": 28250, "end": 28256, "type": "Code" },
                 "binary_006E60": { "start": 28256, "end": 28258, "type": "Binary" },
-                "gv_obj_up_above_boss_marker_0070E3": { "start": 28258, "end": 28275, "type": "Code" },
-                "gv_obj_up_above_boss_marker_0070F4": { "start": 28275, "end": 28290, "type": "Code" },
                 "binary_006E82": { "start": 28290, "end": 28291, "type": "Binary" },
-                "gv_obj_up_above_boss_marker_007104": { "start": 28291, "end": 28308, "type": "Code" },
-                "code_007115": { "start": 28308, "end": 28314, "type": "Code" },
-                "code_00711B": { "start": 28314, "end": 28320, "type": "Code" },
-                "code_007121": { "start": 28320, "end": 28326, "type": "Code" },
-                "gv_obj_up_above_backdrop_007127": { "start": 28326, "end": 28352, "type": "Code" },
-                "gv_obj_up_above_path_markers_007141": { "start": 28352, "end": 28700, "type": "Code" },
                 "binary_00701C": { "start": 28700, "end": 29150, "type": "Binary" },
-                "UnusedAnimWaitStep4": { "start": 29150, "end": 29184, "type": "Code" },
-                "gv_obj_ending_scroll_0074D3": { "start": 29184, "end": 29593, "type": "Code" },
                 "code_007399": { "start": 29593, "end": 29641, "type": "Code" },
                 "code_0073C9": { "start": 29641, "end": 29696, "type": "Code" },
-                "data_007400": { "start": 29696, "end": 29724, "type": "unk4" },
                 "code_00741C": { "start": 29724, "end": 29882, "type": "Code" },
                 "binary_0074BA": { "start": 29882, "end": 29895, "type": "Binary" },
                 "code_0074C7": { "start": 29895, "end": 29899, "type": "Code" },
@@ -264,6 +231,36 @@
                 "asciistring_007E85": { "start": 32389, "end": 32669, "type": "ASCIIString" }
             }
         },
+        "engine_unreferenced_code": {
+            "parts": {
+                "code_000205": { "start": 517, "end": 716, "type": "Code" },
+                "DebugApplyItem": { "start": 716, "end": 753, "type": "Code" },
+                "UnusedAnimWaitStep4": { "start": 29150, "end": 29184, "type": "Code" }
+            }
+        },
+        "engine_vblank_nmi": {
+            "parts": {
+                "native_mode_nmi_0002F1": { "start": 753, "end": 1364, "type": "Code" }
+            }
+        },
+        "player_core": {
+            "parts": {
+                "code_001537": { "start": 5431, "end": 5519, "type": "Word" },
+                "FinishPlayerMove": { "start": 5519, "end": 6615, "type": "Code" },
+                "StartIdleUp": { "start": 7402, "end": 7462, "type": "Code" },
+                "PhoenixProjectileUp": { "start": 9767, "end": 9878, "type": "Code" }
+            }
+        },
+        "player_spells_level_up": {
+            "parts": {
+                "PublishPlayerAnim": { "start": 8012, "end": 8149, "type": "Code" }
+            }
+        },
+        "engine_player_death_and_actor_helpers": {
+            "parts": {
+                "HoldActorUntilReleased": { "start": 12302, "end": 12599, "type": "Code" }
+            }
+        },
         "native_mode_brk_005507": {
             "parts": {
                 "native_mode_brk_005507": { "start": 21767, "end": 21801, "type": "Code" }
@@ -274,37 +271,49 @@
                 "binary_007F9D": { "start": 32669, "end": 32704, "type": "Binary" }
             }
         },
-        "meta_tables_008000": {
+        "WorldMetaPointers": {
             "order": -1,
             "parts": {
                 "meta_tables_008000": { "start": 32768, "end": 39348, "type": "&meta_entry" }
             }
         },
-        "table_0099B4": {
+        "data_scene_placements": {
             "parts": {
                 "table_0099B4": { "start": 39348, "end": 43486, "type": "unk1" }
             }
         },
-        "table_00A9DE": {
+        "data_chest_lists": {
             "parts": {
                 "table_00A9DE": { "start": 43486, "end": 44182, "type": "&Binary" }
             }
         },
-        "table_00AC96": {
+        "data_exit_lists": {
             "parts": {
                 "table_00AC96": { "start": 44182, "end": 46746, "type": "&unk6" }
             }
         },
-        "table_00B69A": {
+        "data_plate_lists": {
             "parts": {
                 "table_00B69A": { "start": 46746, "end": 47629, "type": "&unk7" }
             }
         },
-        "unmapped_00BA0D": {
+        "data_lair_records": {
             "parts": {
-                "binary_00BA0D": { "start": 47629, "end": 61070, "type": "unk8" },
-                "table_00EE8E": { "start": 61070, "end": 63898, "type": "&unk9" },
-                "table_00F99A": { "start": 63898, "end": 63991, "type": "unk10" },
+                "binary_00BA0D": { "start": 47629, "end": 61070, "type": "unk8" }
+            }
+        },
+        "data_lair_formations": {
+            "parts": {
+                "table_00EE8E": { "start": 61070, "end": 63898, "type": "&unk9" }
+            }
+        },
+        "data_scene_variant_rules": {
+            "parts": {
+                "table_00F99A": { "start": 63898, "end": 63991, "type": "unk10" }
+            }
+        },
+        "data_engine_tables": {
+            "parts": {
                 "table_00F9F7": { "start": 63991, "end": 64007, "type": "Word" },
                 "table_00FA07": { "start": 64007, "end": 64023, "type": "Word" },
                 "table_00FA17": { "start": 64023, "end": 64039, "type": "Word" },
@@ -314,13 +323,17 @@
                 "table_00FAAB": { "start": 64171, "end": 64215, "type": "Binary" },
                 "table_00FAD7": { "start": 64215, "end": 64303, "type": "Word" },
                 "table_00FB2F": { "start": 64303, "end": 64329, "type": "Word" },
-                "table_00FB49": { "start": 64329, "end": 64392, "type": "Address" },
                 "table_00FB88": { "start": 64392, "end": 64416, "type": "Address" },
                 "table_00FBA0": { "start": 64416, "end": 64440, "type": "Address" },
                 "table_00FBB8": { "start": 64440, "end": 64644, "type": "Word" },
                 "table_00FC84": { "start": 64644, "end": 64708, "type": "Binary" },
                 "table_00FCC4": { "start": 64708, "end": 64964, "type": "Binary" },
-                "table_00FDC4": { "start": 64964, "end": 65092, "type": "Binary" },
+                "table_00FDC4": { "start": 64964, "end": 65092, "type": "Binary" }
+            }
+        },
+        "unmapped_00BA0D": {
+            "parts": {
+                "table_00FB49": { "start": 64329, "end": 64392, "type": "Address" },
                 "binary_00FE44": { "start": 65092, "end": 65536, "type": "Binary" }
             }
         },
@@ -330,25 +343,18 @@
                 "AimCameraAtPlayer": { "start": 65536, "end": 65641, "type": "Code" },
                 "ScrollCameraByDelta": { "start": 65641, "end": 66941, "type": "Code" },
                 "UploadScrollStrips": { "start": 66941, "end": 67163, "type": "Code" },
-                "NextFrameRecord": { "start": 67163, "end": 67277, "type": "Code" },
-                "CopyFrameData": { "start": 67277, "end": 67313, "type": "Code" },
-                "SetMetatileBg1": { "start": 67313, "end": 67500, "type": "Code" },
                 "SetMetatileBg1Bg2": { "start": 67500, "end": 67771, "type": "Code" },
-                "ApplyMapPatchRect": { "start": 67771, "end": 68054, "type": "Code" },
                 "CheckPlayerTileTriggers": { "start": 68054, "end": 68718, "type": "Code" },
                 "binary_010C6E": { "start": 68718, "end": 69053, "type": "Code" },
-                "code_010DBD": { "start": 69053, "end": 69289, "type": "Code" },
                 "code_010EA9": { "start": 69289, "end": 70238, "type": "Code" },
                 "CopyMapRectFromStagingBothLayers": { "start": 70238, "end": 70389, "type": "Code" },
                 "code_0112F5": { "start": 70389, "end": 70485, "type": "Code" },
                 "binary_011355": { "start": 70485, "end": 70499, "type": "Code" },
                 "loc_011363": { "start": 70499, "end": 70549, "type": "Code" },
-                "SetHeldLairTileType": { "start": 70549, "end": 71266, "type": "Code" },
                 "code_011662": { "start": 71266, "end": 71341, "type": "Code" },
                 "binary_0116AD": { "start": 71341, "end": 71354, "type": "Binary" },
                 "code_0116BA": { "start": 71354, "end": 71508, "type": "Code" },
                 "code_011754": { "start": 71508, "end": 71859, "type": "Code" },
-                "binary_0118B3": { "start": 71859, "end": 71923, "type": "Binary" },
                 "code_0118F3": { "start": 71923, "end": 72492, "type": "Code" },
                 "RestoreTalkedActor": { "start": 72492, "end": 72502, "type": "Code" },
                 "ReturnFromTalk": { "start": 72502, "end": 73248, "type": "Code" },
@@ -358,25 +364,14 @@
                 "BlinkSelectionMarker": { "start": 73387, "end": 73826, "type": "Code" },
                 "code_012062": { "start": 73826, "end": 73845, "type": "Code" },
                 "loc_012075": { "start": 73845, "end": 74323, "type": "Code" },
-                "binary_012253": { "start": 74323, "end": 74333, "type": "Word" },
                 "RunChoiceMenu": { "start": 74333, "end": 75448, "type": "Code" },
                 "code_0126B8": { "start": 75448, "end": 75576, "type": "Code" },
                 "code_012738": { "start": 75576, "end": 78003, "type": "Code" },
-                "SignExtendByte": { "start": 78003, "end": 78019, "type": "Code" },
-                "ArithmeticShiftRight": { "start": 78019, "end": 78026, "type": "Code" },
-                "ByteToPackedBcd": { "start": 78026, "end": 78075, "type": "Code" },
-                "StepRandomState": { "start": 78075, "end": 78119, "type": "Code" },
                 "DecompressQuintetLz": { "start": 78119, "end": 78571, "type": "Code" },
                 "code_0132EB": { "start": 78571, "end": 80720, "type": "Code" },
-                "binary_013B50": { "start": 80720, "end": 80728, "type": "Word" },
-                "ResetSortBuckets": { "start": 80728, "end": 80751, "type": "Code" },
-                "FillSineWaveTables": { "start": 80751, "end": 80816, "type": "Code" },
                 "PixelToMapIndex": { "start": 80816, "end": 81003, "type": "Code" },
                 "binary_013C6B": { "start": 81003, "end": 81004, "type": "Code" },
-                "ClearBitInArray": { "start": 81004, "end": 81050, "type": "Code" },
                 "TestBitInArray": { "start": 81050, "end": 81857, "type": "Code" },
-                "SubtractGems": { "start": 81857, "end": 81894, "type": "Code" },
-                "ClearBg3Buffer": { "start": 81894, "end": 82891, "type": "Code" },
                 "asciistring_0143CB": { "start": 82891, "end": 82996, "type": "ASCIIString" },
                 "asciistring_014434": { "start": 82996, "end": 83138, "type": "ASCIIString" },
                 "asciistring_0144C2": { "start": 83138, "end": 83297, "type": "ASCIIString" },
@@ -386,9 +381,7 @@
                 "asciistring_014666": { "start": 83558, "end": 83636, "type": "ASCIIString" },
                 "asciistring_0146B4": { "start": 83636, "end": 83812, "type": "ASCIIString" },
                 "asciistring_014764": { "start": 83812, "end": 83924, "type": "ASCIIString" },
-                "asciistring_0147D4": { "start": 83924, "end": 84013, "type": "ASCIIString" },
                 "asciistring_01482D": { "start": 84013, "end": 84103, "type": "ASCIIString" },
-                "binary_01440D": { "start": 84103, "end": 84183, "type": "Binary" },
                 "asciistring_01445D": { "start": 84183, "end": 84601, "type": "ASCIIString" },
                 "asciistring_014A79": { "start": 84601, "end": 84605, "type": "ASCIIString" },
                 "asciistring_014A7D": { "start": 84605, "end": 84620, "type": "ASCIIString" },
@@ -411,15 +404,10 @@
             "parts": {
                 "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" },
                 "binary_015305": { "start": 86789, "end": 91824, "type": "Binary" },
-                "word_0166B0": { "start": 91824, "end": 91952, "type": "Word" },
-                "binary_016730": { "start": 91952, "end": 91986, "type": "Binary(11)" },
-                "word_016752": { "start": 91986, "end": 92002, "type": "Word" },
                 "binary_016762": { "start": 92002, "end": 93715, "type": "Binary" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
                 "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
                 "table_0177FF": { "start": 96255, "end": 96904, "type": "unk13" },
-                "table_017A88": { "start": 96904, "end": 97200, "type": "unk14" },
-                "table_017BB0": { "start": 97200, "end": 97460, "type": "Word" },
                 "binary_017CB4": { "start": 97460, "end": 98304, "type": "Binary" }
             }
         },
@@ -431,7 +419,6 @@
                 "code_018109": { "start": 98569, "end": 99134, "type": "Code" },
                 "code_01833E": { "start": 99134, "end": 99141, "type": "Code" },
                 "code_018345": { "start": 99141, "end": 99469, "type": "Code" },
-                "asciistring_018480": { "start": 99469, "end": 99479, "type": "Code" },
                 "code_018497": { "start": 99479, "end": 99486, "type": "Code" },
                 "code_01849E": { "start": 99486, "end": 99750, "type": "Code" },
                 "code_0185A6": { "start": 99750, "end": 99963, "type": "Code" },
@@ -448,9 +435,7 @@
                 "code_0192FF": { "start": 103167, "end": 103402, "type": "Code" },
                 "code_0193EA": { "start": 103402, "end": 103409, "type": "Code" },
                 "code_0193F1": { "start": 103409, "end": 103851, "type": "Code" },
-                "gv_obj_water_mill_anim_1C_019644": { "start": 103851, "end": 103858, "type": "Code" },
                 "code_0195B2": { "start": 103858, "end": 103869, "type": "Code" },
-                "gv_obj_water_mill_anim_1D_019656": { "start": 103869, "end": 103876, "type": "Code" },
                 "code_0195C4": { "start": 103876, "end": 103887, "type": "Code" },
                 "code_0195CF": { "start": 103887, "end": 103894, "type": "Code" },
                 "code_0195D6": { "start": 103894, "end": 104264, "type": "Code" },
@@ -468,7 +453,6 @@
                 "code_019F75": { "start": 106357, "end": 107033, "type": "Code" },
                 "code_01A219": { "start": 107033, "end": 107154, "type": "Code" },
                 "code_01A292": { "start": 107154, "end": 107285, "type": "Code" },
-                "gv_npc_lisa_dream_01A440": { "start": 107285, "end": 107470, "type": "Code" },
                 "asciistring_01A3CE": { "start": 107470, "end": 108253, "type": "ASCIIString" },
                 "code_01A6DD": { "start": 108253, "end": 108260, "type": "Code" },
                 "code_01A6E4": { "start": 108260, "end": 108898, "type": "Code" },
@@ -480,22 +464,15 @@
                 "code_01ABAC": { "start": 109484, "end": 109928, "type": "Code" },
                 "code_01AD68": { "start": 109928, "end": 110092, "type": "Code" },
                 "code_01AE0C": { "start": 110092, "end": 110282, "type": "Code" },
-                "gv_obj_elevator_platform_01AF5C": { "start": 110282, "end": 110443, "type": "Code" },
                 "code_01AF6B": { "start": 110443, "end": 110512, "type": "Code" },
-                "binary_01AFB0": { "start": 110512, "end": 110545, "type": "Binary" },
                 "binary_01AFD1": { "start": 110545, "end": 110610, "type": "Binary" },
                 "binary_01B012": { "start": 110610, "end": 110627, "type": "Binary" },
                 "binary_01B023": { "start": 110627, "end": 110708, "type": "Binary" },
                 "binary_01B074": { "start": 110708, "end": 110765, "type": "Binary" },
                 "binary_01B0AD": { "start": 110765, "end": 110774, "type": "Binary" },
                 "binary_01B0B6": { "start": 110774, "end": 110791, "type": "Binary" },
-                "cm_npc_fairy_gem_setup_01B161": { "start": 110791, "end": 110933, "type": "Code" },
-                "gv_obj_bg2_scroll_drift_01B1F7": { "start": 110933, "end": 110968, "type": "Code" },
-                "gv_obj_bg2_scroll_drift_01B21A": { "start": 110968, "end": 111003, "type": "Code" },
                 "code_01B19B": { "start": 111003, "end": 111020, "type": "Code" },
-                "binary_01B1AC": { "start": 111020, "end": 111057, "type": "Binary" },
                 "code_01B1D1": { "start": 111057, "end": 111074, "type": "Code" },
-                "binary_01B1E2": { "start": 111074, "end": 111113, "type": "Binary" },
                 "code_01B209": { "start": 111113, "end": 111261, "type": "Code" },
                 "code_01B29D": { "start": 111261, "end": 111268, "type": "Code" },
                 "code_01B2A4": { "start": 111268, "end": 111698, "type": "Code" },
@@ -561,21 +538,15 @@
                 "code_01E03B": { "start": 122939, "end": 122942, "type": "Code" },
                 "gw_raft_north_01E75C": { "start": 122942, "end": 123063, "type": "Code" },
                 "binary_01E0B7": { "start": 123063, "end": 123066, "type": "Binary" },
-                "gw_raft_south_01E7D8": { "start": 123066, "end": 123107, "type": "Code" },
                 "code_01E0E3": { "start": 123107, "end": 123187, "type": "Code" },
-                "code_01E133": { "start": 123187, "end": 123243, "type": "Code" },
                 "code_01E16B": { "start": 123243, "end": 123343, "type": "Code" },
-                "code_01E1CF": { "start": 123343, "end": 123401, "type": "Code" },
                 "code_01E209": { "start": 123401, "end": 123503, "type": "Code" },
                 "code_01E26F": { "start": 123503, "end": 123526, "type": "Code" },
                 "binary_01E286": { "start": 123526, "end": 123528, "type": "Binary" },
                 "code_01E288": { "start": 123528, "end": 123536, "type": "Code" },
                 "binary_01E290": { "start": 123536, "end": 123538, "type": "Binary" },
                 "code_01E292": { "start": 123538, "end": 123741, "type": "Code" },
-                "word_01E35D": { "start": 123741, "end": 123805, "type": "Word" },
                 "word_01E39D": { "start": 123805, "end": 123869, "type": "Word" },
-                "gw_effect_water_ripple_hdma_01EAFB": { "start": 123869, "end": 124004, "type": "Code" },
-                "code_01E464": { "start": 124004, "end": 124068, "type": "Word" },
                 "binary_01E4A4": { "start": 124068, "end": 124217, "type": "Binary" },
                 "code_01E539": { "start": 124217, "end": 124226, "type": "Code" },
                 "binary_01E542": { "start": 124226, "end": 124227, "type": "Binary" },
@@ -591,7 +562,6 @@
                 "binary_01E885": { "start": 125061, "end": 125317, "type": "Word" },
                 "we_fx_bg2_vofs_wobble_01F063": { "start": 125317, "end": 125425, "type": "Code" },
                 "binary_01E9F1": { "start": 125425, "end": 125553, "type": "Word" },
-                "we_fx_battle_bg2_hofs_bands_01F14F": { "start": 125553, "end": 125724, "type": "Code" },
                 "code_01EB1C": { "start": 125724, "end": 125983, "type": "Code" },
                 "code_01EC1F": { "start": 125983, "end": 126236, "type": "Code" },
                 "code_01ED1C": { "start": 126236, "end": 126380, "type": "Code" },
@@ -660,20 +630,9 @@
                 "code_021CEF": { "start": 138479, "end": 138670, "type": "Code" },
                 "code_021DAE": { "start": 138670, "end": 138802, "type": "Code" },
                 "code_021E32": { "start": 138802, "end": 138855, "type": "Code" },
-                "code_021E67": { "start": 138855, "end": 139074, "type": "Code" },
-                "data_021F42": { "start": 139074, "end": 139168, "type": "unk5" },
-                "ms_obj_ice_slide_022007": { "start": 139168, "end": 139211, "type": "Code" },
-                "data_021FCB": { "start": 139211, "end": 139275, "type": "Byte" },
-                "ms_obj_ice_slide_move_022072": { "start": 139275, "end": 139686, "type": "Code" },
-                "ms_obj_push_zone_setup_02220D": { "start": 139686, "end": 139734, "type": "Code" },
-                "code_0221D6": { "start": 139734, "end": 139810, "type": "unk16" },
                 "code_022222": { "start": 139810, "end": 139824, "type": "Code" },
                 "binary_022230": { "start": 139824, "end": 139925, "type": "Binary" },
-                "ms_effect_hdma_bg2_shear_02230A": { "start": 139925, "end": 140130, "type": "Code" },
-                "word_022362": { "start": 140130, "end": 140194, "type": "Word" },
                 "word_0223A2": { "start": 140194, "end": 140258, "type": "Word" },
-                "ms_effect_hdma_coldata_gradient_022457": { "start": 140258, "end": 140284, "type": "Code" },
-                "data_0223FC": { "start": 140284, "end": 140325, "type": "Binary" },
                 "asciistring_022425": { "start": 140325, "end": 140476, "type": "ASCIIString" },
                 "code_0224BC": { "start": 140476, "end": 140675, "type": "Code" },
                 "code_022583": { "start": 140675, "end": 140752, "type": "Code" },
@@ -734,7 +693,6 @@
                 "code_023D6D": { "start": 146797, "end": 146838, "type": "Code" },
                 "code_023D96": { "start": 146838, "end": 146845, "type": "Code" },
                 "code_023D9D": { "start": 146845, "end": 146886, "type": "Code" },
-                "ll_effect_model_release_023E87": { "start": 146886, "end": 146893, "type": "Code" },
                 "code_023DCD": { "start": 146893, "end": 147030, "type": "Code" },
                 "code_023E56": { "start": 147030, "end": 147035, "type": "Code" },
                 "binary_023E5B": { "start": 147035, "end": 147036, "type": "Binary" },
@@ -819,40 +777,60 @@
                 "binary_02FFE8": { "start": 196584, "end": 196608, "type": "Binary" }
             }
         },
+        "data_spc_driver": {
+            "parts": {
+                "binary_030000": { "start": 196608, "end": 198415, "type": "Binary(10)" }
+            }
+        },
         "unmapped_030000": {
             "parts": {
-                "binary_030000": { "start": 196608, "end": 198415, "type": "Binary(10)" },
                 "binary_037FFE": { "start": 229374, "end": 229376, "type": "Binary" }
+            }
+        },
+        "data_iris_and_icon_tiles": {
+            "parts": {
+                "binary_048000": { "start": 294912, "end": 295424, "type": "Binary(10)" },
+                "table_048800": { "start": 296960, "end": 297984, "type": "unk17" }
             }
         },
         "unmapped_048000": {
             "parts": {
-                "binary_048000": { "start": 294912, "end": 295424, "type": "Binary(10)" },
                 "binary_0487F8": { "start": 296952, "end": 296960, "type": "Binary" },
-                "table_048800": { "start": 296960, "end": 297984, "type": "unk17" },
                 "binary_04AFEA": { "start": 307178, "end": 307200, "type": "Binary" },
-                "binary_04EFEE": { "start": 323566, "end": 323584, "type": "Binary" },
+                "binary_04EFEE": { "start": 323566, "end": 323584, "type": "Binary" }
+            }
+        },
+        "data_menu_palettes_and_groups": {
+            "parts": {
                 "binary_04F000": { "start": 323584, "end": 323840, "type": "Binary(10)" },
                 "binary_04F100": { "start": 323840, "end": 324096, "type": "Binary(10)" },
                 "binary_04F200": { "start": 324096, "end": 324352, "type": "Binary(10)" },
                 "binary_04F300": { "start": 324352, "end": 324512, "type": "Binary(10)" }
             }
         },
+        "data_anim_player_unarmed": {
+            "parts": {
+                "binary_050000": { "start": 327680, "end": 330952, "type": "&unk3" }
+            }
+        },
         "unmapped_050000": {
             "parts": {
-                "binary_050000": { "start": 327680, "end": 330952, "type": "&unk3" },
                 "binary_053FF9": { "start": 344057, "end": 344064, "type": "Binary" },
                 "binary_057FF4": { "start": 360436, "end": 360448, "type": "Binary" }
             }
         },
+        "data_anim_player": {
+            "parts": {
+                "table_058000": { "start": 360448, "end": 365596, "type": "&unk3" }
+            }
+        },
         "unmapped_05941C": {
             "parts": {
-                "table_058000": { "start": 360448, "end": 365596, "type": "&unk3" },
                 "binary_05BFF9": { "start": 376825, "end": 376832, "type": "Binary" },
                 "binary_05FFE8": { "start": 393192, "end": 393216, "type": "Binary" }
             }
         },
-        "unmapped_0609F6": {
+        "data_anim_weapon_overlay": {
             "parts": {
                 "table_060000": { "start": 393216, "end": 395766, "type": "&unk3" }
             }
@@ -863,15 +841,23 @@
                 "binary_06FFF9": { "start": 458745, "end": 458752, "type": "Binary" }
             }
         },
+        "data_anim_effects": {
+            "parts": {
+                "binary_070000": { "start": 458752, "end": 460527, "type": "&unk12" }
+            }
+        },
         "unmapped_070000": {
             "parts": {
-                "binary_070000": { "start": 458752, "end": 460527, "type": "&unk12" },
                 "binary_077FE9": { "start": 491497, "end": 491520, "type": "Binary" }
+            }
+        },
+        "data_anim_magic": {
+            "parts": {
+                "binary_078000": { "start": 491520, "end": 500834, "type": "&unk12" }
             }
         },
         "unmapped_078000": {
             "parts": {
-                "binary_078000": { "start": 491520, "end": 500834, "type": "&unk12" },
                 "binary_07AFF9": { "start": 503801, "end": 503808, "type": "Binary" },
                 "binary_07FFFA": { "start": 524282, "end": 524288, "type": "Binary" }
             }
@@ -993,7 +979,6 @@
                 "binary_0F8DE5": { "start": 1019365, "end": 1019652, "type": "Binary" },
                 "code_0F8F04": { "start": 1019652, "end": 1019659, "type": "Code" },
                 "code_0F8F0B": { "start": 1019659, "end": 1019800, "type": "Code" },
-                "se_npc_dolphin_pearl_ride_0F8F45": { "start": 1019800, "end": 1019807, "type": "Code" },
                 "code_0F8F9F": { "start": 1019807, "end": 1020079, "type": "Code" },
                 "binary_0F90AF": { "start": 1020079, "end": 1020083, "type": "Binary" },
                 "code_0F90B3": { "start": 1020083, "end": 1020089, "type": "Code" },
@@ -1016,13 +1001,11 @@
                 "code_0F9C53": { "start": 1023059, "end": 1023641, "type": "Code" },
                 "code_0F9E99": { "start": 1023641, "end": 1023648, "type": "Code" },
                 "code_0F9EA0": { "start": 1023648, "end": 1023924, "type": "Code" },
-                "se_obj_statue_gate_rockbird_0F9ED4": { "start": 1023924, "end": 1023942, "type": "Code" },
                 "code_0F9FC6": { "start": 1023942, "end": 1024004, "type": "Code" },
                 "code_0FA004": { "start": 1024004, "end": 1024022, "type": "Code" },
                 "code_0FA016": { "start": 1024022, "end": 1024084, "type": "Code" },
                 "code_0FA054": { "start": 1024084, "end": 1024102, "type": "Code" },
                 "code_0FA066": { "start": 1024102, "end": 1024164, "type": "Code" },
-                "se_obj_statue_gate_ghost_ship_0F9FC4": { "start": 1024164, "end": 1024182, "type": "Code" },
                 "code_0FA0B6": { "start": 1024182, "end": 1024244, "type": "Code" },
                 "code_0FA0F4": { "start": 1024244, "end": 1024263, "type": "Code" },
                 "code_0FA107": { "start": 1024263, "end": 1024499, "type": "Code" },
@@ -1040,8 +1023,6 @@
                 "code_0FA5B0": { "start": 1025456, "end": 1025497, "type": "Code" },
                 "code_0FA5D9": { "start": 1025497, "end": 1025504, "type": "Code" },
                 "code_0FA5E0": { "start": 1025504, "end": 1025625, "type": "Code" },
-                "se_obj_water_current_0FA59C": { "start": 1025625, "end": 1025643, "type": "Code" },
-                "code_0FA66B": { "start": 1025643, "end": 1025660, "type": "unk16" },
                 "code_0FA67C": { "start": 1025660, "end": 1025707, "type": "Code" },
                 "binary_0FA6AB": { "start": 1025707, "end": 1025719, "type": "Binary" },
                 "code_0FA6B7": { "start": 1025719, "end": 1025738, "type": "Code" },
@@ -1052,7 +1033,6 @@
                 "code_0FA75D": { "start": 1025885, "end": 1025964, "type": "Code" },
                 "w2_effect_player_overlay_0FA6F5": { "start": 1025964, "end": 1026283, "type": "Code" },
                 "code_0FA8EB": { "start": 1026283, "end": 1026347, "type": "Code" },
-                "se_effect_seabed_wave_hdma_0FA874": { "start": 1026347, "end": 1026492, "type": "Code" },
                 "code_0FA9BC": { "start": 1026492, "end": 1026556, "type": "Code" },
                 "code_0FA9FC": { "start": 1026556, "end": 1026570, "type": "Code" },
                 "binary_0FAA0A": { "start": 1026570, "end": 1026819, "type": "Binary" },
@@ -1060,12 +1040,8 @@
                 "code_0FAB24": { "start": 1026852, "end": 1026861, "type": "Code" },
                 "code_0FAB2D": { "start": 1026861, "end": 1026880, "type": "Code" },
                 "code_0FAB40": { "start": 1026880, "end": 1026889, "type": "Code" },
-                "gv_enemy_yellow_humanoid_0FAA8F": { "start": 1026889, "end": 1027156, "type": "Code" },
-                "gv_enemy_walking_bush_0FAB9A": { "start": 1027156, "end": 1027307, "type": "Code" },
-                "gv_enemy_fly_0FAC31": { "start": 1027307, "end": 1027380, "type": "Code" },
                 "code_0FAD34": { "start": 1027380, "end": 1027407, "type": "Code" },
                 "code_0FAD4F": { "start": 1027407, "end": 1027500, "type": "Code" },
-                "gv_enemy_blue_torch_0FACF2": { "start": 1027500, "end": 1027534, "type": "Code" },
                 "code_0FADCE": { "start": 1027534, "end": 1027556, "type": "Code" },
                 "code_0FADE4": { "start": 1027556, "end": 1027606, "type": "Code" },
                 "code_0FAE16": { "start": 1027606, "end": 1027637, "type": "Code" },
@@ -1109,10 +1085,8 @@
                 "code_0FB61B": { "start": 1029659, "end": 1029772, "type": "Code" },
                 "binary_0FB68C": { "start": 1029772, "end": 1029789, "type": "Code" },
                 "gw_enemy_spirit_ball_0FB5E3": { "start": 1029789, "end": 1029946, "type": "Code" },
-                "gw_unused_enemy_still_0FB680": { "start": 1029946, "end": 1029967, "type": "Code" },
                 "code_0FB74F": { "start": 1029967, "end": 1029994, "type": "Code" },
                 "code_0FB76A": { "start": 1029994, "end": 1030066, "type": "Code" },
-                "gw_unused_enemy_turret_0FB6F8": { "start": 1030066, "end": 1030482, "type": "Code" },
                 "code_0FB952": { "start": 1030482, "end": 1030515, "type": "Code" },
                 "code_0FB973": { "start": 1030515, "end": 1030524, "type": "Code" },
                 "code_0FB97C": { "start": 1030524, "end": 1030543, "type": "Code" },
@@ -1122,15 +1096,7 @@
                 "code_0FBAC7": { "start": 1030855, "end": 1030873, "type": "Code" },
                 "loc_0FBAD9": { "start": 1030873, "end": 1031156, "type": "Code" },
                 "code_0FBBF4": { "start": 1031156, "end": 1031218, "type": "Code" },
-                "se_unused_enemy_drifting_0FBB78": { "start": 1031218, "end": 1031261, "type": "Code" },
-                "se_enemy_jellyfish_0FBBA3": { "start": 1031261, "end": 1031388, "type": "Code" },
-                "se_enemy_hermit_crab_0FBC22": { "start": 1031388, "end": 1031628, "type": "Code" },
-                "se_enemy_manta_ray_0FBD12": { "start": 1031628, "end": 1031995, "type": "Code" },
-                "se_enemy_yellow_seahorse_0FBE81": { "start": 1031995, "end": 1032159, "type": "Code" },
-                "se_obj_lightning_pyramid_0FBF25": { "start": 1032159, "end": 1032186, "type": "Code" },
                 "code_0FBFFA": { "start": 1032186, "end": 1032283, "type": "Code" },
-                "se_obj_durean_vent_0FBFA1": { "start": 1032283, "end": 1032408, "type": "Code" },
-                "se_enemy_walking_tree_0FC01E": { "start": 1032408, "end": 1032607, "type": "Code" },
                 "code_0FC19F": { "start": 1032607, "end": 1032640, "type": "Code" },
                 "code_0FC1C0": { "start": 1032640, "end": 1032676, "type": "Code" },
                 "code_0FC1E4": { "start": 1032676, "end": 1032817, "type": "Code" },
@@ -1150,7 +1116,6 @@
                 "code_0FC4D8": { "start": 1033432, "end": 1033528, "type": "Code" },
                 "code_0FC538": { "start": 1033528, "end": 1033636, "type": "Code" },
                 "se_enemy_metal_ape_rock_up_0FC5A4": { "start": 1033636, "end": 1033712, "type": "Code" },
-                "se_enemy_tornadic_eagle_0FC536": { "start": 1033712, "end": 1034217, "type": "Code" },
                 "ms_enemy_green_lizard_0FC72F": { "start": 1034217, "end": 1034232, "type": "Code" },
                 "binary_0FC7F8": { "start": 1034232, "end": 1034272, "type": "Code" },
                 "code_0FC820": { "start": 1034272, "end": 1034275, "type": "Code" },
@@ -1161,7 +1126,6 @@
                 "binary_0FC879": { "start": 1034361, "end": 1034495, "type": "Code" },
                 "code_0FC8FF": { "start": 1034495, "end": 1034498, "type": "Code" },
                 "binary_0FC902": { "start": 1034498, "end": 1034870, "type": "Binary" },
-                "ms_enemy_fire_bat_0FC9BC": { "start": 1034870, "end": 1034991, "type": "Code" },
                 "code_0FCAEF": { "start": 1034991, "end": 1035019, "type": "Code" },
                 "binary_0FCB0B": { "start": 1035019, "end": 1035111, "type": "Binary" },
                 "code_0FCB67": { "start": 1035111, "end": 1035120, "type": "Code" },
@@ -1170,10 +1134,8 @@
                 "binary_0FCC34": { "start": 1035316, "end": 1035417, "type": "Binary" },
                 "code_0FCC99": { "start": 1035417, "end": 1035440, "type": "Code" },
                 "code_0FCCB0": { "start": 1035440, "end": 1035892, "type": "Code" },
-                "ms_enemy_red_wizard_0FCDBA": { "start": 1035892, "end": 1036432, "type": "Code" },
                 "code_0FD090": { "start": 1036432, "end": 1036435, "type": "Code" },
                 "binary_0FD093": { "start": 1036435, "end": 1036562, "type": "Code" },
-                "ms_enemy_ice_crystal_0FD058": { "start": 1036562, "end": 1036670, "type": "Code" },
                 "ms_enemy_ice_crystal_shard_0FD17E": { "start": 1036670, "end": 1036757, "type": "Code" },
                 "code_0FD1D5": { "start": 1036757, "end": 1036768, "type": "Code" },
                 "binary_0FD1E0": { "start": 1036768, "end": 1036959, "type": "Binary" },
@@ -1240,7 +1202,6 @@
                 "code_0FDFE3": { "start": 1040355, "end": 1040509, "type": "Code" },
                 "code_0FE07D": { "start": 1040509, "end": 1040512, "type": "Code" },
                 "binary_0FE080": { "start": 1040512, "end": 1040639, "type": "Code" },
-                "mc_enemy_wraithe_0FE045": { "start": 1040639, "end": 1040904, "type": "Code" },
                 "code_0FE208": { "start": 1040904, "end": 1040959, "type": "Code" },
                 "code_0FE23F": { "start": 1040959, "end": 1040969, "type": "Code" },
                 "code_0FE249": { "start": 1040969, "end": 1040979, "type": "Code" },
@@ -1308,7 +1269,6 @@
                 "mc_enemy_chess_knight_spike_piece_anim_50_0FEACF": { "start": 1043151, "end": 1043159, "type": "Code" },
                 "code_0FEAD7": { "start": 1043159, "end": 1043195, "type": "Code" },
                 "code_0FEAFB": { "start": 1043195, "end": 1043535, "type": "Code" },
-                "we_enemy_firefly_0FEB95": { "start": 1043535, "end": 1043859, "type": "Code" },
                 "code_0FED93": { "start": 1043859, "end": 1043940, "type": "Code" },
                 "binary_0FEDE4": { "start": 1043940, "end": 1044041, "type": "Code" },
                 "we_enemy_arc_jet_0FED8F": { "start": 1044041, "end": 1044054, "type": "Code" },
@@ -1318,8 +1278,316 @@
                 "code_0FEF5F": { "start": 1044319, "end": 1044320, "type": "Code" },
                 "code_0FEF60": { "start": 1044320, "end": 1044598, "type": "Code" },
                 "code_0FF076": { "start": 1044598, "end": 1045000, "type": "Code" },
-                "binary_0FF208": { "start": 1045000, "end": 1047895, "type": "Binary(10)" },
                 "binary_0FFD57": { "start": 1047895, "end": 1048576, "type": "Binary" }
+            }
+        },
+        "engine_spc_ipl_upload": {
+            "parts": {
+                "binary_0FF208": { "start": 1045000, "end": 1047895, "type": "Binary(10)" }
+            }
+        }
+    },
+    "actor_shared": {
+        "shared_actor_helpers_bank0": {
+            "parts": {
+                "code_002D16": { "start": 11542, "end": 11887, "type": "Code" },
+                "data_007400": { "start": 29696, "end": 29724, "type": "unk4" }
+            }
+        },
+        "shared_actor_helpers_bank3": {
+            "parts": {
+                "cm_npc_fairy_gem_setup_01B161": { "start": 110791, "end": 110933, "type": "Code" }
+            }
+        }
+    },
+    "grass_valley": {
+        "gv_boss_metal_mantis": {
+            "parts": {
+                "RunBossMapPatch": { "start": 12599, "end": 12735, "type": "Code" }
+            }
+        },
+        "gv_front_end": {
+            "parts": {
+                "gv_obj_title_sprite_motion_006A90": { "start": 26647, "end": 26856, "type": "Code" },
+                "gv_obj_ending_scroll_0074D3": { "start": 29184, "end": 29593, "type": "Code" }
+            }
+        },
+        "gv_up_above_actors_and_name_entry": {
+            "parts": {
+                "gv_obj_up_above_map_walker_006E28": { "start": 27559, "end": 28210, "type": "Code" },
+                "gv_obj_up_above_scenery_gated_0070B3": { "start": 28210, "end": 28244, "type": "Code" },
+                "code_0070D5": { "start": 28244, "end": 28250, "type": "Code" },
+                "code_0070DB": { "start": 28250, "end": 28256, "type": "Code" },
+                "gv_obj_up_above_boss_marker_0070E3": { "start": 28258, "end": 28275, "type": "Code" },
+                "gv_obj_up_above_boss_marker_0070F4": { "start": 28275, "end": 28290, "type": "Code" },
+                "gv_obj_up_above_boss_marker_007104": { "start": 28291, "end": 28308, "type": "Code" },
+                "code_007115": { "start": 28308, "end": 28314, "type": "Code" },
+                "code_00711B": { "start": 28314, "end": 28320, "type": "Code" },
+                "code_007121": { "start": 28320, "end": 28326, "type": "Code" },
+                "gv_obj_up_above_backdrop_007127": { "start": 28326, "end": 28352, "type": "Code" },
+                "gv_obj_up_above_path_markers_007141": { "start": 28352, "end": 28700, "type": "Code" }
+            }
+        },
+        "gv_epilogue_texts": {
+            "parts": {
+                "asciistring_0147D4": { "start": 83924, "end": 84013, "type": "ASCIIString" }
+            }
+        },
+        "gv_title_texts": {
+            "parts": {
+                "binary_01440D": { "start": 84103, "end": 84183, "type": "Binary" }
+            }
+        },
+        "gv_village_actors_018000": {
+            "parts": {
+                "asciistring_018480": { "start": 99469, "end": 99479, "type": "Code" }
+            }
+        },
+        "gv_village_actors_019475": {
+            "parts": {
+                "gv_obj_water_mill_anim_1C_019644": { "start": 103851, "end": 103858, "type": "Code" },
+                "gv_obj_water_mill_anim_1D_019656": { "start": 103869, "end": 103876, "type": "Code" }
+            }
+        },
+        "gv_underground_castle_actors": {
+            "parts": {
+                "gv_npc_lisa_dream_01A440": { "start": 107285, "end": 107470, "type": "Code" },
+                "gv_obj_elevator_platform_01AF5C": { "start": 110282, "end": 110443, "type": "Code" },
+                "binary_01B1AC": { "start": 111020, "end": 111057, "type": "Binary" }
+            }
+        },
+        "gv_multi_area_actors": {
+            "parts": {
+                "binary_01AFB0": { "start": 110512, "end": 110545, "type": "Binary" },
+                "gv_obj_bg2_scroll_drift_01B1F7": { "start": 110933, "end": 110968, "type": "Code" }
+            }
+        },
+        "gv_leos_paintings_actors": {
+            "parts": {
+                "gv_obj_bg2_scroll_drift_01B21A": { "start": 110968, "end": 111003, "type": "Code" },
+                "binary_01B1E2": { "start": 111074, "end": 111113, "type": "Binary" }
+            }
+        },
+        "gv_underground_castle_enemies": {
+            "parts": {
+                "gv_enemy_yellow_humanoid_0FAA8F": { "start": 1026889, "end": 1027156, "type": "Code" },
+                "gv_enemy_walking_bush_0FAB9A": { "start": 1027156, "end": 1027307, "type": "Code" },
+                "gv_enemy_fly_0FAC31": { "start": 1027307, "end": 1027380, "type": "Code" },
+                "gv_enemy_blue_torch_0FACF2": { "start": 1027500, "end": 1027534, "type": "Code" }
+            }
+        }
+    },
+    "greenwood": {
+        "gw_boss_light_water_fire_statues": {
+            "parts": {
+                "gv_boss_mantis_arm_003358": { "start": 13144, "end": 13259, "type": "Code" }
+            }
+        },
+        "gw_lostside_marsh_actors": {
+            "parts": {
+                "gw_raft_south_01E7D8": { "start": 123066, "end": 123107, "type": "Code" },
+                "code_01E133": { "start": 123187, "end": 123243, "type": "Code" },
+                "code_01E1CF": { "start": 123343, "end": 123401, "type": "Code" },
+                "gw_effect_water_ripple_hdma_01EAFB": { "start": 123869, "end": 124004, "type": "Code" },
+                "code_01E464": { "start": 124004, "end": 124068, "type": "Word" }
+            }
+        },
+        "gw_woods_actors_01D045": {
+            "parts": {
+                "word_01E35D": { "start": 123741, "end": 123805, "type": "Word" }
+            }
+        },
+        "gw_enemies_without_placement": {
+            "parts": {
+                "gw_unused_enemy_still_0FB680": { "start": 1029946, "end": 1029967, "type": "Code" },
+                "gw_unused_enemy_turret_0FB6F8": { "start": 1030066, "end": 1030482, "type": "Code" }
+            }
+        }
+    },
+    "st_elles": {
+        "se_boss_floating_skull": {
+            "parts": {
+                "se_boss_skull_halt_0040FB": { "start": 16554, "end": 16561, "type": "Code" }
+            }
+        },
+        "se_seabed_sanctuary_actors_0F8D58": {
+            "parts": {
+                "se_npc_dolphin_pearl_ride_0F8F45": { "start": 1019800, "end": 1019807, "type": "Code" }
+            }
+        },
+        "se_seabed_of_st_elles_actors": {
+            "parts": {
+                "se_obj_statue_gate_rockbird_0F9ED4": { "start": 1023924, "end": 1023942, "type": "Code" },
+                "se_obj_statue_gate_ghost_ship_0F9FC4": { "start": 1024164, "end": 1024182, "type": "Code" },
+                "se_obj_water_current_0FA59C": { "start": 1025625, "end": 1025643, "type": "Code" },
+                "code_0FA66B": { "start": 1025643, "end": 1025660, "type": "unk16" },
+                "se_effect_seabed_wave_hdma_0FA874": { "start": 1026347, "end": 1026492, "type": "Code" }
+            }
+        },
+        "se_unused_enemy_drifting": {
+            "parts": {
+                "se_unused_enemy_drifting_0FBB78": { "start": 1031218, "end": 1031261, "type": "Code" }
+            }
+        },
+        "se_seabed_of_st_elles_enemies": {
+            "parts": {
+                "se_enemy_jellyfish_0FBBA3": { "start": 1031261, "end": 1031388, "type": "Code" },
+                "se_enemy_hermit_crab_0FBC22": { "start": 1031388, "end": 1031628, "type": "Code" },
+                "se_enemy_manta_ray_0FBD12": { "start": 1031628, "end": 1031995, "type": "Code" },
+                "se_enemy_yellow_seahorse_0FBE81": { "start": 1031995, "end": 1032159, "type": "Code" }
+            }
+        },
+        "se_st_elles_coast_enemies": {
+            "parts": {
+                "se_obj_lightning_pyramid_0FBF25": { "start": 1032159, "end": 1032186, "type": "Code" },
+                "se_obj_durean_vent_0FBFA1": { "start": 1032283, "end": 1032408, "type": "Code" },
+                "se_enemy_walking_tree_0FC01E": { "start": 1032408, "end": 1032607, "type": "Code" },
+                "se_enemy_tornadic_eagle_0FC536": { "start": 1033712, "end": 1034217, "type": "Code" }
+            }
+        }
+    },
+    "cop_handlers": {
+        "cop_items_stats_text": {
+            "parts": {
+                "code_0056C8": { "start": 22216, "end": 22272, "type": "Code" },
+                "Cop26_PayGemsOrJump": { "start": 23172, "end": 23228, "type": "Code" },
+                "Cop36_AddExp": { "start": 23711, "end": 23739, "type": "Code" },
+                "Cop37_HealPlayerToFull": { "start": 23739, "end": 23753, "type": "Code" }
+            }
+        }
+    },
+    "library": {
+        "lib_animation": {
+            "parts": {
+                "NextFrameRecord": { "start": 67163, "end": 67277, "type": "Code" },
+                "CopyFrameData": { "start": 67277, "end": 67313, "type": "Code" }
+            }
+        },
+        "lib_map_tile_patches": {
+            "parts": {
+                "SetMetatileBg1": { "start": 67313, "end": 67500, "type": "Code" },
+                "ApplyMapPatchRect": { "start": 67771, "end": 68054, "type": "Code" },
+                "SetHeldLairTileType": { "start": 70549, "end": 71266, "type": "Code" },
+                "table_017A88": { "start": 96904, "end": 97200, "type": "unk14" }
+            }
+        },
+        "lib_tile_triggers_and_lair_return": {
+            "parts": {
+                "code_010DBD": { "start": 69053, "end": 69289, "type": "Code" },
+                "table_017BB0": { "start": 97200, "end": 97460, "type": "Word" }
+            }
+        },
+        "lib_system_helpers": {
+            "parts": {
+                "binary_0118B3": { "start": 71859, "end": 71923, "type": "Binary" }
+            }
+        },
+        "lib_choice_menus": {
+            "parts": {
+                "binary_012253": { "start": 74323, "end": 74333, "type": "Word" }
+            }
+        },
+        "lib_arithmetic": {
+            "parts": {
+                "SignExtendByte": { "start": 78003, "end": 78019, "type": "Code" },
+                "ArithmeticShiftRight": { "start": 78019, "end": 78026, "type": "Code" },
+                "ByteToPackedBcd": { "start": 78026, "end": 78075, "type": "Code" },
+                "StepRandomState": { "start": 78075, "end": 78119, "type": "Code" }
+            }
+        },
+        "lib_main_loop_helpers": {
+            "parts": {
+                "binary_013B50": { "start": 80720, "end": 80728, "type": "Word" }
+            }
+        },
+        "lib_boot_and_scene_init": {
+            "parts": {
+                "ResetSortBuckets": { "start": 80728, "end": 80751, "type": "Code" },
+                "ClearBg3Buffer": { "start": 81894, "end": 82891, "type": "Code" }
+            }
+        },
+        "lib_unused_sine_wave_tables": {
+            "parts": {
+                "FillSineWaveTables": { "start": 80751, "end": 80816, "type": "Code" }
+            }
+        },
+        "lib_bit_array": {
+            "parts": {
+                "ClearBitInArray": { "start": 81004, "end": 81050, "type": "Code" }
+            }
+        },
+        "lib_player_helpers": {
+            "parts": {
+                "SubtractGems": { "start": 81857, "end": 81894, "type": "Code" }
+            }
+        },
+        "lib_menus": {
+            "parts": {
+                "word_0166B0": { "start": 91824, "end": 91952, "type": "Word" },
+                "binary_016730": { "start": 91952, "end": 91986, "type": "Binary(11)" },
+                "word_016752": { "start": 91986, "end": 92002, "type": "Word" }
+            }
+        }
+    },
+    "world_of_evil": {
+        "we_fx_battle_bg2_hofs_bands": {
+            "parts": {
+                "we_fx_battle_bg2_hofs_bands_01F14F": { "start": 125553, "end": 125724, "type": "Code" }
+            }
+        },
+        "we_evil_world_enemies": {
+            "parts": {
+                "we_enemy_firefly_0FEB95": { "start": 1043535, "end": 1043859, "type": "Code" }
+            }
+        }
+    },
+    "mountain_of_souls": {
+        "ms_snow_mountain_actors": {
+            "parts": {
+                "code_021E67": { "start": 138855, "end": 139074, "type": "Code" },
+                "data_021F42": { "start": 139074, "end": 139168, "type": "unk5" },
+                "ms_obj_ice_slide_022007": { "start": 139168, "end": 139211, "type": "Code" },
+                "data_021FCB": { "start": 139211, "end": 139275, "type": "Byte" },
+                "ms_obj_ice_slide_move_022072": { "start": 139275, "end": 139686, "type": "Code" }
+            }
+        },
+        "ms_multi_area_actors": {
+            "parts": {
+                "ms_obj_push_zone_setup_02220D": { "start": 139686, "end": 139734, "type": "Code" },
+                "code_0221D6": { "start": 139734, "end": 139810, "type": "unk16" }
+            }
+        },
+        "ms_dungeon_actors": {
+            "parts": {
+                "ms_effect_hdma_bg2_shear_02230A": { "start": 139925, "end": 140130, "type": "Code" },
+                "word_022362": { "start": 140130, "end": 140194, "type": "Word" },
+                "ms_effect_hdma_coldata_gradient_022457": { "start": 140258, "end": 140284, "type": "Code" },
+                "data_0223FC": { "start": 140284, "end": 140325, "type": "Binary" }
+            }
+        },
+        "ms_multi_area_enemies": {
+            "parts": {
+                "ms_enemy_fire_bat_0FC9BC": { "start": 1034870, "end": 1034991, "type": "Code" },
+                "ms_enemy_red_wizard_0FCDBA": { "start": 1035892, "end": 1036432, "type": "Code" }
+            }
+        },
+        "ms_enemy_ice_crystal": {
+            "parts": {
+                "ms_enemy_ice_crystal_0FD058": { "start": 1036562, "end": 1036670, "type": "Code" }
+            }
+        }
+    },
+    "leos_lab": {
+        "ll_town_models_actors": {
+            "parts": {
+                "ll_effect_model_release_023E87": { "start": 146886, "end": 146893, "type": "Code" }
+            }
+        }
+    },
+    "magridds_castle": {
+        "mc_castle_dungeon_enemies": {
+            "parts": {
+                "mc_enemy_wraithe_0FE045": { "start": 1040639, "end": 1040904, "type": "Code" }
             }
         }
     }

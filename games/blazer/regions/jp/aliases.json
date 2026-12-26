@@ -949,6 +949,7 @@
     "loc_0141F8": "IrisAdvanceIn",
     "loc_014209": "IrisDone",
     "loc_0FDD75": "ll_enemy_catapult_boulder_0FDD75",
+    "unmapped_0609F6": "data_anim_weapon_overlay",
     "unmapped_068000": "data_anim_palette_cycles",
     "unmapped_06B800": "data_anim_palette_cycles"
   }
