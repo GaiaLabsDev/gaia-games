@@ -73,7 +73,7 @@ Which room each other list belongs to needs the dialogue text.
 
 | Routine | What it does |
 |---|---|
-| `BaseFlagsSet` | Sets the flags every shop and inn text relies on: 2 (always), 1 cleared (never), 600 + jade and 620 + magic for those the player owns, 8 and 9 for the two illnesses, 67 when the item list is full |
+| `BaseFlagsSet` | Run before every shop, inn, arena text, talk and menu, and at each room load; sets the flags the texts test: 2 (always), 1 cleared (never), 600 + jade and 620 + magic for those the player owns, 8 and 9 for the two illnesses, 67 when the item list is full |
 | `ShopListBuild` | Copies the entries of a shop list whose flag is set to `$0100` |
 | `GoldPay` | Takes the price from the gold; carry set when there is not enough |
 | `ShieldSellPrice` | Half the price of a shield, scaled by the endurance left |
