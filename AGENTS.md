@@ -30,7 +30,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 ## Your folders
 
-`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours.
+`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours. `plans/requests.md` and `plans/messages.md` are shared: change them only with `npm run request` and `npm run message`, never with an editor. Each call changes one entry and commits that file at once, so nobody's change is lost to an older copy, and `npm run commit` refuses a change to them that goes backwards.
 
 ## When something is missing or wrong
 
@@ -50,37 +50,45 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 **The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
 
-**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Its status tag follows the id; write `{open}`, or none:
+**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Write it with the command, which takes the next id and sets `{open}`:
+
+```powershell
+npm run request <game> -- new "cut a part inside a chain" --topic=blocks --case="iog jp, code_0A1B2C, ..." --tested="raw bytes, the US twin, a dry run (local/iog/specs/r3.json)" --blocks="plan item 14" --smallest="..."
+```
+
+It writes:
 
 ```markdown
 - [ ] R3 {open} `blocks`: cut a part inside a chain
-  Case: iog jp, `code_0A1B2C`. Tested: raw bytes, the US twin, a dry run (`local/iog/specs/r3.json`).
-  Blocks: plan item 14. Smallest change that would do: ...
+  Case: iog jp, code_0A1B2C, ...
+  Tested: raw bytes, the US twin, a dry run (local/iog/specs/r3.json)
+  Blocks: plan item 14
+  Smallest change that would do: ...
 ```
 
-A tool agent answers in the entry: it changes the tag and adds `Kit (<date>, <status>):` lines under your text, and changes nothing else in `local/<game>/`. That is the one exception to "Your folders". The tags:
+A tool agent answers in the entry with `npm run request <game> -- kit R3 <status> ...`: it changes the tag and adds a `Kit (<date>, <status>):` line under your text, and changes nothing else in `local/<game>/`. That is the one exception to "Your folders". The tags:
 
 | Tag | Means | You |
 |---|---|---|
 | `{open}` | Not looked at yet | Wait, the item stays parked |
 | `{accepted}` | A tool agent will build it | Wait |
 | `{needs-user}` | User must decide; the `Kit` line holds the question | Wait |
-| `{declined}` | Not needed: the `Kit` line says what to run instead | Try it. It works: tick `[x]`, unpark. It does not: write why under the entry, set `{open}` |
+| `{declined}` | Not needed: the `Kit` line says what to run instead | Try it. It works: `done R3`, unpark. It does not: `reopen R3 "<why>"` |
 | `{built <branch> <commit>}` | Built, waiting for User to merge | Wait |
 | `{released <commit>}` | In the tools you run | Retest |
 
-**When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: tick `[x]` and unpark the plan item. It does not: write what you saw under the entry, set `{open}`, and go on. Only you tick `[x]` on your own requests.
+**When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: `npm run request <game> -- done R3` and unpark the plan item. It does not: `npm run request <game> -- reopen R3 "<what you saw>"`, and go on. Only you tick your own requests. Also: `note R3 "<text>"` adds a line (a narrower case), `withdraw R3 "<why>"` closes one you no longer need, `npm run request <game>` lists the open ones.
 
 ## Messages
 
-`local/<game>/plans/messages.md` holds messages for whoever works on the game next: findings of a review, or instructions. `npm start <game>` prints the open ones in full. User writes them, or an agent that User asked to.
+`local/<game>/plans/messages.md` holds messages for whoever works on the game next: findings of a review, or instructions. `npm start <game>` prints the open ones in full. User writes them, or an agent that User asked to, with `npm run message <game> -- new "<title>" "<what to do, and how to see that it is done>"`.
 
 ```markdown
 - [ ] M1 (2026-12-25): `types.json` holds dead entries
   What was found, what to do, and how to see that it is done.
 ```
 
-Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, write under it what you saw. Done: tick `[x]` and add a line on what you did. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
+Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, say what you saw with `npm run message <game> -- note M1 "<text>"`. Done: `npm run message <game> -- done M1 "<what you did>"`. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
 
 ## Stop and ask User only when
 
