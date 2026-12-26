@@ -2009,7 +2009,7 @@
                 "event15_block_slide_speeds": { "start": 1332892, "end": 1332908, "type": "Word" },
                 "event15_block_cell_offsets": { "start": 1332908, "end": 1332924, "type": "Word" },
                 "frame_def_1456BC": { "start": 1332924, "end": 1332966, "type": "frame_def" },
-                "anim_def_1456E6": { "start": 1332966, "end": 1332971, "type": "anim_def" },
+                "castle_push_block_anim": { "start": 1332966, "end": 1332971, "type": "anim_def" },
                 "event15_hit_anim": { "start": 1332971, "end": 1332980, "type": "anim_def" }
             }
         },

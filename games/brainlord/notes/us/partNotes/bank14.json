@@ -163,6 +163,7 @@
     "BossPlatinumShrineUpperGfxAlloc": "Takes a sprite sheet, or deletes itself when there is no room.",
     "BossPlatinumShrineWalk": "Walks in its direction until stopped or the run ends, then turns (BossPlatinumShrineRandomTurn).",
     "BossPlatinumShrineWalkPause": "Waits while +$64 counts; when the player stands in box_14C608 waits $40 frames. Otherwise walks in direction +$60 until +$62 of distance is used or it runs into something, then turns at random.",
+    "castle_push_block_anim": "The single frame of the blocks of load events 12 to 15 in the castle; started by Event12GfxShare, Event13GfxShare1, Event14GfxShare and Event15GfxShare.",
     "ChestClosedStart": "Starts the closed chest animation, then ChestClosedWait.",
     "ChestClosedWait": "Closed chest: when the player reaches it and opens it, plays the sound and the opening animation (ChestOpening).",
     "ChestFullClose": "Draws the chest until the animation is uploaded, then closes it again (ChestClosedStart).",

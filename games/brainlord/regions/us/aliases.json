@@ -938,6 +938,7 @@
     "anim_def_144A07": "moving_platform_ridden_anim",
     "anim_def_144C40": "steered_platform_anim",
     "anim_def_144C49": "steered_platform_ridden_anim",
+    "anim_def_1456F5": "castle_push_block_anim",
     "anim_def_1456FA": "event15_hit_anim",
     "anim_def_145B31": "event27_debris_anim",
     "anim_def_145E5B": "chest_closed_anim",
