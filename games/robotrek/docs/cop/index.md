@@ -4,7 +4,7 @@ _Canonical docs for all **251 COP opcodes** (`$00`–`$FA`). Family pages live u
 
 ## Overview
 
-Robotrek scene logic is driven by **actors**: small scripted objects with a 5-byte header and a body of 65816 code that invokes the **COP** (Coprocessor / script) instruction. COP opcodes are dispatched through `code_009EE8` → jump table `code_list_009F10` in `extracted/system/chunk_008000.asm`. Operand layouts are declared in `regions/us/copdef.json`. Scene spawn lists live in `extracted/system/script_meta_028000.asm`.
+Robotrek scene logic is driven by **actors**: small scripted objects with a 5-byte header and a body of 65816 code that invokes the **COP** (Coprocessor / script) instruction. COP opcodes are dispatched through `code_009EE8` → jump table `code_list_009F10` in `extracted/system/chunk_008000.asm`. Operand layouts are declared in `regions/us/copdef.json`. Scene spawn lists live in `extracted/system/map_spawn_lists.asm`.
 
 - Actor definitions found: **866**
 - Actor files scanned: under `extracted/` (`.asm`)

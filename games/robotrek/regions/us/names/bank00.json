@@ -297,5 +297,8 @@
     "58647": "SignExtendByteX16",
     "58677": "AllocateActorBefore",
     "58718": "AllocateActorAfter",
-    "58759": "CopyActorState"
+    "58759": "CopyActorState",
+    "62981": "SpawnMapActors",
+    "63116": "SpawnBattleActors",
+    "63326": "InitActorFromSpawn"
 }

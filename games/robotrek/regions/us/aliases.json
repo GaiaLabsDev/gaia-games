@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "addr_list_038000": "battle_spawn_lists",
     "binary_008A50": "hdma_tm_008A50",
     "binary_0095C6": "hdma_tm_0095C6",
     "byte_00DC1E": "bit_masks_00DC1E",
@@ -284,6 +285,9 @@
     "code_00E535": "AllocateActorBefore",
     "code_00E55E": "AllocateActorAfter",
     "code_00E587": "CopyActorState",
+    "code_00F605": "SpawnMapActors",
+    "code_00F68C": "SpawnBattleActors",
+    "code_00F75E": "InitActorFromSpawn",
     "code_048000": "WaitFrameReadPad",
     "code_0480BA": "EnableNmi",
     "code_0480CB": "DisableNmi",
@@ -311,6 +315,7 @@
     "code_0BF1E2": "FindTreasureAt",
     "code_0BF2C1": "InitEnemyStats",
     "code_0BF46C": "GetGrowthValue",
+    "script_meta_028000": "map_spawn_lists",
     "table_0183E8": "map_exit_lists",
     "unk10_04A4A1": "reg_write_04A4A1",
     "unk13_list_0CEDA8": "bg_setups",
