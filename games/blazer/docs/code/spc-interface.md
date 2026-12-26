@@ -15,7 +15,7 @@
 [`data_engine_tables.asm`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) (`MusicPointerTable`) ·
 [`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) (the `music` records) ·
 [`lib_main_loop_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_main_loop_helpers.asm) (`HandlePauseBanner`) ·
-[`gw_woods_actors_01B98D.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_actors_01B98D.asm) (the restaurant dog) ·
+[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (the restaurant dog) ·
 [`mc_castle_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_of_magridd/mc_castle_actors.asm) (the singer)
 
 ---

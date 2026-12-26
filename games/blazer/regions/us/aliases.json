@@ -1,5 +1,13 @@
 {
   "unreleased": {
+    "gv_village_actors_018000": "gv_village_highlands_actors",
+    "gv_village_actors_019475": "gv_village_houses_actors",
+    "gw_woods_actors_01B98D": "gw_woods_animals_actors",
+    "gw_woods_actors_01D045": "gw_woods_trio_moles_and_dreams_actors",
+    "ms_soul_of_mountain_house_actors_020000": "ms_mountain_house_elders_actors",
+    "ms_soul_of_mountain_house_actors_02100B": "ms_mountain_house_prison_and_race_actors",
+    "se_seabed_sanctuary_actors_0F8000": "se_seabed_sanctuary_mermaids_actors",
+    "se_seabed_sanctuary_actors_0F8D58": "se_seabed_sanctuary_queen_actors",
     "unk16_0FA5AE": "se_push_zones_water_current_0FA5AE"
   }
 }

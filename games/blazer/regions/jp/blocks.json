@@ -925,7 +925,7 @@
                 "binary_01440D": { "start": 84103, "end": 84183, "type": "Binary" }
             }
         },
-        "gv_village_actors_018000": {
+        "gv_village_highlands_actors": {
             "parts": {
                 "asciistring_01848D": { "start": 99469, "end": 99479, "type": "Code" },
                 "gv_npc_bridge_guard_0185A6": { "start": 99750, "end": 99963, "type": "Code" },
@@ -934,7 +934,7 @@
                 "gv_npc_tulip_dream_boundary_0192FF": { "start": 103167, "end": 103402, "type": "Code" }
             }
         },
-        "gv_village_actors_019475": {
+        "gv_village_houses_actors": {
             "parts": {
                 "gv_obj_water_mill_anim_1C_0195AB": { "start": 103851, "end": 103858, "type": "Code" },
                 "gv_obj_water_mill_anim_1D_0195BD": { "start": 103869, "end": 103876, "type": "Code" },
@@ -997,14 +997,14 @@
                 "gv_boss_mantis_arm_003358": { "start": 13144, "end": 13259, "type": "Code" }
             }
         },
-        "gw_woods_actors_01B98D": {
+        "gw_woods_animals_actors": {
             "parts": {
                 "gw_npc_dog_graveyard_guard_01B5E3": { "start": 112099, "end": 112311, "type": "Code" },
                 "gw_npc_squirrel_stump_circler_01BBA9": { "start": 113577, "end": 113795, "type": "Code" },
                 "gw_npc_bird_stump_hint_01C0CD": { "start": 114893, "end": 115064, "type": "Code" }
             }
         },
-        "gw_woods_actors_01D045": {
+        "gw_woods_trio_moles_and_dreams_actors": {
             "parts": {
                 "gw_npc_mole_light_return_voice_01D17D": { "start": 119165, "end": 119279, "type": "Code" },
                 "gw_npc_mole_ghost_ribbon_01D1EF": { "start": 119279, "end": 119482, "type": "Code" },
@@ -1066,7 +1066,7 @@
                 "se_npc_servas_son_01F85F": { "start": 129119, "end": 129314, "type": "Code" }
             }
         },
-        "se_seabed_sanctuary_actors_0F8D58": {
+        "se_seabed_sanctuary_queen_actors": {
             "parts": {
                 "se_npc_dolphin_pearl_ride_0F8F98": { "start": 1019800, "end": 1019807, "type": "Code" }
             }
@@ -1245,7 +1245,7 @@
         }
     },
     "mountain_of_souls": {
-        "ms_soul_of_mountain_house_actors_020000": {
+        "ms_mountain_house_elders_actors": {
             "parts": {
                 "ms_npc_grandpa_wife_magic_020100": { "start": 131328, "end": 131405, "type": "Code" },
                 "code_02014D": { "start": 131405, "end": 131571, "type": "Code" },
@@ -1255,7 +1255,7 @@
                 "ms_npc_mushroom_dream_secret_020C9D": { "start": 134301, "end": 134400, "type": "Code" }
             }
         },
-        "ms_soul_of_mountain_house_actors_02100B": {
+        "ms_mountain_house_prison_and_race_actors": {
             "parts": {
                 "ms_npc_grandpa_lucky_blade_021283": { "start": 135811, "end": 135992, "type": "Code" },
                 "ms_npc_mushroom_short_lives_02177C": { "start": 137084, "end": 137249, "type": "Code" },

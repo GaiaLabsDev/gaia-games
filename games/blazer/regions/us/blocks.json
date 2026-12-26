@@ -319,7 +319,7 @@
                 "StaffRollText": { "start": 90724, "end": 92321, "type": "ASCIIString!" }
             }
         },
-        "gv_village_actors_018000": {
+        "gv_village_highlands_actors": {
             "scene": "grass_valley_village",
             "parts": {
                 "gv_npc_old_man_crab_walk_018000": { "start": 98304, "end": 98551, "type": "Code" },
@@ -337,7 +337,7 @@
                 "gv_npc_tulip_dream_boundary_019365": { "start": 103269, "end": 103541, "type": "Code" }
             }
         },
-        "gv_village_actors_019475": {
+        "gv_village_houses_actors": {
             "scene": "grass_valley_village",
             "parts": {
                 "gv_obj_leos_painting_019475": { "start": 103541, "end": 104004, "type": "Code" },
@@ -442,7 +442,7 @@
                 "gw_boss_light_water_fire_statues_0033C6": { "start": 13254, "end": 15939, "type": "Code" }
             }
         },
-        "gw_woods_actors_01B98D": {
+        "gw_woods_animals_actors": {
             "scene": "woods_of_greenwood",
             "parts": {
                 "gw_npc_dog_restaurant_01B98D": { "start": 113037, "end": 113471, "type": "Code" },
@@ -462,7 +462,7 @@
                 "gw_npc_squirrel_restaurant_01CF41": { "start": 118593, "end": 118853, "type": "Code" }
             }
         },
-        "gw_woods_actors_01D045": {
+        "gw_woods_trio_moles_and_dreams_actors": {
             "scene": "woods_of_greenwood",
             "parts": {
                 "gw_npc_squirrel_billy_01D045": { "start": 118853, "end": 119539, "type": "Code" },
@@ -565,7 +565,7 @@
                 "se_enemy_worm_fragment_004281": { "start": 17025, "end": 17049, "type": "Code" }
             }
         },
-        "se_seabed_sanctuary_actors_0F8000": {
+        "se_seabed_sanctuary_mermaids_actors": {
             "scene": "seabed_sanctuary",
             "parts": {
                 "se_npc_dolphin_servas_dream_0F8000": { "start": 1015808, "end": 1015972, "type": "Code" },
@@ -589,7 +589,7 @@
                 "se_npc_mermaid_guard_east_0F8CCB": { "start": 1019083, "end": 1019224, "type": "Code" }
             }
         },
-        "se_seabed_sanctuary_actors_0F8D58": {
+        "se_seabed_sanctuary_queen_actors": {
             "scene": "seabed_sanctuary",
             "parts": {
                 "se_npc_mermaid_tears_hint_0F8D58": { "start": 1019224, "end": 1019545, "type": "Code" },
@@ -692,7 +692,7 @@
                 "ms_boss_poseidon_004299": { "start": 17049, "end": 18009, "type": "Code" }
             }
         },
-        "ms_soul_of_mountain_house_actors_020000": {
+        "ms_mountain_house_elders_actors": {
             "scene": "soul_of_mountain_house",
             "parts": {
                 "ms_npc_grandpa_room_invite_020000": { "start": 131072, "end": 131317, "type": "Code" },
@@ -710,7 +710,7 @@
                 "ms_npc_mushroom_dream_rod_020F9B": { "start": 135067, "end": 135179, "type": "Code" }
             }
         },
-        "ms_soul_of_mountain_house_actors_02100B": {
+        "ms_mountain_house_prison_and_race_actors": {
             "scene": "soul_of_mountain_house",
             "parts": {
                 "ms_npc_boy_leo_lab_hint_02100B": { "start": 135179, "end": 135311, "type": "Code" },

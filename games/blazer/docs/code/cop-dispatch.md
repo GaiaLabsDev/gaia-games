@@ -13,7 +13,7 @@
 [`cop_actor_fields_animation.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) ·
 [`cop_tiles_spawn_kill.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) ·
 [`copdef.json`](../../regions/us/copdef.json) (operand schema) ·
-[`gv_village_actors_019475.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_actors_019475.asm) (the worked example)
+[`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm) (the worked example)
 
 ---
 
@@ -301,7 +301,7 @@ Most of the 489 `COP` sites of the engine files are engine actors written as scr
 
 *When:* in Grass Valley, in the house at the top of the hill. *Sees:* a painting that shows a strange face; with Leo's Brush equipped the hero is pulled into it. *Why it makes a good example:* its script uses a switch, a spawn, a flag, an item test, a text box and a scene change.
 
-The script is `gv_obj_leos_painting_019475` (meta type `$17`) and its labels in [`gv_village_actors_019475.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_actors_019475.asm):
+The script is `gv_obj_leos_painting_019475` (meta type `$17`) and its labels in [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm):
 
 | Label | Script line | What happens |
 |-------|-------------|--------------|
