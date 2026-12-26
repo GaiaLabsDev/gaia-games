@@ -122,8 +122,8 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:975D-$02:97C9` | 109 | Opcode | Two-phase palette op B | $75 |
 | `$02:97CA-$02:97FD` | 52 | Opcode | Set frame | $08 |
 | `$02:97FE-$02:9841` | 68 | Opcode | Move up | $04 |
-| `$02:9842-$02:9885` | 68 | Opcode | Move down | $05 |
-| `$02:9886-$02:98C9` | 68 | Opcode | Move right | $06 |
+| `$02:9842-$02:9885` | 68 | Opcode | Move right | $05 |
+| `$02:9886-$02:98C9` | 68 | Opcode | Move down | $06 |
 | `$02:98CA-$02:990D` | 68 | Opcode | Move left | $07 |
 | `$02:990E-$02:9960` | 83 | Opcode | Blit sprite | $0C |
 | `$02:9961-$02:99BC` | 92 | Opcode | Wait | $09 |
@@ -134,7 +134,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:9B38-$02:9B85` | 78 | Opcode | Toggle class-2 flag | $83 |
 | `$02:9B86-$02:9BB2` | 45 | Opcode | Class-2 call $C55B | $81 |
 | `$02:9BB3-$02:9BDF` | 45 | Opcode | Class-2 call $C560 | $82 |
-| `$02:9BE0-$02:9C3E` | 95 | Opcode | Timed toggle A=4 | $8F |
+| `$02:9BE0-$02:9C3E` | 95 | Opcode | Hop 4 | $8F |
 | `$02:9C3F-$02:9C66` | 40 | Opcode | Display data call | $80 |
 | `$02:9C67-$02:9CCA` | 100 | Data | Embedded bytecode streams (4 streams) | - |
 | `$02:9CCB-$02:9CEE` | 36 | Opcode | Call sub-script $9C7D | $50 |
@@ -228,8 +228,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$02` | `$02:95DB` | 2 | Animation tick | Aux class 2: `$C5BA` with X=`aux+$12`, Y=`aux+$1A`, A=arg; if returned frame is below arg, calls `$8F01` and returns 0 (frees node); else advances 2. |
 | `$03` | `$02:961E` | 2 | Multiply counter | Aux class 2: writes arg to `$4202`, stores `$4216` low to `+$03`; advances 2. |
 | `$04` | `$02:97FE` | 2 | Move up | Aux class 2: `$C592`; aux class 7: `$C3D5`; arg byte; advances 2. |
-| `$05` | `$02:9842` | 2 | Move down | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
-| `$06` | `$02:9886` | 2 | Move right | Aux class 2: `$C597`; aux class 7: `$C3DA`; arg byte; advances 2. |
+| `$05` | `$02:9842` | 2 | Move right | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
+| `$06` | `$02:9886` | 2 | Move down | Aux class 2: `$C597`; aux class 7: `$C3DA`; arg byte; advances 2. |
 | `$07` | `$02:98CA` | 2 | Move left | Aux class 2: `$C59C`; aux class 7: `$C3DF`; arg byte; advances 2. |
 | `$08` | `$02:97CA` | 2 | Set frame | Aux class 2: `$C41B` with arg, then `$C54C`; advances 2. |
 | `$09` | `$02:9961` | 2 | Wait | Aux class 2: `+$02=arg*2`; uses `$C51F` or `$C515` by bit 0; busy while counter is nonzero; advances 2 when zero. |
@@ -313,7 +313,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$82` | `$02:9BB3` | 1 | Class-2 call $C560 | Aux class 2: `$C560` with X=aux pointer; advances 1. |
 | `$83` | `$02:9B38` | 1 | Toggle class-2 flag | Aux class 2: toggles `+$02`; first pass calls `$C565`, second pass calls `$C583`; advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
 | `$84-$8E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$8F` | `$02:9BE0` | 1 | Timed toggle A=4 | Aux class 2: timed two-phase toggle `$C592`/`$C597` with A=`$04`, counter `+$02`; advances 1. |
+| `$8F` | `$02:9BE0` | 1 | Hop 4 | Aux class 2 only: moves the object up 4 pixels (`$C592`), and on the next pass down 4 (`$C597`), counter `+$02` from 2; holds the script (busy) between the two and advances 1 after the second. |
 | `$90` | `$02:9CEF` | 1 | Open sprite window | `$FFCA`, `$C3C1` stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
 | `$91` | `$02:9D5B` | 1 | Close sprite window | `$C3C6` with X=`$7F:8182`, `$FFBB` with X=`$6000`, clears `$7F:8182`; advances 1. |
 | `$92` | `$02:9D1D` | 3 | Window layout params | Uses `$7F:8182`; `$C3D0`, then `$C3CB` with A=`$0F` and args data[1..2] plus computed coordinates; advances 3. |
@@ -385,7 +385,7 @@ Three streams used by the `$7C` child controller. The stream bytes are decoded w
 
 | Stream | Range | Bytes | Called by | Bytes (hex) / decoded behavior |
 | --- | --- | ---: | --- | --- |
-| `$94ED` | `$02:94ED-$02:94F1` | 5 | `$D0 ED 94` (six children) | `F6 8F 7D F7 FF`: `$F6` pushes `$94EE`; loop `$8F` (timed toggle A=4), `$7D` (busy 1), `$F7` (jump to `$94EE`); `$FF` unreachable. |
+| `$94ED` | `$02:94ED-$02:94F1` | 5 | `$D0 ED 94` (six children) | `F6 8F 7D F7 FF`: `$F6` pushes `$94EE`; loop `$8F` (hop 4), `$7D` (busy 1), `$F7` (jump to `$94EE`); `$FF` unreachable. |
 | `$94F2` | `$02:94F2-$02:94F6` | 5 | `$40 F2 94` (one child) | `F6 DF 7D F7 FF`: `$F6` pushes `$94F3`; loop `$DF` (timed alternation `$C85F`/`$C884`), `$7D`, `$F7`; `$FF` unreachable. |
 | `$94F7` | `$02:94F7-$02:9501` | 11 | `$7C` (`$9502`) spawns child id 2 | `D0 ED 94 40 F2 94 F6 EF 7D F7 FF`: spawns six `$94ED` children (`$D0`), one `$94F2` child (`$40`), then loops `$EF` (timed +/-4 adjustment), `$7D`, `$F7`; `$FF` unreachable. |
 

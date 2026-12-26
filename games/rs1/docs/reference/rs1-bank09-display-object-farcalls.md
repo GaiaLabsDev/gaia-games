@@ -23,10 +23,10 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C3C6` | `DisplayObjectOp_CloseSpriteWindow` | `$09:D6F7` | `$09:D6FB-$09:D732` (`SpriteWindowClose`) | CloseSpriteWindow teardown: frees the child chain through `$D510`, releases the screen record through `$02:DD82`/`$02:C785`. |
 | `$02:C3CB` | `DisplayObjectOp_WindowLayoutParams` | `$09:D828` | `$09:D82C-$09:D8A0` (`SpriteWindowSetLayout`) | WindowLayoutParams: maps X/Y through `$D810`, writes `X+$04/$06`, refreshes children, and calls `$F4CB`/`$F2E3`. |
 | `$02:C3D0` | `DisplayObjectOp_WindowLayoutParams` | `$09:D8A1` | `$09:D8A5-$09:D8C1` (`SpriteWindowGetLayoutWord`) | WindowLayoutParams helper: returns the 16-bit word at `X+$18` in `X`. |
-| `$02:C3D5` | `DisplayObjectOp_MoveUp` | `$09:D8C2` | `$09:D8C6-$09:D8E8` (`Class7MoveUp`) | Class-7 MoveUp: subtracts the masked argument from `X+$06`, then calls `$D733`/`$D7EC`. |
-| `$02:C3DA` | `DisplayObjectOp_MoveRight` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`Class7MoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$06`, then calls `$D733`/`$D7EC`. |
-| `$02:C3DF` | `DisplayObjectOp_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`Class7MoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04`, then calls `$D733`/`$D7EC`. |
-| `$02:C3E4` | `DisplayObjectOp_MoveDown` | `$09:D937` | `$09:D93B-$09:D95D` (`Class7MoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$04`, then calls `$D733`/`$D7EC`. |
+| `$02:C3D5` | `DisplayObjectOp_MoveUp` | `$09:D8C2` | `$09:D8C6-$09:D8E8` (`Class7MoveUp`) | Class-7 MoveUp: subtracts the masked argument from `X+$06` (Y), then calls `$D733`/`$D7EC`. |
+| `$02:C3DA` | `DisplayObjectOp_MoveDown` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`Class7MoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$D733`/`$D7EC`. |
+| `$02:C3DF` | `DisplayObjectOp_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`Class7MoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$D733`/`$D7EC`. |
+| `$02:C3E4` | `DisplayObjectOp_MoveRight` | `$09:D937` | `$09:D93B-$09:D95D` (`Class7MoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$04` (X), then calls `$D733`/`$D7EC`. |
 | `$02:C3FD` | `SpriteChainPlace` | `$09:DBED` | `$09:DBF1-$09:DC14` (`SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$02:C402` | `SpriteChainCommit` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
 | `$02:C411` | `SpriteChainAlloc` | `$09:DB2C` | `$09:DB30-$09:DB53` (`AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
@@ -41,10 +41,10 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C579` | `DisplayObjectOp_AssignLinkIndex11`, `DisplayObjectOp_AssignLinkIndex12`, `DisplayObjectOp_AssignLinkIndex00` | `$09:E9FF` | `$09:EA03-$09:EA3B` (`Class2AssignLinkIndex`) | Class-2 C579 body: calls `$F540` and `$02:C6C3`, increments the result unless `$FF`, stores it at `X+$17`. |
 | `$02:C57E` | `DisplayObjectOp_LinkSprite` | `$09:EA62` | `$09:EA66-$09:EAB2` (`LinkSpriteFirstPass`) | LinkSprite first-pass: calls `$EA03`, looks up `$09:EA3C[(X+$17)*2]`, calls `$E9C2` and `$E377`. |
 | `$02:C583` | `DisplayObjectOp_LinkSprite`, `DisplayObjectOp_ToggleClass2Flag` | `$09:EAB3` | `$09:EAB7-$09:EAF0` (`LinkSpriteSecondPass`) | LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. |
-| `$02:C592` | `DisplayObjectOp_MoveUp`, `DisplayObjectOp_TimedToggleA4` | `$09:EB41` | `$09:EB45-$09:EB6A` (`Class2MoveUp`) | Class-2 MoveUp: subtracts the masked argument from `X+$06`, then calls `$E571`/`$E653`. |
-| `$02:C597` | `DisplayObjectOp_MoveRight`, `DisplayObjectOp_TimedToggleA4` | `$09:EB6B` | `$09:EB6F-$09:EB94` (`Class2MoveRight`) | Class-2 MoveRight: adds the masked argument to `X+$06`, then calls `$E571`/`$E653`. |
-| `$02:C59C` | `DisplayObjectOp_MoveLeft` | `$09:EB95` | `$09:EB99-$09:EBBE` (`Class2MoveLeft`) | Class-2 MoveLeft: subtracts the masked argument from `X+$04`, then calls `$E571`/`$E653`. |
-| `$02:C5A1` | `DisplayObjectOp_MoveDown` | `$09:EBBF` | `$09:EBC3-$09:EBE8` (`Class2MoveDown`) | Class-2 MoveDown: adds the masked argument to `X+$04`, then calls `$E571`/`$E653`. |
+| `$02:C592` | `DisplayObjectOp_MoveUp`, `DisplayObjectOp_Hop4` | `$09:EB41` | `$09:EB45-$09:EB6A` (`Class2MoveUp`) | Class-2 MoveUp: subtracts the masked argument from `X+$06` (Y), then calls `$E571`/`$E653`. |
+| `$02:C597` | `DisplayObjectOp_MoveDown`, `DisplayObjectOp_Hop4` | `$09:EB6B` | `$09:EB6F-$09:EB94` (`Class2MoveDown`) | Class-2 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$E571`/`$E653`. |
+| `$02:C59C` | `DisplayObjectOp_MoveLeft` | `$09:EB95` | `$09:EB99-$09:EBBE` (`Class2MoveLeft`) | Class-2 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$E571`/`$E653`. |
+| `$02:C5A1` | `DisplayObjectOp_MoveRight` | `$09:EBBF` | `$09:EBC3-$09:EBE8` (`Class2MoveRight`) | Class-2 MoveRight: adds the masked argument to `X+$04` (X), then calls `$E571`/`$E653`. |
 | `$02:C5BA` | `DisplayObjectOp_AnimationTick` | `$09:ECD1` | `$09:ECD5-$09:EE61` (`AnimationTick`) | AnimationTick: PPU multiply update, calls `$02:C63B`, adjusts `X+$04/$06/$1A/$1C`, then calls `$E571`/`$E653`. |
 | `$02:C5BF` | `DisplayObjectOp_TwoPhasePaletteOp` | `$09:EE62` | `$09:EE66-$09:EE9B` (`TwoPhasePaletteOpFirstPass`) | TwoPhasePaletteOp first pass: copies `X+$14/$15` to `X+$1E/$1F` when `X+$1E` is `$FF`, then swaps via `XBA`. |
 | `$02:C5C4` | `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:EE9C` | `$09:EEA0-$09:EED3` (`TwoPhasePaletteOpBFirstPass`) | TwoPhasePaletteOpB first pass: copies `X+$1E/$1F` back to `X+$14/$15` when `X+$1E` is not `$FF`, writes `$FF` to `X+$1E/$1F`. |
@@ -78,12 +78,12 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetLayoutWord` | WindowLayoutParams helper; returns word `X+$18` in X. |
 | `$09:D8C2-$09:D8C5` | 4 | Thunk | `Class7MoveUp_Entry` | `JSR $09:D8C6; RTL` -> `Class7MoveUp` |
 | `$09:D8C6-$09:D8E8` | 35 | Body | `Class7MoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
-| `$09:D8E9-$09:D8EC` | 4 | Thunk | `Class7MoveRight_Entry` | `JSR $09:D8ED; RTL` -> `Class7MoveRight` |
-| `$09:D8ED-$09:D90F` | 35 | Body | `Class7MoveRight` | Class-7 MoveRight; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D8E9-$09:D8EC` | 4 | Thunk | `Class7MoveDown_Entry` | `JSR $09:D8ED; RTL` -> `Class7MoveDown` |
+| `$09:D8ED-$09:D90F` | 35 | Body | `Class7MoveDown` | Class-7 MoveDown; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
 | `$09:D910-$09:D913` | 4 | Thunk | `Class7MoveLeft_Entry` | `JSR $09:D914; RTL` -> `Class7MoveLeft` |
 | `$09:D914-$09:D936` | 35 | Body | `Class7MoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
-| `$09:D937-$09:D93A` | 4 | Thunk | `Class7MoveDown_Entry` | `JSR $09:D93B; RTL` -> `Class7MoveDown` |
-| `$09:D93B-$09:D95D` | 35 | Body | `Class7MoveDown` | Class-7 MoveDown; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D937-$09:D93A` | 4 | Thunk | `Class7MoveRight_Entry` | `JSR $09:D93B; RTL` -> `Class7MoveRight` |
+| `$09:D93B-$09:D95D` | 35 | Body | `Class7MoveRight` | Class-7 MoveRight; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
 | `$09:DB2C-$09:DB2F` | 4 | Thunk | `AllocSpriteRecord_Entry` | `JSR $09:DB30; RTL` -> `AllocSpriteRecord` |
 | `$09:DB30-$09:DB53` | 36 | Body | `AllocSpriteRecord` | Allocates a sprite record from the `$7F:81EE` pool with type `A` and marks `+$0A` active. |
 | `$09:DBCF-$09:DBD2` | 4 | Thunk | `CommitSpriteRecord_Entry` | `JSR $09:DBD3; RTL` -> `CommitSpriteRecord` |
@@ -114,12 +114,12 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:EAB7-$09:EAF0` | 58 | Body | `LinkSpriteSecondPass` | LinkSprite/ToggleClass2Flag second pass; calls `$E7AD` (`UpdateDisplayObject`), `$E9C2` (`ObjectSpriteRebuild`). |
 | `$09:EB41-$09:EB44` | 4 | Thunk | `Class2MoveUp_Entry` | `JSR $09:EB45; RTL` -> `Class2MoveUp` |
 | `$09:EB45-$09:EB6A` | 38 | Body | `Class2MoveUp` | Class-2 MoveUp; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
-| `$09:EB6B-$09:EB6E` | 4 | Thunk | `Class2MoveRight_Entry` | `JSR $09:EB6F; RTL` -> `Class2MoveRight` |
-| `$09:EB6F-$09:EB94` | 38 | Body | `Class2MoveRight` | Class-2 MoveRight; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
+| `$09:EB6B-$09:EB6E` | 4 | Thunk | `Class2MoveDown_Entry` | `JSR $09:EB6F; RTL` -> `Class2MoveDown` |
+| `$09:EB6F-$09:EB94` | 38 | Body | `Class2MoveDown` | Class-2 MoveDown; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
 | `$09:EB95-$09:EB98` | 4 | Thunk | `Class2MoveLeft_Entry` | `JSR $09:EB99; RTL` -> `Class2MoveLeft` |
 | `$09:EB99-$09:EBBE` | 38 | Body | `Class2MoveLeft` | Class-2 MoveLeft; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
-| `$09:EBBF-$09:EBC2` | 4 | Thunk | `Class2MoveDown_Entry` | `JSR $09:EBC3; RTL` -> `Class2MoveDown` |
-| `$09:EBC3-$09:EBE8` | 38 | Body | `Class2MoveDown` | Class-2 MoveDown; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
+| `$09:EBBF-$09:EBC2` | 4 | Thunk | `Class2MoveRight_Entry` | `JSR $09:EBC3; RTL` -> `Class2MoveRight` |
+| `$09:EBC3-$09:EBE8` | 38 | Body | `Class2MoveRight` | Class-2 MoveRight; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
 | `$09:ECD1-$09:ECD4` | 4 | Thunk | `AnimationTick_Entry` | `JSR $09:ECD5; RTL` -> `AnimationTick` |
 | `$09:ECD5-$09:EE61` | 397 | Body | `AnimationTick` | AnimationTick; PPU multiply update and child sync. |
 | `$09:EE62-$09:EE65` | 4 | Thunk | `TwoPhasePaletteOpFirstPass_Entry` | `JSR $09:EE66; RTL` -> `TwoPhasePaletteOpFirstPass` |
