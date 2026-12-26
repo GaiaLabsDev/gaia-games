@@ -13,5 +13,8 @@
     "object_script_table": "Entries of 4 bytes from $C4:3E3A to $C4:599A (1,752 in all; formula_scripts is a run inside it): a long pointer to a byte script in banks $C7-$C9 and a flag byte. ObjectScriptStart takes an entry by its offset from $C4:0000 in X; code_108124 tests flag bits 7 and 6. Callers keep such offsets in tables: the weapon records, formula_script_table and the word lists before this table.",
     "weapon_data": "15 weapons of 36 bytes, in the order swords, axes, spears, then the three bazooka shells: +$00 attack power, +$02 name, +$04 and +$06 not known, +$08 eleven offsets of object_script_table entries (scripts for the weapon's moves, not traced one by one), +$1E a number that goes up by 2 per weapon, from $28; +$20, +$22 zero. The name pointers lead to the weapon names in bank $C4.",
     "weapon_descriptions": "Descriptions of the 12 weapons that have one (swords, axes, spears), in the order of their names.",
+    "weapon_flag_addresses": "Per weapon number × 2 (as weapon_table): the RAM byte that holds the weapon's owned flag, $22DA for weapons 1-7, $22DB for 8-13; entry 14 is 0 and is also entry 0 of weapon_flag_masks.",
+    "weapon_flag_masks": "Per weapon number × 2: the bit of the owned flag at weapon_flag_addresses; $02-$80 for weapons 1-7, $01-$20 for 8-13.",
+    "weapon_groups": "Per weapon number × 2: 0 for weapons 1-4, 2 for 5-8, 4 for 9-12, 6 for 13 (the same group for four weapons each; the bazooka of the Casual Run notes is 13). The equipment bonus code compares it with 0. Entry 14 is entry 0 of the descriptions (read from $C4:59F8).",
     "weapon_table": "Pointers to weapon_data by weapon number × 2; entry 0 (no weapon) is 0."
 }
