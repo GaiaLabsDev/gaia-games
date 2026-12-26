@@ -1,5 +1,7 @@
 {
   "unreleased": {
+    "binary_008A50": "hdma_tm_008A50",
+    "binary_0095C6": "hdma_tm_0095C6",
     "code_008199": "CheckPause",
     "code_0081FC": "RunTaskQueue",
     "code_008223": "QueueTask",
@@ -280,6 +282,7 @@
     "code_048111": "Divide16By8",
     "code_04812A": "NextRandom",
     "code_0481EE": "AllocateActorSlot",
-    "code_04820B": "FreeActorSlot"
+    "code_04820B": "FreeActorSlot",
+    "code_0AF26D": "QueueHdmaChannel"
   }
 }

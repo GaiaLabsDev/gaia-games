@@ -5,6 +5,8 @@
     "CopReturnSkip2": "Shared end of COP handlers: writes the script pointer $2C plus 2 into the return address on the stack and returns with RTI, so the script goes on after a 2-byte operand the handler did not consume itself. CopReturnSkip4 does the same for 4 bytes.",
     "CopyActorState": "Copies the first 14 bytes and 10 more bytes of actor X into the new actor (D), marks it ($06 |= $2000, clears $0800; clears bits $BF80 of $08) and zeroes its script state and its fields in $7F00xx, $7F10xx and $7F20xx.",
     "DeferCurrentTask": "Stores currentTask in deferredTask and its resume point after the caller's JSR, then returns to the scheduler (as YieldTask, but queued only by QueueDeferredTask).",
+    "hdma_tm_008A50": "HDMA table for TM ($212C, main screen layers), queued by code_008A43 through QueueHdmaChannel: 31 lines with BG1, BG3 and sprites ($15), 112 lines with sprites only ($10), the rest $15 again.",
+    "hdma_tm_0095C6": "HDMA table for TM ($212C), queued by code_0095B9: 31 + 112 lines with BG1, BG3 and sprites ($15), 80 lines with BG3 only ($04), then $15.",
     "InitTaskQueue": "Empties taskRing and sets the start entries of the fixed tasks (taskEntry for ids 0, 2, 4, ...).",
     "QueueDeferredTask": "Queues deferredTask, if there is one, and clears it.",
     "QueueTask": "Appends task X to taskRing (8-bit A). When the ring would overflow, RunOldestTask runs the oldest queued task first to make room.",

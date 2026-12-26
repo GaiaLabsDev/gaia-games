@@ -320,5 +320,13 @@
     },
     "unk42": {
         "types": [ "&Code", "&Code", "&Code" ]
+    },
+    "hdma-byte": {
+        "discriminator": 0,
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
     }
 }
