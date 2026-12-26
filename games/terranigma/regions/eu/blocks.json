@@ -7668,10 +7668,40 @@
                 "binary_1D7FF1": { "start": 1933297, "end": 1933312, "type": "Binary" }
             }
         },
+        "tile_anims_1D": {
+            "origin": "tile_anims_1D",
+            "parts": {
+                "tile_anim_table_1D": { "start": 1933312, "end": 1933438, "type": "tile_anim_ref" },
+                "tile_anim_step_1D807E": { "start": 1933438, "end": 1933535, "type": "tile_anim_step" },
+                "tile_anim_step_1D84DF": { "start": 1934559, "end": 1935072, "type": "tile_anim_step" },
+                "tile_anim_step_1DA6E0": { "start": 1943264, "end": 1943273, "type": "tile_anim_step" },
+                "tile_anim_step_1DA8E9": { "start": 1943785, "end": 1943794, "type": "tile_anim_step" },
+                "tile_anim_step_1DAAF2": { "start": 1944306, "end": 1944515, "type": "tile_anim_step" },
+                "tile_anim_step_1DAE43": { "start": 1945155, "end": 1945164, "type": "tile_anim_step" },
+                "tile_anim_step_1DB34C": { "start": 1946444, "end": 1946509, "type": "tile_anim_step" },
+                "tile_anim_step_1DBB8D": { "start": 1948557, "end": 1948646, "type": "tile_anim_step" },
+                "tile_anim_step_1DBFA6": { "start": 1949606, "end": 1949639, "type": "tile_anim_step" },
+                "tile_anim_step_1DC3C7": { "start": 1950663, "end": 1950696, "type": "tile_anim_step" },
+                "tile_anim_step_1DC7E8": { "start": 1951720, "end": 1951817, "type": "tile_anim_step" },
+                "tile_anim_step_1DCE49": { "start": 1953353, "end": 1953610, "type": "tile_anim_step" },
+                "tile_anim_step_1DD34A": { "start": 1954634, "end": 1954667, "type": "tile_anim_step" },
+                "tile_anim_step_1DD96B": { "start": 1956203, "end": 1956268, "type": "tile_anim_step" },
+                "tile_anim_step_1DE1AC": { "start": 1958316, "end": 1958381, "type": "tile_anim_step" },
+                "tile_anim_step_1DE5ED": { "start": 1959405, "end": 1959470, "type": "tile_anim_step" },
+                "tile_anim_step_1DEBAE": { "start": 1960878, "end": 1960911, "type": "tile_anim_step" },
+                "tile_anim_step_1DED4F": { "start": 1961295, "end": 1961304, "type": "tile_anim_step" },
+                "tile_anim_step_1DF158": { "start": 1962328, "end": 1962337, "type": "tile_anim_step" },
+                "tile_anim_step_1DF461": { "start": 1963105, "end": 1963114, "type": "tile_anim_step" },
+                "tile_anim_step_1DF4AA": { "start": 1963178, "end": 1963187, "type": "tile_anim_step" },
+                "tile_anim_step_1DF4F3": { "start": 1963251, "end": 1963324, "type": "tile_anim_step" },
+                "tile_anim_step_1DF5BC": { "start": 1963452, "end": 1963461, "type": "tile_anim_step" },
+                "tile_anim_step_1DF7C5": { "start": 1963973, "end": 1963982, "type": "tile_anim_step" },
+                "tile_anim_step_1DF9CE": { "start": 1964494, "end": 1964503, "type": "tile_anim_step" },
+                "tile_anim_step_1DFAD7": { "start": 1964759, "end": 1964768, "type": "tile_anim_step" }
+            }
+        },
         "chunk_1D8000": {
             "parts": {
-                "binary_1D8000": { "start": 1933312, "end": 1933438, "type": "Word" },
-                "binary_1D807E": { "start": 1933438, "end": 1935072, "type": "Binary" },
                 "binary_1DFFFA": { "start": 1966074, "end": 1966080, "type": "Binary" }
             }
         },

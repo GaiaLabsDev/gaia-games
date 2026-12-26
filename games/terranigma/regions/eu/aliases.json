@@ -153,6 +153,8 @@
     "binary_19F082": "scene_record_19F082",
     "binary_1A0000": "MapFlagPatchLists",
     "binary_1C8000": "PaletteAnimSets",
+    "binary_1D8000": "tile_anim_table_1D",
+    "binary_1D807E": "tile_anim_step_1D807E",
     "binary_208000": "PaletteAnimSets20",
     "binary_24FFC7": "motion_table_24FFC7",
     "binary_2D6811": "palettes_2D6811",
@@ -375,6 +377,7 @@
     "code_0690E7": "MapMetaReadPointer",
     "code_0D855D": "MapFlagPatches",
     "code_0D8756": "SceneAreaFind",
-    "code_0DDABD": "item_effect_rts_targets"
+    "code_0DDABD": "item_effect_rts_targets",
+    "tile_anims_1D_more": "tile_anims_1D"
   }
 }
