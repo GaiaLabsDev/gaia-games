@@ -116,6 +116,8 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | C2 | `PARTY_SPEED2` | Bits 2-3 of $11A0 | derived |
 | C3 | `PARTY_SPEED3` | Bits 2-3 of $11A0 | derived |
 | E2 | `TINT_OFF` | No tint | read |
+| E3 | (number kept) | Same as F3: the added colour fades in | read |
+| E4 | (number kept) | Same as E5 | read |
 | E5 | `TINT_SUB` | Subtract the colour in $15F6 at once | read |
 | F0 | `FADE_IN` | Brightness 0 to 15 | read |
 | F1 | `FADE_OUT` | Brightness 15 to 0 | read |
@@ -128,7 +130,7 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | FE | `MOSAIC_DARKEN` | Mosaic grows while the picture darkens | read |
 | FF | `FLASH_WHITE` | 64 frames of white flashes, then a fade from white | read |
 | 1n-8n | (number kept) | Walk or turn the party one path step (section 3) | read |
-| FA, FB | (number kept) | Set and clear bit 7 of $11AD; the effect is an open question | open |
+| FA, FB | (number kept) | Screen shake on and off (bit 7 of $11AD): BG1/BG2 move 2 pixels sideways every 4 frames | read |
 
 ## 3. Path steps (operands of `[MOVE]`)
 
