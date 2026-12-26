@@ -275,6 +275,8 @@
     "212792": "mouse_body_box",
     "212808": "mouse_anims",
     "212816": "mouse_stand_anims",
+    "213074": "eye_peek_anim",
+    "213087": "eye_hit_anim",
     "213140": "eye_unused_anim",
     "213145": "SpawnEye",
     "213203": "EyeHiddenWait",
