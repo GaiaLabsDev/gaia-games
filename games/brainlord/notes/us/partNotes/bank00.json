@@ -118,7 +118,7 @@
     "ItemMagicWallet": "Item $0E.",
     "ItemMagicWalletObject": "Object spawned by ItemMagicWallet.",
     "ItemMasterKey": "Item 4.",
-    "ItemMasterKeyUnused": "Not called; ItemMasterKey only leaves. Sets +$66 = $0F in every Event0AObjectChild, and +$66 and +$68 = $FF in every Event22ObjectChild.",
+    "ItemMasterKeyUnused": "Not called; ItemMasterKey only leaves. Sets +$66 = $0F in every SwitchDoorObject, and +$66 and +$68 = $FF in every OnceSwitchDoorObject.",
     "ItemMeat": "Item $23.",
     "ItemMushroom": "Item $22.",
     "ItemPageCursorMove": "Wraps the cursor below 8 with a sound, and redraws it when the page did not change.",

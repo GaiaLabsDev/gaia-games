@@ -1710,11 +1710,11 @@
                 "Trigger02Text": { "start": 162616, "end": 163703, "type": "Code" }
             }
         },
-        "events_0a_0b_22_23": {
+        "floor_switches_and_doors": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event0A": { "start": 164868, "end": 166082, "type": "Code" }
+                "HeldSwitch": { "start": 164868, "end": 166082, "type": "Code" }
             }
         },
         "proximity_block": {
@@ -1825,13 +1825,13 @@
                 "fixed_slide_boulder_push_steps": { "start": 1328938, "end": 1328954, "type": "Word" }
             }
         },
-        "events_09_20": {
+        "path_platforms": {
             "movable": true,
             "index": 3840,
             "parts": {
                 "frame_def_14473A": { "start": 1328954, "end": 1328975, "type": "frame_def" },
                 "path_platform_anim": { "start": 1328975, "end": 1328980, "type": "anim_def" },
-                "Event09": { "start": 1328980, "end": 1329605, "type": "Code" }
+                "PathPlatform": { "start": 1328980, "end": 1329605, "type": "Code" }
             }
         },
         "steered_platform": {

@@ -171,7 +171,7 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:4263` | 2539 | `shop_jades` | yes |  | text routines 29 to 2D |
 | `$C2:61D3` | 5568 | `text_events` | yes |  | text routines 4D to 79 |
 | `$C2:7793` | 2160 | `triggers` |  |  | doors, tile changes, scene change, tile triggers 02 to 05 and 19 |
-| `$C2:8490` | 1214 | `events_0a_0b_22_23` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
+| `$C2:8490` | 1214 | `floor_switches_and_doors` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
 | `$C2:894E` | 447 | `proximity_block` | yes |  | load event 0C |
 | `$C2:8B0D` | 557 | `events_0d_0f_1a` | yes |  | load events 0D, 0F, 1A |
 | `$C2:8D3A` | 776 | `events_18_33` | yes |  | load events 18, 33 and triggers 25, 33 |
@@ -183,7 +183,7 @@ Load events, tile triggers and text routines used in several areas
 | `$D4:3CF9` | 859 | `boulder` | yes |  | load event 08 |
 | `$D4:4054` | 825 | `chasing_boulder` | yes |  | load event 10 |
 | `$D4:438D` | 956 | `fixed_slide_boulder` | yes |  | load event 11 |
-| `$D4:4749` | 651 | `events_09_20` | yes |  | load events 09, 20 |
+| `$D4:4749` | 651 | `path_platforms` | yes |  | load events 09, 20 |
 | `$D4:4C16` | 947 | `steered_platform` | yes |  | load event 1F |
 | `$D4:5E31` | 914 | `chests` | yes |  | load event 01 |
 | `$D4:61C3` | 599 | `heal_spot` | yes |  | load event 0E |
