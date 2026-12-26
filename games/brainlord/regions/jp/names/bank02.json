@@ -144,6 +144,7 @@
     "139711": "ShopEquipmentOpen",
     "139739": "ShopBuyTradeSellAnythingElse",
     "139772": "ShopBuyTradeSellAnythingElseText",
+    "139794": "ShopNextSlotCursorReset",
     "139810": "ShopEquipmentOpenObject",
     "140018": "ShopBuyTradeSellFarewellWait",
     "140046": "ShopBuyTradeSellFarewellEnd",

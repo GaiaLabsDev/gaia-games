@@ -1690,6 +1690,7 @@
     "code_021ECA": "InnRecordedText",
     "code_021FD6": "TextFn13NameFairyEnd",
     "code_0221DB": "ShopBuyTradeSellAnythingElse",
+    "code_022212": "ShopNextSlotCursorReset",
     "code_02233F": "ShopBuyTradeSellChoseTrade",
     "code_022360": "ShopBuyTradeSellTradeIntroWait",
     "code_022424": "ShopBuyTradeSellItemChosen",
