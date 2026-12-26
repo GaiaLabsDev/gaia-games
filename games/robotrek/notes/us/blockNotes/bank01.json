@@ -1,0 +1,3 @@
+{
+    "map_scroll_areas": "One entry per map (by map number, 500 entries): the area the camera may scroll over, in units of 256 pixels; see SetMapScrollArea. $FF = the whole map."
+}

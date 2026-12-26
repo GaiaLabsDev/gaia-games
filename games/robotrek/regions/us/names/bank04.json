@@ -10,6 +10,7 @@
     "295210": "NextRandom",
     "295406": "AllocateActorSlot",
     "295435": "FreeActorSlot",
+    "299078": "SetMapScrollArea",
     "299268": "UploadSoundDriver",
     "299538": "UploadToApu",
     "304260": "ResetPpuRegisters",

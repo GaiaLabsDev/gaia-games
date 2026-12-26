@@ -37,7 +37,7 @@
                 "code_00FDF9": { "start": 65017, "end": 65242, "type": "Code" }
             }
         },
-        "unk17_table_018000": { "start": 98304, "end": 99304, "type": "unk17", "movable": true },
+        "map_scroll_areas": { "start": 98304, "end": 99304, "type": "scroll-area", "movable": true },
         "combat_map_table_01ABF7": { "start": 109559, "end": 110459, "type": "Word", "movable": true },
         "unk27_01BEE7": { "start": 114407, "end": 115052, "type": "unk27", "movable": true },
         "music_list_01CA3C": { "start": 117308, "end": 117377, "type": "Address", "movable": true },

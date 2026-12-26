@@ -15,6 +15,10 @@
     "1466": "mapEntryX",
     "1470": "mapEntryY",
     "1840": "eventFlags",
+    "2144": "scrollAreaLeft",
+    "2146": "scrollAreaTop",
+    "2148": "scrollAreaWidth",
+    "2150": "scrollAreaHeight",
     "3828": "actorListFirst",
     "3830": "actorListLast"
 }

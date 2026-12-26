@@ -403,5 +403,11 @@
             "Byte",
             "Byte"
         ]
+    },
+    "scroll-area": {
+        "types": [
+            "Byte",
+            "Byte"
+        ]
     }
 }
