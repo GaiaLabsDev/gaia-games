@@ -15,7 +15,7 @@ Evidence marks used below:
 
 `EnemyInit` (`$C3:36A4`, A = enemy id, 56 callers together with its variant `EnemyInitShared`) stores the id in object +`$34`, takes the graphics from `enemy_graphics_03375E` (`$C3:375E`, 72 long pointers), the palette id from `enemy_palettes_033836` (`$C3:3836`, 72 bytes; sprite palettes, `$C1:2400` + id × 32), and calls `EnemyLoadStats` (`$C3:1B5D`).
 
-Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler.
+Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler. Each record is named after the spawn handler of its id (`hunchback_stats` for `$20`) where that handler calls `EnemyInit` with the same id; the others are `enemy_<id>_stats`. Laser turret A (`$0E`) uses the stats of id `$1C`.
 
 | Offset | Size | Meaning | Goes to |
 |---|---|---|---|
