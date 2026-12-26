@@ -190,7 +190,7 @@
     "319654": "FreeDisplayObjectPool",
     "319684": "AllocDisplayObject",
     "319784": "GetChildSpriteRecord",
-    "319812": "ComputePaletteAddress",
+    "319812": "SpriteLayoutAddress",
     "319935": "QueuePaletteUpload",
     "320004": "FieldSpriteSheetPointer",
     "320083": "BuildDisplayObject",
@@ -224,11 +224,11 @@
     "321853": "FindDisplayObject",
     "321910": "PaletteB_Entry",
     "321914": "PaletteB",
-    "321982": "PaletteA_Entry",
-    "321986": "PaletteA",
+    "321982": "ObjectSpriteRebuild_Entry",
+    "321986": "ObjectSpriteRebuild",
     "322047": "Class2AssignLinkIndex_Entry",
     "322051": "Class2AssignLinkIndex",
-    "322108": "palette_a_args",
+    "322108": "kind_sprite_layouts",
     "322146": "LinkSpriteFirstPass_Entry",
     "322150": "LinkSpriteFirstPass",
     "322227": "LinkSpriteSecondPass_Entry",
@@ -304,7 +304,6 @@
     "324957": "BattleUnit0GetField0A_Entry",
     "324961": "BattleUnit0GetField0A",
     "324987": "data_09F57B",
-    "326912": "face_sprite_mask",
-    "326921": "face_sprite_offsets",
-    "327072": "view_palette_index"
+    "326912": "sprite_layouts",
+    "327072": "view_layout_index"
 }

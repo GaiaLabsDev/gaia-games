@@ -3263,5 +3263,19 @@
       "Byte",
       "Byte"
     ]
+  },
+  "sprite-layout-3x3": {
+    "types": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
   }
 }

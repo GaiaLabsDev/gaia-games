@@ -35,9 +35,9 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C524` | `DisplayObjectOp_QueueAnimation`, `Palette820C_Rotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
 | `$02:C52E` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `Palette820C_Save`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
 | `$02:C53D` | `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB`, `DisplayObjectOp_DrawSprite`, `DisplayObjectOp_LinkSprite` | `$09:E373` | `$09:E377-$09:E3DC` (`UploadDescriptorToVram`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
-| `$02:C565` | `DisplayObjectOp_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`QueueDescriptorUpload`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`PaletteA`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
+| `$02:C565` | `DisplayObjectOp_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`QueueDescriptorUpload`), `$E323` (`BuildDisplayObjectPair`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildField`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildFieldB`). |
 | `$02:C56F` | `DisplayObjectOp_PaletteB` | `$09:E976` | `$09:E97A-$09:E9BD` (`PaletteB`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
-| `$02:C574` | `DisplayObjectOp_PaletteA`, `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`PaletteA`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
+| `$02:C574` | `DisplayObjectOp_PaletteA`, `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`ObjectSpriteRebuild`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
 | `$02:C579` | `DisplayObjectOp_AssignLinkIndex11`, `DisplayObjectOp_AssignLinkIndex12`, `DisplayObjectOp_AssignLinkIndex00` | `$09:E9FF` | `$09:EA03-$09:EA3B` (`Class2AssignLinkIndex`) | Class-2 C579 body: calls `$F540` and `$02:C6C3`, increments the result unless `$FF`, stores it at `X+$17`. |
 | `$02:C57E` | `DisplayObjectOp_LinkSprite` | `$09:EA62` | `$09:EA66-$09:EAB2` (`LinkSpriteFirstPass`) | LinkSprite first-pass: calls `$EA03`, looks up `$09:EA3C[(X+$17)*2]`, calls `$E9C2` and `$E377`. |
 | `$02:C583` | `DisplayObjectOp_LinkSprite`, `DisplayObjectOp_ToggleClass2Flag` | `$09:EAB3` | `$09:EAB7-$09:EAF0` (`LinkSpriteSecondPass`) | LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. |
@@ -104,14 +104,14 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:E480-$09:E53F` | 192 | Body | `Class2Enter` | Class-2 toggle/enter body. |
 | `$09:E976-$09:E979` | 4 | Thunk | `PaletteB_Entry` | `JSR $09:E97A; RTL` -> `PaletteB` |
 | `$09:E97A-$09:E9BD` | 68 | Body | `PaletteB` | Palette B body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`BuildDisplayObject`), `$E7AD` (`UpdateDisplayObject`). |
-| `$09:E9BE-$09:E9C1` | 4 | Thunk | `PaletteA_Entry` | `JSR $09:E9C2; RTL` -> `PaletteA` |
-| `$09:E9C2-$09:E9FE` | 61 | Body | `PaletteA` | Palette A body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`BuildDisplayObject`). |
+| `$09:E9BE-$09:E9C1` | 4 | Thunk | `ObjectSpriteRebuild_Entry` | `JSR $09:E9C2; RTL` -> `ObjectSpriteRebuild` |
+| `$09:E9C2-$09:E9FE` | 61 | Body | `ObjectSpriteRebuild` | Palette A body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`BuildDisplayObject`). |
 | `$09:E9FF-$09:EA02` | 4 | Thunk | `Class2AssignLinkIndex_Entry` | `JSR $09:EA03; RTL` -> `Class2AssignLinkIndex` |
 | `$09:EA03-$09:EA3B` | 57 | Body | `Class2AssignLinkIndex` | Class-2 C579 body; calls `$F540` (`GetObjectField0C`) and `$02:C6C3`. |
 | `$09:EA62-$09:EA65` | 4 | Thunk | `LinkSpriteFirstPass_Entry` | `JSR $09:EA66; RTL` -> `LinkSpriteFirstPass` |
-| `$09:EA66-$09:EAB2` | 77 | Body | `LinkSpriteFirstPass` | LinkSprite first pass; calls `$EA03` (`Class2AssignLinkIndex`), `$E9C2` (`PaletteA`), `$E377` (`UploadDescriptorToVram`). |
+| `$09:EA66-$09:EAB2` | 77 | Body | `LinkSpriteFirstPass` | LinkSprite first pass; calls `$EA03` (`Class2AssignLinkIndex`), `$E9C2` (`ObjectSpriteRebuild`), `$E377` (`UploadDescriptorToVram`). |
 | `$09:EAB3-$09:EAB6` | 4 | Thunk | `LinkSpriteSecondPass_Entry` | `JSR $09:EAB7; RTL` -> `LinkSpriteSecondPass` |
-| `$09:EAB7-$09:EAF0` | 58 | Body | `LinkSpriteSecondPass` | LinkSprite/ToggleClass2Flag second pass; calls `$E7AD` (`UpdateDisplayObject`), `$E9C2` (`PaletteA`). |
+| `$09:EAB7-$09:EAF0` | 58 | Body | `LinkSpriteSecondPass` | LinkSprite/ToggleClass2Flag second pass; calls `$E7AD` (`UpdateDisplayObject`), `$E9C2` (`ObjectSpriteRebuild`). |
 | `$09:EB41-$09:EB44` | 4 | Thunk | `Class2MoveUp_Entry` | `JSR $09:EB45; RTL` -> `Class2MoveUp` |
 | `$09:EB45-$09:EB6A` | 38 | Body | `Class2MoveUp` | Class-2 MoveUp; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
 | `$09:EB6B-$09:EB6E` | 4 | Thunk | `Class2MoveRight_Entry` | `JSR $09:EB6F; RTL` -> `Class2MoveRight` |

@@ -1084,7 +1084,7 @@
             "scene": "display_objects",
             "parts": {
                 "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
-                "palette_a_args": { "start": 322108, "end": 322146, "type": "palette-a-args" },
+                "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "palette-a-args" },
                 "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }
         },
@@ -1107,9 +1107,9 @@
             "parts": {
                 "InitTileBuffer_Entry": { "start": 323406, "end": 324987, "type": "Code" },
                 "data_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
-                "face_sprite_mask": { "start": 326912, "end": 326921, "type": "Byte" },
-                "face_sprite_offsets": { "start": 326921, "end": 327072, "type": "Byte" },
-                "view_palette_index": { "start": 327072, "end": 327680, "type": "Word" }
+                "sprite_layouts": { "start": 326912, "end": 327072, "type": "sprite-layout-3x3" },
+                "view_layout_index": { "start": 327072, "end": 327200, "type": "Byte" },
+                "view_sprite_layouts": { "start": 327200, "end": 327680, "type": "sprite-layout-3x3" }
             }
         },
         "map_record_index": {

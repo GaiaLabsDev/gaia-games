@@ -2,7 +2,7 @@
     "bg1_scroll": "BG1 scroll of the display engine (bg1Scroll): add to or subtract from X or Y, plain or only while bg1ScrollGate is set, staged into the shadows and written to the PPU (BG1ScrollFlush).",
     "display_object_create": "Create, update, draw, find, free and destroy display objects and their child sprites.",
     "display_object_movement": "Bodies of the display script ops that move an object (up, down, left, right, by signed pairs), the animation tick, and the two-phase palette op.",
-    "display_object_palettes": "Bodies of the display script palette ops (PaletteA, PaletteB), linked sprites and object counters.",
+    "display_object_palettes": "Bodies of the display script palette op PaletteB, ObjectSpriteRebuild (the sprite of a display object rebuilt from a layout), linked sprites and object counters.",
     "display_object_pool": "The display object table (displayObjectTable): allocate an object, build its sprite pair and palette, and queue its descriptor for upload to VRAM.",
     "oam_sprites": "The sprite records of the display engine (spriteRecords): allocate, change and free them, and rebuild and upload the OAM shadow (oamShadow) when one changed.",
     "palette_buffers": "Rotate, save and restore of the two palettes whose addresses are in palette819A and palette819C, and the queue of their rows for upload.",

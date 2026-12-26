@@ -1,8 +1,11 @@
 {
   "unreleased": {
+    "ComputePaletteAddress": "SpriteLayoutAddress",
     "ComputePaletteSlot": "FieldSpriteSheetPointer",
     "EventOp_03_CallScript": "EventOp_03_CallCode",
     "FieldCmd_Tint": "FieldCmd_EventReload",
+    "PaletteA": "ObjectSpriteRebuild",
+    "PaletteA_Entry": "ObjectSpriteRebuild_Entry",
     "code_001A40": "WindowShapeShow",
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",
@@ -30,7 +33,7 @@
     "data_0482AC": "SoundSampleSlotsUpdateAll",
     "data_09B000": "sprite_frame_pointers",
     "data_09C6BE": "tile_pattern_handlers",
-    "data_09EA3C": "palette_a_args",
+    "data_09EA3C": "kind_sprite_layouts",
     "data_09EF25": "TransferToVram_AfterMove",
     "data_1EB13B": "tile_palettes_2bit",
     "display_object_lookup": "formation_roll_thresholds",
@@ -39,6 +42,7 @@
     "display_object_lookup_tables": "formation_tables",
     "display_object_lookup_words": "formation_fixed",
     "do_script_011CA0": "sprite_window_close_script",
+    "face_sprite_mask": "sprite_layouts",
     "field1800": "temp1800",
     "field1802": "temp1802",
     "field1805": "stepScrollLeft",
@@ -82,6 +86,7 @@
     "field18EA": "mapArgsPointer",
     "field18EC": "mapObjectSet",
     "field18FD": "npcFacingSaved",
-    "unknown1206": "frameWaitFlag"
+    "unknown1206": "frameWaitFlag",
+    "view_palette_index": "view_layout_index"
   }
 }

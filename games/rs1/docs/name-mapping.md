@@ -1749,7 +1749,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E0A6 | `Bank09_FreeDisplayObjectPool` | `FreeDisplayObjectPool` | `FreeDisplayObjectPool` | kept |
 | $E0C4 | `Bank09_AllocDisplayObject` | `AllocDisplayObject` | `AllocDisplayObject` | kept |
 | $E128 | `Bank09_GetChildSpriteRecord` | `GetChildSpriteRecord` | `GetChildSpriteRecord` | kept |
-| $E144 | `Bank09_ComputePaletteAddress` | `ComputePaletteAddress` | `ComputePaletteAddress` | kept |
+| $E144 | `Bank09_ComputePaletteAddress` | `SpriteLayoutAddress` | `SpriteLayoutAddress` | kept |
 | $E1BF | `Bank09_QueuePaletteUpload` | `QueuePaletteUpload` | `QueuePaletteUpload` | kept |
 | $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
 | $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
@@ -1783,8 +1783,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E93D | `Bank09_FindDisplayObject` | `FindDisplayObject` | `FindDisplayObject` | kept |
 | $E976 | `Bank09_Thunk_E976` | `PaletteB_Entry` | `PaletteB_Entry` | probable |
 | $E97A | `Bank09_PaletteB` | `PaletteB` | `PaletteB` | probable |
-| $E9BE | `Bank09_Thunk_E9BE` | `PaletteA_Entry` | `PaletteA_Entry` | probable |
-| $E9C2 | `Bank09_PaletteA` | `PaletteA` | `PaletteA` | probable |
+| $E9BE | `Bank09_Thunk_E9BE` | `ObjectSpriteRebuild_Entry` | `ObjectSpriteRebuild_Entry` | probable |
+| $E9C2 | `Bank09_PaletteA` | `ObjectSpriteRebuild` | `ObjectSpriteRebuild` | probable |
 | $E9FF | `Bank09_Thunk_E9FF` | `Class2AssignLinkIndex_Entry` | `Class2AssignLinkIndex_Entry` | probable |
 | $EA03 | `Bank09_Class2AssignLinkIndex` | `Class2AssignLinkIndex` | `Class2AssignLinkIndex` | probable |
 | $EA62 | `Bank09_Thunk_EA62` | `LinkSpriteFirstPass_Entry` | `LinkSpriteFirstPass_Entry` | kept |
