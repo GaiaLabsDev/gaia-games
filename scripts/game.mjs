@@ -17,7 +17,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSyn
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mustPass } from './results.mjs';
+import { mustPass, mustPassAt } from './results.mjs';
 import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -148,8 +148,8 @@ const coreVersion = () => JSON.parse(readFileSync(join(coreDist, '../package.jso
 const inputOf = game => inputHash(game.folder, join(game.localDir, 'patches', game.region), coreDist);
 
 /** Extracts, tests and builds, and puts the result into the working copy of the truth */
-async function produce(game, dir) {
-    const input = inputOf(game), rom = romOf(game), mayFail = !mustPass(root, game.manifest.id, game.region);
+async function produce(game, dir, must = mustPass(root, game.manifest.id, game.region)) {
+    const input = inputOf(game), rom = romOf(game), mayFail = !must;
     await extract(game, rom);
     let passed = false, artifacts = {};
     try { passed = (await byteExactTest(game, rom)).passed; } catch (error) { console.log(`Byte-exact test: ${error.message}`); }
@@ -195,10 +195,11 @@ async function accept(game) {
     try {
         if (fromCommit !== undefined) {
             temp = mkdtempSync(join(tmpdir(), 'gaia-truth-'));
-            from = `commit ${filesAtCommit(root, fromCommit, `games/${game.manifest.id}`, temp).slice(0, 10)}`;
+            const commit = filesAtCommit(root, fromCommit, `games/${game.manifest.id}`, temp);
+            from = `commit ${commit.slice(0, 10)}`;
             const folder = join(temp, 'games', game.manifest.id);
             const old = { ...await core.loadGameFolder(folder, game.region, { allowCode: true }), localDir: join(temp, 'work'), extractedDir: join(temp, 'work/extracted'), rebuiltDir: join(temp, 'work/rebuilt'), romVariable: game.romVariable };
-            await produce(old, dir);
+            await produce(old, dir, mustPassAt(root, commit, game.manifest.id, game.region, temp));
         } else if (!hasTruth(dir)) await produce(game, dir);
         else if (lastState(dir)?.input !== inputOf(game)) throw new Error(`the map, the patches or gaia-core changed since the last compare. Look at it first: npm run compare ${name}`);
         const { passed, mayFail } = lastState(dir);

@@ -78,6 +78,13 @@ test('what went down fails on main and warns on dev, unless the changelog says w
     assert.deepEqual(check({ show, branch: 'main' }).errors, []);
 });
 
+test('a region that no longer passes is an error on every branch, whatever the changelog says', t => {
+    const { write, put, check } = repository(t), show = path => path === 'metrics/one/us.json' ? JSON.stringify(make(500, 250)) : null;
+    write('games/one/CHANGELOG.md', '- Metrics us: it does not pass at the moment\n');
+    put(500, 250, { test: 'fail' });
+    assert.match(check({ show, today: '2026-12-27' }).errors.join(), /does not pass the byte-exact test any more/);
+});
+
 test('setbacks name the groups and parts', () => {
     const now = make(480, 300, { verified: { bytes: 300, disputed: 7 }, lists: { ...make(0, 0).lists, disputed: [{ name: 'font' }] } });
     assert.deepEqual(setbacks(make(500, 300), now), ['7 more bytes are disputed: font', '20 more bytes are Binary: system -20']);

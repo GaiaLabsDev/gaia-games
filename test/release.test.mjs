@@ -84,6 +84,8 @@ test('a release tests, measures and commits; a region that passed once must pass
     assert.equal(json('metrics/demo/us.json').folder, folderId(root, 'demo'), 'the metrics name the released folder');
     assert.deepEqual(await reportProblems(root, 'demo'), []);
 
+    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did at an earlier commit/);
+    clean();
     await run('minor', 'PASS', 'PASS');
     assert.equal(json('releases/demo.json').regions.us.passedSince, '1.2.0');
     assert.equal(json('releases/demo.json').regions.jp.passedSince, '1.3.0');

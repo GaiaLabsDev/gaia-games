@@ -15,7 +15,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readd
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { folderId } from './results.mjs';
+import { folderId, mustPass } from './results.mjs';
 import { toolState } from './tools.mjs';
 
 const readJson = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : null;
@@ -157,6 +157,8 @@ export function checkMetrics(root, { mappedOf, show = null, branch = 'dev', toda
                 if (mapped.bytes !== report.mapped.bytes || mapped.binary !== report.mapped.binary) say(errors, `the report says that ${report.mapped.bytes} bytes are mapped and ${report.mapped.binary} are Binary; the map says ${mapped.bytes} and ${mapped.binary}. Nobody writes a report by hand; ${again}`);
                 if (JSON.stringify(traces) !== JSON.stringify([...report.traces].sort())) say(level('stale'), `was measured with other traces than those in metrics/${id}/traces; ${again}`);
             }
+            // Not a number that may go down with a reason
+            if (old?.test === 'pass' && report.test !== 'pass' && old.rom.sha1 === sha1) say(errors, 'does not pass the byte-exact test any more');
             const worse = old && old.rom.sha1 === sha1 ? setbacks(old, report) : [];
             if (worse.length) {
                 const file = `games/${id}/CHANGELOG.md`, text = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '';
@@ -201,6 +203,7 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         if (command === 'check') { if (!await check(root, args)) process.exitCode = 1; }
         else if (command === 'run' && id && existsSync(join(root, 'games', id, 'game.json'))) {
             const reports = testAndMeasure(root, id, region, { top: args.find(a => a.startsWith('--top='))?.slice(6) });
+            if (args.includes('--write')) for (const { region: lost } of reports.filter(r => r.test !== 'pass' && mustPass(root, id, r.region))) throw new Error(`nothing written: ${id} ${lost} does not pass the byte-exact test, and did before. Repair the map, then measure again`);
             if (args.includes('--write')) for (const report of reports) { writeReport(root, report); console.log(`Wrote ${reportPath(id, report.region)}`); }
         } else throw new Error('usage: npm run metrics <game> [<region>] [-- --write --top=N], npm run metrics:check');
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }

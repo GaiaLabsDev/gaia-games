@@ -218,6 +218,9 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
             const result = { PASS: 'pass', 'MAY FAIL': 'fail', FAIL: 'fail' }[state] ?? 'not tested', passedSince = passedRelease(previous, region, sha1) ?? (result === 'pass' ? version : null);
             return [region, { rom: sha1, result, ...(passedSince ? { passedSince } : {}) }];
         }));
+        // `npm test` knows more than the last release: a region that passed at a commit since then says FAIL, not MAY FAIL
+        const lost = results.filter(r => r.state === 'FAIL' && regions[r.region] && !regions[r.region].passedSince).map(r => r.region);
+        if (lost.length) throw new Error(`no release: ${lost.join(', ')} does not pass, and did at an earlier commit`);
         const missing = Object.entries(regions).filter(([, r]) => r.result === 'not tested' || (r.result !== 'pass' && r.passedSince));
         if (missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'was not tested or has no ROM' : `does not pass, and did in ${r.passedSince}`}`).join(', ')}`);
 

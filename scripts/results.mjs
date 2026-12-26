@@ -25,6 +25,13 @@ export function passedRelease(report, region, sha1) {
     return tested.passedSince ?? (tested.result === 'pass' ? report.version : null);
 }
 
+/** The same for the map of an older commit, unpacked at `at`: what the reports of that commit say, or its game.json before there were reports */
+export function mustPassAt(root, commit, id, region, at) {
+    const show = path => { try { return JSON.parse(execFileSync('git', ['show', `${commit}:${path}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; } };
+    const { sha1, unfinished } = readJson(join(at, 'games', id, 'game.json')).regions[region], report = show(`metrics/${id}/${region}.json`);
+    return report ? passedRelease(show(`releases/${id}.json`), region, sha1) !== null || (report.test === 'pass' && report.rom.sha1 === sha1) : !unfinished;
+}
+
 /**
  * Whether a region must pass the byte-exact test: it did in a release, or at the last commit with a metrics report.
  * Before that it may fail, so that a map can grow in the open.

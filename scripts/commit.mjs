@@ -100,14 +100,18 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
     const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
-    let made = null;
+    let made = null, last, tools, result;
     if (changed()) {
-        const before = fingerprint(root, path), last = lastCommit(root, id), tools = toolBuilds(toolState(root));
-        const result = gate(root, id), problems = gateProblems(result, last);
+        const before = fingerprint(root, path);
+        last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id);
+        const problems = gateProblems(result, last);
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
         for (const report of Object.values(result.metrics ?? {})) writeReport(root, report);
         made = commitGame(root, id, message);
+    }
+    // Only a report was different, and measuring gave the committed one again: nothing is left to commit
+    if (made) {
         mkdirSync(local, { recursive: true });
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
