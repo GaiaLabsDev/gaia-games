@@ -21,8 +21,8 @@ Jump tables over an actor byte. `[25]` switches on spawn/focus param `$04`; `[26
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `25` | `switch_param` | 14 | high | Byte, Byte, &Code… | `code_00A733` |
-| `26` | `switch_counter` | 5 | high | Byte, Byte, &Code… | `code_00A762` |
+| `25` | `switch_param` | 14 | high | Byte, Byte, &Code… | `CopSwitchParam` |
+| `26` | `switch_counter` | 5 | high | Byte, Byte, &Code… | `CopSwitchCounter` |
 
 **Family call-site total:** 19
 
@@ -44,7 +44,7 @@ COP [2x] ( #lo, #hi, &case_lo, &case_lo+step, …, &case_hi )
 | If selector **> hi** | fall through **after** the table | same |
 | If selector **< lo** | still indexes (`sel−lo`); usually avoid | same |
 
-`$04` is loaded from actor pool offset `$0004` at DP setup (`code_00E587`) — instance/spawn param (credits chickens `LDA $04` / `LS` for anim variant).  
+`$04` is loaded from actor pool offset `$0004` at DP setup (`CopyActorState`) — instance/spawn param (credits chickens `LDA $04` / `LS` for anim variant).  
 `$22` is a free actor-local (scripts/`STA $22` in menus); often a mode or step counter.
 
 ## Opcodes
@@ -54,7 +54,7 @@ COP [2x] ( #lo, #hi, &case_lo, &case_lo+step, …, &case_hi )
 - **Confidence:** high
 - **Preferred name:** `switch_param`
 - **Aliases:** `switch_byte`, `switch_on_04`, `branch_table_04`
-- **Handler:** `code_00A733` @ `extracted/system/chunk_008000.asm:5354-5384`
+- **Handler:** `CopSwitchParam` @ `extracted/system/chunk_008000.asm:5354-5384`
 - **Parameters:** `Byte` lo, `Byte` hi, then `(hi−lo)/2+1` × `&Code` (variable-length conditions)
 - **Usage count:** 14
 
@@ -62,7 +62,7 @@ COP [2x] ( #lo, #hi, &case_lo, &case_lo+step, …, &case_hi )
 
 ```asm
 ; Handler (complete)
-code_00A733 {
+CopSwitchParam {
     TYX
     LDA [$2C]
     INC $2C
@@ -128,7 +128,7 @@ RTL
 - **Confidence:** high
 - **Preferred name:** `switch_counter`
 - **Aliases:** `switch_byte_alt`, `switch_on_22`, `branch_table_22`
-- **Handler:** `code_00A762` @ `extracted/system/chunk_008000.asm:5386-5418`
+- **Handler:** `CopSwitchCounter` @ `extracted/system/chunk_008000.asm:5386-5418`
 - **Parameters:** `Byte` lo, `Byte` hi, then `(hi−lo+1)` × `&Code`
 - **Usage count:** 5
 
@@ -138,7 +138,7 @@ Same control flow as `[25]`, but selector is **`$22`**, and `(sel − lo)` is **
 
 ```asm
 ; Handler (complete)
-code_00A762 {
+CopSwitchCounter {
     TYX
     LDA [$2C]
     INC $2C

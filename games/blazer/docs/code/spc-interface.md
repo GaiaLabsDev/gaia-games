@@ -56,7 +56,7 @@ flowchart TD
 
 Scene music takes a shorter road (`UploadSceneMusic`: `$F0`, `$FF`, upload, start command) because the scene loader already owns the frame; the scene side of it is in [scene-area-warp-loading.md](scene-area-warp-loading.md) (§"Music: `LoadSceneMusic` and `UploadSceneMusic`") and only the SPC side is described here.
 
-Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own. ARAM addresses are written `ARAM $xxxx`.
+Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. ARAM addresses are written `ARAM $xxxx`.
 
 **Related:** [audio/spc-engine.md](../audio/spc-engine.md) · audio/spc-disassembly.md · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [cop-dispatch.md](cop-dispatch.md) · [wram-memory-map.md](../wram-memory-map.md)
 
@@ -382,7 +382,7 @@ No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I056_questions.md`: OQ-I056-1 (once or twice per pulse), OQ-I056-2 (what the dog's 0 and 1 sound like), OQ-I056-3 (bit 6 and bit 5 of `$48`), OQ-I056-4 (`EnableNmi` inside the work phase), OQ-I056-5 (the stall and the fade length in frames) and OQ-I056-6 (what the 38 sound ids are). The same file records the static answers to OQ-I024-1 (the two bytes of the sound word), OQ-I025-2 (the fade is a fade-out), OQ-I013-6 (`$F2` and `$01` at the pause), OQ-I035-3 (the dog), OQ-I042-6 (the stream format) and the static half of OQ-I043-1. Earlier questions this document relies on: OQ-I041-6 (track `$13`), OQ-I042-5 (the sine-wave mover), OQ-I011-1 (dp`$2E`), OQ-I005-20 (the NMI and the work phase).
+The questions this document could not settle are in [open questions, I056](../walkthrough/open-questions.md#i056): OQ-I056-1 (once or twice per pulse), OQ-I056-2 (what the dog's 0 and 1 sound like), OQ-I056-3 (bit 6 and bit 5 of `$48`), OQ-I056-4 (`EnableNmi` inside the work phase), OQ-I056-5 (the stall and the fade length in frames) and OQ-I056-6 (what the 38 sound ids are). The same file records the static answers to OQ-I024-1 (the two bytes of the sound word), OQ-I025-2 (the fade is a fade-out), OQ-I013-6 (`$F2` and `$01` at the pause), OQ-I035-3 (the dog), OQ-I042-6 (the stream format) and the static half of OQ-I043-1. Earlier questions this document relies on: OQ-I041-6 (track `$13`), OQ-I042-5 (the sine-wave mover), OQ-I011-1 (dp`$2E`), OQ-I005-20 (the NMI and the work phase).
 
 ---
 

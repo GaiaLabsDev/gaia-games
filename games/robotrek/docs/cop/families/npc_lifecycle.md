@@ -19,13 +19,13 @@ _Deep-audited ops: `[6E]`, `[6F]`, `[70]`_
 
 ### Flag `#$000F`
 
-Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that the scene has been "reset" — NPCs gated by `[6E]`/`[6F]` should not exist. Typically set by story-progression events that change the map's NPC population.
+Tested via `TestEventFlag` against the `$0730` bitfield. When set, signals that the scene has been "reset" — NPCs gated by `[6E]`/`[6F]` should not exist. Typically set by story-progression events that change the map's NPC population.
 
 ### Helpers
 
 | Routine | Purpose |
 |---------|---------|
-| `code_00DBEF` | Test flag in `$0730` bitfield (carry set if bit is set) |
+| `TestEventFlag` | Test flag in `$0730` bitfield (carry set if bit is set) |
 | `code_04FD4E` | Actor self-destruct: unlink from actor chain, push slot to free pool |
 | `code_04BE0E` | Walk-off-and-destroy: turns off collision, walks toward nearest screen edge, self-destructs |
 
@@ -41,9 +41,9 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `6E` | `npc_spawn_gate` | 15 | high | (none) | `code_00BA36` |
-| `6F` | `npc_idle_guard` | 14 | high | (none) | `code_00BA4B` |
-| `70` | `npc_busy_wait` | 0 | high | Byte | `code_00BA82` |
+| `6E` | `npc_spawn_gate` | 15 | high | (none) | `CopNpcSpawnGate` |
+| `6F` | `npc_idle_guard` | 14 | high | (none) | `CopNpcIdleGuard` |
+| `70` | `npc_busy_wait` | 0 | high | Byte | `CopNpcBusyWait` |
 
 **Family call-site total:** 29
 
@@ -52,13 +52,13 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 #### COP [6E] — `npc_spawn_gate` (destroy self if scene-reset flag set)
 
 - **Preferred name:** `npc_spawn_gate`
-- **Handler:** `code_00BA36`
+- **Handler:** `CopNpcSpawnGate`
 - **Parameters:** none
 - **Usage count:** 15
 
 ##### What it does
 
-1. Test flag `#$000F` via `code_00DBEF`
+1. Test flag `#$000F` via `TestEventFlag`
 2. If flag **clear** → continue script (NPC spawns normally)
 3. If flag **set** → `JSL code_04FD4E` (self-destruct: unlink actor, free slot) → halt
 
@@ -73,13 +73,13 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 ```
 
 - **WRAM:** `$2C`
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 - **JSL:** `code_04FD4E`
 
 #### COP [6F] — `npc_idle_guard` (scene-reset + interaction-busy gate)
 
 - **Preferred name:** `npc_idle_guard`
-- **Handler:** `code_00BA4B`
+- **Handler:** `CopNpcIdleGuard`
 - **Parameters:** none
 - **Usage count:** 14
 
@@ -107,12 +107,12 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 ```
 
 - **WRAM:** `$06`, `$0E`, `$28`, `$2A`, `$2C`
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 
 #### COP [70] — `npc_busy_wait` (yield while interaction-busy; unused)
 
 - **Preferred name:** `npc_busy_wait`
-- **Handler:** `code_00BA82`
+- **Handler:** `CopNpcBusyWait`
 - **Parameters:** Byte (delay value → `$0E`)
 - **Usage count:** 0
 

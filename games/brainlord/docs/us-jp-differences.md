@@ -57,10 +57,12 @@ Helmets, shields and the other armor are the same. The enemy records are at the 
 
 Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM and to `$0280` in the Japanese one. The code of the Abell Ruins and Platinum Shrine bosses clears bits 1 and 2 of the object's +`$38` in several more places in the US ROM. What that changes in the fight is not known.
 
+Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuinsMoveBump`, `BossPlatinumShrineMove` and `BossPlatinumShrineFlee` first clear bits 1 and 2 of the object status; the Japanese routines do not. `BossPlatinumShrineMove` and `BossPlatinumShrineFlee` also use the speed table `$1834` in the US game and `$1825` in the Japanese one.
+
 ## Menus and system
 
-- **Sound setting.** The Japanese settings menu has a third line, サウンド, for stereo or mono. The US menu ends after two lines. Its routine is still in the US ROM (`code_001D3A`), but no menu names it.
-- **Selling equipment.** The US shops with a trade-in refuse an equipped item without a price ("I can't buy that…", `code_022345` to `code_02239C`). The Japanese ROM has no such check.
+- **Sound setting.** The Japanese settings menu has a third line, サウンド, for stereo or mono. The US menu ends after two lines. Its routine is still in the US ROM (`MenuSoundModeOpen`), but no menu names it.
+- **Selling equipment.** The US shops with a trade-in refuse an equipped item without a price ("I can't buy that…": `ShopBuyTradeSellChoseTrade` tests flag 3 and the equipped item, then `ShopBuyTradeSellCantBuy` and `ShopBuyTradeSellCantBuyText`). The Japanese `ShopBuyTradeSellChoseTrade` only shows its text, and the two routines after it do not exist.
 - **Name entry.** The letter grid holds Latin letters instead of kana, with other layout tables. The US code also skips the input right after the grid is drawn (`$03A0`).
 - **Status display.** The US ROM has one more copy routine to VRAM, `PlayerStartSubVram`; the Japanese ROM uses `GoldDrawStatusVram` there.
 - **Objects made from a record.** The US code also clears `$090C` and `$090E`.
@@ -68,7 +70,7 @@ Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM 
 ## Title
 
 - One title frame (`frame_def_00002E`) has 51 pieces in the US ROM and 31 in the Japanese one.
-- The US title sequence has one more step (`TitleSequenceStep2`) and other waiting times.
+- The US title sequence has one more step (`TitleSeqReloadScreenOn`) and other waiting times.
 
 ## Texts
 
@@ -79,17 +81,20 @@ Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM 
 | Staff roll | `$D0:0000`, 2,139 bytes | `$C1:BE96`, 1,709 bytes |
 | Dictionary | 39 entries | 36 entries |
 
-1,609 Japanese texts have a US partner (`plans/mapping/specs/p13-text-pairs.json`: US address, Japanese address). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
+1,609 Japanese texts have a US partner (paired by a script of the first pass; the list is not kept). 154 Japanese and 142 US texts have none, or none that the scripts could find. The font at `$C7:4000` is drawn anew; the character codes are in [text.md](code/text.md#japanese-rom).
 
 ## Data
 
-- The table `map_entries_0657E1` has one entry more in the US ROM; the title leads to another entry.
+- The table `new_game_map_entries` has one entry more in the US ROM; the title leads to another entry.
 - `$C5:484F` holds one more empty trigger list in the Japanese ROM.
-- `tiles_055CC9` has four tile numbers more in the Japanese ROM.
+- `cell_collapse_tiles` has four tile numbers more in the Japanese ROM.
 - `toronto_metatiles` is 32 bytes and `castle_6_map` 4 bytes smaller in the Japanese ROM. What the bytes change on the map was not looked at.
 
 ## How this was found
 
-`scripts/analysis/jp-crosswalk.mjs` lines the two ROMs up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. `port-to-jp.mjs` then carries blocks, files, names and overrides over. `bash scripts/analysis/regenerate-jp.sh` runs all of it and rebuilds the Japanese ROM: SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`, the same as a rebuild of the ROM as plain bytes.
+A byte alignment of the two ROMs (2026-12-22) lined them up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. The first Japanese map was carried over from the US one along these runs, and its byte-exact test passes (SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`). That carried-over map is not verified by hand yet: from 2026-12-25 the Japanese region grows alongside the US one, and every block is checked against the Japanese code itself, also where it equals the US block.
 
 The code differences come from comparing the two listings. The balance tables come from the item and enemy records, all of which were compared.
+
+- Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`) and seen in Mesen2 (2026-12-25): with both bits set on the three Abell Ruins boss slots, US cleared them as soon as each slot started to move (main body after about 40 frames, its parts when their move step began); JP kept them for the whole 300 frames watched, through the same states.
+

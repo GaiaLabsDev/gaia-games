@@ -176,7 +176,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `object_movement` | $02:F399-$02:FEE9 | 2897 | 5 (5 code) | Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point. |
 | `object_palettes` | $02:FEEA-$02:FF83 | 154 | 2 (2 code) | Object palette effects. |
 | `display_far_entries` | $02:FF84-$02:FFCE | 75 | 3 (3 code) | Far stubs at the end of bank $02. |
-| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then data_09B000: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
+| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
 | `tile_rows` | $09:C000-$09:C7E1 | 2018 | 4 (4 code) | Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. |
 | `bg1_scroll` | $09:C7E2-$09:C9F7 | 534 | 1 (1 code) | BG1 scroll steps. |
 | `palette_buffers` | $09:C9F8-$09:CB13 | 284 | 2 (1 code) | Palettes at $7F:819A and $819C. |
@@ -189,10 +189,10 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `display_object_create` | $09:E406-$09:E975 | 1392 | 1 (1 code) | Create, draw, free objects. |
 | `display_object_palettes` | $09:E976-$09:EB40 | 459 | 3 (2 code) | Palette effects, links. |
 | `display_object_movement` | $09:EB41-$09:EED3 | 915 | 1 (1 code) | Moves, positions, animation tick. |
-| `vram_transfers` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Direct transfers. |
-| `tile_objects` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Objects built from tiles, face sprites. |
-| `display_object_lookup_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The display object lookup: display_object_lookup, its buckets, blocks and words. |
-| `display_unread_data` | $1E:8408-$1E:A207 | 7680 | 2 | bank1e_8408_data and bank1e_20a3_zero: no reader found yet. |
+| `mem_copy_chunked` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Block copy (MVN) of the display engine, was vram_transfers. |
+| `battle_units` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Battle units (party members and monsters at $7F:6000), sprite layouts; was tile_objects. |
+| `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
+| `monster_data` | $1E:8408-$1E:A207 | 7680 | 7 | Formation cell and chance tables, monster records and gear lists, zero fill; was display_unread_data. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
 | `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 4 | display_object_records (read by RecordDispatch) and display_object_descriptor_table (read by CreateDisplayObject), with the unread bytes between them. |
 | `display_objects` | $1E:D0F8-$1E:FFFF | 12040 | 274 | The display object scripts: display_object_pointers and the do_script records they point to. |
@@ -236,7 +236,6 @@ Title screen assets, loaded by the bank $03 title code.
 | --- | --- | ---: | --- | --- |
 | `title_screen` | $03:8210-$03:85C4 | 949 | 3 (2 code) | Title menu, save check. |
 | `title_unread_table` | $03:BCB7-$03:BFFF | 841 | 1 | title_gap_bcb7 ($03:BCB7, 841 bytes): no reader found. |
-| `title_palettes` | $03:DC80-$03:DCFF | 128 | 1 | title_data_dc80 ($03:DC80): TitleRestart, TitleScreenSetup and EndingScreenSetup copy $40, $80 or $100 bytes of it to $7F:2B90. |
 
 ## world_map/world_tables
 

@@ -12,7 +12,7 @@ Occupy or vacate cells in `$7FA000`, and probe terrain / blocked state. High nib
 
 - `$7FA000` — collision / occupancy map
 - `code_0AF4B6` — pixel XY → cell index
-- `code_00E510`→`E517` — signed cell offsets ×16
+- `ReadOperandByteSx16`→`E517` — signed cell offsets ×16
 - `$7F0012`/`$14` — footprint W/H when sum ≥ 3
 - `[48]`/`[49]` leave results in `$30`
 
@@ -25,12 +25,12 @@ Occupy or vacate cells in `$7FA000`, and probe terrain / blocked state. High nib
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `44` | `solid_on` | 453 | high | (none) | `code_00AF56` |
-| `45` | `solid_off` | 213 | high | (none) | `code_00AF67` |
-| `46` | `solid_on_at` | 145 | high | Byte, Byte (signed cells) | `code_00AF78` |
-| `47` | `solid_off_at` | 82 | high | Byte, Byte (signed cells) | `code_00AF91` |
-| `48` | `sample_tile_at` | 3 | high | Byte, Byte (signed cells) | `code_00AFAA` |
-| `49` | `probe_blocked` | 9 | high | (none) | `code_00AFC3` |
+| `44` | `solid_on` | 453 | high | (none) | `CopSolidOn` |
+| `45` | `solid_off` | 213 | high | (none) | `CopSolidOff` |
+| `46` | `solid_on_at` | 145 | high | Byte, Byte (signed cells) | `CopSolidOnAt` |
+| `47` | `solid_off_at` | 82 | high | Byte, Byte (signed cells) | `CopSolidOffAt` |
+| `48` | `sample_tile_at` | 3 | high | Byte, Byte (signed cells) | `CopSampleTileAt` |
+| `49` | `probe_blocked` | 9 | high | (none) | `CopProbeBlocked` |
 
 **Family call-site total:** 905
 
@@ -41,14 +41,14 @@ Occupy or vacate cells in `$7FA000`, and probe terrain / blocked state. High nib
 - **Confidence:** high (handler + `$7FA000` walkthrough + call-site audit)
 - **Preferred name:** `solid_on`
 - **Aliases:** `occupy_tile`, `set_collision`, `mark_solid`
-- **Handler:** `code_00AF56` @ `extracted/system/chunk_008000.asm:6559-6568` → `code_00E257`
+- **Handler:** `CopSolidOn` @ `extracted/system/chunk_008000.asm:6559-6568` → `code_00E257`
 - **Parameters:** (none)
 - **Usage count:** 453
 
 ##### What it does
 
 ```asm
-code_00AF56 {
+CopSolidOn {
     TYX
     LDA $00
     STA $34                   ; sprite X
@@ -99,7 +99,7 @@ Often paired with `[45]` when leaving / recruiting / vanishing (110 files use bo
 - **Confidence:** high
 - **Preferred name:** `solid_off`
 - **Aliases:** `vacate_tile`, `clear_collision`, `unmark_solid`
-- **Handler:** `code_00AF67` @ `extracted/system/chunk_008000.asm:6571-6580` → `code_00E2D2`
+- **Handler:** `CopSolidOff` @ `extracted/system/chunk_008000.asm:6571-6580` → `code_00E2D2`
 - **Parameters:** (none)
 - **Usage count:** 213
 
@@ -146,20 +146,20 @@ Credits puppets and cutscene actors spam `[45]` when sprites leave the stage.
 - **Confidence:** high
 - **Preferred name:** `solid_on_at`
 - **Aliases:** `solid_at_offset`, `occupy_offset`
-- **Handler:** `code_00AF78` @ `extracted/system/chunk_008000.asm:6583-6597` → `code_00E257`
+- **Handler:** `CopSolidOnAt` @ `extracted/system/chunk_008000.asm:6583-6597` → `code_00E257`
 - **Parameters:** `Byte` dx, `Byte` dy — **signed cell deltas**
 - **Usage count:** 145
 
 ##### What it does
 
 ```asm
-code_00AF78 {
+CopSolidOnAt {
     TYX
-    JSR $&code_00E510         ; read Byte; fall into E517
+    JSR $&ReadOperandByteSx16         ; read Byte; fall into E517
     CLC
     ADC $00
     STA $34                   ; X + dx*16
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     CLC
     ADC $02
     STA $36                   ; Y + dy*16
@@ -168,7 +168,7 @@ code_00AF78 {
 }
 ```
 
-`code_00E510` has **no `RTS`** — it falls into `code_00E517`, which sign-extends bit7 and `ASL×4` (cell → pixel). So `#FF` = −1 cell, `#FE` = −2, `#01` = +1.
+`ReadOperandByteSx16` has **no `RTS`** — it falls into `SignExtendByteX16`, which sign-extends bit7 and `ASL×4` (cell → pixel). So `#FF` = −1 cell, `#FE` = −2, `#01` = +1.
 
 ##### Why / how used
 
@@ -198,7 +198,7 @@ Top offsets: `(#01,#00)`, `(#FF,#00)`, `(#00,#01)`, `(#00,#FF)`, diagonals, `(#0
 - **Confidence:** high
 - **Preferred name:** `solid_off_at`
 - **Aliases:** `solid_at_offset_alt` (old), `vacate_offset`
-- **Handler:** `code_00AF91` @ `extracted/system/chunk_008000.asm:6599-6612` → `code_00E2D2`
+- **Handler:** `CopSolidOffAt` @ `extracted/system/chunk_008000.asm:6599-6612` → `code_00E2D2`
 - **Parameters:** `Byte` dx, `Byte` dy — same signed-cell encoding as `[46]`
 - **Usage count:** 82
 
@@ -231,7 +231,7 @@ COP [47] ( #00, #FF )
 - **Confidence:** high (helper + all 3 call sites read `$30`)
 - **Preferred name:** `sample_tile_at`
 - **Aliases:** `read_collision`, `probe_terrain`, `solid_at_offset_alt2` (old misnomer — **does not paint**)
-- **Handler:** `code_00AFAA` @ `extracted/system/chunk_008000.asm:6615-6628` → `code_00E114`
+- **Handler:** `CopSampleTileAt` @ `extracted/system/chunk_008000.asm:6615-6628` → `code_00E114`
 - **Parameters:** `Byte` dx, `Byte` dy — signed cells (same as `[46]`)
 - **Usage count:** 3
 
@@ -283,14 +283,14 @@ Only three sites: `actor_0BD8F4` `(#00,#00)`, and two in `chunk_0B8000` (`(#00,#
 - **Confidence:** high
 - **Preferred name:** `probe_blocked`
 - **Aliases:** `test_collision`, `collision_check`, `solid_refresh` (old misnomer — **does not refresh/paint**)
-- **Handler:** `code_00AFC3` @ `extracted/system/chunk_008000.asm:6631-6640` → `code_00E1AD`
+- **Handler:** `CopProbeBlocked` @ `extracted/system/chunk_008000.asm:6631-6640` → `code_00E1AD`
 - **Parameters:** (none) — uses current `$00`/`$02`
 - **Usage count:** 9
 
 ##### What it does
 
 ```asm
-code_00AFC3 {
+CopProbeBlocked {
     TYX
     LDA $00
     STA $34
@@ -361,6 +361,6 @@ All 9 sites immediately `LDA $30` (`BEQ` / `BNE` / `CMP #$000F`).
 | `[48]` | `sample_tile_at` | no (read lo nibble) | `$30` = terrain |
 | `[49]` | `probe_blocked` | no (read lo+hi) | `$30` = `$0F` if blocked |
 
-Shared: `$34`/`$36` pixel probe point; `code_0AF4B6` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `code_00E510`→`E517` (signed cell × 16).
+Shared: `$34`/`$36` pixel probe point; `code_0AF4B6` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `ReadOperandByteSx16`→`E517` (signed cell × 16).
 
 > **Neighbor family:** `[4A]`/`[4B]` use the **same cell index** but read `$7EA000` (tile id), not `$7FA000` (collision).

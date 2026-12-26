@@ -51,7 +51,7 @@ Because the dialogue renderer waits through `RunSubFrame`, it needs the NMI off 
 
 This document covers the renderers and everything that feeds them. The location-name table as scene data is in [scene-area-warp-loading.md](scene-area-warp-loading.md) and [areas-and-scenes.md](../areas-and-scenes.md); the BG3 page upload and the DMA are in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md); the frame around a sub-frame is in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); the COP operand rules are in [cop-dispatch.md](cop-dispatch.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` in most strings (OQ-I008-15).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` in most strings (OQ-I008-15).
 
 **Related:** [cop-dispatch.md](cop-dispatch.md) · [actor-system.md](actor-system.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 
@@ -401,7 +401,7 @@ Three banner strings live beside the location table and are only listed here: `L
 
 ## Open Questions
 
-New in this iteration (see `plans/extracted-audit/questions/I052_questions.md`):
+New in this iteration (see [open questions, I052](../walkthrough/open-questions.md#i052)):
 
 - **OQ-I052-1** (GAP): the standard box holds four lines and the fifth `[N]` scrolls it; derived from `AdvanceDialogueLine` and the origin `$0408`, not run.
 - **OQ-I052-2** (GAP): B starts a talk and also swings the sword; what keeps the swing from happening when a talk starts is not traced.

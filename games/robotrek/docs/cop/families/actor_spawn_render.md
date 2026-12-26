@@ -2,14 +2,14 @@
 
 Nine opcodes that allocate a new actor and link it into the **render execution chain** (`$0EF6` / `$24`–`$26`). The spawned actor receives a far code pointer as its script entry point and optionally receives position offsets, flag configuration, and/or an actor-local counter value.
 
-This family is the **render-chain mirror** of the [main-chain actor spawn](actor_spawn.md) family (`[A2]`–`[A8]`). Both use the same slot allocator (`code_0481EE`) and field initializer (`code_00E587`), but link into different chains.
+This family is the **render-chain mirror** of the [main-chain actor spawn](actor_spawn.md) family (`[A2]`–`[A8]`). Both use the same slot allocator (`AllocateActorSlot`) and field initializer (`CopyActorState`), but link into different chains.
 
 ## Overview
 
 All nine ops share the same core sequence:
-1. Allocate a free actor slot via `code_0481EE` (pool at `$56`)
+1. Allocate a free actor slot via `AllocateActorSlot` (pool at `$56`)
 2. Link the new actor into the render chain
-3. Initialize via `code_00E587` (copy parent fields `$00`–`$0C`, reset actor state)
+3. Initialize via `CopyActorState` (copy parent fields `$00`–`$0C`, reset actor state)
 4. Read a far code pointer from the script → store in `$28`/`$2A` (child's entry point)
 5. Optionally read position, flags, and/or counter words
 6. Store parent reference → `$7F0022,X`
@@ -19,10 +19,10 @@ All nine ops share the same core sequence:
 
 | Method | Ops | Helper | Chain global | Links |
 |--------|-----|--------|-------------|-------|
-| **Head insert** | `[A9]` | direct `code_0481EE` | `$0EF6` | new→head; `$24` = old head, `$26` = 0 |
-| **Child insert** | `[AA]`–`[B1]` | `code_00E55E` | `$0EF6` (tail) | new→child of parent; `$24`/`$26` doubly-linked |
+| **Head insert** | `[A9]` | direct `AllocateActorSlot` | `$0EF6` | new→head; `$24` = old head, `$26` = 0 |
+| **Child insert** | `[AA]`–`[B1]` | `AllocateActorAfter` | `$0EF6` (tail) | new→child of parent; `$24`/`$26` doubly-linked |
 
-Note: The render chain uses `$24`/`$26` with **reversed roles** compared to the main chain. In `code_00E55E`, `$24` stores the parent (back-link) and `$26` is the forward link; in `code_00E535` (main chain) it's the opposite.
+Note: The render chain uses `$24`/`$26` with **reversed roles** compared to the main chain. In `AllocateActorAfter`, `$24` stores the parent (back-link) and `$26` is the forward link; in `AllocateActorBefore` (main chain) it's the opposite.
 
 ### Combinatorial dimensions
 
@@ -48,12 +48,12 @@ All nine ops are used in practice. Compared to the main-chain family, this famil
 
 Allocates a new actor and inserts it at the **head** of the render execution chain (`$0EF6`). The child receives a far code pointer and a flags word.
 
-### Handler: `code_00C503`
+### Handler: `CopSpawnRenderHead`
 
 ```
-code_00C503:
+CopSpawnRenderHead:
   TYX : PHX : PHD
-  JSL code_0481EE          ; Allocate free slot → Y
+  JSL AllocateActorSlot          ; Allocate free slot → Y
   LDX $0EF6               ; X = current render chain head
   TYA : TCD                ; DP = new actor
   STX $24                  ; new.$24 = old head (back-link)
@@ -61,7 +61,7 @@ code_00C503:
   STZ $26                  ; new.$26 = 0 (no predecessor)
   STA $0EF6                ; $0EF6 = new actor (becomes head)
   LDA $03, S : TAX         ; X = parent slot
-  JSR code_00E587          ; Init: copy parent → new, reset fields
+  JSR CopyActorState          ; Init: copy parent → new, reset fields
   PLD : TYX                ; X = new actor
   ; Read operands:
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
@@ -93,7 +93,7 @@ code_00C503:
 | `#$2000` | 2 | Player host: interrupt handler processes |
 | `#$0000` | 2 | Reward/item acquisition: item get fanfare processes |
 
-Unlike `[A2]` (main chain head), `[A9]` does **not** force `$06 |= #$2000`. However, `code_00E587` already sets `$06 |= #$2000` during initialization, so the flag word effectively replaces (not augments) the init value.
+Unlike `[A2]` (main chain head), `[A9]` does **not** force `$06 |= #$2000`. However, `CopyActorState` already sets `$06 |= #$2000` during initialization, so the flag word effectively replaces (not augments) the init value.
 
 ### Usage (14 sites)
 
@@ -121,12 +121,12 @@ COP [A9] ( @code_0BE7E3, #$0000 )
 
 The simplest render-chain child spawn — only a far code pointer. This is the **most-used spawn opcode** in the game and the workhorse for creating child actors.
 
-### Handler: `code_00C54A`
+### Handler: `CopSpawnRenderChild`
 
 ```
-code_00C54A:
+CopSpawnRenderChild:
   TYX : PHX
-  JSR code_00E55E           ; Allocate + link as render child
+  JSR AllocateActorAfter           ; Allocate + link as render child
   TYX                       ; X = new actor
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
   STA $0028, X
@@ -155,12 +155,12 @@ Ubiquitous across all actor types — cutscene directors, the player host, syste
 
 Child spawn with a word written to the actor-local counter `$22`. This allows the parent to pass a mode/subtype value to the child.
 
-### Handler: `code_00C570`
+### Handler: `CopSpawnRenderChildCounter`
 
 ```
-code_00C570:
+CopSpawnRenderChildCounter:
   TYX : PHX
-  JSR code_00E55E           ; Allocate + link as render child
+  JSR AllocateActorAfter           ; Allocate + link as render child
   TYX
   LDA [$2C] : INC $2C×2 : STA $0028, X   ; @Code lo
   LDA [$2C] : INC $2C : AND #$00FF : STA $002A, X  ; @Code bank
@@ -184,14 +184,14 @@ The `$22` value typically selects a sub-behavior in the spawned child (read via 
 
 ## `[AC]` — `spawn_render_child_flags`
 
-Child spawn with a flags word written to `$06`. Allows the parent to configure the child's actor flags beyond the defaults set by `code_00E587`.
+Child spawn with a flags word written to `$06`. Allows the parent to configure the child's actor flags beyond the defaults set by `CopyActorState`.
 
-### Handler: `code_00C59F`
+### Handler: `CopSpawnRenderChildFlags`
 
 ```
-code_00C59F:
+CopSpawnRenderChildFlags:
   TYX : PHX
-  JSR code_00E55E
+  JSR AllocateActorAfter
   TYX
   LDA [$2C] : INC $2C×2 : STA $0028, X   ; @Code lo
   LDA [$2C] : INC $2C : AND #$00FF : STA $002A, X  ; @Code bank
@@ -217,12 +217,12 @@ Second-most-used variant after `[AA]`. The flags word typically includes `#$2000
 
 Child spawn with **facing-relative position adjustment**. The X offset is negated when the parent faces left (`$0A bit #$4000`), allowing directional spawning.
 
-### Handler: `code_00C5CE`
+### Handler: `CopSpawnRenderChildOffset`
 
 ```
-code_00C5CE:
+CopSpawnRenderChildOffset:
   TYX : PHX
-  JSR code_00E55E
+  JSR AllocateActorAfter
   TYX
   LDA [$2C] : INC $2C×2 : STA $0028, X  ; @Code lo
   LDA [$2C] : INC $2C : AND #$00FF : STA $002A, X  ; bank
@@ -255,7 +255,7 @@ The **most-used variant** in this family (and the most-used actor spawn opcode o
 
 Combines facing-relative position (`[AD]`) with a flags word (`[AC]`).
 
-### Handler: `code_00C619`
+### Handler: `CopSpawnRenderChildOffsetFlags`
 
 Reads: `@Code, Word (facing X), Word (Y), Word (→ $06)`.
 
@@ -278,12 +278,12 @@ Third-most-used variant. Used when the spawned actor needs both a positioned sta
 
 Child spawn with **absolute position override**. The X and Y words are written directly to `$00`/`$02`, replacing the inherited parent position.
 
-### Handler: `code_00C66D`
+### Handler: `CopSpawnRenderChildXy`
 
 ```
-code_00C66D:
+CopSpawnRenderChildXy:
   TYX : PHX
-  JSR code_00E55E
+  JSR AllocateActorAfter
   TYX
   LDA [$2C] : INC $2C×2 : STA $0028, X  ; @Code lo
   LDA [$2C] : INC $2C : AND #$00FF : STA $002A, X  ; bank
@@ -311,7 +311,7 @@ Used when the child actor needs a fixed world position independent of the parent
 
 Combines absolute position (`[AF]`) with a flags word.
 
-### Handler: `code_00C6A5`
+### Handler: `CopSpawnRenderChildXyFlags`
 
 Reads: `@Code, Word (→ $00), Word (→ $02), Word (→ $06)`.
 
@@ -334,12 +334,12 @@ Least-used variant. All 4 sites are in system-level code for spawning actors at 
 
 Combines facing-relative position (`[AD]`) with an actor-local counter word (`[AB]`). Unique to the render-chain family — no main-chain equivalent exists.
 
-### Handler: `code_00C6E6`
+### Handler: `CopSpawnRenderChildOffsetCounter`
 
 ```
-code_00C6E6:
+CopSpawnRenderChildOffsetCounter:
   TYX : PHX
-  JSR code_00E55E
+  JSR AllocateActorAfter
   TYX
   LDA [$2C] : INC $2C×2 : STA $0028, X  ; @Code lo
   LDA [$2C] : INC $2C : AND #$00FF : STA $002A, X  ; bank
@@ -372,23 +372,23 @@ Used for spawning positioned actors that also need a mode/variant parameter, e.g
 
 ## Helper functions
 
-### `code_0481EE` — Actor slot allocator
+### `AllocateActorSlot` — Actor slot allocator
 
 Shared with the [main-chain family](actor_spawn.md). Reads the next free slot from a sequential pool at pointer `$56`. Returns C=0 (success, Y=slot) or C=1 (failure, Y=`#$1FC0`).
 
-### `code_00E55E` — Child actor linkage (render chain)
+### `AllocateActorAfter` — Child actor linkage (render chain)
 
-Allocates via `code_0481EE`, then links the new actor into the parent's render chain via `$24`/`$26`:
+Allocates via `AllocateActorSlot`, then links the new actor into the parent's render chain via `$24`/`$26`:
 - `new.$24` = parent slot (back-link)
 - `new.$26` = parent's previous `$26` child (next sibling)
 - `parent.$26` = new actor (parent's render child head)
 - If the previous sibling was null, updates `$0EF6` (global render chain endpoint)
 
-Then calls `code_00E587` to initialize fields.
+Then calls `CopyActorState` to initialize fields.
 
-Compared to `code_00E535` (main chain), E55E links via `$26` (forward) and `$24` (back), whereas E535 uses `$24` (forward) and `$26` (back). The chain globals are also swapped: E535 → `$0EF4`, E55E → `$0EF6`.
+Compared to `AllocateActorBefore` (main chain), E55E links via `$26` (forward) and `$24` (back), whereas E535 uses `$24` (forward) and `$26` (back). The chain globals are also swapped: E535 → `$0EF4`, E55E → `$0EF6`.
 
-### `code_00E587` — New actor field initialization
+### `CopyActorState` — New actor field initialization
 
 Shared with the main-chain family. Copies parent's `$00`–`$0C`, sets `$06 |= #$2000`, clears render flags, zeros 16+ actor RAM fields.
 
@@ -417,7 +417,7 @@ Shared with the main-chain family. Copies parent's `$00`–`$0C`, sets `$06 |= #
 
 3. **Counter dimension**: The `$22` actor-local counter (`[AB]`, `[B1]`) has no equivalent in the main-chain family. `$22` is the same field used by `COP [26]` (switch_counter), providing an immediate subtype/mode to spawned actors.
 
-4. **No forced flags**: Unlike `[A2]` (main chain head) which forces `$06 |= #$2000`, `[A9]` stores the flags word raw. Since `code_00E587` already sets this bit during initialization, `[A9]` can actually override it by providing `#$0000` (2 sites do this).
+4. **No forced flags**: Unlike `[A2]` (main chain head) which forces `$06 |= #$2000`, `[A9]` stores the flags word raw. Since `CopyActorState` already sets this bit during initialization, `[A9]` can actually override it by providing `#$0000` (2 sites do this).
 
 5. **Missing combinations**: Not every 3D matrix cell exists:
    - No head-insert + counter or head-insert + position variants
@@ -431,6 +431,6 @@ Shared with the main-chain family. Copies parent's `$00`–`$0C`, sets `$06 |= #
 | Related family | Connection |
 |---------------|------------|
 | [Actor Spawn — Main Chain](actor_spawn.md) `[A2]`–`[A8]` | Mirror family using `$0EF4` main chain instead of `$0EF6` render chain |
-| [Render Configuration](render_config.md) `[93]`–`[94]` | Also use `code_00E55E` to spawn render child actors for spritemap rendering |
-| [Child Sprite Spawn](child_sprite.md) `[8D]`–`[90]` | Different child spawn system (uses `code_04FDDD`, not `code_0481EE`) |
+| [Render Configuration](render_config.md) `[93]`–`[94]` | Also use `AllocateActorAfter` to spawn render child actors for spritemap rendering |
+| [Child Sprite Spawn](child_sprite.md) `[8D]`–`[90]` | Different child spawn system (uses `code_04FDDD`, not `AllocateActorSlot`) |
 | [Animation Setup](anim_setup.md) `[80]`–`[8C]` | Often follows spawn ops to configure the child's animation |

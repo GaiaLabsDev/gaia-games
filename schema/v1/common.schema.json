@@ -46,6 +46,25 @@
           "description": "Offset after the last byte"
         }
       }
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "codec"
+      ],
+      "properties": {
+        "codec": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A view codec of @gaialabs/core (snes-planar, mode7-tiles, mode7-map, bgr555, snes-tilemap), or one of the game's own code"
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes in front of the data that the codec does not read"
+        }
+      },
+      "description": "A codec and its parameters. Which parameters it takes is checked by npm test"
     }
   }
 }

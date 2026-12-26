@@ -1,0 +1,5 @@
+{
+    "ObjectMoveByDirectionSlow": "As ObjectMoveByDirectionNoCollide, with the speed table $1725.",
+    "ObjectMoveNextDirectionCollide": "Sets the speed (table $1725) for direction +$60 plus one and moves with collision.",
+    "ObjectMoveNextDirectionTest": "Sets the speed (table $1725) for direction +$60 plus one and runs ObjectMoveTest."
+}

@@ -1,0 +1,5 @@
+{
+    "gv_hdma_gradient_table_01B1AC": "HDMA table of the castle gradient: COLDATA values $E0 to $F0. Same bytes as US gv_hdma_gradient_table_01B24E.",
+    "gv_hdma_gradient_table_01B1E2": "HDMA table of the painting gradient: COLDATA values $F2 down to $E0. Same bytes as US gv_hdma_gradient_table_01B284.",
+    "se_obj_water_current_copy_01FAFE": "JP only: a byte-for-byte copy of the seabed current setup (se_obj_water_current, which JP also has in bank $1F with its own zone list): sets push_zone_list and push_zone_bank to se_push_zones_water_current_copy_01FB10, then ends. Nothing in the JP ROM refers to it; the US ROM has no copy. The zone list is the same bytes as the one in bank $1F; the byte after its $FF end ($12) starts the text tail asciistring_01FB21, which 29 texts of this bank jump to."
+}

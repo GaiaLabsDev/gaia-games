@@ -33,7 +33,7 @@ This ensures the actor's sprite immediately reflects the new facing.
 
 Toggles horizontal facing (left ↔ right).
 
-### Handler: `code_00D17F`
+### Handler: `CopToggleFacing`
 
 ```
 TYX
@@ -59,7 +59,7 @@ Used in party member actors and the player controller when the actor needs to tu
 
 Toggles vertical flip.
 
-### Handler: `code_00D196`
+### Handler: `CopToggleVflip`
 
 ```
 TYX
@@ -77,7 +77,7 @@ LDA $0A : EOR #$8000 : STA $0A   ; toggle bit 15 (v-flip)
 
 Sets facing to right (clears h-flip).
 
-### Handler: `code_00D1AD`
+### Handler: `CopFaceRight`
 
 ```
 TYX
@@ -104,7 +104,7 @@ Used in the player controller and battle system when the actor must face right e
 
 Sets facing to left (sets h-flip).
 
-### Handler: `code_00D1C2`
+### Handler: `CopFaceLeft`
 
 ```
 TYX
@@ -130,7 +130,7 @@ Paired with DF — used in the same system chunks when the actor must face left 
 
 Sets facing toward a target party member's position.
 
-### Handler: `code_00D1D7`
+### Handler: `CopFaceToward`
 
 ```
 TYX
@@ -194,7 +194,7 @@ The **most-used** op in this family — used before every movement decision in p
 
 A proximity-based 3-way branch toward a target party member. **0 call sites.**
 
-### Handler: `code_00D241`
+### Handler: `CopProximityBranchToward`
 
 Uses the same party member lookup as E1 (`$7F0008,X` → `$0A02,Y`/`$0A08,Y`), but instead of setting facing, it computes the distance between the actor and target (accounting for footprint offsets `$7F000E,X`/`$7F0016,X`) and branches to one of three inline word targets:
 

@@ -28,13 +28,13 @@ Branch on or rewrite per-cell metatile ids in `$7EA000`, with graphics from `$7E
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `4A` | `branch_if_tile` | 11 | high | Byte, &Code | `code_00AFD4` |
-| `4B` | `branch_if_tile_at` | 19 | high | Byte, Byte, Byte, &Code | `code_00B008` |
-| `4C` | `set_tile` | 24 | high | Byte, Byte, Byte | `code_00B044` |
-| `4D` | `set_tile_at` | 84 | high | Byte, Word (packs dy+tile) | `code_00B05F` |
-| `4E` | `draw_tile_at` | 6 | high | Byte, Byte, Byte | `code_00B0A7` |
-| `4F` | `refresh_tile_at` | 0 | high | Byte, Byte | `code_00B0B1` |
-| `50` | `redraw_tile_rows` | 128 | high | Byte×6 | `code_00B109` |
+| `4A` | `branch_if_tile` | 11 | high | Byte, &Code | `CopBranchIfTile` |
+| `4B` | `branch_if_tile_at` | 19 | high | Byte, Byte, Byte, &Code | `CopBranchIfTileAt` |
+| `4C` | `set_tile` | 24 | high | Byte, Byte, Byte | `CopSetTile` |
+| `4D` | `set_tile_at` | 84 | high | Byte, Word (packs dy+tile) | `CopSetTileAt` |
+| `4E` | `draw_tile_at` | 6 | high | Byte, Byte, Byte | `CopDrawTileAt` |
+| `4F` | `refresh_tile_at` | 0 | high | Byte, Byte | `CopRefreshTileAt` |
+| `50` | `redraw_tile_rows` | 128 | high | Byte×6 | `CopRedrawTileRows` |
 
 **Family call-site total:** 272
 
@@ -45,14 +45,14 @@ Branch on or rewrite per-cell metatile ids in `$7EA000`, with graphics from `$7E
 - **Confidence:** high (handler + `$7EA000` fill path + call-site audit)
 - **Preferred name:** `branch_if_tile`
 - **Aliases:** `branch_if_tile_id`, `if_metatile`, `branch_if_facing` (old misnomer — **not** facing)
-- **Handler:** `code_00AFD4` @ `extracted/system/chunk_008000.asm:6643-6673`
+- **Handler:** `CopBranchIfTile` @ `extracted/system/chunk_008000.asm:6643-6673`
 - **Parameters:** `Byte` tile_id, `&Code` branch target
 - **Usage count:** 11
 
 ##### What it does
 
 ```asm
-code_00AFD4 {
+CopBranchIfTile {
     TYX
     PHX
     LDA $00
@@ -135,23 +135,23 @@ Top tile ids (11 sites): `#F9` (4), `#FD` (2), `#FB`/`#FC`/`#03`/`#E9`/`#EA` (1 
 - **Confidence:** high
 - **Preferred name:** `branch_if_tile_at`
 - **Aliases:** `branch_if_tile_offset`, `if_metatile_at`, `cop_4b` (old stub)
-- **Handler:** `code_00B008` @ `extracted/system/chunk_008000.asm:6675-6708`
+- **Handler:** `CopBranchIfTileAt` @ `extracted/system/chunk_008000.asm:6675-6708`
 - **Parameters:** `Byte` dx, `Byte` dy, `Byte` tile_id, `&Code`
 - **Usage count:** 19
 
 ##### What it does
 
 ```asm
-code_00B008 {
+CopBranchIfTileAt {
     TYX
     PHX
-    JSR $&code_00E510         ; dx → signed cells×16 (fall into E517)
+    JSR $&ReadOperandByteSx16         ; dx → signed cells×16 (fall into E517)
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $34
-    JSR $&code_00E510         ; dy
+    JSR $&ReadOperandByteSx16         ; dy
     CLC
     ADC $02
     SEC
@@ -200,7 +200,7 @@ Top patterns: `(#00,#FF,#F4/#FA/#F8/#FD/#FC)` player-facing checks; `(#00,#00,#F
 | Units | dx/dy = signed **cells** |
 | vs `[4A]` | Offset form; same `$7EA000` compare |
 
-- **JSR/JSL:** `code_00E510`, `code_0AF4B6`
+- **JSR/JSL:** `ReadOperandByteSx16`, `code_0AF4B6`
 - **Source examples:**
   - `system/chunk_0B8000.asm:10613-10618` — player tile cues
   - `prinkys_mansion/mansion_underground_switch/actor_06C5C5.asm:84` — `#00,#FE,#EA`
@@ -222,23 +222,23 @@ Related: `[4C]`/`[4D]` are the **write** side of `$7EA000` (via `code_0AF5A4`). 
 - **Confidence:** high (handler + `code_0AF5A4` + call-site audit)
 - **Preferred name:** `set_tile`
 - **Aliases:** `paint_tile_abs`, `set_metatile_xy`, `cop_4c` (old stub)
-- **Handler:** `code_00B044` @ `extracted/system/chunk_008000.asm:6711-6722` → shared `loc_00B086` / `code_0AF5A4`
+- **Handler:** `CopSetTile` @ `extracted/system/chunk_008000.asm:6711-6722` → shared `loc_00B086` / `code_0AF5A4`
 - **Parameters:** `Byte` cell_x, `Byte` cell_y, `Byte` tile_id
 - **Usage count:** 24
 
 ##### What it does
 
 ```asm
-code_00B044 {
+CopSetTile {
     TYX
     PHD
     STZ $0000                 ; flag: write both $7EA000 and $7FA000
     LDY $095E
     CPY #$0080
     BCS yield                 ; BG queue full → retry next tick
-    JSR $&code_00E510         ; cell_x → pixels (signed×16)
+    JSR $&ReadOperandByteSx16         ; cell_x → pixels (signed×16)
     STA $0014                 ; absolute map X (not actor-relative)
-    JSR $&code_00E510         ; cell_y → pixels
+    JSR $&ReadOperandByteSx16         ; cell_y → pixels
     STA $0018
     BRA loc_00B086            ; read tile_id, JSL code_0AF5A4
 }
@@ -279,7 +279,7 @@ COP [4C] ( #07, #12, #F5 )
 | Coordinates | Absolute **cells** (×16 → pixels in `$14`/`$18`) |
 | Side effects | `$7EA000` + `$7FA000` + optional BG queue |
 
-- **JSR/JSL:** `code_00E510`, `code_0AF5A4`
+- **JSR/JSL:** `ReadOperandByteSx16`, `code_0AF5A4`
 - **Source examples:**
   - `prinkys_mansion/mansion_exterior/actor_06DA20.asm:9,14` — `#17,#24,#FC/#FD`
   - `prinkys_mansion/actor_06C227.asm:28-29,37-38` — dual-cell state swap
@@ -291,14 +291,14 @@ COP [4C] ( #07, #12, #F5 )
 - **Confidence:** high
 - **Preferred name:** `set_tile_at`
 - **Aliases:** `paint_tile_rel`, `set_metatile_at`, `write_dp_word` (old misnomer)
-- **Handler:** `code_00B05F` @ `extracted/system/chunk_008000.asm:6725-6769` → same `loc_00B086` / `code_0AF5A4`
+- **Handler:** `CopSetTileAt` @ `extracted/system/chunk_008000.asm:6725-6769` → same `loc_00B086` / `code_0AF5A4`
 - **Parameters (assembler):** `Byte` dx, `Word` packed — see encoding below
 - **Parameters (runtime):** `Byte` dx, `Byte` dy, `Byte` tile_id
 - **Usage count:** 84
 
 ##### Operand packing
 
-The handler reads **three bytes** via two `code_00E510` calls + one `LDA [$2C]`; the `Byte, Word` operand layout packs `dy` (low) + `tile_id` (high) into the Word:
+The handler reads **three bytes** via two `ReadOperandByteSx16` calls + one `LDA [$2C]`; the `Byte, Word` operand layout packs `dy` (low) + `tile_id` (high) into the Word:
 
 | Assembler form | Stream bytes | Runtime |
 |----------------|--------------|---------|
@@ -320,7 +320,7 @@ dx is almost always `#00` (79/84); rare `#01`/`#02`/`#FA`.
 ##### What it does
 
 ```asm
-code_00B05F {
+CopSetTileAt {
     TYX
     PHD
     STZ $0000                 ; full write (same as [4C])
@@ -328,13 +328,13 @@ code_00B05F {
     LDY $095E
     CPY #$0080
     BCS yield
-    JSR $&code_00E510         ; dx
+    JSR $&ReadOperandByteSx16         ; dx
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $0014                 ; actor-relative cell X
-    JSR $&code_00E510         ; dy (low byte of Word)
+    JSR $&ReadOperandByteSx16         ; dy (low byte of Word)
     CLC
     ADC $02
     SEC
@@ -406,14 +406,14 @@ Top packed words: `#$F100`, `#$F000`, `#$FD00`, `#$FDFF`, `#$F900`, `#$EAFF`, `#
 - **Confidence:** high (handler + `code_0AF5A4` flag path + sole call-site)
 - **Preferred name:** `draw_tile_at`
 - **Aliases:** `blit_tile_at`, `paint_tile_gfx_at`, `cop_4e` (old stub)
-- **Handler:** `code_00B0A7` @ `extracted/system/chunk_008000.asm:6772-6777` → `loc_00B064` / `code_0AF5A4`
+- **Handler:** `CopDrawTileAt` @ `extracted/system/chunk_008000.asm:6772-6777` → `loc_00B064` / `code_0AF5A4`
 - **Parameters:** `Byte` dx, `Byte` dy, `Byte` tile_id — **three plain bytes** (not `[4D]`’s packed Word)
 - **Usage count:** 6 (all in one actor)
 
 ##### What it does
 
 ```asm
-code_00B0A7 {
+CopDrawTileAt {
     TYX
     PHD
     LDA #$0001
@@ -422,7 +422,7 @@ code_00B0A7 {
 }
 ```
 
-Runtime position math matches `[4D]` (signed cell Δ via `code_00E510`→`E517`, then tile byte → `code_0AF5A4`). Difference is only the `$0000` flag:
+Runtime position math matches `[4D]` (signed cell Δ via `ReadOperandByteSx16`→`E517`, then tile byte → `code_0AF5A4`). Difference is only the `$0000` flag:
 
 | `$0000` | `[4D]` (`0`) | `[4E]` (`1`) |
 |---------|--------------|--------------|
@@ -465,14 +465,14 @@ Likely intentional: change appearance/collision of the shelf wall without retarg
 - **Confidence:** high (handler unambiguous; **0** script sites)
 - **Preferred name:** `refresh_tile_at`
 - **Aliases:** `redraw_tile_at`, `yield_halt` (old misnomer)
-- **Handler:** `code_00B0B1` @ `extracted/system/chunk_008000.asm:6780-6828`
+- **Handler:** `CopRefreshTileAt` @ `extracted/system/chunk_008000.asm:6780-6828`
 - **Parameters:** `Byte` dx, `Byte` dy — **no** tile-id operand (reads `$7EA000`)
 - **Usage count:** 0
 
 ##### What it does
 
 ```asm
-code_00B0B1 {
+CopRefreshTileAt {
     TYX
     PHX
     PHD
@@ -481,14 +481,14 @@ code_00B0B1 {
     LDY $095E
     CPY #$0080
     BCS yield
-    JSR $&code_00E510         ; dx → $14 / $34
+    JSR $&ReadOperandByteSx16         ; dx → $14 / $34
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $0014
     STA $34
-    JSR $&code_00E510         ; dy → $18 / $36
+    JSR $&ReadOperandByteSx16         ; dy → $18 / $36
     …
     JSL $@code_0AF4B6
     LDA $7EA000, X            ; ★ current id at that cell
@@ -529,8 +529,8 @@ Re-applies metatile graphics and collision for whatever id is already stored —
 - **Confidence:** high (handler + `$095E` / `0AF5A4` / call-site audit)
 - **Preferred name:** `redraw_tile_rows`
 - **Aliases:** `scan_redraw_tiles`, `blit_tile_strip`, `anim_frame_table` (old misnomer)
-- **Handler:** `code_00B109` @ `extracted/system/chunk_008000.asm:6830-6909`
-- **Parameters:** `Byte` row_limit, `Byte` width_m1, `Byte` x0, `Byte` y0, `Byte` x1, `Byte` y1 — last four are signed cells via `code_00E510`
+- **Handler:** `CopRedrawTileRows` @ `extracted/system/chunk_008000.asm:6830-6909`
+- **Parameters:** `Byte` row_limit, `Byte` width_m1, `Byte` x0, `Byte` y0, `Byte` x1, `Byte` y1 — last four are signed cells via `ReadOperandByteSx16`
 - **Usage count:** 128
 
 ##### What it does
@@ -548,7 +548,7 @@ Multi-frame scan that re-blits existing `$7EA000` ids through `code_0AF5A4` / `c
 5. `$30 += #$10` (advance one metatile row); rewind `$28` by **8** (2-byte `COP` + 6 operands) and yield so the next tick continues the scan.
 
 ```asm
-code_00B109 {
+CopRedrawTileRows {
     TYX
     LDY $095E
     CPY #$0080
@@ -605,7 +605,7 @@ Force a region of the map to re-draw from `$7EA000` after flags / switches chang
 | vs `[4E]` / `[4F]` | whole strip over frames; `[4E]`/`[4F]` are one-shot cells |
 
 - **WRAM:** `$30`, `$095E`, `$34`, `$36`, `$000C`, `$0014`, `$0018`, `$28`, `$7EA000`
-- **JSR / JSL:** `code_00E510`, `code_0AF4B6`, `code_0AF514`, `code_0AF5A4`
+- **JSR / JSL:** `ReadOperandByteSx16`, `code_0AF4B6`, `code_0AF514`, `code_0AF5A4`
 - **Source examples:**
   - `fathers_house/fathers_yard/actor_0787B0.asm:18` — `#00,#00,#03,#1F,#17,#16`
   - `prinkys_mansion/actor_06C370.asm:10` — `#00,#02,#0D,#32,#02,#26`

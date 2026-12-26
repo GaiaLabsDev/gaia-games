@@ -13,7 +13,7 @@ Configure **shop inventory slots** (`$0B86`–`$0B92`) and signal the shop UI vi
 - `$0B86`–`$0B8E` — 5 item/program slot IDs (byte each, stored as low byte of word)
 - `$0B90` — mode byte (stored via `XBA` into high byte of word)
 - `$0B92` — reserved (always `#00` in observed usage)
-- Flag `#$000E` — set via `code_00DBBD` to signal shop inventory is loaded
+- Flag `#$000E` — set via `WriteEventFlag` to signal shop inventory is loaded
 
 ### Menu display
 
@@ -26,7 +26,7 @@ Menu strings in `chunk_018000.asm` reference these addresses:
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `5F` | `load_shop_inventory` | 7 | high | Byte×5, Byte, Byte | `code_00B57F` |
+| `5F` | `load_shop_inventory` | 7 | high | Byte×5, Byte, Byte | `CopLoadShopInventory` |
 
 **Family call-site total:** 7
 
@@ -37,14 +37,14 @@ Menu strings in `chunk_018000.asm` reference these addresses:
 - **Confidence:** high (handler + menu strings + flag set confirmed)
 - **Preferred name:** `load_shop_inventory`
 - **Aliases:** `set_shop_items`, `configure_shop`
-- **Handler:** `code_00B57F` @ `extracted/system/chunk_008000.asm:7504-7540`
+- **Handler:** `CopLoadShopInventory` @ `extracted/system/chunk_008000.asm:7504-7540`
 - **Parameters:** `Byte`×5 (item IDs), `Byte` (mode), `Byte` (reserved)
 - **Usage count:** 7
 
 ##### What it does
 
 ```asm
-code_00B57F {
+CopLoadShopInventory {
     TYX
     LDA [$2C]+  AND #$FF → $0B86    ; slot 1 id
     LDA [$2C]+  AND #$FF → $0B88    ; slot 2 id
@@ -55,7 +55,7 @@ code_00B57F {
                           → $0B90    ; mode (high byte)
     LDA [$2C]+  AND #$FF → $0B92    ; reserved
     LDA #$800E
-    JSR $&code_00DBBD              ; set flag #$0E
+    JSR $&WriteEventFlag              ; set flag #$0E
     ; continue
 }
 ```
@@ -91,4 +91,4 @@ code_00B57F {
 | Flag `#$000E` | Set to signal shop ready |
 
 - **WRAM:** `$0B86`–`$0B92`
-- **JSR:** `code_00DBBD` (set flag `#$800E`)
+- **JSR:** `WriteEventFlag` (set flag `#$800E`)

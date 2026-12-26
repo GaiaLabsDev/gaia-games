@@ -1,0 +1,3 @@
+{
+    "ActorSpawnLists03": "1110 pointers by scene index to the actor spawn lists in this bank, used when the entry in ActorSpawnLists02 is 0. Same list format."
+}

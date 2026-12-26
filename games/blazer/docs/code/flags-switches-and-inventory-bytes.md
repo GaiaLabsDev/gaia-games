@@ -55,7 +55,7 @@ flowchart LR
 
 This document covers the state itself. The COP commands as commands (operand formats, the exit chain) are in [cop-dispatch.md](cop-dispatch.md); the item lists, the equipment menu and the Item cell are in [menus-inventory-status-hud.md](menus-inventory-status-hud.md); the slot format that carries the arrays is in [save-and-load.md](save-and-load.md); lair spawning and sealing is in [actor-system.md](actor-system.md); the death items are told from the player's side in [player.md](player.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the hyphen of `Red-Hot` as `+` (OQ-I027-3). Counts come from a search of `extracted/` (every COP operand is an immediate, and only the COP handlers call `TestEventFlag` and `WriteEventFlag`, so the survey is complete).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the hyphen of `Red-Hot` as `+` (OQ-I027-3). Counts come from a search of `extracted/` (every COP operand is an immediate, and only the COP handlers call `TestEventFlag` and `WriteEventFlag`, so the survey is complete).
 
 **Related:** [cop-dispatch.md](cop-dispatch.md) · [menus-inventory-status-hud.md](menus-inventory-status-hud.md) · [save-and-load.md](save-and-load.md) · [player.md](player.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 
@@ -339,7 +339,7 @@ No new DISCREPANCY was found.
 | OQ-I055-5 | GAP | Is `$1F07` set in every game, and is the image tail `$1B9B-$1C57` (OQ-I054-2) part of the progress state? |
 | OQ-I055-6 | GAP | What does `$1B07` (Leo's town models) record? |
 
-Answered statically here and left open in their own rows: OQ-I011-13, OQ-I031-5 (flag `$FF`), OQ-I035-7 (`$1B01`), OQ-I037-4 (`$0706`, `$0A00`), the reader of `switch_owner_table` (`RegisterSwitchOwner`'s note). The question rows are in `plans/extracted-audit/questions/I055_questions.md`.
+Answered statically here and left open in their own rows: OQ-I011-13, OQ-I031-5 (flag `$FF`), OQ-I035-7 (`$1B01`), OQ-I037-4 (`$0706`, `$0A00`), the reader of `switch_owner_table` (`RegisterSwitchOwner`'s note). The question rows are in [open questions, I055](../walkthrough/open-questions.md#i055).
 
 ---
 

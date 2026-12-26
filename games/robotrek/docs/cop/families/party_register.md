@@ -14,7 +14,7 @@ A single system-only opcode that registers a new party member actor into the sec
 
 Registers the calling actor as a secondary party member by claiming a capability slot in `$05C8`, matching the actor's Y position to a hardcoded battle row, and initializing entity state from the parent actor.
 
-### Handler: `code_00D8EF`
+### Handler: `CopRegisterPartyMember`
 
 ```
 TYX
@@ -70,7 +70,7 @@ PLA
 direct:
 STA $7F0006,X                         ; set entity state field
 JSL code_03C544                        ; helper (likely collision/interact setup)
-JSL code_0BF2C1                        ; helper (likely zone registration)
+JSL InitEnemyStats                        ; helper (likely zone registration)
 
 ; Read remaining operands:
 LDA [$2C] : INC $2C : INC $2C        ; Word 1

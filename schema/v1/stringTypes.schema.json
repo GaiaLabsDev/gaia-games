@@ -29,6 +29,11 @@
       "dictionaryWordStart": {
         "type": "boolean"
       },
+      "compression": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A codec (built-in, or in the compression export of the game's code) that packs each string of this type on its own"
+      },
       "layers": {
         "type": "array",
         "items": {

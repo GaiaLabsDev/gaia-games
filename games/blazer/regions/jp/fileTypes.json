@@ -1,16 +1,24 @@
 {
     "Bitmap": {
         "extension": "bin",
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "view": {
+            "codec": "snes-planar",
+            "bpp": 4
+        }
     },
     "Tilemap": {
         "extension": "map",
         "header": 2,
-        "type": "Tilemap"
+        "type": "Tilemap",
+        "view": {
+            "codec": "room-map"
+        }
     },
     "Tileset": {
         "extension": "set",
-        "type": "Tileset"
+        "type": "Tileset",
+        "view": {"codec":"metatiles"}
     },
     "Spritemap": {
         "extension": "spm",
@@ -41,11 +49,19 @@
     },
     "Palette": {
         "extension": "pal",
-        "type": "Palette"
+        "type": "Palette",
+        "view": {
+            "codec": "bgr555"
+        }
     },
     "Meta17": {
         "extension": "dmp",
         "header": 4,
         "type": "Meta17"
+    },
+    "Filler": {
+        "extension": "fill",
+        "type": "Unknown",
+        "pinnedOnly": true
     }
 }

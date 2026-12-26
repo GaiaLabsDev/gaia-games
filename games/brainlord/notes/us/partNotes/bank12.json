@@ -1,0 +1,4 @@
+{
+    "dictionary_word_unused": "Filler word of the dictionary codes that are not used (dictionary_table).",
+    "digit_cursor_text": "Read as single characters, not as a text: a space clears the mark under each digit, and the ▲ marks the digit being changed (arena bet, debug warp number). status_menu also lists it as its fourth text."
+}

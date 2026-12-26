@@ -1,0 +1,74 @@
+{
+  "Assembly": {
+    "extension": "asm",
+    "type": "Assembly",
+    "isBlock": true
+  },
+  "Patch": {
+    "extension": "patch.asm",
+    "type": "Patch",
+    "isPatch": true
+  },
+  "Unknown": {
+    "extension": "unk",
+    "type": "Binary"
+  },
+  "PackedResource": {
+    "extension": "res",
+    "type": "Binary",
+    "compressed": true,
+    "compression": "EvermoreResource"
+  },
+  "SpcUpload": {
+    "extension": "spcu",
+    "type": "Binary"
+  },
+  "Palette": {
+    "extension": "pal",
+    "type": "Palette"
+  },
+  "MapLayer": {
+    "extension": "layer",
+    "type": "Binary"
+  },
+  "SpriteTile": {
+    "extension": "spr16",
+    "type": "Tileset",
+    "view": {
+      "codec": "snes-planar",
+      "bpp": 4,
+      "width": 2
+    }
+  },
+  "PackedSpriteTile": {
+    "extension": "pspr16",
+    "type": "Tileset",
+    "compressed": true,
+    "compression": "SpriteMask16",
+    "view": {
+      "codec": "snes-planar",
+      "bpp": 4,
+      "width": 2
+    }
+  },
+  "SmallSpriteTile": {
+    "extension": "spr8",
+    "type": "Tileset",
+    "view": {
+      "codec": "snes-planar",
+      "bpp": 4,
+      "width": 1
+    }
+  },
+  "PackedSmallSpriteTile": {
+    "extension": "pspr8",
+    "type": "Tileset",
+    "compressed": true,
+    "compression": "SpriteMask8",
+    "view": {
+      "codec": "snes-planar",
+      "bpp": 4,
+      "width": 1
+    }
+  }
+}

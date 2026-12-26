@@ -1,3 +1,5 @@
+import { roomMap } from './room-map.mjs';
+
 /**
  * The compressed-file pointers of the map lists (`!label`), a struct member type. Bits 0-14 are the offset in a 32 KB
  * half bank; the bits above count half banks from the bank the pointer itself is in. Counts from `span` on, and all
@@ -45,3 +47,6 @@ function mapPointer(base, span) {
 
 /** The value types of a region. The main map list is in bank $0D of the US ROM and in bank $0C of the Japanese one. */
 export default region => ({ MapPointer: mapPointer(region === 'us' ? 13 : 12, 24) });
+
+/** View codecs by name, for `view` in files.json and fileTypes.json */
+export const codecs = { 'room-map': roomMap };

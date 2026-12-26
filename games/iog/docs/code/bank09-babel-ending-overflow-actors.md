@@ -85,10 +85,10 @@
 | `$09C33B` | `$09C39F` | 100 | `incan_ruins` / `ir25_ceiling_tile` | actor-def | inca_entryway |
 | `$09C39F` | `$09C3BB` | 28 | `incan_ruins` / `ir25_block_slot` | actor-def | inca_entryway |
 | `$09C3BB` | `$09C489` | 206 | `incan_ruins` / `ir1F_gold_tile` | actor-def | stone_lord_plates |
-| `$09C489` | `$09C4B2` | 41 | `incan_ruins` / `ir1F_actor_09C489` | actor-def | stone_lord_plates |
+| `$09C489` | `$09C4B2` | 41 | `incan_ruins` / `ir1F_plate_gate_opener` | actor-def | stone_lord_plates |
 | `$09C4B2` | `$09C54D` | 155 | `incan_ruins` / `ir1E_actor_09C4B2` | actor-def | larai_cliff_back |
-| `$09C54D` | `$09C563` | 22 | `incan_ruins` / `ir1E_actor_09C54D` | actor-def | larai_cliff_back |
-| `$09C563` | `$09C579` | 22 | `incan_ruins` / `ir1E_actor_09C563` | actor-def | larai_cliff_back |
+| `$09C54D` | `$09C563` | 22 | `incan_ruins` / `ir1E_cliff_mantel_a` | actor-def | larai_cliff_back |
+| `$09C563` | `$09C579` | 22 | `incan_ruins` / `ir1E_cliff_mantel_b` | actor-def | larai_cliff_back |
 | `$09C579` | `$09C66E` | 245 | `incan_ruins` / `ir1D_wind_melody` | actor-def | larai_cliff |
 | `$09C66E` | `$09C6A9` | 59 | `incan_ruins` / `ir24_glowing_tile` | actor-def | inca_plate_room |
 | `$09C6A9` | `$09C798` | 239 | `incan_ruins` / `ir28_actor_09C6A9` | actor-def | ceiling_trap_room |
@@ -196,8 +196,8 @@ Dialogue: Neil reflects on the journey (he says that they will arrive soon), Eri
 
 | Part | Description |
 |------|-------------|
-| `btDE_kara_missing` | Conditional Kara companion. Checks flag `#D4` — if clear (Kara not yet found), dies immediately. If Kara is found, reads player actor position, spawns `EscortFollowPathTracker` with orbit config (`orbitAngle=4`, `orbitDiameter=$1A`), then loops: when player is moving (`$000E & $2000`), spawns `code_09870C` (question-mark sprite using frame `#1C` from `table_0EE000`). Alternates between showing/hiding the `$2000` visibility flag. |
-| `btDE_olman` | **Major story cutscene** — Will's father. Uses `table_0EDA00` metasprite. **First visit** (flag `#FD` clear): solid NPC with interact → sets flag `#01` → locks joypad → spawns `code_0988DA` (blinking animation sub-actor). Starts music `#0E`, waits `$B3` frames, prints long exposition about comets/evolution/Knights of Light and Darkness/Mystic Statues. Then starts music `#1B`, waits for music finish via `IsMusicPlaying`. Configures scene params (`$0AAC=#5`, `$0B12=#$DE`, gfx cache `$0104`) → `QueueMapChange` to scene `$FD`. **Return visit** (flag `#FD` set): spawns `code_0988F3` (idle sub-actor), hooks player script via `SetPlayerIdleFacing(#1)`, prints the order to go to the roof → `QueueMapChange` to scene `$E4` at `($00F0,$0140)`. |
+| `btDE_kara_missing` | Conditional Kara companion. Checks flag `#D4` — if clear (Kara not yet found), dies immediately. If Kara is found, reads player actor position, spawns `EscortFollowPathTracker` with orbit config (`orbitAngle=4`, `orbitDiameter=$1A`), then loops: when player is moving (`$000E & $2000`), spawns `code_09870C` (question-mark sprite using frame `#1C` from `spriteset_pickups_effects`). Alternates between showing/hiding the `$2000` visibility flag. |
+| `btDE_olman` | **Major story cutscene** — Will's father. Uses `spriteset_npc_props` metasprite. **First visit** (flag `#FD` clear): solid NPC with interact → sets flag `#01` → locks joypad → spawns `code_0988DA` (blinking animation sub-actor). Starts music `#0E`, waits `$B3` frames, prints long exposition about comets/evolution/Knights of Light and Darkness/Mystic Statues. Then starts music `#1B`, waits for music finish via `IsMusicPlaying`. Configures scene params (`$0AAC=#5`, `$0B12=#$DE`, gfx cache `$0104`) → `QueueMapChange` to scene `$FD`. **Return visit** (flag `#FD` set): spawns `code_0988F3` (idle sub-actor), hooks player script via `SetPlayerIdleFacing(#1)`, prints the order to go to the roof → `QueueMapChange` to scene `$E4` at `($00F0,$0140)`. |
 | `btDE_monologue` | Reads `$sceneCurrent`. On scene `$DE` (entrance): if flag `#D2` clear, sets it, locks joypad, waits `$3B` frames, prints that the tower was silent and time stood still. On scene `$DF` (lower floors): if flag `#D3` clear, waits for player in tile region `($3F,$19)–($40,$1D)`, then hooks player via `SetPlayerIdleFacing(#1)`, sets flag `#D3`, prints that his Flute was found here |
 
 | Flag | Set by | Purpose |
@@ -233,7 +233,7 @@ Pattern: `MarkSolidAbs` × 2 → `SpawnMarkedAfterAbs` (2× `bt_actor_099B1C`) �
 
 | Part | Description |
 |------|-------------|
-| `btE3_dao_travel_spirit` | Spirit NPC using `table_0EDA00` metasprite (frame `#04`). Solid, interactable. On interact: prints warning that there is no way back from here, then `DialogueOptions(#02,#02)` with Quit / Return to Dao. Both "quit" options close dialog. Return option: clears `$066D`/`$0670`, sets `gfxCacheIdxA=#$0202`, `gfxCacheIdxB=#$0404`, → `QueueMapChange` to scene `$C3` at `($0210,$0090)` with transition `#03`. |
+| `btE3_dao_travel_spirit` | Spirit NPC using `spriteset_npc_props` metasprite (frame `#04`). Solid, interactable. On interact: prints warning that there is no way back from here, then `DialogueOptions(#02,#02)` with Quit / Return to Dao. Both "quit" options close dialog. Return option: clears `$066D`/`$0670`, sets `gfxCacheIdxA=#$0202`, `gfxCacheIdxB=#$0404`, → `QueueMapChange` to scene `$C3` at `($0210,$0090)` with transition `#03`. |
 | `btE3_kara` | Kara encounter on upper floors. If flag `#D4` set or player not at `($0080,$01A0)`, destroys self. Otherwise: adds `(+8,0)` position offset, locks joypad, walks right (`StageSpriteMoveX #20,#12`), poses, prints dialogue (*he asks where Kara went / he mentions a rumour about the vampire woman*). Spawns `EscortFollowPathTracker` with orbit config (`angle=4`, `diameter=$1A`). Sets `$10` flags `$0B00` (follower visibility), sets flag `#D4`. |
 | `btDE_kara_missing_destroy` | 2-byte stub: `COP [Die]`, shared with `btE3_kara`. Target for kara branch-if-already-found. |
 | `btE3_actor_0987D8` | Door controller for tiles `($29,$38)` / `($2A,$38)`. Opens when flag word `$0179` set. Same pattern as middle floor doors, spawns markers at `($02AE,$0384)` / `($02AE,$0374)`. |
@@ -246,8 +246,8 @@ Pattern: `MarkSolidAbs` × 2 → `SpawnMarkedAfterAbs` (2× `bt_actor_099B1C`) �
 
 | Part | Description |
 |------|-------------|
-| `btDF_crystal_ring` | **Crystal Ring acquisition** (item `#27`). Spawns two `bt_actor_099B1C` markers at `($076E,$017C)` / `($076E,$018C)`. Waits for player in tile region `($75,$17)–($77,$19)`. Checks: if ring already equipped → exit. Plays sound `$1D1D`, sets `playerSpeedNs=#6`. If ring not in inventory → exit. On first entry (flag `#01` clear): sets flag, spawns `code_0999CC` which locks joypad, reads player position, spawns a ring object with `table_0EE000` metasprite (frame `#02`), uses `InitGravity(#02,#06,#00)` physics — ring falls with gravity via `TickGravity` loop, then walks to landing position via `StageSpriteMoveXY(#02,#12,#45)`. Becomes interactable → on interact: prints that this is King Edward's Crystal Ring, `GiveItem(#27)` → `MusicAndText(#17)` for acquisition fanfare with the message for the ring. Sets `$0080` on `displayModeFlags`. |
-| `btDF_spirits` | Six identical lore NPCs. Each uses `table_0EDA00` (frame `#04`), solid+interactable. On interact: stores spawn index from `$0E` → `$24`, `SwitchCase` on `$24` selects one of six dialogues. Topics: (0) comet light + dramatic evolution, (1) time races in Babel / evolved humans, (2) insects→fish→reptiles→mammals→humans evolution, (3) comet as "demon of stars" + Earth evolving, (4) demons in that room — must defeat before ascending, (5) Earth took wrong turn / your battle changes fate. |
+| `btDF_crystal_ring` | **Crystal Ring acquisition** (item `#27`). Spawns two `bt_actor_099B1C` markers at `($076E,$017C)` / `($076E,$018C)`. Waits for player in tile region `($75,$17)–($77,$19)`. Checks: if ring already equipped → exit. Plays sound `$1D1D`, sets `playerSpeedNs=#6`. If ring not in inventory → exit. On first entry (flag `#01` clear): sets flag, spawns `code_0999CC` which locks joypad, reads player position, spawns a ring object with `spriteset_pickups_effects` metasprite (frame `#02`), uses `InitGravity(#02,#06,#00)` physics — ring falls with gravity via `TickGravity` loop, then walks to landing position via `StageSpriteMoveXY(#02,#12,#45)`. Becomes interactable → on interact: prints that this is King Edward's Crystal Ring, `GiveItem(#27)` → `MusicAndText(#17)` for acquisition fanfare with the message for the ring. Sets `$0080` on `displayModeFlags`. |
+| `btDF_spirits` | Six identical lore NPCs. Each uses `spriteset_npc_props` (frame `#04`), solid+interactable. On interact: stores spawn index from `$0E` → `$24`, `SwitchCase` on `$24` selects one of six dialogues. Topics: (0) comet light + dramatic evolution, (1) time races in Babel / evolved humans, (2) insects→fish→reptiles→mammals→humans evolution, (3) comet as "demon of stars" + Earth evolving, (4) demons in that room — must defeat before ascending, (5) Earth took wrong turn / your battle changes fate. |
 | `btDF_kara` | **Kara reunion cutscene.** If flag `#D4` set → die. Waits for player in tile region `($70,$09)–($72,$0D)`. Locks joypad, starts music `#1B`, waits `$3B` frames. Prints *"Wait...."* → hooks player via `SetPlayerIdleFacing(#3)`, teleports to tile `($75,$09)`, walks south (`StageSpriteMoveY #1E,#01`), poses. Long dialogue about the two Crystal Rings (light blue / dark blue). Moves toward player, starts music `#04`, waits `$77` frames. Spawns `EscortFollowPathTracker` (orbit `angle=4`, `diameter=$1A`). Sets flag `#D4`. |
 
 | Flag | Set by | Purpose |
@@ -291,8 +291,8 @@ Pattern: `MarkSolidAbs` × 2 → `SpawnMarkedAfterAbs` (2× `bt_actor_099B1C`) �
 
 | Part | Description |
 |------|-------------|
-| `btE4_kara` | **Rooftop finale — Kara.** Solid + interactable. Before flag `#0E`: prints only dots for Kara. After flag `#0F` set by Olman: prints that the union of Will, Kara and the Light Knight released the Firebird → sets flag `#0E`. Once flag `#0E` set: disables interact, reads player facing direction, spawns **six orbital light orb sub-actors** (`code_098F01`–`098F2E`), each with different `orbitAngle` offsets (0, `$2A`, `$54`, `$80`, `$AA`, `$D4` — evenly spaced around a circle). Each orb uses `table_0EDA00` frame `#0A`, incrementally grows `orbitDiameter` from 1 to `$80`, calls `ApplyOrbitalOffsetFromRef` each frame using `playerActor` as reference. Hooks player to `sE6_gaia.Transform_WillToShadow` (Gaia visual script). Moves toward player, waits for player script to finish. Prints Olman's speech: the battle decides about mankind, and Will must go to the comet. → sets flag `#0A`. Hooks player to `code_098F7E` (falling/climbing animation — `StagePlayerSprite(#1C)`, flips V, loops `StagePlayerMoveY(#1B,#08)` infinitely upward). Sets `gfxCacheIdxB=#$0404` → `QueueMapChange` to scene `$E7` at `($0050,$0090)`. Orbs: when flag `#0A` set, switch to `table_0EE000` frame `#1E` and die. |
-| `btE4_olman` | **Rooftop finale — Olman hub.** Uses `table_0EDA00` frame `#04`. Locks joypad, waits, prints long speech about comet as spirit/demon, evolution bringing destruction. Unlocks. Then sequentially spawns **five spirit NPCs** at fixed positions with sound `#1D` between each: (1) Seth at `($00D8,$00F0)` — greets Will after a long time → flag `#01`. (2) Neil's father at `($0098,$00E0)` — asks Neil what he is doing → flag `#02`. (3) Neil's mother at `($00B8,$0160)` — she sees the real world but cannot touch it → flag `#03`. (4) Hamlet at `($0148,$0130)` — grunts; people and animals are alike → flag `#04`. (5) Vampire woman at `($0158,$00E0)` — forever young without a body, she doubts eternal life → flag `#05`. Each spirit: spawns with light flash (`table_0EE000` frame `#1E`), becomes solid + interactable with `table_0EDA00` frame `#04`. After flag `#0F` set, each moves toward player and dies. Olman: interactable — if not all 5 flags set, prints that she wants to talk. When all 5 set: she asks all to give Will their power. → sets flag `#0F`, locks joypad. Main loop: waits for flag `#0F`, clears collision, dies. |
+| `btE4_kara` | **Rooftop finale — Kara.** Solid + interactable. Before flag `#0E`: prints only dots for Kara. After flag `#0F` set by Olman: prints that the union of Will, Kara and the Light Knight released the Firebird → sets flag `#0E`. Once flag `#0E` set: disables interact, reads player facing direction, spawns **six orbital light orb sub-actors** (`code_098F01`–`098F2E`), each with different `orbitAngle` offsets (0, `$2A`, `$54`, `$80`, `$AA`, `$D4` — evenly spaced around a circle). Each orb uses `spriteset_npc_props` frame `#0A`, incrementally grows `orbitDiameter` from 1 to `$80`, calls `ApplyOrbitalOffsetFromRef` each frame using `playerActor` as reference. Hooks player to `sE6_gaia.Transform_WillToShadow` (Gaia visual script). Moves toward player, waits for player script to finish. Prints Olman's speech: the battle decides about mankind, and Will must go to the comet. → sets flag `#0A`. Hooks player to `code_098F7E` (falling/climbing animation — `StagePlayerSprite(#1C)`, flips V, loops `StagePlayerMoveY(#1B,#08)` infinitely upward). Sets `gfxCacheIdxB=#$0404` → `QueueMapChange` to scene `$E7` at `($0050,$0090)`. Orbs: when flag `#0A` set, switch to `spriteset_pickups_effects` frame `#1E` and die. |
+| `btE4_olman` | **Rooftop finale — Olman hub.** Uses `spriteset_npc_props` frame `#04`. Locks joypad, waits, prints long speech about comet as spirit/demon, evolution bringing destruction. Unlocks. Then sequentially spawns **five spirit NPCs** at fixed positions with sound `#1D` between each: (1) Seth at `($00D8,$00F0)` — greets Will after a long time → flag `#01`. (2) Neil's father at `($0098,$00E0)` — asks Neil what he is doing → flag `#02`. (3) Neil's mother at `($00B8,$0160)` — she sees the real world but cannot touch it → flag `#03`. (4) Hamlet at `($0148,$0130)` — grunts; people and animals are alike → flag `#04`. (5) Vampire woman at `($0158,$00E0)` — forever young without a body, she doubts eternal life → flag `#05`. Each spirit: spawns with light flash (`spriteset_pickups_effects` frame `#1E`), becomes solid + interactable with `spriteset_npc_props` frame `#04`. After flag `#0F` set, each moves toward player and dies. Olman: interactable — if not all 5 flags set, prints that she wants to talk. When all 5 set: she asks all to give Will their power. → sets flag `#0F`, locks joypad. Main loop: waits for flag `#0F`, clears collision, dies. |
 
 | Flag | Set by | Purpose |
 |------|--------|---------|
@@ -309,7 +309,7 @@ Pattern: `MarkSolidAbs` × 2 → `SpawnMarkedAfterAbs` (2× `bt_actor_099B1C`) �
 
 | Part | Description |
 |------|-------------|
-| `bt_actor_099B1C` | Invisible marker sprite. Sets `$1000` on `$12`, loads `table_0EE000`, loops on `StageSpriteFrame(#2C)` + `AnimOnce`. Used by all 5 door controllers as the visual gate decoration. |
+| `bt_actor_099B1C` | Invisible marker sprite. Sets `$1000` on `$12`, loads `spriteset_pickups_effects`, loops on `StageSpriteFrame(#2C)` + `AnimOnce`. Used by all 5 door controllers as the visual gate decoration. |
 
 ---
 
@@ -366,7 +366,7 @@ aqueduct puzzle sequence.
 
 | Part | Description |
 |------|-------------|
-| `ec0E_lily` | **Lily encounter with demon.** If flag `#DE` set → die. Waits for player proximity (`BranchIfPlayerNear #01`). On trigger: sets flag `#DE`, spawns `code_09A9A1` (orbiting demon) as marked child. Sets countdown `$24=$04B0`. Main loop: `DirToPlayer` → `SwitchCase` (8 directions) → increments position 1px toward player each frame, decrements countdown. At zero: prints a threat with the demon, then moves to position `($0060,$0030)` via `StageMove`. **Demon sub-actor** (`code_09A9A1`): uses `table_0EE000` frame `#33`, loads `enemy_stats_table+190` stats, orbit config (`angle=0`, `diameter=$40`). Orbits around Lily using `ApplyOrbitalOffsetFromRef`. On hit: resets HP to `$FF`, prints a protest — invulnerable. |
+| `ec0E_lily` | **Lily encounter with demon.** If flag `#DE` set → die. Waits for player proximity (`BranchIfPlayerNear #01`). On trigger: sets flag `#DE`, spawns `code_09A9A1` (orbiting demon) as marked child. Sets countdown `$24=$04B0`. Main loop: `DirToPlayer` → `SwitchCase` (8 directions) → increments position 1px toward player each frame, decrements countdown. At zero: prints a threat with the demon, then moves to position `($0060,$0030)` via `StageMove`. **Demon sub-actor** (`code_09A9A1`): uses `spriteset_pickups_effects` frame `#33`, loads `enemy_stats_table+190` stats, orbit config (`angle=0`, `diameter=$40`). Orbits around Lily using `ApplyOrbitalOffsetFromRef`. On hit: resets HP to `$FF`, prints a protest — invulnerable. |
 
 | Flag | Set by | Purpose |
 |------|--------|---------|
@@ -380,7 +380,7 @@ aqueduct puzzle sequence.
 
 | Part | Description |
 |------|-------------|
-| `ec11_actor_09AA40` | **One-time blocking sprite.** If flag `#DF` set → die. Sets flag `#DF`, loads `table_0EE000`, animates frame `#33` ×2 loop, moves to `($0048,$0050)` via `StageMove(#33,#02,#FF)`. |
+| `ec11_actor_09AA40` | **One-time blocking sprite.** If flag `#DF` set → die. Sets flag `#DF`, loads `spriteset_pickups_effects`, animates frame `#33` ×2 loop, moves to `($0048,$0050)` via `StageMove(#33,#02,#FF)`. |
 | `ec11_flower` | **Interactive flower hint.** Frame `#3F`, positioned +2 Y. Interactable → the hint to play the melody on the Flute. |
 | `ec11_actor_09BC8B` | **Push-button switch #1.** Uses `enemy_stats_table+118` stats. Solid, invulnerable (`HP` reset to `$FF` every hit cycle). On hit: animates press frames `#11` → `#12`, returns to idle frame `#0F`. No direct puzzle logic — works in tandem with `ec11_button_voice`. |
 | `ec11_button_voice` | **Push-button switch #2 + validation.** Same stats/frame as switch #1. On hit: checks flag word `$0113` (already solved) → just animate. Checks flag `#02` (success pending) → same. Checks flag `#01` (countdown at "3") → if set: clears flag `#02`, animates press, applies `StageBgChange(#13)` → `ApplyBgChange`, sets flag word `$0113`, plays sound `$0F0F`, prints that the door is open, plays sound `#16`. If `#01` not set (wrong timing): prints that both must push at the same time → sets flag `#03` (retry signal to countdown). |
@@ -478,30 +478,30 @@ hazards, NPC encounters, and lore.
 
 #### larai_cliff_back (`$09C4B2`–`$09C579`, 199 bytes)
 
-**Files:** `extracted/incan_ruins/larai_cliff_back/ir1E_actor_09C4B2.asm`, `ir1E_actor_09C54D.asm`, `ir1E_actor_09C563.asm`
+**Files:** `extracted/incan_ruins/larai_cliff_back/ir1E_actor_09C4B2.asm`, `ir1E_cliff_mantel_a.asm`, `ir1E_cliff_mantel_b.asm`
 
 | Part | Description |
 |------|-------------|
 | `ir1E_actor_09C4B2` | **Wind scare / rockfall controller.** Continuously monitors `playerYPos`: sets flag `#00` when Y < `$0110`, clears when Y ≥ `$0110`. Waits until both flags `#30` and `#31` are set (both cliff edges cleared). Then sets flag `#00`, plays sound `$1616`. Waits for player at `($01E8,$0120)` or `($01E7,$0120)`. On trigger: locks joypad, plays sound `$1616`. Spawns `code_09C51B` (falling rocks) ×40 frames via `LoopInit(#28)`. **Rock sub-actor** (`code_09C51B`): X fixed at `$02A0`, Y randomized (`RngByte + $0090`). Second `RngByte & $0003` selects one of 3 rock variants: frames `#1A` (speed `$0C`), `#1B` (speed `$0E`), `#1C` (speed `$10`) — all `StageSpriteLoopMoveX` for `$40` frames. After rocks: sets `playerSpeedEw=$FFF8` (push west), unlocks joypad, waits `$3B` frames, loops back. |
-| `ir1E_actor_09C54D` | **Left cliff-edge decoration.** Frame `#19`, priority `#30`, Y offset `#FE`. When flag `#30` set: clears `$2000` visibility and idles. |
-| `ir1E_actor_09C563` | **Right cliff-edge decoration.** Same as left but watches flag `#31`. |
+| `ir1E_cliff_mantel_a` | **Left cliff-edge decoration.** Frame `#19`, priority `#30`, Y offset `#FE`. When flag `#30` set: clears `$2000` visibility and idles. |
+| `ir1E_cliff_mantel_b` | **Right cliff-edge decoration.** Same as left but watches flag `#31`. |
 
 ---
 
 #### stone_lord_plates (`$09C3BB`–`$09C4B2`, 247 bytes)
 
-**Files:** `extracted/incan_ruins/stone_lord_plates/ir1F_gold_tile.asm`, `ir1F_actor_09C489.asm`
+**Files:** `extracted/incan_ruins/stone_lord_plates/ir1F_gold_tile.asm`, `ir1F_plate_gate_opener.asm`
 
 | Part | Description |
 |------|-------------|
 | `ir1F_gold_tile` | **Individual gold pressure plate.** If flag `#3C` set → die. Adds `(+8,+8)` position offset. Checks: player near (`#01`) OR any of actors `#02`–`#05` near (`BranchIfActorNear`). When occupied: calls `flag_helpers.SetFlagRaw` with `$0E` (actor event flag). When vacated: calls `ClearFlagRaw`. On first player step: if flag `#0F` not set, prints hint to stand on each of the four gold tiles, which make a sound, at the same time → sets `#0F`. |
-| `ir1F_actor_09C489` | **Puzzle completion monitor.** If flag `#3C` set → die. Polls `eventFlags & $001E` — when all 4 bits set (all plates pressed simultaneously): plays sound `$0F0F`, `StageBgChange(#08)` → `ApplyBgChange`, sets flag word `$0108` and flag byte `#3C`. |
+| `ir1F_plate_gate_opener` | **Puzzle completion monitor.** If flag `#3C` set → die. Polls `eventFlags & $001E` — when all 4 bits set (all plates pressed simultaneously): plays sound `$0F0F`, `StageBgChange(#08)` → `ApplyBgChange`, sets flag word `$0108` and flag byte `#3C`. |
 
 | Flag | Set by | Purpose |
 |------|--------|---------|
 | `#0F` | `ir1F_gold_tile` | Hint displayed |
-| `#3C` | `ir1F_actor_09C489` | Puzzle solved |
-| `$0108` | `ir1F_actor_09C489` | BG change applied |
+| `#3C` | `ir1F_plate_gate_opener` | Puzzle solved |
+| `$0108` | `ir1F_plate_gate_opener` | BG change applied |
 | `eventFlags & $001E` | `ir1F_gold_tile` instances | Individual plate occupied |
 
 ---
@@ -580,7 +580,7 @@ System-wide actors spawned across many scenes throughout the game.
 
 | Part | Address | Scene | Description |
 |------|---------|-------|-------------|
-| `daC3_babel_travel_spirit` | `$0980C3`–`$098146` | dao | Travel spirit in Dao village. Uses `table_0EDA00` metasprite, solid + interactable. Dialogue: asks whether to go to the Tower of Babel (quit / return). On confirm: clears `$066D`/`$0670`, sets `gfxCacheIdxA`/`gfxCacheIdxB`, `QueueMapChange` to scene `$E3` at `($0280,$01B0)`. Dies if flag `$D2` set. |
+| `daC3_babel_travel_spirit` | `$0980C3`–`$098146` | dao | Travel spirit in Dao village. Uses `spriteset_npc_props` metasprite, solid + interactable. Dialogue: asks whether to go to the Tower of Babel (quit / return). On confirm: clears `$066D`/`$0670`, sets `gfxCacheIdxA`/`gfxCacheIdxB`, `QueueMapChange` to scene `$E3` at `($0280,$01B0)`. Dies if flag `$D2` set. |
 | `it1A_moon_tribe` | `$09D0F5`–`$09D64D` | moon_tribe_camp | **Moon Tribe camp scene.** Clears `$7F0B00` buffer. Intro actor: waits for player nearby, plays "Strange Voice" riddle dialogue — wrong answer reveals Moon Tribe / Shadows. Once flag `$2A` set: becomes solid, plays palette flash, enables interact. Five lore NPCs discuss: shadows/light duality, comet cycle, kidnapped member, Incan statue in cave below. One NPC offers yes/no destination choice (both answers lead to teasing). |
 | `CollisionLayerRenderer` | `$09BB17`–`$09BBB7` | (utility) | **Pyramid collision-layer copier.** Copies SFX/effect tilemap layer (`$7EC000`) into collision layer (`$7FC000`) using camera scroll deltas from `$06BF`–`$06C5`. Iterates viewport region using `$0693`–`$0699` dimensions. For each tile: if effect layer tile nonzero, copies via indirect addressing through `$3E` pointer. Uses `hardware_math.Multiply8x8Unsigned` for coordinate mapping. Called by pyramid block-puzzle actors (`pyD7_actor_08C4EA`). |
 
@@ -594,7 +594,7 @@ System-wide actors spawned across many scenes throughout the game.
 |------|---------|-------------|
 | `actor_09AA6E` | `$09AA6E`–`$09BA80` | **Cut boss encounter** (4,114 bytes including data tables). Multi-phase fight: resets camera, spawns ~10+ marked child actors (turrets, orbiters, palette thinker, spawners). Main loop: repeating attack cycle with spawned effects, hit callbacks, and timed waits. On boss body death (`code_09ABF5`): VRAM DMA from `$7EExxx` buffers, spawns boss body with `enemy_stats_table+15C` stats. Boss AI: random movement toward player, 8-way orbital projectiles via `ApplyOrbitalOffsetFromRef`. On defeat (`code_09B1D5`): spawns celebration effects. `code_09BA38`: resets `characterForm=0`, sets `gfxCacheIdxB=#$0404`, `QueueMapChange` to scene `$E5`. Includes sine lookup helper `code_09BA59` and child actor position propagation `code_09B9CC`. |
 | `unused_debug_mode` | `$09BA80`–`$09BAE3` | **Debug max-stats actor.** Sets `playerMaxHp=playerHp=$13` (19 HP), `playerStr=$20`, `playerDef=$21`, `MEMSEL=1` (fast ROM), `characterForm=2` (Shadow), `abilityBitmask=$FF` (all abilities). Sets `$0200` on player flags. Loops on Start button (`$0080`): increments frame counter `$28`, wraps at `$42` — likely a hold-to-advance debug gate. |
-| `unused_debug_input_test` | `$09BAE3`–`$09BB17` | **Debug metasprite viewer.** Loads `table_0EE000`, loops on Start button with frame counter wrapping at `$33` (51 frames). No stat changes — minimal test placeholder. |
+| `unused_debug_input_test` | `$09BAE3`–`$09BB17` | **Debug metasprite viewer.** Loads `spriteset_pickups_effects`, loops on Start button with frame counter wrapping at `$33` (51 frames). No stat changes — minimal test placeholder. |
 | `kara_09BBB7` | `$09BBB7`–`$09BC34` | **Unused Kara dialogue test.** Sets `$0800` on `$10`, `$1000` on `$12`. Spawns `code_09BBCE` child. Child: writes `#00` to `APUIO0`, prints Kara dialogue with a plea to leave her alone, starts music `#02`, waits, writes `#00` to `APUIO0`, same dialogue, starts music `#04`, waits. Loops while Start held. Countdown `$24=$78` (unused). |
 
 ---

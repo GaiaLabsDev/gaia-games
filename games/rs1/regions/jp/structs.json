@@ -8,9 +8,7 @@
   "tileset": {
     "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ]
   },
-  "audio-pointer": {
-    "types": [ "Word", "Byte" ]
-  },
+  "audio-pointer": {"types":["AudioPointer"]},
   "map-header": {
     "types": [ "&Binary", "&Binary", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ]
   },
@@ -121,7 +119,7 @@
   "ev_call": {
     "parent": "event_script",
     "discriminator": 3,
-    "types": [ "Word", "Byte" ]
+    "types": ["@Code"]
   },
   "ev_bank": {
     "parent": "event_script",
@@ -3221,5 +3219,81 @@
     "parent": "do_script",
     "discriminator": 255,
     "types": []
+  },
+  "balloon-style": {
+    "types": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "tile-mask-8x8": {
+    "types": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "text-xy": {
+    "types": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "sprite-layout-3x3": {
+    "types": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "kind-sprite-layouts": {
+    "types": [
+      "Byte",
+      "Byte"
+    ]
+  },
+  "monster-record": {
+    "types": [
+      "Word",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Word",
+      "Byte",
+      "Byte"
+    ]
   }
 }

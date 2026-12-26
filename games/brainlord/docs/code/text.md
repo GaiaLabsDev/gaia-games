@@ -1,12 +1,14 @@
 # Text
 
+Part of [How the program works](README.md).
+
 Texts are read byte by byte from the pointer at `$03D4` (`TextStep` and the blocks after it, up to `TextSkip1`). Every text ends with `$F7`. The type is `Text` in `regions/us/stringTypes.json`.
 
 ## Bytes
 
 | Byte | Meaning | Written as |
 |---|---|---|
-| `$00`–`$81`, `$83`–`$87` | a character, drawn from the font at `$C7:4000` (`TextDrawChar`; print it with `scripts/analysis/text-glyphs.mjs`) | the character, or `[0A]` for one without a letter of its own |
+| `$00`–`$81`, `$83`–`$87` | a character, drawn from the font at `$C7:4000` (`TextDrawChar`; print it with `local/brainlord/scripts/text-glyphs.mjs`) | the character, or `[0A]` for one without a letter of its own |
 | `$82` | switches `$03E0` between 0 and 1; used in pairs around words (looks like the highlight) | `[HL]` |
 | `$88`–`$8F`, `$F0`, `$F1` | a word put together at run time in bank `$7E` (names, numbers) | `[NAM]` for `$88` (player), `[TX4]` for `$89`, `[TX1]` for `$8B`, `[TX2]` for `$8C`, `[TX3]` for `$8D`; the others are not used in texts and stay bytes |
 | `$90`–`$C8` | dictionary entries of one character and a second mark | the byte |
@@ -28,7 +30,7 @@ A jump to `$C6:6E84` is ignored.
 
 ## The Yes/No box
 
-With flag 0, `$FB` and `$FC` first open the box "Yes / No" (`TextYesNo`, `menu_02C92B`) and wait. The answer is flag 0 itself: set for Yes, clear for No. The box starts on Yes; the cancel button counts as No. Then the usual flag test follows:
+With flag 0, `$FB` and `$FC` first open the box "Yes / No" (`TextYesNo`, `menu_yes_no`) and wait. The answer is flag 0 itself: set for Yes, clear for No. The box starts on Yes; the cancel button counts as No. Then the usual flag test follows:
 
 | Code | Goes to the address on |
 |---|---|
@@ -41,13 +43,13 @@ The status display has its own copies of some characters (`H P M`, a blank, `G L
 
 ## Dictionary
 
-Pointer table at `$C6:045C`, entry = byte − `$88`. `scripts/analysis/text-dictionary.mjs` prints it; the 39 words agree with `regions/us/stringTypes.json`.
+Pointer table at `$C6:045C`, entry = byte − `$88`. `local/brainlord/scripts/text-dictionary.mjs` prints it; the 39 words agree with `regions/us/stringTypes.json`.
 
 The game's texts were compressed from left to right: "Cheese" is `Che` + `es` + `e`. `"dictionaryOrder": "leftToRight"` in `regions/us/stringTypes.json` makes the rebuild do the same, so all typed texts are shown as plain text.
 
-Names the game stores without dictionary words (characters, fairies, places, arena fighters: 47 texts) have the type `Text!` and end with `!`: they are written as they are. `typeFor` in `scripts/analysis/text-codec.mjs` picks the type.
+Names the game stores without dictionary words (characters, fairies, places, arena fighters: 47 texts) have the type `Text!` and end with `!`: they are written as they are. `typeFor` in `local/brainlord/scripts/text-codec.mjs` picks the type.
 
-`node scripts/analysis/check-string-sizes.mjs` finds texts that would not assemble to their own size.
+`npm run local brainlord check-string-sizes.mjs` finds texts that would not assemble to their own size.
 
 ## Where the texts are
 
@@ -58,13 +60,13 @@ Names the game stores without dictionary words (characters, fairies, places, are
 | `$D2:0527`–`$D2:08AC` | menu texts (labels `word_…`, `ask_…` by their content), then the words of the dictionary |
 | `$D2:030D` and on, and the item texts | names and descriptions ([items.md](items.md)) |
 
-The ranges of dialogue and menus hold nothing but texts, one after the other. `scripts/analysis/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
+The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
 
 Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `text_171040`, `text_17B8BC`): unused, or reached in a way it does not look for.
 
 ## Who points at a text
 
-- **People:** `text_table_050010`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `Event06Person`) tests that flag first and can leave the person out, so the same line says when a person is there.
+- **People:** `text_table_050010`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `PersonEvent`) tests that flag first and can leave the person out, so the same line says when a person is there.
 - **Signs, books and plaques:** trigger `02` (125 records).
 - **Texts on entering a room:** events `1D` and `29`, and `0E` and `18` where the pointer is not zero.
 - **Fixed messages:** `text_table_000F86`, 35 texts.
@@ -75,22 +77,22 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 
 ## Menus
 
-`scripts/analysis/find-menus.mjs` lists the 26 menus with their lines. A menu is one or two parts in the listing:
+`local/brainlord/scripts/find-menus.mjs` lists the 26 menus with their lines. A menu is one or two parts in the listing:
 
 | Part | Content |
 |---|---|
 | `menu_…` (`menu_N` for N lines) | bytes from one line to the next, address of the first line in the tilemap copy in bank `$7E`, then one text pointer per line; `$7E:43xx` is a line put together at run time |
 | `menu_…_handlers` | code for each line, where the menu has such a table (13 menus) |
 
-`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `windows_02A319` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
+`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `window_defs` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
 
-One menu (`menu_01DDB8`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
+One menu (`debug_main_menu`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
 
 Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). For others, such as "Option", "To whom" and "Is this OK?", the scripts find no pointer. The letters of the status display and the menus are the small font in `uigfx_080000` (`$C8:0000`).
 
 ## Japanese ROM
 
-`regions/jp/stringTypes.json` holds the Japanese characters, read from the font at `$C7:4000` (`scripts/analysis/render-font.mjs` draws it). The codes are the same as in the US ROM, with these differences:
+`regions/jp/stringTypes.json` holds the Japanese characters, read from the font at `$C7:4000` (`local/brainlord/scripts/render-font.mjs` draws it). The codes are the same as in the US ROM, with these differences:
 
 | | Japanese ROM |
 |---|---|
@@ -99,11 +101,11 @@ Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). 
 | Dictionary | pointer table at `$D7:045C`, 36 words from `$C9` |
 | `[GFX:n]` | a kanji from `$C7:6200`, 120 of them; shown as the kanji |
 
-`REGION=jp node --env-file=.env.local scripts/analysis/check-jp-text.mjs` reads `$D7:06A0`–`$D7:F40D`: 1,677 texts, all encode back to their own bytes, 8 of them (menu texts) only as `Text!`. What else differs is in [us-jp-differences.md](../us-jp-differences.md).
+`REGION=jp npm run local brainlord check-jp-text.mjs` reads `$D7:06A0`–`$D7:F40D`: 1,677 texts, all encode back to their own bytes, 8 of them (menu texts) only as `Text!`. What else differs is in [us-jp-differences.md](../us-jp-differences.md).
 
 ## Routines with operands of their own
 
-The names of the routines are `subNames` of `FN` in `regions/us/stringTypes.json` and `regions/jp/stringTypes.json`; `scripts/analysis/make-text-commands.mjs` writes them from the routine names (`TextFn5APlayerWalkUp` → `[PlayerWalkUp]`). A routine without a name keeps its number (`[FN:4D]`).
+The names of the routines are `subNames` of `FN` in `regions/us/stringTypes.json` and `regions/jp/stringTypes.json`; each is the routine name without its prefix (`TextFn5APlayerWalkUp` → `[PlayerWalkUp]`). A routine without a name keeps its number (`[FN:4D]`).
 
 Some routines read operands from the text (`subTypes` in `regions/us/stringTypes.json`). A dummy byte stands in front of them, so that code which only skips through a text can step over them: it looks like the flag command `$FC` or `$FE`, or is `$FF`. It has no effect of its own.
 
@@ -132,6 +134,11 @@ Scenes are written as movement lists inside the texts. A list is started, filled
 | other | `[PersonVanish]` blinks for 64 frames and is deleted | `[PlayerCameraLock]`, `[PlayerCameraUnlock]`: the camera stops / follows again; `[PlayerVanish]` sets `$0800` in `player_condition`, the player blinks and is no longer drawn |
 | hand over | `[PersonListRun:FC,person,@text]` | `[PlayerListRun:FC,0,@text]` |
 
-The list of a person is built at `$7E:8058` and read in `code_146E9B`: bit 7 = move, bit 5 = the other length, bits 0–1 = direction. The list of the player is built at `$7E:8078` as pairs of buttons and frames, and is fed into the button reading (`PlayerStepsRun`, `$0172`). Read from the code, not checked in play.
+The list of a person is built at `$7E:8058` and read in `PersonTalkStartStep`: bit 7 = move, bit 5 = the other length, bits 0–1 = direction. The list of the player is built at `$7E:8078` as pairs of buttons and frames, and is fed into the button reading (`PlayerStepsRun`, `$0172`). Read from the code, not checked in play.
 
 Example, from `text_17810C`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@text_178141]` makes person `$60` run up twice, turn right, and then goes on with `text_178141`.
+
+## See also
+
+- [menus.md](menus.md): the code of the menus
+- [shops-and-arena.md](shops-and-arena.md): shops started from a text

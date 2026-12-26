@@ -1,6 +1,6 @@
 # WRAM memory map
 
-Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–`$3F`). `regions/us/mnemonics.json` is made from the rows that have a name: `node scripts/analysis/make-mnemonics.mjs`. A name is given only where the code that writes and reads the address shows what it is; the last column names that code.
+Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–`$3F`). `regions/us/mnemonics.json` holds the rows that have a name. A name is given only where the code that writes and reads the address shows what it is; the last column names that code.
 
 ## Direct page
 
@@ -71,17 +71,17 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$017C` | `button_enter` | 2 | | `ButtonsFromKeys` |
 | `$017E` | `button_cancel` | 2 | | `ButtonsFromKeys` |
 | `$0180` | `button_enter_cancel` | 2 | both together | `ButtonsFromKeys` |
-| `$0182` | `key_attack` | 1 | choice in the key menu: 0 A, 1 B, 2 X, 3 Y (`words_001BFC`); starts as B | `KeysDefault` |
+| `$0182` | `key_attack` | 1 | choice in the key menu: 0 A, 1 B, 2 X, 3 Y (`key_button_bits`); starts as B | `KeysDefault` |
 | `$0183` | `key_jump` | 1 | starts as A | `KeysDefault` |
 | `$0184` | `key_defense` | 1 | starts as Y | `KeysDefault` |
 | `$0186` | `key_enter` | 1 | starts as B | `KeysDefault` |
 | `$0187` | `key_cancel` | 1 | starts as A | `KeysDefault` |
 | `$0188` | `sound_queue_write` | 2 | ring `$7E:5540`, 64 bytes | `SoundQueuePush` |
 | `$018A` | `sound_queue_read` | 2 | | `SoundQueueRun` |
-| `$018E` | `room_spawn_list` | 3 | pointer to the spawn list | `RoomLoad`, `Event38SpawnListIfFlag` |
+| `$018E` | `room_spawn_list` | 3 | pointer to the spawn list | `RoomLoad`, `SpawnListIfFlag` |
 | `$0191` | `room_door_list` | 3 | pointer to the door list | `DoorCheck` |
 | `$0194` | `player_no_damage` | 2 | while set, `HitPlayer` does nothing; cleared when the button lock ends | `HitPlayer`, `JoypadUpdate` |
-| `$0196` | `equipment_changed` | 1 | not 0: the weapon graphics and the values of the equipment are loaded again | `MenuItemEquip`, `code_01D322` |
+| `$0196` | `equipment_changed` | 1 | not 0: the weapon graphics and the values of the equipment are loaded again | `MenuItemEquip`, `PlayerAnimDraw` |
 | `$0197` | `m7a_shadow` | 2 | mode 7 matrix; `$0199` B, `$019B` C, `$019D` D | `WriteScrollRegisters` |
 | `$0199` | `m7b_shadow` | 2 | | `WriteScrollRegisters` |
 | `$019B` | `m7c_shadow` | 2 | | `WriteScrollRegisters` |
@@ -96,7 +96,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$01B1` | `hdma_enable_next` | 1 | channels for the next frame, cleared when taken | `HdmaTableSwap` |
 | `$01B4` | `hdma_enable` | 1 | value written to `HDMAEN` | `HdmaTableSwap` |
 | `$01B5` | `hdma_tables_fixed` | 1 | not 0: the tables are not swapped each frame and `HdmaTable0Add` does not end the table | `HdmaTableSwap`, `ScrollEffectsHdmaChannels` |
-| `$01B8` | `debug_unlocked` | 1 | `$56` = the debug menu can be opened | `code_01DC54` |
+| `$01B8` | `debug_unlocked` | 1 | `$56` = the debug menu can be opened | `DebugFrameInput` |
 | `$01B9` | `debug_time` | 1 | switched by the debug page Time | `DebugTimeOn`, `DebugTimeOff` |
 | `$01BC` | `debug_slow` | 1 | switched by the debug page Slow | `DebugSlowOn`, `DebugSlowOff` |
 | `$01BD` | `debug_set` | 1 | switched by the debug page Set | `DebugSetOn`, `DebugSetOff` |
@@ -125,15 +125,15 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0368` | `bg2_scroll_x` | 2 | | `WriteScrollRegisters` |
 | `$036A` | `bg2_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036C` | `bg3_scroll_y` | 2 | | `WriteScrollRegisters` |
-| `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuMainStep1`, `code_001097` |
-| `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemEffectsStep3` |
-| `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `Event13Step4` |
+| `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuFieldWatch`, `MenuFieldTalkStart` |
+| `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemWarpGateShake` |
+| `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `BlockDropLandShake` |
 | `$0374` | `gold` | 3 | at most 9,999,999 | `GoldAdd`, `GoldPay` |
 | `$0376` | `gold_high` | 1 | third byte of `gold` | `GoldAdd`, `GoldPay` |
 | `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `native_nmi_00F74A` |
 | `$0379` | `play_time_minutes` | 1 | | `native_nmi_00F74A` |
 | `$037A` | `play_time_hours` | 1 | goes back to 0 at 99 | `native_nmi_00F74A` |
-| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `code_00C15B`, `MenuMainStep1` |
+| `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `FadeInAfterUploadsStep`, `MenuFieldWatch` |
 | `$037C` | `save_slot` | 2 | file in use, 0 or 1 | `SaveLoad`, `SaveGame` |
 | `$037E` | `return_point` | 1 | number of the return point used after a defeat | `PlayerReturn` |
 | `$037F` | `return_fade_in_text` | 1 | copied to `after_fade_in` when the player is brought back to a return point | `PlayerReturn` |
@@ -142,37 +142,41 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0386` | `object_free_write` | 2 | | `ObjectUnlink` |
 | `$0388` | `object2_free_read` | 2 | the same for the second list | `ObjectSpawnList2` |
 | `$038A` | `object2_free_write` | 2 | | `ObjectDeleteList2` |
-| `$038C` | `music_current` | 2 | music word that plays, `$FFFF` = none | `Event30MusicIfFlag`, `RoomLoad` |
+| `$038C` | `music_current` | 2 | music word that plays, `$FFFF` = none | `MusicIfFlag`, `RoomLoad` |
 | `$038F` | `music_next` | 2 | music word that was asked for | `MusicStopIfChanged`, `RoomLoad` |
-| `$0392` | `demo_number` | 1 | which of the three title demos comes next | `code_000B66` |
+| `$0392` | `demo_number` | 1 | which of the three title demos comes next | `TitleSeqAttractDemo` |
 | `$0393` | `title_start_allowed` | 1 | set once the Push Start screen has run its time; then Start also works during the demo | `TitleSeqPushStartTest`, `TitleStartPressed` |
 | `$0394` | `pause_a` | 1 | pause counters. While one is set most objects stand still; `pause_a` also stops the display queue | `MainLoopObjects` |
 | `$0395` | `pause_a_change` | 1 | added to it at the end of the frame | `MainLoopObjects` |
 | `$0396` | `pause_b` | 1 | | `MainLoopObjects` |
 | `$0397` | `pause_b_change` | 1 | | `MainLoopObjects` |
 | `$0398` | `effect_count` | 1 | effects that exist | `ObjectInitEffect`, `EffectDelete` |
-| `$039B` | `object_count` | 1 | objects in the first list | `code_00C2CE`, `MainLoopObjects` |
+| `$0399` | `arrival_direction` | 1 | map entry +0: the way the player faces on arrival, 0 up, 1 right, 2 down, 3 left | `RoomLoad`, `PlayerStart` |
+| `$039B` | `object_count` | 1 | objects in the first list | `ObjectSpawn`, `MainLoopObjects` |
 | `$039C` | `object_deleted_count` | 1 | subtracted from it once per frame | `MainLoopObjects` |
-| `$039D` | `object2_count` | 1 | objects in the second list | `code_00C591`, `MainLoopObjects` |
+| `$039D` | `object2_count` | 1 | objects in the second list | `ObjectSpawnList2`, `MainLoopObjects` |
 | `$039E` | `object2_deleted_count` | 1 | | `MainLoopObjects` |
 | `$039F` | `hp_shown` | 1 | HP the meter was last drawn for | `PlayerAndCompanionsRun`, `HpDraw` |
-| `$03A0` | `vblank_queue_wait` | 1 | set to 1 after a window was sent; goes back to 0 when the display queue has been empty | `VBlankQueueRun`, `ArenaMatchStart` |
+| `$03A0` | `vblank_queue_wait` | 1 | set to 1 by the menus, shops and `ArenaMatchStart` after a window was sent; `VBlankQueueRunOne` lowers it when it finds the display queue empty | `VBlankQueueRunOne`, menu and shop windows, `ArenaMatchStart` |
 | `$03A1` | `dark_room` | 1 | not 0: layer 2 darkens the room and is moved so that its bright spot follows the Jade of Light | `RoomDarkStart`, `JadeLightBg2Follow` |
-| `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `Event28`, `MapRandomCellAt` |
-| `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `code_006076`, `PlayerFall` |
-| `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `code_08DD89`, `PlayerCellUnderTestSub` |
+| `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `RandomCellChanges`, `MapRandomCellAt` |
+| `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `PlayerControl`, `PlayerFall` |
+| `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `TileAnimRun`, `PlayerCellUnderTestSub` |
+| `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `FallSceneChangeStart` |
+| `$03A7` | `map_entry_fall_bank` | 1 | bank of `map_entry_fall` | `FallSceneChangeStart` |
 | `$03A8` | `map_entry_next` | 3 | pointer to the map entry to load | `RoomLoad` |
 | `$03AA` | `map_entry_next_bank` | 1 | bank of `map_entry_next` | `SceneChangeFromRecord` |
 | `$03AB` | `return_point_here` | 1 | return point of this place; saving and staying at an inn use it | `SaveGame`, `TextFn08InnArcs` |
 | `$03AC` | `scene_reload` | 1 | not 0: load the room of `map_entry_next` | `GameSceneReload` |
-| `$03AE` | `text_box_low` | 1 | not 0: the dialogue box stands 32 lines lower | `TextFn44BoxPlaceLower`, `MenuMainStep1` |
-| `$03AF` | `scroll_effect_on` | 1 | set by `Event36Object` and load event `$24`; no reader found | `Event36Object` |
-| `$03B0` | `room_no_cell_timers2` | 1 | room header +51 bit 0: `CellTimersStart2` is not run | `RoomLoad`, `code_08D5F4` |
-| `$03B2` | `room_no_cell_timers1` | 1 | room header +51 bit 2: `CellTimersStart1` is not run | `RoomLoad`, `code_08D35F` |
-| `$03B3` | `room_no_warp_gate` | 1 | room header +20 bit 1: the Warp Gate cannot be used, and the main menu has 4 entries, not 5 | `ItemUse`, `MenuMainStep4` |
+| `$03AE` | `text_box_low` | 1 | not 0: the dialogue box stands 32 lines lower | `TextFn44BoxPlaceLower`, `MenuFieldWatch` |
+| `$03AF` | `scroll_effect_on` | 1 | set by `BandScrollEffectObject` and load event `$24`; no reader found | `BandScrollEffectObject` |
+| `$03B0` | `room_no_cell_timers2` | 1 | room header +51 bit 0: `CellTimersStart2` is not run | `RoomLoad`, `SpellPhaserCellChange` |
+| `$03B2` | `room_no_cell_timers1` | 1 | room header +51 bit 2: `CellTimersStart1` is not run | `RoomLoad`, `SpellIceCellChange` |
+| `$03B3` | `room_no_warp_gate` | 1 | room header +20 bit 1: the Warp Gate cannot be used, and the main menu has 4 entries, not 5 | `ItemUse`, `MenuMainOpen` |
 | `$03B4` | `room_no_magic` | 1 | room header +20 bit 0: no magic here | `PlayerMagicCharge` |
 | `$03B5` | `room_no_xray_glasses` | 1 | room header +20 bit 2: the X-Ray Glasses cannot be used | `ItemUse` |
 | `$03B6` | `room_push_cells` | 1 | room header +20 bit 3: pushing cells works as in `PlayerPushFromCell` | `PlayerCellUnderTest` |
+| `$03B7` | | 4 | one byte for each kind of pushing cell (property 2 to 5): not 0, that cell also takes 1 HP; $03B7 is switched by the commands 7 and 8 of a tile animation, the other three by commands no list uses | `TileAnimRun`, `PlayerCellUnderTest` |
 | `$03BD` | `nmitimen_shadow` | 1 | registers are written once per frame from these copies | `MainLoop` |
 | `$03BE` | `htime_shadow` | 2 | | `MainLoop` |
 | `$03C0` | `vtime_shadow` | 2 | | `MainLoop` |
@@ -180,7 +184,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03C3` | `ts_shadow` | 1 | written with `TS`, never read | `Mode7ScreenLoad` |
 | `$03C4` | `inidisp_shadow` | 1 | brightness, bit 7 = screen off | `MainLoop`, `ScreenOffWait` |
 | `$03C5` | `fade_step` | 1 | signed step for the brightness, 0 = no fade | `FadeStep` |
-| `$03C7` | `joy1_raw` | 2 | controller as read; the demos write their recording here | `ReadJoypad1`, `code_000B66` |
+| `$03C7` | `joy1_raw` | 2 | controller as read; the demos write their recording here | `ReadJoypad1`, `TitleSeqAttractDemo` |
 | `$03C8` | `joy1_raw_high` | 1 | high byte of `joy1_raw` | `ReadJoypad1` |
 | `$03C9` | `joy1_raw_pressed` | 2 | | `ReadJoypad1` |
 | `$03CB` | `cgwsel_shadow` | 1 | written with `CGWSEL`, never read | `Mode7ScreenLoad` |
@@ -192,7 +196,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03D2` | `person_list_length` | 1 | bytes in the movement list of a person at `$7E:8058` | `TextFn59PersonListNew` |
 | `$03D3` | `player_list_length` | 1 | bytes in the movement list of the player at `$7E:8078` | `TextFn66PlayerListNew` |
 | `$03D4` | `text_pointer` | 3 | next character of the text | `TextStep` |
-| `$03D5` | `text_pointer_high` | 1 | second byte of `text_pointer`; written together with the bank | `code_146EE3` |
+| `$03D5` | `text_pointer_high` | 1 | second byte of `text_pointer`; written together with the bank | `PersonTalkStartStep` |
 | `$03D6` | `text_pointer_bank` | 1 | bank of `text_pointer` | `TextStep` |
 | `$03D7` | `text_column` | 1 | | `TextCharAddress` |
 | `$03D8` | `text_line` | 1 | 0–3 | `TextCharAddress`, `TextNewLine` |
@@ -204,10 +208,11 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03E0` | `text_highlight` | 1 | switched by character `$82` | `TextHighlight` |
 | `$03E1` | `text_routine_state` | 1 | 1 = the routine called with `$F6` runs, 2 = the text ends with it | `TextCallRoutine` |
 | `$03E2` | `typing_sound_on` | 1 | not 0 while the typing sound plays | `TypingSoundStart`, `TypingSoundStop` |
-| `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `Event37`, `PlayerAndCompanionsRun` |
+| `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `StatusDisplayOff`, `PlayerAndCompanionsRun` |
 | `$046A` | `camera_lock` | 2 | not 0: the camera does not follow the player | `PlayerCameraFollow` |
-| `$0474` | `player_step_x` | 2 | added once to the position of the player | `code_005CB8` |
-| `$0476` | `player_step_y` | 2 |  | `code_005CB8` |
+| `$0470` | `attract_mode` | 2 | title sequence object (slot 0) +`$70`: `$FFFF` on the title screen and during the attract demo; then the buttons are not read, `Random` gives 0 and the inns do nothing | `TitleSeqToDemo`, `TitleSeqAttractDemo` |
+| `$0474` | `player_step_x` | 2 | added once to the position of the player | `PlayerStart` |
+| `$0476` | `player_step_y` | 2 |  | `PlayerStart` |
 | `$0480` | `menu_handler` | 3 | menu slot +`$00` (first menu slot; `$nn, X` in menu code is named here): handler | [menus.md](code/menus.md) |
 | `$04B0` | `menu_window` | 3 | menu slot +`$30`: window record | `MenuInit` |
 | `$04B3` | `menu_answer` | 1 | menu slot +`$33`: answer of the menu opened from here: 0 = went back, 2 = this menu ends too, 4 = as set by `MenuLeave4` | `MenuBack`, `MenuLeave2`, `MenuLeave4` |
@@ -232,7 +237,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$08D1` | `magic_count` | 1 | field +`$51`: magics owned | `MagicAdd` |
 | `$08DC` | `player_condition` | 2 | field +`$5C`: bit 15 poisoned, 14 numbed (cured by the two herbs), 13 defense doubled, 12 attack doubled | `PlayerAttackPower`, `PlayerDefensePower` |
 | `$08E2` | `player_direction` | 1 | field +`$62`: bits 0–1 = up, right, down, left | `PlayerReachesObject` |
-| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `code_143E12` |
+| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `BoulderPushWait` |
 | `$08E7` | `player_push_flags` | 1 | field +`$67`: bit 0 = keep `player_push_x` and `player_push_y` for the next frame | `PlayerAndCompanionsRun` |
 | `$08E8` | `player_carrier` | 2 | field +`$68`: slot of the object the player stands on | `PlayerAndCompanionsRun` |
 | `$08EA` | `player_push_x` | 2 | field +`$6A`: speed given to the player by that object or a push | `PlayerAndCompanionsRun` |
@@ -271,7 +276,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0F2E` | `obj_step_set` | 1 | object +`$2E`: step set | `MoveScriptStep` |
 | `$0F2F` | `obj_move_dir` | 1 | object +`$2F`: direction and repeat count | `MoveScriptStep` |
 | `$0F34` | `obj_enemy_id` | 1 | object +`$34`: enemy id | `EnemyInit` |
-| `$0F38` | `obj_status` | 1 | object +`$38`: status: bit 1 half speed, bit 2 stopped | `enemy_common` |
+| `$0F38` | `obj_status` | 1 | object +`$38`: status: bit 1 half speed (the Slow spell), bit 2 stopped (the Stop spell). `EnemyHitByMagicQuiet` ORs in the spell object's +`$36` (`SpellSlow` `$02`, `SpellStop` `$04`); `ObjectSetSpeedAt` halves or zeroes the speed, `EnemySlowAnim` slows the animation; the spell clears its bit when it ends (`SpellOnTargetStart`, `SpellStopFly`). In US the bosses of the Abell Ruins and the Platinum Shrine clear both bits before each move, so the two spells do not hold on them; JP does that only once in the Platinum Shrine boss (see `us-jp-differences.md`) | `enemy_common` |
 | `$0F3E` | `obj_sounds` | 1 | object +`$3E`: sounds: high nibble hit, low nibble death | `EnemyLoadStats` |
 | `$0F42` | `obj_hp` | 2 | object +`$42`: hit points | `EnemyLoadStats` |
 | `$0F44` | `obj_hp_max` | 2 | object +`$44`: most hit points | `EnemyLoadStats` |
@@ -322,4 +327,4 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 
 ## Used, but not named
 
-`$0470`: while it is not 0, the buttons are not read, `Random` gives 0, the inns do nothing and track `$3030` plays. No code that sets it was found. `$08D5`: the chosen companion.
+`$0470` `attract_mode`: while it is not 0, the buttons are not read, `Random` gives 0, the inns do nothing and track `$3030` plays. It is field +$70 of the object in slot 0 (`$0400`), the title sequence object: `TitleSeqPushStart` and `TitleSeqToDemo` set it to `$FFFF`, `TitleSeqAttractDemo` clears it when the demo ends (`STA $70, X`, which is why no instruction names `$0470`; Mesen2 write log). `$08D5`: the chosen companion.

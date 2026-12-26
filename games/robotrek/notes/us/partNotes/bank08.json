@@ -1,0 +1,7 @@
+{
+    "growth_curves": "Records of 3 words read by GetGrowthValue: a base value (0 = none; negative = handled apart at 0x0BF4B8), a word kept in $0004, and the offset in this bank of a list of byte increments, one per level, summed onto the base (negative = no list). Likely stat growth by level; which stats is open.",
+    "InstallPadProfile": "A = address of a pad_profiles entry (bank $0B): fills padHandlers ($0574, one word per button), padMask and padProfileFlags from it.",
+    "level_exp": "Experience needed for each level, 100 levels, as 8-digit BCD numbers: high word, then low word ($0000, $0020 = 20 for level 1).",
+    "LoadEffectFrame": "Reads frame $7F0D48 of animation $7F0D30 of the child sprite X from its set ($7F0DF0, bank $7F0E08) into $7F0D78 (pieces), $7F0D90 (attributes + palette offset $7F0DD8), $7F0DA8 and on; a duration of 0 ends the animation.",
+    "UpdateExpToNext": "Finds the first level_exp entry above the experience in expHigh/expLow, starting at playerLevel, and stores the BCD difference in expToNextHigh/expToNextLow; the level reached is counted in $0000."
+}

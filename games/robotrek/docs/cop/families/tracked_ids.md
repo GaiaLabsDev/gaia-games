@@ -41,11 +41,11 @@ Each table is scanned as word slots (`INX INX`) up to `$90` bytes → **72** slo
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `56` | `claim_id` | 31 | high | Byte, &Code | `code_00B45D` |
-| `57` | `release_id` | 25 | high | Byte | `code_00B476` |
-| `58` | `branch_if_slots_below` | 6 | high | Byte, &Code | `code_00B49B` |
-| `5A` | `branch_if_id_claimed` | 8 | high | Byte, &Code | `code_00B4F0` |
-| `5B` | `branch_if_focus_id` | 73 | high | Byte, &Code | `code_00B51E` |
+| `56` | `claim_id` | 31 | high | Byte, &Code | `CopClaimId` |
+| `57` | `release_id` | 25 | high | Byte | `CopReleaseId` |
+| `58` | `branch_if_slots_below` | 6 | high | Byte, &Code | `CopBranchIfSlotsBelow` |
+| `5A` | `branch_if_id_claimed` | 8 | high | Byte, &Code | `CopBranchIfIdClaimed` |
+| `5B` | `branch_if_focus_id` | 73 | high | Byte, &Code | `CopBranchIfFocusId` |
 
 **Family call-site total:** 143
 
@@ -56,14 +56,14 @@ Each table is scanned as word slots (`INX INX`) up to `$90` bytes → **72** slo
 - **Confidence:** high (handler + `code_08EF28` + call sites)
 - **Preferred name:** `claim_id`
 - **Aliases:** `try_claim_tracked_id`, `alloc_id`, `branch_if_id_table_full`
-- **Handler:** `code_00B45D` @ `extracted/system/chunk_008000.asm:7318-7332`
+- **Handler:** `CopClaimId` @ `extracted/system/chunk_008000.asm:7318-7332`
 - **Parameters:** `Byte` id, `&Code` on_full
 - **Usage count:** 31
 
 ##### What it does
 
 ```asm
-code_00B45D {
+CopClaimId {
     TYX
     LDA [$2C]
     INC $2C
@@ -71,7 +71,7 @@ code_00B45D {
     STA $05EA
     JSL $@code_08EF28
     BCS full
-    JMP $&code_009F00        ; success → skip &Code (2 bytes)
+    JMP $&CopReturnSkip2        ; success → skip &Code (2 bytes)
   full:
     LDA [$2C]
     STA $02, S               ; fail → goto &Code
@@ -122,14 +122,14 @@ Top id literals in source: `#4F` (6), `#4A` / `#60` / `#61` / `#62` / `#58`–`#
 - **Confidence:** high
 - **Preferred name:** `release_id`
 - **Aliases:** `free_tracked_id`, `clear_id`
-- **Handler:** `code_00B476` @ `extracted/system/chunk_008000.asm:7334-7356`
+- **Handler:** `CopReleaseId` @ `extracted/system/chunk_008000.asm:7334-7356`
 - **Parameters:** `Byte` id
 - **Usage count:** 25
 
 ##### What it does
 
 ```asm
-code_00B476 {
+CopReleaseId {
     TYX
     LDA [$2C]
     INC $2C
@@ -181,14 +181,14 @@ Drop a claimed instance when a cutscene / NPC finishes, often right before dialo
 - **Confidence:** high (handler + `code_08EFC3` + all 6 call sites verified)
 - **Preferred name:** `branch_if_slots_below`
 - **Aliases:** `branch_if_id_table_has_room`, `check_tracked_capacity`
-- **Handler:** `code_00B49B` @ `extracted/system/chunk_008000.asm:7360-7376`
+- **Handler:** `CopBranchIfSlotsBelow` @ `extracted/system/chunk_008000.asm:7360-7376`
 - **Parameters:** `Byte` threshold, `&Code` on_insufficient
 - **Usage count:** 6
 
 ##### What it does
 
 ```asm
-code_00B49B {
+CopBranchIfSlotsBelow {
     TYX
     LDA #$0048
     STA $05EA              ; force high-id table ($7E4102)
@@ -198,7 +198,7 @@ code_00B49B {
     STA $30
     JSL $@code_08EFC3      ; count free slots ≥ threshold?
     BCS insufficient       ; SEC = free_count < threshold
-    JMP $&code_009F00      ; enough room → skip &Code
+    JMP $&CopReturnSkip2      ; enough room → skip &Code
   insufficient:
     LDA [$2C]              ; not enough → goto &Code
     STA $02, S
@@ -263,14 +263,14 @@ Capacity gate before a batch of `[56]` claims. Prevents partial allocation when 
 - **Confidence:** high (handler verified + all 8 call sites verified)
 - **Preferred name:** `branch_if_id_claimed`
 - **Aliases:** `branch_if_id_in_table`, `test_tracked_id`
-- **Handler:** `code_00B4F0` @ `extracted/system/chunk_008000.asm:7410-7438`
+- **Handler:** `CopBranchIfIdClaimed` @ `extracted/system/chunk_008000.asm:7410-7438`
 - **Parameters:** `Byte` id, `&Code` on_claimed
 - **Usage count:** 8
 
 ##### What it does
 
 ```asm
-code_00B4F0 {
+CopBranchIfIdClaimed {
     TYX
     PHX
     LDA [$2C]              ; read id byte
@@ -289,7 +289,7 @@ code_00B4F0 {
     BNE scan
     REP #$20
     PLX
-    JMP $&code_009F00      ; not found → skip &Code
+    JMP $&CopReturnSkip2      ; not found → skip &Code
   claimed:
     REP #$20
     PLX
@@ -334,21 +334,21 @@ Gate actions on whether a tracked id is already claimed:
 - **Confidence:** high (handler verified + all 73 call sites verified)
 - **Preferred name:** `branch_if_focus_id`
 - **Aliases:** `branch_if_npc_active`, `test_focus_id`
-- **Handler:** `code_00B51E` @ `extracted/system/chunk_008000.asm:7440-7453`
+- **Handler:** `CopBranchIfFocusId` @ `extracted/system/chunk_008000.asm:7440-7453`
 - **Parameters:** `Byte` id, `&Code` on_match
 - **Usage count:** 73
 
 ##### What it does
 
 ```asm
-code_00B51E {
+CopBranchIfFocusId {
     TYX
     LDA [$2C]              ; read id byte
     INC $2C
     AND #$00FF
     CMP $0676              ; compare to focus id
     BEQ match
-    JMP $&code_009F00      ; no match → fall through
+    JMP $&CopReturnSkip2      ; no match → fall through
   match:
     LDA [$2C]              ; match → goto &Code
     STA $02, S

@@ -6,7 +6,7 @@ _Deep-audited ops: `[08]`, `[0A]`, `[0B]`, `[0C]`, `[0D]`, `[1B]`_
 
 ## Overview
 
-Read/write the story bitfield at `$0730+` via `code_00DBEF` (test) and `code_00DBBD` (set/clear). Includes wait, single/multi branch, rewards, and the map-adjacent `[1B]` reset helper. This is the largest family by call-site count in `$00`–`$4F`.
+Read/write the story bitfield at `$0730+` via `TestEventFlag` (test) and `WriteEventFlag` (set/clear). Includes wait, single/multi branch, rewards, and the map-adjacent `[1B]` reset helper. This is the largest family by call-site count in `$00`–`$4F`.
 
 ## Shared state
 
@@ -27,12 +27,12 @@ Read/write the story bitfield at `$0730+` via `code_00DBEF` (test) and `code_00D
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `08` | `wait_flag` | 65 | high | u16 | `code_00A1BC` |
-| `0A` | `set_flag` | 1077 | high | u16 | `code_00A1F4` |
-| `0B` | `branch_if_flag` | 863 | high | u16, ptr16 code | `code_00A203` |
-| `0C` | `branch_if_flags` | 214 | high | u16…, ptr16 code | `code_00A220` |
-| `0D` | `give_reward` | 40 | high | u16 | `code_00A2AB` |
-| `1B` | `apply_flag_reset` | 4 | high | Word | `code_00A580` |
+| `08` | `wait_flag` | 65 | high | u16 | `CopWaitFlag` |
+| `0A` | `set_flag` | 1077 | high | u16 | `CopSetFlag` |
+| `0B` | `branch_if_flag` | 863 | high | u16, ptr16 code | `CopBranchIfFlag` |
+| `0C` | `branch_if_flags` | 214 | high | u16…, ptr16 code | `CopBranchIfFlags` |
+| `0D` | `give_reward` | 40 | high | u16 | `CopGiveReward` |
+| `1B` | `apply_flag_reset` | 4 | high | Word | `CopApplyFlagReset` |
 
 **Family call-site total:** 2263
 
@@ -40,7 +40,7 @@ Read/write the story bitfield at `$0730+` via `code_00DBEF` (test) and `code_00D
 
 #### Event flag word encoding (`$0730` bitfield)
 
-Ops `[08]`–`[0D]` (and others) pass a **flag word** through `code_00DBEF` (test) / `code_00DBBD` (set/clear):
+Ops `[08]`–`[0D]` (and others) pass a **flag word** through `TestEventFlag` (test) / `WriteEventFlag` (set/clear):
 
 | Bits | Mask | Meaning |
 |------|------|---------|
@@ -62,8 +62,8 @@ Examples from source: `COP [0A] ( #$8001 )` set story bit 1; `COP [0A] ( #$0001 
 Shared helpers (used by `[08]`/`[0A]`/`[0B]`/`[0C]`/`[0D]`):
 
 ```asm
-; code_00DBBD — set or clear one $0730 bit from flag word in A
-code_00DBBD {
+; WriteEventFlag — set or clear one $0730 bit from flag word in A
+WriteEventFlag {
     PHX
     STA $0000
     AND #$0007
@@ -75,11 +75,11 @@ code_00DBBD {
     SEP #$20
     LDA $0001
     BPL clear_bit           ; bit15 of word clear → clear
-    LDA $@byte_00DC1E, X
+    LDA $@bit_masks_00DC1E, X
     ORA $0730, Y            ; set
     BRA store
   clear_bit:
-    LDA $@byte_00DC1E, X
+    LDA $@bit_masks_00DC1E, X
     EOR #$FF
     AND $0730, Y            ; clear
   store:
@@ -89,11 +89,11 @@ code_00DBBD {
     RTS
 }
 
-; code_00DBEF — test one $0730 bit; C=1 if set, C=0 if clear
-code_00DBEF {
+; TestEventFlag — test one $0730 bit; C=1 if set, C=0 if clear
+TestEventFlag {
     ; same index decode as DBBD…
     SEP #$20
-    LDA $@byte_00DC1E, X
+    LDA $@bit_masks_00DC1E, X
     AND $0730, Y
     SEC
     BNE done
@@ -104,8 +104,8 @@ code_00DBEF {
     RTS
 }
 
-; code_009F00 — skip 2 bytes (one Word) past current $2C
-; code_009F07 — skip 4 bytes (Word + &Code) past current $2C
+; CopReturnSkip2 — skip 2 bytes (one Word) past current $2C
+; CopReturnSkip4 — skip 4 bytes (Word + &Code) past current $2C
 ```
 
 ## Opcodes
@@ -115,7 +115,7 @@ code_00DBEF {
 - **Confidence:** high
 - **Preferred name:** `wait_flag`
 - **Aliases:** `wait_until_flag`, `await_flag`
-- **Handler:** `code_00A1BC` @ `extracted/system/chunk_008000.asm:4472-4495`
+- **Handler:** `CopWaitFlag` @ `extracted/system/chunk_008000.asm:4472-4495`
 - **Parameters:** `Word` (flag word)
 - **Usage count:** 65
 
@@ -130,17 +130,17 @@ Peeks the flag word at `[$2C]` (does **not** advance until success). Sense = bit
 
 ```asm
 ; Handler (complete)
-code_00A1BC {
+CopWaitFlag {
     TYX
     LDA [$2C]              ; peek Word — do NOT advance yet
     BMI wait_until_clear   ; bit15 set → inverted sense
 
-    JSR $&code_00DBEF      ; wait-until-SET
+    JSR $&TestEventFlag      ; wait-until-SET
     BCC do_yield           ; still clear → yield
     BRA done               ; now set → fall through
 
   wait_until_clear:
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCC done               ; now clear → fall through
     ; else still set → yield
 
@@ -154,7 +154,7 @@ code_00A1BC {
     RTL                    ; end tick; next entry re-hits this COP [08]
 
   done:
-    JMP $&code_009F00      ; skip Word, continue at next opcode
+    JMP $&CopReturnSkip2      ; skip Word, continue at next opcode
 }
 ```
 
@@ -178,7 +178,7 @@ Top operands: `#$0001`–`#$0006` (plain = wait-until-**set**), plus scene-speci
 | Suggested alias | `wait_flag #word` |
 | Does not | Branch elsewhere — only stalls then falls through |
 
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 - **Source examples:**
   - `hacker_fortress/crystal_dream/actor_0CEA4F.asm:23` — `COP [08] ( #$0004 )`
   - `prinkys_mansion/mansion_tower2_center/actor_06B52E.asm:77` — wait then `[0C]`
@@ -189,7 +189,7 @@ Top operands: `#$0001`–`#$0006` (plain = wait-until-**set**), plus scene-speci
 - **Confidence:** high
 - **Preferred name:** `set_flag`
 - **Aliases:** `flag_write`, `set_event`
-- **Handler:** `code_00A1F4` @ `extracted/system/chunk_008000.asm:4514-4523`
+- **Handler:** `CopSetFlag` @ `extracted/system/chunk_008000.asm:4514-4523`
 - **Parameters:** `Word` (flag word)
 - **Usage count:** **1077** (most-used COP)
 
@@ -197,12 +197,12 @@ Top operands: `#$0001`–`#$0006` (plain = wait-until-**set**), plus scene-speci
 
 ```asm
 ; Handler (complete)
-code_00A1F4 {
+CopSetFlag {
     TYX
     LDA [$2C]              ; flag word
     INC $2C
     INC $2C
-    JSR $&code_00DBBD      ; bit15=1 → set; bit15=0 → clear
+    JSR $&WriteEventFlag      ; bit15=1 → set; bit15=0 → clear
     LDA $2C
     STA $02, S             ; continue after operand
     RTI
@@ -233,7 +233,7 @@ Note credits pattern: set with `#$832D`, test clear-sense with `#$032D` on `[0B]
 |------|-------|
 | Suggested alias | `set_flag #word` |
 
-- **JSR:** `code_00DBBD`
+- **JSR:** `WriteEventFlag`
 - **Source examples:**
   - `fathers_house/chicken_farm/actor_07A575.asm:9` — `#$83D5`
   - `credits/credits_heroes/actor_04C903.asm:43,51` — set `#$832D` / clear `#$032D`
@@ -244,7 +244,7 @@ Note credits pattern: set with `#$832D`, test clear-sense with `#$032D` on `[0B]
 - **Confidence:** high
 - **Preferred name:** `branch_if_flag`
 - **Aliases:** `if_flag`, `beq_flag`
-- **Handler:** `code_00A203` @ `extracted/system/chunk_008000.asm:4525-4546`
+- **Handler:** `CopBranchIfFlag` @ `extracted/system/chunk_008000.asm:4525-4546`
 - **Parameters:** `Word`, `&Code`
 - **Usage count:** 863
 
@@ -252,22 +252,22 @@ Note credits pattern: set with `#$832D`, test clear-sense with `#$032D` on `[0B]
 
 ```asm
 ; Handler (complete)
-code_00A203 {
+CopBranchIfFlag {
     TYX
     LDA [$2C]              ; flag word (peek; $2C still on Word)
     BMI branch_if_set      ; bit15 set → take &Code when flag SET
 
-    JSR $&code_00DBEF      ; branch-if-CLEAR sense
+    JSR $&TestEventFlag      ; branch-if-CLEAR sense
     BCS skip               ; flag set → fall through (skip &Code)
     BRA take               ; flag clear → jump
 
   branch_if_set:
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCS take               ; flag set → jump
     ; else flag clear → skip
 
   skip:
-    JMP $&code_009F07      ; $2C += 4 (Word + &Code), continue
+    JMP $&CopReturnSkip4      ; $2C += 4 (Word + &Code), continue
 
   take:
     INC $2C
@@ -298,7 +298,7 @@ Top first-args: `#$8001` (85), `#$8002` (36), `#$8005` (28), …
 |------|-------|
 | Suggested alias | `branch_if_flag #word, &label` |
 
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 - **Source examples:**
   - `boot/diary_menu/actor_04B29E.asm:54` — `#$8320`
   - `unorganized/map_D9/actor_05DF59.asm` — many `#$80xx` talk gates
@@ -309,13 +309,13 @@ Top first-args: `#$8001` (85), `#$8002` (36), `#$8005` (28), …
 - **Confidence:** high
 - **Preferred name:** `branch_if_flags`
 - **Aliases:** `branch_flags_expr`, `if_flags`
-- **Handler:** `code_00A220` @ `extracted/system/chunk_008000.asm:4548-4631`
+- **Handler:** `CopBranchIfFlags` @ `extracted/system/chunk_008000.asm:4548-4631`
 - **Parameters:** one or more `Word` terms, then `&Code` (variable length; `copdef.json` conditions)
 - **Usage count:** 214 (≈209 with 2 terms + target; rare 3–4 term chains)
 
 ##### What it does
 
-Evaluates a boolean expression over flag words into `$32`, then either jumps to `&Code` or skips the final pointer (`code_009F00`).
+Evaluates a boolean expression over flag words into `$32`, then either jumps to `&Code` or skips the final pointer (`CopReturnSkip2`).
 
 **Per-term high bits** (on top of flag index + `$8000` polarity):
 
@@ -328,13 +328,13 @@ Evaluates a boolean expression over flag words into `$32`, then either jumps to 
 
 ```asm
 ; Handler (complete)
-code_00A220 {
+CopBranchIfFlags {
     TYX
     LDA [$2C]
     INC $2C
     INC $2C
     STA $30                ; current term
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     ROL                     ; C (flag set?) → bit0 of A
 
   combine:
@@ -354,7 +354,7 @@ code_00A220 {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     LDA $32
     ADC #$0000             ; keep 1 if either side set
     BNE combine
@@ -365,7 +365,7 @@ code_00A220 {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     ROL
     ORA $32
     BRA combine
@@ -377,7 +377,7 @@ code_00A220 {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     LDA $32
     SBC #$0000             ; keep 1 only if both set
     BNE combine
@@ -399,7 +399,7 @@ code_00A220 {
 
   fallthrough:
     STZ $32
-    JMP $&code_009F00      ; skip &Code
+    JMP $&CopReturnSkip2      ; skip &Code
 
   finish_normal:
     LDA $32
@@ -454,7 +454,7 @@ Scene entry / NPC line selection when **multiple** progress bits matter (village
 - **Confidence:** high
 - **Preferred name:** `give_reward`
 - **Aliases:** `award_item`, `set_reward`, `flag_reward`
-- **Handler:** `code_00A2AB` @ `extracted/system/chunk_008000.asm:4633-4680`
+- **Handler:** `CopGiveReward` @ `extracted/system/chunk_008000.asm:4633-4680`
 - **Parameters:** `Word`
 - **Usage count:** 40
 
@@ -462,7 +462,7 @@ Scene entry / NPC line selection when **multiple** progress bits matter (village
 
 ```asm
 ; Handler (complete)
-code_00A2AB {
+CopGiveReward {
     TYX
     LDA [$2C]
     BMI mode_wait          ; bit15 set → Mode B (wait/ack)
@@ -475,7 +475,7 @@ code_00A2AB {
     CLC
     ADC #$0400
     ORA #$8000             ; force set polarity
-    JSR $&code_00DBBD      ; set flag (id + $400)
+    JSR $&WriteEventFlag      ; set flag (id + $400)
     LDA $2C
     STA $02, S
     RTI
@@ -483,16 +483,16 @@ code_00A2AB {
   mode_wait:
     ; --- Mode B: raise flag $0D, award, wait for clear-ack ---
     LDA #$000D
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCS still_waiting      ; $0D still set → keep yielding (await clear)
     LDA $30
     BEQ first_entry
-    JMP $&code_009F00      ; $30≠0 and $0D clear → ack done, skip Word
+    JMP $&CopReturnSkip2      ; $30≠0 and $0D clear → ack done, skip Word
 
   first_entry:
     INC $30                ; latch: award initiated
     LDA #$800D
-    JSR $&code_00DBBD      ; set flag $0D (signal to engine/UI)
+    JSR $&WriteEventFlag      ; set flag $0D (signal to engine/UI)
     LDA [$2C]
     AND #$3FFF
     STA $05EE              ; id without $C000 bits
@@ -502,7 +502,7 @@ code_00A2AB {
     AND #$BFFF             ; clear $4000
     CLC
     ADC #$0400
-    JSR $&code_00DBBD      ; also set collected-flag (id+$400)
+    JSR $&WriteEventFlag      ; also set collected-flag (id+$400)
 
   still_waiting:
     LDA $2C
@@ -553,7 +553,7 @@ COP [27] ( #04, #$0000 )
 | Suggested alias | `give_reward #word` |
 | Side effects | `$05EE`, `$0730` flags, possibly `$30` |
 
-- **JSR:** `code_00DBBD`, `code_00DBEF`
+- **JSR:** `WriteEventFlag`, `TestEventFlag`
 - **Source examples:**
   - `system/actor_07A7F5.asm:41` — `#$C001`
   - `prinkys_mansion/mansion_west_bedroom/actor_06F05E.asm:25` — `#$0056`
@@ -564,26 +564,26 @@ COP [27] ( #04, #$0000 )
 - **Confidence:** high
 - **Preferred name:** `apply_flag_reset`
 - **Aliases:** `set_flag_word` (legacy; usually **clears**), `flag_write_stz_0553`
-- **Handler:** `code_00A580` @ `extracted/system/chunk_008000.asm:5095-5109`
-- **Parameters:** `Word` (same encoding as `[0A]` / `code_00DBBD`)
+- **Handler:** `CopApplyFlagReset` @ `extracted/system/chunk_008000.asm:5095-5109`
+- **Parameters:** `Word` (same encoding as `[0A]` / `WriteEventFlag`)
 - **Usage count:** 4
 
 ##### What it does
 
-1. Read Word; if **≠ 0**, `JSR code_00DBBD` (bit15 set → set `$0730` bit; clear → clear bit — identical to `[0A]`).
+1. Read Word; if **≠ 0**, `JSR WriteEventFlag` (bit15 set → set `$0730` bit; clear → clear bit — identical to `[0A]`).
 2. **Always** `STZ $0553`.
 3. Continue.
 
 ```asm
 ; Handler (complete)
-code_00A580 {
+CopApplyFlagReset {
     TYX
     LDA [$2C]
     INC $2C
     INC $2C
     CMP #$0000
     BEQ no_flag
-    JSR $&code_00DBBD       ; same set/clear as [0A]
+    JSR $&WriteEventFlag       ; same set/clear as [0A]
   no_flag:
     STZ $0553               ; always
     LDA $2C
@@ -626,7 +626,7 @@ COP [D0] ( #$0078 )
 | Suggested alias | `apply_flag_reset #word` |
 | vs `[0A]` | Same DBBD encoding, plus mandatory `STZ $0553`; skips DBBD if word is 0 |
 
-- **JSR:** `code_00DBBD`
+- **JSR:** `WriteEventFlag`
 - **Source examples:**
   - `prinkys_mansion/mansion_east_bedroom/actor_06DB91.asm:40` — `#$0347`
   - `unorganized/map_13E/actor_0AA86A.asm:113` — `#$0379`

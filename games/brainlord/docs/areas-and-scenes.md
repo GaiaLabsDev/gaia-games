@@ -1,16 +1,18 @@
 # Areas and scenes
 
-The game has no room id. It has 64 room headers ([room-loading.md](code/room-loading.md)), and 793 map entries that lead into them; one scene here is one header. The id is the position of the header in the ROM, counted from 1. This file, `regions/us/groups.json` and `regions/us/scenes.json` are written by `scripts/analysis/propose-groups.mjs`.
+The game has no room id. It has 64 room headers ([room-loading.md](code/room-loading.md)), and 793 map entries that lead into them; one scene here is one header. The id is the position of the header in the ROM, counted from 1. This file and `regions/us/groups.json` were first written by a script; `groups.json` now changes only through `blocks` and `json`.
 
 How the names were chosen:
 
-- 39 arrival points carry a name in the ROM (`return_points_065B7B`), shown here with their tile position. Scenes follow these names.
+- 39 arrival points carry a name in the ROM (`return_point_table`), shown here with their tile position. Scenes follow these names.
 - A header without a name of its own belongs to the area whose map it shares; `_b`, `_c`, `_d` mark further headers on the same map (what sets them apart is not worked out for each).
 - `arcs` and `toronto` are the town maps: they carry no name, but their exits lead to the interiors that hold "Arcs" and "Toronto" (the return points of the inns) and to the fields, as in the guides.
 - The names Tower of Light, Abell Ruins, Ice Castle, Droog Volcano and Platinum Shrine come from the guides. The floors agree with them: Tower 4, Ice Castle 6 with its boss on the sixth.
 - `castle_5` and `castle_6` follow the order of the exits; the ROM names only Castle1–4.
 - The boss scenes follow "Boss 1", "Boss 2", "Boss 3", "Dragon" and "Boss 5".
 - `start`, `cutscene_065` and `cutscene_house` are set by code only. `start` is used at power-on and new game (`$C0:0331`, `$C0:0C2F`); its exact role is open.
+
+In the map, each header is labeled `<scene>_room`; a palette list, event list, trigger list or spawn list that only one scene uses is `<scene>_palettes`, `_events`, `_triggers` or `_spawns`.
 
 The files of a room (`regions/us/files.json`, `extracted/<area>/<scene>`) are sorted the same way: under a scene if only that scene, or headers on the same map, use them; under the area if several scenes do; under `system` with the name `shared_…` if several areas do. Scenes entered only by code do not count. `map` is the main layer, `map_layer2` the second one. The four `cellprops` files of the boss scenes are not used by any header; they are placed with the tile set they follow.
 

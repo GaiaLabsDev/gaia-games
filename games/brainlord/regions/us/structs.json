@@ -527,7 +527,7 @@
             "@Text"
         ]
     },
-    "event_29": {
+    "entry_text": {
         "parent": "event_body",
         "discriminator": 41,
         "types": [
@@ -1053,6 +1053,18 @@
             "SoundOffset32",
             "BigWord",
             "SoundSize"
+        ]
+    },
+    "arena_moves": {"types":["Byte[64]","Byte[64]","Byte[64]","Byte"]},
+    "boss_explosions": {"types":["Word","Word","Word","Word","Word","Word"]},
+    "room_buffer_routines": {
+        "types": [
+            "Address",
+            "@Code",
+            "@Code",
+            "@Code",
+            "@Code",
+            "Word"
         ]
     }
 }

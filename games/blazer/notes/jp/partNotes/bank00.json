@@ -1,0 +1,5 @@
+{
+    "gv_hdma_title_bgmode_00680D": "HDMA table for BGMODE ($2105): 127 lines of $0F, 96 lines of $09, end. Same bytes as US gv_hdma_title_bgmode_006A86.",
+    "gv_hdma_title_tm_006812": "HDMA table for TM ($212C): 127 lines of $11 (BG1 and OBJ), 96 lines of $14 (BG3 and OBJ), end. Same bytes as US gv_hdma_title_tm_006A8B.",
+    "we_data_ending_tm_curtain_hdma_005500": "The TM HDMA table of the curtain: $7F lines of $16, $10 lines of $16, 1 line of $17, end (0). $16 is BG2, BG3 and sprites (BG1 off), $17 adds BG1. The fight uses the part from +4 (1 line of $17, end). Same bytes as US we_data_ending_tm_curtain_hdma_0055F5."
+}

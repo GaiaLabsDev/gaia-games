@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "evermore",
+  "title": "Secret of Evermore",
+  "version": "0.1.0",
+  "minCore": "1.0.16",
+  "code": "types/index.mjs",
+  "regions": {
+    "us": {
+      "title": "Secret of Evermore (USA)",
+      "sha1": "79e7738630fff5699217ef58ecc421bc8fcbcd89"
+    }
+  },
+  "credits": [
+    {
+      "name": "black-sliver",
+      "role": "SoEScriptDumper: map ids and names, used as a reference",
+      "url": "https://github.com/black-sliver/SoEScriptDumper"
+    },
+    {
+      "name": "Iron Knuckle",
+      "role": "Walkthrough/FAQ (GameFAQs): story order and places, used as a reference"
+    },
+    {
+      "name": "pixelguides.org",
+      "role": "Walkthrough: story order and places, used as a reference",
+      "url": "https://pixelguides.org/secret-of-evermore/"
+    }
+  ]
+}

@@ -52,7 +52,7 @@ Three conventions hold for almost every table here, and misreading one of them i
 - **Pointer words are 16 bits.** The tables of bank `$01` hold `&` words, so a table and the lists it points to stay together in one bank. Readers reach the data in both forms: the short `$&` form (`WatchForLevelUp`, `RunSoulOrbController`) and the long `$@` form (`TestBitInArray`, `DrawGaugeBar`, `BuildRotationMatrix`).
 - **A table ends in one of four ways** (section "Keys, terminators and bank rules").
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`artifacts/file-layout.json`). Counts below come from the extracted `.asm`.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). Counts below come from the extracted `.asm`.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [flags-switches-and-inventory-bytes.md](flags-switches-and-inventory-bytes.md)
 
@@ -194,7 +194,7 @@ Four kinds occur, and each reader uses exactly one:
 
 ### Variant rules and map patches
 
-`SceneVariantRules` has 23 rows `(location, switch word, variant)`. Its switch words name six boss lair records (`$09`, `$50`, `$B6`, `$103`, `$12F`, `$195`) and the variant is 0 for the six boss rooms, 1 for the dock `$71` and 2 for the rest (`LookupSceneVariant`). `FlagMapPatchTable` has 70 rows of 9 bytes (`unk13`: location, flag word, the destination rectangle, the staging position); the flag word holds the event-flag bit number directly ([flags-switches-and-inventory-bytes.md](flags-switches-and-inventory-bytes.md)). The five patch rectangles of `MapPatchRectsAndMapSizes` are the boss-room patches; ids 0 and 4 are identical (OQ-I024-3).
+`SceneVariantRules` has 23 rows `(location, switch word, variant)`. Its switch words name six boss lair records (`$09`, `$50`, `$B6`, `$103`, `$12F`, `$195`) and the variant is 0 for the six boss rooms, 1 for the dock `$71` and 2 for the rest (`LookupSceneVariant`). `FlagMapPatchTable` has 70 rows of 9 bytes (`FlagMapPatch`: location, flag word, the destination rectangle, the staging position); the flag word holds the event-flag bit number directly ([flags-switches-and-inventory-bytes.md](flags-switches-and-inventory-bytes.md)). The five patch rectangles of `MapPatchRectsAndMapSizes` are the boss-room patches; ids 0 and 4 are identical (OQ-I024-3).
 
 ---
 
@@ -277,7 +277,7 @@ HP and EXP are the type's row in the world's meta list (`MetaGrassValley` … `M
 
 `FormationPointers` is 112 words indexed by record `+14`; each list is rows of three words (x, y in pixels, flip bits ORed into `$1C` after `AND #$3FFF`). `RunLairFormation` takes the row count from `$2E`, the live monster count, so a list needs at least that many rows. Static comparison of all 107 records that use it: the list has **exactly** as many rows as the record's `+13` count, in every record (the old notes said "at least"). The sum of the counts is 407 rows; the 112 lists hold 434 rows, so 27 rows belong to lists no record names.
 
-Five lists are named by no record: `$06`, `$0B`, `$0E`, `$29` and `$2B` (10, 3, 6, 4 and 4 rows, 27 in all). The 107 used lists split by world as 8, 13, 17, 9, 26, 29 and 5 (the formation rows of the table above). `RunLairFormation` is the only reader and takes its index only from `+14`, so by static reading the five lists are dead data (OQ-I057-2). The lists keep their auto names (`unk9_00EF6E` …): the index in `FormationPointers` is the name the records use (OQ-I033-15).
+Five lists are named by no record: `$06`, `$0B`, `$0E`, `$29` and `$2B` (10, 3, 6, 4 and 4 rows, 27 in all). The 107 used lists split by world as 8, 13, 17, 9, 26, 29 and 5 (the formation rows of the table above). `RunLairFormation` is the only reader and takes its index only from `+14`, so by static reading the five lists are dead data (OQ-I057-2). The lists keep their auto names (`formationslot_00EF6E` …): the index in `FormationPointers` is the name the records use (OQ-I033-15).
 
 ---
 
@@ -341,8 +341,8 @@ Two formats share the animation banks (the stepping code is in [sprites-oam-anim
 
 | Format | Banks | Step | List ends | Counts (lists / steps / leaves) |
 |--------|-------|------|-----------|--------------------------------|
-| animation steps (`unk3`, `unk12`) | `$0A`, `$0B`, `$0C`, `$0E`, `$0F` | 8 bytes: duration, dx, dy, `&frame` | word `$FFFF` | `$0A` 26 / 116 / 64; `$0B` 44 / 184 / 100; `$0C` 44 / 120 / 42; `$0E` 17 / 83 / 28; `$0F` 54 / 264 / 124 |
-| copy steps (`unk11`) | `$0D` | 6 bytes: hold, `&source`, destination colour, length − 1, delay | byte `$00` | 80 / 686 / 593 |
+| animation steps (`AnimStep`) | `$0A`, `$0B`, `$0C`, `$0E`, `$0F` | 8 bytes: duration, dx, dy, `&frame` | word `$FFFF` | `$0A` 26 / 116 / 64; `$0B` 44 / 184 / 100; `$0C` 44 / 120 / 42; `$0E` 17 / 83 / 28; `$0F` 54 / 264 / 124 |
+| copy steps (`PaletteAnimStep`) | `$0D` | 6 bytes: hold, `&source`, destination colour, length − 1, delay | byte `$00` | 80 / 686 / 593 |
 
 Bank `$0D` is `PaletteAnimLists`, not a VRAM copy list: the steps write BGR555 runs into the CGRAM shadow at `$7F0000`, and 53 steps with destination 0 and 3 bytes write the three COLDATA bytes of the fixed-colour fade (the earlier function maps called it a VRAM copy list; OQ-I033-6). A frame leaf has a 12-byte header and a sprite map. The meta lists reach the banks through the animation field (see [Meta lists](#meta-lists)); bank `$0E` and `$0F` also through `COP [A8]` operands (`#$8000, #0E`, `#$8000, #0F`).
 
@@ -350,28 +350,27 @@ Bank `$0D` is `PaletteAnimLists`, not a VRAM copy list: the steps write BGR555 r
 
 ## Row layouts
 
-Every field width below was read from the consuming code. The `structs.json` column says where the declared type of `regions/us/structs.json` disagrees.
+Every field width below was read from the consuming code. The structs had numbered names (`unk1`-`unk17`) until 2026-12-26; `unk3` and `unk12` were the same layout and are one struct now, and the unused `unk5` is gone. The `structs.json` column says where the declared type of `regions/us/structs.json` disagrees.
 
 | Struct | Rows | Layout | Declared |
 |--------|------|--------|----------|
 | `meta_entry` | 469 | attack, defence, HP (bytes), EXP (BCD word), animation id (byte), flags (word), animation table (3 bytes), script (3 bytes) | agrees |
-| `unk1` | 97 | area, scene, `&unk2` list | agrees |
-| `unk2` | 913 | x tile, y tile, flags (bit 7, 6: flip; bit 0: `$1C` bit 8), meta type | agrees |
+| `ScenePlacementIndexRow` | 97 | area, scene, `&ScenePlacement` list | agrees |
+| `ScenePlacement` | 913 | x tile, y tile, flags (bit 7, 6: flip; bit 0: `$1C` bit 8), meta type | agrees |
 | chest row | 67 | x, y (the player's tile; the chest is one tile up), id (bit 7: also BG2), item (`$00` empty, `$FF` Gems), Gems (BCD word); raw bytes in the extraction, no struct | none |
-| `unk6` (exit) | 201 | x, y, width, height, area, scene, anim (bytes), `warp_dest_x`, `warp_dest_y` (words) | 11 bytes: the two words are declared as 4 bytes |
-| `unk7` (plate) | 91 | x, y, record number (word) | agrees |
-| `unk8` (lair) | 420 | table above | 16 bytes, `@Code`, 3 bytes, 5 words: `+14` is a byte and `+1D` is read as a byte |
-| `unk9` (formation) | 434 | x, y, flip bits (words) | agrees |
-| `unk10` (variant) | 23 | location (byte), switch bit (word), variant (byte) | agrees |
-| `unk13` | 70 | location, flag word, six bytes | agrees |
-| `unk14` | 37 | four bytes, two words; five patch rectangles, then 32 rows of map sizes | one struct for two tables |
-| `unk17` | 128 | four words (top-left, top-right, bottom-left, bottom-right) | agrees |
-| `unk3`, `unk12` | 420, 347 | duration, dx, dy, `&frame` (words) | six bytes and `&Binary` |
-| `unk11` | 686 | hold, `&source`, destination, length − 1, delay | agrees |
-| `unk4`, `unk15`, `unk16` | 7, 15, 54 | actor-owned tables: `cm_data_master_move_hub_positions_0076D3` (`unk4`); `ms_ice_markers_summit_021FA9` and `ms_ice_markers_laynole_021FED` (`unk15`); `gv_push_zones_underground_west_01B042` and the other push-zone lists, `mc_deck_push_zone_records_02702B` (`unk16`) | agrees |
-| `unk5` | 0 | declared, never used | n/a |
+| `ExitRecord` (exit) | 201 | x, y, width, height, area, scene, anim (bytes), `warp_dest_x`, `warp_dest_y` (words) | 11 bytes: the two words are declared as 4 bytes |
+| `PlateRecord` (plate) | 91 | x, y, record number (word) | agrees |
+| `LairRecord` (lair) | 420 | table above | 16 bytes, `@Code`, 3 bytes, 5 words: `+14` is a byte and `+1D` is read as a byte |
+| `FormationSlot` (formation) | 434 | x, y, flip bits (words) | agrees |
+| `SceneVariantRule` (variant) | 23 | location (byte), switch bit (word), variant (byte) | agrees |
+| `FlagMapPatch` | 70 | location, flag word, six bytes | agrees |
+| `MapPatchRect` | 37 | four bytes, two words; five patch rectangles, then 32 rows of map sizes | one struct for two tables |
+| `IconTiles` | 128 | four words (top-left, top-right, bottom-left, bottom-right) | agrees |
+| `AnimStep` | 420 + 347 | duration, dx, dy, `&frame` (words) | six bytes and `&Binary` |
+| `PaletteAnimStep` | 686 | hold, `&source`, destination, length − 1, delay | agrees |
+| `HubPosition`, `IceMarker`, `PushZone` | 7, 15, 54 | actor-owned tables: `cm_data_master_move_hub_positions_0076D3` (`HubPosition`); `ms_ice_markers_summit_021FA9` and `ms_ice_markers_laynole_021FED` (`IceMarker`); `gv_push_zones_underground_west_01B042` and the other push-zone lists, `mc_deck_push_zone_records_02702B` (`PushZone`) | agrees |
 
-The scene asset records (`asset<>`, `asset8`, `graphics`, `palette`, `tileset`, `tilemap`, `music`, `spritemap`, `meta4`) are in [scene-area-warp-loading.md](scene-area-warp-loading.md). Whether to retype `unk6`, `unk8`, `unk3` and `unk12` is OQ-I033-10; a retype changes the extracted text only when it is lossless and was not tried.
+The scene asset records (`asset<>`, `asset8`, `graphics`, `palette`, `tileset`, `tilemap`, `music`, `spritemap`, `meta4`) are in [scene-area-warp-loading.md](scene-area-warp-loading.md). Whether to retype `ExitRecord`, `LairRecord` and `AnimStep` is OQ-I033-10; a retype changes the extracted text only when it is lossless and was not tried.
 
 ---
 
@@ -411,7 +410,7 @@ The walkthrough is the source of truth for game names and facts; the ROM text fo
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I057_questions.md`: OQ-I057-1 (the world number in `LairRecords` `+A` is stored and never read), OQ-I057-2 (five formation lists no record names), OQ-I057-3 (why the dolphin's and the mushroom's dream rows carry a script and the other three do not), OQ-I057-4 (what the two words past `$7F` of `LocationAreaScene` are) and OQ-I057-5 (whether `MapPatchRectsAndMapSizes` should be split into its two tables). All are GAP or decisions; none is a DISCREPANCY. Earlier questions this document relies on: OQ-I033-1 (the four boss HP values), OQ-I033-5 (`ExitListLoc56` shared by `$56` and `$5A`), OQ-I033-6 (bank `$0D`), OQ-I033-9 (settled by the reading above), OQ-I033-10 (retyping), OQ-I033-12 (the zero fields), OQ-I015-2 and OQ-I015-6 (fillers and unused meta rows), OQ-I010-2 and OQ-I033-7 (the dictionary spelling) and OQ-I010-5 (the gauge ladder overrun).
+The questions this document could not settle are in [open questions, I057](../walkthrough/open-questions.md#i057): OQ-I057-1 (the world number in `LairRecords` `+A` is stored and never read), OQ-I057-2 (five formation lists no record names), OQ-I057-3 (why the dolphin's and the mushroom's dream rows carry a script and the other three do not), OQ-I057-4 (what the two words past `$7F` of `LocationAreaScene` are) and OQ-I057-5 (whether `MapPatchRectsAndMapSizes` should be split into its two tables). All are GAP or decisions; none is a DISCREPANCY. Earlier questions this document relies on: OQ-I033-1 (the four boss HP values), OQ-I033-5 (`ExitListLoc56` shared by `$56` and `$5A`), OQ-I033-6 (bank `$0D`), OQ-I033-9 (settled by the reading above), OQ-I033-10 (retyping), OQ-I033-12 (the zero fields), OQ-I015-2 and OQ-I015-6 (fillers and unused meta rows), OQ-I010-2 and OQ-I033-7 (the dictionary spelling) and OQ-I010-5 (the gauge ladder overrun).
 
 ---
 

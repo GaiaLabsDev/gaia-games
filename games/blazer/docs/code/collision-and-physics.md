@@ -42,7 +42,7 @@ flowchart TD
 
 Coordinates follow the actor convention: `$00` is the x of the **left** edge, `$02` the y of the **bottom** edge, so an actor standing on tile row n has y = (n + 1) × 16 and its feet are in the row of the byte at y − 16. All positions are pixels; `$04` and `$06` are signed pixels per frame.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`artifacts/file-layout.json`). The walkthrough is the source of truth for game names (Mushroom Shoes, conveyor belt, current, the ship's wind); the ROM text is not needed for the terms used here.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). The walkthrough is the source of truth for game names (Mushroom Shoes, conveyor belt, current, the ship's wind); the ROM text is not needed for the terms used here.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md) · [actor-system.md](actor-system.md) · [cop-dispatch.md](cop-dispatch.md) · [scene-area-warp-loading.md](scene-area-warp-loading.md)
 
@@ -264,7 +264,7 @@ So the slide is not an engine feature: it is a script that uses the same tile co
 
 ### Push zones
 
-Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the wind of the airship are not map types. They are **push zones**: rectangles of tiles with a speed, listed per room and applied to the hero once per frame by `FinishPlayerMove`. A record is 8 bytes, `x0, x1, y0, y1` (tiles, half-open) and then the words `dx`, `dy` in pixels per frame; a first byte of `$FF` ends the list. A one-shot placement script in each room stores the address and bank of its list in `push_zone_list` and `push_zone_bank` and kills itself (`COP [86]`): `gv_obj_push_zone_setup_01AFFD` (Grass Valley: the Underground Castle and Leo's Paintings, 7 lists), `ms_obj_push_zone_setup_02220D` (Mountain of Souls, 4 lists), `mc_deck_push_zones_027019` (the airship deck, scene A13S02, list `mc_deck_push_zone_records_02702B`) and `se_obj_water_current_0FA59C` (the seabed current, list `unk16_0FA5AE`). There are 13 lists and 54 records; 52 move 1 pixel per frame, two move 4.
+Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the wind of the airship are not map types. They are **push zones**: rectangles of tiles with a speed, listed per room and applied to the hero once per frame by `FinishPlayerMove`. A record is 8 bytes, `x0, x1, y0, y1` (tiles, half-open) and then the words `dx`, `dy` in pixels per frame; a first byte of `$FF` ends the list. A one-shot placement script in each room stores the address and bank of its list in `push_zone_list` and `push_zone_bank` and kills itself (`COP [86]`): `gv_obj_push_zone_setup_01AFFD` (Grass Valley: the Underground Castle and Leo's Paintings, 7 lists), `ms_obj_push_zone_setup_02220D` (Mountain of Souls, 4 lists), `mc_deck_push_zones_027019` (the airship deck, scene A13S02, list `mc_deck_push_zone_records_02702B`) and `se_obj_water_current_0FA59C` (the seabed current, list `se_push_zones_water_current_0FA5AE`). There are 13 lists and 54 records; 52 move 1 pixel per frame, two move 4.
 
 | Place | Records | Push | Walkthrough |
 |-------|---------|------|-------------|
@@ -335,7 +335,7 @@ Four commands compare positions rather than tiles; they are not collision, but s
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I047_questions.md`: OQ-I047-1 (a walker stopped by a footprint is not marked blocked), OQ-I047-2 (which type values the shipped maps contain), OQ-I047-3 (box sizes of the hero's frames), OQ-I047-4 (which actors use the one-point probe), OQ-I047-5 (the walk-through-walls cheat, DISCREPANCY), OQ-I047-6 (the "knocked back" wording), OQ-I047-7 (the edge of the map: x or y of 0 moving west or north) and OQ-I047-8 (whether every scene map has at most 64 pages, the limit of `BuildTileTypeMap` and of the index). Earlier questions this document relies on: OQ-I005-8 (the type codes, answered here statically), OQ-I005-9, OQ-I005-10, OQ-I005-12, OQ-I009-7, OQ-I025-8, OQ-I025-9, OQ-I031-1, OQ-I031-2, OQ-I032-15, OQ-I036-10 and OQ-I040-4.
+The questions this document could not settle are in [open questions, I047](../walkthrough/open-questions.md#i047): OQ-I047-1 (a walker stopped by a footprint is not marked blocked), OQ-I047-2 (which type values the shipped maps contain), OQ-I047-3 (box sizes of the hero's frames), OQ-I047-4 (which actors use the one-point probe), OQ-I047-5 (the walk-through-walls cheat, DISCREPANCY), OQ-I047-6 (the "knocked back" wording), OQ-I047-7 (the edge of the map: x or y of 0 moving west or north) and OQ-I047-8 (whether every scene map has at most 64 pages, the limit of `BuildTileTypeMap` and of the index). Earlier questions this document relies on: OQ-I005-8 (the type codes, answered here statically), OQ-I005-9, OQ-I005-10, OQ-I005-12, OQ-I009-7, OQ-I025-8, OQ-I025-9, OQ-I031-1, OQ-I031-2, OQ-I032-15, OQ-I036-10 and OQ-I040-4.
 
 ---
 

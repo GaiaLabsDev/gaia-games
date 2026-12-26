@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { changelogWith, folderId, nextVersion, refusal, releaseStates, reportProblems } from '../scripts/release.mjs';
+import { changelogWith, folderId, nextVersion, refusal, releasedAliases, releaseStates, reportProblems } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -72,4 +72,13 @@ test('versions and changelog', () => {
     assert.match(second, /^# Changelog\n\n## 1\.1\.0 \(2027-01-02\)\n\n- Name the menu\n\n## 1\.0\.0/);
     assert.equal(changelogWith(second, '1.1.0', '2027-01-03', ['x'], []), second);
     assert.match(changelogWith('# Changelog\n\n## Unreleased\n\n- By hand\n', '1.2.0', '2027-02-01', ['x'], []), /## 1\.2\.0 \(2027-02-01\)\n\n- By hand\n$/);
+});
+
+test('a release puts the renames since the last one under its version', () => {
+    const stamp = (aliases, version) => JSON.parse(releasedAliases(JSON.stringify(aliases), version));
+    assert.deepEqual(stamp({ unreleased: { a: 'b' }, '1.0.0': { x: 'y' } }, '1.1.0'), { '1.1.0': { a: 'b' }, '1.0.0': { x: 'y' } });
+    assert.equal(releasedAliases('{ "1.0.0": { "x": "y" } }', '1.1.0'), null);
+    // the same version again: a -> b and then b -> c is a -> c, for those who know either name; renamed back is no rename
+    assert.deepEqual(stamp({ unreleased: { b: 'c', q: 'p' }, '1.1.0': { a: 'b', p: 'q' } }, '1.1.0'), { '1.1.0': { a: 'c', b: 'c', q: 'p' } });
+    assert.match(releasedAliases('{\r\n"unreleased": { "a": "b" } }', '1.1.0'), /^\{\r\n  "1\.1\.0": \{\r\n/);
 });

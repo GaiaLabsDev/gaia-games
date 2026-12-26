@@ -6,9 +6,9 @@ Three opcodes that handle the player's collision response after a directional ti
 
 | Op | Name | Axis | Parameters | Handler | Uses |
 |----|------|------|------------|---------|-----:|
-| `BE` | `move_response_horiz` | Horizontal (R/L) | Byte, &Code | `code_00C84E` | 2 |
-| `BF` | `move_response_vert` | Vertical (U/D) | Byte, &Code | `code_00C8CD` | 2 |
-| `C0` | `move_response_idle` | Idle/standing | Byte | `code_00C94C` | 1 |
+| `BE` | `move_response_horiz` | Horizontal (R/L) | Byte, &Code | `CopMoveResponseHoriz` | 2 |
+| `BF` | `move_response_vert` | Vertical (U/D) | Byte, &Code | `CopMoveResponseVert` | 2 |
+| `C0` | `move_response_idle` | Idle/standing | Byte | `CopMoveResponseIdle` | 1 |
 
 ### Typical call sequence
 
@@ -31,7 +31,7 @@ Collision response for horizontal (right/left) movement.
 - **Byte**: special tile enable flag (nonzero = handle type-2 tiles)
 - **&Code**: branch target if blocked (`$30 == #$0F`) or no movement available
 
-### Handler: `code_00C84E`
+### Handler: `CopMoveResponseHoriz`
 
 1. If `$30 == #$000F` (solid wall) → branch to &Code target
 2. Clear scratch: `$0006 = 0`, `$0004 = 0`
@@ -67,7 +67,7 @@ Collision response for vertical (up/down) movement. Structurally identical to `[
 - **Byte**: special tile enable flag
 - **&Code**: branch target if blocked
 
-### Handler: `code_00C8CD`
+### Handler: `CopMoveResponseVert`
 
 Same flow as `[BE]` except:
 - Step 6: velocity from `code_00E3BA` → `$1C` (X velocity, cross-axis for vertical movement)
@@ -89,7 +89,7 @@ Idle/standing animation setup. Called when the player stops or hits a wall.
 ### Parameters
 - **Byte**: special tile enable flag
 
-### Handler: `code_00C94C`
+### Handler: `CopMoveResponseIdle`
 
 1. Clear scratch: `$0004 = 0`, `$0006 = 0`
 2. Set animation state: `$0BAE = $7F101A,X = #$0009`
@@ -128,7 +128,7 @@ Looks up the player's walking animation and velocity based on the current tile t
 1. Reads `$7F101A,X` (movement state) and `$30` (tile type) to compute table index
 2. Looks up `byte_01C645` — movement availability byte (0 = idle)
 3. If nonzero: adjusts for direction and `$0C` to compute animation ID → `$7F000C,X`
-4. Looks up `word_01C745` — packed velocity/duration: low byte → `$12` (duration), high byte → velocity via `code_00E398`
+4. Looks up `word_01C745` — packed velocity/duration: low byte → `$12` (duration), high byte → velocity via `GetMovePattern`
 5. Returns A = velocity, C = 0 (movement available)
 6. If availability byte is 0: falls through to `code_00E420` (idle)
 

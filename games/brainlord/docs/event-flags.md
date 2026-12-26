@@ -8,8 +8,8 @@ One bit array at `$7E:8158`. `FlagSet`, `FlagClear` and `FlagTest` (result in ca
 |---|---|---|
 | 0 | the answer to "Yes / No": set for Yes | [code/text.md](code/text.md) |
 | 1, 2 | constants: 2 is set and 1 is cleared before a shop list is built, so 2 means always | `BaseFlagsSet` |
-| 200 + n | container n is empty; `words_055576` holds its item word (treasure chests, going by the behaviour; not checked in play) | `Event01Chest` tests, `ChestOpen` sets |
-| 500 + n | list n of changed cells is done (trigger and event `05`) | `code_00A030`, `Event05ShowOpenDoor` |
+| 200 + n | container n is empty; `chest_contents` holds its item word (treasure chests, going by the behaviour; not checked in play) | `ChestSpawn` tests, `ChestOpen` sets |
+| 500 + n | list n of changed cells is done (trigger and event `05`) | `ItemUseKey`, `ShowOpenDoor` |
 | 600 + n | jade n is owned; rebuilt from the item list when a shop needs it | `JadeFlagsSet`, `ShopListBuildJades` |
 | 620 + n | magic n is owned; rebuilt from `$0910` | `MagicFlagsSet`, `ShopListBuildMagic` |
 | 640 + n | return point n was visited, so the Warp Gate offers it; 640 is always set | `SaveGame` sets, `ItemWarpGateList` tests |
@@ -18,7 +18,7 @@ One bit array at `$7E:8158`. `FlagSet`, `FlagClear` and `FlagTest` (result in ca
 
 ## Story flags
 
-What sets the flag, in the order of the numbers. Basis: the text or routine named in the table below; the people and scenes come from `scripts/analysis/place-catalog.mjs --flags` (walkthrough/places.md). Read from the ROM, not checked in play. "Seen" means the text was shown once.
+What sets the flag, in the order of the numbers. Basis: the text or routine named in the table below; the people and scenes come from the place list in `local/brainlord/walkthrough/places.md`. Read from the ROM, not checked in play. "Seen" means the text was shown once.
 
 | Flag | Set when |
 |---|---|
@@ -64,24 +64,24 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 <!-- generated -->
 ## Every fixed number
 
-Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code computes (the ranges above) are not listed one by one.
+183 numbers. Numbers that the code computes (the ranges above) are not listed one by one.
 
 | Flag | Set by | Cleared by | Tested by |
 |---|---|---|---|
-| 0 (`$000`) | `TextYesNo` | – | `text_1700C0`, `text_170125`, `text_17059E`, `text_1705D9` and 48 more |
-| 1 (`$001`) | – | `BaseFlagsSet` | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 11 more |
-| 2 (`$002`) | `BaseFlagsSet` | – | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 67 more |
-| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_1704E4`, `text_170517`, `text_17053F` and 16 more |
+| 0 (`$000`) | `TextYesNo` | – | `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_sell_offer`, `text_trade_shop_lower_offer`, `text_trade_shop_trade_shop_pays` and 48 more |
+| 1 (`$001`) | – | `BaseFlagsSet` | `shop_items_1_list`, `shop_items_2_list`, `shop_items_3_list`, `shop_items_4_list` and 11 more |
+| 2 (`$002`) | `BaseFlagsSet` | – | `shop_items_1_list`, `shop_items_2_list`, `shop_items_3_list`, `shop_items_4_list` and 67 more |
+| 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_trade_shop_buy_intro`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
-| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_171759` | `text_06700B`, `text_06702D` |
-| 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonStep3` |
+| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_name_the_fairy` |
+| 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonFlag6Wait` |
 | 8 (`$008`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 9 (`$009`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 10 (`$00A`) | `text_171FC9` | – | `text_171F4C` |
 | 11 (`$00B`) | `BossTowerOfLightPlayerHold` | – | `event_list_051A58`, `text_170C95`, `text_173943`, `text_173A36` and 9 more |
 | 12 (`$00C`) | `text_1744F9` | `text_174609` | `text_173230`, `text_174442` |
-| 13 (`$00D`) | `text_174609` | – | `SpawnMouse2`, `event_list_054A7F`, `text_173043`, `text_174442` and 1 more |
-| 14 (`$00E`) | `BossAbellRuinsStep4` | – | `event_list_052580`, `shop_list_018502`, `text_170214`, `text_171434` and 12 more |
+| 13 (`$00D`) | `text_174609` | – | `SpawnMouse2`, `arcs_interiors_b_events`, `text_173043`, `text_174442` and 1 more |
+| 14 (`$00E`) | `BossAbellRuinsDeath` | – | `event_list_052580`, `shop_weapons_1_list`, `text_170214`, `text_171434` and 12 more |
 | 15 (`$00F`) | `text_17687E` | – | `text_17687E` |
 | 16 (`$010`) | `text_174801` | – | `text_170214`, `text_1746B7`, `text_1749A7`, `text_174E09` |
 | 17 (`$011`) | `text_1746B7` | – | `text_174C1F`, `text_174C73` |
@@ -89,22 +89,22 @@ Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code c
 | 19 (`$013`) | – | – | `text_172EC1`, `text_1746B7`, `text_174CCC` |
 | 20 (`$014`) | `event_list_051374` | – | `text_17241B`, `text_17245B`, `text_172473`, `text_1725B8` and 2 more |
 | 21 (`$015`) | `text_177823` | – | `text_177512`, `text_1777AC`, `text_177803`, `text_177823` |
-| 22 (`$016`) | `text_171071`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
+| 22 (`$016`) | `text_inn_morning_record_ask`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
-| 24 (`$018`) | `BossIceCastleObject` | – | `event_list_0534DE`, `text_171071`, `text_172EC1`, `text_1736E3` and 23 more |
+| 24 (`$018`) | `BossIceCastleObject` | – | `castle_boss_events`, `text_inn_morning_record_ask`, `text_172EC1`, `text_1736E3` and 23 more |
 | 25 (`$019`) | `text_1742A4` | – | `text_17405D`, `text_177A19` |
-| 27 (`$01B`) | `text_170F8C` | `text_170F7B` | – |
+| 27 (`$01B`) | `text_170F8C` | `text_inn_welcome` | – |
 | 28 (`$01C`) | `text_170F8C` | – | `text_170F8C` |
 | 29 (`$01D`) | `text_1715F4` | – | `text_1715F4` |
 | 30 (`$01E`) | `BossTowerOfLightPlayerHold` | – | – |
-| 31 (`$01F`) | `text_1742A4`, `BossAbellRuinsStep4` | `text_172E5E`, `text_177AFB` | `text_1729BF`, `text_172A31` |
+| 31 (`$01F`) | `text_1742A4`, `BossAbellRuinsDeath` | `text_172E5E`, `text_177AFB` | `text_1729BF`, `text_172A31` |
 | 32 (`$020`) | `text_171AF6`, `text_1742A4` | `text_177AFB` | `text_172E52`, `text_172E5E` |
-| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_list_0188C2`, `shop_list_018902`, `text_171071`, `text_174CCC` and 3 more |
-| 34 (`$022`) | – | `PlayerDie` | `TextFn31ArenaBetResultObject`, `ArenaBettingStep1`, `ArenaMatchEnd`, `TextFn30ArenaFightResultObject` and 1 more |
+| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_jades_1_list`, `shop_jades_2_list`, `text_inn_morning_record_ask`, `text_174CCC` and 3 more |
+| 34 (`$022`) | – | `PlayerDie` | `TextFn31ArenaBetResultObject`, `ArenaBetResultText`, `ArenaMatchEnd`, `TextFn30ArenaFightResultObject` and 1 more |
 | 35 (`$023`) | `text_17DDE0` | – | `text_17DDE0` |
 | 36 (`$024`) | `text_171AF6`, `text_17AFAB` | `text_1742A4` | `text_179259`, `text_17AC6A`, `text_17AF4A`, `text_17AF75` |
 | 37 (`$025`) | `text_171AF6` | `text_1742A4` | `text_17AC12`, `text_17ACFD`, `text_17ADFD`, `text_17AF75` |
-| 38 (`$026`) | `text_17AB64` | `text_17AB91` | `text_17AC95`, `text_17AF75` |
+| 38 (`$026`) | `text_arena_fight_won` | `text_arena_fight_lost` | `text_17AC95`, `text_17AF75` |
 | 39 (`$027`) | `text_17DED6` | – | `text_17DED6` |
 | 40 (`$028`) | `text_171AF6`, `text_17BE28` | `text_1742A4` | `text_17B1CC` |
 | 41 (`$029`) | `text_171AF6`, `text_17B2E5` | `text_1742A4` | `text_17B222`, `text_17BB70` |
@@ -146,9 +146,9 @@ Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code c
 | 78 (`$04E`) | `text_17C146` | – | `text_1734E3`, `text_1750BD`, `text_175291`, `text_1753BE` and 2 more |
 | 79 (`$04F`) | `text_175A23` | – | `text_175291`, `text_1757D9`, `text_17BF59`, `text_17ED74` |
 | 80 (`$050`) | `text_17ED74` | – | `text_17ED74` |
-| 81 (`$051`) | `text_17F0AD` | – | `event_list_0548F7`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
+| 81 (`$051`) | `text_17F0AD` | – | `toronto_events`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
 | 82 (`$052`) | `text_17F0AD` | `text_178D85` | `text_178D85`, `text_178E33`, `text_178E62`, `text_178EBD` |
-| 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_17136E`, `text_171387` and 9 more |
+| 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_shop_buy_which`, `text_shop_buy_price_ask` and 9 more |
 | 84 (`$054`) | `text_170C95` | `text_1707B5`, `text_170C0E` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
 | 85 (`$055`) | `text_17F757` | – | `text_17F757`, `text_17F972`, `text_17FA2B` |
 | 86 (`$056`) | `text_17DDE0` | `text_17DCD9`, `text_17EAE5` | `text_17DCD9` |
@@ -158,20 +158,20 @@ Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code c
 | 90 (`$05A`) | `text_17EAE5` | – | `text_177BCF`, `text_177C95`, `text_177D04`, `text_179153` and 4 more |
 | 91 (`$05B`) | `text_177DE1`, `text_17E129`, `text_17F0AD` | `text_177E9D`, `text_178776`, `text_178D85` | `event_list_054D81` |
 | 92 (`$05C`) | `text_17E4BF` | – | `text_17E4BF` |
-| 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_170092`, `text_1700C0`, `text_1700E5`, `text_170106` and 6 more |
+| 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_shop_buy_sell_buy_intro`, `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_no_money`, `text_shop_buy_sell_sell_intro` and 6 more |
 | 94 (`$05E`) | `text_17E770` | – | `text_17E770` |
-| 95 (`$05F`) | `text_17E7D3` | – | `text_17E7D3`, `text_17E86F` |
+| 95 (`$05F`) | `text_anti_magic_field_ahead` | – | `text_anti_magic_field_ahead`, `text_anti_magic_field_left` |
 | 96 (`$060`) | `text_176C06` | – | `text_17627F`, `text_17636C`, `text_176C06` |
 | 97 (`$061`) | `text_176D3C` | – | `text_17627F`, `text_17636C` |
 | 98 (`$062`) | `text_176E78` | `text_176F56`, `text_177052` | `text_176C06` |
 | 99 (`$063`) | `text_176E78` | – | `text_176C06`, `text_176D96` |
 | 100 (`$064`) | `text_176D3C` | `text_176F56`, `text_177052` | `text_176D96` |
 | 101 (`$065`) | `text_176E78` | `text_176F56`, `text_177052` | `text_176ED7`, `text_176FA8` |
-| 102 (`$066`) | `event_list_0548F7` | – | `text_170C0E`, `text_174B79` |
+| 102 (`$066`) | `toronto_events` | – | `text_170C0E`, `text_174B79` |
 | 103 (`$067`) | `text_176B35` | – | `text_176AAF` |
-| 104 (`$068`) | `BossPlatinumShrineSpawnPair` | – | `event_list_054244`, `SpawnBossPlatinumShrine` |
-| 105 (`$069`) | `text_17F0AD` | – | `event_list_0548F7` |
-| 106 (`$06A`) | `text_178D85` | – | `event_list_0548F7` |
+| 104 (`$068`) | `BossPlatinumShrineSpawnPair` | – | `platinum_boss_events`, `SpawnBossPlatinumShrine` |
+| 105 (`$069`) | `text_17F0AD` | – | `toronto_events` |
+| 106 (`$06A`) | `text_178D85` | – | `toronto_events` |
 | 107 (`$06B`) | `text_17CA0E` | – | `text_17C9B9` |
 | 108 (`$06C`) | `text_17CE0E` | – | `text_17CDB9` |
 | 109 (`$06D`) | `text_17BBEA` | – | `text_17BCA7` |
@@ -182,7 +182,7 @@ Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code c
 | 114 (`$072`) | `text_17EAE5`, `text_17EBAA` | – | `text_17EBAA` |
 | 115 (`$073`) | `text_17EAE5`, `text_17EC5A` | – | `text_17EC5A` |
 | 116 (`$074`) | `text_17EAE5`, `text_17ECCA` | – | `text_17ECCA` |
-| 117 (`$075`) | `text_17037D` | `text_170465` | `text_17079A` |
+| 117 (`$075`) | `text_17037D` | `text_170465` | `text_trade_shop_goodbye` |
 | 118 (`$076`) | `text_17F82B`, `text_17F903` | – | – |
 | 119 (`$077`) | `text_0668F1` | – | – |
 | 120 (`$078`) | `text_173474` | `text_173BF3`, `text_173C2C`, `text_173C50` | `text_173BF3` |
@@ -200,12 +200,12 @@ Made by `scripts/analysis/event-flags.mjs`; 183 numbers. Numbers that the code c
 | 132 (`$084`) | `text_1765C0` | `text_174801` | `text_1727C9`, `text_17283A`, `text_1728AC`, `text_1728ED` |
 | 133 (`$085`) | `text_1765C0` | – | `text_176612` |
 | 135 (`$087`) | `text_17F757`, `text_17F972` | – | `text_0666DE` |
-| 201 (`$0C9`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 201 (`$0C9`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 223 (`$0DF`) | – | `text_177052` | `text_176ED7`, `text_176F2E`, `text_176FA8`, `text_177052` |
-| 237 (`$0ED`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 237 (`$0ED`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 238 (`$0EE`) | – | – | `text_17BBEA` |
 | 239 (`$0EF`) | – | – | `text_17B2E5`, `text_17BBEA` |
-| 248 (`$0F8`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 248 (`$0F8`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 261 (`$105`) | – | – | `text_17788F` |
 | 285 (`$11D`) | – | – | `text_17405D`, `text_174CCC` |
 | 311 (`$137`) | – | – | `text_17E413` |

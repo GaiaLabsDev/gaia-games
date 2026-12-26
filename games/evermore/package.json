@@ -1,0 +1,31 @@
+{
+  "name": "@gaialabs/evermore-baserom",
+  "version": "0.1.0",
+  "description": "Map of Secret of Evermore for GaiaLabs, as data. Contains no ROM.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": [
+    "game.json",
+    "regions",
+    "notes",
+    "patches",
+    "types",
+    "NOTICE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GaiaLabsDev/gaia-games.git",
+    "directory": "games/evermore"
+  },
+  "funding": [
+    "https://github.com/sponsors/GaiaLabsDev",
+    "https://www.patreon.com/GaiaLabs",
+    "https://ko-fi.com/gaialabs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "rom-hacking",
+    "snes"
+  ]
+}

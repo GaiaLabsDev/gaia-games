@@ -1,0 +1,18 @@
+{
+    "426942": "LzUnpack",
+    "427193": "LzUnpackRamOrVram",
+    "427233": "LzUnpackVram",
+    "427757": "MapMetaRun",
+    "427886": "MapMetaCmd80",
+    "428291": "MapMetaCmd40",
+    "428336": "MapMetaCmd20",
+    "428669": "MapMetaCmd10",
+    "429079": "MapMetaCmd08",
+    "429723": "MapMetaCmd04",
+    "429879": "MapMetaCmd02",
+    "429994": "MapMetaCmd01",
+    "430085": "MapMetaReadByte",
+    "430096": "MapMetaStart",
+    "430124": "MapMetaGoto",
+    "430311": "MapMetaReadPointer"
+}

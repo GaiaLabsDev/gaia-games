@@ -1,0 +1,19 @@
+{
+    "AdvanceSceneDataAndFree": "JP: there is no activeActorCount to decrement.",
+    "ApplyHitDamageToVictim_DamagePath": "JP: the number shown is the HP actually lost (currentHp before minus after); US shows the computed damage.",
+    "ApplyInteractionDamage": "JP: does not test for a full actor pool after spawning HitStaggerMain.",
+    "ArrivalAndTravelSetup": "JP: DMAs mapLayerTilemap to VRAM $4400 with AdhocVramDma and spawns a local actor (flags $3001) instead of pr_text_placement_calc; ends with KillPrev instead of STZ $00DA.",
+    "ClearSceneState": "JP: does not zero $00DA or activeActorCount, and makes one more call in chunk_028000 before ClearBg3TilemapBuffer_Full.",
+    "ComposeDigitSprites": "JP: half the spacing: starts at actorX - 6 (US - 12), steps of 4 and 2 (US 8 and 4), keeps the start in $001A for the second pass, and does not mask the digit with $000F.",
+    "ConsoleStringRenderer": "JP: 16 commands (US 18), table code_list_03DF83. After a character, a next byte of $26 or $27 is written one row up and one tile left ($7F01BE,X) with the attribute in sceneStateHelper.",
+    "ItemUseDispatch": "JP: does not set $4000 in joypadHeld before the jump through ItemHandlerJumpTable.",
+    "LoadPlayerGraphics": "JP: skips the player graphics only in scene $F7; US also in scenes $FE and $8C.",
+    "LookupMapName": "JP: after a match it also calls a routine in chunk_028000.",
+    "PlayerAttackHitTest": "JP: the number shown is the HP actually lost (currentHp before minus after); US shows the computed damage.",
+    "RenderComposeBuffer": "JP: the second mode starts at X = $3100 (US $0600) and the routine zeroes $00DA before it returns.",
+    "RouteEndHandler": "JP: DMAs mapLayerTilemap to VRAM $4400 with AdhocVramDma and spawns a local actor (flags $1001) instead of pr_text_placement_calc; ends the zoom with KillNext instead of STZ $00DA.",
+    "UseItem_Aura": "JP: no test of playerSpeedEw / playerSpeedNs; the Aura also works while the player moves.",
+    "UseItem_HieroglyphPlate_Detail": "JP: when flag $0F is clear it prints a string and opens DialogueOptions with the 7 targets of code_list_039809; US tests the player's tile position with BranchIfPlayerInAbsTiles.",
+    "UseItem_LolaMelody": "JP: after SpawnListAppend it neither tests for a full actor pool ($1FC0) nor sets $CFF0 in joypadMaskStd.",
+    "UseItem_WindFlute": "JP: after SpawnListAppend it neither tests for a full actor pool ($1FC0) nor sets $CFF0 in joypadMaskStd; the controller setup follows directly."
+}

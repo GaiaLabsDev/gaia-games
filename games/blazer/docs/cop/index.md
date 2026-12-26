@@ -9,12 +9,12 @@ stack frame, the exit chain, the waiting idioms, the position conventions, the h
 
 Sources: `extracted/system/cop_dispatch.asm` (dispatcher and tables), `extracted/cop_handlers/*.asm` (five files grouped by
 family: flow and flags, items and stats, conditions, actor fields and animation, tiles and spawn), `regions/us/copdef.json`. Every claim below was read from those files. The numbers in `{}` are the
-line-tracking file offsets (`npm run extract:lt`) of the handler's first instruction. LoROM: SNES `00:xxxx` is
+line-tracking file offsets (`npm run extract blazer us`, always tagged) of the handler's first instruction. LoROM: SNES `00:xxxx` is
 `xxxx` in bank 0, file offset = `(bank << 15) | (xxxx & 0x7FFF)`.
 
 Names: the handlers are named `Cop<ID>_<Verb...>`. The verb part is a reading of the handler code; where the
 purpose is not known the name describes the mechanics (the called routine or field) instead. Open points are
-in `plans/extracted-audit/questions/` (rows `OQ-I001-n`).
+in [open questions](../walkthrough/open-questions.md) (rows `OQ-I001-n`).
 
 ## 1. Dispatch
 
@@ -235,7 +235,7 @@ and, depending on the variant, X/Y and `$16`. Without an explicit position the n
 `Cop25_AddGems` {23397} (Word BCD amount, copdef lists two Bytes; unused; `lib_player_helpers.AddGems` adds it, capped at 999999, and sets bit `$10` of `$0332`) and
 `Cop3A_EnterPlayerName` {24069} (no operand, one use in `gv_up_above_actors_and_name_entry`: runs `lib_name_entry_and_staff_roll` between two
 texts, the name entry of the walkthrough chapter In the Beginning). The handlers with 0 uses (00, 02, 06, 13, 25, 29, 36,
-89-8E, 93, 95, AB, B1) are listed in OQ-I025-4; older open points are in `plans/extracted-audit/questions/I001_questions.md`.
+89-8E, 93, 95, AB, B1) are listed in OQ-I025-4; older open points are in [open questions, I001](../walkthrough/open-questions.md#i001).
 
 ## 5. Notes on the `copdef.json` entries
 

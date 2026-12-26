@@ -279,7 +279,7 @@ Spawn parameter encoding (low nibble = table index, bit 4 = top-row Y offset): d
 
 COP routines and one impact effect. Callers write **`$0000`/`$0002`** on the **player** actor; most end with **`JML PlayerIdleEntry`** (bank `$02`), which clears script locks including **`playerFlags` `$0800`**.
 
-**Includes:** `player_character`, `spriteset_pickups_effects` (not `table_0EE000`).
+**Includes:** `player_character`, `spriteset_pickups_effects` (not `spriteset_pickups_effects`).
 
 | Label | Role | Example callers |
 |-------|------|-----------------|

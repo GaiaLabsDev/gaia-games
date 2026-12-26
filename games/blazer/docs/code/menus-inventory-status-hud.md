@@ -51,7 +51,7 @@ flowchart TD
 
 This document covers the state, the three screens and the routines that change the state. The text renderer and the string format are in [text-and-dialogue.md](text-and-dialogue.md); the BG3 and icon page upload, the DMA and the palette buffer are in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md); the pause banner (Start) and the frame order of `RunMainLoop` are in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); the level-up watcher that sets `hud_dirty_flags` bit 3 is in [player.md](player.md); the damage formula that reads the equipped cells is in [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md). The file select (`ChooseMenuRowAtTable`, `SetupMenuBg2Screen`) is in [save-and-load.md](save-and-load.md) and is only listed here.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
 
 **Related:** [text-and-dialogue.md](text-and-dialogue.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [player.md](player.md) · [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 
@@ -356,7 +356,7 @@ The HUD strings use the single-row glyph mode (`[09]`), so each label and number
 
 ## Open Questions
 
-New in this iteration (see `plans/extracted-audit/questions/I053_questions.md`):
+New in this iteration (see [open questions, I053](../walkthrough/open-questions.md#i053)):
 
 - **OQ-I053-1** (DISCREPANCY): the Psycho Sword is "N/A" in `items.md`, yet `03-greenwood.md` and the ROM description both say it halts monsters.
 - **OQ-I053-2** (DISCREPANCY): the Recovery Sword text says HP is "filled" per kill; the code adds 1 HP.

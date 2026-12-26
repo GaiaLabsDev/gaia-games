@@ -41,7 +41,7 @@ These ops merge the functionality of several simpler ops:
 
 Sets animation ID and spritemap pointer.
 
-### Handler: `code_00CC8A`
+### Handler: `CopInitAnimSpritemap`
 
 ```
 TYX
@@ -80,7 +80,7 @@ STA $02,S : RTI                   ; continue
 
 Sets animation ID, speed, and spritemap pointer.
 
-### Handler: `code_00CCB9`
+### Handler: `CopInitAnimSpritemapSpd`
 
 ```
 TYX

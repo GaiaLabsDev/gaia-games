@@ -32,7 +32,7 @@ Both ops use the same player-position globals as the `[0E]`–`[16]` proximity f
 - **Confidence:** high
 - **Preferred name:** `branch_x_3way`
 - **Aliases:** `proximity_x_3way`, `branch_player_x`
-- **Handler:** `code_00BD5F` @ chunk_008000.asm:8698–8724
+- **Handler:** `CopBranchX3way` @ chunk_008000.asm:8698–8724
 - **Parameters:** `Word` (threshold), `&Code` (left), `&Code` (near), `&Code` (right)
 - **Usage count:** 7
 
@@ -48,7 +48,7 @@ Both ops use the same player-position globals as the `[0E]`–`[16]` proximity f
 ##### What it does
 
 ```asm
-code_00BD5F {
+CopBranchX3way {
     TYX
     LDY #$0004             ; default: Y=4 → near
     LDA $0BA6              ; player X
@@ -99,7 +99,7 @@ The `DEC` on the right-side path makes the threshold slightly asymmetric (right 
 - **Confidence:** high
 - **Preferred name:** `branch_y_3way`
 - **Aliases:** `proximity_y_3way`, `branch_player_y`
-- **Handler:** `code_00BD8A` @ chunk_008000.asm:8726–8752
+- **Handler:** `CopBranchY3way` @ chunk_008000.asm:8726–8752
 - **Parameters:** `Word` (threshold), `&Code` (above), `&Code` (near), `&Code` (below)
 - **Usage count:** 2
 
@@ -115,7 +115,7 @@ The `DEC` on the right-side path makes the threshold slightly asymmetric (right 
 ##### What it does
 
 ```asm
-code_00BD8A {
+CopBranchY3way {
     TYX
     LDY #$0004             ; default: Y=4 → near
     LDA $0BA8              ; player Y

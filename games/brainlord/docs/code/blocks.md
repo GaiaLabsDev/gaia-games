@@ -1,13 +1,15 @@
 # Code and data blocks
 
-Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list comes from `plans/mapping/specs/p9-blocks.json`; `regenerate-blocks.sh` cuts the ROM at these addresses. This page is printed by `scripts/analysis/blocks-doc.mjs`.
+Part of [How the program works](README.md).
 
-- The borders are places that no private reference crosses (`scripts/analysis/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
+Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is `regions/us/blocks.json`; it changes only through `blocks`, and this page is kept in step by hand.
+
+- The borders are places that no private reference crosses (`local/brainlord/scripts/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
 - Blocks are contiguous and stay at their original address, so the split does not change the ROM. Three blocks run over the end of a 32 KB page (`player_helpers`, `triggers`, `harpy`): they are marked `crossPage` and keep their place when the rest moves.
 - A block is in an area's group when only rooms of that area use it, and has a scene when only one room does. "Type" is the object type of [object-types.md](object-types.md), "event" and "trigger" are the numbers of [room-loading.md](room-loading.md).
-- Names say what the code was read to do. Numbered names (`event_0c`, `enemy_1f`) are not identified further.
+- Names say what the code was read to do. Numbered names (`proximity_block`, `knife_fighter`) are not identified further.
 
-130 of 184 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). `scripts/analysis/find-movable.mjs` decides this from the listing and prints the reason for each pinned block:
+133 of 174 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). The reason for each pinned block, read from the listing:
 
 - **vectors**, **mirror**: the interrupt code and the two sound blocks need a certain bank;
 - **raw**: bytes no code is known to read;
@@ -29,10 +31,10 @@ Engine: boot, scenes, object lists, palettes, video, sound, text
 | `$C0:C110` | 1875 | `object_lists` | yes |  | ObjectSpawn, ObjectDelete, the find routines |
 | `$C0:F700` | 2224 | `interrupts_and_main_loop` |  |  | COP/BRK stub, IRQ, NMI, reset, main loop |
 | `$C1:A000` | 2500 | `title_screen` | yes |  | title screen frames and code, shared with events 3C and 3D |
-| `$C1:A9C4` | 551 | `event_3d` | yes | start | load event 3D |
-| `$C1:ABEB` | 1526 | `event_3c` | yes | restaurant | load event 3C |
-| `$C1:B1E1` | 849 | `event_3a` | yes | cutscene_house | load event 3A, with the staff roll |
-| `$C1:B9E5` | 1201 | `event_3a_objects` | yes | cutscene_house | objects of load event 3A |
+| `$C1:A9C4` | 551 | `delayed_show_objects` | yes | start | load event 3D |
+| `$C1:ABEB` | 1526 | `upload_list_scene` | yes | restaurant | load event 3C |
+| `$C1:B1E1` | 849 | `staff_roll` | yes | cutscene_house | load event 3A, with the staff roll |
+| `$C1:B9E5` | 1201 | `staff_roll_objects` | yes | cutscene_house | objects of load event 3A |
 | `$C1:BE96` | 1469 | `palettes` | yes |  | palette queue and palette fades |
 | `$C1:C453` | 4854 | `sprite_animation` |  |  | animation steps, sprite graphics, OAM |
 | `$C1:D749` | 1271 | `vram_dma` | yes |  | VRAM upload queue, animated tiles |
@@ -45,6 +47,9 @@ Engine: boot, scenes, object lists, palettes, video, sound, text
 | `$C2:E3CF` | 958 | `new_game_and_flags` | yes |  | new game values, FlagSet, FlagClear, FlagTest |
 | `$C2:FD3F` | 315 | `sound_queue` | yes |  | SoundQueuePush and the queue |
 | `$C4:8000` | 2468 | `sound_upload` |  |  | upload to the sound CPU |
+| `$C4:89A4` | 4634 | `sound_tables` | yes |  | header, sets, instruments and sample table of the sound package |
+| `$C6:BDFC` | 618 | `sound_effects` | yes |  | table of the sound effects |
+| `$C6:D3B6` | 258 | `sound_songs` | yes |  | table of the songs |
 | `$C8:B800` | 2048 | `sound_manager` |  |  | sound uploads and sound CPU commands |
 | `$C8:C000` | 2141 | `scene_loading` | yes |  | loads a room or a Mode 7 picture |
 | `$C8:C85D` | 2767 | `map_scroll` | yes |  | camera and map drawing |
@@ -109,22 +114,9 @@ Bytes without a known reader
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C0:C863` | 11933 | `raw_00C863` |  |  | raw bytes, no reader known |
 | `$C1:2000` | 1024 | `raw_012000` |  |  | raw bytes, no reader known |
 | `$C1:4400` | 3072 | `raw_014400` |  |  | raw bytes, no reader known |
-| `$C1:953D` | 2755 | `raw_01953D` |  |  | raw bytes, no reader known |
-| `$C1:F900` | 1792 | `raw_01F900` |  |  | raw bytes, no reader known |
-| `$C2:FE7A` | 390 | `raw_02FE7A` |  |  | raw bytes, no reader known |
-| `$C3:EE3C` | 4548 | `raw_03EE3C` |  |  | raw bytes, no reader known |
-| `$C5:7D1B` | 741 | `raw_057D1B` |  |  | raw bytes, no reader known |
-| `$C6:78A0` | 1888 | `raw_0678A0` |  |  | raw bytes, no reader known |
-| `$C8:F9F0` | 1552 | `raw_08F9F0` |  |  | raw bytes, no reader known |
 | `$CB:D800` | 1024 | `raw_0BD800` |  |  | raw bytes, no reader known |
-| `$D0:FE34` | 460 | `raw_10FE34` |  |  | raw bytes, no reader known |
-| `$D2:FCAD` | 851 | `raw_12FCAD` |  |  | raw bytes, no reader known |
-| `$D4:F7F4` | 2060 | `raw_14F7F4` |  |  | raw bytes, no reader known |
-| `$D5:F64B` | 2485 | `raw_15F64B` |  |  | raw bytes, no reader known |
-| `$D6:F881` | 1919 | `raw_16F881` |  |  | raw bytes, no reader known |
 
 ## tables
 
@@ -162,7 +154,7 @@ Used only in this area
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
 | `$C1:B532` | 1203 | `falling_objects` | yes | platinum_4 | object types 5A to 5D |
-| `$C2:8458` | 56 | `event_3b` | yes | platinum_4 | load event 3B |
+| `$C2:8458` | 56 | `room_shake` | yes | platinum_4 | load event 3B |
 | `$D4:7CB7` | 568 | `magnet_sphere` | yes |  | type 09 |
 | `$D4:A832` | 9745 | `boss_platinum_shrine` | yes | platinum_boss | type 37 |
 
@@ -179,23 +171,23 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:4263` | 2539 | `shop_jades` | yes |  | text routines 29 to 2D |
 | `$C2:61D3` | 5568 | `text_events` | yes |  | text routines 4D to 79 |
 | `$C2:7793` | 2160 | `triggers` |  |  | doors, tile changes, scene change, tile triggers 02 to 05 and 19 |
-| `$C2:8490` | 1214 | `events_0a_0b_22_23` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
-| `$C2:894E` | 447 | `event_0c` | yes |  | load event 0C |
-| `$C2:8B0D` | 557 | `events_0d_0f_1a` | yes |  | load events 0D, 0F, 1A |
-| `$C2:8D3A` | 776 | `events_18_33` | yes |  | load events 18, 33 and triggers 25, 33 |
-| `$C2:9042` | 192 | `event_26` | yes |  | load event 26 |
-| `$C2:917A` | 232 | `event_29` | yes |  | load event 29 |
-| `$C2:93F9` | 619 | `events_2b_34` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
-| `$C2:9742` | 237 | `events_24_to_3e` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
-| `$D4:37EA` | 1295 | `events_07_31` | yes |  | load events 07, 31 |
-| `$D4:3CF9` | 859 | `event_08` | yes |  | load event 08 |
-| `$D4:4054` | 825 | `event_10` | yes |  | load event 10 |
-| `$D4:438D` | 956 | `event_11` | yes |  | load event 11 |
-| `$D4:4749` | 651 | `events_09_20` | yes |  | load events 09, 20 |
-| `$D4:4C16` | 947 | `event_1f` | yes |  | load event 1F |
+| `$C2:8490` | 1214 | `floor_switches_and_doors` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
+| `$C2:894E` | 447 | `proximity_block` | yes |  | load event 0C |
+| `$C2:8B0D` | 557 | `light_switch_and_floor_items` | yes |  | load events 0D, 0F, 1A |
+| `$C2:8D3A` | 776 | `defeat_text_and_quakes` | yes |  | load events 18, 33 and triggers 25, 33 |
+| `$C2:9042` | 192 | `flag_block` | yes |  | load event 26 |
+| `$C2:917A` | 232 | `entry_text` | yes |  | load event 29 |
+| `$C2:93F9` | 619 | `tile_gfx_rotation` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
+| `$C2:9742` | 237 | `short_load_events` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
+| `$D4:37EA` | 1295 | `push_objects_and_save_points` | yes |  | load events 07, 31 |
+| `$D4:3CF9` | 859 | `boulder` | yes |  | load event 08 |
+| `$D4:4054` | 825 | `chasing_boulder` | yes |  | load event 10 |
+| `$D4:438D` | 956 | `fixed_slide_boulder` | yes |  | load event 11 |
+| `$D4:4749` | 651 | `path_platforms` | yes |  | load events 09, 20 |
+| `$D4:4C16` | 947 | `steered_platform` | yes |  | load event 1F |
 | `$D4:5E31` | 914 | `chests` | yes |  | load event 01 |
-| `$D4:61C3` | 599 | `event_0e` | yes |  | load event 0E |
-| `$D4:66FA` | 231 | `event_1d` | yes |  | load event 1D |
+| `$D4:61C3` | 599 | `heal_spot` | yes |  | load event 0E |
+| `$D4:66FA` | 231 | `read_spot` | yes |  | load event 1D |
 
 ## toronto
 
@@ -212,14 +204,14 @@ Used only in this area
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C2:80DC` | 892 | `event_13` | yes |  | load event 13 |
-| `$C2:9664` | 222 | `trigger_2d` | yes | castle_2 | tile trigger 2D |
+| `$C2:80DC` | 892 | `block_drop` | yes |  | load event 13 |
+| `$C2:9664` | 222 | `tile_step_trigger` | yes | castle_2 | tile trigger 2D |
 | `$C3:537F` | 2067 | `giant_skeleton` | yes |  | type 15 |
 | `$C3:9C83` | 612 | `pig_drummer_2` |  |  | type 22 |
-| `$D4:4FC9` | 719 | `event_14` | yes |  | load event 14 |
-| `$D4:5298` | 1131 | `event_15` | yes | castle_2 | load event 15 |
-| `$D4:5703` | 629 | `event_12` | yes | castle_1 | load event 12 |
-| `$D4:5978` | 435 | `events_1b_1c` | yes |  | load events 1B, 1C |
+| `$D4:4FC9` | 719 | `ice_block` | yes |  | load event 14 |
+| `$D4:5298` | 1131 | `breakable_ice_block` | yes | castle_2 | load event 15 |
+| `$D4:5703` | 629 | `wandering_ice_block` | yes | castle_1 | load event 12 |
+| `$D4:5978` | 435 | `patrol_bumpers` | yes |  | load events 1B, 1C |
 | `$D4:871E` | 420 | `boss_child_2c` | yes | castle_boss | type 2C |
 | `$D4:88C2` | 562 | `pig_drummer_3` |  |  | type 2E |
 | `$D4:95A5` | 4749 | `boss_ice_castle` |  | castle_boss | types 35, 3B |
@@ -231,11 +223,11 @@ Used only in this area
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C2:9102` | 120 | `event_28` | yes |  | load event 28 |
-| `$C2:9262` | 407 | `event_2a` | yes |  | load event 2A |
+| `$C2:9102` | 120 | `random_cell_changes` | yes |  | load event 28 |
+| `$C2:9262` | 407 | `block_cell_burst` | yes |  | load event 2A |
 | `$C3:B828` | 886 | `stone_head` | yes |  | type 27 |
 | `$C3:BB9E` | 1448 | `bomb_skull` | yes |  | type 28 |
-| `$D4:5B2B` | 774 | `event_27` | yes |  | load event 27 |
+| `$D4:5B2B` | 774 | `cell_burst` | yes |  | load event 27 |
 | `$D4:CE43` | 4935 | `dragon` | yes | dragon | load events 35, 39 |
 
 ## actors
@@ -253,7 +245,7 @@ People and enemies used in several areas
 | `$C3:6A30` | 2368 | `woodnor` |  |  | types 18, 29, 2F |
 | `$C3:7370` | 1901 | `armored_giant` |  |  | types 19, 30 |
 | `$C3:7ADD` | 1107 | `enemy_1a` | yes |  | type 1A |
-| `$C3:8CF3` | 1008 | `enemy_1f` |  |  | type 1F |
+| `$C3:8CF3` | 1008 | `knife_fighter` |  |  | type 1F |
 | `$C3:90E3` | 1620 | `hunchback` |  |  | types 20, 2A |
 | `$C3:9737` | 1356 | `ghost_warrior` |  |  | type 21 |
 | `$C3:9EE7` | 1959 | `skeleton` | yes |  | types 23, 31 |
@@ -271,7 +263,7 @@ Used only in this area
 | `$C3:3F58` | 1427 | `eye` | yes | tower_2 | type 03 |
 | `$C3:44EB` | 551 | `skull` | yes | tower_1 | type 05 |
 | `$C3:C146` | 1803 | `boss_tower_of_light` | yes | tower_boss | type 33 |
-| `$D4:641A` | 736 | `event_17` | yes | tower_3 | load event 17 |
+| `$D4:641A` | 736 | `random_block_fill` | yes | tower_3 | load event 17 |
 
 ## worm
 
@@ -291,7 +283,7 @@ Used only in this area
 | `$C3:8281` | 1624 | `tetsujin` |  |  | type 1D |
 | `$C3:88D9` | 1050 | `mimic_chest` | yes |  | type 1E |
 | `$C3:B0C6` | 830 | `round_spinner` | yes |  | type 25 |
-| `$D4:49D4` | 578 | `event_1e` | yes | ruins_1 | load event 1E |
+| `$D4:49D4` | 578 | `sliding_platform` | yes | ruins_1 | load event 1E |
 | `$D4:82B0` | 1134 | `laser_turret` | yes |  | types 0E, 1C |
 | `$D4:8AF4` | 2737 | `boss_abell_ruins` | yes | ruins_boss | type 34 |
 
@@ -319,3 +311,8 @@ Texts
 | `$D2:0527` | 902 | `menu_texts_b` | yes |  | menu texts |
 | `$D7:0000` | 32768 | `dialogue_a` | yes |  | dialogue |
 | `$D7:8000` | 32768 | `dialogue_b` | yes |  | dialogue, after the page border |
+
+## See also
+
+- [main-loop.md](main-loop.md#banks): banks and which blocks may move
+- [unknown-data.md](unknown-data.md): data not worked out

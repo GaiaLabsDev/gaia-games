@@ -43,7 +43,7 @@
     "574353": "copies the spawn list to $7E:81D8",
     "574393": "the tail object of the list looks for spawns every frame",
     "574431": "+21: music",
-    "574438": "$0470 set: track $3030 instead",
+    "574438": "attract_mode set: track $3030 instead",
     "574465": "$FFFF = the music goes on",
     "574470": "the same track goes on without a new start",
     "574495": "$0472 set: one more object in the second list, set by item code",

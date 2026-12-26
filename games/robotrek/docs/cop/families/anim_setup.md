@@ -12,8 +12,8 @@ All share a common base action (set anim id, clear frame timer, save script poin
 |---------|-------|--------|-------------|
 | **anim_id** (always) | `$7F000C,X` | Byte 1 | Animation id / sprite sheet index |
 | **speed** | `$12` | optional Byte | Animation speed / frame duration timer |
-| **vel_x** | `$1C` | optional Byte → `code_00E398` lookup | X-axis velocity pointer (from `unk29_list_01C3B9`) |
-| **vel_y** | `$1E` | optional Byte → `code_00E398` lookup | Y-axis velocity pointer (from `unk29_list_01C3B9`) |
+| **vel_x** | `$1C` | optional Byte → `GetMovePattern` lookup | X-axis velocity pointer (from `move_patterns`) |
+| **vel_y** | `$1E` | optional Byte → `GetMovePattern` lookup | Y-axis velocity pointer (from `move_patterns`) |
 
 ### Combinatorial encoding
 
@@ -39,16 +39,16 @@ The opcode number encodes which optional fields are present as a 3-bit pattern `
 | `$7F000C,X` | Current animation id / sprite index | Set from byte 1 |
 | `$10` | Animation frame timer | Cleared to 0 |
 | `$12` | Animation speed / duration counter | Set from speed byte (if present) |
-| `$1C` | X velocity pointer (from lookup table) | Set from `code_00E398(vel_x_byte)` (if present) |
-| `$1E` | Y velocity pointer (from lookup table) | Set from `code_00E398(vel_y_byte)` (if present) |
+| `$1C` | X velocity pointer (from lookup table) | Set from `GetMovePattern(vel_x_byte)` (if present) |
+| `$1E` | Y velocity pointer (from lookup table) | Set from `GetMovePattern(vel_y_byte)` (if present) |
 | `$28` | Saved script pointer (resume address) | Set to `$2C` (current script position) |
 
 ### Helpers
 
 | Label | Role |
 |-------|------|
-| `code_00E398` | Velocity lookup: `byte × 2` → index into `unk29_list_01C3B9` → returns word pointer |
-| `unk29_list_01C3B9` | Animation velocity table — maps velocity index to a pointer/speed value |
+| `GetMovePattern` | Velocity lookup: `byte × 2` → index into `move_patterns` → returns word pointer |
+| `move_patterns` | Animation velocity table — maps velocity index to a pointer/speed value |
 
 ## Opcodes
 
@@ -71,8 +71,8 @@ All handlers follow the same skeleton. The **base** action (present in all 8):
 The optional fields are read and stored between the base setup and the epilogue:
 
 - **speed:** `LDA [$2C]; INC $2C; AND #$00FF; STA $12`
-- **vel_x:** `LDA [$2C]; INC $2C; AND #$00FF; JSR code_00E398; STA $1C`
-- **vel_y:** `LDA [$2C]; INC $2C; AND #$00FF; JSR code_00E398; STA $1E`
+- **vel_x:** `LDA [$2C]; INC $2C; AND #$00FF; JSR GetMovePattern; STA $1C`
+- **vel_y:** `LDA [$2C]; INC $2C; AND #$00FF; JSR GetMovePattern; STA $1E`
 
 ---
 
@@ -80,7 +80,7 @@ The optional fields are read and stored between the base setup and the epilogue:
 
 - **Confidence:** high
 - **Preferred name:** `set_anim`
-- **Handler:** `code_00BE3E` @ chunk_008000.asm:8818–8829
+- **Handler:** `CopSetAnim` @ chunk_008000.asm:8818–8829
 - **Parameters:** `Byte` (anim_id)
 - **Usage count:** 1247
 
@@ -98,7 +98,7 @@ The most common animation op — sets the sprite animation and yields. Used for 
 - **Confidence:** high
 - **Preferred name:** `set_anim_vx`
 - **Aliases:** `set_anim_xy`
-- **Handler:** `code_00BE53` @ chunk_008000.asm:8831–8848
+- **Handler:** `CopSetAnimVx` @ chunk_008000.asm:8831–8848
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index)
 - **Usage count:** 78
 
@@ -111,7 +111,7 @@ Sets animation with horizontal velocity. Used for horizontal scrolling/panning e
 - **Confidence:** high
 - **Preferred name:** `set_anim_vy`
 - **Aliases:** `set_anim_id_count`
-- **Handler:** `code_00BE74` @ chunk_008000.asm:8849–8866
+- **Handler:** `CopSetAnimVy` @ chunk_008000.asm:8849–8866
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_y index)
 - **Usage count:** 57
 
@@ -124,7 +124,7 @@ Sets animation with vertical velocity. Used for vertical scrolling/falling effec
 - **Confidence:** high
 - **Preferred name:** `set_anim_vxy`
 - **Aliases:** `set_anim_id_count_dir`
-- **Handler:** `code_00BE95` @ chunk_008000.asm:8867–8889
+- **Handler:** `CopSetAnimVxy` @ chunk_008000.asm:8867–8889
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 8
 
@@ -137,7 +137,7 @@ Sets animation with both axis velocities. Used for diagonal movement in credits/
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd`
 - **Aliases:** `set_anim_id_count2`
-- **Handler:** `code_00BEC2` @ chunk_008000.asm:8890–8906
+- **Handler:** `CopSetAnimSpd` @ chunk_008000.asm:8890–8906
 - **Parameters:** `Byte` (anim_id), `Byte` (speed)
 - **Usage count:** 354
 
@@ -154,7 +154,7 @@ Sets animation with a frame duration/speed counter. The second most common varia
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vx`
-- **Handler:** `code_00BEE0` @ chunk_008000.asm:8907–8928
+- **Handler:** `CopSetAnimSpdVx` @ chunk_008000.asm:8907–8928
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_x index)
 - **Usage count:** 149
 
@@ -171,7 +171,7 @@ Animation with speed and horizontal velocity. Common for walk/run cycles in cuts
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vy`
-- **Handler:** `code_00BF0A` @ chunk_008000.asm:8929–8950
+- **Handler:** `CopSetAnimSpdVy` @ chunk_008000.asm:8929–8950
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_y index)
 - **Usage count:** 220
 
@@ -188,7 +188,7 @@ Animation with speed and vertical velocity. Common for vertical walk/climb cycle
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_vxy`
-- **Handler:** `code_00BF34` @ chunk_008000.asm:8951–8977
+- **Handler:** `CopSetAnimSpdVxy` @ chunk_008000.asm:8951–8977
 - **Parameters:** `Byte` (anim_id), `Byte` (speed), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 2
 
@@ -206,7 +206,7 @@ The following two opcodes share the same base action (set `$7F000C,X`, clear `$1
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_step`
-- **Handler:** `code_00BF6A` @ chunk_008000.asm:8978–8991
+- **Handler:** `CopSetAnimStep` @ chunk_008000.asm:8978–8991
 - **Parameters:** `Byte` (anim_id)
 - **Usage count:** 2
 
@@ -217,7 +217,7 @@ Both call sites are in `chunk_0B8000.asm` — a tile-cursor positioning routine 
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF6A {
+CopSetAnimStep {
     TYX
     LDA [$2C]
     INC $2C
@@ -255,7 +255,7 @@ code_00BF6A {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_facing`
-- **Handler:** `code_00BF8E` @ chunk_008000.asm:9000–9019
+- **Handler:** `CopSetAnimFacing` @ chunk_008000.asm:9000–9019
 - **Parameters:** `Byte` (base_anim_id)
 - **Usage count:** 60
 
@@ -275,7 +275,7 @@ Typical anim id pairs observed:
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF8E {
+CopSetAnimFacing {
     TYX
     LDA [$2C]
     INC $2C
@@ -324,7 +324,7 @@ code_00BF8E {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_spd_facing`
-- **Handler:** `code_00BF85` @ chunk_008000.asm:8992–8999 (falls through to `code_00BF8E`)
+- **Handler:** `CopSetAnimSpdFacing` @ chunk_008000.asm:8992–8999 (falls through to `CopSetAnimFacing`)
 - **Parameters:** `Byte` (speed), `Byte` (base_anim_id)
 - **Usage count:** 2
 
@@ -333,13 +333,13 @@ Reads a speed byte into `$12`, then falls through to `[89]`'s facing-conditional
 <details><summary>Handler</summary>
 
 ```asm
-code_00BF85 {
+CopSetAnimSpdFacing {
     LDA [$2C]
     INC $2C
     AND #$00FF
     STA $12                ; read speed
 }
-; falls through to code_00BF8E ([89] handler)
+; falls through to CopSetAnimFacing ([89] handler)
 ```
 
 </details>
@@ -350,7 +350,7 @@ code_00BF85 {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_sprmap`
-- **Handler:** `code_00BFAD` @ chunk_008000.asm:9020–9038
+- **Handler:** `CopSetAnimSprmap` @ chunk_008000.asm:9020–9038
 - **Parameters:** `Byte` (spritemap_index), `Byte` (anim_id)
 - **Usage count:** 33
 
@@ -361,7 +361,7 @@ All call sites are in battle/system code (`chunk_038000.asm` and system actors).
 <details><summary>Handler</summary>
 
 ```asm
-code_00BFAD {
+CopSetAnimSprmap {
     TYX
     LDA [$2C]
     INC $2C
@@ -395,18 +395,18 @@ code_00BFAD {
 
 - **Confidence:** high
 - **Preferred name:** `set_anim_accel`
-- **Handler:** `code_00BFD2` @ chunk_008000.asm:9040–9059
+- **Handler:** `CopSetAnimAccel` @ chunk_008000.asm:9040–9059
 - **Parameters:** `Byte` (anim_id), `Byte` (vel_x index), `Byte` (vel_y index)
 - **Usage count:** 8
 
-Sets animation id and configures **both velocity and acceleration** on X and Y axes. Unlike `[83]` (which only sets `$1C`/`$1E`), this variant uses `code_00E39E` and `code_00E3AC` which also populate the acceleration fields `$34` and `$36`.
+Sets animation id and configures **both velocity and acceleration** on X and Y axes. Unlike `[83]` (which only sets `$1C`/`$1E`), this variant uses `SetMovePatternX` and `SetMovePatternY` which also populate the acceleration fields `$34` and `$36`.
 
 Used for smooth movement effects (attack lunges, transitions) that need deceleration curves rather than constant velocity.
 
 <details><summary>Handler</summary>
 
 ```asm
-code_00BFD2 {
+CopSetAnimAccel {
     TYX
     LDA [$2C]
     INC $2C
@@ -416,11 +416,11 @@ code_00BFD2 {
     LDA [$2C]
     INC $2C
     AND #$00FF
-    JSR $&code_00E39E      ; vel_x → $1C, accel_x → $34
+    JSR $&SetMovePatternX      ; vel_x → $1C, accel_x → $34
     LDA [$2C]
     INC $2C
     AND #$00FF
-    JSR $&code_00E3AC      ; vel_y → $1E, accel_y → $36
+    JSR $&SetMovePatternY      ; vel_y → $1E, accel_y → $36
     LDA $2C
     STA $28
     STA $02, S
@@ -434,8 +434,8 @@ code_00BFD2 {
 
 | Label | Role |
 |-------|------|
-| `code_00E39E` | Velocity+accel lookup (X axis): `byte×2` → `unk29_list_01C3B9` → `$1C` (velocity), reads `+2` → `$34` (acceleration) |
-| `code_00E3AC` | Velocity+accel lookup (Y axis): `byte×2` → `unk29_list_01C3B9` → `$1E` (velocity), reads `+2` → `$36` (acceleration) |
+| `SetMovePatternX` | Velocity+accel lookup (X axis): `byte×2` → `move_patterns` → `$1C` (velocity), reads `+2` → `$34` (acceleration) |
+| `SetMovePatternY` | Velocity+accel lookup (Y axis): `byte×2` → `move_patterns` → `$1E` (velocity), reads `+2` → `$36` (acceleration) |
 
 ## Usage statistics
 
@@ -461,7 +461,7 @@ code_00BFD2 {
 - **`[80]` is the #1 most-used COP opcode in the entire ROM** (1247 sites). It appears in virtually every actor script as the primary way to set an idle/facing animation.
 - The `$28` field (saved script pointer) is written by every variant. This allows the animation system to resume the actor's script after the animation completes — the actor yields back to the engine and the engine re-enters at `$28`.
 - The `$10` timer is always cleared. This resets the animation to frame 0 when a new animation is set.
-- The velocity values go through `code_00E398` (lookup in `unk29_list_01C3B9`) rather than being used directly. This maps an index (0–N) to a pre-computed velocity/speed word, providing a palette of standard movement speeds.
+- The velocity values go through `GetMovePattern` (lookup in `move_patterns`) rather than being used directly. This maps an index (0–N) to a pre-computed velocity/speed word, providing a palette of standard movement speeds.
 - `[84]`+`[85]`+`[86]` account for 723 sites — the "speed" variants are heavily used for timed/paced animations.
 - `[83]` and `[87]` (both-velocity variants) are rare (8 and 2 sites respectively), mostly appearing in credits sequences and the hacker fortress final area for diagonal sprite movement.
 - These ops are typically followed by `COP [97]` (yield) for one-shot pose changes, or `COP [98]` (wait_anim_complete) for timed sequences. The `[84]`/`[85]`/`[86]` variants are especially common before `[98]`.
@@ -469,7 +469,7 @@ code_00BFD2 {
 - **`[89]`** is a battle-system variant that auto-selects between adjacent animation ids based on the actor's horizontal facing flag (`$0A bit #$4000`). All 60 call sites are in `chunk_038000.asm` (battle/combat code).
 - **`[8A]`** combines `[89]`'s facing-conditional selection with a speed byte — the speed+facing variant. 2 call sites, both battle system.
 - **`[8B]`** reloads the actor's spritemap via `code_08F322` before setting the anim id, and sets render flag `$08 |= #$0800`. Used when the actor needs to switch to a different sprite sheet mid-script (33 sites, mostly battle).
-- **`[8C]`** sets both velocity and **acceleration** via `code_00E39E`/`code_00E3AC` (which populate `$34`/`$36` in addition to `$1C`/`$1E`). Used for smooth movement curves — attack lunges, screen transitions — where constant velocity isn't sufficient (8 sites).
+- **`[8C]`** sets both velocity and **acceleration** via `SetMovePatternX`/`SetMovePatternY` (which populate `$34`/`$36` in addition to `$1C`/`$1E`). Used for smooth movement curves — attack lunges, screen transitions — where constant velocity isn't sufficient (8 sites).
 
 ## Relationship to other families
 
@@ -483,7 +483,7 @@ code_00BFD2 {
   ├── [8B] set_anim_sprmap     — reload spritemap + set anim id + render flag
   │     └── code_08F322        — spritemap setup from $7F100E/$7F1014/$7F1020
   ├── [8C] set_anim_accel      — anim id + velocity + acceleration ($34/$36)
-  │     └── code_00E39E/E3AC   — extended velocity lookup (vel + accel)
+  │     └── SetMovePatternX/E3AC   — extended velocity lookup (vel + accel)
   ├── [97] yield               — single-frame pause after anim set
   ├── [98] wait_anim_complete  — block until anim timer expires
   ├── [99] (battle wait)       — used after [8B] in battle code

@@ -5,9 +5,9 @@ Seven opcodes that allocate a new actor and link it into the **main execution ch
 ## Overview
 
 All seven ops share the same core sequence:
-1. Allocate a free actor slot via `code_0481EE` (pool at `$56`)
+1. Allocate a free actor slot via `AllocateActorSlot` (pool at `$56`)
 2. Link the new actor into a chain
-3. Initialize via `code_00E587` (copy parent fields `$00`–`$0C`, reset actor state)
+3. Initialize via `CopyActorState` (copy parent fields `$00`–`$0C`, reset actor state)
 4. Read a far code pointer from the script → store in `$28`/`$2A` (child's entry point)
 5. Optionally read position/flag words
 6. Store parent reference → `$7F0022,X`
@@ -19,10 +19,10 @@ Two linking strategies exist within this family:
 
 | Method | Ops | Helper | Chain global | Links |
 |--------|-----|--------|-------------|-------|
-| **Head insert** | `[A2]` | direct `code_0481EE` | `$0EF4` | new→head of chain; `$26` = old head, `$24` = 0 |
-| **Child insert** | `[A3]`–`[A8]` | `code_00E535` | `$0EF4` (tail) | new→child of parent; `$24`/`$26` doubly-linked |
+| **Head insert** | `[A2]` | direct `AllocateActorSlot` | `$0EF4` | new→head of chain; `$26` = old head, `$24` = 0 |
+| **Child insert** | `[A3]`–`[A8]` | `AllocateActorBefore` | `$0EF4` (tail) | new→child of parent; `$24`/`$26` doubly-linked |
 
-`[A2]` inserts the new actor at the **head** of the `$0EF4` global chain, making it execute first. `[A3]`–`[A8]` use `code_00E535`, which inserts the new actor as a **child** of the calling actor via the `$0024`/`$0026` doubly-linked list.
+`[A2]` inserts the new actor at the **head** of the `$0EF4` global chain, making it execute first. `[A3]`–`[A8]` use `AllocateActorBefore`, which inserts the new actor as a **child** of the calling actor via the `$0024`/`$0026` doubly-linked list.
 
 ### Combinatorial dimensions
 
@@ -46,12 +46,12 @@ Only `[A2]`, `[A3]`, and `[A5]` are used in practice. `[A4]`, `[A6]`, `[A7]`, `[
 
 Allocates a new actor and inserts it at the **head** of the main execution chain. The child receives a far code pointer and a flags word.
 
-### Handler: `code_00C34C`
+### Handler: `CopSpawnActorHead`
 
 ```
-code_00C34C:
+CopSpawnActorHead:
   TYX : PHX : PHD
-  JSL code_0481EE          ; Allocate free actor slot → Y
+  JSL AllocateActorSlot          ; Allocate free actor slot → Y
   LDX $0EF4               ; X = current chain head
   TYA : TCD                ; DP = new actor
   STX $26                  ; new.$26 = old head (back-link)
@@ -59,7 +59,7 @@ code_00C34C:
   STZ $24                  ; new.$24 = 0 (no predecessor)
   STA $0EF4                ; $0EF4 = new actor (becomes head)
   LDA $03, S : TAX         ; X = parent slot (from stack)
-  JSR code_00E587          ; Init: copy parent → new, reset fields
+  JSR CopyActorState          ; Init: copy parent → new, reset fields
   PLD : TYX                ; X = new actor (Y set by E587)
   ; Read operands from parent script:
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
@@ -97,14 +97,14 @@ The `#$2000` bit in `$06` marks the actor as spawned/child. `#$0800` sets a rend
 
 Primary use case: spawning **screen effect / overlay actors** that run independently at the head of the execution chain. These actors typically:
 - Configure SNES hardware registers (`COLDATA`, `CGADSUB`, `WOBJSEL`) for color math / screen fades
-- Set up interrupt-driven rendering (`code_008277` / `code_008A57`)
+- Set up interrupt-driven rendering (`SetTaskEntry` / `code_008A57`)
 - Yield with `COP [CB]` and self-clean
 
 Common targets:
-- `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `code_008277`, yields
+- `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `SetTaskEntry`, yields
 - `code_0CAC03` (3 sites) — subtractive color fill: writes `CGADSUB` = `#$B3`, `COLDATA` = `#$FF`
 - `code_06F4A1` (2 sites) — Prinky's Mansion brightness controller
-- `code_0BDCE0` — map-dependent NPC table loader (via `unk31_01C7C0`)
+- `CurrentZonesTask` — map-dependent NPC table loader (via `map_current_zones`)
 
 ### Source examples
 
@@ -125,12 +125,12 @@ COP [A2] ( @code_03BB88, #$0000 )
 
 Allocates a new actor as a **child** of the current actor. The simplest spawn variant — only a far code pointer is passed.
 
-### Handler: `code_00C396`
+### Handler: `CopSpawnActorChild`
 
 ```
-code_00C396:
+CopSpawnActorChild:
   TYX : PHX
-  JSR code_00E535           ; Allocate + link as child of parent
+  JSR AllocateActorBefore           ; Allocate + link as child of parent
   TYX                       ; X = new actor
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
   STA $0028, X
@@ -153,7 +153,7 @@ code_00C396:
 
 Both sites are in critical system code:
 
-1. **`actor_0BD8F4`** (the player host actor, class `#44`): spawns `code_0BDCE0` as a child. This code scans a map-dependent NPC table (`unk31_01C7C0`) and populates NPC tracking globals (`$09F8`–`$0A00`).
+1. **`actor_0BD8F4`** (the player host actor, class `#44`): spawns `CurrentZonesTask` as a child. This code scans a map-dependent NPC table (`map_current_zones`) and populates NPC tracking globals (`$09F8`–`$0A00`).
 
 2. **`chunk_038000`**: spawns `code_03BFCA` during battle initialization — a child process that manages battle-specific state.
 
@@ -161,7 +161,7 @@ Both sites are in critical system code:
 
 ```
 ; Player host spawning map-NPC loader
-COP [A3] ( @code_0BDCE0 )
+COP [A3] ( @CurrentZonesTask )
 
 ; Battle init helper
 COP [A3] ( @code_03BFCA )
@@ -173,12 +173,12 @@ COP [A3] ( @code_03BFCA )
 
 Child spawn with an additional flags word written to `$06`. Equivalent to `[A3]` + flags.
 
-### Handler: `code_00C3BC`
+### Handler: `CopSpawnActorChildFlags`
 
 ```
-code_00C3BC:
+CopSpawnActorChildFlags:
   TYX : PHX
-  JSR code_00E535           ; Allocate + link as child
+  JSR AllocateActorBefore           ; Allocate + link as child
   TYX                       ; X = new actor
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
   STA $0028, X
@@ -210,12 +210,12 @@ code_00C3BC:
 
 Child spawn with **facing-relative position adjustment**. The X offset is conditionally negated based on the parent's horizontal facing, allowing spawned actors to appear "in front of" the parent regardless of which direction it faces.
 
-### Handler: `code_00C3EB`
+### Handler: `CopSpawnActorChildOffset`
 
 ```
-code_00C3EB:
+CopSpawnActorChildOffset:
   TYX : PHX
-  JSR code_00E535           ; Allocate + link as child
+  JSR AllocateActorBefore           ; Allocate + link as child
   TYX                       ; X = new actor
   LDA [$2C] : INC $2C×2    ; @Code lo → $28
   STA $0028, X
@@ -249,7 +249,7 @@ loc_00C415:
 
 ### Facing logic
 
-The child actor inherits the parent's position and flags via `code_00E587`. The handler then checks bit `#$4000` of `$0A` (horizontal facing):
+The child actor inherits the parent's position and flags via `CopyActorState`. The handler then checks bit `#$4000` of `$0A` (horizontal facing):
 - **Facing right** (bit clear): X offset is added as-is
 - **Facing left** (bit set): X offset is **negated** (two's complement), so the child spawns on the mirrored side
 
@@ -283,19 +283,19 @@ Three additional child-spawn variants exist with valid handlers but zero call si
 
 ### `[A6]` — `spawn_actor_child_offset_flags`
 
-**Handler:** `code_00C436` — combines `[A5]` (facing-relative offset) + `[A4]` (flags word).
+**Handler:** `CopSpawnActorChildOffsetFlags` — combines `[A5]` (facing-relative offset) + `[A4]` (flags word).
 
 Operands (inferred): `@Code, Word (X offset), Word (Y offset), Word (→ $06)`
 
 ### `[A7]` — `spawn_actor_child_xy`
 
-**Handler:** `code_00C48A` — writes absolute X/Y position (overwrites `$00`/`$02` directly, no facing logic).
+**Handler:** `CopSpawnActorChildXy` — writes absolute X/Y position (overwrites `$00`/`$02` directly, no facing logic).
 
 Operands (inferred): `@Code, Word (→ $00 abs X), Word (→ $02 abs Y)`
 
 ### `[A8]` — `spawn_actor_child_xy_flags`
 
-**Handler:** `code_00C4C2` — combines `[A7]` (absolute position) + flags word.
+**Handler:** `CopSpawnActorChildXyFlags` — combines `[A7]` (absolute position) + flags word.
 
 Operands (inferred): `@Code, Word (→ $00), Word (→ $02), Word (→ $06)`
 
@@ -303,7 +303,7 @@ Operands (inferred): `@Code, Word (→ $00), Word (→ $02), Word (→ $06)`
 
 ## Helper functions
 
-### `code_0481EE` — Actor slot allocator
+### `AllocateActorSlot` — Actor slot allocator
 
 Reads the next free slot from a sequential pool at pointer `$56`. Returns:
 - **C=0** (success): Y = allocated slot index
@@ -311,17 +311,17 @@ Reads the next free slot from a sequential pool at pointer `$56`. Returns:
 
 The pool is consumed sequentially — `$56` advances by 2 for each allocation. A zero entry signals pool exhaustion.
 
-### `code_00E535` — Child actor linkage (main chain)
+### `AllocateActorBefore` — Child actor linkage (main chain)
 
-Allocates via `code_0481EE`, then links the new actor into the parent's `$0024`/`$0026` doubly-linked child list:
+Allocates via `AllocateActorSlot`, then links the new actor into the parent's `$0024`/`$0026` doubly-linked child list:
 - `new.$26` = parent slot (back-link)
 - `new.$24` = parent's previous `$0024` child (next sibling)
 - `parent.$0024` = new actor (parent's child head)
 - If the previous child was null, updates `$0EF4` (global chain endpoint)
 
-Then calls `code_00E587` to initialize the new actor's fields.
+Then calls `CopyActorState` to initialize the new actor's fields.
 
-### `code_00E587` — New actor field initialization
+### `CopyActorState` — New actor field initialization
 
 Copies the parent's core fields (`$00`–`$0C`: position, flags, facing, etc.) to the new actor via `MVN #$7F, #$7F`. Then:
 - Sets `$06 |= #$2000` (child/spawned marker)
@@ -348,7 +348,7 @@ Copies the parent's core fields (`$00`–`$0C`: position, flags, facing, etc.) t
 
 1. **Head vs child**: `[A2]` is the only op that inserts at the `$0EF4` chain head (highest execution priority). All others link as children of the calling actor. This mirrors the `[A9]` vs `[AA]` split in the render chain family — one head-insert op plus many child variants.
 
-2. **Forced `#$2000` bit**: Only `[A2]` forces `$06 |= #$2000` in the handler. `[A4]`/`[A6]`/`[A8]` store the flags word raw. However, `code_00E587` (called by all ops) also sets `$06 |= #$2000`, so all spawned actors get this bit regardless. The `[A2]` OR is effectively redundant with E587 but ensures the script-provided flags don't accidentally clear it.
+2. **Forced `#$2000` bit**: Only `[A2]` forces `$06 |= #$2000` in the handler. `[A4]`/`[A6]`/`[A8]` store the flags word raw. However, `CopyActorState` (called by all ops) also sets `$06 |= #$2000`, so all spawned actors get this bit regardless. The `[A2]` OR is effectively redundant with E587 but ensures the script-provided flags don't accidentally clear it.
 
 3. **Facing-relative position** (`[A5]`/`[A6]`): The X offset is negated when `$0A bit #$4000` (horizontal facing) is set. Since E587 copies the parent's `$0A` to the child before the handler reads it, the facing check uses the **parent's** facing direction. The Y offset is never facing-adjusted.
 
@@ -356,13 +356,13 @@ Copies the parent's core fields (`$00`–`$0C`: position, flags, facing, etc.) t
 
 5. **Sparse usage**: Only 3 of 7 ops are used. The unused ops (`[A4]`, `[A6]`, `[A7]`, `[A8]`) represent all combinations that were implemented but never needed by game scripts.
 
-6. **Relationship to `code_00E55E`**: The render chain family (`[A9]`+) uses `code_00E55E` instead of `code_00E535`. E55E links via `$0026`/`$0024` (reversed) with `$0EF6` as the chain head. This is a completely separate execution chain for rendering actors.
+6. **Relationship to `AllocateActorAfter`**: The render chain family (`[A9]`+) uses `AllocateActorAfter` instead of `AllocateActorBefore`. E55E links via `$0026`/`$0024` (reversed) with `$0EF6` as the chain head. This is a completely separate execution chain for rendering actors.
 
 ## Relationship to other families
 
 | Related family | Connection |
 |---------------|------------|
 | [Render Chain Spawn](render_config.md) `[A9]`–`[B1]` | Mirror family using `$0EF6` render chain instead of `$0EF4` main chain |
-| [Child Sprite Spawn](child_sprite.md) `[8D]`–`[90]` | Lower-level child spawn for visual effects (uses `code_04FDDD` allocator, not `code_0481EE`) |
+| [Child Sprite Spawn](child_sprite.md) `[8D]`–`[90]` | Lower-level child spawn for visual effects (uses `code_04FDDD` allocator, not `AllocateActorSlot`) |
 | [Animation Setup](anim_setup.md) `[80]`–`[8C]` | Often follows spawn ops to configure the child's animation |
 | [Animation Wait](anim_wait.md) `[97]`–`[9C]` | Often follows spawn+anim to wait for completion |

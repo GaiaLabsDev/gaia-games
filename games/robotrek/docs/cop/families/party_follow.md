@@ -23,10 +23,10 @@ Recruit / claim a follower slot and step toward the player track tables. Max **6
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `2B` | `snap_to_player_if_flag` | 9 | high | Word, &Code | `code_00A887` |
-| `2C` | `claim_follower_slot` | 24 | high | (none) | `code_00A8BD` |
-| `2D` | `follower_step` | 12 | high | Byte, Word | `code_00A95E` |
-| `2E` | `follower_step_anim` | 12 | high | Byte×3, Word (+ packed epilogue) | `code_00AA9E` |
+| `2B` | `snap_to_player_if_flag` | 9 | high | Word, &Code | `CopSnapToPlayerIfFlag` |
+| `2C` | `claim_follower_slot` | 24 | high | (none) | `CopClaimFollowerSlot` |
+| `2D` | `follower_step` | 12 | high | Byte, Word | `CopFollowerStep` |
+| `2E` | `follower_step_anim` | 12 | high | Byte×3, Word (+ packed epilogue) | `CopFollowerStepAnim` |
 
 **Family call-site total:** 57
 
@@ -37,21 +37,21 @@ Recruit / claim a follower slot and step toward the player track tables. Max **6
 - **Confidence:** high
 - **Preferred name:** `snap_to_player_if_flag`
 - **Aliases:** `join_if_flag`, `follow_if_flag`, `branch_if_flag_snap_player`
-- **Handler:** `code_00A887` @ `extracted/system/chunk_008000.asm:5571-5599`
+- **Handler:** `CopSnapToPlayerIfFlag` @ `extracted/system/chunk_008000.asm:5571-5599`
 - **Parameters:** `Word` flag, `&Code` join body
 - **Usage count:** 9
 
 ##### What it does
 
 ```asm
-code_00A887 {
+CopSnapToPlayerIfFlag {
     TYX
     LDA [$2C]
     INC $2C
     INC $2C
-    JSR $&code_00DBEF         ; BCS = flag SET
+    JSR $&TestEventFlag         ; BCS = flag SET
     BCS do_snap
-    JMP $&code_009F00         ; clear → skip &Code, fall through
+    JMP $&CopReturnSkip2         ; clear → skip &Code, fall through
 
   do_snap:
     LDA $00
@@ -106,7 +106,7 @@ Same skeleton in illusion forest (`#$004F`), Prinky (`#$0062`), system robots (`
 | Item | Value |
 |------|-------|
 | Suggested alias | `snap_to_player_if_flag #flag, &join` |
-| Flag test | `code_00DBEF` (same as `[0B]`) |
+| Flag test | `TestEventFlag` (same as `[0B]`) |
 | Pairs with | `[45]` → `[2C]` → `[2D]` follow loop |
 
 - **Source examples:**
@@ -120,7 +120,7 @@ Same skeleton in illusion forest (`#$004F`), Prinky (`#$0062`), system robots (`
 - **Confidence:** high
 - **Preferred name:** `claim_follower_slot`
 - **Aliases:** `join_party`, `start_following`, `clear_action_script` (old misnomer)
-- **Handler:** `code_00A8BD` @ `extracted/system/chunk_008000.asm:5601-5699`
+- **Handler:** `CopClaimFollowerSlot` @ `extracted/system/chunk_008000.asm:5601-5699`
 - **Parameters:** (none)
 - **Usage count:** 24
 
@@ -129,7 +129,7 @@ Same skeleton in illusion forest (`#$004F`), Prinky (`#$0062`), system robots (`
 Claims one of **six** follower bits in `$09C8` and arms this actor to track the player:
 
 ```asm
-code_00A8BD {
+CopClaimFollowerSlot {
     TYX
     LDA #$2000
     TRB $06                     ; clear interact-highlight bit
@@ -248,7 +248,7 @@ follow:
 - **Confidence:** high (full handler walkthrough)
 - **Preferred name:** `follower_step`
 - **Aliases:** `follow_player`, `play_sfx_or_effect` (old misnomer)
-- **Handler:** `code_00A95E` → shared core `code_00A965` @ `extracted/system/chunk_008000.asm:5701-5870`
+- **Handler:** `CopFollowerStep` → shared core `code_00A965` @ `extracted/system/chunk_008000.asm:5701-5870`
 - **Parameters (runtime):** `Byte` anim_adj, `Word` exit_flag
 - **Usage count:** 12
 
@@ -257,7 +257,7 @@ follow:
 `[2D]` clears absolute anim scratch `$0004`/`$0006`, then shares the follower core with `[2E]`:
 
 ```asm
-code_00A95E {
+CopFollowerStep {
     TYX
     STZ $0004
     STZ $0006
@@ -268,7 +268,7 @@ code_00A965 {
     LDA #$2000
     TRB $06
     LDA #$0321
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCC +
     LDA #$2000
     TSB $06                    ; optional interact-highlight while following
@@ -284,7 +284,7 @@ code_00A965 {
     INC $2C
     CMP #$FFFF
     BEQ keep_following         ; #$FFFF = never auto-dismiss
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCC keep_following         ; flag clear → still following
     JMP $&code_00AA6F          ; flag SET → dismiss
 
@@ -349,14 +349,14 @@ On a successful step, `$2C` already points at `COP [98]` — the step-wait runs,
 - **Confidence:** high
 - **Preferred name:** `follower_step_anim`
 - **Aliases:** `follow_player_ex`, `cop_2e`
-- **Handler:** `code_00AA9E` @ `extracted/system/chunk_008000.asm:5872-5885` → `code_00A965`
+- **Handler:** `CopFollowerStepAnim` @ `extracted/system/chunk_008000.asm:5872-5885` → `code_00A965`
 - **Parameters (runtime):** `#anim_base, #bounce_add, #anim_adj, #exit_flag`
 - **Usage count:** 12
 
 ##### What it does
 
 ```asm
-code_00AA9E {
+CopFollowerStepAnim {
     TYX
     LDA [$2C]
     INC $2C

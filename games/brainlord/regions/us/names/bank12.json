@@ -134,6 +134,7 @@
     "1181287": "word_defense",
     "1181301": "word_enter_com",
     "1181314": "word_cancel_com",
+    "1181327": "digit_cursor_text",
     "1181455": "word_task",
     "1181460": "word_escape",
     "1181467": "word_flag",
@@ -155,5 +156,6 @@
     "1181555": "word_jewel",
     "1181561": "word_weapon",
     "1181569": "word_shield",
-    "1181576": "word_helmet"
+    "1181576": "word_helmet",
+    "1181583": "dictionary_word_unused"
 }

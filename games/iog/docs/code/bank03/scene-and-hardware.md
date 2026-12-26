@@ -88,7 +88,7 @@ Calls into multiple subsystems to prepare a new scene: `SceneScriptMain` (tilese
 tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
 `PlaceOpenedChestTiles`, actor/thinker spawning (`actor_execution`),
 `LoadScenePalettes`/`LoadPlayerGraphics`, and `CameraFullRefresh` or
-`RenderPaletteTiles` for the initial render.
+`BuildMode7Tilemap` for the initial render.
 
 ### Key routines
 
@@ -119,7 +119,7 @@ tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
   - `scene_script.SceneScriptMain` — parse scene definition (external)
   - `event_blocks.ApplyAllEventBlocks` — persistent tile changes (external)
   - `warps_interaction.PlaceOpenedChestTiles` / `InitWarpTable` — opened-chest redraw and warp table
-  - `camera_tilemap.CameraFullRefresh` / `RenderPaletteTiles` — initial render
+  - `camera_tilemap.CameraFullRefresh` / `BuildMode7Tilemap` — initial render
   - `DisplaySceneTitle` — area name overlay
   - `system_core.UpdateFrameDialogue` / `UpdateHUD` — frame sync
   - `vblank_joypad.*` — VBlank/NMI management
@@ -155,7 +155,7 @@ tilemap/music/display config), `InitCameraBounds`, `ApplyAllEventBlocks`,
 25. COP SetFlagByte $FF                      — mark all actors for compose
 26. SortActorsByDepth + ComposeAllSprites    — initial sprite frame
 27. DmaPlayerTilesToVram                     — initial player tile upload
-28. Render tilemap (CameraFullRefresh or RenderPaletteTiles)
+28. Render tilemap (CameraFullRefresh or BuildMode7Tilemap)
 29. Clear musicRoomGroup, effect deltas
 ```
 
@@ -212,7 +212,7 @@ tables. Both advance the allocation state.
 Three-stage pipeline: `SpcFadeOutHandshake` handshakes via APUIO0 (`$2140`),
 `SpcTransferMusicData` sends the data with a confirmation protocol,
 `LoadMusicFromTransitionState` resolves a music ID from `musicTransitionState`
-(`$06FA`) to a `music_array` pointer and starts `SpcBlockTransfer`.
+(`$06FA`) to a `music_pointer_array` pointer and starts `SpcBlockTransfer`.
 
 ### Ad-hoc VRAM DMA (`$03F1D0`–`$03F201`)
 
@@ -235,7 +235,7 @@ writes outside the normal V-Blank pipeline.
 | `$03E173` | `SetupHdmaChannel_Direct` | configure HDMA channel (direct mode) |
 | `$03E1AA` | `SpcFadeOutHandshake` | `$F1` fade-out handshake via `APUIO0` (`$2140`); the transfer starts once the SPC's fade has ended |
 | `$03E1D6` | `SpcTransferMusicData` | send data with confirmation protocol |
-| `$03E21E` | `LoadMusicFromTransitionState` | resolve `musicTransitionState` → `music_array` → transfer |
+| `$03E21E` | `LoadMusicFromTransitionState` | resolve `musicTransitionState` → `music_pointer_array` → transfer |
 | `$03F1D0` | `DmaAdhocVramBlock` | one-shot VRAM transfer from `$7F0C03` queue |
 
 ### Cross-references

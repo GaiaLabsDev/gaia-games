@@ -374,7 +374,7 @@ Maps music IDs to SPC music data locations in ROM. Each 3-byte entry is a long p
 
 ### 12. parallax_scroll_table
 
-**Current name:** `parallax_table`  
+**Current name:** `parallax_scroll_table`  
 **Proposed name:** `parallax_scroll_table`  
 **Address:** `$1CC00`–`$1D3CE` (1,998 bytes)  
 **Type:** Pointer table → binary parallax configs (37 entries, `$00`–`$24`)  

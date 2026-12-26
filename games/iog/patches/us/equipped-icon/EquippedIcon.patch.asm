@@ -412,7 +412,7 @@ item_icon_next {
     PLX
     STX $A1T0L
     LDA #$^pal_item_exprite
-    STA $A1B0
+    STA $A1B0_
     LDX #$0020
     STX $DAS0L
     LDA #$01

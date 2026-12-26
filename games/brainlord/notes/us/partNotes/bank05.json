@@ -1,9 +1,17 @@
 {
+    "arena_scene_changes": "Five scene changes of the arena, all used by arena_betting: +7 by ArenaFightStart and ArenaPayoutFindStep, +E by ArenaPayoutFindStep, +15 by ArenaMatchEndRestore, +1C by ArenaMatchStart and ArenaMatchEnd.",
+    "cutscene_scene_changes": "Three scene changes started by cutscenes: +0 at the end of the dragon flight (DragonSceneScrollAndLeave), +7 after the Platinum Shrine boss (BossPlatinumShrineEndSceneChange), +E after the staff roll (StaffRollEnd).",
+    "door_drop_ids": "Drop ids (the low byte of each word is read): byte +3 of a door record indexes it, and the drop of that id (drop_records) appears when the door opens (DoorCheckObject2).",
     "event_handlers_0511C4": "Routines of the load events by event type, long pointers.",
+    "flag_tile_steps": "Pairs of bytes for event $19, indexed by byte +3 of its record: a flag, and an entry of tile_step_sequences.",
     "inn_prices_050000": "Prices of the inns.",
+    "path_platform_move_scripts": "Move scripts of the object of event $09 (PathPlatformGfxShare).",
+    "patrol_bumper_move_scripts": "Move scripts of the objects of events $1B/$1C (PatrolBumperGfxShare).",
+    "ridden_path_platform_move_scripts": "Move scripts of the object of event $20 (RiddenPathPlatformGfxShare).",
     "RoomRecordNothing": "Empty handler of the record types that are not used.",
+    "spawn_list_empty": "Spawn lists with no entry, used by the many rooms without enemies.",
     "text_table_050010": "Text by person number, 210 long pointers.",
     "tile_steps_table_0556F2": "Tile changes of trigger 04.",
     "tile_steps_table_055759": "Tile changes of trigger and event 05; the event shows the last step at once.",
-    "trigger_handlers_051287": "Routines of the tile triggers by trigger type, long pointers."
+    "trigger_handlers": "Handler of each trigger type (record byte +2), 65 entries: TriggerFindMatch and TriggerFindTypeMatch call the one of the record found at the cell."
 }

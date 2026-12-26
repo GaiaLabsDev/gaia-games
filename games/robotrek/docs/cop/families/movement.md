@@ -13,12 +13,12 @@ These are among the hottest opcodes in the game (`[51]` / `[52]` ≈ 662 uses ea
 ## Shared state
 
 - `$0C` — facing / step direction in bits 0–1; **bit15 (`#$8000`)** = step in progress (set by `[51]`, required by `[52]`)
-- `$1C` / `$1E` — X / Y step velocity (from `code_00E398` → `unk29_list_01C3B9`)
+- `$1C` / `$1E` — X / Y step velocity (from `GetMovePattern` → `move_patterns`)
 - `$00` / `$02` — actor sprite X / Y
 - `$7F0012,X` / `$7F0014,X` — footprint W/H (also temps during the step)
 - `$7F000C,X` — animation id written by walk setup
 - `$10` — cleared when a walk packet arms a step
-- `code_00E510` / `E517` — read signed cell → pixels (`E510` falls into `E517`)
+- `ReadOperandByteSx16` / `E517` — read signed cell → pixels (`E510` falls into `E517`)
 - `code_00E257` — paint solid **on** at destination (`[51]`)
 - `code_00E2D2` — clear actor-solid nibble at footprint (`[52]`)
 
@@ -48,11 +48,11 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `51` | `step_begin` | 662 | high | (none) | `code_00B19D` |
-| `52` | `step_end` | 662 | high | (none) | `code_00B20E` |
-| `53` | `walk_to_x` | 202 | high | Byte×3 | `code_00B27B` |
-| `54` | `walk_to_y` | 281 | high | Byte×3 | `code_00B2EC` |
-| `55` | `walk_seeks` | 44 | high | Byte×4 | `code_00B341` |
+| `51` | `step_begin` | 662 | high | (none) | `CopStepBegin` |
+| `52` | `step_end` | 662 | high | (none) | `CopStepEnd` |
+| `53` | `walk_to_x` | 202 | high | Byte×3 | `CopWalkToX` |
+| `54` | `walk_to_y` | 281 | high | Byte×3 | `CopWalkToY` |
+| `55` | `walk_seeks` | 44 | high | Byte×4 | `CopWalkSeeks` |
 
 **Family call-site total:** 1851
 
@@ -63,7 +63,7 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 - **Confidence:** high (handler + pairing audit with `[52]` / wander)
 - **Preferred name:** `step_begin`
 - **Aliases:** `step_toward_target`, `apply_step`, `start_step`
-- **Handler:** `code_00B19D` @ `extracted/system/chunk_008000.asm:6911-6976`
+- **Handler:** `CopStepBegin` @ `extracted/system/chunk_008000.asm:6911-6976`
 - **Parameters:** none
 - **Usage count:** 662
 
@@ -73,14 +73,14 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 2. Else push `$7F0012/14`, then branch on `$0C & 3`:
    - **right (`3`)**: `code_00E34D` → add to `$00` → `$34`; `$36 = $02`; force `$7F0012 = 1`
    - **left (`2`)**: same helper, negate → `$34`
-   - **down (`0`)**: `$7F0014` via `code_00E517` added to `$02` → `$36`; `$34 = $00`
+   - **down (`0`)**: `$7F0014` via `SignExtendByteX16` added to `$02` → `$36`; `$34 = $00`
    - **up (`1`)**: `$36 = $02 + #$FFF0` (−16)
 3. `JSR code_00E257` — mark destination cell(s) solid (`$7FA000 |= #$F0`).
 4. `TSB $0C` with `#$8000` — arm “step in progress”.
 5. Restore footprint words; set `$28 = $2C`; `RTI` into the next script byte (usually `COP [97]` / `[98]`).
 
 ```asm
-code_00B19D {
+CopStepBegin {
     TYX
     LDA $1C
     ORA $1E
@@ -118,7 +118,7 @@ Always the first half of the step bracket after a walk/wander setup:
 
 - **WRAM:** `$0C`, `$1C`, `$1E`, `$00`, `$02`, `$34`, `$36`, `$28`
 - **Actor RAM:** `$7F0012`, `$7F0014`
-- **JSR:** `code_00E257`, `code_00E34D`, `code_00E517`
+- **JSR:** `code_00E257`, `code_00E34D`, `SignExtendByteX16`
 - **Source examples:**
   - `credits/credits_cafeteria/actor_04D48A.asm:14`
   - `system/actor_05A9DD.asm:35` — after wander `[28]`
@@ -129,7 +129,7 @@ Always the first half of the step bracket after a walk/wander setup:
 - **Confidence:** high
 - **Preferred name:** `step_end`
 - **Aliases:** `step_toward_target_alt`, `finish_step`, `end_step`
-- **Handler:** `code_00B20E` @ `extracted/system/chunk_008000.asm:6978-7041`
+- **Handler:** `CopStepEnd` @ `extracted/system/chunk_008000.asm:6978-7041`
 - **Parameters:** none
 - **Usage count:** 662
 
@@ -142,7 +142,7 @@ Always the first half of the step bracket after a walk/wander setup:
 5. Restore footprint; `RTI` to next opcode (often `BRA` back to walk/wander).
 
 ```asm
-code_00B20E {
+CopStepEnd {
     TYX
     LDA $0C
     BPL done                   ; not armed → no-op
@@ -167,7 +167,7 @@ Second half of every step bracket. Harmless if `[51]` was a no-op (bit15 never s
 | vs `[51]` | begin paints solid via `E257`; end clears via `E2D2` |
 
 - **WRAM:** `$0C`, `$00`, `$02`, `$34`, `$36`
-- **JSR:** `code_00E2D2`, `code_00E34D`, `code_00E517`
+- **JSR:** `code_00E2D2`, `code_00E34D`, `SignExtendByteX16`
 - **Source examples:** same sites as `[51]` (+2 lines)
 
 #### COP [53] — `walk_to_x` (horizontal walk packet)
@@ -175,16 +175,16 @@ Second half of every step bracket. Harmless if `[51]` was a no-op (bit15 never s
 - **Confidence:** high
 - **Preferred name:** `walk_to_x`
 - **Aliases:** `walk_horizontal`, `move_to_cell_x`
-- **Handler:** `code_00B27B` @ `extracted/system/chunk_008000.asm:7043-7104`
+- **Handler:** `CopWalkToX` @ `extracted/system/chunk_008000.asm:7043-7104`
 - **Parameters:** `Byte` anim, `Byte` step_index, `Byte` target_cell_x
 - **Usage count:** 202
 
 ##### What it does
 
 1. Read anim → `$32`, step index → `$30`.
-2. `code_00E510` reads target cell X → pixels; compare `A+8` to sprite `$00`.
+2. `ReadOperandByteSx16` reads target cell X → pixels; compare `A+8` to sprite `$00`.
 3. **If equal (arrived):** if anim bit7 set, skip +4 script bytes; then skip **+8** more (standard `[51]` / wait / `[52]` / `BRA` epilogue) and continue past the walk loop.
-4. **If not arrived:** pick facing `#02` (left) or `#03` (right); optionally nudge anim / `$30` for parity; write `$7F000C = anim & #$FF7F`; `STY $0C`; `STZ $10`; `code_00E398(step_index) → $1C`; continue into `[51]` same tick.
+4. **If not arrived:** pick facing `#02` (left) or `#03` (right); optionally nudge anim / `$30` for parity; write `$7F000C = anim & #$FF7F`; `STY $0C`; `STZ $10`; `GetMovePattern(step_index) → $1C`; continue into `[51]` same tick.
 
 ```asm
 ; operands: #anim, #step, #target_x_cell
@@ -200,7 +200,7 @@ BRA loop          ; [53] skips these 8 bytes once X matches
 | Op | Role |
 |----|------|
 | anim | Stored to `$7F000C` (bit7 = longer skip-on-arrive); common `#07`, `#0F`, `#0B` |
-| step_index | Velocity table index via `code_00E398`; bit0 participates in left/right anim parity |
+| step_index | Velocity table index via `GetMovePattern`; bit0 participates in left/right anim parity |
 | target_cell_x | Absolute map cell X |
 
 | Item | Value |
@@ -219,7 +219,7 @@ BRA loop          ; [53] skips these 8 bytes once X matches
 - **Confidence:** high
 - **Preferred name:** `walk_to_y`
 - **Aliases:** `walk_vertical`, `move_to_cell_y`
-- **Handler:** `code_00B2EC` @ `extracted/system/chunk_008000.asm:7106-7149`
+- **Handler:** `CopWalkToY` @ `extracted/system/chunk_008000.asm:7106-7149`
 - **Parameters:** `Byte` anim, `Byte` step_index, `Byte` target_cell_y
 - **Usage count:** 281
 
@@ -255,7 +255,7 @@ BRA loop
 - **Confidence:** high (handler state machine + call-site patterns)
 - **Preferred name:** `walk_seeks`
 - **Aliases:** `walk_diagonal`, `walk_path`, `seek_dirs`
-- **Handler:** `code_00B341` @ `extracted/system/chunk_008000.asm:7151-7274` (+ helpers `code_00B428` / `B438`)
+- **Handler:** `CopWalkSeeks` @ `extracted/system/chunk_008000.asm:7151-7274` (+ helpers `code_00B428` / `B438`)
 - **Parameters:** `Byte` dir_a, `Byte` dir_b, `Byte` anim_base, `Byte` step_index
 - **Usage count:** 44
 
@@ -274,10 +274,10 @@ A **re-entrant** walker. Scripts `STZ $30` then loop:
 Handler phases (actor `$30` as phase counter; also uses `$20`, `$06` bit3):
 
 1. Snapshot sprite → cell-ish `$34` / `$36` (−8 / −16).
-2. While `$30 == 0`, probe `dir_a` via `code_00B438` (dispatches to collision walk trials `code_00E045` / `DF84` / `DDF4` / `DEB5`). Failure → skip packet (`code_00B428` → `code_009F07`).
+2. While `$30 == 0`, probe `dir_a` via `code_00B438` (dispatches to collision walk trials `code_00E045` / `DF84` / `DDF4` / `DEB5`). Failure → skip packet (`code_00B428` → `CopReturnSkip4`).
 3. Read four operands; may flip `dir_b` and `TSB $06,#$0008` if the alternate probe is blocked.
-4. Across yields, alternate applying `dir_a` / `dir_b`: set `$7F000C = anim_base + dir`, bump step index for diagonal facings, `code_00E398` → `$1C` or `$1E`, clear `$10`, **rewind `$28 = $2C`** so the next tick re-enters `[55]`.
-5. When the phase counter finishes (`loc_00B430`), `TRB $06,#$0008` and skip ahead with `code_009F07`.
+4. Across yields, alternate applying `dir_a` / `dir_b`: set `$7F000C = anim_base + dir`, bump step index for diagonal facings, `GetMovePattern` → `$1C` or `$1E`, clear `$10`, **rewind `$28 = $2C`** so the next tick re-enters `[55]`.
+5. When the phase counter finishes (`loc_00B430`), `TRB $06,#$0008` and skip ahead with `CopReturnSkip4`.
 
 `code_00B438` preserves `$30` / `$32` across the collision probe.
 
@@ -296,7 +296,7 @@ Handler phases (actor `$30` as phase counter; also uses `$20`, `$06` bit3):
 | Init | Caller must `STZ $30` before first enter |
 
 - **WRAM:** `$30`, `$20`, `$06`, `$34`, `$36`, `$1C`, `$1E`, `$10`, `$28`, `$32`
-- **JSR:** `code_00B438`, `code_00E398`
+- **JSR:** `code_00B438`, `GetMovePattern`
 - **Source examples:**
   - `system/actor_05A9DD.asm:58` — `#00,#02,#04,#11`
   - `credits/credits_family/actor_04D09A.asm:21` — `#01,#03,#08,#01`

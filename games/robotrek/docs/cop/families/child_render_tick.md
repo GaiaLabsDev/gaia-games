@@ -12,7 +12,7 @@ A single system-only opcode that yields a child rendering actor with a frame-lim
 
 ## `[FA]` — `child_render_yield`
 
-### Handler: `code_00DB86`
+### Handler: `CopChildRenderYield`
 
 ```
 TYX

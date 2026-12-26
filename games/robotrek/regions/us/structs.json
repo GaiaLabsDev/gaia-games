@@ -46,10 +46,6 @@
         "delimiter": 65535,
         "types": [ "Word", "Word" ]
     },
-    "unk10": {
-        "delimiter": 65535,
-        "types": [ "Word", "Byte" ]
-    },
     "unk11": {
         "types": [ "part0", "part1", "part3" ]
     },
@@ -217,9 +213,6 @@
     "unk17": {
         "types": [ "Byte", "Byte" ]
     },
-    "unk18": {
-        "types": [ "Byte", "Word" ]
-    },
     "unk19": {
         "delimiter": 65535,
         "types": [ "Word", "Word", "Byte", "Byte", "Byte", "Byte" ]
@@ -303,10 +296,6 @@
     "unk37": {
         "types": [ "@Binary", "Byte" ]
     },
-    "unk38": {
-        "delimiter": 0,
-        "types": [ "Byte", "Byte", "Byte" ]
-    },
     "unk39": {
         "types": [ "Byte", "Byte", "Byte", "Byte" ]
     },
@@ -320,5 +309,357 @@
     },
     "unk42": {
         "types": [ "&Code", "&Code", "&Code" ]
+    },
+    "hdma-byte": {
+        "discriminator": 0,
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "hdma-indirect": {
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "reg-write": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte"
+        ]
+    },
+    "hdma-word": {
+        "discriminator": 0,
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "unk10": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte"
+        ]
+    },
+    "unk18": {
+        "types": [
+            "Byte",
+            "Word"
+        ]
+    },
+    "unk38": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "exit-choice": {
+        "discriminator": 0,
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "exit-choice-end": {
+        "parent": "exit-choice",
+        "discriminator": 65535,
+        "types": []
+    },
+    "map-exit": {
+        "discriminator": 6,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "map-exit-choice": {
+        "parent": "map-exit",
+        "discriminator": 0,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "&exit-choice",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "scroll-area": {
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "tile-patch": {
+        "delimiter": 65535,
+        "types": ["Word","Byte","Byte","Byte","Byte","Byte","Byte"]
+    },
+    "tile-mark": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "move-step": {
+        "types": [
+            "Word",
+            "Offset"
+        ]
+    },
+    "combo-steps": {
+        "types": [
+            "&Code",
+            "&Code",
+            "&Code"
+        ]
+    },
+    "treasure": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "map-currents": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "&current_zone"
+        ]
+    },
+    "pad-options": {
+        "discriminator": 0,
+        "discriminatorLogic": "&",
+        "types": [
+            "Word"
+        ]
+    },
+    "pad-options-ext": {
+        "parent": "pad-options",
+        "discriminator": 1,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "pad-button": {
+        "discriminator": 0,
+        "discriminatorSize": 2,
+        "types": [
+            "&Code$$"
+        ]
+    },
+    "pad-button-clear": {
+        "parent": "pad-button",
+        "discriminator": 65535,
+        "types": []
+    },
+    "pad-button-mask": {
+        "parent": "pad-button",
+        "discriminator": 1,
+        "types": []
+    },
+    "pad-profile": {
+        "types": [
+            "pad-button[C]",
+            "pad-options[1]"
+        ]
+    },
+    "range-value": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "effect-frame": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "&Binary",
+            "Word",
+            "Byte",
+            "&Word"
+        ]
+    },
+    "bg-setup": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "enemy-stats": {
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "item-def": {
+        "types": [
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "credit-entry": {
+        "types": [
+            "&String$2",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "level-exp": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "xy": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "growth-curve": {
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "range-routine": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "&Code"
+        ]
+    },
+    "map-spawn": {
+        "discriminator": 0,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "map-spawn-fe": {
+        "parent": "map-spawn",
+        "discriminator": 254,
+        "types": [
+            "Byte",
+            "@actor"
+        ]
+    },
+    "map-spawn-fd": {
+        "parent": "map-spawn",
+        "discriminator": 253,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor"
+        ]
+    },
+    "map-spawn-fc": {
+        "parent": "map-spawn",
+        "discriminator": 252,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn": {
+        "discriminator": 0,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn-fe": {
+        "parent": "battle-spawn",
+        "discriminator": 254,
+        "types": [
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn-fd": {
+        "parent": "battle-spawn",
+        "discriminator": 253,
+        "types": [
+            "Address",
+            "@Binary"
+        ]
+    },
+    "battle-spawn-fc": {
+        "parent": "battle-spawn",
+        "discriminator": 252,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor"
+        ]
     }
 }

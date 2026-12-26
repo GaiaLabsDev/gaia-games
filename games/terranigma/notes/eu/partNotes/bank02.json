@@ -1,0 +1,3 @@
+{
+    "ActorSpawnLists02": "1110 pointers by scene index ($0480) to the actor spawn lists in this bank; 0 for none. ActorsSpawnMap takes this entry when it is not 0, else the one in ActorSpawnLists03 (both set hangs). A list is a word, then records read by ActorSpawnRecord up to $FF; the scene title follows the $FF as Text, often empty (ActorSpawnListTail)."
+}

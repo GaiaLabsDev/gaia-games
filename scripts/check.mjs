@@ -2,6 +2,7 @@
 // archives, local settings. Also validates every game folder against schema/v1.
 //
 //   npm run check                 every file Git has or would add, and everything npm would pack
+//   npm run check <game>          the same for one game: what other agents are writing in theirs does not matter
 //   npm run check -- --staged     the content that the next commit would hold (used by .githooks/pre-commit)
 //
 // Only file kinds that belong here pass (`allowed`), and their content is looked at too: a renamed ROM still fails.
@@ -129,6 +130,17 @@ function gameProblems(game, read, paths) {
     return problems;
 }
 
+/** Not errors, but worth a look: a region that owns a file (`own`) it does not have reads none of it. */
+export function gameWarnings(game, read, paths) {
+    let manifest;
+    try { manifest = JSON.parse(read(`${game}/game.json`)); } catch { return []; }
+    const warnings = [];
+    for (const [region, r] of Object.entries(manifest.regions ?? {})) for (const file of r.own ?? []) {
+        if (!paths.has(`${game}/regions/${region}/${file}.json`)) warnings.push(`${game}/regions/${region}: owns ${file} but has no ${file}.json, so it has none (and does not take that of '${r.extends}')`);
+    }
+    return warnings;
+}
+
 /** What npm would publish. Its `files` list can bring in files that Git ignores. */
 function packedFiles(root, game) {
     const run = spawnSync('npm pack --dry-run --json --ignore-scripts', { cwd: join(root, game), encoding: 'utf-8', shell: true });
@@ -137,11 +149,28 @@ function packedFiles(root, game) {
     return (Array.isArray(result) ? result : Object.values(result)).flatMap(p => p.files.map(f => `${game}/${f.path}`));
 }
 
-export function checkRepository(root, { staged = false } = {}) {
+/** Files of the index by path, read with one Git process: the pre-commit hook must be quick */
+export function readIndex(root, paths) {
+    if (!paths.length) return new Map();
+    const out = execFileSync('git', ['cat-file', '--batch'], { cwd: root, input: paths.map(p => `:${p}\n`).join(''), maxBuffer: 1 << 30 });
+    const files = new Map();
+    let at = 0;
+    for (const path of paths) {
+        const end = out.indexOf(10, at), size = Number(/^[0-9a-f]+ blob (\d+)$/.exec(out.toString('utf-8', at, end))?.[1] ?? NaN);
+        if (Number.isNaN(size)) throw new Error(`Git cannot read ${path} from the index`);
+        files.set(path, out.subarray(end + 1, end + 1 + size));
+        at = end + 1 + size + 1;
+    }
+    return files;
+}
+
+export function checkRepository(root, { staged = false, game: only = null } = {}) {
     const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
-    const listed = git('ls-files', '-z', ...(staged ? ['--cached'] : ['--cached', '--others', '--exclude-standard'])).toString('utf-8').split('\0').filter(Boolean);
-    const tracked = new Set(git('ls-files', '-z', '--cached').toString('utf-8').split('\0').filter(Boolean));
-    const cache = new Map();
+    const scope = only ? ['--', `games/${only}`] : [];
+    const listed = git('ls-files', '-z', ...(staged ? ['--cached'] : ['--cached', '--others', '--exclude-standard']), ...scope).toString('utf-8').split('\0').filter(Boolean);
+    if (only && !listed.length) throw new Error(`there is no games/${only}`);
+    const tracked = new Set(git('ls-files', '-z', '--cached', ...scope).toString('utf-8').split('\0').filter(Boolean));
+    const cache = staged ? readIndex(root, listed) : new Map();
     const bytes = path => {
         if (!cache.has(path)) cache.set(path, staged || !existsSync(join(root, path)) ? git('show', `:${path}`) : readFileSync(join(root, path)));
         return cache.get(path);
@@ -174,13 +203,15 @@ export function checkRepository(root, { staged = false } = {}) {
         if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
     }
     for (const game of games) problems.push(...gameProblems(game, text, paths));
-    return { problems, files: paths.size, games, tracked: tracked.size };
+    const warnings = games.flatMap(game => gameWarnings(game, text, paths));
+    return { problems, warnings, files: paths.size, games, tracked: tracked.size };
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
-    const staged = process.argv.includes('--staged');
-    const { problems, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged });
+    const staged = process.argv.includes('--staged'), game = process.argv.slice(2).find(a => !a.startsWith('--')) ?? null;
+    const { problems, warnings, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged, game });
     for (const p of problems) console.error(`  X ${p}`);
+    for (const w of warnings) console.log(`  ! ${w}`);
     console.log(problems.length ? `Check: ${problems.length} problem(s)` : `Check: OK (${files} files, ${games.length} game(s)${staged ? ', staged content' : ''})`);
     if (problems.length) process.exitCode = 1;
 }

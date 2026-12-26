@@ -10,52 +10,55 @@
                 "code_0086E1": { "start": 34529, "end": 35371, "type": "Code" },
                 "unk33_008A2B": { "start": 35371, "end": 35395, "type": "unk33" },
                 "code_008A43": { "start": 35395, "end": 35408, "type": "Code" },
-                "binary_008A50": { "start": 35408, "end": 35415, "type": "Binary" },
+                "hdma_tm_008A50": { "start": 35408, "end": 35415, "type": "hdma-byte" },
                 "code_008A57": { "start": 35415, "end": 35913, "type": "Code" },
-                "unk18_008C49": { "start": 35913, "end": 35943, "type": "unk18" },
+                "hdma_indirect_008C49": { "start": 35913, "end": 35943, "type": "hdma-indirect" },
                 "code_008C67": { "start": 35943, "end": 36060, "type": "Code" },
                 "word_008CDC": { "start": 36060, "end": 36188, "type": "Word" },
                 "code_008D5C": { "start": 36188, "end": 36857, "type": "Code" },
-                "unk38_008FF9": { "start": 36857, "end": 36879, "type": "unk38" },
+                "hdma_bg3vofs_008FF9": { "start": 36857, "end": 36879, "type": "hdma-word" },
                 "code_00900F": { "start": 36879, "end": 37574, "type": "Code" },
-                "unk38_0092C6": { "start": 37574, "end": 37604, "type": "unk38" },
+                "hdma_indirect_0092C6": { "start": 37574, "end": 37604, "type": "hdma-indirect" },
                 "code_0092E4": { "start": 37604, "end": 37927, "type": "Code" },
                 "word_009427": { "start": 37927, "end": 38183, "type": "Word" },
                 "code_009527": { "start": 38183, "end": 38342, "type": "Code" },
-                "binary_0095C6": { "start": 38342, "end": 38351, "type": "Binary" },
+                "hdma_tm_0095C6": { "start": 38342, "end": 38351, "type": "hdma-byte" },
                 "code_0095CF": { "start": 38351, "end": 38468, "type": "Code" },
                 "word_009644": { "start": 38468, "end": 38596, "type": "Word" },
-                "code_0096C4": { "start": 38596, "end": 47658, "type": "Code" },
-                "word_00BA2A": { "start": 47658, "end": 56350, "type": "Word" },
-                "byte_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
+                "code_0096C4": { "start": 38596, "end": 41222, "type": "Code" },
+                "word_00BA2A": { "start": 47658, "end": 47670, "type": "Word" },
+                "bit_masks_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
                 "code_00DC26": { "start": 56358, "end": 61732, "type": "Code" },
-                "word_00F124": { "start": 61732, "end": 64714, "type": "Word" },
-                "addr_list_00FCCA": { "start": 64714, "end": 64924, "type": "Address" },
-                "addr_list_00FD9C": { "start": 64924, "end": 65242, "type": "@Binary" }
+                "word_00F124": { "start": 61732, "end": 61796, "type": "Word" },
+                "code_00F164": { "start": 61796, "end": 64714, "type": "Code" },
+                "addr_list_00FCCA": { "start": 64714, "end": 64741, "type": "Address" },
+                "code_00FCE5": { "start": 64741, "end": 64924, "type": "Code" },
+                "addr_list_00FD9C": { "start": 64924, "end": 65017, "type": "@Binary" },
+                "code_00FDF9": { "start": 65017, "end": 65242, "type": "Code" }
             }
         },
-        "unk17_table_018000": { "start": 98304, "end": 99304, "type": "unk17", "movable": true },
+        "map_scroll_areas": { "start": 98304, "end": 99304, "type": "scroll-area", "movable": true },
         "combat_map_table_01ABF7": { "start": 109559, "end": 110459, "type": "Word", "movable": true },
-        "unk27_01BEE7": { "start": 114407, "end": 115052, "type": "unk27", "movable": true },
+        "item_defs": { "start": 114407, "end": 115052, "type": "item-def", "movable": true },
         "music_list_01CA3C": { "start": 117308, "end": 117377, "type": "Address", "movable": true },
         "chunk_018000": {
             "parts": {
-                "table_0183E8": { "start": 99304, "end": 109559, "type": "&unk12" },
-                "unk19_01AF7B": { "start": 110459, "end": 111229, "type": "unk19" },
-                "unk20_01B27D": { "start": 111229, "end": 111363, "type": "unk20" },
+                "map_exit_lists": { "start": 99304, "end": 109559, "type": "&map-exit" },
+                "tile_patches": { "start": 110459, "end": 111229, "type": "tile-patch" },
+                "tile_marks": { "start": 111229, "end": 111363, "type": "tile-mark" },
                 "word_01B303": { "start": 111363, "end": 112363, "type": "Word" },
-                "unk28_list_01B6EB": { "start": 112363, "end": 114407, "type": "&unk28" },
+                "map_treasures": { "start": 112363, "end": 114407, "type": "&treasure" },
                 "addr_01C16C": { "start": 115052, "end": 115054, "type": "Offset" },
-                "unk41_01C16E": { "start": 115054, "end": 115611, "type": "unk41" },
+                "unk41_01C16E": { "start": 115054, "end": 115611, "type": "range-value" },
                 "byte_01C39B": { "start": 115611, "end": 115641, "type": "Byte" },
-                "unk29_list_01C3B9": { "start": 115641, "end": 116293, "type": "&unk29" },
+                "move_patterns": { "start": 115641, "end": 116293, "type": "&move-step" },
                 "byte_01C645": { "start": 116293, "end": 116421, "type": "Byte" },
                 "byte_01C6C5": { "start": 116421, "end": 116549, "type": "Byte" },
                 "word_01C745": { "start": 116549, "end": 116621, "type": "Word" },
                 "word_01C78D": { "start": 116621, "end": 116653, "type": "Word" },
                 "word_01C7AD": { "start": 116653, "end": 116671, "type": "Word" },
                 "byte_01C7BF": { "start": 116671, "end": 116672, "type": "Byte" },
-                "unk31_01C7C0": { "start": 116672, "end": 117244, "type": "unk31" },
+                "map_current_zones": { "start": 116672, "end": 117244, "type": "map-currents" },
                 "current_speed_01C9FC": { "start": 117244, "end": 117308, "type": "current-speed" },
                 "byte_01CA81": { "start": 117377, "end": 117441, "type": "Byte" },
                 "byte_01CAC1": { "start": 117441, "end": 117697, "type": "Byte" },
@@ -63,14 +66,14 @@
                 "word_01CC89": { "start": 117897, "end": 117913, "type": "Word" },
                 "unk34_01CC99": { "start": 117913, "end": 118303, "type": "unk34" },
                 "string_01CE1F": { "start": 118303, "end": 118353, "type": "String" },
-                "string_list_01CE51": { "start": 118353, "end": 118369, "type": "&String" },
+                "name_entry_prompts": { "start": 118353, "end": 118369, "type": "&String" },
                 "word_01CE61": { "start": 118369, "end": 118377, "type": "Word" },
                 "string_01CE69": { "start": 118377, "end": 118610, "type": "String" },
-                "string_list_01CF52": { "start": 118610, "end": 119715, "type": "&String" },
-                "string_list_01D3A3": { "start": 119715, "end": 121470, "type": "&String" },
-                "string_list_01DA7E": { "start": 121470, "end": 123654, "type": "&String" },
-                "string_list_01E306": { "start": 123654, "end": 124717, "type": "&String" },
-                "string_list_01E72D": { "start": 124717, "end": 124774, "type": "&String" },
+                "treasure_messages": { "start": 118610, "end": 119715, "type": "&String" },
+                "menu_help_texts": { "start": 119715, "end": 121470, "type": "&String" },
+                "item_descriptions": { "start": 121470, "end": 123654, "type": "&String" },
+                "item_names": { "start": 123654, "end": 124717, "type": "&String" },
+                "item_level_names": { "start": 124717, "end": 124774, "type": "&String" },
                 "consolestring_01E766": { "start": 124774, "end": 125048, "type": "ConsoleString" },
                 "string_list_01E878": { "start": 125048, "end": 125066, "type": "&ConsoleString" },
                 "word_01E88A": { "start": 125066, "end": 125086, "type": "Word" },
@@ -86,7 +89,7 @@
             }
         },
         "palettes_026BE8": { "start": 158696, "end": 159080, "type": "Word[10]", "movable": true },
-        "script_meta_028000": { "start": 163840, "end": 190890, "type": "&unk1" },
+        "map_spawn_lists": { "start": 163840, "end": 190890, "type": "&map-spawn" },
         "actor_02E9AA": { "start": 190890, "end": 191413, "type": "actor", "movable": true },
         "actor_02EBB5": { "start": 191413, "end": 191970, "type": "actor", "movable": true },
         "actor_02EDE2": { "start": 191970, "end": 192415, "type": "actor", "movable": true },
@@ -104,20 +107,23 @@
         },
         "chunk_038000": {
             "parts": {
-                "addr_list_038000": { "start": 229376, "end": 236651, "type": "&unk4" },
+                "battle_spawn_lists": { "start": 229376, "end": 236651, "type": "&battle-spawn" },
                 "code_list_039C6B": { "start": 236651, "end": 237904, "type": "&Code" },
                 "code_03A150": { "start": 237904, "end": 238457, "type": "Code" },
-                "unk15_03A379": { "start": 238457, "end": 240800, "type": "unk15" },
-                "unk42_list_03ACA0": { "start": 240800, "end": 242288, "type": "unk42" },
+                "unk15_03A379": { "start": 238457, "end": 240800, "type": "range-routine" },
+                "combo_step_routines": { "start": 240800, "end": 242288, "type": "combo-steps" },
                 "code_list_03B270": { "start": 242288, "end": 242640, "type": "&Code" },
-                "byte_03B3D0": { "start": 242640, "end": 242966, "type": "Byte" },
+                "byte_03B3D0": { "start": 242640, "end": 242644, "type": "Byte" },
+                "code_03B3D4": { "start": 242644, "end": 242966, "type": "Code" },
                 "code_list_03B516": { "start": 242966, "end": 243449, "type": "&Code" },
                 "code_03B6F9": { "start": 243449, "end": 243463, "type": "Code" },
                 "code_03B707": { "start": 243463, "end": 248353, "type": "Code" },
                 "word_03CA21": { "start": 248353, "end": 248361, "type": "Word" },
-                "word_03CA29": { "start": 248361, "end": 248827, "type": "Word" },
-                "unk37_03CBFB": { "start": 248827, "end": 259473, "type": "unk37" },
-                "unk16_03F591": { "start": 259473, "end": 260931, "type": "unk16" },
+                "word_03CA29": { "start": 248361, "end": 248369, "type": "Word" },
+                "code_03CA31": { "start": 248369, "end": 248827, "type": "Code" },
+                "unk37_03CBFB": { "start": 248827, "end": 248839, "type": "unk37" },
+                "code_03CC07": { "start": 248839, "end": 259473, "type": "Code" },
+                "enemy_stats": { "start": 259473, "end": 260931, "type": "enemy-stats" },
                 "code_03FB43": { "start": 260931, "end": 261369, "type": "Code" }
             }
         },
@@ -131,15 +137,23 @@
         },
         "chunk_048000": {
             "parts": {
-                "code_048000": { "start": 294912, "end": 298379, "type": "Code" },
-                "addr_list_048D8B": { "start": 298379, "end": 299732, "type": "Address" },
+                "WaitFrameReadPad": { "start": 294912, "end": 298379, "type": "Code" },
+                "map_meta_lists": { "start": 298379, "end": 298385, "type": "Address" },
+                "MapMetaGoto": { "start": 298385, "end": 299732, "type": "Code" },
                 "code_list_0492D4": { "start": 299732, "end": 300609, "type": "&Code" },
-                "byte_049641": { "start": 300609, "end": 300683, "type": "Byte" },
-                "byte_04968B": { "start": 300683, "end": 301630, "type": "Byte" },
-                "byte_049A3E": { "start": 301630, "end": 304056, "type": "Byte" },
+                "byte_049641": { "start": 300609, "end": 300625, "type": "Byte" },
+                "code_049651": { "start": 300625, "end": 300683, "type": "Code" },
+                "byte_04968B": { "start": 300683, "end": 300687, "type": "Byte" },
+                "code_04968F": { "start": 300687, "end": 301630, "type": "Code" },
+                "byte_049A3E": { "start": 301630, "end": 301636, "type": "Byte" },
+                "code_049A44": { "start": 301636, "end": 302504, "type": "Code" },
+                "byte_049DA8": { "start": 302504, "end": 302520, "type": "Byte" },
+                "code_049DB8": { "start": 302520, "end": 302936, "type": "Code" },
+                "code_list_049F58": { "start": 302936, "end": 302966, "type": "&Code" },
+                "code_049F76": { "start": 302966, "end": 304056, "type": "Code" },
                 "const_04A3B8": { "start": 304056, "end": 304260, "type": "const" },
-                "code_04A484": { "start": 304260, "end": 304289, "type": "Code" },
-                "unk10_04A4A1": { "start": 304289, "end": 304519, "type": "unk10" },
+                "ResetPpuRegisters": { "start": 304260, "end": 304289, "type": "Code" },
+                "reg_write_04A4A1": { "start": 304289, "end": 304519, "type": "reg-write" },
                 "spc_04A587": { "start": 304519, "end": 307543, "type": "Binary" },
                 "code_04B157": { "start": 307543, "end": 307591, "type": "Code" },
                 "code_04B58B": { "start": 308619, "end": 309091, "type": "Code" },
@@ -209,20 +223,27 @@
         "chunk_08D15C": {
             "movable": false,
             "parts": {
-                "unk32_08D15C": { "start": 577884, "end": 578284, "type": "unk32" },
-                "unk33_08D2EC": { "start": 578284, "end": 578644, "type": "unk33" },
+                "level_exp": { "start": 577884, "end": 578284, "type": "level-exp" },
+                "growth_curves": { "start": 578284, "end": 578644, "type": "growth-curve" },
                 "byte_08D454": { "start": 578644, "end": 578900, "type": "Byte" },
                 "byte_08D554": { "start": 578900, "end": 579530, "type": "Byte" },
                 "word_08D7CA": { "start": 579530, "end": 579694, "type": "Word" },
                 "string_list_08D86E": { "start": 579694, "end": 580135, "type": "&String" },
                 "word_08DA27": { "start": 580135, "end": 580137, "type": "Word" },
                 "string_08DA29": { "start": 580137, "end": 580341, "type": "String" },
-                "string_list_08DAF5": { "start": 580341, "end": 584312, "type": "&String" },
-                "word_08EA78": { "start": 584312, "end": 585873, "type": "Word" },
-                "unk40_08F091": { "start": 585873, "end": 586040, "type": "unk40" },
-                "byte_08F138": { "start": 586040, "end": 586135, "type": "Byte" },
-                "unk41_08F197": { "start": 586135, "end": 586698, "type": "unk41" },
-                "byte_08F3CA": { "start": 586698, "end": 587039, "type": "Byte" }
+                "string_list_08DAF5": { "start": 580341, "end": 581241, "type": "&String" },
+                "string_08DE79": { "start": 581241, "end": 583069, "type": "String" },
+                "code_08E59D": { "start": 583069, "end": 584312, "type": "Code" },
+                "word_08EA78": { "start": 584312, "end": 584424, "type": "Word" },
+                "code_08EAE8": { "start": 584424, "end": 585873, "type": "Code" },
+                "unk40_08F091": { "start": 585873, "end": 585884, "type": "unk40" },
+                "code_08F09C": { "start": 585884, "end": 586040, "type": "Code" },
+                "byte_08F138": { "start": 586040, "end": 586043, "type": "Byte" },
+                "code_08F13B": { "start": 586043, "end": 586135, "type": "Code" },
+                "unk41_08F197": { "start": 586135, "end": 586148, "type": "range-value" },
+                "InstallPadProfile": { "start": 586148, "end": 586698, "type": "Code" },
+                "byte_08F3CA": { "start": 586698, "end": 586730, "type": "Byte" },
+                "code_08F3EA": { "start": 586730, "end": 587039, "type": "Code" }
             }
         },
         "actor_0984D5": { "start": 623829, "end": 623917, "type": "actor", "movable": true },
@@ -243,7 +264,7 @@
                 "code_0BFB43": { "start": 785219, "end": 785829, "type": "Code" }
             }
         },
-        "unk21_0BB58F": { "start": 767375, "end": 769533, "type": "unk21", "movable": true },
+        "pad_profiles": { "start": 767375, "end": 769533, "type": "pad-profile", "movable": true },
         "actor_0BD8A1": { "start": 776353, "end": 776436, "type": "actor", "movable": false },
         "actor_0BD8F4": { "start": 776436, "end": 776634, "type": "actor", "movable": false },
         "actor_0BF754": { "start": 784212, "end": 784253, "type": "actor", "movable": true },
@@ -259,10 +280,512 @@
         "actor_0C8FF5": { "start": 823285, "end": 824463, "type": "actor", "movable": true },
         "actor_0CBA7F": { "start": 834175, "end": 834469, "type": "actor", "movable": true },
         "actor_0CCD3C": { "start": 838972, "end": 839083, "type": "actor", "movable": true },
-        "unk13_list_0CEDA8": { "start": 847272, "end": 847596, "type": "&unk13", "movable": true },
-        "string_table_0FB654": { "start": 1029716, "end": 1032105, "type": "&String!", "base": 0 },
-        "unk36_list_108000": { "start": 1081344, "end": 1101232, "type": "&unk36" },
-        "unk36_list_10D000": { "start": 1101824, "end": 1112900, "type": "&unk36" }
+        "bg_setups": { "start": 847272, "end": 847596, "type": "&bg-setup", "movable": true },
+        "text_dictionary": { "start": 1029716, "end": 1032105, "type": "&String!", "base": 0 },
+        "effect_anims": { "start": 1081344, "end": 1101232, "type": "&effect-frame" },
+        "effect_anims_10D000": { "start": 1101824, "end": 1112900, "type": "&effect-frame" },
+        "cop_handlers_control_flow": {
+            "parts": {
+                "CopGosub": { "start": 41222, "end": 41238, "type": "Code" },
+                "CopReturn": { "start": 41238, "end": 41258, "type": "Code" },
+                "CopReturnMain": { "start": 41258, "end": 41265, "type": "Code" },
+                "CopGosubFar": { "start": 41265, "end": 41300, "type": "Code" },
+                "CopReturnFar": { "start": 41300, "end": 41332, "type": "Code" },
+                "CopRepeatBegin": { "start": 41332, "end": 41352, "type": "Code" },
+                "CopRepeatYield": { "start": 41352, "end": 41378, "type": "Code" },
+                "CopRepeatContinue": { "start": 41378, "end": 41404, "type": "Code" },
+                "CopGotoFar": { "start": 41433, "end": 41460, "type": "Code" },
+                "CopQueuePlayerScript": { "start": 42899, "end": 42933, "type": "Code" }
+            }
+        },
+        "cop_handlers_event_flags": {
+            "parts": {
+                "CopWaitFlag": { "start": 41404, "end": 41433, "type": "Code" },
+                "CopSetFlag": { "start": 41460, "end": 41475, "type": "Code" },
+                "CopBranchIfFlag": { "start": 41475, "end": 41504, "type": "Code" },
+                "CopBranchIfFlags": { "start": 41504, "end": 41643, "type": "Code" },
+                "CopGiveReward": { "start": 41643, "end": 41729, "type": "Code" },
+                "CopApplyFlagReset": { "start": 42368, "end": 42391, "type": "Code" }
+            }
+        },
+        "cop_handlers_proximity": {
+            "parts": {
+                "CopBranchIfInRect": { "start": 41729, "end": 41815, "type": "Code" },
+                "CopBranchIfNear": { "start": 41815, "end": 41939, "type": "Code" },
+                "CopBranchIfAtXyFacing": { "start": 41939, "end": 41985, "type": "Code" },
+                "CopBranchIfRelXyFacing": { "start": 41985, "end": 42018, "type": "Code" },
+                "CopBranchIfXFacing": { "start": 42018, "end": 42054, "type": "Code" },
+                "CopBranchIfRelXFacing": { "start": 42054, "end": 42072, "type": "Code" },
+                "CopBranchIfYFacing": { "start": 42072, "end": 42108, "type": "Code" },
+                "CopBranchIfRelYFacing": { "start": 42108, "end": 42126, "type": "Code" },
+                "CopBranchIfActorAtXy": { "start": 42126, "end": 42190, "type": "Code" }
+            }
+        },
+        "cop_handlers_map_placement": {
+            "parts": {
+                "CopTeleportXyFacing": { "start": 42190, "end": 42230, "type": "Code" },
+                "CopRequestMap": { "start": 42230, "end": 42283, "type": "Code" },
+                "CopQueueMapAlt": { "start": 42283, "end": 42330, "type": "Code" },
+                "CopBranchIfMap": { "start": 42330, "end": 42368, "type": "Code" }
+            }
+        },
+        "cop_handlers_dialog": {
+            "parts": {
+                "CopChoiceMenu": { "start": 42391, "end": 42451, "type": "Code" },
+                "CopShowDialog": { "start": 42451, "end": 42518, "type": "Code" },
+                "CopChoiceMenuNoBank": { "start": 42518, "end": 42559, "type": "Code" },
+                "CopShowDialogNow": { "start": 42559, "end": 42592, "type": "Code" },
+                "CopShowDialogBank8": { "start": 42592, "end": 42659, "type": "Code" },
+                "CopShowDialogFar": { "start": 42659, "end": 42707, "type": "Code" }
+            }
+        },
+        "cop_handlers_interact": {
+            "parts": {
+                "CopSetInteract": { "start": 42707, "end": 42723, "type": "Code" },
+                "CopSetInteractAlt": { "start": 42723, "end": 42739, "type": "Code" }
+            }
+        },
+        "cop_handlers_bg_tile_attrs": {
+            "parts": {
+                "CopPaintTileAttrs": { "start": 42739, "end": 42803, "type": "Code" }
+            }
+        },
+        "cop_handlers_switch": {
+            "parts": {
+                "CopSwitchParam": { "start": 42803, "end": 42850, "type": "Code" },
+                "CopSwitchCounter": { "start": 42850, "end": 42899, "type": "Code" }
+            }
+        },
+        "cop_handlers_wander": {
+            "parts": {
+                "CopWanderRectAnim": { "start": 42933, "end": 42960, "type": "Code" },
+                "CopWanderRect": { "start": 42960, "end": 43126, "type": "Code" },
+                "CopSetMoveProfile": { "start": 43126, "end": 43143, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_follow": {
+            "parts": {
+                "CopSnapToPlayerIfFlag": { "start": 43143, "end": 43197, "type": "Code" },
+                "CopClaimFollowerSlot": { "start": 43197, "end": 43358, "type": "Code" },
+                "CopFollowerStep": { "start": 43358, "end": 43678, "type": "Code" },
+                "CopFollowerStepAnim": { "start": 43678, "end": 43706, "type": "Code" }
+            }
+        },
+        "cop_handlers_chase": {
+            "parts": {
+                "CopChaseStepAnim": { "start": 43706, "end": 43734, "type": "Code" },
+                "CopChaseStep": { "start": 43734, "end": 44208, "type": "Code" }
+            }
+        },
+        "cop_handlers_rng": {
+            "parts": {
+                "CopRngTick": { "start": 44208, "end": 44218, "type": "Code" }
+            }
+        },
+        "cop_handlers_ui_focus": {
+            "parts": {
+                "CopSetFocusId": { "start": 44218, "end": 44239, "type": "Code" }
+            }
+        },
+        "cop_handlers_input": {
+            "parts": {
+                "CopUnmaskInput": { "start": 44239, "end": 44254, "type": "Code" },
+                "CopMaskInput": { "start": 44254, "end": 44272, "type": "Code" },
+                "CopBindPadHandler": { "start": 44272, "end": 44295, "type": "Code" },
+                "CopInstallPadProfile": { "start": 44295, "end": 44311, "type": "Code" },
+                "CopDispatchPad": { "start": 44311, "end": 44545, "type": "Code" },
+                "CopWaitPad": { "start": 44545, "end": 44573, "type": "Code" },
+                "CopWaitPadAck": { "start": 44573, "end": 44604, "type": "Code" },
+                "CopBranchIfPad": { "start": 44604, "end": 44624, "type": "Code" },
+                "CopBranchIfPadClear": { "start": 44624, "end": 44644, "type": "Code" }
+            }
+        },
+        "cop_handlers_audio": {
+            "parts": {
+                "CopPlayMusic": { "start": 44644, "end": 44689, "type": "Code" },
+                "CopPlayMusicFade": { "start": 44689, "end": 44734, "type": "Code" },
+                "CopRestoreMusic": { "start": 44734, "end": 44791, "type": "Code" },
+                "CopApuWrite0": { "start": 44791, "end": 44811, "type": "Code" },
+                "CopApuWrite1": { "start": 44811, "end": 44831, "type": "Code" },
+                "CopQueueSfx3": { "start": 44831, "end": 44851, "type": "Code" },
+                "CopQueueSfx2": { "start": 44851, "end": 44871, "type": "Code" },
+                "CopQueueSfxWord": { "start": 44871, "end": 44886, "type": "Code" }
+            }
+        },
+        "cop_handlers_collision": {
+            "parts": {
+                "CopSolidOn": { "start": 44886, "end": 44903, "type": "Code" },
+                "CopSolidOff": { "start": 44903, "end": 44920, "type": "Code" },
+                "CopSolidOnAt": { "start": 44920, "end": 44945, "type": "Code" },
+                "CopSolidOffAt": { "start": 44945, "end": 44970, "type": "Code" },
+                "CopSampleTileAt": { "start": 44970, "end": 44995, "type": "Code" },
+                "CopProbeBlocked": { "start": 44995, "end": 45012, "type": "Code" }
+            }
+        },
+        "cop_handlers_metatiles": {
+            "parts": {
+                "CopBranchIfTile": { "start": 45012, "end": 45064, "type": "Code" },
+                "CopBranchIfTileAt": { "start": 45064, "end": 45124, "type": "Code" },
+                "CopSetTile": { "start": 45124, "end": 45151, "type": "Code" },
+                "CopSetTileAt": { "start": 45151, "end": 45223, "type": "Code" },
+                "CopDrawTileAt": { "start": 45223, "end": 45233, "type": "Code" },
+                "CopRefreshTileAt": { "start": 45233, "end": 45321, "type": "Code" },
+                "CopRedrawTileRows": { "start": 45321, "end": 45469, "type": "Code" }
+            }
+        },
+        "cop_handlers_movement": {
+            "parts": {
+                "CopStepBegin": { "start": 45469, "end": 45582, "type": "Code" },
+                "CopStepEnd": { "start": 45582, "end": 45691, "type": "Code" },
+                "CopWalkToX": { "start": 45691, "end": 45804, "type": "Code" },
+                "CopWalkToY": { "start": 45804, "end": 45889, "type": "Code" },
+                "CopWalkSeeks": { "start": 45889, "end": 46173, "type": "Code" }
+            }
+        },
+        "cop_handlers_tracked_ids": {
+            "parts": {
+                "CopClaimId": { "start": 46173, "end": 46198, "type": "Code" },
+                "CopReleaseId": { "start": 46198, "end": 46235, "type": "Code" },
+                "CopBranchIfSlotsBelow": { "start": 46235, "end": 46265, "type": "Code" },
+                "CopBranchIfIdClaimed": { "start": 46320, "end": 46366, "type": "Code" },
+                "CopBranchIfFocusId": { "start": 46366, "end": 46387, "type": "Code" }
+            }
+        },
+        "cop_handlers_focus_interact": {
+            "parts": {
+                "CopSetFocusBind": { "start": 46265, "end": 46298, "type": "Code" },
+                "CopResumeDeferredInteract": { "start": 46298, "end": 46320, "type": "Code" }
+            }
+        },
+        "cop_handlers_currency": {
+            "parts": {
+                "CopAddGp": { "start": 46387, "end": 46403, "type": "Code" },
+                "CopSpendGp": { "start": 46403, "end": 46438, "type": "Code" },
+                "CopBranchIfCanAfford": { "start": 46438, "end": 46463, "type": "Code" }
+            }
+        },
+        "cop_handlers_shop": {
+            "parts": {
+                "CopLoadShopInventory": { "start": 46463, "end": 46546, "type": "Code" }
+            }
+        },
+        "cop_handlers_progression": {
+            "parts": {
+                "CopAwardExp": { "start": 46546, "end": 46620, "type": "Code" },
+                "CopBranchIfLevelGe": { "start": 46620, "end": 46643, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_check": {
+            "parts": {
+                "CopBranchIfCompanions": { "start": 46643, "end": 46692, "type": "Code" }
+            }
+        },
+        "cop_handlers_interact_wait": {
+            "parts": {
+                "CopWaitFacingAnim": { "start": 46692, "end": 46704, "type": "Code" },
+                "CopWaitFacing": { "start": 46704, "end": 46845, "type": "Code" }
+            }
+        },
+        "cop_handlers_menu": {
+            "parts": {
+                "CopOpenStatusMenu": { "start": 46845, "end": 46871, "type": "Code" },
+                "CopOpenRobotConfigMenu": { "start": 46871, "end": 46897, "type": "Code" },
+                "CopSaveGame": { "start": 46897, "end": 46916, "type": "Code" }
+            }
+        },
+        "cop_handlers_camera": {
+            "parts": {
+                "CopCameraScroll": { "start": 46916, "end": 47042, "type": "Code" },
+                "CopCameraReturn": { "start": 47042, "end": 47111, "type": "Code" },
+                "CopScreenShake": { "start": 47111, "end": 47366, "type": "Code" },
+                "CopCameraScrollAwait": { "start": 47366, "end": 47570, "type": "Code" },
+                "CopSpawnScreenEffect": { "start": 47570, "end": 47620, "type": "Code" },
+                "CopCameraYShake": { "start": 47620, "end": 47658, "type": "Code" }
+            }
+        },
+        "cop_handlers_npc_lifecycle": {
+            "parts": {
+                "CopNpcSpawnGate": { "start": 47670, "end": 47691, "type": "Code" },
+                "CopNpcIdleGuard": { "start": 47691, "end": 47746, "type": "Code" },
+                "CopNpcBusyWait": { "start": 47746, "end": 47779, "type": "Code" }
+            }
+        },
+        "cop_handlers_combat": {
+            "parts": {
+                "CopCombatSolidGate": { "start": 47779, "end": 47810, "type": "Code" },
+                "CopCombatResultPoll": { "start": 47810, "end": 47874, "type": "Code" },
+                "CopEncounterGate": { "start": 47874, "end": 48041, "type": "Code" }
+            }
+        },
+        "cop_handlers_spawn_gate": {
+            "parts": {
+                "CopGateFlagExpr": { "start": 48041, "end": 48186, "type": "Code" },
+                "CopGateFlag": { "start": 48186, "end": 48213, "type": "Code" },
+                "CopGateMap": { "start": 48213, "end": 48258, "type": "Code" }
+            }
+        },
+        "cop_handlers_bcd_counter": {
+            "parts": {
+                "CopBranchIfCounter": { "start": 48258, "end": 48306, "type": "Code" },
+                "CopSetCounter": { "start": 48306, "end": 48395, "type": "Code" }
+            }
+        },
+        "cop_handlers_spawn_effect": {
+            "parts": {
+                "CopSpawnEffect": { "start": 48395, "end": 48479, "type": "Code" }
+            }
+        },
+        "cop_handlers_proximity_3way": {
+            "parts": {
+                "CopBranchX3way": { "start": 48479, "end": 48522, "type": "Code" },
+                "CopBranchY3way": { "start": 48522, "end": 48565, "type": "Code" }
+            }
+        },
+        "cop_handlers_companion_sprite": {
+            "parts": {
+                "CopCompanionSpriteReset": { "start": 48565, "end": 48622, "type": "Code" },
+                "CopCompanionSpriteSet": { "start": 48622, "end": 48702, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_setup": {
+            "parts": {
+                "CopSetAnim": { "start": 48702, "end": 48723, "type": "Code" },
+                "CopSetAnimVx": { "start": 48723, "end": 48756, "type": "Code" },
+                "CopSetAnimVy": { "start": 48756, "end": 48789, "type": "Code" },
+                "CopSetAnimVxy": { "start": 48789, "end": 48834, "type": "Code" },
+                "CopSetAnimSpd": { "start": 48834, "end": 48864, "type": "Code" },
+                "CopSetAnimSpdVx": { "start": 48864, "end": 48906, "type": "Code" },
+                "CopSetAnimSpdVy": { "start": 48906, "end": 48948, "type": "Code" },
+                "CopSetAnimSpdVxy": { "start": 48948, "end": 49002, "type": "Code" },
+                "CopSetAnimStep": { "start": 49002, "end": 49029, "type": "Code" },
+                "CopSetAnimSpdFacing": { "start": 49029, "end": 49038, "type": "Code" },
+                "CopSetAnimFacing": { "start": 49038, "end": 49069, "type": "Code" },
+                "CopSetAnimSprmap": { "start": 49069, "end": 49106, "type": "Code" },
+                "CopSetAnimAccel": { "start": 49106, "end": 49147, "type": "Code" }
+            }
+        },
+        "cop_handlers_child_sprite": {
+            "parts": {
+                "CopSpawnChildGuarded": { "start": 49147, "end": 49250, "type": "Code" },
+                "CopSpawnChildGuardedW": { "start": 49250, "end": 49308, "type": "Code" },
+                "CopSpawnChild": { "start": 49308, "end": 49405, "type": "Code" },
+                "CopSpawnChildW": { "start": 49405, "end": 49455, "type": "Code" }
+            }
+        },
+        "cop_handlers_render_config": {
+            "parts": {
+                "CopSetSprmapRenderSpd": { "start": 49455, "end": 49464, "type": "Code" },
+                "CopSetSprmapRender": { "start": 49464, "end": 49520, "type": "Code" },
+                "CopSpawnRenderActorSpd": { "start": 49520, "end": 49529, "type": "Code" },
+                "CopSpawnRenderActor": { "start": 49529, "end": 49617, "type": "Code" },
+                "CopSetBitmapOverlaySpd": { "start": 49617, "end": 49626, "type": "Code" },
+                "CopSetBitmapOverlay": { "start": 49626, "end": 49695, "type": "Code" },
+                "CopCopyOamBlock": { "start": 49841, "end": 49892, "type": "Code" },
+                "CopSprmapRenderWait": { "start": 49892, "end": 49925, "type": "Code" },
+                "CopSprmapRenderWaitMulti": { "start": 49925, "end": 49962, "type": "Code" },
+                "CopBitmapRenderWait": { "start": 49962, "end": 49977, "type": "Code" },
+                "CopBitmapRenderWaitMulti": { "start": 49977, "end": 49996, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_wait": {
+            "parts": {
+                "CopWaitAnimDone": { "start": 49695, "end": 49714, "type": "Code" },
+                "CopWaitAnimFrames": { "start": 49714, "end": 49737, "type": "Code" },
+                "CopWaitAnimClearSprmap": { "start": 49737, "end": 49761, "type": "Code" },
+                "CopAnimUntilInteractDestroy": { "start": 49761, "end": 49786, "type": "Code" },
+                "CopAnimStepTick": { "start": 49786, "end": 49827, "type": "Code" },
+                "CopChildWait": { "start": 49827, "end": 49841, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_spawn": {
+            "parts": {
+                "CopSpawnActorHead": { "start": 49996, "end": 50070, "type": "Code" },
+                "CopSpawnActorChild": { "start": 50070, "end": 50108, "type": "Code" },
+                "CopSpawnActorChildFlags": { "start": 50108, "end": 50155, "type": "Code" },
+                "CopSpawnActorChildOffset": { "start": 50155, "end": 50230, "type": "Code" },
+                "CopSpawnActorChildOffsetFlags": { "start": 50230, "end": 50314, "type": "Code" },
+                "CopSpawnActorChildXy": { "start": 50314, "end": 50370, "type": "Code" },
+                "CopSpawnActorChildXyFlags": { "start": 50370, "end": 50435, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_spawn_render": {
+            "parts": {
+                "CopSpawnRenderHead": { "start": 50435, "end": 50506, "type": "Code" },
+                "CopSpawnRenderChild": { "start": 50506, "end": 50544, "type": "Code" },
+                "CopSpawnRenderChildCounter": { "start": 50544, "end": 50591, "type": "Code" },
+                "CopSpawnRenderChildFlags": { "start": 50591, "end": 50638, "type": "Code" },
+                "CopSpawnRenderChildOffset": { "start": 50638, "end": 50713, "type": "Code" },
+                "CopSpawnRenderChildOffsetFlags": { "start": 50713, "end": 50797, "type": "Code" },
+                "CopSpawnRenderChildXy": { "start": 50797, "end": 50853, "type": "Code" },
+                "CopSpawnRenderChildXyFlags": { "start": 50853, "end": 50918, "type": "Code" },
+                "CopSpawnRenderChildOffsetCounter": { "start": 50918, "end": 51002, "type": "Code" }
+            }
+        },
+        "cop_handlers_actor_destroy": {
+            "parts": {
+                "CopDestroySelf": { "start": 51002, "end": 51012, "type": "Code" },
+                "CopDestroySelfAndChildren": { "start": 51012, "end": 51022, "type": "Code" }
+            }
+        },
+        "cop_handlers_velocity_set": {
+            "parts": {
+                "CopSetVelocityX": { "start": 51022, "end": 51042, "type": "Code" },
+                "CopSetVelocityY": { "start": 51042, "end": 51062, "type": "Code" },
+                "CopSetVelocityXy": { "start": 51062, "end": 51096, "type": "Code" }
+            }
+        },
+        "cop_handlers_position_adjust": {
+            "parts": {
+                "CopAdjustPosX": { "start": 51096, "end": 51123, "type": "Code" },
+                "CopAdjustPosY": { "start": 51123, "end": 51140, "type": "Code" },
+                "CopAdjustPosXy": { "start": 51140, "end": 51178, "type": "Code" }
+            }
+        },
+        "cop_handlers_tile_collision": {
+            "parts": {
+                "CopCheckTileRight": { "start": 51178, "end": 51203, "type": "Code" },
+                "CopCheckTileLeft": { "start": 51203, "end": 51228, "type": "Code" },
+                "CopCheckTileUp": { "start": 51228, "end": 51253, "type": "Code" },
+                "CopCheckTileDown": { "start": 51253, "end": 51278, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_move_response": {
+            "parts": {
+                "CopMoveResponseHoriz": { "start": 51278, "end": 51405, "type": "Code" },
+                "CopMoveResponseVert": { "start": 51405, "end": 51532, "type": "Code" },
+                "CopMoveResponseIdle": { "start": 51532, "end": 51649, "type": "Code" }
+            }
+        },
+        "cop_handlers_screen_edge_branch": {
+            "parts": {
+                "CopBranchScreenTop": { "start": 51649, "end": 51682, "type": "Code" },
+                "CopBranchScreenBottom": { "start": 51682, "end": 51707, "type": "Code" },
+                "CopBranchScreenLeft": { "start": 51707, "end": 51740, "type": "Code" },
+                "CopBranchScreenRight": { "start": 51740, "end": 51769, "type": "Code" }
+            }
+        },
+        "cop_handlers_sprite_attribs": {
+            "parts": {
+                "CopSetSpritePriority": { "start": 51769, "end": 51794, "type": "Code" },
+                "CopSetSpritePalette": { "start": 51794, "end": 51819, "type": "Code" },
+                "CopSetSpriteNametable": { "start": 51819, "end": 51844, "type": "Code" }
+            }
+        },
+        "cop_handlers_render_source_load": {
+            "parts": {
+                "CopLoadSpritemap": { "start": 51844, "end": 51899, "type": "Code" },
+                "CopLoadBitmap": { "start": 51899, "end": 51931, "type": "Code" },
+                "CopLoadPortrait": { "start": 51931, "end": 52024, "type": "Code" }
+            }
+        },
+        "cop_handlers_script_yield": {
+            "parts": {
+                "CopMarkResume": { "start": 52024, "end": 52036, "type": "Code" },
+                "CopYield": { "start": 52036, "end": 52048, "type": "Code" },
+                "CopYieldToDelay": { "start": 52048, "end": 52077, "type": "Code" },
+                "CopYieldTo": { "start": 52077, "end": 52100, "type": "Code" },
+                "CopSetResume": { "start": 52100, "end": 52125, "type": "Code" },
+                "CopDelayFrames": { "start": 52125, "end": 52145, "type": "Code" }
+            }
+        },
+        "cop_handlers_screen_effect": {
+            "parts": {
+                "CopStartScreenEffect": { "start": 52145, "end": 52204, "type": "Code" },
+                "CopStartScreenEffectVx": { "start": 52204, "end": 52273, "type": "Code" },
+                "CopStartScreenEffectVy": { "start": 52273, "end": 52342, "type": "Code" },
+                "CopWaitScreenEffect": { "start": 52342, "end": 52362, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_source_init": {
+            "parts": {
+                "CopInitAnimSpritemap": { "start": 52362, "end": 52409, "type": "Code" },
+                "CopInitAnimSpritemapSpd": { "start": 52409, "end": 52465, "type": "Code" }
+            }
+        },
+        "cop_handlers_player_idle": {
+            "parts": {
+                "CopPlayerIdleFacing": { "start": 52465, "end": 52591, "type": "Code" },
+                "CopPlayerIdle": { "start": 52591, "end": 52950, "type": "Code" },
+                "CopPlayerIdleBase": { "start": 52950, "end": 52976, "type": "Code" }
+            }
+        },
+        "cop_handlers_smooth_move": {
+            "parts": {
+                "CopCalcTargetPos": { "start": 52976, "end": 53238, "type": "Code" },
+                "CopSetupSmoothMove": { "start": 53238, "end": 53393, "type": "Code" },
+                "CopExecSmoothMove": { "start": 53393, "end": 53631, "type": "Code" }
+            }
+        },
+        "cop_handlers_facing_control": {
+            "parts": {
+                "CopToggleFacing": { "start": 53631, "end": 53654, "type": "Code" },
+                "CopToggleVflip": { "start": 53654, "end": 53677, "type": "Code" },
+                "CopFaceRight": { "start": 53677, "end": 53698, "type": "Code" },
+                "CopFaceLeft": { "start": 53698, "end": 53719, "type": "Code" },
+                "CopFaceToward": { "start": 53719, "end": 53825, "type": "Code" },
+                "CopProximityBranchToward": { "start": 53825, "end": 53945, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_ai": {
+            "parts": {
+                "CopBranchPartySlot": { "start": 53945, "end": 54084, "type": "Code" },
+                "CopBranchNoPrevPartner": { "start": 54084, "end": 54112, "type": "Code" },
+                "CopBranchNoNextPartner": { "start": 54112, "end": 54180, "type": "Code" },
+                "CopBranchIfState": { "start": 54180, "end": 54216, "type": "Code" },
+                "CopSetStateYield": { "start": 54216, "end": 54244, "type": "Code" },
+                "CopBranchPartyNear": { "start": 54244, "end": 54388, "type": "Code" },
+                "CopBranchPartyNearBehind": { "start": 54388, "end": 54458, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_step": {
+            "parts": {
+                "CopTileScanClassify": { "start": 54458, "end": 54584, "type": "Code" },
+                "CopPartyStepStart": { "start": 54584, "end": 54707, "type": "Code" },
+                "CopPartyStepTick": { "start": 54707, "end": 54748, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_swap": {
+            "parts": {
+                "CopSwapPrevStart": { "start": 54748, "end": 54865, "type": "Code" },
+                "CopSwapNextStart": { "start": 54865, "end": 54925, "type": "Code" },
+                "CopSwapPrevExec": { "start": 54925, "end": 55166, "type": "Code" },
+                "CopSwapNextExec": { "start": 55166, "end": 55255, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_render": {
+            "parts": {
+                "CopBranchPartyType": { "start": 55255, "end": 55303, "type": "Code" },
+                "CopInitPartyRenderFacing": { "start": 55303, "end": 55393, "type": "Code" },
+                "CopInitPartyRenderSfx": { "start": 55393, "end": 55479, "type": "Code" },
+                "CopInitPartyRender": { "start": 55479, "end": 55535, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_register": {
+            "parts": {
+                "CopRegisterPartyMember": { "start": 55535, "end": 55760, "type": "Code" }
+            }
+        },
+        "cop_handlers_anim_frame_remap": {
+            "parts": {
+                "CopInitAnimWithRemap": { "start": 55760, "end": 56014, "type": "Code" }
+            }
+        },
+        "cop_handlers_party_state_reset": {
+            "parts": {
+                "CopResetPartyState": { "start": 56014, "end": 56072, "type": "Code" }
+            }
+        },
+        "cop_handlers_orbital_motion": {
+            "parts": {
+                "CopSetOrbitAccum": { "start": 56072, "end": 56098, "type": "Code" },
+                "CopOrbitStep": { "start": 56098, "end": 56198, "type": "Code" }
+            }
+        },
+        "cop_handlers_child_render_tick": {
+            "parts": {
+                "CopChildRenderYield": { "start": 56198, "end": 56350, "type": "Code" }
+            }
+        }
     },
     "shared": {
         "string_07DE19": { "start": 515609, "end": 515627, "type": "String" }
@@ -344,24 +867,7 @@
         "actor_0B8000": { "start": 753664, "end": 753771, "type": "actor", "scene": "research_lab", "movable": false }
     },
     "fathers_house": {
-        "actor_0783A6": { "start": 492454, "end": 492507, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0783DB": { "start": 492507, "end": 492870, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_078546": { "start": 492870, "end": 493006, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0785CE": { "start": 493006, "end": 493114, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_07863A": { "start": 493114, "end": 493488, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0787B0": { "start": 493488, "end": 493676, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_07886C": { "start": 493676, "end": 494134, "type": "actor", "scene": "family_tomb_inner", "movable": true },
-        "actor_078A36": { "start": 494134, "end": 494249, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_078AA9": { "start": 494249, "end": 494283, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_078ACB": { "start": 494283, "end": 496921, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_079519": { "start": 496921, "end": 497185, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_079621": { "start": 497185, "end": 497437, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_07971D": { "start": 497437, "end": 497623, "type": "actor", "scene": "fathers_yard", "movable": true },
-        "actor_0797D7": { "start": 497623, "end": 497939, "type": "actor", "scene": "fathers_house", "movable": true },
-        "actor_07A382": { "start": 500610, "end": 501109, "type": "actor", "scene": "farmers_house", "movable": true },
-        "actor_07A575": { "start": 501109, "end": 501380, "type": "actor", "scene": "chicken_farm", "movable": true },
-        "actor_07A684": { "start": 501380, "end": 501644, "type": "actor", "movable": true },
-        "actor_07A78C": { "start": 501644, "end": 501672, "type": "actor", "scene": "chicken_farm", "movable": true }
+        "actor_07A684": { "start": 501380, "end": 501644, "type": "actor", "movable": true }
     },
     "seaside_cave": {
         "actor_068000": { "start": 425984, "end": 426085, "type": "actor", "scene": "cave_entrance", "movable": true },
@@ -427,8 +933,8 @@
     "prinkys_mansion": {
         "actor_06B06E": { "start": 438382, "end": 438426, "type": "actor", "scene": "mansion_tower0_foyer", "movable": true },
         "actor_06B09A": {
-            "movable": false,
             "scene": "mansion_tower0_foyer",
+            "movable": false,
             "parts": {
                 "actor_06B09A": { "start": 438426, "end": 438468, "type": "actor" },
                 "actor_06B0C4": { "start": 438468, "end": 438498, "type": "actor" }
@@ -466,8 +972,8 @@
         "actor_06CCE2": { "start": 445666, "end": 445938, "type": "actor", "scene": "mansion_underground_storage", "movable": true },
         "actor_06CDF2": { "start": 445938, "end": 446115, "type": "actor", "scene": "mansion_underground_storage", "movable": false },
         "actor_06CEEB": {
-            "movable": false,
             "scene": "mansion_underground_storage",
+            "movable": false,
             "parts": {
                 "actor_06CEA3": { "start": 446115, "end": 446139, "type": "actor" },
                 "actor_06CEBB": { "start": 446139, "end": 446163, "type": "actor" },
@@ -592,7 +1098,7 @@
         "actor_04DAAA": { "start": 318122, "end": 318141, "type": "actor", "movable": true },
         "actor_04DABD": { "start": 318141, "end": 318149, "type": "actor", "movable": true },
         "actor_04DAC5": { "start": 318149, "end": 318221, "type": "actor", "movable": true },
-        "credit_table": { "start": 324800, "end": 324995, "type": "unk35", "movable": true },
+        "credit_table": { "start": 324800, "end": 324995, "type": "credit-entry", "movable": true },
         "credit_strings": {
             "parts": {
                 "string_04F583": { "start": 324995, "end": 325026, "type": "String" },
@@ -736,18 +1242,6 @@
         "actor_04F2C9": { "start": 324297, "end": 324334, "type": "actor", "scene": "map_1C0", "movable": true },
         "actor_05B263": { "start": 373347, "end": 374339, "type": "actor", "scene": "map_166", "movable": true },
         "actor_05B643": { "start": 374339, "end": 374636, "type": "actor", "scene": "map_166", "movable": true },
-        "actor_05D43B": { "start": 382011, "end": 382053, "type": "actor", "scene": "map_D8", "movable": true },
-        "actor_05D465": { "start": 382053, "end": 383403, "type": "actor", "scene": "map_D8", "movable": true },
-        "actor_05D9AB": { "start": 383403, "end": 384275, "type": "actor", "scene": "map_D8", "movable": false },
-        "actor_05DD13": { "start": 384275, "end": 384351, "type": "actor", "scene": "map_DA", "movable": false },
-        "actor_05DD5F": { "start": 384351, "end": 384521, "type": "actor", "scene": "map_DA", "movable": false },
-        "actor_05DE09": { "start": 384521, "end": 384857, "type": "actor", "scene": "map_D9", "movable": true },
-        "actor_05DF59": { "start": 384857, "end": 386445, "type": "actor", "scene": "map_D9", "movable": false },
-        "actor_05E58D": { "start": 386445, "end": 387206, "type": "actor", "scene": "map_D9", "movable": false },
-        "actor_05E886": { "start": 387206, "end": 387528, "type": "actor", "scene": "map_D9", "movable": true },
-        "actor_05E9C8": { "start": 387528, "end": 387839, "type": "actor", "scene": "map_D9", "movable": true },
-        "actor_05EAFF": { "start": 387839, "end": 388257, "type": "actor", "scene": "map_D9", "movable": false },
-        "actor_05ECA1": { "start": 388257, "end": 388372, "type": "actor", "scene": "map_D9", "movable": true },
         "actor_05ED14": { "start": 388372, "end": 388448, "type": "actor", "scene": "map_161", "movable": true },
         "actor_05ED60": { "start": 388448, "end": 388456, "type": "actor", "scene": "map_161", "movable": true },
         "actor_05ED68": { "start": 388456, "end": 388487, "type": "actor", "scene": "map_161", "movable": true },
@@ -765,30 +1259,7 @@
         "actor_07B148": { "start": 504136, "end": 504213, "type": "actor", "scene": "map_165", "movable": false },
         "actor_07B195": { "start": 504213, "end": 504290, "type": "actor", "scene": "map_165", "movable": false },
         "actor_07B1E2": { "start": 504290, "end": 504543, "type": "actor", "scene": "map_165", "movable": false },
-        "actor_088000": { "start": 557056, "end": 557264, "type": "actor", "scene": "map_DD", "movable": false },
-        "actor_0880D0": { "start": 557264, "end": 557623, "type": "actor", "scene": "map_DB", "movable": false },
-        "actor_088237": { "start": 557623, "end": 557954, "type": "actor", "scene": "map_DB", "movable": false },
-        "actor_088382": { "start": 557954, "end": 558213, "type": "actor", "scene": "map_DB", "movable": false },
         "actor_088485": { "start": 558213, "end": 558285, "type": "actor", "movable": true },
-        "actor_0884CD": { "start": 558285, "end": 558318, "type": "actor", "scene": "map_DF", "movable": false },
-        "actor_0884EE": { "start": 558318, "end": 559151, "type": "actor", "scene": "map_DF", "movable": true },
-        "actor_08882F": { "start": 559151, "end": 559281, "type": "actor", "scene": "map_DE", "movable": true },
-        "actor_0888B1": { "start": 559281, "end": 559562, "type": "actor", "scene": "map_E1", "movable": true },
-        "actor_0889CA": { "start": 559562, "end": 559850, "type": "actor", "scene": "map_DE", "movable": true },
-        "actor_088B22": { "start": 559906, "end": 560187, "type": "actor", "scene": "map_EC", "movable": false },
-        "actor_088C3B": { "start": 560187, "end": 560430, "type": "actor", "scene": "map_EF", "movable": false },
-        "actor_088D2E": { "start": 560430, "end": 560628, "type": "actor", "scene": "map_EF", "movable": false },
-        "actor_088DF4": { "start": 560628, "end": 560795, "type": "actor", "scene": "map_EF", "movable": false },
-        "actor_088E9B": { "start": 560795, "end": 560824, "type": "actor", "scene": "map_F4", "movable": true },
-        "actor_088EB8": { "start": 560824, "end": 562410, "type": "actor", "scene": "map_F4", "movable": false },
-        "actor_0894EA": { "start": 562410, "end": 562739, "type": "actor", "scene": "map_EC", "movable": false },
-        "actor_089633": { "start": 562739, "end": 562833, "type": "actor", "scene": "map_F5", "movable": false },
-        "actor_089691": { "start": 562833, "end": 563117, "type": "actor", "scene": "map_ED", "movable": false },
-        "actor_0897AD": { "start": 563117, "end": 563285, "type": "actor", "scene": "map_ED", "movable": false },
-        "actor_089855": { "start": 563285, "end": 564051, "type": "actor", "scene": "map_ED", "movable": false },
-        "actor_089B53": { "start": 564051, "end": 564200, "type": "actor", "scene": "map_ED", "movable": false },
-        "actor_089BE8": { "start": 564200, "end": 564731, "type": "actor", "scene": "map_ED", "movable": true },
-        "actor_089DFB": { "start": 564731, "end": 565048, "type": "actor", "scene": "map_F2", "movable": false },
         "actor_089F38": { "start": 565048, "end": 566217, "type": "actor", "scene": "map_16D", "movable": true },
         "actor_08A3C9": { "start": 566217, "end": 566300, "type": "actor", "scene": "map_16D", "movable": true },
         "actor_08A41C": { "start": 566300, "end": 566384, "type": "actor", "scene": "map_16D", "movable": true },
@@ -816,30 +1287,15 @@
         "actor_08C6C1": { "start": 575169, "end": 576400, "type": "actor", "scene": "map_177", "movable": true },
         "actor_08CB90": { "start": 576400, "end": 577496, "type": "actor", "scene": "map_177", "movable": true },
         "actor_08CFD8": { "start": 577496, "end": 577884, "type": "actor", "scene": "map_179", "movable": true },
-        "actor_09C066": { "start": 639078, "end": 639110, "type": "actor", "scene": "map_15B", "movable": true },
-        "actor_09C086": { "start": 639110, "end": 640505, "type": "actor", "scene": "map_15A", "movable": true },
-        "actor_09C5F9": { "start": 640505, "end": 641452, "type": "actor", "scene": "map_15A", "movable": true },
-        "actor_09C9AC": { "start": 641452, "end": 642319, "type": "actor", "scene": "map_15A", "movable": true },
         "actor_09CD0F": { "start": 642319, "end": 642407, "type": "actor", "movable": true },
         "actor_09CD67": { "start": 642407, "end": 642703, "type": "actor", "movable": true },
         "actor_09CE8F": { "start": 642703, "end": 643544, "type": "actor", "movable": true },
         "actor_09D1D8": { "start": 643544, "end": 643933, "type": "actor", "movable": true },
         "actor_09D35D": { "start": 643933, "end": 644088, "type": "actor", "movable": true },
         "actor_09D3F8": { "start": 644088, "end": 644153, "type": "actor", "movable": true },
-        "actor_09D439": { "start": 644153, "end": 644188, "type": "actor", "scene": "map_153", "movable": true },
-        "actor_09D4D6": { "start": 644310, "end": 644951, "type": "actor", "scene": "map_14C", "movable": true },
-        "actor_09D757": { "start": 644951, "end": 645280, "type": "actor", "scene": "map_14C", "movable": true },
-        "actor_09D8A0": { "start": 645280, "end": 645435, "type": "actor", "scene": "map_14E", "movable": true },
-        "actor_09D93B": { "start": 645435, "end": 645466, "type": "actor", "scene": "map_14E", "movable": true },
-        "actor_09D95A": { "start": 645466, "end": 645878, "type": "actor", "scene": "map_14E", "movable": true },
         "actor_09DAF6": { "start": 645878, "end": 646796, "type": "actor", "movable": true },
-        "actor_09DE8C": { "start": 646796, "end": 647435, "type": "actor", "scene": "map_155", "movable": true },
         "actor_09E10B": { "start": 647435, "end": 648625, "type": "actor", "movable": true },
         "actor_09E5B1": { "start": 648625, "end": 648901, "type": "actor", "movable": true },
-        "actor_09E6C5": { "start": 648901, "end": 649283, "type": "actor", "scene": "map_157", "movable": true },
-        "actor_09E843": { "start": 649283, "end": 650308, "type": "actor", "scene": "map_14F", "movable": false },
-        "actor_09EC44": { "start": 650308, "end": 650523, "type": "actor", "scene": "map_14F", "movable": true },
-        "actor_09ED1B": { "start": 650523, "end": 650969, "type": "actor", "scene": "map_14F", "movable": true },
         "actor_09EED9": { "start": 650969, "end": 651045, "type": "actor", "movable": true },
         "actor_09EF25": { "start": 651045, "end": 651340, "type": "actor", "scene": "map_15D", "movable": false },
         "actor_09F04C": { "start": 651340, "end": 651367, "type": "actor", "scene": "map_15D", "movable": true },
@@ -848,118 +1304,26 @@
         "actor_09F0A0": { "start": 651424, "end": 651505, "type": "actor", "scene": "map_15E", "movable": false },
         "actor_09F0F1": { "start": 651505, "end": 651565, "type": "actor", "movable": true },
         "actor_09F12D": { "start": 651565, "end": 651597, "type": "actor", "movable": true },
-        "actor_09F14D": { "start": 651597, "end": 651770, "type": "actor", "scene": "map_15B", "movable": true },
         "actor_09F1FA": { "start": 651770, "end": 651943, "type": "actor", "movable": true },
-        "actor_09F2A7": { "start": 651943, "end": 651998, "type": "actor", "scene": "map_15B", "movable": true },
-        "actor_09F2DE": { "start": 651998, "end": 652409, "type": "actor", "scene": "map_15B", "movable": false },
-        "actor_0A8000": { "start": 688128, "end": 688144, "type": "actor", "scene": "map_139", "movable": true },
-        "actor_0A8010": { "start": 688144, "end": 688810, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A82AA": { "start": 688810, "end": 689127, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A83E7": { "start": 689127, "end": 689401, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A84F9": { "start": 689401, "end": 690346, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A88AA": { "start": 690346, "end": 690668, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A89EC": { "start": 690668, "end": 690744, "type": "actor", "scene": "map_139", "movable": true },
         "actor_0A8A38": { "start": 690744, "end": 691262, "type": "actor", "movable": true },
-        "actor_0A8C3E": { "start": 691262, "end": 692635, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A919B": { "start": 692635, "end": 692977, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A92F1": { "start": 692977, "end": 693851, "type": "actor", "scene": "map_139", "movable": false },
-        "actor_0A965B": { "start": 693851, "end": 694147, "type": "actor", "scene": "map_13A", "movable": true },
-        "actor_0A9783": { "start": 694147, "end": 694642, "type": "actor", "scene": "map_13C", "movable": true },
-        "actor_0A9972": { "start": 694642, "end": 694823, "type": "actor", "scene": "map_13C", "movable": false },
-        "actor_0A9A27": { "start": 694823, "end": 694957, "type": "actor", "scene": "map_13D", "movable": true },
-        "actor_0A9AAD": { "start": 694957, "end": 695135, "type": "actor", "scene": "map_13D", "movable": true },
-        "actor_0A9B5F": { "start": 695135, "end": 695496, "type": "actor", "scene": "map_13A", "movable": true },
-        "actor_0A9CC8": { "start": 695496, "end": 696015, "type": "actor", "scene": "map_13B", "movable": false },
-        "actor_0A9ECF": { "start": 696015, "end": 696434, "type": "actor", "scene": "map_13B", "movable": true },
         "actor_0AA072": { "start": 696434, "end": 697851, "type": "actor", "movable": true },
-        "actor_0AA5FB": { "start": 697851, "end": 698023, "type": "actor", "scene": "map_13B", "movable": true },
         "actor_0AA6A7": { "start": 698023, "end": 698474, "type": "actor", "scene": "map_15F", "movable": true },
-        "actor_0AA86A": { "start": 698474, "end": 699419, "type": "actor", "scene": "map_13E", "movable": true },
-        "actor_0AAC1B": { "start": 699419, "end": 699471, "type": "actor", "scene": "map_13E", "movable": true },
-        "actor_0AAC4F": { "start": 699471, "end": 699742, "type": "actor", "scene": "map_13E", "movable": true },
-        "actor_0AAD5E": { "start": 699742, "end": 700353, "type": "actor", "scene": "map_13F", "movable": true },
-        "actor_0AAFC1": { "start": 700353, "end": 700857, "type": "actor", "scene": "map_141", "movable": true },
-        "actor_0AB1B9": { "start": 700857, "end": 701248, "type": "actor", "scene": "map_141", "movable": true },
-        "actor_0AB340": { "start": 701248, "end": 701643, "type": "actor", "scene": "map_142", "movable": false },
-        "actor_0AB4CB": { "start": 701643, "end": 702236, "type": "actor", "scene": "map_143", "movable": true },
-        "actor_0AB71C": { "start": 702236, "end": 702823, "type": "actor", "scene": "map_143", "movable": true },
-        "actor_0AB967": { "start": 702823, "end": 702919, "type": "actor", "scene": "map_14B", "movable": true },
         "actor_0AB9C7": { "start": 702919, "end": 702959, "type": "actor", "movable": true },
-        "actor_0AB9EF": { "start": 702959, "end": 703317, "type": "actor", "scene": "map_159", "movable": true },
-        "actor_0ABB55": { "start": 703317, "end": 703891, "type": "actor", "scene": "map_159", "movable": true },
-        "actor_0ABD93": { "start": 703891, "end": 703917, "type": "actor", "scene": "map_159", "movable": true },
         "actor_0ABDAD": { "start": 703917, "end": 704408, "type": "actor", "movable": true },
-        "actor_0ABF98": { "start": 704408, "end": 704494, "type": "actor", "scene": "map_10C", "movable": true },
         "actor_0ABFEE": { "start": 704494, "end": 704511, "type": "actor", "movable": true },
         "actor_0ABFFF": { "start": 704511, "end": 704544, "type": "actor", "movable": true },
-        "actor_0AC020": { "start": 704544, "end": 704719, "type": "actor", "scene": "map_F9", "movable": false },
-        "actor_0AC0CF": { "start": 704719, "end": 704843, "type": "actor", "scene": "map_F9", "movable": false },
-        "actor_0AC14B": { "start": 704843, "end": 705141, "type": "actor", "scene": "map_F9", "movable": false },
-        "actor_0AC275": { "start": 705141, "end": 705327, "type": "actor", "scene": "map_118", "movable": false },
-        "actor_0AC32F": { "start": 705327, "end": 705440, "type": "actor", "scene": "map_118", "movable": false },
-        "actor_0AC3A0": { "start": 705440, "end": 705476, "type": "actor", "scene": "map_118", "movable": false },
-        "actor_0AC3C4": { "start": 705476, "end": 705783, "type": "actor", "scene": "map_118", "movable": true },
-        "actor_0AC4F7": { "start": 705783, "end": 706067, "type": "actor", "scene": "map_118", "movable": true },
-        "actor_0AC613": { "start": 706067, "end": 706085, "type": "actor", "scene": "map_118", "movable": true },
-        "actor_0AC625": { "start": 706085, "end": 706138, "type": "actor", "scene": "map_121", "movable": true },
-        "actor_0AC65A": { "start": 706138, "end": 706600, "type": "actor", "scene": "map_F8", "movable": true },
-        "actor_0AC828": { "start": 706600, "end": 706990, "type": "actor", "scene": "map_F8", "movable": true },
-        "actor_0AC9AE": { "start": 706990, "end": 707056, "type": "actor", "scene": "map_F8", "movable": true },
-        "actor_0AC9F0": { "start": 707056, "end": 707203, "type": "actor", "scene": "map_F8", "movable": true },
-        "actor_0ACA83": { "start": 707203, "end": 709164, "type": "actor", "scene": "map_100", "movable": true },
-        "actor_0AD22C": { "start": 709164, "end": 710605, "type": "actor", "scene": "map_100", "movable": true },
-        "actor_0AD7CD": { "start": 710605, "end": 710862, "type": "actor", "scene": "map_100", "movable": false },
-        "actor_0AD8CE": { "start": 710862, "end": 711147, "type": "actor", "scene": "map_100", "movable": true },
-        "actor_0AD9EB": { "start": 711147, "end": 711179, "type": "actor", "scene": "map_100", "movable": true },
-        "actor_0ADA0B": { "start": 711179, "end": 711663, "type": "actor", "scene": "map_107", "movable": false },
-        "actor_0ADBEF": { "start": 711663, "end": 712193, "type": "actor", "scene": "map_119", "movable": true },
         "actor_0ADE01": { "start": 712193, "end": 712602, "type": "actor", "movable": true },
-        "actor_0ADF9A": { "start": 712602, "end": 712709, "type": "actor", "scene": "map_122", "movable": true },
-        "actor_0AE005": { "start": 712709, "end": 713313, "type": "actor", "scene": "map_11B", "movable": true },
-        "actor_0AE261": { "start": 713313, "end": 713437, "type": "actor", "scene": "map_11B", "movable": true },
-        "actor_0AE2DD": { "start": 713437, "end": 713718, "type": "actor", "scene": "map_11B", "movable": true },
-        "actor_0AE3F6": { "start": 713718, "end": 714262, "type": "actor", "scene": "map_11E", "movable": true },
-        "actor_0AE616": { "start": 714262, "end": 714523, "type": "actor", "scene": "map_11E", "movable": true },
-        "actor_0AE71B": { "start": 714523, "end": 715163, "type": "actor", "scene": "map_12A", "movable": true },
-        "actor_0AE99B": { "start": 715163, "end": 715295, "type": "actor", "scene": "map_12A", "movable": true },
-        "actor_0AEA1F": { "start": 715295, "end": 715336, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEA48": { "start": 715336, "end": 715377, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEA71": { "start": 715377, "end": 715817, "type": "actor", "scene": "map_12E", "movable": false },
-        "actor_0AEC29": { "start": 715817, "end": 715853, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEC4D": { "start": 715853, "end": 715885, "type": "actor", "scene": "map_128", "movable": true },
-        "actor_0AEC6D": { "start": 715885, "end": 715917, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEC8D": { "start": 715917, "end": 715949, "type": "actor", "scene": "map_129", "movable": true },
-        "actor_0AECAD": { "start": 715949, "end": 715981, "type": "actor", "scene": "map_129", "movable": true },
-        "actor_0AECCD": { "start": 715981, "end": 716013, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AECED": { "start": 716013, "end": 716045, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AED0D": { "start": 716045, "end": 716077, "type": "actor", "scene": "map_12B", "movable": true },
-        "actor_0AED2D": { "start": 716077, "end": 716109, "type": "actor", "scene": "map_12B", "movable": true },
-        "actor_0AED4D": { "start": 716109, "end": 716141, "type": "actor", "scene": "map_12A", "movable": true },
-        "actor_0AED6D": { "start": 716141, "end": 716187, "type": "actor", "scene": "map_12A", "movable": true },
-        "actor_0AED9B": { "start": 716187, "end": 716219, "type": "actor", "scene": "map_12B", "movable": true },
-        "actor_0AEDBB": { "start": 716219, "end": 716251, "type": "actor", "scene": "map_12C", "movable": true },
-        "actor_0AEDDB": { "start": 716251, "end": 716283, "type": "actor", "scene": "map_12C", "movable": true },
-        "actor_0AEDFB": { "start": 716283, "end": 716339, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEE33": { "start": 716339, "end": 716371, "type": "actor", "scene": "map_127", "movable": true },
-        "actor_0AEE53": { "start": 716371, "end": 716403, "type": "actor", "scene": "map_12D", "movable": true },
-        "actor_0AEE73": { "start": 716403, "end": 716461, "type": "actor", "scene": "map_12D", "movable": true },
-        "actor_0AEEAD": { "start": 716461, "end": 716493, "type": "actor", "scene": "map_12E", "movable": true },
         "actor_0AEECD": { "start": 716493, "end": 717531, "type": "actor", "scene": "map_1BB", "movable": false },
         "actor_0B806B": { "start": 753771, "end": 753849, "type": "actor", "scene": "map_1BE", "movable": false },
         "actor_0BFA86": { "start": 785030, "end": 785207, "type": "actor", "movable": true },
         "actor_0BFB37": { "start": 785207, "end": 785219, "type": "actor", "movable": false },
         "actor_0C948F": { "start": 824463, "end": 824915, "type": "actor", "scene": "map_160", "movable": true },
-        "actor_0C9AF9": { "start": 826105, "end": 826470, "type": "actor", "scene": "map_D5", "movable": true },
         "actor_0C9C66": { "start": 826470, "end": 826518, "type": "actor", "movable": true },
-        "actor_0C9C96": { "start": 826518, "end": 826694, "type": "actor", "scene": "map_E6", "movable": true },
         "actor_0CA433": { "start": 828467, "end": 828532, "type": "actor", "scene": "map_17B", "movable": true },
         "actor_0CA474": { "start": 828532, "end": 828605, "type": "actor", "scene": "map_17B", "movable": true },
         "actor_0CA4BD": { "start": 828605, "end": 828868, "type": "actor", "scene": "map_165", "movable": true },
-        "actor_0CA5C4": { "start": 828868, "end": 829601, "type": "actor", "scene": "map_12F", "movable": true },
-        "actor_0CA8A1": { "start": 829601, "end": 829714, "type": "actor", "scene": "map_12F", "movable": true },
-        "actor_0CA912": { "start": 829714, "end": 829750, "type": "actor", "scene": "map_12F", "movable": true },
-        "actor_0CA936": { "start": 829750, "end": 829949, "type": "actor", "scene": "map_15C", "movable": true },
-        "actor_0CA9FD": { "start": 829949, "end": 830273, "type": "actor", "scene": "map_15C", "movable": true },
+        "actor_0CA936": { "start": 829750, "end": 829949, "type": "actor", "scene": "debagame", "movable": true },
+        "actor_0CA9FD": { "start": 829949, "end": 830273, "type": "actor", "scene": "debagame", "movable": true },
         "actor_0CAB41": { "start": 830273, "end": 831013, "type": "actor", "movable": true },
         "actor_0CAE25": { "start": 831013, "end": 831129, "type": "actor", "scene": "map_17D", "movable": true },
         "actor_0CAE99": { "start": 831129, "end": 831180, "type": "actor", "scene": "map_17D", "movable": true },
@@ -1045,5 +1409,180 @@
         "actor_0CEC46": { "start": 846918, "end": 846978, "type": "actor", "scene": "crystal_dream", "movable": true },
         "actor_0CEC82": { "start": 846978, "end": 847088, "type": "actor", "scene": "crystal_dream", "movable": true },
         "actor_0CECF0": { "start": 847088, "end": 847272, "type": "actor", "scene": "crystal_dream", "movable": false }
+    },
+    "mayors_house": {
+        "actor_05D43B": { "start": 382011, "end": 382053, "type": "actor", "scene": "mayors_reception", "movable": true },
+        "actor_05D465": { "start": 382053, "end": 383403, "type": "actor", "scene": "mayors_reception", "movable": true },
+        "actor_05D9AB": { "start": 383403, "end": 384275, "type": "actor", "scene": "mayors_reception", "movable": false },
+        "actor_05DD13": { "start": 384275, "end": 384351, "type": "actor", "scene": "mayors_foyer", "movable": false },
+        "actor_05DD5F": { "start": 384351, "end": 384521, "type": "actor", "scene": "mayors_foyer", "movable": false },
+        "actor_05DE09": { "start": 384521, "end": 384857, "type": "actor", "scene": "mayors_office", "movable": true },
+        "actor_05DF59": { "start": 384857, "end": 386445, "type": "actor", "scene": "mayors_office", "movable": false },
+        "actor_05E58D": { "start": 386445, "end": 387206, "type": "actor", "scene": "mayors_office", "movable": false },
+        "actor_05E886": { "start": 387206, "end": 387528, "type": "actor", "scene": "mayors_office", "movable": true },
+        "actor_05E9C8": { "start": 387528, "end": 387839, "type": "actor", "scene": "mayors_office", "movable": true },
+        "actor_05EAFF": { "start": 387839, "end": 388257, "type": "actor", "scene": "mayors_office", "movable": false },
+        "actor_05ECA1": { "start": 388257, "end": 388372, "type": "actor", "scene": "mayors_office", "movable": true },
+        "actor_088000": { "start": 557056, "end": 557264, "type": "actor", "scene": "mayors_lobby", "movable": false },
+        "actor_0880D0": { "start": 557264, "end": 557623, "type": "actor", "scene": "mayors_library", "movable": false },
+        "actor_088237": { "start": 557623, "end": 557954, "type": "actor", "scene": "mayors_library", "movable": false },
+        "actor_088382": { "start": 557954, "end": 558213, "type": "actor", "scene": "mayors_library", "movable": false },
+        "actor_0884CD": { "start": 558285, "end": 558318, "type": "actor", "scene": "mayors_quarters", "movable": false },
+        "actor_0884EE": { "start": 558318, "end": 559151, "type": "actor", "scene": "mayors_quarters", "movable": true },
+        "actor_08882F": { "start": 559151, "end": 559281, "type": "actor", "scene": "mayors_study", "movable": true },
+        "actor_0888B1": { "start": 559281, "end": 559562, "type": "actor", "scene": "mayors_storeroom", "movable": true },
+        "actor_0889CA": { "start": 559562, "end": 559850, "type": "actor", "scene": "mayors_study", "movable": true },
+        "actor_0C9C96": { "start": 826518, "end": 826694, "type": "actor", "scene": "mayors_rooftop", "movable": true }
+    },
+    "airbase": {
+        "actor_088B22": { "start": 559906, "end": 560187, "type": "actor", "scene": "airbase_outside", "movable": false },
+        "actor_088C3B": { "start": 560187, "end": 560430, "type": "actor", "scene": "airbase_workers_lounge", "movable": false },
+        "actor_088D2E": { "start": 560430, "end": 560628, "type": "actor", "scene": "airbase_workers_lounge", "movable": false },
+        "actor_088DF4": { "start": 560628, "end": 560795, "type": "actor", "scene": "airbase_workers_lounge", "movable": false },
+        "actor_088E9B": { "start": 560795, "end": 560824, "type": "actor", "scene": "airbase_design_room", "movable": true },
+        "actor_088EB8": { "start": 560824, "end": 562410, "type": "actor", "scene": "airbase_design_room", "movable": false },
+        "actor_0894EA": { "start": 562410, "end": 562739, "type": "actor", "scene": "airbase_outside", "movable": false },
+        "actor_089633": { "start": 562739, "end": 562833, "type": "actor", "scene": "airbase_toilet", "movable": false },
+        "actor_089691": { "start": 562833, "end": 563117, "type": "actor", "scene": "airbase_courtyard", "movable": false },
+        "actor_0897AD": { "start": 563117, "end": 563285, "type": "actor", "scene": "airbase_courtyard", "movable": false },
+        "actor_089855": { "start": 563285, "end": 564051, "type": "actor", "scene": "airbase_courtyard", "movable": false },
+        "actor_089B53": { "start": 564051, "end": 564200, "type": "actor", "scene": "airbase_courtyard", "movable": false },
+        "actor_089BE8": { "start": 564200, "end": 564731, "type": "actor", "scene": "airbase_courtyard", "movable": true },
+        "actor_089DFB": { "start": 564731, "end": 565048, "type": "actor", "scene": "airbase_control_room", "movable": false }
+    },
+    "past_south_continent": {
+        "actor_09C066": { "start": 639078, "end": 639110, "type": "actor", "scene": "spaceship_entrance", "movable": true },
+        "actor_09C086": { "start": 639110, "end": 640505, "type": "actor", "scene": "spaceship_bridge", "movable": true },
+        "actor_09C5F9": { "start": 640505, "end": 641452, "type": "actor", "scene": "spaceship_bridge", "movable": true },
+        "actor_09C9AC": { "start": 641452, "end": 642319, "type": "actor", "scene": "spaceship_bridge", "movable": true },
+        "actor_09F14D": { "start": 651597, "end": 651770, "type": "actor", "scene": "spaceship_entrance", "movable": true },
+        "actor_09F2A7": { "start": 651943, "end": 651998, "type": "actor", "scene": "spaceship_entrance", "movable": true },
+        "actor_09F2DE": { "start": 651998, "end": 652409, "type": "actor", "scene": "spaceship_entrance", "movable": false }
+    },
+    "past_central_continent": {
+        "actor_09D439": { "start": 644153, "end": 644188, "type": "actor", "scene": "past_cave_dark_north", "movable": true },
+        "actor_09D4D6": { "start": 644310, "end": 644951, "type": "actor", "scene": "past_cave_entrance", "movable": true },
+        "actor_09D757": { "start": 644951, "end": 645280, "type": "actor", "scene": "past_cave_entrance", "movable": true },
+        "actor_09D8A0": { "start": 645280, "end": 645435, "type": "actor", "scene": "past_cave_inner", "movable": true },
+        "actor_09D93B": { "start": 645435, "end": 645466, "type": "actor", "scene": "past_cave_inner", "movable": true },
+        "actor_09D95A": { "start": 645466, "end": 645878, "type": "actor", "scene": "past_cave_inner", "movable": true },
+        "actor_09DE8C": { "start": 646796, "end": 647435, "type": "actor", "scene": "past_cave_napoleon_room", "movable": true },
+        "actor_09E6C5": { "start": 648901, "end": 649283, "type": "actor", "scene": "past_cave_dark_ship", "movable": true },
+        "actor_09E843": { "start": 649283, "end": 650308, "type": "actor", "scene": "past_cave_tetron", "movable": false },
+        "actor_09EC44": { "start": 650308, "end": 650523, "type": "actor", "scene": "past_cave_tetron", "movable": true },
+        "actor_09ED1B": { "start": 650523, "end": 650969, "type": "actor", "scene": "past_cave_tetron", "movable": true },
+        "actor_0AB967": { "start": 702823, "end": 702919, "type": "actor", "scene": "past_cave_mouth", "movable": true },
+        "actor_0AB9EF": { "start": 702959, "end": 703317, "type": "actor", "scene": "past_illusion_south_clearing", "movable": true },
+        "actor_0ABB55": { "start": 703317, "end": 703891, "type": "actor", "scene": "past_illusion_south_clearing", "movable": true },
+        "actor_0ABD93": { "start": 703891, "end": 703917, "type": "actor", "scene": "past_illusion_south_clearing", "movable": true }
+    },
+    "past_rococo": {
+        "actor_0A8000": { "start": 688128, "end": 688144, "type": "actor", "scene": "past_rococo", "movable": true },
+        "actor_0A8010": { "start": 688144, "end": 688810, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A82AA": { "start": 688810, "end": 689127, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A83E7": { "start": 689127, "end": 689401, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A84F9": { "start": 689401, "end": 690346, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A88AA": { "start": 690346, "end": 690668, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A89EC": { "start": 690668, "end": 690744, "type": "actor", "scene": "past_rococo", "movable": true },
+        "actor_0A8C3E": { "start": 691262, "end": 692635, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A919B": { "start": 692635, "end": 692977, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A92F1": { "start": 692977, "end": 693851, "type": "actor", "scene": "past_rococo", "movable": false },
+        "actor_0A965B": { "start": 693851, "end": 694147, "type": "actor", "scene": "past_polons_house", "movable": true },
+        "actor_0A9783": { "start": 694147, "end": 694642, "type": "actor", "scene": "past_stellas_house", "movable": true },
+        "actor_0A9972": { "start": 694642, "end": 694823, "type": "actor", "scene": "past_stellas_house", "movable": false },
+        "actor_0A9A27": { "start": 694823, "end": 694957, "type": "actor", "scene": "past_carls_house", "movable": true },
+        "actor_0A9AAD": { "start": 694957, "end": 695135, "type": "actor", "scene": "past_carls_house", "movable": true },
+        "actor_0A9B5F": { "start": 695135, "end": 695496, "type": "actor", "scene": "past_polons_house", "movable": true },
+        "actor_0A9CC8": { "start": 695496, "end": 696015, "type": "actor", "scene": "past_polons_bedroom", "movable": false },
+        "actor_0A9ECF": { "start": 696015, "end": 696434, "type": "actor", "scene": "past_polons_bedroom", "movable": true },
+        "actor_0AA5FB": { "start": 697851, "end": 698023, "type": "actor", "scene": "past_polons_bedroom", "movable": true },
+        "actor_0AA86A": { "start": 698474, "end": 699419, "type": "actor", "scene": "past_pops_house", "movable": true },
+        "actor_0AAC1B": { "start": 699419, "end": 699471, "type": "actor", "scene": "past_pops_house", "movable": true },
+        "actor_0AAC4F": { "start": 699471, "end": 699742, "type": "actor", "scene": "past_pops_house", "movable": true },
+        "actor_0AAD5E": { "start": 699742, "end": 700353, "type": "actor", "scene": "past_pops_bedroom", "movable": true },
+        "actor_0AAFC1": { "start": 700353, "end": 700857, "type": "actor", "scene": "past_cokers_house", "movable": true },
+        "actor_0AB1B9": { "start": 700857, "end": 701248, "type": "actor", "scene": "past_cokers_house", "movable": true },
+        "actor_0AB340": { "start": 701248, "end": 701643, "type": "actor", "scene": "past_cokers_bedroom", "movable": false },
+        "actor_0AB4CB": { "start": 701643, "end": 702236, "type": "actor", "scene": "past_tool_shop", "movable": true },
+        "actor_0AB71C": { "start": 702236, "end": 702823, "type": "actor", "scene": "past_tool_shop", "movable": true }
+    },
+    "fortress": {
+        "actor_0ABF98": { "start": 704408, "end": 704494, "type": "actor", "scene": "fortress_waterworks", "movable": true },
+        "actor_0AC020": { "start": 704544, "end": 704719, "type": "actor", "scene": "fortress_secure_hall", "movable": false },
+        "actor_0AC0CF": { "start": 704719, "end": 704843, "type": "actor", "scene": "fortress_secure_hall", "movable": false },
+        "actor_0AC14B": { "start": 704843, "end": 705141, "type": "actor", "scene": "fortress_secure_hall", "movable": false },
+        "actor_0AC275": { "start": 705141, "end": 705327, "type": "actor", "scene": "fortress_meeting_room", "movable": false },
+        "actor_0AC32F": { "start": 705327, "end": 705440, "type": "actor", "scene": "fortress_meeting_room", "movable": false },
+        "actor_0AC3A0": { "start": 705440, "end": 705476, "type": "actor", "scene": "fortress_meeting_room", "movable": false },
+        "actor_0AC3C4": { "start": 705476, "end": 705783, "type": "actor", "scene": "fortress_meeting_room", "movable": true },
+        "actor_0AC4F7": { "start": 705783, "end": 706067, "type": "actor", "scene": "fortress_meeting_room", "movable": true },
+        "actor_0AC613": { "start": 706067, "end": 706085, "type": "actor", "scene": "fortress_meeting_room", "movable": true },
+        "actor_0AC625": { "start": 706085, "end": 706138, "type": "actor", "scene": "fortress_secret_lab_door", "movable": true },
+        "actor_0AC65A": { "start": 706138, "end": 706600, "type": "actor", "scene": "fortress_secret_lab", "movable": true },
+        "actor_0AC828": { "start": 706600, "end": 706990, "type": "actor", "scene": "fortress_secret_lab", "movable": true },
+        "actor_0AC9AE": { "start": 706990, "end": 707056, "type": "actor", "scene": "fortress_secret_lab", "movable": true },
+        "actor_0AC9F0": { "start": 707056, "end": 707203, "type": "actor", "scene": "fortress_secret_lab", "movable": true },
+        "actor_0ACA83": { "start": 707203, "end": 709164, "type": "actor", "scene": "fortress_dr_gs_lab", "movable": true },
+        "actor_0AD22C": { "start": 709164, "end": 710605, "type": "actor", "scene": "fortress_dr_gs_lab", "movable": true },
+        "actor_0AD7CD": { "start": 710605, "end": 710862, "type": "actor", "scene": "fortress_dr_gs_lab", "movable": false },
+        "actor_0AD8CE": { "start": 710862, "end": 711147, "type": "actor", "scene": "fortress_dr_gs_lab", "movable": true },
+        "actor_0AD9EB": { "start": 711147, "end": 711179, "type": "actor", "scene": "fortress_dr_gs_lab", "movable": true },
+        "actor_0ADA0B": { "start": 711179, "end": 711663, "type": "actor", "scene": "fortress_prison_hallway", "movable": false },
+        "actor_0ADBEF": { "start": 711663, "end": 712193, "type": "actor", "scene": "fortress_prison_cell", "movable": true },
+        "actor_0ADF9A": { "start": 712602, "end": 712709, "type": "actor", "scene": "fortress_laser_room", "movable": true },
+        "actor_0AE005": { "start": 712709, "end": 713313, "type": "actor", "scene": "fortress_logistics", "movable": true },
+        "actor_0AE261": { "start": 713313, "end": 713437, "type": "actor", "scene": "fortress_logistics", "movable": true },
+        "actor_0AE2DD": { "start": 713437, "end": 713718, "type": "actor", "scene": "fortress_logistics", "movable": true },
+        "actor_0AE3F6": { "start": 713718, "end": 714262, "type": "actor", "scene": "forrtess_tetron_lair", "movable": true },
+        "actor_0AE616": { "start": 714262, "end": 714523, "type": "actor", "scene": "forrtess_tetron_lair", "movable": true },
+        "actor_0AE71B": { "start": 714523, "end": 715163, "type": "actor", "scene": "fortress_cyberspace_encounter", "movable": true },
+        "actor_0AE99B": { "start": 715163, "end": 715295, "type": "actor", "scene": "fortress_cyberspace_encounter", "movable": true },
+        "actor_0AEA1F": { "start": 715295, "end": 715336, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEA48": { "start": 715336, "end": 715377, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEA71": { "start": 715377, "end": 715817, "type": "actor", "scene": "fortress_cyberspace_bugbug", "movable": false },
+        "actor_0AEC29": { "start": 715817, "end": 715853, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEC4D": { "start": 715853, "end": 715885, "type": "actor", "scene": "fortress_cyberspace_dead_end", "movable": true },
+        "actor_0AEC6D": { "start": 715885, "end": 715917, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEC8D": { "start": 715917, "end": 715949, "type": "actor", "scene": "fortress_cyberspace_connector", "movable": true },
+        "actor_0AECAD": { "start": 715949, "end": 715981, "type": "actor", "scene": "fortress_cyberspace_connector", "movable": true },
+        "actor_0AECCD": { "start": 715981, "end": 716013, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AECED": { "start": 716013, "end": 716045, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AED0D": { "start": 716045, "end": 716077, "type": "actor", "scene": "fortress_cyberspace_fork", "movable": true },
+        "actor_0AED2D": { "start": 716077, "end": 716109, "type": "actor", "scene": "fortress_cyberspace_fork", "movable": true },
+        "actor_0AED4D": { "start": 716109, "end": 716141, "type": "actor", "scene": "fortress_cyberspace_encounter", "movable": true },
+        "actor_0AED6D": { "start": 716141, "end": 716187, "type": "actor", "scene": "fortress_cyberspace_encounter", "movable": true },
+        "actor_0AED9B": { "start": 716187, "end": 716219, "type": "actor", "scene": "fortress_cyberspace_fork", "movable": true },
+        "actor_0AEDBB": { "start": 716219, "end": 716251, "type": "actor", "scene": "fortress_cyberspace_spiral", "movable": true },
+        "actor_0AEDDB": { "start": 716251, "end": 716283, "type": "actor", "scene": "fortress_cyberspace_spiral", "movable": true },
+        "actor_0AEDFB": { "start": 716283, "end": 716339, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEE33": { "start": 716339, "end": 716371, "type": "actor", "scene": "fortress_cyberspace", "movable": true },
+        "actor_0AEE53": { "start": 716371, "end": 716403, "type": "actor", "scene": "fortress_cyberspace_large_connector", "movable": true },
+        "actor_0AEE73": { "start": 716403, "end": 716461, "type": "actor", "scene": "fortress_cyberspace_large_connector", "movable": true },
+        "actor_0AEEAD": { "start": 716461, "end": 716493, "type": "actor", "scene": "fortress_cyberspace_bugbug", "movable": true },
+        "actor_0CA5C4": { "start": 828868, "end": 829601, "type": "actor", "scene": "fortress_cyberspace_prison", "movable": true },
+        "actor_0CA8A1": { "start": 829601, "end": 829714, "type": "actor", "scene": "fortress_cyberspace_prison", "movable": true },
+        "actor_0CA912": { "start": 829714, "end": 829750, "type": "actor", "scene": "fortress_cyberspace_prison", "movable": true }
+    },
+    "sewers": {
+        "actor_0C9AF9": { "start": 826105, "end": 826470, "type": "actor", "scene": "sewer_mouse_shop", "movable": true }
+    },
+    "central_continent": {
+        "actor_0783A6": { "start": 492454, "end": 492507, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0783DB": { "start": 492507, "end": 492870, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_078546": { "start": 492870, "end": 493006, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0785CE": { "start": 493006, "end": 493114, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_07863A": { "start": 493114, "end": 493488, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0787B0": { "start": 493488, "end": 493676, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_07886C": { "start": 493676, "end": 494134, "type": "actor", "scene": "family_tomb_inner", "movable": true },
+        "actor_078A36": { "start": 494134, "end": 494249, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_078AA9": { "start": 494249, "end": 494283, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_078ACB": { "start": 494283, "end": 496921, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_079519": { "start": 496921, "end": 497185, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_079621": { "start": 497185, "end": 497437, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_07971D": { "start": 497437, "end": 497623, "type": "actor", "scene": "fathers_yard", "movable": true },
+        "actor_0797D7": { "start": 497623, "end": 497939, "type": "actor", "scene": "fathers_house", "movable": true },
+        "actor_07A382": { "start": 500610, "end": 501109, "type": "actor", "scene": "farmers_house", "movable": true },
+        "actor_07A575": { "start": 501109, "end": 501380, "type": "actor", "scene": "chicken_farm", "movable": true },
+        "actor_07A78C": { "start": 501644, "end": 501672, "type": "actor", "scene": "chicken_farm", "movable": true }
     }
 }

@@ -18,8 +18,8 @@ Four opcodes that start and wait for screen-level visual effects (fades, shakes,
 | `$0BC0` | **Control** — bit 15 = active; bits 0–14 = effect type | D1/D2/D3 write `(byte \| #$8000)`; cleared by engine when effect completes |
 | `$0BC2` | **Parameter 1** — effect-specific (e.g., intensity) | D1/D2/D3 |
 | `$0BC4` | **Parameter 2** — effect-specific (e.g., duration in frames) | D1/D2/D3 |
-| `$0BC6` | **X scroll velocity** — per-frame X offset (from velocity table) | D2 sets via `code_00E398`; D1/D3 clear to 0 |
-| `$0BC8` | **Y scroll velocity** — per-frame Y offset (from velocity table) | D3 sets via `code_00E398`; D1/D2 clear to 0 |
+| `$0BC6` | **X scroll velocity** — per-frame X offset (from velocity table) | D2 sets via `GetMovePattern`; D1/D3 clear to 0 |
+| `$0BC8` | **Y scroll velocity** — per-frame Y offset (from velocity table) | D3 sets via `GetMovePattern`; D1/D2 clear to 0 |
 
 ### Busy-wait mechanism
 
@@ -34,7 +34,7 @@ All four ops check `$0BC0` on entry:
 
 Starts a screen effect with no scroll velocity.
 
-### Handler: `code_00CBB1`
+### Handler: `CopStartScreenEffect`
 
 ```
 TYX
@@ -78,9 +78,9 @@ PLA : PLA : RTL                    ; yield (re-execute next tick)
 
 Starts a screen effect with an X scroll velocity.
 
-### Handler: `code_00CBEC`
+### Handler: `CopStartScreenEffectVx`
 
-Same structure as D1, but the 4th byte is passed through `code_00E398` (velocity table lookup from `unk29_list_01C3B9`) and stored to `$0BC6` (X velocity). `$0BC8` (Y velocity) is cleared.
+Same structure as D1, but the 4th byte is passed through `GetMovePattern` (velocity table lookup from `move_patterns`) and stored to `$0BC6` (X velocity). `$0BC8` (Y velocity) is cleared.
 
 ### Operands
 
@@ -105,9 +105,9 @@ Same structure as D1, but the 4th byte is passed through `code_00E398` (velocity
 
 Starts a screen effect with a Y scroll velocity.
 
-### Handler: `code_00CC31`
+### Handler: `CopStartScreenEffectVy`
 
-Same structure as D2, but the velocity goes to `$0BC8` (Y velocity) and `$0BC6` (X velocity) is cleared. The velocity byte is looked up in the same table via `code_00E398`.
+Same structure as D2, but the velocity goes to `$0BC8` (Y velocity) and `$0BC6` (X velocity) is cleared. The velocity byte is looked up in the same table via `GetMovePattern`.
 
 ### Operands
 
@@ -133,7 +133,7 @@ Same structure as D2, but the velocity goes to `$0BC8` (Y velocity) and `$0BC6` 
 
 Waits (busy-waits) until the current screen effect completes.
 
-### Handler: `code_00CC76`
+### Handler: `CopWaitScreenEffect`
 
 ```
 TYX
@@ -174,7 +174,7 @@ Very rare — most scripts don't need to explicitly wait because the D1/D2/D3 bu
 
 2. **Earthquake pattern**: The most common usage is earthquake/rumble in cutscenes. `actor_0783DB` (father's yard) alternates D2 (X shake) and D3 (Y shake) inside repeat loops to create a sustained earthquake effect. Different velocity indices and durations create varying intensities.
 
-3. **Velocity table reuse**: D2 and D3 use `code_00E398` — the same velocity lookup from `unk29_list_01C3B9` used by the [Animation Setup](anim_setup.md) family. Velocity index `#02` is the most common (12 of 12 D2 calls and 11 of 21 D3 calls).
+3. **Velocity table reuse**: D2 and D3 use `GetMovePattern` — the same velocity lookup from `move_patterns` used by the [Animation Setup](anim_setup.md) family. Velocity index `#02` is the most common (12 of 12 D2 calls and 11 of 21 D3 calls).
 
 4. **D4 rarity**: Only 2 call sites use D4. The built-in busy-wait in D1/D2/D3 means most scripts naturally serialize effects. D4 is only needed when native code or a different actor started the effect.
 
@@ -184,5 +184,5 @@ Very rare — most scripts don't need to explicitly wait because the D1/D2/D3 bu
 
 | Related family | Connection |
 |---------------|------------|
-| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | Shares the `code_00E398` velocity lookup table (`unk29_list_01C3B9`) |
+| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | Shares the `GetMovePattern` velocity lookup table (`move_patterns`) |
 | [Script Yield / Resume](script_yield.md) `[CB]`–`[D0]` | D1–D3 use the same busy-wait yield pattern (`DEC $2C; STA $28; PLA; PLA; RTL`); D0 is often used alongside D1 for timing |

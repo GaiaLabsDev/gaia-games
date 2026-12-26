@@ -25,10 +25,10 @@ Teleport the current actor, request/queue map loads, and branch on the current m
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `17` | `teleport_xy_facing` | 127 | high | Byte, Byte, Byte | `code_00A4CE` |
-| `18` | `request_map` | 127 | high | Word, Byte×4 | `code_00A4F6` |
-| `19` | `queue_map_alt` | 1 | high | Word, Byte×4 | `code_00A52B` |
-| `1A` | `branch_if_map` | 107 | high | Word, &Code | `code_00A55A` |
+| `17` | `teleport_xy_facing` | 127 | high | Byte, Byte, Byte | `CopTeleportXyFacing` |
+| `18` | `request_map` | 127 | high | Word, Byte×4 | `CopRequestMap` |
+| `19` | `queue_map_alt` | 1 | high | Word, Byte×4 | `CopQueueMapAlt` |
+| `1A` | `branch_if_map` | 107 | high | Word, &Code | `CopBranchIfMap` |
 
 **Family call-site total:** 362
 
@@ -48,7 +48,7 @@ ASL $05AA
 STZ $05A6              ; request cleared
 LDA $05AC
 JSR $&code_0097F8      ; fade / entrance mode from $05AC
-; if $05AC < $0A and $05B6 < $0A → also run door/spawn helper code_00833F
+; if $05AC < $0A and $05B6 < $0A → also run door/spawn helper CheckMapExits
 ```
 
 Camera follow (`code_00F9BD`) prefers `$05BC`/`$05C0` when either is non-zero; else `$05BA`/`$05BE`; else live player (`code_00FA5E`).
@@ -60,7 +60,7 @@ Camera follow (`code_00F9BD`) prefers `$05BC`/`$05C0` when either is non-zero; e
 - **Confidence:** high
 - **Preferred name:** `teleport_xy_facing`
 - **Aliases:** `warp_xy`, `place_xy_facing`, `set_pos_facing`
-- **Handler:** `code_00A4CE` @ `extracted/system/chunk_008000.asm:4999-5019`
+- **Handler:** `CopTeleportXyFacing` @ `extracted/system/chunk_008000.asm:4999-5019`
 - **Parameters:** `Byte` x, `Byte` y, `Byte` facing
 - **Usage count:** 127
 
@@ -78,18 +78,18 @@ Does **not** mark the new tile solid — scripts often follow with `COP [44]` (`
 
 ```asm
 ; Handler (complete)
-code_00A4CE {
+CopTeleportXyFacing {
     TYX
     LDA $00
     STA $34                 ; old X for occupancy clear
     LDA $02
     STA $36                 ; old Y
     JSR $&code_00E2D2       ; clear solid at old cell
-    JSR $&code_00E510       ; x
+    JSR $&ReadOperandByteSx16       ; x
     CLC
     ADC #$0008
     STA $00
-    JSR $&code_00E510       ; y
+    JSR $&ReadOperandByteSx16       ; y
     STA $02
     LDA [$2C]
     INC $2C
@@ -124,7 +124,7 @@ COP [1D] ( &string_… )
 | Pairs with | `[44]` solid_on; `[16]` tests same packing; `[10]` player-at-cell |
 | vs walk COPs | Instant — no anim / path |
 
-- **JSR:** `code_00E2D2`, `code_00E510`
+- **JSR:** `code_00E2D2`, `ReadOperandByteSx16`
 - **Source examples:**
   - `rococo/tunnel_entrance/actor_05F686.asm:14-15` — `#07,#26,#00` then `[44]`
   - `native_village/elders_hut/actor_07D0D7.asm:47` — `#07,#08,#01`
@@ -137,7 +137,7 @@ COP [1D] ( &string_… )
 - **Confidence:** high
 - **Preferred name:** `request_map`
 - **Aliases:** `load_map`, `enter_map`, `setup_camera_or_scroll` (legacy; too narrow)
-- **Handler:** `code_00A4F6` @ `extracted/system/chunk_008000.asm:5021-5044`
+- **Handler:** `CopRequestMap` @ `extracted/system/chunk_008000.asm:5021-5044`
 - **Parameters:** `Word` map_id, `Byte` mode (`$05AC`), `Byte` param (`$05B6`), `Byte` cam_x (`$05BA`), `Byte` cam_y (`$05BE`)
 - **Usage count:** 127
 
@@ -158,7 +158,7 @@ The COP itself does **not** load the map; it only arms `$05A6`. Scripts usually 
 
 ```asm
 ; Handler (complete)
-code_00A4F6 {
+CopRequestMap {
     TYX
     LDA [$2C]
     INC $2C
@@ -172,9 +172,9 @@ code_00A4F6 {
     INC $2C
     AND #$00FF
     STA $05B6              ; param
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05BA              ; cam/spawn X
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05BE              ; cam/spawn Y
     STZ $05BC
     STZ $05C0              ; clear alt cam
@@ -225,7 +225,7 @@ Common middle pairs: `#08,#01`, `#01,#01`, `#04,#01`, `#04,#00`, …
 - **Confidence:** high (handler clear; **1** call site; apply paths verified)
 - **Preferred name:** `queue_map_alt`
 - **Aliases:** `request_map_alt`, `setup_camera_alt` (legacy)
-- **Handler:** `code_00A52B` @ `extracted/system/chunk_008000.asm:5046-5067`
+- **Handler:** `CopQueueMapAlt` @ `extracted/system/chunk_008000.asm:5046-5067`
 - **Parameters:** `Word` map_id, `Byte`, `Byte`, `Byte`, `Byte` → `$05E8`, `$05E0`, `$05E2`, `$05E4`, `$05E6`
 - **Usage count:** 1
 
@@ -243,7 +243,7 @@ Same five-field shape as `[18]`, but into the **alt / deferred** block:
 
 ```asm
 ; Handler (complete)
-code_00A52B {
+CopQueueMapAlt {
     TYX
     LDA [$2C]
     INC $2C
@@ -257,9 +257,9 @@ code_00A52B {
     INC $2C
     AND #$00FF
     STA $05E2
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05E4
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05E6
     LDA $2C
     STA $02, S
@@ -308,7 +308,7 @@ RTL
 - **Confidence:** high
 - **Preferred name:** `branch_if_map`
 - **Aliases:** `branch_if_map_id`, `branch_if_state_05A8`, `if_scene`
-- **Handler:** `code_00A55A` @ `extracted/system/chunk_008000.asm:5069-5093`
+- **Handler:** `CopBranchIfMap` @ `extracted/system/chunk_008000.asm:5069-5093`
 - **Parameters:** `Word` (map id + optional `$8000` invert), `&Code`
 - **Usage count:** 107
 
@@ -321,11 +321,11 @@ Compares the operand to **`$05A8`** (current map / scene id, set when a `[18]`/`
 | `#$00xx` (bit15 clear) | `$05A8 == xx` |
 | `#$80xx` (bit15 set) | `$05A8 != xx` |
 
-Miss → `code_009F00` (skip `&Code`). Match → `STA $02,S` with `&Code`.
+Miss → `CopReturnSkip2` (skip `&Code`). Match → `STA $02,S` with `&Code`.
 
 ```asm
 ; Handler (complete)
-code_00A55A {
+CopBranchIfMap {
     TYX
     LDA [$2C]
     INC $2C
@@ -337,7 +337,7 @@ code_00A55A {
     CMP $05A8
     BEQ take
   skip:
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 
   take:
     LDA [$2C]

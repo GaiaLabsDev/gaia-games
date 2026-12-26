@@ -41,14 +41,14 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 
 | Routine | Purpose |
 |---------|---------|
-| `code_00E55E` | Spawn child scroll actor (`[68]`) |
-| `code_00E535` | Spawn child scroll actor (`[6A]`) |
-| `code_00E510` | Compute delta position from operand |
-| `code_00E398` | Set scroll direction/speed |
+| `AllocateActorAfter` | Spawn child scroll actor (`[68]`) |
+| `AllocateActorBefore` | Spawn child scroll actor (`[6A]`) |
+| `ReadOperandByteSx16` | Compute delta position from operand |
+| `GetMovePattern` | Set scroll direction/speed |
 | `code_04BC6C` | Scroll animation routine (for `[68]`) |
 | `code_04BC40` | Scroll animation routine (for `[6A]`) |
-| `code_00DBEF` | Test flag in `$0730` bitfield (carry = set) |
-| `code_00DBBD` | Set/clear flag in `$0730` bitfield |
+| `TestEventFlag` | Test flag in `$0730` bitfield (carry = set) |
+| `WriteEventFlag` | Set/clear flag in `$0730` bitfield |
 | `code_04BB8D` | Screen effect child body (`[6C]` — color math / windowing) |
 | `code_04BBC5` | Screen effect cleanup (reset `WOBJSEL`/`WH2`/`WH3`, self-destruct) |
 
@@ -69,12 +69,12 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `68` | `camera_scroll` | 44 | high | Byte, Byte, Byte, Byte | `code_00B744` |
-| `69` | `camera_return` | 10 | high | Byte | `code_00B7C2` |
-| `6A` | `screen_shake` | 15 | high | Byte×10 | `code_00B807` |
-| `6B` | `camera_scroll_await` | 2 | high | Word, Byte×6 | `code_00B906` |
-| `6C` | `spawn_screen_effect` | 6 | high | Byte | `code_00B9D2` |
-| `6D` | `camera_y_shake` | 45 | high | (none; uses `$30`) | `code_00BA04` |
+| `68` | `camera_scroll` | 44 | high | Byte, Byte, Byte, Byte | `CopCameraScroll` |
+| `69` | `camera_return` | 10 | high | Byte | `CopCameraReturn` |
+| `6A` | `screen_shake` | 15 | high | Byte×10 | `CopScreenShake` |
+| `6B` | `camera_scroll_await` | 2 | high | Word, Byte×6 | `CopCameraScrollAwait` |
+| `6C` | `spawn_screen_effect` | 6 | high | Byte | `CopSpawnScreenEffect` |
+| `6D` | `camera_y_shake` | 45 | high | (none; uses `$30`) | `CopCameraYShake` |
 
 **Family call-site total:** 122
 
@@ -83,7 +83,7 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 #### COP [68] — `camera_scroll` (start/continue camera pan)
 
 - **Preferred name:** `camera_scroll`
-- **Handler:** `code_00B744`
+- **Handler:** `CopCameraScroll`
 - **Parameters:** `Byte` mode, `Byte` delta_x, `Byte` delta_y, `Byte` speed
 - **Usage count:** 44
 
@@ -115,7 +115,7 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 #### COP [69] — `camera_return` (scroll back to original position)
 
 - **Preferred name:** `camera_return`
-- **Handler:** `code_00B7C2`
+- **Handler:** `CopCameraReturn`
 - **Parameters:** `Byte` direction
 - **Usage count:** 10
 
@@ -139,7 +139,7 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 #### COP [6A] — `screen_shake` (scroll bounds interpolation)
 
 - **Preferred name:** `screen_shake`
-- **Handler:** `code_00B807`
+- **Handler:** `CopScreenShake`
 - **Parameters:** `Byte`×10
 - **Usage count:** 15
 
@@ -170,7 +170,7 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 
 - **Preferred name:** `camera_scroll_await`
 - **Aliases:** `scroll_bounds_wait`, `camera_phase2`
-- **Handler:** `code_00B906`
+- **Handler:** `CopCameraScrollAwait`
 - **Parameters:** `Word` flag, `Byte` speed, `Byte` step, `Byte` bound_top, `Byte` bound_bot, `Byte` bound_left, `Byte` bound_right
 - **Usage count:** 2
 
@@ -189,10 +189,10 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 ##### How it works
 
 1. Read Word operand (flag id). If `#$FFFF`, skip flag test.
-2. Otherwise, `JSR code_00DBEF` — test flag in `$0730` bitfield. If not set, yield & retry.
+2. Otherwise, `JSR TestEventFlag` — test flag in `$0730` bitfield. If not set, yield & retry.
 3. Decrement `$30`. If nonzero, yield & retry (pre-wait countdown).
 4. When ready: read remaining 6 Byte operands. Run the same 4-bound interpolation as `[6A]`.
-5. On convergence: `JSR code_00DBBD` with `#$0322` (bit 15 clear = **clear** flag). Skip remaining 4 bytes and continue.
+5. On convergence: `JSR WriteEventFlag` with `#$0322` (bit 15 clear = **clear** flag). Skip remaining 4 bytes and continue.
 
 ##### Difference from `[6A]`
 
@@ -212,23 +212,23 @@ The pair `[6A]` + `[6B]` forms a two-phase cinematic: `[6A]` shakes and sets `#$
 | `credits/credits_inventors/actor_04D524.asm:34` | `#$FFFF, #01, #01, #80, #80, #50, #50` | Unconditional, speed 1 |
 
 - **WRAM:** `$0890`, `$0892`, `$0894`, `$0896`, `$0898`, `$28`, `$2C`, `$30`, `$32`, `$34`
-- **JSR:** `code_00DBEF`, `code_00DBBD`
+- **JSR:** `TestEventFlag`, `WriteEventFlag`
 
 #### COP [6C] — `spawn_screen_effect` (screen flash / color-math child)
 
 - **Preferred name:** `spawn_screen_effect`
 - **Aliases:** `screen_flash`, `color_effect`
-- **Handler:** `code_00B9D2`
+- **Handler:** `CopSpawnScreenEffect`
 - **Parameters:** `Byte` duration (frames)
 - **Usage count:** 6
 
 ##### What it does
 
-1. `JSR code_00E535` — allocate child actor slot
+1. `JSR AllocateActorBefore` — allocate child actor slot
 2. Set child code body to `code_04BB8D` (`$0028,X` / `$002A,X`)
 3. Read Byte operand → store in child's `$0022,X` (duration/timer)
 4. Store parent actor index in child's `$7F0022,X`
-5. `JSR code_00DBBD` with `#$8323` (bit 15 set = **set** flag `#$0323`)
+5. `JSR WriteEventFlag` with `#$8323` (bit 15 set = **set** flag `#$0323`)
 6. Continue script
 
 ##### `code_04BB8D` — screen effect child
@@ -256,14 +256,14 @@ The child actor configures SNES color math (`COLDATA`) and windowing (`WOBJSEL`,
 
 - **WRAM:** `$0022`, `$0028`, `$002A`, `$0884`, `$0886`, `$0EF4`
 - **Actor RAM:** `$7F0022,X`
-- **JSR:** `code_00E535`, `code_00DBBD`
+- **JSR:** `AllocateActorBefore`, `WriteEventFlag`
 - **SNES regs:** `WOBJSEL` (`$2125`), `COLDATA` (`$2132`), `WH2` (`$2127`), `WH3` (`$2128`)
 
 #### COP [6D] — `camera_y_shake` (vertical camera jitter)
 
 - **Preferred name:** `camera_y_shake`
 - **Aliases:** `screen_jitter`, `quake_y`
-- **Handler:** `code_00BA04`
+- **Handler:** `CopCameraYShake`
 - **Parameters:** none (uses pre-loaded `$30` as frame counter)
 - **Usage count:** 45
 
@@ -318,7 +318,7 @@ Each frame: `DEC $30` → if negative, done. Otherwise `$30 AND #$0003` indexes 
   │                                                       │
   │  [68] camera_scroll ──► spawn child actor             │
   │       $080A/$080E → $7F1030/$7F1032 (save)            │
-  │       $0034/$0036 (target) via code_00E510            │
+  │       $0034/$0036 (target) via ReadOperandByteSx16            │
   │       code_04BC6C (scroll anim)                       │
   │                                                       │
   │  [69] camera_return ──► $7F1030/$7F1032 → target      │

@@ -22,8 +22,8 @@ Independent chase AI toward the player using a separate slot pool (max **8**), n
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `2F` | `chase_step` | 2 | high | (none) | `code_00AAD6` |
-| `30` | `chase_step_anim` | 1 | high | Byte, Byte | `code_00AABA` |
+| `2F` | `chase_step` | 2 | high | (none) | `CopChaseStep` |
+| `30` | `chase_step_anim` | 1 | high | Byte, Byte | `CopChaseStepAnim` |
 
 **Family call-site total:** 3
 
@@ -34,15 +34,15 @@ Independent chase AI toward the player using a separate slot pool (max **8**), n
 - **Confidence:** high
 - **Preferred name:** `chase_step`
 - **Aliases:** `flock_step`, `herd_step`, `no_operand` (old stub)
-- **Handler:** `code_00AAD6` → fall into `code_00AADD` @ `extracted/system/chunk_008000.asm:5902-6204`
+- **Handler:** `CopChaseStep` → fall into `code_00AADD` @ `extracted/system/chunk_008000.asm:5902-6204`
 - **Parameters:** (none) — forces `$0004`/`$0006` = 0
 - **Usage count:** 2
-- **Related:** `COP [30]` (`code_00AABA`) is the same AI with custom `$0004`/`$0006` (1 use)
+- **Related:** `COP [30]` (`CopChaseStepAnim`) is the same AI with custom `$0004`/`$0006` (1 use)
 
 ##### What it does
 
 ```asm
-code_00AAD6 {
+CopChaseStep {
     TYX
     STZ $0004
     STZ $0006
@@ -116,14 +116,14 @@ chase:
 - **Confidence:** high
 - **Preferred name:** `chase_step_anim`
 - **Aliases:** `chase_step_ex`, `cop_30`
-- **Handler:** `code_00AABA` @ `extracted/system/chunk_008000.asm:5887-5900` → `code_00AADD`
+- **Handler:** `CopChaseStepAnim` @ `extracted/system/chunk_008000.asm:5887-5900` → `code_00AADD`
 - **Parameters:** `#anim_base, #bounce_add` (same encoding as `[29]` / `[2E]`)
 - **Usage count:** 1
 
 ##### What it does
 
 ```asm
-code_00AABA {
+CopChaseStepAnim {
     TYX
     LDA [$2C]
     INC $2C

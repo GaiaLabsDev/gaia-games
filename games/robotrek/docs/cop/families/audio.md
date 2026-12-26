@@ -24,14 +24,14 @@ Background music queue (`$0872`/`$0870`) and SFX latch (`$0878`/`$0879` → `$AP
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `3C` | `play_music` | 37 | high | Byte | `code_00AE64` |
-| `3D` | `play_music_fade` | 7 | high | Byte | `code_00AE91` |
-| `3E` | `restore_music` | 31 | high | Byte | `code_00AEBE` |
-| `3F` | `apu_write_0` | 0 | high | Byte | `code_00AEF7` |
-| `40` | `apu_write_1` | 0 | high | Byte | `code_00AF0B` |
-| `41` | `queue_sfx_3` | 277 | high | u8 | `code_00AF1F` |
-| `42` | `queue_sfx_2` | 98 | high | u8 | `code_00AF33` |
-| `43` | `queue_sfx_word` | 0 | high | Word | `code_00AF47` |
+| `3C` | `play_music` | 37 | high | Byte | `CopPlayMusic` |
+| `3D` | `play_music_fade` | 7 | high | Byte | `CopPlayMusicFade` |
+| `3E` | `restore_music` | 31 | high | Byte | `CopRestoreMusic` |
+| `3F` | `apu_write_0` | 0 | high | Byte | `CopApuWrite0` |
+| `40` | `apu_write_1` | 0 | high | Byte | `CopApuWrite1` |
+| `41` | `queue_sfx_3` | 277 | high | u8 | `CopQueueSfx3` |
+| `42` | `queue_sfx_2` | 98 | high | u8 | `CopQueueSfx2` |
+| `43` | `queue_sfx_word` | 0 | high | Word | `CopQueueSfxWord` |
 
 **Family call-site total:** 450
 
@@ -42,21 +42,21 @@ Background music queue (`$0872`/`$0870`) and SFX latch (`$0878`/`$0879` → `$AP
 - **Confidence:** high
 - **Preferred name:** `play_music`
 - **Aliases:** `queue_bgm`, `set_byte_reg` (old misnomer)
-- **Handler:** `code_00AE64` @ `extracted/system/chunk_008000.asm:6449-6472`
+- **Handler:** `CopPlayMusic` @ `extracted/system/chunk_008000.asm:6449-6472`
 - **Parameters:** `Byte` track_id (1-based)
 - **Usage count:** 37
 
 ##### What it does
 
 ```asm
-code_00AE64 {
+CopPlayMusic {
     TYX
     SEP #$20
     PHX
     LDX #$000A
-    JSL $@code_008297          ; queue slot = $0A
+    JSL $@SetDeferredTask          ; queue slot = $0A
     LDY #$&code_008614         ; ★ hard-stop loader
-    JSL $@code_008277          ; $00D1,X ← callback
+    JSL $@SetTaskEntry          ; $00D1,X ← callback
     PLX
     REP #$20
     LDA [$2C]
@@ -114,7 +114,7 @@ RTL
 - **Confidence:** high
 - **Preferred name:** `play_music_fade`
 - **Aliases:** `queue_bgm_fade`, `set_byte_reg_alt` (old)
-- **Handler:** `code_00AE91` @ `extracted/system/chunk_008000.asm:6474-6497`
+- **Handler:** `CopPlayMusicFade` @ `extracted/system/chunk_008000.asm:6474-6497`
 - **Parameters:** `Byte` track_id
 - **Usage count:** 7
 
@@ -151,7 +151,7 @@ Softer transition into a new track — used for scene BGM changes (`#0D` ×5, al
 - **Confidence:** high
 - **Preferred name:** `restore_music` (primary use `#FF`); non-`$FF` = set sticky and play `id+1`
 - **Aliases:** `play_music_ex`, `set_byte_ff_mask` (old)
-- **Handler:** `code_00AEBE` @ `extracted/system/chunk_008000.asm:6499-6528`
+- **Handler:** `CopRestoreMusic` @ `extracted/system/chunk_008000.asm:6499-6528`
 - **Parameters:** `Byte` — `#FF` restore, or sticky id
 - **Usage count:** 31 (`#FF` ×30, `#0C` ×1)
 
@@ -208,14 +208,14 @@ Encoding matches `[3C]`’s sticky rule (`sticky = play−1`). One non-restore s
 - **Confidence:** high (handler is unambiguous; **0** script sites)
 - **Preferred name:** `apu_write_0`
 - **Aliases:** `apu_cmd`, `write_apuio0`
-- **Handler:** `code_00AEF7` @ `extracted/system/chunk_008000.asm:6530-6541`
+- **Handler:** `CopApuWrite0` @ `extracted/system/chunk_008000.asm:6530-6541`
 - **Parameters:** `Byte` value → `$APUIO0` (`$2140`)
 - **Usage count:** 0 (not in `regions/us/copdef.json`; jump-table slot exists)
 
 ##### What it does
 
 ```asm
-code_00AEF7 {
+CopApuWrite0 {
     TYX
     LDA [$2C]
     INC $2C
@@ -261,14 +261,14 @@ Likely a debug / low-level escape hatch left in the dispatch table.
 - **Confidence:** high (handler clear; **0** script sites)
 - **Preferred name:** `apu_write_1`
 - **Aliases:** `write_apuio1`
-- **Handler:** `code_00AF0B` @ `extracted/system/chunk_008000.asm:6543-6554`
+- **Handler:** `CopApuWrite1` @ `extracted/system/chunk_008000.asm:6543-6554`
 - **Parameters:** `Byte` value → `$APUIO1` (`$2141`)
 - **Usage count:** 0 (not in `regions/us/copdef.json`; jump-table slot exists)
 
 ##### What it does
 
 ```asm
-code_00AF0B {
+CopApuWrite1 {
     TYX
     LDA [$2C]
     INC $2C
@@ -311,7 +311,7 @@ Adjacent audio ops, different layers:
 - **Confidence:** high (handler + NMI drain path)
 - **Preferred name:** `queue_sfx_3`
 - **Aliases:** `play_sfx_hi`, `sfx_apuio3`, `set_0879`
-- **Handler:** `code_00AF1F` @ `extracted/system/chunk_008000.asm:6522-6533`
+- **Handler:** `CopQueueSfx3` @ `extracted/system/chunk_008000.asm:6522-6533`
 - **Parameters:** `Byte` sfx / command id
 - **Usage count:** 277 (34 distinct values)
 - **Pairs with:** `[42]` (low byte); drained together as a word by NMI
@@ -319,7 +319,7 @@ Adjacent audio ops, different layers:
 ##### What it does
 
 ```asm
-code_00AF1F {
+CopQueueSfx3 {
     TYX
     LDA [$2C]
     INC $2C
@@ -404,7 +404,7 @@ Scripts occasionally pair both ports in one beat (`[42]` then `[41]`, or the rev
 - **Confidence:** high
 - **Preferred name:** `queue_sfx_2`
 - **Aliases:** `play_sfx_lo`, `sfx_apuio2`, `set_0878`
-- **Handler:** `code_00AF33` @ `extracted/system/chunk_008000.asm:6535-6546`
+- **Handler:** `CopQueueSfx2` @ `extracted/system/chunk_008000.asm:6535-6546`
 - **Parameters:** `Byte` sfx / command id
 - **Usage count:** 98 (18 distinct values)
 - **Pairs with:** `[41]` (high byte); same NMI drain as above
@@ -412,7 +412,7 @@ Scripts occasionally pair both ports in one beat (`[42]` then `[41]`, or the rev
 ##### What it does
 
 ```asm
-code_00AF33 {
+CopQueueSfx2 {
     TYX
     LDA [$2C]
     INC $2C
@@ -479,14 +479,14 @@ Top operands (98 sites):
 - **Confidence:** high (handler unambiguous; **0** script sites)
 - **Preferred name:** `queue_sfx_word`
 - **Aliases:** `set_sfx_word`, `sfx_apuio23`, `set_0878_word`
-- **Handler:** `code_00AF47` @ `extracted/system/chunk_008000.asm:6548-6557`
+- **Handler:** `CopQueueSfxWord` @ `extracted/system/chunk_008000.asm:6548-6557`
 - **Parameters:** `Word` — both `$0878` (lo) and `$0879` (hi) in one store
 - **Usage count:** 0 (not in `regions/us/copdef.json`; jump-table slot exists)
 
 ##### What it does
 
 ```asm
-code_00AF47 {
+CopQueueSfxWord {
     TYX
     LDA [$2C]
     INC $2C

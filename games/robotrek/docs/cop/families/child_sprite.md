@@ -27,12 +27,12 @@ Two axes of variation:
 
 All four handlers share the same core allocation sequence:
 
-1. **Spritemap bank lookup:** Read `$7F2002,X` (parent actor's spritemap bank override). Call `code_04FDDD` to allocate a free child sprite slot from the pool. If the override is zero, default to `unk36_list_108000`.
-2. **Store spritemap pointers:** Write the bank address to `$7F0DF0,X` (lo) and bank byte `#$*unk36_list_108000` to `$7F0E08,X` (hi).
+1. **Spritemap bank lookup:** Read `$7F2002,X` (parent actor's spritemap bank override). Call `code_04FDDD` to allocate a free child sprite slot from the pool. If the override is zero, default to `effect_anims`.
+2. **Store spritemap pointers:** Write the bank address to `$7F0DF0,X` (lo) and bank byte `#$*effect_anims` to `$7F0E08,X` (hi).
 3. **Read tile/frame operands:** Store animation frame id into `$7F0D30,X`. For word variants, also store extra tile data into `$7F0D60,X`.
 4. **Store parent reference:** Save the parent actor's stack pointer (return address) into `$7F0E20,X`.
 5. **Palette offset:** Read byte 2 — if nonzero, compute `$04 << 4` and store to `$7F0DD8,X` (palette offset). If zero, clear `$7F0DD8,X`.
-6. **Render setup:** Call `code_08E757` (load animation frame data — tiles, palette, size) and `code_08E805` (queue VRAM DMA transfer).
+6. **Render setup:** Call `LoadEffectFrame` (load animation frame data — tiles, palette, size) and `code_08E805` (queue VRAM DMA transfer).
 7. **Link parent → child:** Store `child_slot + 1` into parent's `$7F0020,X`.
 8. **Exit:** `RTI` (continue) for guarded variants, `PLA PLA RTL` (yield) for unguarded variants.
 
@@ -41,7 +41,7 @@ All four handlers share the same core allocation sequence:
 ```asm
     JSR $&code_00E616      ; check if child actor is alive
     BCC loc_spawn          ; carry clear → no child, proceed
-    JMP $&code_009F00      ; carry set → child exists, skip operands
+    JMP $&CopReturnSkip2      ; carry set → child exists, skip operands
 ```
 
 `code_00E616` reads `$7F0020,X` (parent's child link), decrements it, then checks if the child's `$7F0E20,X` matches the parent. If the child is still alive and linked, spawn is skipped and operands are consumed without effect.
@@ -52,10 +52,10 @@ All four handlers share the same core allocation sequence:
 |-------|------|
 | `code_00E616` | Child-alive guard — returns C=1 if child still active |
 | `code_04FDDD` | Allocate a free slot from the child sprite pool (`$7F0E20`–`$7F0E36`, max 12 slots) |
-| `code_08E757` | Load animation frame data from spritemap table into `$7F0D78`/`$7F0D90`/`$7F0DA8` |
+| `LoadEffectFrame` | Load animation frame data from spritemap table into `$7F0D78`/`$7F0D90`/`$7F0DA8` |
 | `code_08E805` | Queue VRAM DMA for the loaded sprite tiles |
 | `code_08F322` | Spritemap setup (used by `[8B]`, not by this family) |
-| `code_009F00` | Skip 2 operand bytes and continue (used by guard skip path) |
+| `CopReturnSkip2` | Skip 2 operand bytes and continue (used by guard skip path) |
 
 ### Actor fields written (child slot)
 
@@ -78,7 +78,7 @@ All four handlers share the same core allocation sequence:
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_guarded`
-- **Handler:** `code_00BFFB` @ chunk_008000.asm:9061–9112
+- **Handler:** `CopSpawnChildGuarded` @ chunk_008000.asm:9061–9112
 - **Parameters:** `Byte` (tile_frame), `Byte` (palette_flag)
 - **Usage count:** 5
 
@@ -103,7 +103,7 @@ Call sites: `chunk_038000.asm` (battle), `actor_04BADE` (system), `chunk_048000.
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_guarded_w`
-- **Handler:** `code_00C062` @ chunk_008000.asm:9114–9141
+- **Handler:** `CopSpawnChildGuardedW` @ chunk_008000.asm:9114–9141
 - **Parameters:** `Byte` (tile_frame), `Byte` (extra_tile), `Byte` (palette_flag)
 - **Usage count:** 10
 
@@ -117,7 +117,7 @@ Call sites: `chunk_0B8000.asm` (1 site), `chunk_038000.asm` (9 sites — battle 
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child`
-- **Handler:** `code_00C09C` @ chunk_008000.asm:9143–9191
+- **Handler:** `CopSpawnChild` @ chunk_008000.asm:9143–9191
 - **Parameters:** `Byte` (tile_frame), `Byte` (palette_flag)
 - **Usage count:** 40
 
@@ -138,7 +138,7 @@ Most call sites use `palette_flag = #00` (no palette offset). Always followed by
 
 - **Confidence:** high
 - **Preferred name:** `spawn_child_w`
-- **Handler:** `code_00C0FD` @ chunk_008000.asm:9192–9217
+- **Handler:** `CopSpawnChildW` @ chunk_008000.asm:9192–9217
 - **Parameters:** `Byte` (tile_frame), `Byte` (extra_tile), `Byte` (palette_flag)
 - **Usage count:** 5
 
@@ -163,7 +163,7 @@ Call sites: `hacker_fortress/return_to_quintenix`, `boot/prologue_androids` (2 s
 - `[8F]` is by far the most common (40 sites), used for general-purpose visual effects.
 - All four ops share `code_04FDDD` for slot allocation (max 12 child slots at `$7F0E20`–`$7F0E36`).
 - The `$7F0020,X` parent link allows the parent to track and poll its child. Many call sites read `$7F0022,X` → `$0006,Y` to check if the child has finished.
-- `$7F2002,X` provides a spritemap bank override — if the parent has set it (e.g., to `unk36_list_10D000`), the child uses that bank; otherwise defaults to `unk36_list_108000`.
+- `$7F2002,X` provides a spritemap bank override — if the parent has set it (e.g., to `effect_anims_10D000`), the child uses that bank; otherwise defaults to `effect_anims`.
 
 ## Relationship to other families
 

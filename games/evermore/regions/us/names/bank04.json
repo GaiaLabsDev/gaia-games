@@ -1,0 +1,23 @@
+{
+    "276596": "weapon_table",
+    "276628": "armor_table",
+    "276710": "weapon_data",
+    "277050": "object_script_table",
+    "277250": "armor_data",
+    "284834": "formula_scripts",
+    "285092": "weapon_flag_addresses",
+    "285120": "weapon_flag_masks",
+    "285148": "weapon_groups",
+    "285202": "charm_icons",
+    "285262": "trade_good_icons",
+    "285316": "consumable_use_values",
+    "285330": "consumable_use_effects",
+    "285344": "consumable_heal_amounts",
+    "285596": "alchemy_level_progress",
+    "285605": "alchemy_level_multiplier",
+    "286103": "formula_script_table",
+    "286175": "formula_use_effects",
+    "286245": "formula_object_values",
+    "286315": "formula_power",
+    "286751": "formula_recipes"
+}

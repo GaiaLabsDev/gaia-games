@@ -57,7 +57,7 @@ Solid arrows are the run order (`RunActors`, `KillAllOtherActors`); dashed arrow
 
 The actors' drawing (`BuildOamFromActors`, `BuildActorSprites`, `SetActorAnimFrame`) and their hit rules (`engine_combat_hits`) are separate subjects ([sprites-oam-animation.md](sprites-oam-animation.md) for the drawing); this document stops where the sorted draw list is finished.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own.
 
 **Related:** [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [cop/index.md](../cop/index.md)
 
@@ -313,7 +313,7 @@ No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I044_questions.md`: OQ-I044-1 (why `InitSceneState` runs `RunActors` twice), OQ-I044-2 (the free-stack end marker at `$1880`), OQ-I044-3 (whether the pool ever fills), OQ-I044-4 (the "after"/"before" names run against the run order), OQ-I044-5 (the four lists without a hero row) OQ-I044-6 (`$1A` bit `$1000` is never set) and OQ-I044-7 (a clone inherits the lair slot in `$32`). Earlier questions this document relies on: OQ-I005-20, OQ-I006-23.
+The questions this document could not settle are in [open questions, I044](../walkthrough/open-questions.md#i044): OQ-I044-1 (why `InitSceneState` runs `RunActors` twice), OQ-I044-2 (the free-stack end marker at `$1880`), OQ-I044-3 (whether the pool ever fills), OQ-I044-4 (the "after"/"before" names run against the run order), OQ-I044-5 (the four lists without a hero row) OQ-I044-6 (`$1A` bit `$1000` is never set) and OQ-I044-7 (a clone inherits the lair slot in `$32`). Earlier questions this document relies on: OQ-I005-20, OQ-I006-23.
 
 ---
 

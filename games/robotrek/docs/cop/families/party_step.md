@@ -16,7 +16,7 @@ Three system-only opcodes implementing directional tile-aware movement for party
 
 Probes tiles in a facing-dependent direction and classifies the terrain type into `$30`. On passable terrain, skips the &Code operand and continues. On blocked, branches to &Code.
 
-### Handler: `code_00D4BA`
+### Handler: `CopTileScanClassify`
 
 ```
 TYX
@@ -114,7 +114,7 @@ All 17 call sites use `Byte = #00` (perpendicular scan mode). The along-facing m
 
 Initiates a directional movement step for a party member. Checks tile passability in a facing-dependent direction, then sets velocity and animation. The Byte operand encodes both direction and step count.
 
-### Handler: `code_00D538`
+### Handler: `CopPartyStepStart`
 
 ```
 TYX
@@ -217,7 +217,7 @@ LDA [$2C] : STA $02,S : RTI       ; jump to &Code
 
 Decrements the direction counter in `$7F0028,X` and yields. When the counter reaches 1 (which computes to 0), the movement is complete and the script continues.
 
-### Handler: `code_00D5B3`
+### Handler: `CopPartyStepTick`
 
 ```
 TYX

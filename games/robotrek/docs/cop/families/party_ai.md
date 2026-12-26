@@ -31,7 +31,7 @@ Each slot holds a pointer to an entity; 0 = empty. Entity `$7F0008,X` identifies
 
 Searches primary entity slots for a matching party member, trying the actor's own slot first, then adjacent slots (wrapping 0↔4). Branches to one of three inline targets based on which slot was found.
 
-### Handler: `code_00D2B9`
+### Handler: `CopBranchPartySlot`
 
 ```
 TYX
@@ -85,7 +85,7 @@ Scans `$0A02[0]`, `$0A02[2]`, `$0A02[4]` for an active entity (bit 7 of `$0006,X
 
 Branches to &Code if the previous party member (slot - 2) is NOT present in the secondary entity group.
 
-### Handler: `code_00D344`
+### Handler: `CopBranchNoPrevPartner`
 
 ```
 TYX
@@ -118,7 +118,7 @@ Scans `$0A02[6]`, `$0A02[8]`, `$0A02[10]` for an entity whose `$7F0008` matches 
 
 Branches to &Code if the next party member (slot + 2) is NOT present in the secondary entity group. Mirror of E4.
 
-### Handler: `code_00D360`
+### Handler: `CopBranchNoNextPartner`
 
 ```
 TYX
@@ -152,7 +152,7 @@ E4 and E5 almost always appear consecutively (same &Code or complementary target
 
 Branches to &Code if the actor's state field `$7F0006,X` equals the Byte operand.
 
-### Handler: `code_00D3A4`
+### Handler: `CopBranchIfState`
 
 ```
 TYX
@@ -201,7 +201,7 @@ All 20 call sites are in `chunk_038000.asm` — player controller state dispatch
 
 Sets actor state `$7F100C,X` from Byte operand, saves &Code as resume point, sets a 2-frame delay, and yields.
 
-### Handler: `code_00D3C8`
+### Handler: `CopSetStateYield`
 
 ```
 TYX
@@ -246,7 +246,7 @@ PLA : PLA : RTL                    ; yield
 
 Branches to &Code if a target party member is within a facing-adjusted distance threshold.
 
-### Handler: `code_00D3E4`
+### Handler: `CopBranchPartyNear`
 
 ```
 TYX : PHX
@@ -329,7 +329,7 @@ The **most-used** op in this family (90 sites, 41%). Used at the start of party 
 
 Unused reverse-facing variant of E8.
 
-### Handler: `code_00D474`
+### Handler: `CopBranchPartyNearBehind`
 
 Computes the actor's edge X position using the **opposite** facing logic from E8 (right edge when facing right, left edge when facing left — i.e., the actor's back side). Then jumps directly into E8's distance comparison code (`code_00D427` / `loc_00D445`) with the facing branches swapped.
 

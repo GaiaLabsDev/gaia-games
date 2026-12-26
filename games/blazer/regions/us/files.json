@@ -146,7 +146,7 @@
         "unnamed_10": {
             "palette_09FFAD": {"start":655277,"end":655341,"type":"Palette"},
             "music_0BD265": {"start":774757,"end":778528,"type":"Music"},
-            "graphics_0C8000": {"start":819200,"end":821885,"type":"Bitmap","compressed":true},
+            "graphics_0C8000": {"start":819200,"end":821885,"type":"Bitmap","compressed":true,"view":{"codec":"mode7-tiles"}},
             "graphics_0D0942": {"start":854338,"end":856645,"type":"Bitmap","compressed":true},
             "spritemap_0D4F46": {"start":872262,"end":874318,"type":"Spritemap","compressed":true},
             "tilemap_0D75EA": {"start":882154,"end":884012,"type":"Tilemap","compressed":true},
@@ -159,7 +159,7 @@
             "palette_0C7FE0": {"start":819168,"end":819200,"type":"Palette"},
             "music_0C94E8": {"start":824552,"end":827141,"type":"Music"},
             "graphics_0CB2DC": {"start":832220,"end":834735,"type":"Bitmap","compressed":true},
-            "graphics_0D8729": {"start":886569,"end":888399,"type":"Bitmap","compressed":true},
+            "graphics_0D8729": {"start":886569,"end":888399,"type":"Bitmap","compressed":true,"view":{"codec":"snes-planar","bpp":2}},
             "spritemap_0F3595": {"start":996757,"end":997074,"type":"Spritemap","compressed":true},
             "palette_0F3D0B": {"start":998667,"end":998891,"type":"Palette"},
             "tilemap_0F62A9": {"start":1008297,"end":1008518,"type":"Tilemap","compressed":true},

@@ -4,14 +4,17 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 
 **This repository contains no ROMs and nothing extracted from one.** You need your own copy of each game.
 
+> **AI agents:** read [AGENTS.md](AGENTS.md) and run `npm start <game>` before you do anything else.
+
 | Game | Folder | Regions |
 |---|---|---|
 | Brain Lord | [games/brainlord](games/brainlord) | USA, Japan |
 | Illusion of Gaia | [games/iog](games/iog) | USA; Japan unfinished |
 | Robotrek | [games/robotrek](games/robotrek) | USA; Japan unfinished |
 | Romancing SaGa | [games/rs1](games/rs1) | Japan (Rev 1) |
+| Secret of Evermore | [games/evermore](games/evermore) | USA, in progress |
 | Soul Blazer | [games/blazer](games/blazer) | USA; Japan unfinished |
-| Terranigma | [games/terranigma](games/terranigma) | Europe, Japan |
+| Terranigma | [games/terranigma](games/terranigma) | Europe, in progress; Japan not mapped yet (raw bytes) |
 
 Questions, ideas or bug reports? Join the [GaiaLabs Discord](https://discord.com/invite/TbeN7YA2F7).
 
@@ -43,7 +46,7 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
 3. `npm run pack <game> <region>` writes the deltas, and copies assembly with code as it is. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
 
-**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
+**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. Exports `compression` and `codecs` hold the compression and the view codecs of the game: a view codec turns a file into pixels, colours or map cells, and back, for programs such as the ROM explorer (core guides 10 and 17). The commands here load it by themselves. It may import only other files in `types/`.
 
 ## Work on a game
 
@@ -68,24 +71,34 @@ Needs Node 22.18 or later.
 
    The names are `<GAME>_<REGION>_ROM`, with the folder names of the game and region: `IOG_US_ROM`, `RS1_JP_ROM`.
 
+`npm start <game>` then says whether the setup is complete.
+
 To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
 
 | Command | What it does |
 |---|---|
+| `npm start terranigma` | The first command of a session: checks the setup, says whether the tools changed, shows the state of the game and what to read |
 | `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary |
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
+| `npm run rebuild brainlord us -- --move-test` | A test build with every movable block moved and its old range filled (`--move-test=<block>,...`, `--fill=FF`): `move-test.sfc` and `move-test.json` in `local/<game>/rebuilt/<region>/`. Core guide 08, "Move test" |
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
+| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
+| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
+| `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
+| `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
-| `npm run names`, `merge`, `blocks` | Change names, notes and blocks from a JSON spec; same options |
+| `npm run audit -- --sanity --game=terranigma --region=eu` | Where the map contradicts itself or says less than it knows, with reasons and remedies. The gate cannot see this |
+| `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
+| `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
-| `npm run check` | Refuse files that must not be here, and validate the game folders |
+| `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
 
-`names`, `merge`, `blocks` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+`names`, `merge`, `blocks`, `census` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
 
 ### See what a change does to the asm
 
@@ -120,7 +133,7 @@ local/terranigma/
 ```
 
 - Search tools that follow `.ignore` (ripgrep and most AI agents) still find it.
-- **Git does not back it up, and `git clean -fdx` deletes it.** To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`.
+- **Git does not back it up, and `git clean -fdx` deletes it**, unless the folder of a game is a Git repository of its own (`npm run local <game> -- --init`; `npm run new` does it): Git leaves those alone. That is history, not a backup on another disk. To keep it elsewhere, set `GAIA_LOCAL=../gaia-local` in `.env.local`; scripts that build their paths from `GAIA_LOCAL_DIR` (run them with `npm run local`) follow it.
 - When a finding is certain, move it into the map with `names`, `merge` or `blocks`, in your own words and with its source.
 
 ## Release a game

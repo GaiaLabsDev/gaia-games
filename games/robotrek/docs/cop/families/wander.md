@@ -12,7 +12,7 @@ Random walk inside a cell rectangle, optional custom walk/bounce anim bases, and
 
 - Absolute `$0004`/`$0006` — anim bias scratch (**not** DP `$04`/`$06`)
 - `$7F101A,X` — move / step profile (`[2A]`)
-- PRNG via `code_04812A` (`$0529`–`$0538`)
+- PRNG via `NextRandom` (`$0529`–`$0538`)
 
 ## Family notes
 
@@ -24,9 +24,9 @@ Random walk inside a cell rectangle, optional custom walk/bounce anim bases, and
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `28` | `wander_rect` | 77 | high | Byte×4 | `code_00A7D0` |
-| `29` | `wander_rect_anim` | 8 | high | Byte×6 | `code_00A7B5` |
-| `2A` | `set_move_profile` | 14 | high | Byte | `code_00A876` |
+| `28` | `wander_rect` | 77 | high | Byte×4 | `CopWanderRect` |
+| `29` | `wander_rect_anim` | 8 | high | Byte×6 | `CopWanderRectAnim` |
+| `2A` | `set_move_profile` | 14 | high | Byte | `CopSetMoveProfile` |
 
 **Family call-site total:** 99
 
@@ -37,7 +37,7 @@ Random walk inside a cell rectangle, optional custom walk/bounce anim bases, and
 - **Confidence:** high
 - **Preferred name:** `wander_rect`
 - **Aliases:** `move_packet`, `random_walk_bounds`, `wander_xy`
-- **Handler:** `code_00A7D0` @ `extracted/system/chunk_008000.asm:5456-5558`
+- **Handler:** `CopWanderRect` @ `extracted/system/chunk_008000.asm:5456-5558`
 - **Parameters:** `#xmin, #xmax, #ymin, #ymax` — **map cell** bounds (not pixels)
 - **Usage count:** 77
 
@@ -46,14 +46,14 @@ Random walk inside a cell rectangle, optional custom walk/bounce anim bases, and
 `[28]` clears absolute scratch `$0004`/`$0006`, then shares the core with `[29]` at `loc_00A7D7`:
 
 ```asm
-code_00A7D0 {
+CopWanderRect {
     TYX
     STZ $0004                 ; anim bias = 0  →  walk anim = facing+4
     STZ $0006                 ; bounce anim add = 0
 
   loc_00A7D7:                 ; ← [29] joins here
     ; cellX = (spriteX - 8) >> 4 ; cellY = (spriteY - 16) >> 4
-    JSL $@code_04812A         ; PRNG (LFSR over $0529..)
+    JSL $@NextRandom         ; PRNG (LFSR over $0529..)
     BIT #$0004
     BNE bounce                ; ~25%: skip move, play bounce anim
 
@@ -118,7 +118,7 @@ Wide rects (`#00,#3E,#00,#3E`) = nearly free roam; tight rects pin NPCs to a hal
 | Item | Value |
 |------|-------|
 | Suggested alias | `wander_rect #xmin,#xmax,#ymin,#ymax` |
-| PRNG | `code_04812A` — bit2 ≈ idle tick; bits0–1 = facing |
+| PRNG | `NextRandom` — bit2 ≈ idle tick; bits0–1 = facing |
 | Anim (default) | walk = `facing+4`; bounce via `word_01C78D` |
 
 - **WRAM:** `$00`/`$02`/`$0C`/`$1C`/`$1E`/`$10`/`$28`, temps `$30`–`$36`, abs `$0004`/`$0006`
@@ -132,14 +132,14 @@ Wide rects (`#00,#3E,#00,#3E`) = nearly free roam; tight rects pin NPCs to a hal
 - **Confidence:** high
 - **Preferred name:** `wander_rect_anim`
 - **Aliases:** `move_packet6`, `wander_rect_ex`, `random_walk_anim`
-- **Handler:** `code_00A7B5` @ `extracted/system/chunk_008000.asm:5441-5454` → falls into `[28]` core
+- **Handler:** `CopWanderRectAnim` @ `extracted/system/chunk_008000.asm:5441-5454` → falls into `[28]` core
 - **Parameters:** `#anim_base, #bounce_add, #xmin, #xmax, #ymin, #ymax`
 - **Usage count:** 8
 
 ##### What it does
 
 ```asm
-code_00A7B5 {
+CopWanderRectAnim {
     TYX
     LDA [$2C]
     INC $2C
@@ -215,14 +215,14 @@ All 8 sites:
 - **Confidence:** high
 - **Preferred name:** `set_move_profile`
 - **Aliases:** `set_actor_byte_101A`, `set_step_profile`, `set_walk_style`
-- **Handler:** `code_00A876` @ `extracted/system/chunk_008000.asm:5560-5569`
+- **Handler:** `CopSetMoveProfile` @ `extracted/system/chunk_008000.asm:5560-5569`
 - **Parameters:** `Byte` profile
 - **Usage count:** 14
 
 ##### What it does
 
 ```asm
-code_00A876 {
+CopSetMoveProfile {
     TYX
     LDA [$2C]
     INC $2C

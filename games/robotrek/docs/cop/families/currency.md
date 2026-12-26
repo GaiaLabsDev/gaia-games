@@ -21,7 +21,7 @@ Operands and the counter itself use **binary-coded decimal**. `#$5000` means 500
 
 ### Parallel EXP counter
 
-`$06DE`/`$06E0` hold EXP in the same BCD format, with parallel helpers `code_08EE51` (add EXP) and `code_08EEBD` (level calc). COP `[0D]` (`give_reward`) touches EXP; `[5C]`/`[5D]` are GP-only.
+`$06DE`/`$06E0` hold EXP in the same BCD format, with parallel helpers `code_08EE51` (add EXP) and `UpdateExpToNext` (level calc). COP `[0D]` (`give_reward`) touches EXP; `[5C]`/`[5D]` are GP-only.
 
 ## Family notes
 
@@ -35,9 +35,9 @@ Operands and the counter itself use **binary-coded decimal**. `#$5000` means 500
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `5C` | `add_gp` | 7 | high | Word (BCD) | `code_00B533` |
-| `5D` | `spend_gp` | 7 | high | Word (BCD), &Code | `code_00B543` |
-| `5E` | `branch_if_can_afford` | 4 | high | Word (BCD), &Code | `code_00B566` |
+| `5C` | `add_gp` | 7 | high | Word (BCD) | `CopAddGp` |
+| `5D` | `spend_gp` | 7 | high | Word (BCD), &Code | `CopSpendGp` |
+| `5E` | `branch_if_can_afford` | 4 | high | Word (BCD), &Code | `CopBranchIfCanAfford` |
 
 **Family call-site total:** 18
 
@@ -48,14 +48,14 @@ Operands and the counter itself use **binary-coded decimal**. `#$5000` means 500
 - **Confidence:** high (handler + `code_08EE75` + menu string `[NUM:5,06E6]GP` confirmed)
 - **Preferred name:** `add_gp`
 - **Aliases:** `give_money`, `award_gold`
-- **Handler:** `code_00B533` @ `extracted/system/chunk_008000.asm:7455-7464`
+- **Handler:** `CopAddGp` @ `extracted/system/chunk_008000.asm:7455-7464`
 - **Parameters:** `Word` amount (BCD-encoded)
 - **Usage count:** 7
 
 ##### What it does
 
 ```asm
-code_00B533 {
+CopAddGp {
     TYX
     LDA [$2C]              ; read BCD amount
     INC $2C
@@ -108,14 +108,14 @@ code_00B533 {
 - **Confidence:** high (handler + `code_08EE99` + dialog strings confirmed)
 - **Preferred name:** `spend_gp`
 - **Aliases:** `deduct_gp`, `branch_if_cant_afford`, `buy`
-- **Handler:** `code_00B543` @ `extracted/system/chunk_008000.asm:7466-7487`
+- **Handler:** `CopSpendGp` @ `extracted/system/chunk_008000.asm:7466-7487`
 - **Parameters:** `Word` amount (BCD-encoded), `&Code` on_insufficient
 - **Usage count:** 7
 
 ##### What it does
 
 ```asm
-code_00B543 {
+CopSpendGp {
     TYX
     LDA [$2C]              ; read BCD amount
     INC $2C
@@ -124,7 +124,7 @@ code_00B543 {
     BEQ clear_all
     JSL $@code_08EE99      ; BCD subtract
     BCS insufficient       ; SEC = not enough
-    JMP $&code_009F00      ; success → skip &Code
+    JMP $&CopReturnSkip2      ; success → skip &Code
   insufficient:
     LDA [$2C]              ; fail → goto &Code
     STA $02, S
@@ -132,7 +132,7 @@ code_00B543 {
   clear_all:
     STZ $06E6              ; #$FFFF → zero GP
     STZ $06E8
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 }
 ```
 
@@ -189,14 +189,14 @@ code_00B543 {
 - **Confidence:** high (handler + round-trip subtract/add + all 4 call sites verified)
 - **Preferred name:** `branch_if_can_afford`
 - **Aliases:** `test_gp`, `check_gp_nondestructive`
-- **Handler:** `code_00B566` @ `extracted/system/chunk_008000.asm:7488-7502`
+- **Handler:** `CopBranchIfCanAfford` @ `extracted/system/chunk_008000.asm:7488-7502`
 - **Parameters:** `Word` amount (BCD-encoded), `&Code` on_affordable
 - **Usage count:** 4
 
 ##### What it does
 
 ```asm
-code_00B566 {
+CopBranchIfCanAfford {
     TYX
     LDA [$2C]              ; read BCD amount
     INC $2C
@@ -208,7 +208,7 @@ code_00B566 {
     STA $02, S
     RTI
   not_enough:
-    JMP $&code_009F00      ; can't afford → fall through
+    JMP $&CopReturnSkip2      ; can't afford → fall through
 }
 ```
 

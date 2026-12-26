@@ -68,7 +68,7 @@
       },
       "bank15_palette_cbe0": {
         "start": 707552,
-        "end": 707776,
+        "end": 707808,
         "type": "Palette"
       },
       "bank0c_tiles_8000": {
@@ -126,11 +126,6 @@
         "end": 707552,
         "type": "Bitmap"
       },
-      "bank15_palette_ccc0": {
-        "start": 707776,
-        "end": 708032,
-        "type": "Palette"
-      },
       "bank15_tiles_cdc0": {
         "start": 708032,
         "end": 708544,
@@ -142,9 +137,14 @@
         "type": "Bitmap"
       },
       "command_pool_graphics_1c": {
-        "start": 929314,
+        "start": 929312,
         "end": 936480,
         "type": "Bitmap"
+      },
+      "bank15_palette_cce0": {
+        "start": 707808,
+        "end": 708032,
+        "type": "Palette"
       }
     },
     "battle_sprites": {
@@ -943,122 +943,146 @@
       "field_sprite_sheet_00": {
         "start": 622592,
         "end": 624640,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_01": {
         "start": 624640,
         "end": 626688,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_02": {
         "start": 626688,
         "end": 628736,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_03": {
         "start": 628736,
         "end": 630784,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_04": {
         "start": 630784,
         "end": 632832,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_05": {
         "start": 632832,
         "end": 634880,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_06": {
         "start": 634880,
         "end": 636928,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_07": {
         "start": 636928,
         "end": 638976,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_08": {
         "start": 638976,
         "end": 641024,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_09": {
         "start": 641024,
         "end": 643072,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0a": {
         "start": 643072,
         "end": 645120,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0b": {
         "start": 645120,
         "end": 647168,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0c": {
         "start": 647168,
         "end": 649216,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0d": {
         "start": 649216,
         "end": 651264,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0e": {
         "start": 651264,
         "end": 653312,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0f": {
         "start": 653312,
         "end": 655360,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_10": {
         "start": 655360,
         "end": 657408,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_11": {
         "start": 657408,
         "end": 659456,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_12": {
         "start": 659456,
         "end": 661504,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_13": {
         "start": 661504,
         "end": 663552,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_14": {
         "start": 663552,
         "end": 665600,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_15": {
         "start": 665600,
         "end": 667648,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_16": {
         "start": 667648,
         "end": 669696,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_17": {
         "start": 669696,
         "end": 671744,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_special": {
         "start": 583936,
@@ -1725,17 +1749,20 @@
       "map_stream_16_8B00": {
         "start": 723712,
         "end": 723803,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_9E66": {
         "start": 728678,
         "end": 728771,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_DAFF": {
         "start": 744191,
         "end": 744540,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "palettes": {
@@ -1754,7 +1781,8 @@
       "spc_driver": {
         "start": 132610,
         "end": 149327,
-        "type": "SpcProgram"
+        "type": "SpcProgram",
+        "sameBank": "audio_tables"
       },
       "audio_seq_00": {
         "start": 152256,
@@ -2154,72 +2182,84 @@
       "map_stream_16_8000": {
         "start": 720896,
         "end": 721275,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_817B": {
         "start": 721275,
         "end": 721839,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_city_02": {
       "map_stream_16_83AF": {
         "start": 721839,
         "end": 722381,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_85CD": {
         "start": 722381,
         "end": 722569,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_city_04": {
       "map_stream_16_8689": {
         "start": 722569,
         "end": 722914,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_87E2": {
         "start": 722914,
         "end": 723097,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_city_05": {
       "map_stream_16_8899": {
         "start": 723097,
         "end": 723308,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_896C": {
         "start": 723308,
         "end": 723571,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_city_06": {
       "map_stream_16_8A73": {
         "start": 723571,
         "end": 723712,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_8B5B": {
         "start": 723803,
         "end": 723920,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_city_07": {
       "map_stream_16_8C7E": {
         "start": 724094,
         "end": 724443,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_8DDB": {
         "start": 724443,
         "end": 724885,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2228,45 +2268,52 @@
       "map_stream_16_8BD0": {
         "start": 723920,
         "end": 724094,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "isthmus_02": {
       "map_stream_16_8F95": {
         "start": 724885,
         "end": 725160,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_90A8": {
         "start": 725160,
         "end": 725719,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "isthmus_03": {
       "map_stream_16_92D7": {
         "start": 725719,
         "end": 726117,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "isthmus_04": {
       "map_stream_16_9465": {
         "start": 726117,
         "end": 726336,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_9540": {
         "start": 726336,
         "end": 726650,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "isthmus_05": {
       "map_stream_16_967A": {
         "start": 726650,
         "end": 726871,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2275,12 +2322,14 @@
       "map_stream_16_9757": {
         "start": 726871,
         "end": 726877,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_975D": {
         "start": 726877,
         "end": 726994,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2289,48 +2338,56 @@
       "map_stream_16_97D2": {
         "start": 726994,
         "end": 727528,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_99E8": {
         "start": 727528,
         "end": 727731,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "last_dungeon_02": {
       "map_stream_16_9AB3": {
         "start": 727731,
         "end": 728151,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_9C57": {
         "start": 728151,
         "end": 728282,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "last_dungeon_03": {
       "map_stream_16_9CDA": {
         "start": 728282,
         "end": 728678,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_9EC3": {
         "start": 728771,
         "end": 728912,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "last_dungeon_04": {
       "map_stream_16_9F50": {
         "start": 728912,
         "end": 729409,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A141": {
         "start": 729409,
         "end": 729484,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2339,24 +2396,28 @@
       "map_stream_16_A18C": {
         "start": 729484,
         "end": 729816,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A2D8": {
         "start": 729816,
         "end": 730017,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "crystal_lake_02": {
       "map_stream_16_A3A1": {
         "start": 730017,
         "end": 730178,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A442": {
         "start": 730178,
         "end": 730345,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2365,12 +2426,14 @@
       "map_stream_16_A4E9": {
         "start": 730345,
         "end": 730543,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A5AF": {
         "start": 730543,
         "end": 730731,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2379,12 +2442,14 @@
       "map_stream_16_A66B": {
         "start": 730731,
         "end": 730906,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A71A": {
         "start": 730906,
         "end": 731112,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2393,24 +2458,28 @@
       "map_stream_16_A7E8": {
         "start": 731112,
         "end": 731448,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_A938": {
         "start": 731448,
         "end": 731880,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mt_scurve_02": {
       "map_stream_16_AAE8": {
         "start": 731880,
         "end": 731945,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_AB29": {
         "start": 731945,
         "end": 732443,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2419,91 +2488,106 @@
       "map_stream_16_AD1B": {
         "start": 732443,
         "end": 733044,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_AF74": {
         "start": 733044,
         "end": 733686,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_02": {
       "map_stream_16_B1F6": {
         "start": 733686,
         "end": 734031,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B34F": {
         "start": 734031,
         "end": 734155,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_04": {
       "map_stream_16_B3CB": {
         "start": 734155,
         "end": 734445,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B4ED": {
         "start": 734445,
         "end": 734673,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_05": {
       "map_stream_16_B5D1": {
         "start": 734673,
         "end": 734760,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B628": {
         "start": 734760,
         "end": 734845,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_06": {
       "map_stream_16_B67D": {
         "start": 734845,
         "end": 734968,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B6F8": {
         "start": 734968,
         "end": 735070,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_07": {
       "map_stream_16_BAA7": {
         "start": 735911,
         "end": 736139,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_BB8B": {
         "start": 736139,
         "end": 736465,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_10": {
       "map_stream_17_FB11": {
         "start": 785169,
         "end": 785171,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_11": {
       "map_stream_17_FEE4": {
         "start": 786148,
         "end": 786150,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_FEE6": {
         "start": 786150,
         "end": 786432,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2512,24 +2596,28 @@
       "map_stream_16_B75E": {
         "start": 735070,
         "end": 735267,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B823": {
         "start": 735267,
         "end": 735546,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "melvir_sewer_02": {
       "map_stream_16_B93A": {
         "start": 735546,
         "end": 735666,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_B9B2": {
         "start": 735666,
         "end": 735911,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2538,48 +2626,56 @@
       "map_stream_16_BCD1": {
         "start": 736465,
         "end": 736790,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_BE16": {
         "start": 736790,
         "end": 737377,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "loban_03": {
       "map_stream_16_C061": {
         "start": 737377,
         "end": 737433,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_C099": {
         "start": 737433,
         "end": 737539,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "loban_04": {
       "map_stream_16_C103": {
         "start": 737539,
         "end": 737636,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_C164": {
         "start": 737636,
         "end": 737849,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "loban_05": {
       "map_stream_16_C239": {
         "start": 737849,
         "end": 737914,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_C27A": {
         "start": 737914,
         "end": 737954,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2588,12 +2684,14 @@
       "map_stream_16_C2A2": {
         "start": 737954,
         "end": 738221,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_C3AD": {
         "start": 738221,
         "end": 738687,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2602,12 +2700,14 @@
       "map_stream_16_C57F": {
         "start": 738687,
         "end": 739289,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_C7D9": {
         "start": 739289,
         "end": 740019,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2616,72 +2716,84 @@
       "map_stream_16_CAB3": {
         "start": 740019,
         "end": 740166,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CB46": {
         "start": 740166,
         "end": 740425,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "aurefont_03": {
       "map_stream_16_CC49": {
         "start": 740425,
         "end": 740486,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CC86": {
         "start": 740486,
         "end": 740514,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "aurefont_04": {
       "map_stream_16_CCA2": {
         "start": 740514,
         "end": 740565,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CCD5": {
         "start": 740565,
         "end": 740653,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "aurefont_05": {
       "map_stream_16_CD2D": {
         "start": 740653,
         "end": 740682,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CD4A": {
         "start": 740682,
         "end": 740955,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "aurefont_06": {
       "map_stream_16_CE5B": {
         "start": 740955,
         "end": 740993,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CE81": {
         "start": 740993,
         "end": 741126,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "aurefont_07": {
       "map_stream_16_CF06": {
         "start": 741126,
         "end": 741163,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_CF2B": {
         "start": 741163,
         "end": 741297,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2690,12 +2802,14 @@
       "map_stream_16_CFB1": {
         "start": 741297,
         "end": 741643,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_D10B": {
         "start": 741643,
         "end": 741984,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2704,36 +2818,42 @@
       "map_stream_16_D260": {
         "start": 741984,
         "end": 742204,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_D33C": {
         "start": 742204,
         "end": 742466,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "great_pit_02": {
       "map_stream_16_D442": {
         "start": 742466,
         "end": 742497,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_D461": {
         "start": 742497,
         "end": 742609,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "great_pit_03": {
       "map_stream_16_D4D1": {
         "start": 742609,
         "end": 742743,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_D557": {
         "start": 742743,
         "end": 743019,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2742,24 +2862,28 @@
       "map_stream_16_D66B": {
         "start": 743019,
         "end": 743372,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_D7CC": {
         "start": 743372,
         "end": 744001,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "north_estamir_04": {
       "map_stream_16_DA41": {
         "start": 744001,
         "end": 744050,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_DA72": {
         "start": 744050,
         "end": 744142,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2768,36 +2892,42 @@
       "map_stream_16_DACE": {
         "start": 744142,
         "end": 744191,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_DC5C": {
         "start": 744540,
         "end": 745106,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "south_estamir_02": {
       "map_stream_16_DE92": {
         "start": 745106,
         "end": 745440,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_DFE0": {
         "start": 745440,
         "end": 745563,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "south_estamir_03": {
       "map_stream_16_E05B": {
         "start": 745563,
         "end": 745879,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_E197": {
         "start": 745879,
         "end": 746103,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2806,24 +2936,28 @@
       "map_stream_16_E277": {
         "start": 746103,
         "end": 746504,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_E408": {
         "start": 746504,
         "end": 747098,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "estamir_sewer_02": {
       "map_stream_16_E65A": {
         "start": 747098,
         "end": 747294,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_E71E": {
         "start": 747294,
         "end": 747475,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2832,24 +2966,28 @@
       "map_stream_16_E7D3": {
         "start": 747475,
         "end": 747605,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_E855": {
         "start": 747605,
         "end": 747778,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "assassins_guild_03": {
       "map_stream_16_E902": {
         "start": 747778,
         "end": 747905,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_E981": {
         "start": 747905,
         "end": 748111,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2858,12 +2996,14 @@
       "map_stream_16_EA4F": {
         "start": 748111,
         "end": 748433,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_EB91": {
         "start": 748433,
         "end": 748761,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2872,12 +3012,14 @@
       "map_stream_16_ECD9": {
         "start": 748761,
         "end": 748852,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_ED34": {
         "start": 748852,
         "end": 749536,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2886,12 +3028,14 @@
       "map_stream_16_EFE0": {
         "start": 749536,
         "end": 749664,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F060": {
         "start": 749664,
         "end": 750128,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2900,12 +3044,14 @@
       "map_stream_16_F230": {
         "start": 750128,
         "end": 750396,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F33C": {
         "start": 750396,
         "end": 750574,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2914,24 +3060,28 @@
       "map_stream_16_F3EE": {
         "start": 750574,
         "end": 750737,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F491": {
         "start": 750737,
         "end": 750905,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "weston_02": {
       "map_stream_16_F539": {
         "start": 750905,
         "end": 751140,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F624": {
         "start": 751140,
         "end": 751199,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2940,12 +3090,14 @@
       "map_stream_16_F65F": {
         "start": 751199,
         "end": 751310,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F6CE": {
         "start": 751310,
         "end": 751438,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2954,12 +3106,14 @@
       "map_stream_16_F74E": {
         "start": 751438,
         "end": 751636,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F814": {
         "start": 751636,
         "end": 751825,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2968,12 +3122,14 @@
       "map_stream_16_F8D1": {
         "start": 751825,
         "end": 751970,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_F962": {
         "start": 751970,
         "end": 752301,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -2982,24 +3138,28 @@
       "map_stream_16_FAAD": {
         "start": 752301,
         "end": 752339,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_FAD3": {
         "start": 752339,
         "end": 752416,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "cave_02": {
       "map_stream_16_FB20": {
         "start": 752416,
         "end": 752422,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_FB26": {
         "start": 752422,
         "end": 752518,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3008,36 +3168,42 @@
       "map_stream_16_FB86": {
         "start": 752518,
         "end": 752623,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_FBEF": {
         "start": 752623,
         "end": 752946,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dungeon_02": {
       "map_stream_16_FD32": {
         "start": 752946,
         "end": 753189,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_FE25": {
         "start": 753189,
         "end": 753421,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dungeon_03": {
       "map_stream_16_FF0D": {
         "start": 753421,
         "end": 753438,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_16_FF1E": {
         "start": 753438,
         "end": 753664,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3046,48 +3212,56 @@
       "map_stream_17_8000": {
         "start": 753664,
         "end": 753784,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8078": {
         "start": 753784,
         "end": 753843,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "vampire_02": {
       "map_stream_17_80B3": {
         "start": 753843,
         "end": 753937,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8111": {
         "start": 753937,
         "end": 754034,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "vampire_03": {
       "map_stream_17_8172": {
         "start": 754034,
         "end": 754089,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_81A9": {
         "start": 754089,
         "end": 754213,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "vampire_04": {
       "map_stream_17_8225": {
         "start": 754213,
         "end": 754312,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8288": {
         "start": 754312,
         "end": 754455,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3096,60 +3270,70 @@
       "map_stream_17_8317": {
         "start": 754455,
         "end": 754530,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8362": {
         "start": 754530,
         "end": 754697,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jewel_beast_02": {
       "map_stream_17_8409": {
         "start": 754697,
         "end": 754758,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8446": {
         "start": 754758,
         "end": 754833,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jewel_beast_03": {
       "map_stream_17_8491": {
         "start": 754833,
         "end": 754931,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_84F3": {
         "start": 754931,
         "end": 755175,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jewel_beast_04": {
       "map_stream_17_85E7": {
         "start": 755175,
         "end": 755240,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8628": {
         "start": 755240,
         "end": 755326,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jewel_beast_05": {
       "map_stream_17_867E": {
         "start": 755326,
         "end": 755361,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_86A1": {
         "start": 755361,
         "end": 755467,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3158,24 +3342,28 @@
       "map_stream_17_870B": {
         "start": 755467,
         "end": 755664,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_87D0": {
         "start": 755664,
         "end": 755961,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "valhalland_02": {
       "map_stream_17_93E7": {
         "start": 758759,
         "end": 758995,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_94D3": {
         "start": 758995,
         "end": 759194,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3184,24 +3372,28 @@
       "map_stream_17_88F9": {
         "start": 755961,
         "end": 756248,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8A18": {
         "start": 756248,
         "end": 756434,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "gatos_village_02": {
       "map_stream_17_8AD2": {
         "start": 756434,
         "end": 756700,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8BDC": {
         "start": 756700,
         "end": 756846,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3210,60 +3402,70 @@
       "map_stream_17_8C6E": {
         "start": 756846,
         "end": 757016,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8D18": {
         "start": 757016,
         "end": 757323,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "frozen_lake_02": {
       "map_stream_17_8E4B": {
         "start": 757323,
         "end": 757348,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8E64": {
         "start": 757348,
         "end": 757571,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "frozen_lake_04": {
       "map_stream_17_8F43": {
         "start": 757571,
         "end": 757596,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_8F5C": {
         "start": 757596,
         "end": 757702,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "frozen_lake_05": {
       "map_stream_17_8FC6": {
         "start": 757702,
         "end": 757775,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_900F": {
         "start": 757775,
         "end": 757919,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "frozen_lake_06": {
       "map_stream_17_909F": {
         "start": 757919,
         "end": 757985,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_90E1": {
         "start": 757985,
         "end": 758179,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3272,24 +3474,28 @@
       "map_stream_17_91A3": {
         "start": 758179,
         "end": 758201,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_91B9": {
         "start": 758201,
         "end": 758253,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "south_cave_02": {
       "map_stream_17_91ED": {
         "start": 758253,
         "end": 758259,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_91F3": {
         "start": 758259,
         "end": 758317,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3298,36 +3504,42 @@
       "map_stream_17_922D": {
         "start": 758317,
         "end": 758327,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9237": {
         "start": 758327,
         "end": 758429,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "west_cave_02": {
       "map_stream_17_929D": {
         "start": 758429,
         "end": 758439,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_92A7": {
         "start": 758439,
         "end": 758530,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "west_cave_03": {
       "map_stream_17_9302": {
         "start": 758530,
         "end": 758592,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9340": {
         "start": 758592,
         "end": 758759,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3336,12 +3548,14 @@
       "map_stream_17_959A": {
         "start": 759194,
         "end": 759251,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_95D3": {
         "start": 759251,
         "end": 759503,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3350,48 +3564,56 @@
       "map_stream_17_96CF": {
         "start": 759503,
         "end": 759862,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9836": {
         "start": 759862,
         "end": 760290,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mirsaburg_02": {
       "map_stream_17_99E2": {
         "start": 760290,
         "end": 760658,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9B52": {
         "start": 760658,
         "end": 760797,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mirsaburg_03": {
       "map_stream_17_9BDD": {
         "start": 760797,
         "end": 761051,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9CDB": {
         "start": 761051,
         "end": 761490,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mirsaburg_06": {
       "map_stream_17_9E92": {
         "start": 761490,
         "end": 761572,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_9EE4": {
         "start": 761572,
         "end": 761632,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3400,24 +3622,28 @@
       "map_stream_17_9F20": {
         "start": 761632,
         "end": 761865,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A009": {
         "start": 761865,
         "end": 762275,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "eugenstadt_03": {
       "map_stream_17_A1A3": {
         "start": 762275,
         "end": 762350,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A1EE": {
         "start": 762350,
         "end": 762514,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3426,24 +3652,28 @@
       "map_stream_17_A292": {
         "start": 762514,
         "end": 762795,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A3AB": {
         "start": 762795,
         "end": 763170,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "weiserheim_03": {
       "map_stream_17_A522": {
         "start": 763170,
         "end": 763305,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A5A9": {
         "start": 763305,
         "end": 763497,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3452,36 +3682,42 @@
       "map_stream_17_A669": {
         "start": 763497,
         "end": 763584,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A6C0": {
         "start": 763584,
         "end": 763741,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "monsters_02": {
       "map_stream_17_A75D": {
         "start": 763741,
         "end": 763821,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A7AD": {
         "start": 763821,
         "end": 763888,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "monsters_03": {
       "map_stream_17_A7F0": {
         "start": 763888,
         "end": 763978,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A84A": {
         "start": 763978,
         "end": 764248,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3490,48 +3726,56 @@
       "map_stream_17_A958": {
         "start": 764248,
         "end": 764268,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_A96C": {
         "start": 764268,
         "end": 764428,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "constance_02": {
       "map_stream_17_AA0C": {
         "start": 764428,
         "end": 764447,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_AA1F": {
         "start": 764447,
         "end": 764692,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "constance_03": {
       "map_stream_17_AB14": {
         "start": 764692,
         "end": 764705,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_AB21": {
         "start": 764705,
         "end": 764782,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "constance_04": {
       "map_stream_17_AB6E": {
         "start": 764782,
         "end": 764834,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_ABA2": {
         "start": 764834,
         "end": 765014,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3540,60 +3784,70 @@
       "map_stream_17_AC56": {
         "start": 765014,
         "end": 765252,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_AD44": {
         "start": 765252,
         "end": 765576,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "theodore_02": {
       "map_stream_17_AE88": {
         "start": 765576,
         "end": 765629,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_AEBD": {
         "start": 765629,
         "end": 765696,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "theodore_03": {
       "map_stream_17_AF00": {
         "start": 765696,
         "end": 765812,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_AF74": {
         "start": 765812,
         "end": 765894,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "theodore_04": {
       "map_stream_17_AFC6": {
         "start": 765894,
         "end": 766043,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B05B": {
         "start": 766043,
         "end": 766191,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "theodore_05": {
       "map_stream_17_B0EF": {
         "start": 766191,
         "end": 766246,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B126": {
         "start": 766246,
         "end": 766434,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3602,24 +3856,28 @@
       "map_stream_17_B1E2": {
         "start": 766434,
         "end": 766530,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B242": {
         "start": 766530,
         "end": 766754,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "northpoint_02": {
       "map_stream_17_B322": {
         "start": 766754,
         "end": 767091,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B473": {
         "start": 767091,
         "end": 767205,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3628,12 +3886,14 @@
       "map_stream_17_B4E5": {
         "start": 767205,
         "end": 767294,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B53E": {
         "start": 767294,
         "end": 767465,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3642,12 +3902,14 @@
       "map_stream_17_B5E9": {
         "start": 767465,
         "end": 767903,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B79F": {
         "start": 767903,
         "end": 767968,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3656,24 +3918,28 @@
       "map_stream_17_B7E0": {
         "start": 767968,
         "end": 768118,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B876": {
         "start": 768118,
         "end": 768218,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "taralian_village_02": {
       "map_stream_17_B8DA": {
         "start": 768218,
         "end": 768379,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_B97B": {
         "start": 768379,
         "end": 768429,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3682,24 +3948,28 @@
       "map_stream_17_B9AD": {
         "start": 768429,
         "end": 768714,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_BACA": {
         "start": 768714,
         "end": 768879,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "old_castle_02": {
       "map_stream_17_BB6F": {
         "start": 768879,
         "end": 768918,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_BB96": {
         "start": 768918,
         "end": 769349,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3708,12 +3978,14 @@
       "map_stream_17_BD45": {
         "start": 769349,
         "end": 769598,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_BE3E": {
         "start": 769598,
         "end": 769827,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3722,36 +3994,42 @@
       "map_stream_17_BF23": {
         "start": 769827,
         "end": 769913,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_BF79": {
         "start": 769913,
         "end": 770367,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "under_desert_05": {
       "map_stream_17_C13F": {
         "start": 770367,
         "end": 770512,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_C1D0": {
         "start": 770512,
         "end": 770644,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "under_desert_06": {
       "map_stream_17_C254": {
         "start": 770644,
         "end": 770668,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_C26C": {
         "start": 770668,
         "end": 771006,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3760,12 +4038,14 @@
       "map_stream_17_C3BE": {
         "start": 771006,
         "end": 771146,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_C44A": {
         "start": 771146,
         "end": 771672,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3774,24 +4054,28 @@
       "map_stream_17_C658": {
         "start": 771672,
         "end": 771987,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_C793": {
         "start": 771987,
         "end": 772260,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "oapu_02": {
       "map_stream_17_C8A4": {
         "start": 772260,
         "end": 772552,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_C9C8": {
         "start": 772552,
         "end": 772672,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3800,12 +4084,14 @@
       "map_stream_17_CA40": {
         "start": 772672,
         "end": 773008,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_CB90": {
         "start": 773008,
         "end": 773219,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3814,36 +4100,42 @@
       "map_stream_17_CC63": {
         "start": 773219,
         "end": 773708,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_CE4C": {
         "start": 773708,
         "end": 774279,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jungle_02": {
       "map_stream_17_D214": {
         "start": 774676,
         "end": 774878,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D2DE": {
         "start": 774878,
         "end": 775094,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jungle_03": {
       "map_stream_17_D3B6": {
         "start": 775094,
         "end": 775149,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D3ED": {
         "start": 775149,
         "end": 775213,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3852,12 +4144,14 @@
       "map_stream_17_D087": {
         "start": 774279,
         "end": 774401,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D101": {
         "start": 774401,
         "end": 774676,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3866,36 +4160,42 @@
       "map_stream_17_D42D": {
         "start": 775213,
         "end": 775223,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D437": {
         "start": 775223,
         "end": 775343,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "silvers_cave_02": {
       "map_stream_17_D4AF": {
         "start": 775343,
         "end": 775467,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D52B": {
         "start": 775467,
         "end": 775665,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "silvers_cave_03": {
       "map_stream_17_D5F1": {
         "start": 775665,
         "end": 775850,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D6AA": {
         "start": 775850,
         "end": 776017,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3904,60 +4204,70 @@
       "map_stream_17_D751": {
         "start": 776017,
         "end": 776059,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D77B": {
         "start": 776059,
         "end": 776161,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "twinmoon_temple_02": {
       "map_stream_17_D7E1": {
         "start": 776161,
         "end": 776218,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D81A": {
         "start": 776218,
         "end": 776365,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "twinmoon_temple_03": {
       "map_stream_17_D8AD": {
         "start": 776365,
         "end": 776427,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D8EB": {
         "start": 776427,
         "end": 776554,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "twinmoon_temple_04": {
       "map_stream_17_D96A": {
         "start": 776554,
         "end": 776636,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_D9BC": {
         "start": 776636,
         "end": 776825,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "twinmoon_temple_05": {
       "map_stream_17_DA79": {
         "start": 776825,
         "end": 776967,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_DB07": {
         "start": 776967,
         "end": 777160,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3966,24 +4276,28 @@
       "map_stream_17_DBC8": {
         "start": 777160,
         "end": 777319,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_DC67": {
         "start": 777319,
         "end": 777613,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "jelton_02": {
       "map_stream_17_DD8D": {
         "start": 777613,
         "end": 777897,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_DEA9": {
         "start": 777897,
         "end": 777950,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -3992,60 +4306,70 @@
       "map_stream_17_DEDE": {
         "start": 777950,
         "end": 777971,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_DEF3": {
         "start": 777971,
         "end": 778137,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mt_tomae_02": {
       "map_stream_17_DF99": {
         "start": 778137,
         "end": 778171,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_DFBB": {
         "start": 778171,
         "end": 778307,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mt_tomae_03": {
       "map_stream_17_E043": {
         "start": 778307,
         "end": 778359,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E077": {
         "start": 778359,
         "end": 778369,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mt_tomae_04": {
       "map_stream_17_E081": {
         "start": 778369,
         "end": 778379,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E08B": {
         "start": 778379,
         "end": 778567,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "mt_tomae_05": {
       "map_stream_17_E147": {
         "start": 778567,
         "end": 778633,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E189": {
         "start": 778633,
         "end": 778782,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4054,72 +4378,84 @@
       "map_stream_17_E21E": {
         "start": 778782,
         "end": 778852,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E264": {
         "start": 778852,
         "end": 778988,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "underworld_02": {
       "map_stream_17_E2EC": {
         "start": 778988,
         "end": 779034,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E31A": {
         "start": 779034,
         "end": 779116,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "underworld_03": {
       "map_stream_17_E36C": {
         "start": 779116,
         "end": 779136,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E380": {
         "start": 779136,
         "end": 779318,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "underworld_04": {
       "map_stream_17_E436": {
         "start": 779318,
         "end": 779341,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E44D": {
         "start": 779341,
         "end": 779555,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "underworld_05": {
       "map_stream_17_E523": {
         "start": 779555,
         "end": 779588,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E544": {
         "start": 779588,
         "end": 779655,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "underworld_06": {
       "map_stream_17_E587": {
         "start": 779655,
         "end": 779681,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E5A1": {
         "start": 779681,
         "end": 779844,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4128,12 +4464,14 @@
       "map_stream_17_E644": {
         "start": 779844,
         "end": 780016,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E6F0": {
         "start": 780016,
         "end": 780132,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4142,36 +4480,42 @@
       "map_stream_17_E764": {
         "start": 780132,
         "end": 780158,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E77E": {
         "start": 780158,
         "end": 780276,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "treasure_hole_02": {
       "map_stream_17_E7F4": {
         "start": 780276,
         "end": 780317,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E81D": {
         "start": 780317,
         "end": 780423,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "treasure_hole_03": {
       "map_stream_17_E887": {
         "start": 780423,
         "end": 780464,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E8B0": {
         "start": 780464,
         "end": 780555,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4180,108 +4524,126 @@
       "map_stream_17_E90B": {
         "start": 780555,
         "end": 780561,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E911": {
         "start": 780561,
         "end": 780622,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_02": {
       "map_stream_17_E94E": {
         "start": 780622,
         "end": 780628,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E954": {
         "start": 780628,
         "end": 780700,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_03": {
       "map_stream_17_E99C": {
         "start": 780700,
         "end": 780736,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_E9C0": {
         "start": 780736,
         "end": 780810,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_04": {
       "map_stream_17_EA0A": {
         "start": 780810,
         "end": 780816,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EA10": {
         "start": 780816,
         "end": 780896,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_05": {
       "map_stream_17_EA60": {
         "start": 780896,
         "end": 780902,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EA66": {
         "start": 780902,
         "end": 780939,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_06": {
       "map_stream_17_EA8B": {
         "start": 780939,
         "end": 780945,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EA91": {
         "start": 780945,
         "end": 781027,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_07": {
       "map_stream_17_EAE3": {
         "start": 781027,
         "end": 781117,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EB3D": {
         "start": 781117,
         "end": 781263,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_08": {
       "map_stream_17_EBCF": {
         "start": 781263,
         "end": 781269,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EBD5": {
         "start": 781269,
         "end": 781306,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "dinosaur_nest_09": {
       "map_stream_17_EBFA": {
         "start": 781306,
         "end": 781312,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EC00": {
         "start": 781312,
         "end": 781393,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4290,24 +4652,28 @@
       "map_stream_17_EC51": {
         "start": 781393,
         "end": 781584,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_ED10": {
         "start": 781584,
         "end": 781810,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "isle_of_evil_02": {
       "map_stream_17_EDF2": {
         "start": 781810,
         "end": 782131,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_EF33": {
         "start": 782131,
         "end": 782679,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4316,24 +4682,28 @@
       "map_stream_17_F157": {
         "start": 782679,
         "end": 782908,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_F23C": {
         "start": 782908,
         "end": 783293,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "giants_village_02": {
       "map_stream_17_F3BD": {
         "start": 783293,
         "end": 783479,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_F477": {
         "start": 783479,
         "end": 783641,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4342,12 +4712,14 @@
       "map_stream_17_F519": {
         "start": 783641,
         "end": 783744,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_F580": {
         "start": 783744,
         "end": 783977,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4356,12 +4728,14 @@
       "map_stream_17_F669": {
         "start": 783977,
         "end": 784083,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_F6D3": {
         "start": 784083,
         "end": 784274,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4370,33 +4744,38 @@
       "map_stream_17_F792": {
         "start": 784274,
         "end": 784473,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_F859": {
         "start": 784473,
         "end": 784680,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "merchant_ship_02": {
       "map_stream_17_F928": {
         "start": 784680,
         "end": 784902,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "merchant_ship_03": {
       "map_stream_17_FA06": {
         "start": 784902,
         "end": 785169,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     },
     "merchant_ship_04": {
       "map_stream_17_FB13": {
         "start": 785171,
         "end": 785175,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4405,12 +4784,14 @@
       "map_stream_17_FB17": {
         "start": 785175,
         "end": 785496,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       },
       "map_stream_17_FC58": {
         "start": 785496,
         "end": 786148,
-        "type": "MapStream"
+        "type": "MapStream",
+        "chain": "map_streams"
       }
     }
   },
@@ -4525,7 +4906,8 @@
       "title_palette_dd00": {
         "start": 122112,
         "end": 122240,
-        "type": "Palette"
+        "type": "Palette",
+        "chain": "title_palette"
       },
       "title_map_dd80": {
         "start": 122240,
@@ -4581,6 +4963,12 @@
         "start": 130048,
         "end": 130528,
         "type": "Tilemap"
+      },
+      "title_data_dc80": {
+        "start": 121984,
+        "end": 122112,
+        "type": "Palette",
+        "chain": "title_palette"
       }
     }
   }

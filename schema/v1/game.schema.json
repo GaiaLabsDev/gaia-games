@@ -56,7 +56,8 @@
                 "fileTypes",
                 "groups",
                 "mnemonics",
-                "copdef"
+                "copdef",
+                "records"
               ]
             },
             "uniqueItems": true,
@@ -85,7 +86,7 @@
     "code": {
       "type": "string",
       "pattern": "^types/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*\\.mjs$",
-      "description": "Module with the value types only this game uses. The folder contains code when this is set"
+      "description": "Module with the value types, compression and view codecs only this game uses. The folder contains code when this is set"
     },
     "credits": {
       "type": "array",

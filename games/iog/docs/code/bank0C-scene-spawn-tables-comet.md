@@ -661,7 +661,7 @@ Injected into the player actor by the star field controller:
 
 3. **Descent phase:** `StagePlayerMoveY(#1B, #08)` — moves downward at speed 8.
    Spawns trail sparkle effects (`code_0CEDAB` with flags `$0300`) each frame.
-   Trail effect: sets metasprite from `table_0EE000`, applies RNG X offset
+   Trail effect: sets metasprite from `spriteset_pickups_effects`, applies RNG X offset
    (±8 pixels from player), plays frame `#02`, dies. Loop continues until Y
    wraps negative and |Y| ≥ `$0030` (48), at which point:
 
@@ -684,7 +684,7 @@ transformation sequence. It is the largest code block in bank 0C.
 
 **Dependencies:** `enemy_stats_table`, `SetPlayerIgnoreContactFlag`, `oneshot_palette_flash_18`,
 `oneshot_palette_flash_19`, `player_character`, `sE8_thinker_0CEB74`,
-`smooth_follow`, `table_0EE000`
+`smooth_follow`, `spriteset_pickups_effects`
 
 #### Sub-actor Inventory
 
@@ -894,7 +894,7 @@ Triggered when Phase 1 HP depletes (death callback `code_0CEF88`):
 2. Masks joypad (`$FFF0` → full input lock)
 3. Spawns `SetPlayerIgnoreContactFlag` (player hit skip via actor `$10` bit `$0200`)
 4. Spawns explosion debris controller (`code_0CF201`) at relative (0, −32):
-   at position (128, 368), uses `table_0EE000` metasprites, 12 cycles each
+   at position (128, 368), uses `spriteset_pickups_effects` metasprites, 12 cycles each
    spawning paired debris sprites (`code_0CF22F` type A + `code_0CF23C` type B)
    at random offsets (X ±31, Y ±63) from center, sound `#06` each
 5. Spawns 3 persistent visual decorations:
@@ -1034,6 +1034,6 @@ The Comet boss references shared code from other banks:
 | `SetPlayerIgnoreContactFlag` | `$0A` | Player actor `$10` bit `$0200` — combat skip after boss defeat |
 | `enemy_stats_table` (+154, +158, +15C, +160) | `$00` | HP/stats for boss forms and sub-entities |
 | `smooth_follow.CopySiblingFollowState` | `$01` | Homing tentacle behavior |
-| `table_0EE000` | `$0E` | Metasprite frame definitions |
+| `spriteset_pickups_effects` | `$0E` | Metasprite frame definitions |
 | `player_character.PlayerIdleEntry` | `$01` | Return control to player |
 | `oneshot_palette_flash_18` / `_19` | `$00` | One-shot palette flash effects |

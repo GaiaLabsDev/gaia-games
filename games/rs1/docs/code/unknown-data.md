@@ -6,15 +6,17 @@ reachable code and none matches a file format, so each is typed as a plain `Byte
 kept in the block where it sits. The reason column says why nothing better fits; a later reader or a live probe
 can retype any of them with `npm run blocks`.
 
-74 parts, 27000 bytes.
+70 parts, 26884 bytes. Four 29-byte parts of this list (data_02C837, data_02C8C2, data_02C93D, data_09EF25) turned out to be code that a block move returns to: the emulator code/data log of 2026-12-25 ran two of them, and the other two have the same bytes and are reached the same way; they are now MemCopy_AfterMove, MemCopyBackward_AfterMove, MemCopyFar_AfterMove and MemCopyChunked_AfterMove.
+
+Since 2026-12-26 (plan item M1.2) many rows below are settled: their parts are now typed and named, and the table keeps them as they were found. Code and scripts that nothing reaches are listed on [unreached.md](unreached.md). Tables now named from their readers: zero_fill_byte, wobble_offsets, grid_cells_by_column, entry_party_path, data_02CBDE (two fill words and map_layer_palette_init), data_1EBD0F (25 zeros before tile_masks_8x8). Fill and noise with a note of its own: data_04C74F, data_1DC509, data_1DD8F9, data_09CB12, data_1EFBB9, data_1EFBC5, data_0294ED, data_1DC64E (open). The row formation_cell_tables (found as bank1e_8408_data, 7,323 bytes) is settled too: FormationRoll and the battle unit code read it; it is now formation_cell_tables, formation_chance_tables, monster_records, monster_records_e0 and two monster gear lists in block monster_data.
 
 | Part | Block | Where | Bytes | Entropy | Type | Why | Earlier note |
 |---|---|---|---:|---:|---|---|---|
-| `bank1e_8408_data` | system/display_unread_data | $1E:8408 | 7323 | 6.46 | Byte | structured records (see the note) with no reader in the decoded code | Bank-$1E $8408-$A0A2 (7,323 B) between display_object_lookup and the character table. Dense structured data: first 1,024 B at 0xF0408 has entropy 7.48 bits/byte; next blocks 4.1-6.0 bits/byte with repeating byte patterns |
+| `formation_cell_tables` | system/monster_data | $1E:8408 | 7323 | 6.46 | Byte | structured records (see the note) with no reader in the decoded code | Bank-$1E $8408-$A0A2 (7,323 B) between formation_tables and the character table. Dense structured data: first 1,024 B at 0xF0408 has entropy 7.48 bits/byte; next blocks 4.1-6.0 bits/byte with repeating byte patterns |
 | `bank1c_tail_7540` | system/unread_name_tables_tail | $1C:F540 | 2624 | 4.14 | Byte | table with no reader found | Mixed bank-$1C tail block at $1C:F540-$1C:FF7F (file 0xE7540-0xE7F7F, 2,624 B): 1,251 bytes $FF and 2 zero bytes, with sparse flag rows and kana-glyph-like runs near 0xE7A00/0xE7D00; repeated 8-byte rows at 0xE7F00. No t |
 | `bank1e_be68_data` | system/display_object_tile_data | $1E:BE68 | 2048 | 5.59 | Byte | table with no reader found | Bank-$1E $BE68-$C667 (2,048 B) after display_object_records: 1,741 nonzero bytes; chunk entropies 5.56/5.56 and last 16 bytes zero before the $C678 view. No direct reader found; partial. |
 | `data_09A875` | system/sprite_frame_table | $09:A875 | 1931 | 6.43 | Byte | after the last sprite record in bank $09; dense bytes with no reader | $09:A875-$09:BFFF after the last audio block; not identified. |
-| `data_09F57B` | system/tile_objects | $09:F57B | 1925 | 7.17 | Byte | dense data with no reader (high entropy: compressed or packed data whose pointer is computed) |  |
+| `data_09F57B` | system/battle_units | $09:F57B | 1925 | 7.17 | Byte | dense data with no reader (high entropy: compressed or packed data whose pointer is computed) |  |
 | `area_names_tail_data` | system/area_name_table | $1C:F0A0 | 1184 | 1.14 | Byte | fill with 150 other byte(s): 87% $FF | Slots 0x6C-0xFF of the 256-slot area-name table at $1C:F0A0-$1C:F53F (file 0xE70A0-0xE753F): 148 x 8-byte records, 1,034 of 1,184 bytes $FF, no zero bytes; sparse flag/bit data, non-text. The $00:AB0C area-name index for |
 | `event_tail_records_fac0` | system/unread_tables_after_items | $1D:FAC0 | 1136 | 5.59 | Byte | read only by event scripts at computed offsets (see the note); record layout open | Bank-$1D $FAC0-$FF2F (1,136 B): record and byte tables. Verified script readers under active bank $1D: core CFG reaches $B6EF/$B728 ($FBC0/$FBD8 3-byte), $B783 ($FD25), $B8BA ($FBF0+...), $B8CB/$B905/$B930 ($FC38/$FC54/$ |
 | `data_01FAB2` | system/field_tile_animation | $01:FAB2 | 1038 | 4.34 | Byte | table with no reader found |  |
@@ -23,7 +25,7 @@ can retype any of them with `npm run blocks`.
 | `bank1c_name_table_2` | system/unread_name_table_2 | $1C:EAC0 | 640 | 5.26 | Byte | 64 ten-byte text slots; some glyph pairs fall outside the NameString map, so the string type does not rebuild | 64 x 10-byte text-slot table at $1C:EAC0-$1C:ED3F (file 0xE6AC0-0xE6D3F) with 62 non-empty slots and one fully empty slot (index 53); slot 36 at 0xE6C28 carries an interior $FF after four glyphs (two FF-separated substri |
 | `data_039DF3` | system/window_shape_data | $03:9DF3 | 525 | 3.33 | Byte | table with no reader found |  |
 | `data_008993` | system/engine_frame_wait | $00:8993 | 365 | 2.77 | Byte | table with no reader found |  |
-| `bank1e_20a3_zero` | system/display_unread_data | $1E:A0A3 | 357 | 0.00 | Byte | fill: all $00 | 357 zero bytes 0xF20A3-0xF2207 between the dense lookup-adjacent data and character_table at 0x0F2208. Exact zero span. |
+| `bank1e_20a3_zero` | system/monster_data | $1E:A0A3 | 357 | 0.00 | Byte | fill: all $00 | 357 zero bytes 0xF20A3-0xF2207 between the dense lookup-adjacent data and character_table at 0x0F2208. Exact zero span. |
 | `bank1c_name_table_1` | system/unread_name_table_1 | $1C:E1F8 | 328 | 2.95 | NameString(8) | text table | 41 x 8-byte text-slot table at $1C:E1F8-$1C:E33F (file 0xE61F8-0xE633F) with 22 non-empty slots; every slot is FF-terminated with FF padding. Bytes decode under the rs1-kana-kanji codec (examples include シェラハ and ミニオン);  |
 | `data_0096DF` | system/party_portraits | $00:96DF | 289 | 6.63 | Byte | dense data with no reader (high entropy: compressed or packed data whose pointer is computed) |  |
 | `event_tail_flags_f340` | system/unread_tables_after_items | $1D:F340 | 272 | 1.60 | Byte | read only by event scripts at computed offsets (see the note); 8-byte groups of flag bytes, stride open | Bank-$1D $F340-$F44F (272 B): 8-byte-aligned groups dominated by 00/40/80/FF flag bytes. Verified script readers under active bank $1D: $D1FA reads $F340+$13:BC, $D229 reads $F348+$13:BC, $84B4 reads $F350+$13:0C (byte r |
@@ -33,13 +35,13 @@ can retype any of them with `npm run blocks`.
 | `event_tail_runs_f680` | system/unread_tables_after_items | $1D:F680 | 192 | 1.61 | Byte | table with no reader found | Bank-$1D $F680-$F73F (192 B): byte parameter runs between the $F650 flags and $F740 arrays. Verified script readers under active bank $1D: $9091 ($F680), $CA52 ($F680+$13:BB), $CA44 ($F698+$13:BB), $92E4 ($F6B0+$13:B4),  |
 | `event_tail_status_text` | system/unread_tables_after_items | $1D:FF30 | 189 | 4.51 | Byte | stat and status names with interior $FF separators; no string type rebuilds it, and its readers are event scripts at computed offsets | Bank-$1D $FF30-$FFEC (189 B): kana text block of stat and status names (vitality/skill/speed/intellect/spirit/charm, cannot move!, escaped!!, death, petrification, faint, marionette, temptation, panic, blind, curse, para |
 | `data_04C74F` | system/audio_tables | $04:C74F | 177 | 1.52 | Byte | table with no reader found | $04:C74F-$04:C7FF between the end of the SPC driver upload blocks and the audio pointer tables; no reader found. |
-| `data_02C6E5` | system/runtime_library | $02:C6E5 | 160 | 4.98 | Byte | table with no reader found |  |
+| `zero_fill_byte` | system/runtime_library | $02:C6E5 | 160 | 4.98 | Byte | table with no reader found |  |
 | `event_tail_zero_f4b0` | system/unread_tables_after_items | $1D:F4B0 | 160 | 0.00 | Byte | fill: all $00 | Bank-$1D $F4B0-$F54F: 160 zero bytes after the eight padded rows and before the $F550 lead block; pure zero span (mapped). Base $F4B0 is used by the statically unreachable $877A block: $878A/$8795/$87A9 compute pointers  |
 | `bank1c_tail_padding` | system/unread_name_tables_tail | $1C:FF80 | 128 | 0.30 | Byte | fill with 6 other byte(s): 95% $FF | 128-byte bank-$1C tail at $1C:FF80-$1C:FFFF: 122 bytes $FF, 5 zero bytes and one stray $04 at file 0xE7FFF ($1C:FFFF); residual padding, no reader. |
 | `data_1DBEB4` | system/event_scripts | $1D:BEB4 | 120 | 4.22 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_029C67` | system/display_object_windows | $02:9C67 | 100 | 4.22 | Byte | the code builds a pointer to it (display_object_windows), but its layout is not known |  |
+| `sprite_window_open_script` | system/display_object_windows | $02:9C67 | 100 | 4.22 | Byte | the code builds a pointer to it (display_object_windows), but its layout is not known |  |
 | `formation_scripts` | system/formation_grid | $02:BA9D | 93 | 4.43 | Byte | the code builds a pointer to it (formation_grid), but its layout is not known |  |
-| `data_02AB59` | system/actor_slots | $02:AB59 | 88 | 5.13 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `wobble_offsets` | system/actor_slots | $02:AB59 | 88 | 5.13 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `start_script_2` | system/display_engine_start | $02:C0EF | 81 | 4.62 | Byte | the code builds a pointer to it (display_engine_start), but its layout is not known |  |
 | `command_pool_gap_1c_e5dd0` | system/item_technique_name_table | $1C:DDD0 | 80 | 0.00 | Byte | fill: all $FF | 80-byte $FF padding at $1C:E5D0-$1C:E61F between the item/technique name table (ends 0xE4A20-0xE5DCF) and the 80-slot technique-name table (starts 0xE5E20). 80/80 bytes are $FF. |
 | `sine_table` | system/sprite_descriptors | $02:F355 | 68 | 3.71 | Byte | the code builds a pointer to it (sprite_descriptors), but its layout is not known |  |
@@ -49,15 +51,11 @@ can retype any of them with `npm run blocks`.
 | `data_1EF40C` | system/display_objects | $1E:F40C | 56 | 4.07 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_02FFCF` | system/display_far_entries | $02:FFCF | 49 | 0.00 | Byte | fill: all $00 |  |
 | `event_tail_flags_f650` | system/unread_tables_after_items | $1D:F650 | 48 | 0.95 | Byte | fragment between code or script records, not reached by the decoded code | Bank-$1D $F650-$F67F (48 B): 0/1 flag area with 30 ones and 18 zeros. No direct reader; the $8795 computed pointer can land here only if the $877A block is entered (no static incoming edge, zero live hits). Provisional. |
-| `data_0382D2` | title/title_screen | $03:82D2 | 39 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `TitleSaveSlotsCheck` | title/title_screen | $03:82D2 | 39 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DC509` | system/event_scripts | $1D:C509 | 39 | 0.00 | Byte | fill: all $00 |  |
 | `data_02CBDE` | system/runtime_library | $02:CBDE | 36 | 0.37 | Byte | the code builds a pointer to it (runtime_library), but its layout is not known |  |
 | `palette_mono` | system/palette_slots | $09:DF43 | 32 | 0.40 | Byte | the code builds a pointer to it (palette_slots), but its layout is not known |  |
 | `event_tail_ramp_f450` | system/unread_tables_after_items | $1D:F450 | 32 | 5.00 | Byte | fragment between code or script records, not reached by the decoded code | Bank-$1D $F450-$F46F (32 B): byte ramp 00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,84,88,8C,90,94,98,9C,A0,A4,A8,AC,B0,B4,B8,BC. Verified script readers under active bank $1D: $84C1 reads $F450+$13:B1 (byte) and $ |
-| `data_02C837` | system/runtime_library | $02:C837 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_02C8C2` | system/runtime_library | $02:C8C2 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_02C93D` | system/runtime_library | $02:C93D | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_09EF25` | system/vram_transfers | $09:EF25 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EEB27` | system/display_objects | $1E:EB27 | 25 | 1.76 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF921` | system/display_objects | $1E:F921 | 24 | 3.60 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF59C` | system/display_objects | $1E:F59C | 23 | 4.26 | Byte | fragment between code or script records, not reached by the decoded code |  |
@@ -67,20 +65,20 @@ can retype any of them with `npm run blocks`.
 | `data_1EDBA7` | system/display_objects | $1E:DBA7 | 18 | 4.06 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF02F` | system/display_objects | $1E:F02F | 17 | 2.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `bank1e_c668_zero` | system/display_object_tile_data | $1E:C668 | 16 | 0.00 | Byte | fill: all $00 | 16 zero bytes $1E:C668-$1E:C677 between the $BE68 data block and the $C678 indexed view. |
-| `data_00C3E9` | system/party_roster | $00:C3E9 | 9 | 3.17 | Byte | the code builds a pointer to it (party_roster), but its layout is not known |  |
+| `grid_cells_by_column` | system/party_roster | $00:C3E9 | 9 | 3.17 | Byte | the code builds a pointer to it (party_roster), but its layout is not known |  |
 | `data_1EFA33` | system/display_objects | $1E:FA33 | 9 | 2.95 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `display_object_pool_overhang` | system/display_objects | $1E:FEF7 | 9 | 2.95 | Byte | fragment between code or script records, not reached by the decoded code | 9 nonzero bytes at $1E:FEF7-$1E:FEFF immediately after the 11,261-byte display-object stream pool and before the zero-heavy tail: 97 74 4E DF 70 23 F6 4E C5. No pointer or stream targets them; pool overhang/record tail,  |
-| `data_018604` | system/field_party_path | $01:8604 | 7 | 2.81 | Byte | the code builds a pointer to it (field_party_path), but its layout is not known |  |
+| `entry_party_path` | system/field_party_path | $01:8604 | 7 | 2.81 | Byte | the code builds a pointer to it (field_party_path), but its layout is not known |  |
 | `data_1DC64E` | system/event_scripts | $1D:C64E | 7 | 2.52 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DD8F9` | system/event_scripts | $1D:D8F9 | 7 | 0.00 | Byte | fill: all $FF |  |
-| `data_038D5D` | system/ending_scenes | $03:8D5D | 6 | 2.25 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `LoadGameZeroThenEnding` | system/ending_scenes | $03:8D5D | 6 | 2.25 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1ED3DE` | system/display_objects | $1E:D3DE | 6 | 2.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EFB09` | system/display_objects | $1E:FB09 | 6 | 2.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EB964` | system/battle_sprite_records | $1E:B964 | 4 | 0.00 | Byte | fill: all $00 |  |
 | `data_1EF8A1` | system/display_objects | $1E:F8A1 | 4 | 2.00 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF8B2` | system/display_objects | $1E:F8B2 | 4 | 2.00 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_00DD31` | system/menu_helpers | $00:DD31 | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_0482AC` | system/audio_service | $04:82AC | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `PlaySound80Twice` | system/menu_helpers | $00:DD31 | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `SoundSampleSlotsUpdateAll` | system/audio_service | $04:82AC | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_09CB12` | system/palette_buffers | $09:CB12 | 2 | 0.00 | Byte | fill: all $00 |  |
 | `data_1EFBB9` | system/display_objects | $1E:FBB9 | 1 | 0.00 | Byte | fill: all $FF |  |
 | `data_1EFBC5` | system/display_objects | $1E:FBC5 | 1 | 0.00 | Byte | fill: all $FF |  |

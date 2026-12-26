@@ -25,15 +25,15 @@ Pad inhibit masks, handler vector install/dispatch, and wait/branch on live pad 
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `33` | `unmask_input` | 278 | high | Word | `code_00ACCF` |
-| `34` | `mask_input` | 337 | high | Word | `code_00ACDE` |
-| `35` | `bind_pad_handler` | 44 | high | Byte, &Code | `code_00ACF0` |
-| `36` | `install_pad_profile` | 108 | high | &unk21 | `code_00AD07` |
-| `37` | `dispatch_pad` | 6 | high | &Code | `code_00AD17` |
-| `38` | `wait_pad` | 3 | high | Word | `code_00AE01` |
-| `39` | `wait_pad_ack` | 5 | high | Word | `code_00AE1D` |
-| `3A` | `branch_if_pad` | 12 | high | Word, &Code | `code_00AE3C` |
-| `3B` | `branch_if_pad_clear` | 45 | high | Word, &Code | `code_00AE50` |
+| `33` | `unmask_input` | 278 | high | Word | `CopUnmaskInput` |
+| `34` | `mask_input` | 337 | high | Word | `CopMaskInput` |
+| `35` | `bind_pad_handler` | 44 | high | Byte, &Code | `CopBindPadHandler` |
+| `36` | `install_pad_profile` | 108 | high | &unk21 | `CopInstallPadProfile` |
+| `37` | `dispatch_pad` | 6 | high | &Code | `CopDispatchPad` |
+| `38` | `wait_pad` | 3 | high | Word | `CopWaitPad` |
+| `39` | `wait_pad_ack` | 5 | high | Word | `CopWaitPadAck` |
+| `3A` | `branch_if_pad` | 12 | high | Word, &Code | `CopBranchIfPad` |
+| `3B` | `branch_if_pad_clear` | 45 | high | Word, &Code | `CopBranchIfPadClear` |
 
 **Family call-site total:** 838
 
@@ -44,14 +44,14 @@ Pad inhibit masks, handler vector install/dispatch, and wait/branch on live pad 
 - **Confidence:** high
 - **Preferred name:** `unmask_input`
 - **Aliases:** `enable_input`, `clear_input_mask`, `clear_game_flags_056E`
-- **Handler:** `code_00ACCF` @ `extracted/system/chunk_008000.asm:6227-6236`
+- **Handler:** `CopUnmaskInput` @ `extracted/system/chunk_008000.asm:6227-6236`
 - **Parameters:** `Word` bitmask
 - **Usage count:** 278
 
 ##### What it does
 
 ```asm
-code_00ACCF {
+CopUnmaskInput {
     TYX
     LDA [$2C]
     INC $2C
@@ -70,14 +70,14 @@ Does **not** touch `$0560`. Re-enabling takes effect on the next input poll (whi
 - **Confidence:** high
 - **Preferred name:** `mask_input`
 - **Aliases:** `disable_input`, `lock_controls`, `set_game_flags_056E`
-- **Handler:** `code_00ACDE` @ `extracted/system/chunk_008000.asm:6238-6248`
+- **Handler:** `CopMaskInput` @ `extracted/system/chunk_008000.asm:6238-6248`
 - **Parameters:** `Word` bitmask
 - **Usage count:** 337
 
 ##### What it does
 
 ```asm
-code_00ACDE {
+CopMaskInput {
     TYX
     LDA [$2C]
     INC $2C
@@ -158,14 +158,14 @@ Examples: enter scene with `[34]`, exit/despawn with `[33]` (`fathers_yard/actor
 - **Confidence:** high
 - **Preferred name:** `bind_pad_handler`
 - **Aliases:** `set_pad_vector`, `bind_button`, `branch_random` (old misnomer — **not** RNG)
-- **Handler:** `code_00ACF0` @ `extracted/system/chunk_008000.asm:6250-6263`
+- **Handler:** `CopBindPadHandler` @ `extracted/system/chunk_008000.asm:6250-6263`
 - **Parameters:** `Byte` slot_offset, `&Code` handler (or `#$0000` to clear)
 - **Usage count:** 44
 
 ##### What it does
 
 ```asm
-code_00ACF0 {
+CopBindPadHandler {
     TYX
     LDA [$2C]
     INC $2C
@@ -225,24 +225,24 @@ Also used to **clear**: `COP [35] ( #0C, #$0000 )`.
 - **Confidence:** high
 - **Preferred name:** `install_pad_profile`
 - **Aliases:** `install_unk21_table`, `install_input_table`, `set_pad_table`
-- **Handler:** `code_00AD07` @ `extracted/system/chunk_008000.asm:6265-6274` → `code_08F1A4`
+- **Handler:** `CopInstallPadProfile` @ `extracted/system/chunk_008000.asm:6265-6274` → `InstallPadProfile`
 - **Parameters:** `&unk21` — 12 slot entries + trailer word(s)
 - **Usage count:** 108
 
 ##### What it does
 
 ```asm
-code_00AD07 {
+CopInstallPadProfile {
     TYX
     LDA [$2C]                 ; &unk21
     INC $2C
     INC $2C
-    JSL $@code_08F1A4
+    JSL $@InstallPadProfile
     …
 }
 ```
 
-`code_08F1A4` (`chunk_088000.asm:3665`) walks 12 words with running bit `$8000→…→$0010`:
+`InstallPadProfile` (`chunk_088000.asm:3665`) walks 12 words with running bit `$8000→…→$0010`:
 
 | Slot value | Effect |
 |------------|--------|
@@ -272,7 +272,7 @@ unk21_0BB5C3 [
 ]
 ```
 
-Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `unk21_0BB58F` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
+Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `pad_profiles` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
 
 | Item | Value |
 |------|-------|
@@ -282,7 +282,7 @@ Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Men
 - **Source examples:**
   - `system/actor_0BD8F4.asm:34` — `&unk21_0BB5C3` (player)
   - `system/actor_0BD8A1.asm:24` — `&unk21_0BB5A9`
-  - `system/chunk_0B8000.asm:39` — `&unk21_0BB58F` (menus)
+  - `system/chunk_0B8000.asm:39` — `&pad_profiles` (menus)
 
 ---
 
@@ -291,14 +291,14 @@ Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Men
 - **Confidence:** high
 - **Preferred name:** `dispatch_pad`
 - **Aliases:** `poll_pad`, `on_pad`, `loop_to` (old name — only the idle `&Code` is a loop head)
-- **Handler:** `code_00AD17` @ `extracted/system/chunk_008000.asm:6276-6374`
+- **Handler:** `CopDispatchPad` @ `extracted/system/chunk_008000.asm:6276-6374`
 - **Parameters:** `&Code` idle/fallback (stored in `$7F001A`)
 - **Usage count:** 6 (all system player/host actors)
 
 ##### What it does
 
 ```asm
-code_00AD17 {
+CopDispatchPad {
     TYX
     LDA [$2C]
     INC $2C
@@ -374,14 +374,14 @@ Typical pipeline: `[36]` once → loop with `[37]` → occasional `[35]` to rebi
 - **Confidence:** high
 - **Preferred name:** `wait_pad`
 - **Aliases:** `wait_button`, `set_word` (old misnomer)
-- **Handler:** `code_00AE01` @ `extracted/system/chunk_008000.asm:6376-6395`
+- **Handler:** `CopWaitPad` @ `extracted/system/chunk_008000.asm:6376-6395`
 - **Parameters:** `Word` pad mask
 - **Usage count:** 3
 
 ##### What it does
 
 ```asm
-code_00AE01 {
+CopWaitPad {
     TYX
     LDA [$2C]
     INC $2C
@@ -427,7 +427,7 @@ COP [18] ( #$0005, … )          ; then load next map
 - **Confidence:** high
 - **Preferred name:** `wait_pad_ack`
 - **Aliases:** `wait_button_consume`, `set_word_alt` (old misnomer)
-- **Handler:** `code_00AE1D` @ `extracted/system/chunk_008000.asm:6397-6417`
+- **Handler:** `CopWaitPadAck` @ `extracted/system/chunk_008000.asm:6397-6417`
 - **Parameters:** `Word` pad mask
 - **Usage count:** 5
 
@@ -470,21 +470,21 @@ BNE chose_primary
 - **Confidence:** high
 - **Preferred name:** `branch_if_pad`
 - **Aliases:** `branch_if_button`, `branch_if_word` (old)
-- **Handler:** `code_00AE3C` @ `extracted/system/chunk_008000.asm:6419-6432`
+- **Handler:** `CopBranchIfPad` @ `extracted/system/chunk_008000.asm:6419-6432`
 - **Parameters:** `Word` mask, `&Code` target
 - **Usage count:** 12
 
 ##### What it does
 
 ```asm
-code_00AE3C {
+CopBranchIfPad {
     TYX
     LDA [$2C]
     INC $2C
     INC $2C
     BIT $0560
     BNE taken                 ; any mask bit set → branch
-    JMP $&code_009F00         ; else skip &Code
+    JMP $&CopReturnSkip2         ; else skip &Code
 
   taken:
     LDA [$2C]
@@ -515,7 +515,7 @@ loc_06E060:
 - **Confidence:** high
 - **Preferred name:** `branch_if_pad_clear`
 - **Aliases:** `branch_unless_pad`, `branch_if_button_up`, `branch_if_word_alt` (old)
-- **Handler:** `code_00AE50` @ `extracted/system/chunk_008000.asm:6434-6447`
+- **Handler:** `CopBranchIfPadClear` @ `extracted/system/chunk_008000.asm:6434-6447`
 - **Parameters:** `Word` mask, `&Code` target
 - **Usage count:** 45
 
@@ -526,7 +526,7 @@ Exact inverse of `[3A]`:
 ```asm
 BIT $0560
 BEQ taken                     ; no mask bits down → branch
-JMP $&code_009F00             ; pressed → fall through
+JMP $&CopReturnSkip2             ; pressed → fall through
 ```
 
 Canonical “press to talk” gate after facing/proximity already matched:

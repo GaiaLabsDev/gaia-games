@@ -24,10 +24,10 @@ All three use the standard facing check: `LDA $0A; ASL; ASL` shifts bit `#$4000`
 
 Adjusts the actor's X position by a facing-relative signed offset.
 
-### Handler: `code_00C798`
+### Handler: `CopAdjustPosX`
 
 ```
-code_00C798:
+CopAdjustPosX:
   TYX
   LDA $0A                       ; read actor flags
   ASL : ASL                     ; bit #$4000 → carry
@@ -93,10 +93,10 @@ COP [D0] ( #$0078 )
 
 Adjusts the actor's Y position by a signed offset. No facing check — the offset is always applied directly.
 
-### Handler: `code_00C7B3`
+### Handler: `CopAdjustPosY`
 
 ```
-code_00C7B3:
+CopAdjustPosY:
   TYX
   LDA [$2C] : INC $2C : INC $2C ; read Word (Y offset)
   CLC : ADC $02 : STA $02       ; apply to Y position
@@ -140,10 +140,10 @@ COP [B8] ( #$0008 )
 
 Adjusts both axes in one instruction — facing-relative X followed by direct Y. Functionally equivalent to `COP [B7] + COP [B8]`.
 
-### Handler: `code_00C7C4`
+### Handler: `CopAdjustPosXy`
 
 ```
-code_00C7C4:
+CopAdjustPosXy:
   TYX
   LDA $0A : ASL : ASL           ; facing check
   LDA [$2C] : INC $2C : INC $2C ; read Word (X offset)

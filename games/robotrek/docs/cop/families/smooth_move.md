@@ -26,7 +26,7 @@ DA is optional — scripts can compute `$34`/`$36` via native code instead. DB r
 
 Calculates a target position based on a party member index and offset.
 
-### Handler: `code_00CEF0`
+### Handler: `CopCalcTargetPos`
 
 ```
 TYX : PHX
@@ -87,7 +87,7 @@ LDA $2C : STA $02,S : RTI
 
 When `$0B12` is negative (special mode), DA uses a different calculation:
 - Computes grid position similar to the main path
-- Calls `code_04812A` to get collision/facing data
+- Calls `NextRandom` to get collision/facing data
 - May flip `$0A` bit `#$4000` (facing direction) based on position comparison
 - Used in cinematic or battle-mode positioning
 
@@ -117,7 +117,7 @@ When `$0B12` is negative (special mode), DA uses a different calculation:
 
 Configures smooth interpolated movement from the actor's current position to the target in `$34`/`$36`.
 
-### Handler: `code_00CFF6`
+### Handler: `CopSetupSmoothMove`
 
 ```
 TYX
@@ -212,7 +212,7 @@ All observed uses have `#$FF` frame limit (unlimited — movement completes base
 
 Executes the smooth movement configured by DB, one step per tick.
 
-### Handler: `code_00D091` + `code_00D135`
+### Handler: `CopExecSmoothMove` + `code_00D135`
 
 ```
 TYX

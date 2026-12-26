@@ -88,6 +88,7 @@ Party records are $80 bytes apart ($7E:0000, $0080, $0100, $0180); rs1 names onl
 | `$7E:019D` | `party_record3_charisma` | 1 | stat | observed | **Party record 3 Charisma (saved copy, 魅).** Saved copy of the eighth of the eight base stats in party record 3 at +$1D. No indexed stat book trains it. The live status screen reads the mirror at 0x7E01A5. Lands at slot+0xFF in the packed save. |
 | `$7E:019E` | `party_record3_stats_mirror_lo` | 4 | stat | observed | **Party record 3 live stat mirror (Strength-Agility).** Live copy the status screen reads for the first four base stats: +$1E Strength (腕), +$1F Vitality (体力), +$20 Dexterity (きようさ), +$21 Agility (すばやさ). The saved copy at +$16..+$19 is separately packed to SRAM; the +$1E..+$25 gap is zero-filled by the save routine, so no live byte is in the per-record save. The second half is at 0x7E01A2. |
 | `$7E:01A2` | `party_record3_stats_mirror_hi` | 4 | stat | observed | **Party record 3 live stat mirror (Intelligence-Charisma).** Live copy the status screen reads for the last four base stats: +$22 Intelligence (知力), +$23 Willpower (精神), +$24 Compassion (愛), +$25 Charisma (魅). The saved copy at +$1A..+$1D is separately packed to SRAM; the +$1E..+$25 gap is zero-filled by the save routine, so no live byte is in the per-record save. The first half is at 0x7E019E. |
+| `$7E:1000` | `partyFormation` | 6 | map | confirmed | **Formation cell of each party member.** Six bytes, one per member, the cell 0-8 of the 3x3 formation grid. TextSys_FormationStore writes them from formationPending (low nibble) when the formation editor ends; PartyFormationRead reads them when actors are placed. |
 | `$7E:1006` | `gold` | 2 | counter | observed | **Gold.** 16-bit little-endian money in the global block at $7E:1000-$7E:11FB. Writing $FFFF makes the display read past the intended 9,999 cap, so the cap is enforced where gold is added, not where it is drawn. |
 | `$7E:1008` | `jewels` | 1 | counter | observed | **Jewels.** Jewel count in the global block at $7E:1000-$7E:11FB. The menu displayed Jewels 0 while this byte read 0x00 at Crystal City. |
 | `$7E:1009` | `mapEntryId` | 1 | map | observed | **Global map id.** Map id in the global block. It read 0x12 at Crystal City while $7E:1681 read 0x0F, so it is not the same field as the current map number; the exact semantics are user-reported and not yet differential-tested. |
@@ -139,7 +140,7 @@ Party records are $80 bytes apart ($7E:0000, $0080, $0100, $0180); rs1 names onl
 | `$7F:600E` | `partyBattleHp` | 2 | stat | confirmed | **Party battle HP (unit 0, current).** Current HP of party unit 0 during a battle, 16-bit little-endian. The other three units repeat every 0x100 bytes: $7F:610E, $7F:620E and $7F:630E. Each slot's max HP is the same slot at +0x10. |
 | `$7F:8000` | `displayObjectRequestArray` | 1 | buffer | observed | **Display-object spawn request array (32 request bytes, each a script id).** 32-byte request array at $7F:8000, one byte per request position. A nonzero byte is a display-object script id (0-255): $02:8776 walks positions 0-31 with X and calls $02:874A with the byte in A and the position in B. $02:874A masks A to a byte, shifts left to 2*id, reads the word at $1E:D0F8,X and creates a $1E display-object node through $02:86DF. The position is pushed to $01 and never read (the only $01 accesses in $86DF-$87AD are that push and its pop), so it only orders the loop; any position can request any id and the same id can appear more than once. A zero byte requests nothing, so id $00 is unreachable through this array. The first 32 ids are the first 32 words of the 256-word table at $1E:D0F8-$1E:D2F7; their pointers and first bytes are in RUNBOOK 5.22.2. The writer is the event interpreter's copy opcode $00:DF02, which stages the destination in $1649/$164B, the length in $164C and the source at $164E; the $1F sub-command then runs the copy handler $00:E0BB, which copies up to three bytes per invocation through STA [$69] at $00:E0E2. The screen routines $02:88C4 and $02:891B only consume the array through $02:8776. RUNBOOK 5.22.3 names the on-screen behaviour of all 32 ids. |
 | `$7F:8180` | `displayObjectArrayPtr` | 2 | pointer | observed | **Display-object array base pointer.** 16-bit little-endian base of the $7F display-object array. In the JP battle state it held $9E00. $02:841E loads it into X and calls the generic slot allocator $02:C4C4 with A = $4040, so the array is 64 slots of $40 bytes and spans $7F:9E00-$7F:ADFF. The allocator writes +$00 = 1 on the slot it returns. The extent comes from the allocator arguments; no test has moved the pointer. |
-| `$7F:9E00` | `display_object_pool` | 4 | buffer | observed | **Display-object pool (64 nodes of $40 bytes).** Array of 64 $40-byte display-object nodes starting at $7F:9E00; this row covers node 0's four header bytes. Node layout: +$00 in-use flag (the allocator sets 1), +$01 flags (bit 3 excludes the node from the live count), +$02/+$03 counters (+$03 nonzero also excludes it), +$04/+$06 screen X/Y, +$08/+$09 tile/attribute pair, +$0A 16-bit data pointer, +$0C id byte, +$10 auxiliary pointer used by $02:8698, +$12 $20-byte draw descriptor, +$14 first child, +$16 parent when the node is the first child otherwise the previous sibling, +$18 next sibling. A child is created by $02:8552, which copies $12 bytes from the parent (inheriting the position fields), then writes +$0A = data, +$0C = id and zeroes +$01..+$03; a top-level node takes $02:8650 instead. $02:85E8 writes the position from 8-pixel coordinates, $02:8698 refreshes the descriptor, and $02:8443 dispatches on the first byte of [node+$0A] through the 256-entry word table at $02:821E and frees the node when the handler returns 0. |
+| `$7F:9E00` | `displayObjectPool` | 4 | buffer | observed | **Display-object pool (64 nodes of $40 bytes).** Array of 64 $40-byte display-object nodes starting at $7F:9E00; this row covers node 0's four header bytes. Node layout: +$00 in-use flag (the allocator sets 1), +$01 flags (bit 3 excludes the node from the live count), +$02/+$03 counters (+$03 nonzero also excludes it), +$04/+$06 screen X/Y, +$08/+$09 tile/attribute pair, +$0A 16-bit data pointer, +$0C id byte, +$10 auxiliary pointer used by $02:8698, +$12 $20-byte draw descriptor, +$14 first child, +$16 parent when the node is the first child otherwise the previous sibling, +$18 next sibling. A child is created by $02:8552, which copies $12 bytes from the parent (inheriting the position fields), then writes +$0A = data, +$0C = id and zeroes +$01..+$03; a top-level node takes $02:8650 instead. $02:85E8 writes the position from 8-pixel coordinates, $02:8698 refreshes the descriptor, and $02:8443 dispatches on the first byte of [node+$0A] through the 256-entry word table at $02:821E and frees the node when the handler returns 0. |
 
 ## Direct page (phase 6, 2026-12-23)
 
@@ -147,8 +148,8 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
-- `temp` + address (113): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, and the sprite build bytes of field_npc_sprites. Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $18FA.
-- `field` + address (51): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1805-$1806, $181B, $1835-$1836, $1845, $1847, $187C, $187E, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D8-$18DA, $18DD, $18E2, $18E6-$18E7, $18EA, $18EC-$18ED, $18FD, $18FF.
+- `temp` + address (136): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, the sprite build bytes of field_npc_sprites, and field bytes ($1800, $1802, $1896, $1899-$18CC) that each routine using them writes before it reads them, or that one routine hands to the ones it calls (map plotting, the tile animation, the NPC drawing) (map plotting, tile atlas, row and column writers, NPC steps). Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1800, $1802, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18FA.
+- `field` + address (6): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18D9 (the map record byte the row writers use for tiles outside the map, not proven), $18E6-$18E7, $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -157,7 +158,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1202` | `$02` | `joyPressed` | JOY1 with auto-repeat: set on a new press and again while held (PadAutoRepeat); MenuInput reads it |
 | `$1204` | `$04` | `vblankDmaRequest` | DMA channels the NMI starts (MDMAEN bits; bits 3, 4, 5, 7 with their own VRAM or CGRAM address) |
 | `$1205` | `$05` | `hdmaEnable` | HDMAEN for the next NMI, cleared after the write |
-| `$1206` | `$06` | `unknown1206` | Cleared by the NMI with vblankDmaRequest; no reader found |
+| `$1206` | `$06` | `frameWaitFlag` | WaitFrame sets it to 1 and waits until the NMI clears it |
 | `$1207` | `$07` | `randomMin` | Low end of RandomRangeCore |
 | `$1208` | `$08` | `randomMax` | High end of RandomRangeCore |
 | `$1209` | `$09` | `vramDma3Mode` | VMAIN value for DMA channel 3 (bit 6: set the address), cleared by the NMI |
@@ -218,6 +219,8 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$17C0` | `$C0` | `sampleDirList` | Samples for the directory |
 | `$17E0` | `$E0` | `samplesNeeded` | Samples the song needs |
 | `$1804` | `$04` | `fieldFlags` | Field state bits: bit 7 input on, bit 6 layer mode |
+| `$1805` | `$05` | `stepScrollLeft` | Pixels of scroll left in the current step: the leader step routines set it to $10, the scroll handlers do nothing at 0 and take stepSpeed off it |
+| `$1806` | `$06` | `stepScrollPending` | Pixels of the step still to scroll after this frame (stepScrollLeft - stepSpeed): set by the leader step routines and FieldScrollRight; NpcDraw shifts the NPC sprites by it so they stay on their tiles while the screen scrolls |
 | `$1807` | `$07` | `stepSpeed` | Pixels per frame of a step (1 or 2) |
 | `$1808` | `$08` | `fieldHandlerIndex` | Index into field_scroll_handlers and field_input_handlers |
 | `$180A` | `$0A` | `fieldFrameMode` | Index into field_frame_modes |
@@ -229,6 +232,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1814` | `$14` | `layerRedrawRow` | Row count of FieldLayerRowRedraw |
 | `$1818` | `$18` | `vramQueueFlags` | Tile queue slots waiting for FieldVramQueueStep |
 | `$181A` | `$1A` | `leaderTileBits` | Bits of the tile under the leader (LeaderTileBitsUpdate) |
+| `$181B` | `$1B` | `framesSinceStep` | Frames since the last finished step: FieldFrameCountersStep counts it up, PartyStepCheck clears it; LeaderSpriteAttrSet and FieldVramQueueStep compare it with 7 and $F |
 | `$181C` | `$1C` | `walkAnimCounter` | Frame counter 0 to 16 of the walk animation |
 | `$181D` | `$1D` | `tileAnimTimer` | Timer of MapTileAnimStep |
 | `$181F` | `$1F` | `leaderTileKind` | Tile kind under the leader; bits 2-3 set the step speed |
@@ -238,12 +242,15 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$182E` | `$2E` | `fieldButtonMask` | Buttons the field takes ($FFFF from FieldCommandDispatch) |
 | `$1832` | `$32` | `fieldFadeLevel` | Brightness of the field fade, 0 to 15 |
 | `$1833` | `$33` | `fieldColdata` | Color math level of ColdataRaise/ColdataLower |
+| `$1835` | `$35` | `coldataStepDelay` | Frames left before the next COLDATA step of FieldColdataRaiseStep / FieldColdataLowerStep (reloaded with 4) |
+| `$1836` | `$36` | `leaderTileBase` | Tile word of the leader sprites ($01F0, set by LeaderDraw); the four sprite writers add 8 to $0B to it |
 | `$1838` | `$38` | `leaderTileTop` | Tile of the leader's upper sprite |
 | `$183A` | `$3A` | `leaderTileBottom` | Tile of the lower sprite |
 | `$183C` | `$3C` | `leaderAttrTop` | Attributes of the upper sprite |
 | `$183E` | `$3E` | `leaderAttrBottom` | Attributes of the lower sprite |
 | `$1844` | `$44` | `newLineVram4000` | VRAM address of the row or column a step brings in, map at $4000 |
 | `$1846` | `$46` | `newLineVram4400` | The same in the map at $4400 |
+| `$1845`, `$1847` | `$45`, `$47` | `newLineVram4000+1`, `newLineVram4400+1` | The high bytes, written to VMADDH by MapRowUploadB and MapRowUploadA |
 | `$1850` | `$50` | `tileQueueVram0` | VRAM address of tile queue slot 0 (slots 1-3 follow) |
 | `$1852` | `$52` | `tileQueueVram1` | Slot 1 of the tile queue (map at $4400) |
 | `$1854` | `$54` | `tileQueueVram2` | Slot 2 (map at $4000) |
@@ -256,8 +263,14 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$185D` | `$5D` | `tileQueueVramAlt1` | Second address of slot 1 (overlaps tileQueueVramAlt0: both are words one byte apart) |
 | `$185E` | `$5E` | `tileQueueVramAlt2` | Second address of slot 2 |
 | `$1860` | `$60` | `tileQueueVramAlt3` | Second address of slot 3 |
+| `$187C` | `$7C` | `npcCount` | Number of NPC slots in use on the map: FieldCmd_Map starts it at 6, MapNpcsFinish counts the record's NPCs on; NpcFindAtTile, NpcFindNearTile and NpcsPlaceOnMap loop up to it |
+| `$187E` | `$7E` | `npcTurn` | NPC slot a loop over the NPCs is at: NpcsPlaceOnMap counts it from 0, NpcPathStep moves one NPC per call and steps it on (0 to $1E, then 0), and the NPC step routines read it |
+| `$1880` | `$80` | `fieldRunFlags` | Field run bits: 7 the field is being entered (FieldStart sets $80; FieldCmd_Map skips placing NPCs and keeps the entry while it is set, and clears it at the end), 5 a field command runs (FieldCmd_Kind0to3 sets it; the world browser and the event reload clear it), 4 the per-frame work may run (scroll, counters, tile animation, sprites: FieldFrameRefresh needs 5 and 4), 3 a party path runs, 2 the Start menu is open (no NPC and leader drawing), 1 the field state was reset (FieldCmd_Map), 6 read by FieldCmd_EventReload (no writer found by name) |
 | `$1881` | `$81` | `mapRowSource` | Map buffer a row is built from ($7E:6000 or $7E:2000) |
+| `$1883` | `$83` | `streamCommand` | Command byte the running stream is at: the map drawing stream (MapBuildRun; the map_build ops read its low nibble and bits) or the party path (PartyPathStep; the PartyPath handlers read its low nibble) |
+| `$1885` | `$85` | `streamPosition` | Read position of the running stream: the address of the map drawing stream (MapBuild sets it, MapBuildRun and the ops read through it and step it on), or the offset in the party path at $7E:A300 (Field_RunPartyPath, PartyPathStep, the PartyPath handlers) |
 | `$1889` | `$89` | `mapPlotMode` | Index into map_plot_modes |
+| `$188B` | `$8B` | `recordedTileBytes` | Bytes in use in the list of recorded event tiles at $153A: FieldCmd_Map clears it, MapPlotRecord and MapPlotPatternRecord add 4 per tile, MapRecordedTileFind searches up to it |
 | `$1890` | `$90` | `fromTileX` | Tile X a check or a map op starts at |
 | `$1892` | `$92` | `fromTileY` | Tile Y |
 | `$1894` | `$94` | `plotTile` | Tile value MapPlotSet writes |
@@ -272,12 +285,96 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18B0` | `$B0` | `pointY` | Y |
 | `$18BA` | `$BA` | `tileAttrs` | Attribute words of the four tiles read by PartyStepCheck/MapStepCheck |
 | `$18CE` | `$CE` | `npcIndex` | NPC slot being handled |
+| `$18D0` | `$D0` | `tileAnimDmaDest` | Where the DMA of a map tile animation goes: the VRAM address for MapTileAnimDmaA/B, the CGRAM address for the palette cycle; set by each animation step before the DMA routine |
+| `$18D2` | `$D2` | `tileAnimDmaSource` | Address in bank $7E that the DMA of a map tile animation reads from ($40 tile bytes, or 32 palette bytes); set with tileAnimDmaDest |
 | `$18D6` | `$D6` | `leaderOamIndex` | OAM offset of the leader's sprites |
+| `$18D8` | `$D8` | `mapTileset` | Tileset of the map (record byte 4); FieldCmd_Map sets mapAtlasStart and tileAtlasOffset to it x $100 |
+| `$18DA` | `$DA` | `mapPaletteSet` | Palette set of the map (record byte 6); x $100 gives paletteSource for FieldBgPaletteLoad and the tile animation palettes |
+| `$18DD` | `$DD` | `screenShakeX` | Horizontal shake of the field: while bit 7 of $11AD is set, FieldFrameCountersStep sets it to 2 or 0 every 4 frames; it is added to BG2HOFS (FieldScrollApply, FieldScrollApplyH) and to the x of the NPC and leader sprites; FieldSub_ScreenEffect clears it with the bit. Read as a word, so $18DE stays 0 |
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
+| `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
 | `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors |
 | `$18E8` | `$E8` | `mapRecordPointer` | Offset of the map record in bank $18 |
+| `$18EA` | `$EA` | `mapArgsPointer` | Offset in bank $18 of the record's stream arguments (FieldCmd_Map, after the sections); MapBuildRun steps it on by 2 for each word an opcode takes, MapPlotRecord and MapPlotPatternRecord read from it |
+| `$18EC` | `$EC` | `mapObjectSet` | Object set of the map (record section _object_set, MapRecordLoad); FieldTilesetLoad takes it x $30 as tilesetOffset |
 | `$18F0` | `$F0` | `pendingFieldCommand` | Field command run after the delay (to $15F0) |
 | `$18F6` | `$F6` | `fieldCommandRun` | Not 0 while a field command runs (FieldEventRun loops) |
 | `$18F7` | `$F7` | `fieldCommandDelay` | Frames before pendingFieldCommand |
+| `$18FD` | `$FD` | `npcFacingSaved` | Facing (bits 0-1) of the NPC $15F9 before an event turned it: bit 7 set when saved (FieldNpcEventStart, Field_FaceParty), bit 6 asks FieldCmd_Kind0to3 to turn it back after the text; Field_FaceRestore and EventFacingReset read it |
 | `$18FE` | `$FE` | `mapExitCommand` | Field command of the map's exit (FieldButtonX) |
+
+## Display engine RAM at $7F:8020 (2026-12-25)
+
+Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`palette819A`, `unknown81A4`) have no known role yet.
+
+| Address | Name | Use |
+|---|---|---|
+| `$7F:8020` | `displayFlags` | 1 while a DisplayStart runs; bit 1 (set by the start scripts and display scripts) lets the IRQ write the BG scroll registers |
+| `$7F:8022` | `randomIndexA` | Index into random_table (RandomBelow) |
+| `$7F:8023` | `randomIndexB` | Index into random_table+$100 (RandomBelow) |
+| `$7F:8024` | `irqFrameCount` | Counted up by the IRQ frame handler, counted down by WaitIrqFrame |
+| `$7F:8026` | `irqEnableCount` | Calls of IrqEnable not yet matched by IrqDisable; the IRQ goes off at 0 |
+| `$7F:8028` | `displayUpdateLock` | Not 0 while OAM, the transfer queue or objects change; the IRQ then skips its uploads |
+| `$7F:802A` | `nmitimenShadow` | Copy of NMITIMEN |
+| `$7F:802C` | `actorSlotSelected` | Selected actor slot + 1, 0 for none |
+| `$7F:8030` | `formationChoice` | Formation chosen by FormationSelect |
+| `$7F:8080` | `heapMap` | Block map of the heap (HeapInit, HeapAllocBlocks) |
+| `$7F:8182` | `displayOpSpriteWindow` | Sprite window opened by DisplayObjectOp_OpenSpriteWindow |
+| `$7F:8184` | `inidispShadow` | INIDISP value; `$8185` (`inidispWritten`) holds the last one written |
+| `$7F:8186` | `coldataShadow` | COLDATA value; `$8187` (`coldataWritten`) holds the last one written |
+| `$7F:8188` | `bg1Scroll` | BG1 scroll record (+$04 X, +$06 Y) |
+| `$7F:8198` | `tilePatternBuffer` | $800 bytes, uploaded to VRAM $4000 |
+| `$7F:819A` | `palette819A` | Palette address (Palette819A_*) |
+| `$7F:819C` | `palette819C` | Palette address (Palette819C_*) |
+| `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
+| `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
+| `$7F:81A4` | `unknown81A4` | 1 when SetTileRowFlag gets 5, 6 or $0D |
+| `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
+| `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
+| `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |
+| `$7F:81CA` | `transferQueue` | $80 bytes, committed copies of the entries |
+| `$7F:81CC` | `transferQueueCount` | Entries waiting (CommitTransferEntry waits at 8) |
+| `$7F:81CE` | `transferReleased` | Entries already released (ReleaseTransferEntries) |
+| `$7F:81D0` | `transferFlushCount` | Entries sent by the last flush |
+| `$7F:81D2` | `actorSlots` | 6 pointers to display objects, +$0C count, +$0D direction |
+| `$7F:81E2` | `actorIdleCount` | Counter of ActorSlotsIdleStep |
+| `$7F:81E4` | `formationGrid` | 16 cells of $18 bytes (FormationGridAlloc) |
+| `$7F:81E6` | `startScript3Ran` | RunStartScript3 runs start_scripts_3 only while it is 0; RunStartScript2 clears it |
+| `$7F:81E8` | `spriteWindowRecords` | $20 bytes |
+| `$7F:81EA` | `spriteWindowNodes` | $180 bytes, $30 nodes of 8; `$81EC` (`spriteWindowNodeFree`) heads the free list |
+| `$7F:81EE` | `spriteRecords` | $800 bytes; `$81F2` (`spriteRecordsDirty`) is set when one changes |
+| `$7F:81F0` | `oamBuildBuffer` | Word: address in bank $7F of the $220-byte OAM image that the sprite records are built into (heap, allocated at start-up); OamBuildCopy copies it to the OAM shadow at $00:1A00 that OamDmaQueue sends |
+| `$7F:81F4` | `paletteShadow` | $400 bytes, palettes of 32 bytes (PaletteAlloc) |
+| `$7F:81F6` | `displayObjectTable` | $1E0 bytes (InitDisplayObjectPool) |
+| `$7F:81F8` | `mapBuffer` | $800 bytes, the map layer tiles |
+| `$7F:81FA` | `windowViewSlots` | $50 bytes, 5 view slots of $10 (ViewSlotFind) |
+| `$7F:81FC` | `bg2Scroll` | BG2 scroll record (+$04 X, +$06 Y) |
+| `$7F:820C` | `mapLayerPalette` | Palette of the map layer; `$820E` (`mapLayerPaletteNumber`) its CGRAM number |
+| `$7F:820F` | `unknown820F` | Cleared by MapLayerInit |
+| `$7F:8210` | `bg2HofsShadow` | BG2HOFS; `$8212` (`bg2VofsShadow`) BG2VOFS |
+| `$7F:8214` | `mapPriorityLimit` | Map buffer address below which tiles get the priority bit |
+| `$7F:8216` | `objectSlots` | $800 bytes (ObjectSlotAllocCore) |
+| `$7F:8218` | `spriteChainNodes` | $280 bytes, $4F nodes of 8; `$821A` (`spriteChainFree`) heads the free list |
+| `$7F:821C` | `spriteDescriptorSlots` | 8 slots of 8 bytes, up to $825B |
+| `$7F:825C` | `objectPalette` | Sprite palette; `$825E` (`objectPaletteAlt`) the one a frame picks with bit 7 |
+| `$7F:8260` | `spriteCanvasCache` | $100 bytes |
+| `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
+
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteDescriptorSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+
+## Records in RAM (records.json, 2026-12-25)
+
+Records in the display engine heap have no fixed address: the code reaches them through a pointer, and records.json names their fields. The extraction prints a field as `$R_<record>_<field>, X`.
+
+| Record | Reached through | Size | Fields |
+|---|---|---|---|
+| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, sprite +$10, window +$12, tileX +$14, tileY +$15 (map tile of the window) |
+| `windowObject` | `windowViewSlots` | $10, 5 slots | template +$00 (address of the $1E:8A08 record), id +$02, flags +$03, palette +$04, tilemap +$06, width +$08, height +$09, posX +$0A, posY +$0B (tiles), openCount +$0C, tiles +$0E (tile buffer) |
+| `displayRecord` | `displayObjectArrayPtr` | $40, 64 nodes at displayObjectPool | inUse +$00, flags +$01, counter +$02, busy +$03, posX +$04, posY +$06, width +$08, height +$09, script +$0A, scriptBank +$0C, object +$10, objectSlot +$12, firstChild +$14, prev +$16, next +$18, field1A +$1A (role open), stackOffset +$1D, stack +$1E |
+| `spriteRecord` | `spriteRecords` | $10, in a $800-byte pool | flags +$00 (bits 6-7 flip, bit 1 size), posY +$01, posX +$02 (word, bit 8 in +$03), tile +$04, tileHigh +$05 (bit 0), palette +$06, oamIndex +$07, order +$08, priority +$09, inUse +$0A (UpdateOamShadow, RebuildOamShadow) |
+| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); field10, field12, field14, field15, field18 mean different things per kind |
+| `objectSlot` | `objectSlots` | a sprite object (displayRecord.objectSlot) | inUse +$00, attr +$01 (flip bits 6-7), posX +$04, posY +$06, canvas +$10, chain +$12, pieceCount +$14, palette +$15, field16 +$16 (role open), originX +$1E, originY +$1F |
+| `battleUnit` | the long pointer `temp121C` ($1C-$1E), after BattleUnitPointer | $100, at $7F:6000 | itemSlots +$45 (15 pairs), place +$70, action +$71, actionTechnique +$72, actionTarget +$73, actionSlot +$74, savedAction +$7B, savedTechnique +$7C, savedTarget +$7D (docs/code/battle-menus.md) |
+
+Where the code reloads a pointer from its stack frame, overrides.json says what X or Y holds (`recordX`, `recordY`). A record reached through a direct page long pointer (`longPointers`) prints an immediate stored to the pointer low byte as `#$RB_<record>_<field>` and an immediate in Y before `[dp], Y` as `#$R_<record>_<field>`.

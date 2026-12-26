@@ -18,7 +18,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 
 | Address | Role |
 |---------|------|
-| `$0730+` | Story flag bitfield (tested via `code_00DBEF`) |
+| `$0730+` | Story flag bitfield (tested via `TestEventFlag`) |
 | `$05A8` | Current map id (tested by `[76]`) |
 | `$2C` | Script pointer (advanced past operands on continue) |
 
@@ -26,9 +26,9 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 
 | Label | Role |
 |-------|------|
-| `code_00DBEF` | Test story flag — returns carry set if flag is set |
+| `TestEventFlag` | Test story flag — returns carry set if flag is set |
 | `code_04FD4E` | Actor self-destruct (unlink from chain, decrement `$56`) |
-| `code_009F00` | Skip Word operand and continue (`INC $2C` ×2, RTI) |
+| `CopReturnSkip2` | Skip Word operand and continue (`INC $2C` ×2, RTI) |
 
 ## Family notes
 
@@ -56,7 +56,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 - **Confidence:** high
 - **Preferred name:** `gate_flag_expr`
 - **Aliases:** `spawn_gate_expr`, `branch_flags_expr_halt`
-- **Handler:** `code_00BBA9` @ chunk_008000.asm:8431–8518
+- **Handler:** `CopGateFlagExpr` @ chunk_008000.asm:8431–8518
 - **Parameters:** Word, Word(+) — variable-length flag expression
 - **Usage count:** 108
 
@@ -66,7 +66,7 @@ Each Word in the expression encodes a flag id in bits 0–10 and an operator in 
 
 | Bits | Mask | Meaning |
 |------|------|---------|
-| 0–10 | `#$07FF` | Flag id (passed to `code_00DBEF`) |
+| 0–10 | `#$07FF` | Flag id (passed to `TestEventFlag`) |
 | 12 | `#$1000` | AND — test next flag, accumulate with AND |
 | 13 | `#$2000` | AND-NOT — test next flag; if current result is true and next is true, result becomes false |
 | 14 | `#$4000` | OR — test next flag, accumulate with OR |
@@ -89,13 +89,13 @@ In practice, **bit 15 on the terminator is almost always set** (`#$8xxx`), meani
 ##### What it does
 
 ```asm
-code_00BBA9 {
+CopGateFlagExpr {
     TYX
     LDA [$2C]
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF     ; test first flag
+    JSR $&TestEventFlag     ; test first flag
     ROL                    ; carry → bit 0
 
   loc_00BBB6:              ; expression evaluation loop
@@ -114,7 +114,7 @@ code_00BBA9 {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     LDA $32
     ADC #$0000             ; carry + accumulated
     BNE loc_00BBB6
@@ -173,7 +173,7 @@ code_00BBA9 {
 - **Confidence:** high
 - **Preferred name:** `gate_flag`
 - **Aliases:** `spawn_gate_flag`, `destroy_if_flag`
-- **Handler:** `code_00BC3A` @ chunk_008000.asm:8520–8540
+- **Handler:** `CopGateFlag` @ chunk_008000.asm:8520–8540
 - **Parameters:** `Word` (flag id with polarity bit)
 - **Usage count:** 271
 
@@ -181,27 +181,27 @@ code_00BBA9 {
 
 | Bits | Meaning |
 |------|---------|
-| 0–14 | Flag id (passed to `code_00DBEF`) |
+| 0–14 | Flag id (passed to `TestEventFlag`) |
 | 15 | Polarity: `0` = destroy if flag CLEAR; `1` = destroy if flag SET |
 
 ##### What it does
 
 ```asm
-code_00BC3A {
+CopGateFlag {
     TYX
     LDA [$2C]
     BMI loc_00BC46         ; bit 15 set → inverted polarity
-    JSR $&code_00DBEF      ; test flag
+    JSR $&TestEventFlag      ; test flag
     BCS loc_00BC4B         ; flag set → continue
     BRA loc_00BC4E         ; flag clear → destroy
 
   loc_00BC46:              ; inverted path
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCS loc_00BC4E         ; flag set → destroy
                            ; flag clear → continue
 
   loc_00BC4B:
-    JMP $&code_009F00      ; skip operand, continue script
+    JMP $&CopReturnSkip2      ; skip operand, continue script
 
   loc_00BC4E:
     JSL $@code_04FD4E      ; destroy actor
@@ -257,7 +257,7 @@ Multiple gates can be chained:
 - **Confidence:** high
 - **Preferred name:** `gate_map`
 - **Aliases:** `spawn_gate_map`, `destroy_if_map`
-- **Handler:** `code_00BC55` @ chunk_008000.asm:8542–8569
+- **Handler:** `CopGateMap` @ chunk_008000.asm:8542–8569
 - **Parameters:** `Word` (map id with polarity bit)
 - **Usage count:** 6
 
@@ -271,7 +271,7 @@ Multiple gates can be chained:
 ##### What it does
 
 ```asm
-code_00BC55 {
+CopGateMap {
     TYX
     LDA [$2C]
     INC $2C

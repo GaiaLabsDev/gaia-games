@@ -53,7 +53,7 @@ flowchart TD
 
 The reset code is `BootGame`; there is no separate title loop. The title, the file select and the ending are scenes with actors that run inside the same loop (the title is scene `$0A` of area 0, see `gv_front_end`), and the loop variants `RunReducedLoop` and `RunReturnLoop` exist for locations that need less of the frame.
 
-Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own.
+Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [cop/index.md](../cop/index.md) · [audio/spc-engine.md](../audio/spc-engine.md)
 
@@ -308,7 +308,7 @@ No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).
 
 ## Open questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I043_questions.md`: OQ-I043-1 (the even/odd sound-port protocol), OQ-I043-2 (runtime `location_id` of the front-end scenes), OQ-I043-3 (D at NMI entry), OQ-I043-4 (VRAM `$2000`–`$21FF` shared by sprite tiles and animated strips) and OQ-I043-5 (worst-case NMI length). Earlier questions this document relies on: OQ-I005-6, OQ-I005-17, OQ-I005-19, OQ-I005-20, OQ-I013-6, OQ-I013-7, OQ-I013-14, OQ-I024-1.
+The questions this document could not settle are in [open questions, I043](../walkthrough/open-questions.md#i043): OQ-I043-1 (the even/odd sound-port protocol), OQ-I043-2 (runtime `location_id` of the front-end scenes), OQ-I043-3 (D at NMI entry), OQ-I043-4 (VRAM `$2000`–`$21FF` shared by sprite tiles and animated strips) and OQ-I043-5 (worst-case NMI length). Earlier questions this document relies on: OQ-I005-6, OQ-I005-17, OQ-I005-19, OQ-I005-20, OQ-I013-6, OQ-I013-7, OQ-I013-14, OQ-I024-1.
 
 ---
 

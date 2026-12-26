@@ -11,7 +11,7 @@ Advance the LFSR over `$0529`–`$0538`. Scripts read `$052A` afterward. Also ca
 ## Shared state
 
 - `$0529`–`$0538` — PRNG state; `$052A` = latest byte
-- `code_04812A` — shared LFSR step
+- `NextRandom` — shared LFSR step
 
 ## Family notes
 
@@ -21,7 +21,7 @@ Advance the LFSR over `$0529`–`$0538`. Scripts read `$052A` afterward. Also ca
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `31` | `rng_tick` | 89 | high | (none) | `code_00ACB0` |
+| `31` | `rng_tick` | 89 | high | (none) | `CopRngTick` |
 
 **Family call-site total:** 89
 
@@ -32,23 +32,23 @@ Advance the LFSR over `$0529`–`$0538`. Scripts read `$052A` afterward. Also ca
 - **Confidence:** high (handler + 89/89 call-site audit)
 - **Preferred name:** `rng_tick`
 - **Aliases:** `rand`, `randomize`, `no_operand` (old stub)
-- **Handler:** `code_00ACB0` @ `extracted/system/chunk_008000.asm:6206-6212`
+- **Handler:** `CopRngTick` @ `extracted/system/chunk_008000.asm:6206-6212`
 - **Parameters:** (none)
 - **Usage count:** 89
 
 ##### What it does
 
 ```asm
-code_00ACB0 {
+CopRngTick {
     TYX
-    JSL $@code_04812A       ; LFSR step over $0529..$0538
+    JSL $@NextRandom       ; LFSR step over $0529..$0538
     LDA $2C
     STA $02, S
     RTI                     ; A discarded — side effect is the point
 }
 ```
 
-`code_04812A` (same PRNG `[28]` uses internally):
+`NextRandom` (same PRNG `[28]` uses internally):
 
 ```asm
 ; 8-bit: for X=F..1: $0529,X += $052A,X
@@ -88,7 +88,7 @@ STA $0E                 ; delay 8..39 frames
 |------|-------|
 | Suggested alias | `rng_tick` |
 | Output | `$052A` (and full `$0529`–`$0538` state) |
-| Related | `[28]` (`wander_rect`) also calls `code_04812A` internally |
+| Related | `[28]` (`wander_rect`) also calls `NextRandom` internally |
 
 - **Source examples:**
   - `credits/actor_04DAC5.asm:12` — random facing anim

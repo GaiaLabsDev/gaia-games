@@ -45,7 +45,7 @@ The COP instruction re-executes each tick (via the backed-up `$28`) until an int
 
 Primary player idle with facing-dependent animation.
 
-### Handler: `code_00CCF1`
+### Handler: `CopPlayerIdleFacing`
 
 ```
 TYX
@@ -94,7 +94,7 @@ STA $02,S : RTI
 
 Secondary/party player idle with configurable animation base.
 
-### Handler: `code_00CD6F`
+### Handler: `CopPlayerIdle`
 
 Same structure as D7 but:
 - Uses **`$05CE`** interact flag
@@ -120,7 +120,7 @@ The most common of the three. Used by party member actors (`actor_02E9AA`, `acto
 
 D8 with explicit animation base offset.
 
-### Handler: `code_00CED6`
+### Handler: `CopPlayerIdleBase`
 
 ```
 TYX

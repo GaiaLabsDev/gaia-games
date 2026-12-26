@@ -49,7 +49,7 @@ The order inside one frame is fixed by `RunMainLoop` (and `RunReducedLoop` for t
 
 This document starts where [actor-system.md](actor-system.md) stops (the sorted draw list) and ends at the OAM and VRAM writes. The hero's own animation ids and poses are in [player.md](player.md); the NMI sequence around the two DMA routines is in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); how a COP command reaches its handler is in [cop-dispatch.md](cop-dispatch.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`artifacts/file-layout.json`). WRAM addresses are the game's own. Hardware facts (the OAM layout, OBJSEL) are the standard SNES ones, see the [SFC wiki on sprites](https://wiki.superfamicom.org/sprites).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Hardware facts (the OAM layout, OBJSEL) are the standard SNES ones, see the [SFC wiki on sprites](https://wiki.superfamicom.org/sprites).
 
 **Related:** [actor-system.md](actor-system.md) · [player.md](player.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 
@@ -219,7 +219,7 @@ table (word per animation id)  ->  list: steps of 8 bytes, a negative word ends
                                        frame: 12-byte header, word count, 7-byte entries
 ```
 
-Worked example, the unarmed hero standing (`PlayerUnarmedAnims` list 00, one step `unk3 < #00, #00, #00, #00, #00, #00, &binary_050408 >`): duration 0, no velocity. The leaf `binary_050408` is `0000 1000 2000 0000 1000 1000` (left 0, right 16, top 32, bottom 0, width 16, height 16: the box x..x+16, y−32..y), then count 3 and the entries `01 00 00 00 10 00 0A`, `01 00 00 08 08 20 0A`, `01 00 00 10 00 40 0A`: three 16 × 16 pieces at y 0, 8 and 16 (overlapping by half, 32 pixels tall in all) with the tile words `$0A00`, `$0A20`, `$0A40` (tiles 0, 32 and 64 of the sheet, palette 5). Their flipped y offsets are 16, 8 and 0: the same three rows in the opposite order.
+Worked example, the unarmed hero standing (`PlayerUnarmedAnims` list 00, one step `AnimStep < #00, #00, #00, #00, #00, #00, &binary_050408 >`): duration 0, no velocity. The leaf `binary_050408` is `0000 1000 2000 0000 1000 1000` (left 0, right 16, top 32, bottom 0, width 16, height 16: the box x..x+16, y−32..y), then count 3 and the entries `01 00 00 00 10 00 0A`, `01 00 00 08 08 20 0A`, `01 00 00 10 00 40 0A`: three 16 × 16 pieces at y 0, 8 and 16 (overlapping by half, 32 pixels tall in all) with the tile words `$0A00`, `$0A20`, `$0A40` (tiles 0, 32 and 64 of the sheet, palette 5). Their flipped y offsets are 16, 8 and 0: the same three rows in the opposite order.
 
 ### The animation commands
 
@@ -331,7 +331,7 @@ No DISCREPANCY between the walkthrough and the ROM was found. Three notes of ear
 
 ## Open Questions
 
-The questions this document could not settle are in `plans/extracted-audit/questions/I050_questions.md`: OQ-I050-1 (hero-only dynamic tiles, runtime check), OQ-I050-2 (what keeps the EXP map at `$7E:F000` intact), OQ-I050-3 (the effect frames name the animated strip slots), OQ-I050-4 (four unreferenced weapon leaves), OQ-I050-5 (the source of the weapon and effect tiles) and OQ-I050-6 (the sprite budget when many actors are on screen). Answered here: OQ-I049-6 (the EXP popup layout) and the collision part of OQ-I043-4. Earlier questions this document relies on: OQ-I005-6, OQ-I005-20, OQ-I013-14, OQ-I023-1, OQ-I026-3, OQ-I033-6, OQ-I043-2.
+The questions this document could not settle are in [open questions, I050](../walkthrough/open-questions.md#i050): OQ-I050-1 (hero-only dynamic tiles, runtime check), OQ-I050-2 (what keeps the EXP map at `$7E:F000` intact), OQ-I050-3 (the effect frames name the animated strip slots), OQ-I050-4 (four unreferenced weapon leaves), OQ-I050-5 (the source of the weapon and effect tiles) and OQ-I050-6 (the sprite budget when many actors are on screen). Answered here: OQ-I049-6 (the EXP popup layout) and the collision part of OQ-I043-4. Earlier questions this document relies on: OQ-I005-6, OQ-I005-20, OQ-I013-14, OQ-I023-1, OQ-I026-3, OQ-I033-6, OQ-I043-2.
 
 ---
 

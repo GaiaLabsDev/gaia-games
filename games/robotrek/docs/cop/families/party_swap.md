@@ -17,7 +17,7 @@ Four system-only opcodes implementing position swaps between adjacent party memb
 
 Initiates a position swap with the previous party member (slot − 2). Snapshots current positions, stages swap data in `$0AF6,Y`, saves &Code as the swap completion handler, and yields.
 
-### Handler: `code_00D5DC`
+### Handler: `CopSwapPrevStart`
 
 ```
 TYX : PHX
@@ -81,7 +81,7 @@ LDA [$2C] : STA $02,S : RTI       ; jump to &Code
 
 Mirror of ED — initiates a swap with the next party member (slot + 2).
 
-### Handler: `code_00D651`
+### Handler: `CopSwapNextStart`
 
 ```
 TYX : PHX
@@ -185,7 +185,7 @@ ED is always followed by `[EF]` (swap-previous executor); EE is always followed 
 
 Executes the position swap with the previous party member (slot − 2). This is the phase-2 companion to ED.
 
-### Handler: `code_00D68D`
+### Handler: `CopSwapPrevExec`
 
 ```
 TYX : PHX
@@ -268,7 +268,7 @@ When tile/collision checks fail during position computation, restores saved posi
 
 Mirror of EF — executes the swap with the next party member (slot + 2).
 
-### Handler: `code_00D77E`
+### Handler: `CopSwapNextExec`
 
 Same structure as EF but:
 - Checks `slot < 4` (must have a next member)

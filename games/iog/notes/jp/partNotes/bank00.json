@@ -1,0 +1,13 @@
+{
+    "ActorPoolAllocator": "JP: there is no activeActorCount to increment.",
+    "DialogueOptions": "JP: does not set or clear bit $2000 (dialogue mode) of displayModeFlags.",
+    "FadeThenStartMusic": "JP: does not clear bit $1000 in the thinker's $10.",
+    "GlobalAmbientOnInteractPress": "JP: stores the facing in $09FC (US $09EE) and does not set $8000 in joypadHeld on the path that ends in RTL.",
+    "NmiHandler": "JP: skips DmaAdhocVramBlock while displayModeFlags bit 1 or 2 is set, and makes two more local calls after FlushVramWriteQueue on the other path.",
+    "PlayerFallFromHeight": "JP: does not set bit $0800 of playerFlags at the start.",
+    "ReturnActorSlot": "JP: there is no activeActorCount to decrement.",
+    "StartMusic": "JP: does not clear bit $1000 in the thinker's $10.",
+    "SyncPlayerToCamera": "JP: keeps bit $0200 of $10; US clears it.",
+    "SystemInit": "JP: one more call in chunk_028000 after EnterForcedBlank; the slope pointers go to $09CC / $09CE / $09D2 (US $09BE / $09C0 / $09C4).",
+    "UpdateFrameRender": "JP: writes the $FFFF end mark into oamComposeBuffer at oamWriteOffset before ComposeAllSprites."
+}

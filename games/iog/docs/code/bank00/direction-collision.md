@@ -40,7 +40,7 @@ Two different mechanisms touch the same WRAM array **`collisionLayer` (`$7FC000`
 
 | Mechanism | Routine | Effect |
 |-----------|---------|--------|
-| **Tile property query** | `TileCollisionQuery` | Read-only: maps probe pixels → index via `CalcTileMapOffset`, reads byte through **`[$80],Y`** (DP `$80`–`$82` = collision map long pointer; must stay valid — see gaia-knowledge `AGENTS.md`) |
+| **Tile property query** | `TileCollisionQuery` | Read-only: maps probe pixels → index via `CalcTileMapOffset`, reads byte through **`[$80],Y`** (DP `$80`–`$82` = collision map long pointer; must stay valid — see the [patch guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/patch-development.md#persistent-engine-dp-state-must-be-preserved)) |
 | **Dynamic occupancy overlay** | `MarkCollisionRect` / `ClearCollisionRect*` | Writes: **OR `$F0`** (mark solid nibble) or **AND `$0F` / `$00`** on `$7FC000,X` for actor footprint tiles |
 
 **Collision byte semantics** (current extracted behavior; scene/metatile data is source-dependent):

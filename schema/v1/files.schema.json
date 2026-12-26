@@ -50,6 +50,22 @@
           "chain": {
             "type": "string",
             "minLength": 1
+          },
+          "view": {
+            "anyOf": [
+              {
+                "$ref": "gaia-games:v1/common#/$defs/view"
+              },
+              {
+                "const": false
+              }
+            ],
+            "description": "How a program can show the file, in place of the view of its type; false: not at all"
+          },
+          "sameBank": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A block or file with a fixed bank (?BANK, or a block that is not movable): the file is placed in that bank"
           }
         },
         "required": [

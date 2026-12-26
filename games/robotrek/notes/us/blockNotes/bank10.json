@@ -1,0 +1,4 @@
+{
+    "effect_anims": "Animations of child sprites (effects, projectiles; COP spawn_child and its family): a pointer per animation to a list of effect_frame records, each 8 bytes and ended by a 0: duration in frames; address of the sprite pieces; tile and attribute bytes; a byte read into $7F0DA8 and on; address of other sprite pieces, used instead when bit 13 of $05B0 is set and bit 7 of $0B72 is clear. Read by LoadEffectFrame. An actor may set $7F2002 to another set, such as effect_anims_10D000.",
+    "effect_anims_10D000": "A second set of effect animations in the format of effect_anims, chosen by actors that write its address to $7F2002 (for example actor_02EF9F)."
+}

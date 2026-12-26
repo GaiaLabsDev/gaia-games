@@ -6,7 +6,7 @@ _Deep-audited ops: `[60]`, `[61]`_
 
 ## Overview
 
-**Experience / level system** — award EXP ("Megs of data"), compute level from EXP thresholds, and branch on level tests. Uses BCD-encoded EXP at `$06DE`/`$06E0` and level at `$0686`, with a level threshold table at `unk32_08D15C`.
+**Experience / level system** — award EXP ("Megs of data"), compute level from EXP thresholds, and branch on level tests. Uses BCD-encoded EXP at `$06DE`/`$06E0` and level at `$0686`, with a level threshold table at `level_exp`.
 
 ## Shared state
 
@@ -29,13 +29,13 @@ _Deep-audited ops: `[60]`, `[61]`_
 | Routine | Purpose |
 |---------|---------|
 | `code_08EE51` | BCD add to EXP (`$06DE`/`$06E0`) |
-| `code_08EEBD` | Recompute level from EXP; updates `$0686`, `$06E2`/`$06E4`, `$0688` |
+| `UpdateExpToNext` | Recompute level from EXP; updates `$0686`, `$06E2`/`$06E4`, `$0688` |
 | `code_049288` | Text display engine |
 | `code_list_0BE679` | Mode dispatch table; entry `#$0014/2 = 0xA` = level-up handler |
 
 ### Level threshold table
 
-`unk32_08D15C` — array of 4-byte BCD EXP thresholds indexed by level. `code_08EEBD` iterates through the table until EXP < threshold[level+1], determining the current level.
+`level_exp` — array of 4-byte BCD EXP thresholds indexed by level. `UpdateExpToNext` iterates through the table until EXP < threshold[level+1], determining the current level.
 
 ## Family notes
 
@@ -49,8 +49,8 @@ _Deep-audited ops: `[60]`, `[61]`_
 
 | Op | Name | Uses | Confidence | Params | Handler |
 |----|------|-----:|------------|--------|---------|
-| `60` | `award_exp` | 0 | high | Word | `code_00B5D2` |
-| `61` | `branch_if_level_ge` | 35 | high | Byte, &Code | `code_00B61C` |
+| `60` | `award_exp` | 0 | high | Word | `CopAwardExp` |
+| `61` | `branch_if_level_ge` | 35 | high | Byte, &Code | `CopBranchIfLevelGe` |
 
 **Family call-site total:** 35
 
@@ -61,14 +61,14 @@ _Deep-audited ops: `[60]`, `[61]`_
 - **Confidence:** high (fully traced despite 0 usage)
 - **Preferred name:** `award_exp`
 - **Aliases:** `give_megs`, `add_exp_levelup`
-- **Handler:** `code_00B5D2` @ `extracted/system/chunk_008000.asm:7542-7578`
+- **Handler:** `CopAwardExp` @ `extracted/system/chunk_008000.asm:7542-7578`
 - **Parameters:** `Word` (BCD amount, ×16 scaling)
 - **Usage count:** 0
 
 ##### What it does
 
 ```asm
-code_00B5D2 {
+CopAwardExp {
     TYX
     LDA [$2C]              ; read Word operand
     INC $2C  INC $2C
@@ -82,7 +82,7 @@ code_00B5D2 {
     PLA  STA $06           ; restore flags
     LDA $05EA
     JSL $@code_08EE51      ; BCD add to EXP
-    JSL $@code_08EEBD      ; recalculate level
+    JSL $@UpdateExpToNext      ; recalculate level
     BCS no_levelup         ; CLC = leveled up
     PHX
     LDX #$0014
@@ -112,14 +112,14 @@ The operand is shifted left 4 bits (×16), so a Word value of `#$0001` would dis
 - **Confidence:** high (handler + all 35 call sites verified)
 - **Preferred name:** `branch_if_level_ge`
 - **Aliases:** `branch_if_level`, `check_level`
-- **Handler:** `code_00B61C` @ `extracted/system/chunk_008000.asm:7580-7594`
+- **Handler:** `CopBranchIfLevelGe` @ `extracted/system/chunk_008000.asm:7580-7594`
 - **Parameters:** `Byte` level_threshold, `&Code` on_met
 - **Usage count:** 35
 
 ##### What it does
 
 ```asm
-code_00B61C {
+CopBranchIfLevelGe {
     TYX
     LDA [$2C]              ; read threshold byte
     INC $2C
@@ -127,7 +127,7 @@ code_00B61C {
     CMP $0686              ; vs current level
     BEQ match              ; equal → met
     BCC match              ; below level → met
-    JMP $&code_009F00      ; above level → not met, skip &Code
+    JMP $&CopReturnSkip2      ; above level → not met, skip &Code
   match:
     LDA [$2C]              ; goto &Code
     STA $02, S
@@ -193,7 +193,7 @@ All 35 actors follow the same treasure-chest pattern at line 23 of their respect
   │  $06DE/$06E0 (EXP)  ← code_08EE51 ← [60] award_exp      │
   │       │                                                   │
   │       ▼                                                   │
-  │  code_08EEBD ──► $0686 (level) ◄── [61] branch_if_level  │
+  │  UpdateExpToNext ──► $0686 (level) ◄── [61] branch_if_level  │
   │       │              │                                    │
   │       ▼              ▼                                    │
   │  $06E2/$06E4    $0688 (stat)                              │

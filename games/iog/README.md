@@ -10,7 +10,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | HiROM FastROM, 2 MiB | HiROM FastROM, 2 MiB |
 | SHA-1 | `38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3` | `01bd54e220d5208433ecfdf0b9fa1a08b2260a89` |
 
-**State:** `us` passes the byte-exact test and is mapped, named and documented in full. `jp` is unfinished: its extraction still stops with an error.
+**State:** `us` passes the byte-exact test and is mapped, named and documented in full. `jp` passes the test too; its mapping is still in progress.
 
 `patches/us/` holds the shared changes a normal build applies (options menu, run button, equipment icons, new game plus and more), with their graphics as `.delta.json`.
 

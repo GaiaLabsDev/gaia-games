@@ -1,0 +1,14 @@
+{
+    "binary_10D441": "16 entries of 4 bytes: a long pointer into WRAM bank $7E ($7E:6187-$7E:66D1) and a 0 byte; read two words at a time by the code after it (LDA binary_10D441,X / +2,X). What the WRAM blocks hold is open.",
+    "MapTileFlagsAt": "Takes a map position in pixels (X across, Y down), finds the tile at (X / 16, Y / 16) in the map at [$56] (row length mapWidth) and returns the flags of that tile from $7F:0004 + tile.",
+    "object_script_op_table": "Handlers of the object script bytes, by byte × 2 with bit 7 left out (103 entries, $00-$66), called by ObjectScriptRun. $01-$1E share one handler, as do $22-$2B.",
+    "ObjectScriptRun": "Runs one step of the byte script of an object (record at Y): the script position is the long pointer at +$00. Each byte × 2 picks a handler from the word table at $90:8000; a byte with bit 7 set is the last command of the step. +$05 counts the frames until the next step; when it runs out it is set to 1 and the new position is saved. Which objects use it (sprites, animations) is not settled.",
+    "ObjectScriptStart": "Sets the script of the object record at Y to the long pointer at $C4:0000 + X (+$00-$02, copy at +$03), clears +$0E and sets the frame counter +$05 to 1.",
+    "ObjectScriptStartRun": "ObjectScriptStart, then falls into ObjectScriptRun.",
+    "ObjOpNop": "Object script byte $00: does nothing (with bit 7 it only ends the step).",
+    "ObjOpRestart": "Object script byte $2D: go back to the start of the script (+$03).",
+    "ObjOpWait": "Object script bytes $01-$1E: wait as many frames as the byte says, then go on after it.",
+    "ObjOpWaitFrames": "Object script byte $20, one operand byte: wait that many frames.",
+    "ObjOpWaitRandom": "Object script byte $1F, two operand bytes a, b: wait b + (random × a) / 256 frames.",
+    "PaletteBlend": "Writes $14 colours to [$2E], each a mix of the colours at [$26] and [$2A] by the weight in $12: 0 copies [$26], $100 or more copies [$2A], between them each of the three 5-bit channels is mixed with the hardware multiplier. Used for fades."
+}

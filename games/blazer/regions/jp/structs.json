@@ -1,10 +1,5 @@
 {
     "meta_entry": { "types": [ "Byte", "Byte", "Byte", "Word", "Byte", "Word", "Address", "@Code" ] },
-    "unk1": { "delimiter": 255, "types": [ "Byte", "Byte", "&unk2" ] },
-    "unk2": { "delimiter": 255, "types": [ "Byte", "Byte", "Byte", "Byte" ] },
-    "unk3": { "delimiter": 65535, "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "&Binary" ] },
-    "unk4": { "types": [ "Word", "Word" ] },
-    "unk5": { "delimiter": 65535, "types": [ "Word", "Word", "Word" ] },
     "asset<>": { "discriminator": 0, "delimiter": 0 },
     "spritemap": { "parent": "asset<>", "discriminator": 1, "types": [ "Byte", "Byte", "Byte", "Location" ] },
     "music": { "parent": "asset<>", "discriminator": 2, "types": [ "Byte", "Byte", "Location" ] },
@@ -14,5 +9,158 @@
     "tileset": { "parent": "asset<>", "discriminator": 32, "types": [ "Byte", "Byte", "Byte", "Byte", "Location" ] },
     "palette": { "parent": "asset<>", "discriminator": 64, "types": [ "Byte", "Byte", "Byte", "Location" ] },
     "graphics": { "parent": "asset<>", "discriminator": 128, "types": [ "Byte", "Byte", "Byte", "Location" ] },
-    "asset_list": { "delimiter": 8481, "types": [ "Byte", "Byte", "asset<>" ] }
+    "asset_list": { "delimiter": 8481, "types": [ "Byte", "Byte", "asset<>" ] },
+    "ScenePlacementIndexRow": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "&ScenePlacement"
+        ]
+    },
+    "ScenePlacement": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "AnimStep": {"delimiter":65535,"types":["Byte","Byte","Byte","Byte","Byte","Byte","&Binary"]},
+    "HubPosition": {
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "ExitRecord": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "PlateRecord": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "LairRecord": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@Code",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "FormationSlot": {
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "SceneVariantRule": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte"
+        ]
+    },
+    "PaletteAnimStep": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "&Binary",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "FlagMapPatch": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "MapPatchRect": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "PushZone": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
+    },
+    "IconTiles": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "IceMarker": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    }
 }

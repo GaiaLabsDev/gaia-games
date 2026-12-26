@@ -43,7 +43,7 @@ Located at `chunk_048000.asm:8077`. This is the core animation tick function use
 
 - **Confidence:** high
 - **Preferred name:** `wait_anim_done`
-- **Handler:** `code_00C21F` @ chunk_008000.asm:9336–9349
+- **Handler:** `CopWaitAnimDone` @ chunk_008000.asm:9336–9349
 - **Parameters:** (none)
 - **Usage count:** 2076
 
@@ -54,7 +54,7 @@ Virtually every actor that plays an animation uses `[97]` after an animation set
 <details><summary>Handler</summary>
 
 ```asm
-code_00C21F {
+CopWaitAnimDone {
     TYX
     JSL $@code_04FC71       ; advance animation frame
     BCC loc_00C22F           ; carry clear = anim done → yield
@@ -88,7 +88,7 @@ code_00C21F {
 
 - **Confidence:** high
 - **Preferred name:** `wait_anim_frames`
-- **Handler:** `code_00C232` @ chunk_008000.asm:9351–9369
+- **Handler:** `CopWaitAnimFrames` @ chunk_008000.asm:9351–9369
 - **Parameters:** (none) — consumes `$12` (frame count) set by a prior `[84]`/`[85]`/`[86]`/`[87]`/`[92]`/`[94]`/`[96]`
 - **Usage count:** 931
 
@@ -101,7 +101,7 @@ Unlike `[97]` which ticks once per engine frame and re-enters via RTI, `[98]` lo
 <details><summary>Handler</summary>
 
 ```asm
-code_00C232 {
+CopWaitAnimFrames {
     TYX
 
   loc_00C233:
@@ -138,7 +138,7 @@ code_00C232 {
 
 - **Confidence:** high
 - **Preferred name:** `wait_anim_clear_sprmap`
-- **Handler:** `code_00C249` @ chunk_008000.asm:9371–9387
+- **Handler:** `CopWaitAnimClearSprmap` @ chunk_008000.asm:9371–9387
 - **Parameters:** (none)
 - **Usage count:** 33
 
@@ -149,7 +149,7 @@ Identical to `[97]` except it also **clears `$08 bit #$0800`** — the spritemap
 <details><summary>Handler</summary>
 
 ```asm
-code_00C249 {
+CopWaitAnimClearSprmap {
     TYX
     JSL $@code_04FC71       ; advance animation frame
     BCC loc_00C25E           ; anim done → yield
@@ -184,7 +184,7 @@ code_00C249 {
 
 - **Confidence:** high
 - **Preferred name:** `anim_until_interact_destroy`
-- **Handler:** `code_00C261` @ chunk_008000.asm:9390–9406
+- **Handler:** `CopAnimUntilInteractDestroy` @ chunk_008000.asm:9390–9406
 - **Parameters:** (none)
 - **Usage count:** 46
 
@@ -195,7 +195,7 @@ This implements "play death/dismiss animation, but if the player initiates inter
 <details><summary>Handler</summary>
 
 ```asm
-code_00C261 {
+CopAnimUntilInteractDestroy {
     TYX
 
   loc_00C262:
@@ -232,7 +232,7 @@ code_00C261 {
 
 - **Confidence:** high
 - **Preferred name:** `anim_step_tick`
-- **Handler:** `code_00C27A` @ chunk_008000.asm:9409–9438
+- **Handler:** `CopAnimStepTick` @ chunk_008000.asm:9409–9438
 - **Parameters:** (none) — consumes `$0E24` (step counter) set by `COP [88]`
 - **Usage count:** 2
 
@@ -250,7 +250,7 @@ Both call sites are in `chunk_0B8000.asm`, always preceded by `COP [88] ( #12 )`
 <details><summary>Handler</summary>
 
 ```asm
-code_00C27A {
+CopAnimStepTick {
     TYX
     DEC $0E24                ; step counter--
     BMI loc_00C28A           ; underflow → done, continue
@@ -299,7 +299,7 @@ code_00C27A {
 
 - **Confidence:** high
 - **Preferred name:** `child_wait`
-- **Handler:** `code_00C2A3` @ chunk_008000.asm:9440–9452
+- **Handler:** `CopChildWait` @ chunk_008000.asm:9440–9452
 - **Parameters:** (none)
 - **Usage count:** 53
 
@@ -315,7 +315,7 @@ Almost always follows `COP [8F]` (spawn_child) or appears in the child rendering
 <details><summary>Handler</summary>
 
 ```asm
-code_00C2A3 {
+CopChildWait {
     TYX
     JSR $&code_00E616       ; check if child alive
     BCS loc_00C2AE           ; carry set = alive → keep waiting

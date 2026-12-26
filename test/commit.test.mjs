@@ -1,0 +1,95 @@
+// Two agents share one folder: a commit must hold the files of its own game, whatever the other one does meanwhile.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { readIndex } from '../scripts/check.mjs';
+import { commit, commitGame, gateProblems, lastCommit } from '../scripts/commit.mjs';
+import { initLocal } from '../scripts/local.mjs';
+import { openRequests, setupChecks } from '../scripts/start.mjs';
+
+const passed = { check: true, regions: { us: { test: true, build: true } }, sanity: { us: { counts: { islands: 3 } } } };
+
+function repository(run) {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-commit-'));
+    const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe', encoding: 'utf-8' });
+    const write = (path, text) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); };
+    // Outside Windows, Git ignores a hook that is not executable
+    const hook = text => { write('hooks/pre-commit', text); chmodSync(join(root, 'hooks/pre-commit'), 0o755); git('config', 'core.hooksPath', 'hooks'); };
+    try {
+        git('init', '-q', '-b', 'dev');
+        git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid');
+        write('.gitignore', '/local/\n');
+        for (const id of ['one', 'two']) {
+            write(`games/${id}/game.json`, JSON.stringify({ id, regions: { us: { sha1: '0' } } }));
+            write(`games/${id}/a.json`, '1');
+        }
+        git('add', '.'); git('commit', '-qm', 'start');
+        return run({ root, git, write, hook, files: ref => git('show', '--format=', '--name-only', ref).trim().split('\n').sort() });
+    } finally { rmSync(root, { recursive: true, force: true }); }
+}
+
+test('a commit takes new, changed and deleted files of its game, and leaves what others staged', () => repository(({ root, git, write, files }) => {
+    write('games/one/a.json', '2'); write('games/one/new.json', '1'); write('games/two/a.json', '2'); write('README.md', 'x');
+    rmSync(join(root, 'games/one/game.json'));
+    git('add', 'games/two', 'README.md');
+    const made = commitGame(root, 'one', 'one: work\n\nCo-Authored-By: X <x@example.invalid>');
+    assert.deepEqual(files(made), ['games/one/a.json', 'games/one/game.json', 'games/one/new.json']);
+    assert.match(git('log', '-1', '--format=%B'), /^one: work\n\nCo-Authored-By: X/);
+    assert.deepEqual(git('diff', '--cached', '--name-only').trim().split('\n'), ['README.md', 'games/two/a.json']);
+    assert.equal(commitGame(root, 'one', 'again'), null);
+}));
+
+test('files that another agent stages while the pre-commit check runs stay out', () => repository(({ root, write, hook, files }) => {
+    write('games/one/a.json', '2'); write('games/two/a.json', '2');
+    // The hook stands for the other agent. GIT_INDEX_FILE points at the index of the commit, which another process does not have
+    hook('#!/bin/sh\nunset GIT_INDEX_FILE\ngit add games/two 2> staged.txt || true\n');
+    const made = commitGame(root, 'one', 'one');
+    assert.deepEqual(files(made), ['games/one/a.json']);
+    assert.match(readFileSync(join(root, 'staged.txt'), 'utf-8'), /index\.lock/);
+}));
+
+test('a refused commit leaves nothing staged', () => repository(({ root, git, write, hook }) => {
+    write('games/one/a.json', '2'); hook('#!/bin/sh\nexit 1\n');
+    assert.throws(() => commitGame(root, 'one', 'one'), /git commit failed/);
+    assert.equal(git('diff', '--cached', '--name-only'), '');
+}));
+
+test('commit runs the gate first, records it, and commits local/<game> too', () => repository(({ root, git, write }) => {
+    const log = () => {}, local = join(root, 'local/one');
+    initLocal(root, 'one', {});
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: local }); execFileSync('git', ['config', 'user.email', 'test@example.invalid'], { cwd: local });
+    write('games/one/a.json', '2'); write('local/one/plans/plan.md', 'x');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => ({ check: true, regions: { us: { test: false } } }) }), /us: test fails/);
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => { write('games/one/a.json', '3'); return passed; } }), /changed while the gate ran/);
+    assert.equal(git('log', '--format=%s').trim(), 'start');
+    const made = commit(root, 'one', 'm', { log, gate: () => passed });
+    assert.equal(lastCommit(root, 'one').commit, made);
+    assert.deepEqual(lastCommit(root, 'one').sanity, passed.sanity);
+    assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: local, encoding: 'utf-8' }), '');
+    git('switch', '-qc', 'main'); write('games/one/a.json', '4');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => passed }), /this is main/);
+}));
+
+test('an unfinished region may fail what failed before, and nothing else', () => {
+    const manifest = { regions: { us: {}, jp: { unfinished: true } } }, gate = (us, jp) => ({ check: true, regions: { us: { build: us }, jp: { build: jp } } });
+    assert.deepEqual(gateProblems(gate(true, false), manifest, null), []);
+    assert.deepEqual(gateProblems(gate(true, false), manifest, gate(true, false)), []);
+    assert.deepEqual(gateProblems(gate(true, false), manifest, gate(true, true)), ['jp: build fails, and passed at the last commit']);
+    assert.deepEqual(gateProblems(gate(false, true), manifest, gate(false, true)), ['us: build fails']);
+    assert.equal(gateProblems({ check: false, regions: {} }, manifest, null).length, 2);
+});
+
+test('readIndex gives the staged content, byte for byte', () => repository(({ root, git, write }) => {
+    write('games/one/b.json', 'ä\n\nx'); write('games/one/empty.json', ''); git('add', '.'); write('games/one/b.json', 'later');
+    const files = readIndex(root, ['games/one/b.json', 'games/one/empty.json', 'games/one/a.json']);
+    assert.deepEqual([...files.values()].map(b => b.toString('utf-8')), ['ä\n\nx', '', '1']);
+}));
+
+test('start names what is missing, and finds open requests', () => repository(({ root }) => {
+    const missing = setupChecks(root, ['one'], {}).filter(c => !c.ok).map(c => c.text).join('\n');
+    assert.match(missing, /core: not installed/); assert.match(missing, /ONE_US_ROM is not set/); assert.match(missing, /History for local\/one/);
+    assert.deepEqual(openRequests('# R\n- [ ] R1 a\n  text\n- [x] R2 b\n- [ ] R3 c'), ['R1 a', 'R3 c']);
+}));

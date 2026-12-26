@@ -87,6 +87,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "origin": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "description": "The file or block that the block's 2-byte pointers count from, instead of base"
+        },
         "postProcess": {
           "type": "string",
           "minLength": 1

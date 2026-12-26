@@ -47,8 +47,8 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 |-------|------|
 | `code_00E2D2` | Clear collision/solid cells for this actor's footprint (`$7FA000`) |
 | `code_04FD4E` | Actor self-destruct (unlink from chain, decrement `$56` actor count) |
-| `code_00DC12` | Test story flag (wrapper around `code_00DBEF`) — carry set if flag is set |
-| `code_00DC18` | Set story flag (wrapper around `code_00DBBD`) |
+| `TestEventFlagLong` | Test story flag (wrapper around `TestEventFlag`) — carry set if flag is set |
+| `WriteEventFlagLong` | Set story flag (wrapper around `WriteEventFlag`) |
 | `code_03FB43` | Battle actor initialization — common subroutine called by `COP [03]` after `[73]` |
 
 ## Family notes
@@ -56,7 +56,7 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 - **`[73]` is always the first opcode** in an enemy actor's script. It gates whether a battle is needed, has already been won (flag check), or is currently in progress (slot resume).
 - **`[72]` appears inside the battle loop**, saving the actor's script position into the slot table and yielding until the battle subsystem signals completion via `$7E3ED4`.
 - **`[71]` is a specialized solid-clear + destroy** used by NPCs in scenes that share space with combat encounters (Prinky's Mansion east wing). It checks `$06 bit #$4000` and only fires when combat is active.
-- **Operand 2 of `[73]`** encodes a story flag with `#$C0xx` pattern (high bit set = flag id). When the battle is won, the flag is set via `code_00DC18`. On subsequent visits, `code_00DC12` tests the flag and skips the encounter.
+- **Operand 2 of `[73]`** encodes a story flag with `#$C0xx` pattern (high bit set = flag id). When the battle is won, the flag is set via `WriteEventFlagLong`. On subsequent visits, `TestEventFlagLong` tests the flag and skips the encounter.
 - **`$7E3E98,X = #$FFFF`** signals the actor should self-destruct (used for encounters that permanently remove the NPC).
 - All 31 call sites for `[72]` use operand `#08` except two (`#00` in `actor_0BF948.asm` and `#01` in `actor_0BFA86.asm`). The byte is consumed to advance the script pointer but not directly used by the handler.
 - `actor_0BF77D` is the **battle result writer** — it stores `#$0001` into `$7E3ED4,X` to signal completion to `[72]`.
@@ -78,14 +78,14 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 
 - **Confidence:** high
 - **Preferred name:** `combat_solid_gate`
-- **Handler:** `code_00BAA3` @ chunk_008000.asm:8261–8280
+- **Handler:** `CopCombatSolidGate` @ chunk_008000.asm:8261–8280
 - **Parameters:** (none)
 - **Usage count:** 13
 
 ##### What it does
 
 ```asm
-code_00BAA3 {
+CopCombatSolidGate {
     TYX
     LDA $06
     BIT #$4000
@@ -129,14 +129,14 @@ All 13 call sites are in two actors in Prinky's Mansion east wing (`actor_06DC22
 - **Confidence:** high
 - **Preferred name:** `combat_result_poll`
 - **Aliases:** `battle_yield`, `combat_wait`
-- **Handler:** `code_00BAC2` @ chunk_008000.asm:8282–8314
+- **Handler:** `CopCombatResultPoll` @ chunk_008000.asm:8282–8314
 - **Parameters:** `Byte` (consumed but not used by handler)
 - **Usage count:** 31
 
 ##### What it does
 
 ```asm
-code_00BAC2 {
+CopCombatResultPoll {
     LDX $04
     CPX #$003D
   loc_00BAC7:
@@ -202,7 +202,7 @@ The battle result writer (`actor_0BF77D`) stores `#$0001` into `$7E3ED4,X` when 
 - **Confidence:** high
 - **Preferred name:** `encounter_gate`
 - **Aliases:** `battle_gate`, `encounter_setup`
-- **Handler:** `code_00BB02` @ chunk_008000.asm:8326–8429
+- **Handler:** `CopEncounterGate` @ chunk_008000.asm:8326–8429
 - **Parameters:** `Word` param, `Word` flag_id, `@Code` win_handler, `@Code` lose_handler
 - **Usage count:** 44
 
@@ -232,13 +232,13 @@ The handler routes to one of several paths depending on whether the encounter ha
 
 **Phase 3 — Encounter setup** (`loc_00BB36`):
 - If `$04 != $05C4` (this actor is NOT the current battle owner):
-  - If `flag_id` has high bit: test it via `code_00DC12`. If flag is set (battle already won) → destroy actor
+  - If `flag_id` has high bit: test it via `TestEventFlagLong`. If flag is set (battle already won) → destroy actor
   - Skip remaining operands (add 11 to `$2C`) → halt. The actor waits to be activated by the battle system.
 - If `$04 == $05C4` (this actor IS the battle owner): go to Phase 4
 
 **Phase 4 — Battle resolution** (`loc_00BB54`):
 - If `$05C8 bit #$4000` (combat active): skip win handler, try lose handler
-- If not active: set the story flag if `flag_id` has high bit (`code_00DC18`), then try win handler
+- If not active: set the story flag if `flag_id` has high bit (`WriteEventFlagLong`), then try win handler
 - If the selected handler pointer is `$000000`: fall through to continue after the operands
 - If non-zero: clear `$05C8 bit #$8000` and far-jump to the handler
 
@@ -269,7 +269,7 @@ Call `code_04FD4E` to destroy the actor.
 
 On first visit: flag `#$C175` is clear → encounter activates. When combat ends: `code_03FB43` routes back, flag gets set, and the actor either jumps to `@code_win` or `@code_lose`.
 
-On subsequent visits: flag `#$C175` is set → `code_00DC12` returns carry → actor self-destructs.
+On subsequent visits: flag `#$C175` is set → `TestEventFlagLong` returns carry → actor self-destructs.
 
 **System combat actor** (no flag, slot-only):
 

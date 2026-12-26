@@ -1,0 +1,5 @@
+{
+    "global_script_table": "427 script pointers (ScriptPointer) of the scripts that others call. The scripts themselves follow it, in the upper halves of banks $D2-$DB.",
+    "map_script_table": "1,917 script pointers (ScriptPointer). A map's trigger id is a byte offset into this table.",
+    "script_area_header": "Start of the event script area. Its first word ($0294) is the offset of map_script_table from here; map_script_table plus the word at +8 ($1677) gives global_script_table. The rest of the words are not traced yet."
+}

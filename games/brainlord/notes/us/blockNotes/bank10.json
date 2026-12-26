@@ -1,6 +1,5 @@
 {
     "jade_frames": "Frames of the jade objects.\n$D0:085B-$D0:13A7: 266 data parts.\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
     "jade_movement": "Movement and animation of the jade objects.\n$D0:13A8-$D0:1A33: 18 routines, 25 data parts.\n\nUsed from other blocks:\n- JadeReactBoth: 32 blocks\n- JadeMoveStep: jade_objects\n- JadePairTest: enemy_drops\n- JadePathStep: jade_objects\n- JadeResetPosition: jade_objects\n\nSee docs/code/actor-system.md, docs/code/text.md.",
-    "raw_10FE34": "Raw bytes, no reader known.\n$D0:FE34-$D0:FFFF: 1 data part.",
-    "staff_roll_texts": "The staff roll, read by Event3AStaffRollObject2 of load event 3A.\n$D0:0000-$D0:085A: 1 data part.\n\nSee docs/code/room-loading.md."
+    "staff_roll_texts": "The staff roll, read by StaffRollObject2 of load event 3A.\n$D0:0000-$D0:085A: 1 data part.\n\nSee docs/code/room-loading.md."
 }

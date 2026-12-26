@@ -1,16 +1,25 @@
 {
     "compression": "QuintetLZ",
-    "uncompress": true,
+    "uncompress": false,
   "keepPacked": true,
     "memoryMode": "Hi",
     "cpuMode": "Fast",
     "chipset": 2,
     "ramSize": 3,
+    "countryCode": 0,
+    "developerId": 180,
+    "gameTitle": "GAIA GENSOUKI 1 JPN",
+    "gameVersion": 0,
+    "nativeCop": "CopVector",
+    "nativeBrk": "IrqVector",
+    "nativeNmi": "NmiVector",
+    "nativeIrq": "IrqVector",
+    "emulationReset": "ResetVector",
     "entryPoints": [
-      { "location": 65508, "name": "native_mode_cop_008007" },
-      { "location": 65510, "name": "native_mode_irq_00800F" },
-      { "location": 65514, "name": "native_mode_nmi_00800B" },
-      { "location": 65518, "name": "native_mode_irq_00800F" },
-      { "location": 65532, "name": "emulation_mode_reset_008000" }
+      { "location": 65508, "name": "CopVector" },
+      { "location": 65510, "name": "IrqVector" },
+      { "location": 65514, "name": "NmiVector" },
+      { "location": 65518, "name": "IrqVector" },
+      { "location": 65532, "name": "ResetVector" }
     ]
   }

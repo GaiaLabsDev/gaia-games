@@ -1,6 +1,8 @@
 # Items, equipment, jades and magic
 
-All item data hangs off one directory of 44 long pointers, `item_directory_060000` (`$C6:0000`). `scripts/analysis/item-tables.mjs` prints every record with its name, description and price as text.
+Part of [How the program works](README.md).
+
+All item data hangs off one directory of 44 long pointers, `item_directory_060000` (`$C6:0000`). `local/brainlord/scripts/item-tables.mjs` prints every record with its name, description and price as text.
 
 Where items are sold: [shops-and-arena.md](shops-and-arena.md).
 
@@ -30,12 +32,25 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 | +0 | name pointer | name pointer | name pointer |
 | +3 | description pointer | description pointer | description pointer |
 | +6 | price, Word | price, Word | price, Word |
-| +8 | Byte, not known | weapons: attack; armor and helmets: defense; shields: hits taken | power, becomes the attack (+`$48`) of the spell object (`MagicAttackSet`) |
-| +9 | Byte, not known | Byte, not known (`$1F`) | Byte, not known |
+| +8 | Byte, 0 in every record | weapons: attack; armor and helmets: defense; shields: hits taken | power, becomes the attack (+`$48`) of the spell object (`MagicAttackSet`) |
+| +9 | Byte, 1 in every record but the empty first one; no reader found | equipment `$1F`, keys 0, in every record; no reader found | Byte, 0 in every record |
 | +10 | optional pointer | | MP cost, copied to player +`$47` |
 | +11 | | | cell properties that stop the spell, copied to +`$71` |
 
-`jade_stats`: Word EXP per level, two bytes not known, one pointer.
+`jade_stats`: Word EXP per level, byte start value of record +`$10` (`JadeRecordsInit`), byte added to record +`$10` at each level up (at most 99), one pointer.
+
+## Jade records in RAM
+
+`JadeRecordFind` gives the record of a jade at `$7E:4200`, 18 bytes each (ids from `$14` on count again from 0). `JadeStatsFind` gives its `jade_stats` in the ROM.
+
+| Offset | Value |
+|---|---|
+| +`$0A` | level: one more at each level up; its low 5 bits pick the animation of the Crimson, Lightning and Anger jades' attacks ([object-types.md](object-types.md)) |
+| +`$0B` | EXP, Word, at most 9999 |
+| +`$0E` | EXP since the last level, Word: at `jade_stats` +0 the jade goes up a level and the rest stays |
+| +`$10` | attack of the jade's attack objects: the start value of `jade_stats`, plus its +3 at each level up, at most 99 |
+
+When one of the two jades with the player (`$0A00`, `$0A80`) touches a drop whose spawn record has 4 at +3, that jade gets 50 EXP (`EnemyDropPickupWait`, `EnemyDropsJadeAdd50`; not during the attract mode). Reaching 9999 EXP is a level up too. A level up shows a text with the new level and sets the player action `$0207`.
 
 ## Characters and demo starts
 
@@ -44,7 +59,8 @@ Categories 1 to 4 are read in the code (`DemoPlayerInit` stores the category byt
 | Offset | Value | Goes to |
 |---|---|---|
 | +0 | hit points | +`$42`, +`$44` |
-| +1, +2 | not known | +`$4A`, +`$3B` |
+| +1 | base attack power (Remeer 2; `PlayerAttackPower` starts from it) | +`$4A` `player_power` |
+| +2 | base defense (Remeer 1; `PlayerDefensePower` starts from it) | +`$3B` `player_guard` |
 | +3, +4, +5, +6 | weapon, shield, armor, helmet id (0 = none), also put into the item list as equipped | +`$52`, +`$55`, +`$54`, +`$53` |
 | +7–+14 | eight magic ids (0 = none), counted in +`$51` | +`$90`–+`$97` |
 | +15 | name pointer | |
@@ -61,7 +77,7 @@ A new game always reads the first record (Remeer: 6 HP, weapon 1, armor 1, helme
 | +24 | eight item words, added to the item list |
 | +40 | map entry pointer (`$03A8`) |
 
-`$0392` goes 0, 1, 2, 0 … each time a demo ends or is left (`TitleSequenceStep1` and the block before it, `loc_000BC5`). A pointer table at `$C0:0BED`, read with the same index, points to the recorded button presses of the demos: `demoinput_015000`, `demoinput_015A00` and `demoinput_016400`, one word per frame for `$500` frames, copied to `$03C7` (`code_000B66`).
+`$0392` goes 0, 1, 2, 0 … each time a demo ends or is left (`TitleSeqReloadAfterDemo` and the block before it, `loc_000BC5`). A pointer table at `$C0:0BED`, read with the same index, points to the recorded button presses of the demos: `demoinput_015000`, `demoinput_015A00` and `demoinput_016400`, one word per frame for `$500` frames, copied to `$03C7` (`TitleSeqAttractDemo`).
 
 ## Checks against the walkthrough
 
@@ -81,3 +97,24 @@ The drop byte of a spawn record ([object-types.md](object-types.md), Drops) is t
 | 6 | Antidote Herb | counteracts poison |
 | `22` | Mushroom | recovers 10 HP |
 | `23` | Meat | restores HP completely |
+
+## Routines
+
+| Routine | What it does |
+|---|---|
+| `ItemRecordFind` | The ROM record of an item word: the table of its category, then the id |
+| `ItemListFindFree`, `ItemListAdd` | Find a free place in the item list at `$0920`, and store an item word there |
+| `EquipmentStats` | Attack and defense from the four equipped things |
+| `PlayerAttackPower`, `PlayerDefensePower` | The attack and defense in use: base value and equipment, changed by an illness, a capsule, and the Power or Foundation Jade |
+| `MagicAttackSet`, `MagicCostSet` | Copy a spell's power and wall mask to the spell object, and its MP cost to the player |
+| `ItemUse` | Tests the room flags (no Warp Gate, no X-Ray Glasses) and calls the routine of the item |
+| `JadeRecordFind`, `JadeStatsFind` | The RAM record and the ROM stats of a jade |
+| `JadeRecordsInit` | Gives the 16 jade records their first-level values |
+| `EnemyDropsJadeAdd50` | 50 EXP to a jade, with the level up described above |
+| `NewGamePlayerInit`, `DemoPlayerInit` | Set the player up from the first character record, or from the start record of a demo |
+
+## See also
+
+- [shops-and-arena.md](shops-and-arena.md): where items are sold
+- [menus.md](menus.md): the item and equipment menus
+- [text.md](text.md): item names and texts

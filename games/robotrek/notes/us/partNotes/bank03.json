@@ -1,0 +1,6 @@
+{
+    "battle_spawn_lists": "Actor lists of battle, read by SpawnBattleActors: entry 0 is spawned for every battle (the party, likely), then the entry of battleGroup ($05C6). Records as in map_spawn_lists, without the byte for $7F000A.",
+    "combo_step_routines": "Three routines per entry, run one after the other for the three steps of an attack sequence: step 1 takes the attack in $0B08, step 2 $0B0A, step 3 $0B0C (each copied to $22 before the jump). The entry is chosen from the attacks: ((3 x $0B09 + $0B0B) x 24) + ($0B0D + 1) x 6 when a third attack is set. Inference: the robot's 3-attack combos of battle; not checked in the emulator.",
+    "enemy_stats": "18 bytes per enemy kind (81 kinds), chosen by the actor's byte $7F0006 minus 1 in InitEnemyStats. Word 0 goes to $7F1000 and $7F1002 (current and maximum, very likely hit points), word 2 to $7F2000, byte 4 to $7F100A, byte 5 to $7F1020, words 6-12 to $7F100E, $7F1014, $7F1010, $7F1016, words 14 and 16 (split into bit groups) to $7F1022 and $7F1024. What each field is in battle is open: name the RAM fields first.",
+    "unk15_03A379": "Value ranges and their routines for code_03A347: each entry is the lowest value of a range of $05D6 and the routine (address - 1, pushed for RTS) for the range that ends there; $FFFF = nothing to run. $05D6 is set all over bank 03 (battle); what it counts is open."
+}

@@ -26,7 +26,7 @@ All three also set `$06 |= #$0021` (bits 0 + 5) and `$08 = #$2010` (F2/F3) or fr
 
 Looks up a party member's type from table `$06C5` and branches to one of three targets based on the type value.
 
-### Handler: `code_00D7D7`
+### Handler: `CopBranchPartyType`
 
 ```
 TYX
@@ -73,7 +73,7 @@ Indexed by `(member_index - 1) * 6 + actor_$04`. The table likely holds party fo
 
 Configures a party member child with facing-dependent animation ID, velocity, and optional render flag.
 
-### Handler: `code_00D807`
+### Handler: `CopInitPartyRenderFacing`
 
 ```
 TYX
@@ -90,7 +90,7 @@ left:
 TYA : STA $7F000C,X : STZ $10                 ; set anim ID + clear frame counter
 
 LDA [$2C] : INC $2C : AND #$00FF              ; Byte 2 = velocity index
-JSR code_00E398 : STA $1C                      ; lookup → X velocity
+JSR GetMovePattern : STA $1C                      ; lookup → X velocity
 
 LDA [$2C] : INC $2C : AND #$00FF              ; Byte 3 = render flag control
 BEQ skip
@@ -104,7 +104,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 | Part | Size | Meaning |
 |------|------|---------|
 | Byte 1 | 1 | Animation base (facing right adds +1) |
-| Byte 2 | 1 | Velocity index → `code_00E398` → `$1C` |
+| Byte 2 | 1 | Velocity index → `GetMovePattern` → `$1C` |
 | Byte 3 | 1 | If nonzero: clear `$08 bit #$0010` |
 
 ### Source examples
@@ -120,7 +120,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 
 Configures a party member child with explicit spritemap bank, animation, velocity, and optional SFX.
 
-### Handler: `code_00D861`
+### Handler: `CopInitPartyRenderSfx`
 
 ```
 TYX
@@ -134,7 +134,7 @@ PLX : JSL code_08F34B
 LDA [$2C] : INC $2C : AND #$00FF              ; Byte 2 = animation ID
 STA $7F000C,X : STZ $10
 LDA [$2C] : INC $2C : AND #$00FF              ; Byte 3 = velocity index
-JSR code_00E398 : STA $1C
+JSR GetMovePattern : STA $1C
 LDA [$2C] : INC $2C : AND #$00FF              ; Byte 4 = SFX number
 BEQ skip
 SEP #$20 : STA $0879 : REP #$20               ; play SFX
@@ -148,7 +148,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 |------|------|---------|
 | Byte 1 | 1 | Spritemap bank index → `code_08F3EA` |
 | Byte 2 | 1 | Animation ID (direct, not facing-adjusted) |
-| Byte 3 | 1 | Velocity index → `code_00E398` → `$1C` |
+| Byte 3 | 1 | Velocity index → `GetMovePattern` → `$1C` |
 | Byte 4 | 1 | SFX number (0 = none) → `$0879` |
 
 ### Source examples
@@ -164,7 +164,7 @@ LDA $2C : STA $28 : STA $02,S : RTI
 
 The most generic variant — sets actor flags, render flags, and spritemap bank. No animation or velocity setup.
 
-### Handler: `code_00D8B7`
+### Handler: `CopInitPartyRender`
 
 ```
 TYX
@@ -239,5 +239,5 @@ LDA $2C : STA $02,S : RTI                     ; continue
 |---------------|------------|
 | [Render Configuration](render_config.md) `[91]`–`[A1]` | Shares `code_08F3EA`/`code_08F34B` helpers. F2–F4 are party-specific equivalents of the general render setup ops |
 | [Animation Setup](anim_setup.md) `[80]`–`[8C]` | F2/F3 set animation ID (`$7F000C,X`) + velocity (`$1C`) — similar to `[80]`–`[87]` but combined with spritemap loading |
-| [Velocity Set](velocity_set.md) `[B4]`–`[B6]` | F2/F3 use `code_00E398` for velocity lookup — same helper as animation setup |
+| [Velocity Set](velocity_set.md) `[B4]`–`[B6]` | F2/F3 use `GetMovePattern` for velocity lookup — same helper as animation setup |
 | [Party AI Control](party_ai.md) `[E3]`–`[E9]` | F1 dispatches party type; E3 dispatches party slot position. Both are 3-way branches in the party system |

@@ -3,16 +3,16 @@
 ; ==============================================================================
 ; What it does: Treats compressed-size word $0001 as raw tile data (no Quintet LZ
 ;   before DMA/interleave); extends CheckInterleavedFlag and the interleave loop
-;   for that path; Load4bppPage skips decompress when size is $0001.
+;   for that path; DmaToVramHighBytes skips decompress when size is $0001.
 ; Vanilla behavior: Only $0000 skipped decompression; non-zero sizes always ran
 ;   QuintetLzDecompress; interleave path assumed LZ-expanded data at $7E:7000.
 ; Hooks (overrides): scene_script.loc_028503, CheckInterleavedFlag,
-;   InterleaveTilesPriority (+ inner loc_028608/616/62D/645), Load4bppPage.
-; Depends on: ?INCLUDE scene_script; DeinterleavePlanarTiles, BuildAttributeTable,
+;   ConvertTilesToMode7Pixels (+ inner loc_028608/616/62D/645), DmaToVramHighBytes.
+; Depends on: ?INCLUDE scene_script; LoadMode7Pixels, BuildAttributeTable,
 ;   GraphicsCacheLookup, SceneDmaTileShim, QuintetLzDecompress.
 ; State: layerPriorityFlag $06EE bit $0800; cache slots $066C/$0671/$067D/$0680/$0683;
 ;   staging $7E:7000 and $7E:A000; VRAM $0000 after interleave DMA.
-; Hazards/notes: Bank $02; InterleaveTilesPriority clobbers B and uses DP $5E; inner
+; Hazards/notes: Bank $02; ConvertTilesToMode7Pixels clobbers B and uses DP $5E; inner
 ;   loops use X/Y — not actor COP context here.
 ; ==============================================================================
 ?BANK 02
@@ -43,7 +43,7 @@ scene_script.loc_028503! {
     LDA $06EE
     BIT #$0800
     BEQ loc_028520
-    JMP $&DeinterleavePlanarTiles
+    JMP $&LoadMode7Pixels
 }
     
 scene_script.CheckInterleavedFlag! {
@@ -52,14 +52,14 @@ scene_script.CheckInterleavedFlag! {
     LDA $06EE
     BIT #$0800
     BEQ DmaTileStripToVram
-    JMP $&InterleaveTilesPriority
+    JMP $&ConvertTilesToMode7Pixels
 }
 
 -------------------------------------------
 ;First pass, copy palette information into VRAM from tileset
 
 
-scene_script.InterleaveTilesPriority! {
+scene_script.ConvertTilesToMode7Pixels! {
     PHY				-- Y will be our read offset
     PHB				-- data bank will be changed
 
@@ -163,7 +163,7 @@ scene_script.InterleaveTilesPriority! {
     LDX #$A000
     STX $A1T0L
     LDA #$7E
-    STA $A1B0
+    STA $A1B0_
     LDX #$4000
     STX $DAS0L
     LDA #$01
@@ -175,7 +175,7 @@ scene_script.InterleaveTilesPriority! {
 
 --------------------------------------------------
 
-scene_script.Load4bppPage! {
+scene_script.DmaToVramHighBytes! {
     LDA [$3E]
     STA $78
     INC $3E

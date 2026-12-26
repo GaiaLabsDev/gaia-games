@@ -1,98 +1,8 @@
 {
-  "Cop00": {
-    "id": 0,
-    "parts": [
-      "@Code"
-    ]
-  },
-  "Cop01": {
-    "id": 1,
-    "parts": [],
-    "halt": true
-  },
-  "Cop02": {
-    "id": 2,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop03": {
-    "id": 3,
-    "parts": []
-  },
-  "Cop04": {
-    "id": 4,
-    "parts": []
-  },
-  "Cop05": {
-    "id": 5,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop06": {
-    "id": 6,
-    "parts": [
-      "@Code"
-    ],
-    "halt": true
-  },
-  "Cop07": {
-    "id": 7,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop08": {
-    "id": 8,
-    "parts": [
-      "Word",
-      "&Code"
-    ]
-  },
-  "Cop09": {
-    "id": 9,
-    "parts": [
-      {
-        "repeat": [
-          "Word"
-        ],
-        "until": [
-          {
-            "mask": 32768,
-            "value": 32768
-          },
-          {
-            "mask": 61440,
-            "value": 0
-          }
-        ]
-      },
-      "&Code"
-    ]
-  },
-  "Cop0A": {
-    "id": 10,
-    "parts": [
-      "Word",
-      "&Code"
-    ]
-  },
   "Cop0B": {
     "id": 11,
     "parts": [
       "Word",
-      "&Code"
-    ]
-  },
-  "Cop0C": {
-    "id": 12,
-    "parts": [
-      "Byte",
-      "Byte",
-      "Byte",
-      "Byte",
-      "Byte",
       "&Code"
     ]
   },
@@ -101,26 +11,6 @@
     "parts": [
       "Byte",
       "Byte",
-      "Byte",
-      "Byte",
-      "Byte",
-      "&Code"
-    ]
-  },
-  "Cop0E": {
-    "id": 14,
-    "parts": [
-      "Byte",
-      "Word",
-      "Word",
-      "Word",
-      "Word",
-      "&Code"
-    ]
-  },
-  "Cop0F": {
-    "id": 15,
-    "parts": [
       "Byte",
       "Byte",
       "Byte",
@@ -160,28 +50,6 @@
       "&Code"
     ]
   },
-  "Cop13": {
-    "id": 19,
-    "parts": [
-      "Byte",
-      "Byte",
-      "Byte"
-    ]
-  },
-  "Cop14": {
-    "id": 20,
-    "parts": [
-      "Word",
-      "Byte",
-      "Byte",
-      "Word",
-      "Word"
-    ]
-  },
-  "Cop15": {
-    "id": 21,
-    "parts": []
-  },
   "Cop16": {
     "id": 22,
     "parts": [
@@ -220,46 +88,6 @@
       "Word",
       "Word"
     ]
-  },
-  "Cop1A": {
-    "id": 26,
-    "parts": [
-      "&Code"
-    ]
-  },
-  "Cop1B": {
-    "id": 27,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop1C": {
-    "id": 28,
-    "parts": [
-      "Byte",
-      "Word"
-    ]
-  },
-  "Cop1D": {
-    "id": 29,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop1E": {
-    "id": 30,
-    "parts": [
-      "Byte",
-      "Word"
-    ]
-  },
-  "Cop1F": {
-    "id": 31,
-    "parts": []
-  },
-  "Cop20": {
-    "id": 32,
-    "parts": []
   },
   "Cop21": {
     "id": 33,
@@ -321,25 +149,6 @@
       "Byte"
     ]
   },
-  "Cop29": {
-    "id": 41,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop2A": {
-    "id": 42,
-    "parts": [
-      "Word"
-    ]
-  },
-  "Cop2B": {
-    "id": 43,
-    "parts": [
-      "Word",
-      "&Code"
-    ]
-  },
   "Cop2C": {
     "id": 44,
     "parts": [
@@ -353,20 +162,6 @@
       "Word",
       "&Code",
       "@Code"
-    ]
-  },
-  "Cop2E": {
-    "id": 46,
-    "parts": [
-      "Word",
-      "&Code"
-    ]
-  },
-  "Cop2F": {
-    "id": 47,
-    "parts": [
-      "Word",
-      "&Code"
     ]
   },
   "Cop30": {
@@ -391,18 +186,6 @@
     "id": 51,
     "parts": []
   },
-  "Cop34": {
-    "id": 52,
-    "parts": [
-      "Byte"
-    ]
-  },
-  "Cop35": {
-    "id": 53,
-    "parts": [
-      "Byte"
-    ]
-  },
   "Cop36": {
     "id": 54,
     "parts": [
@@ -419,20 +202,6 @@
     "id": 56,
     "parts": [
       "Word"
-    ]
-  },
-  "Cop39": {
-    "id": 57,
-    "parts": [
-      "Byte",
-      "Byte"
-    ]
-  },
-  "Cop3A": {
-    "id": 58,
-    "parts": [
-      "Byte",
-      "Byte"
     ]
   },
   "Cop3B": {
@@ -732,8 +501,7 @@
       "Byte",
       "Byte",
       "Byte",
-      "Byte",
-      "Byte"
+      "&Code"
     ]
   },
   "Cop62": {
@@ -1328,24 +1096,76 @@
     "id": 199,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopC8": {
     "id": 200,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopC9": {
     "id": 201,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopCA": {
     "id": 202,
     "parts": [
       "&Code"
+    ],
+    "conditions": [
+      {
+        "offset": 2,
+        "value": 32768,
+        "logic": "&",
+        "parts": [
+          "&Code",
+          "&Code",
+          "&Code",
+          "&Code"
+        ]
+      }
     ]
   },
   "CopCB": {
@@ -1498,8 +1318,6 @@
       "Byte",
       "Byte",
       "Byte",
-      "Byte",
-      "Byte",
       "Byte"
     ],
     "conditions": [
@@ -1507,6 +1325,8 @@
         "offset": 0,
         "value": 0,
         "parts": [
+          "Byte",
+          "Byte",
           "Byte",
           "Byte",
           "Byte",
@@ -1627,6 +1447,241 @@
   "CopEF": {
     "id": 239,
     "parts": [
+      "Byte"
+    ]
+  },
+  "PlaceAtTile": {
+    "id": 19,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "ChangeScene": {
+    "id": 20,
+    "parts": [
+      "Word",
+      "Byte",
+      "Byte",
+      "Word",
+      "Word"
+    ]
+  },
+  "ChangeSceneFromTable": {
+    "id": 21,
+    "parts": []
+  },
+  "WaitText": {
+    "id": 32,
+    "parts": []
+  },
+  "UnlockButtons": {
+    "id": 41,
+    "parts": [
+      "Word"
+    ]
+  },
+  "SendApuF5": {
+    "id": 52,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "SendApuF6": {
+    "id": 53,
+    "parts": [
+      "Byte"
+    ]
+  },
+  "MoveToX": {
+    "id": 57,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "CallLong": {
+    "id": 0,
+    "parts": [
+      "@Code"
+    ]
+  },
+  "ReturnLong": {
+    "id": 1,
+    "parts": [],
+    "halt": true
+  },
+  "LoopStart": {
+    "id": 2,
+    "parts": [
+      "Word"
+    ]
+  },
+  "LoopNextFrame": {
+    "id": 3,
+    "parts": []
+  },
+  "LoopNext": {
+    "id": 4,
+    "parts": []
+  },
+  "WaitForFlag": {
+    "id": 5,
+    "parts": [
+      "Word"
+    ]
+  },
+  "JumpLong": {
+    "id": 6,
+    "parts": [
+      "@Code"
+    ],
+    "halt": true
+  },
+  "SetFlag": {
+    "id": 7,
+    "parts": [
+      "Word"
+    ]
+  },
+  "BranchOnFlag": {
+    "id": 8,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "BranchOnFlagList": {
+    "id": 9,
+    "parts": [
+      {
+        "repeat": [
+          "Word"
+        ],
+        "until": [
+          {
+            "mask": 32768,
+            "value": 32768
+          },
+          {
+            "mask": 61440,
+            "value": 0
+          }
+        ]
+      },
+      "&Code"
+    ]
+  },
+  "BranchIfScene": {
+    "id": 10,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "BranchIfPlayerInBox": {
+    "id": 12,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "BranchIfPlayerInPixelBox": {
+    "id": 14,
+    "parts": [
+      "Byte",
+      "Word",
+      "Word",
+      "Word",
+      "Word",
+      "&Code"
+    ]
+  },
+  "BranchIfPlayerAtTile": {
+    "id": 15,
+    "parts": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "&Code"
+    ]
+  },
+  "ChoiceJump": {
+    "id": 26,
+    "parts": [
+      "Byte",
+      "&Binary"
+    ],
+    "halt": true
+  },
+  "OpenTextWhenFree": {
+    "id": 27,
+    "parts": [
+      "&Text"
+    ]
+  },
+  "OpenTextLongWhenFree": {
+    "id": 28,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "OpenText": {
+    "id": 29,
+    "parts": [
+      "&Text"
+    ]
+  },
+  "OpenTextLong": {
+    "id": 30,
+    "parts": [
+      "Byte",
+      "Word"
+    ]
+  },
+  "RunText": {
+    "id": 31,
+    "parts": []
+  },
+  "LockButtons": {
+    "id": 42,
+    "parts": [
+      "Word"
+    ]
+  },
+  "BranchIfButtons": {
+    "id": 43,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "BranchIfAnyButton": {
+    "id": 46,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "BranchIfNoButton": {
+    "id": 47,
+    "parts": [
+      "Word",
+      "&Code"
+    ]
+  },
+  "MoveToY": {
+    "id": 58,
+    "parts": [
+      "Byte",
+      "Byte",
       "Byte"
     ]
   }
