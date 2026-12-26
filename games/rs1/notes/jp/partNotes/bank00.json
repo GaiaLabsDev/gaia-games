@@ -483,6 +483,7 @@
     "TileKindRead": "Sets $1F = $80 + attribute bits 5-8 of the upper tile ($2A), or else of the lower tile ($28), when that attribute has bit 9 set and bit 10 clear; otherwise $1F = 0. What these tile kinds are is an open question.",
     "TileSheetOffset": "Returns in A (A & $F8) * 4 + (A & 7) * 2, the same layout as TileBlockOffset in smaller units. $B4-$B5: the row part.",
     "unread_page_8F00": "256 bytes at $00:8F00, mostly zero with scattered set bits. No reader found: no code, pointer or +N reaches $8F00-$8FFF. Open: a leftover, or a bitmap read through an address built at run time.",
+    "UploadBg2Row": "Queues the new map row for the vblank DMA: channel 2 sends $40 bytes from $7E:A000 to VRAM newLineVram4400 (VMAIN $80, request bit 2). Inner entry UploadBg1Row does the same for the other layer: channel 3, $40 bytes from $7E:A080 to newLineVram4000 (vramDma3Mode $C0, request bit 3). The camera and the party walk call the two one after the other.",
     "UploadFont": "Copies the font (bank15_tiles_efc0, $800 bytes, then bank15_tiles_d7c0, $1800 bytes) to VRAM at X as 2bpp tiles; the second plane is the byte ORed with itself shifted right, which draws a shadow.",
     "UploadFont4bpp": "Copies bank15_tiles_efc0 and bank15_tiles_d7c0 ($800 bytes each) to VRAM at X as 4bpp tiles, the same byte in both first planes and no shadow.",
     "UploadFontUpper4bpp": "Copies the second half of bank15_tiles_efc0 to VRAM at X as 4bpp tiles with the same shadow plane; the last two planes are 0.",

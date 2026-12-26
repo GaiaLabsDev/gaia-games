@@ -125,6 +125,7 @@
     "code_004C48": "TextPrint2DigitsA",
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",
+    "code_00AE6B": "UploadBg1Row",
     "code_020175": "SoundCommandReturn",
     "data_00C3E9": "grid_cells_by_column",
     "data_00DD31": "PlaySound80Twice",
