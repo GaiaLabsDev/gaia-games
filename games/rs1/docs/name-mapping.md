@@ -322,7 +322,7 @@ Script variables (`$13xx`):
 | `do_blit_a`, `_b`, `_c`, `_d` | `do_draw_..` with what differs | Used 240, 3, 4 and 1 times. Read $02:A708, $A7DD, $A74F and $A796 side by side |
 | `do_descriptor_load_a`, `_b` | `do_descriptor_load_..` with what differs | 173 and 18 uses. $02:A642 and $A61C |
 | `do_palette_a`, `_b` | `do_palette_..` with what differs | 104 and 5 uses. $02:9584 and $9551 |
-| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_link_index_00`, `_11`, `_12` | They call $09:E9FF, Class2AssignLinkIndex |
+| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_link_index_00`, `_11`, `_12` | They call $09:E9FF, DisplayObjectPoseSet |
 | `do_class_2_call_c55b`, `_c560` | `do_free_object`, `do_destroy_object` | Targets $09:E867 and $E8C8. Check the arguments |
 | `do_actor_call_XXXX`, `do_buffer_call_XXXX`, `do_timed_...XXXX` | open | Never used in a decoded script. The address stays until the target is named |
 | `do_call_sub_script_9c7d`, `_9cb3` | open | 1 and 0 uses |
@@ -1221,9 +1221,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_PaletteA` | `DisplayObjectOp_PaletteA` | probable |
 | $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_AnimationTick` | `DisplayObjectOp_AnimationTick` | kept |
 | $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | kept |
-| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_AssignLinkIndex11` | `DisplayObjectOp_AssignLinkIndex11` | read |
-| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_AssignLinkIndex12` | `DisplayObjectOp_AssignLinkIndex12` | read |
-| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_AssignLinkIndex00` | `DisplayObjectOp_AssignLinkIndex00` | read |
+| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_SetPose11` | `DisplayObjectOp_SetPose11` | read |
+| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_SetPose12` | `DisplayObjectOp_SetPose12` | read |
+| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_SetPose00` | `DisplayObjectOp_SetPose00` | read |
 | $96EB | `Bank02_DisplayObject_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | kept |
 | $975D | `Bank02_DisplayObject_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | probable |
 | $97CA | `Bank02_DisplayObject_SetFrame` | `DisplayObjectOp_SetFrame` | `DisplayObjectOp_SetFrame` | kept |
@@ -1236,7 +1236,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $99BD | `Bank02_DisplayObject_DrawSprite` | `DisplayObjectOp_PaletteCopy` | `DisplayObjectOp_PaletteCopy` | kept |
 | $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | kept |
 | $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_DetachChildren` | `DisplayObjectOp_DetachChildren` | kept |
-| $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_LinkSprite` | `DisplayObjectOp_LinkSprite` | kept |
+| $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_UnitRefresh` | `DisplayObjectOp_UnitRefresh` | kept |
 | $9B38 | `Bank02_DisplayObject_ToggleClass2Flag` | `DisplayObjectOp_Reload` | `DisplayObjectOp_Reload` | probable |
 | $9B86 | `Bank02_DisplayObject_Class2CallC55B` | `DisplayObjectOp_FreeDisplayObject` | `DisplayObjectOp_FreeDisplayObject` | read |
 | $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_Unload` | `DisplayObjectOp_Unload` | read |
@@ -1391,9 +1391,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C56A | `Bank02_FarCall_E939` | `FindDisplayObject_Far` | `FindDisplayObject_Far` | read |
 | $C56F | `FUN_00c56f` | `PaletteB_Far` | `PaletteB_Far` | probable |
 | $C574 | `FUN_00c574` | `ObjectSpriteRebuild_Far` | `ObjectSpriteRebuild_Far` | probable |
-| $C579 | `FUN_00c579` | `Class2AssignLinkIndex_Far` | `Class2AssignLinkIndex_Far` | probable |
-| $C57E | `FUN_00c57e` | `LinkSpriteFirstPass_Far` | `LinkSpriteFirstPass_Far` | kept |
-| $C583 | `FUN_00c583` | `LinkSpriteSecondPass_Far` | `LinkSpriteSecondPass_Far` | kept |
+| $C579 | `FUN_00c579` | `DisplayObjectPoseSet_Far` | `DisplayObjectPoseSet_Far` | probable |
+| $C57E | `FUN_00c57e` | `DisplayObjectPoseShow_Far` | `DisplayObjectPoseShow_Far` | kept |
+| $C583 | `FUN_00c583` | `DisplayObjectPoseShowB_Far` | `DisplayObjectPoseShowB_Far` | kept |
 | $C588 | `Bank02_FarCall_EAF1` | `DecrementObjectCounter_Far` | `DecrementObjectCounter_Far` | read |
 | $C58D | `Bank02_FarCall_EB19` | `IncrementObjectCounter_Far` | `IncrementObjectCounter_Far` | read |
 | $C592 | `FUN_00c592` | `Class2MoveUp_Far` | `Class2MoveUp_Far` | probable |
@@ -1785,12 +1785,12 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E97A | `Bank09_PaletteB` | `PaletteB` | `PaletteB` | probable |
 | $E9BE | `Bank09_Thunk_E9BE` | `ObjectSpriteRebuild_Entry` | `ObjectSpriteRebuild_Entry` | probable |
 | $E9C2 | `Bank09_PaletteA` | `ObjectSpriteRebuild` | `ObjectSpriteRebuild` | probable |
-| $E9FF | `Bank09_Thunk_E9FF` | `Class2AssignLinkIndex_Entry` | `Class2AssignLinkIndex_Entry` | probable |
-| $EA03 | `Bank09_Class2AssignLinkIndex` | `Class2AssignLinkIndex` | `Class2AssignLinkIndex` | probable |
-| $EA62 | `Bank09_Thunk_EA62` | `LinkSpriteFirstPass_Entry` | `LinkSpriteFirstPass_Entry` | kept |
-| $EA66 | `Bank09_LinkSpriteFirstPass` | `LinkSpriteFirstPass` | `LinkSpriteFirstPass` | kept |
-| $EAB3 | `Bank09_Thunk_EAB3` | `LinkSpriteSecondPass_Entry` | `LinkSpriteSecondPass_Entry` | kept |
-| $EAB7 | `Bank09_LinkSpriteSecondPass` | `LinkSpriteSecondPass` | `LinkSpriteSecondPass` | kept |
+| $E9FF | `Bank09_Thunk_E9FF` | `DisplayObjectPoseSet_Entry` | `DisplayObjectPoseSet_Entry` | probable |
+| $EA03 | `Bank09_Class2AssignLinkIndex` | `DisplayObjectPoseSet` | `DisplayObjectPoseSet` | probable |
+| $EA62 | `Bank09_Thunk_EA62` | `DisplayObjectPoseShow_Entry` | `DisplayObjectPoseShow_Entry` | kept |
+| $EA66 | `Bank09_LinkSpriteFirstPass` | `DisplayObjectPoseShow` | `DisplayObjectPoseShow` | kept |
+| $EAB3 | `Bank09_Thunk_EAB3` | `DisplayObjectPoseShowB_Entry` | `DisplayObjectPoseShowB_Entry` | kept |
+| $EAB7 | `Bank09_LinkSpriteSecondPass` | `DisplayObjectPoseShowB` | `DisplayObjectPoseShowB` | kept |
 | $EAF1 | `Bank09_Thunk_EAF1` | `DecrementObjectCounter_Entry` | `DecrementObjectCounter_Entry` | kept |
 | $EAF5 | `Bank09_DecrementObjectCounter` | `DecrementObjectCounter` | `DecrementObjectCounter` | kept |
 | $EB19 | `Bank09_Thunk_EB19` | `IncrementObjectCounter_Entry` | `IncrementObjectCounter_Entry` | kept |

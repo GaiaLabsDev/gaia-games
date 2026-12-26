@@ -115,9 +115,9 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:9584-$02:95DA` | 87 | Opcode | Palette A | $00 |
 | `$02:95DB-$02:961D` | 67 | Opcode | Animation tick | $02 |
 | `$02:961E-$02:9660` | 67 | Opcode | Multiply counter | $03 |
-| `$02:9661-$02:968E` | 46 | Opcode | Class-2 call $C579 A=$11 | $71 |
-| `$02:968F-$02:96BC` | 46 | Opcode | Class-2 call $C579 A=$12 | $72 |
-| `$02:96BD-$02:96EA` | 46 | Opcode | Class-2 call $C579 A=$00 | $73 |
+| `$02:9661-$02:968E` | 46 | Opcode | Set pose (default $11) | $71 |
+| `$02:968F-$02:96BC` | 46 | Opcode | Set pose (default $12) | $72 |
+| `$02:96BD-$02:96EA` | 46 | Opcode | Set pose (default $00) | $73 |
 | `$02:96EB-$02:975C` | 114 | Opcode | Two-phase palette op | $74 |
 | `$02:975D-$02:97C9` | 109 | Opcode | Two-phase palette op B | $75 |
 | `$02:97CA-$02:97FD` | 52 | Opcode | Set frame | $08 |
@@ -130,7 +130,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:99BD-$02:99F0` | 52 | Opcode | Draw sprite | $0A |
 | `$02:99F1-$02:9A6D` | 125 | Opcode | Queue animation | $0B |
 | `$02:9A6E-$02:9AAC` | 63 | Opcode | Detach children | $0D |
-| `$02:9AAD-$02:9B37` | 139 | Opcode | Link sprite | $0E |
+| `$02:9AAD-$02:9B37` | 139 | Opcode | Unit refresh | $0E |
 | `$02:9B38-$02:9B85` | 78 | Opcode | Reload graphics (two passes) | $83 |
 | `$02:9B86-$02:9BB2` | 45 | Opcode | Free object | $81 |
 | `$02:9BB3-$02:9BDF` | 45 | Opcode | Unload graphics | $82 |
@@ -237,7 +237,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$0B` | `$02:99F1` | 2 | Queue animation | Aux class 2: first pass `$C52E` on `aux+$12`, `+$02=arg*2`; then `$C524`/`$C515`; `$C4FC` at end; busy; advances 2. |
 | `$0C` | `$02:990E` | 5 | Blit sprite | Aux class 2: `$C41B` with data[4]; packs data[1..3] and calls `$F53F`; aux class 4 ORs `#$11` into flags; advances 5. |
 | `$0D` | `$02:9A6E` | 1 | Detach children | Aux class 2: `$8A22`, `$8A3E`, `$C54C` with A=`$0F`; advances 1. |
-| `$0E` | `$02:9AAD` | 1 | Link sprite | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
+| `$0E` | `$02:9AAD` | 1 | Unit refresh (status, palette, pose) | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
 | `$0F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$10` | `$02:A668` | 3 | Sheets reset and add (SpriteSystemReset, SpriteSheetSlotAdd) | `$F2E9`, then `$F1AE` from word at data+1; advances 3. |
 | `$11` | `$02:A642` | 3 | Sheet add (SpriteSheetSlotAdd) | `$F1AE` from word at data+1; advances 3. |
@@ -293,9 +293,9 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$5F` | `$02:9D81` | 1 | Call sub-script $9CB3 | Stores continuation data+1 in `node+$0A`; calls `$8A8D` with A=2, Y=`$9CB3`; on return advances 1. |
 | `$60-$6F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$70` | `$02:8E52` | 2 | Scaled busy counter | Scales arg byte via `$CB90`; stores hardware multiply result (`$4202`/`$4216`) in `+$03`; advances 2. |
-| `$71` | `$02:9661` | 1 | Class-2 call $C579 A=$11 | Aux class 2: `$C579` with A=`$11`; advances 1. |
-| `$72` | `$02:968F` | 1 | Class-2 call $C579 A=$12 | Aux class 2: `$C579` with A=`$12`; advances 1. |
-| `$73` | `$02:96BD` | 1 | Class-2 call $C579 A=$00 | Aux class 2: `$C579` with A=`$00`; advances 1. |
+| `$71` | `$02:9661` | 1 | Set pose (default $11) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$11`; advances 1. |
+| `$72` | `$02:968F` | 1 | Set pose (default $12) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$12`; advances 1. |
+| `$73` | `$02:96BD` | 1 | Set pose (default $00) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$00`; advances 1. |
 | `$74` | `$02:96EB` | 3 | Two-phase palette op | Aux class 2. First pass: `$C5BF` (data[2]), `$C574` (data[1]), sets `+$02=+$03=1`, repeats. Next pass: `$C53D` with `aux+$12`, `aux+$15`; clears `+$02`, calls `$C54C` with A=`$10`; advances 3. |
 | `$75` | `$02:975D` | 2 | Two-phase palette op B | Aux class 2. First pass: `$C5C4`, `$C574` (arg), sets `+$02=+$03=1`, repeats. Next pass: `$C53D`, clears `+$02`, calls `$C54C` with A=`$10`; advances 2. |
 | `$76` | `$02:946D` | 2 | Set fixed color | `$7F:8186 = arg`; advances 2. |
@@ -311,7 +311,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$80` | `$02:9C3F` | 1 | Actors setup | ActorSlotsClear (`$AF20`), then ActorsSetup (`$AF42`) with A low byte from `$0015FB` and high byte from `$00119D`; advances 1. |
 | `$81` | `$02:9B86` | 1 | Free object | Aux class 2: FreeDisplayObject (`$C55B`) with X=aux pointer; advances 1. |
 | `$82` | `$02:9BB3` | 1 | Unload graphics | Aux class 2: DisplayObjectUnload (`$C560`) with X=aux pointer; advances 1. |
-| `$83` | `$02:9B38` | 1 | Reload graphics (two passes) | Aux class 2: counter `+$02`; first pass DisplayObjectReload (`$C565`) and stays, second pass LinkSpriteSecondPass (`$C583`); advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
+| `$83` | `$02:9B38` | 1 | Reload graphics (two passes) | Aux class 2: counter `+$02`; first pass DisplayObjectReload (`$C565`) and stays, second pass DisplayObjectPoseShowB (`$C583`); advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
 | `$84-$8E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$8F` | `$02:9BE0` | 1 | Hop 4 | Aux class 2 only: moves the object up 4 pixels (`$C592`), and on the next pass down 4 (`$C597`), counter `+$02` from 2; holds the script (busy) between the two and advances 1 after the second. |
 | `$90` | `$02:9CEF` | 1 | Open sprite window | BattleUnit0GetField0A (`$FFCA`, the monster of unit 0), SpriteWindowOpen (`$C3C1`) stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
