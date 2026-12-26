@@ -108,8 +108,6 @@
                 "code_006314": { "start": 25364, "end": 25404, "type": "Code" },
                 "code_00633C": { "start": 25404, "end": 25470, "type": "Code" },
                 "code_00637E": { "start": 25470, "end": 25633, "type": "Code" },
-                "BitMaskTable": { "start": 25633, "end": 25641, "type": "Binary" },
-                "LookupInventoryEntry": { "start": 25641, "end": 26567, "type": "Code" },
                 "code_0067C7": { "start": 26567, "end": 26637, "type": "Code" },
                 "code_0068E8": { "start": 26856, "end": 27101, "type": "Code" },
                 "code_0069DD": { "start": 27101, "end": 27559, "type": "Code" },
@@ -165,6 +163,12 @@
                 "HandleCop": { "start": 21801, "end": 21949, "type": "Code" },
                 "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
                 "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" }
+            }
+        },
+        "cop_core": {
+            "parts": {
+                "BitMaskTable": { "start": 25633, "end": 25641, "type": "Binary" },
+                "LookupInventoryEntry": { "start": 25641, "end": 26567, "type": "Code" }
             }
         },
         "WorldMetaPointers": {
