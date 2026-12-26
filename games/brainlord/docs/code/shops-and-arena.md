@@ -14,6 +14,8 @@ Part of [How the program works](README.md).
 | magic | `24`–`28` | `$C1:8782`–`8882` | 2 |
 | jades | `29`–`2D` | `$C1:88C2`–`89C2` | 2 |
 
+The lists are named after their text code: `shop_weapons_1_list` is opened by `[ShopWeapons1]`, and so on.
+
 "In use" counts the lists that look like a real shop; the others hold only the same repeated filler goods.
 
 `ShopListBuild` copies the entries whose flag is set to `$0100`. Flag 2 is set and flag 1 cleared by `BaseFlagsSet`, which every shop calls before it builds its list, so 2 means "always" and 1 "never". Other numbers are story flags: the first weapon list adds Morning Star, Steel Buster and Tomahawk with flag `$0E`; the jade lists offer Foundation, Crimson, Light and Life with flags `$C9`, `$ED`, `$F8`, `$21`. Magic is also left out when flag `$26C` + id is set (`ShopListBuildMagic`), probably because it is already known.

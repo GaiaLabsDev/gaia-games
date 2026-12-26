@@ -69,8 +69,8 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | Flag | Set by | Cleared by | Tested by |
 |---|---|---|---|
 | 0 (`$000`) | `TextYesNo` | – | `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_sell_offer`, `text_trade_shop_lower_offer`, `text_trade_shop_trade_shop_pays` and 48 more |
-| 1 (`$001`) | – | `BaseFlagsSet` | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 11 more |
-| 2 (`$002`) | `BaseFlagsSet` | – | `shop_list_0183C2`, `shop_list_018402`, `shop_list_018442`, `shop_list_018482` and 67 more |
+| 1 (`$001`) | – | `BaseFlagsSet` | `shop_items_1_list`, `shop_items_2_list`, `shop_items_3_list`, `shop_items_4_list` and 11 more |
+| 2 (`$002`) | `BaseFlagsSet` | – | `shop_items_1_list`, `shop_items_2_list`, `shop_items_3_list`, `shop_items_4_list` and 67 more |
 | 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_trade_shop_buy_intro`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
 | 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_06702D` |
@@ -81,7 +81,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 11 (`$00B`) | `BossTowerOfLightPlayerHold` | – | `event_list_051A58`, `text_170C95`, `text_173943`, `text_173A36` and 9 more |
 | 12 (`$00C`) | `text_1744F9` | `text_174609` | `text_173230`, `text_174442` |
 | 13 (`$00D`) | `text_174609` | – | `SpawnMouse2`, `arcs_interiors_b_events`, `text_173043`, `text_174442` and 1 more |
-| 14 (`$00E`) | `BossAbellRuinsDeath` | – | `event_list_052580`, `shop_list_018502`, `text_170214`, `text_171434` and 12 more |
+| 14 (`$00E`) | `BossAbellRuinsDeath` | – | `event_list_052580`, `shop_weapons_1_list`, `text_170214`, `text_171434` and 12 more |
 | 15 (`$00F`) | `text_17687E` | – | `text_17687E` |
 | 16 (`$010`) | `text_174801` | – | `text_170214`, `text_1746B7`, `text_1749A7`, `text_174E09` |
 | 17 (`$011`) | `text_1746B7` | – | `text_174C1F`, `text_174C73` |
@@ -99,7 +99,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 30 (`$01E`) | `BossTowerOfLightPlayerHold` | – | – |
 | 31 (`$01F`) | `text_1742A4`, `BossAbellRuinsDeath` | `text_172E5E`, `text_177AFB` | `text_1729BF`, `text_172A31` |
 | 32 (`$020`) | `text_171AF6`, `text_1742A4` | `text_177AFB` | `text_172E52`, `text_172E5E` |
-| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_list_0188C2`, `shop_list_018902`, `text_inn_morning_record_ask`, `text_174CCC` and 3 more |
+| 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_jades_1_list`, `shop_jades_2_list`, `text_inn_morning_record_ask`, `text_174CCC` and 3 more |
 | 34 (`$022`) | – | `PlayerDie` | `TextFn31ArenaBetResultObject`, `ArenaBetResultText`, `ArenaMatchEnd`, `TextFn30ArenaFightResultObject` and 1 more |
 | 35 (`$023`) | `text_17DDE0` | – | `text_17DDE0` |
 | 36 (`$024`) | `text_171AF6`, `text_17AFAB` | `text_1742A4` | `text_179259`, `text_17AC6A`, `text_17AF4A`, `text_17AF75` |
@@ -200,12 +200,12 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 132 (`$084`) | `text_1765C0` | `text_174801` | `text_1727C9`, `text_17283A`, `text_1728AC`, `text_1728ED` |
 | 133 (`$085`) | `text_1765C0` | – | `text_176612` |
 | 135 (`$087`) | `text_17F757`, `text_17F972` | – | `text_0666DE` |
-| 201 (`$0C9`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 201 (`$0C9`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 223 (`$0DF`) | – | `text_177052` | `text_176ED7`, `text_176F2E`, `text_176FA8`, `text_177052` |
-| 237 (`$0ED`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 237 (`$0ED`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 238 (`$0EE`) | – | – | `text_17BBEA` |
 | 239 (`$0EF`) | – | – | `text_17B2E5`, `text_17BBEA` |
-| 248 (`$0F8`) | – | – | `shop_list_0188C2`, `shop_list_018902` |
+| 248 (`$0F8`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 261 (`$105`) | – | – | `text_17788F` |
 | 285 (`$11D`) | – | – | `text_17405D`, `text_174CCC` |
 | 311 (`$137`) | – | – | `text_17E413` |
