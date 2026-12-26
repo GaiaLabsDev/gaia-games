@@ -60,8 +60,18 @@
     "1531727": "text_only_the_cautious",
     "1550862": "text_arena_minimum_bet",
     "1550903": "text_bet_not_enough_money",
+    "1550940": "text_arena_match_starting",
+    "1550962": "text_arena_bet_lost",
+    "1550983": "text_arena_bet_won",
     "1551015": "text_card_good",
     "1551037": "text_card_bet_next",
+    "1551065": "text_arena_short_one_fighter",
+    "1551175": "text_arena_join_ok",
+    "1551204": "text_arena_fight_won",
+    "1551249": "text_arena_fight_lost",
+    "1551289": "text_arena_fight_again_ask",
+    "1551345": "text_arena_come_again",
     "1566675": "text_anti_magic_field_ahead",
-    "1566831": "text_anti_magic_field_left"
+    "1566831": "text_anti_magic_field_left",
+    "1569603": "text_power_raised"
 }

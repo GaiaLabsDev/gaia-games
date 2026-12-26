@@ -73,7 +73,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 2 (`$002`) | `BaseFlagsSet` | – | `shop_items_1_list`, `shop_items_2_list`, `shop_items_3_list`, `shop_items_4_list` and 67 more |
 | 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_trade_shop_buy_intro`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
-| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_06702D` |
+| 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_name_the_fairy` |
 | 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonFlag6Wait` |
 | 8 (`$008`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 9 (`$009`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
@@ -104,7 +104,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 35 (`$023`) | `text_17DDE0` | – | `text_17DDE0` |
 | 36 (`$024`) | `text_171AF6`, `text_17AFAB` | `text_1742A4` | `text_179259`, `text_17AC6A`, `text_17AF4A`, `text_17AF75` |
 | 37 (`$025`) | `text_171AF6` | `text_1742A4` | `text_17AC12`, `text_17ACFD`, `text_17ADFD`, `text_17AF75` |
-| 38 (`$026`) | `text_17AB64` | `text_17AB91` | `text_17AC95`, `text_17AF75` |
+| 38 (`$026`) | `text_arena_fight_won` | `text_arena_fight_lost` | `text_17AC95`, `text_17AF75` |
 | 39 (`$027`) | `text_17DED6` | – | `text_17DED6` |
 | 40 (`$028`) | `text_171AF6`, `text_17BE28` | `text_1742A4` | `text_17B1CC` |
 | 41 (`$029`) | `text_171AF6`, `text_17B2E5` | `text_1742A4` | `text_17B222`, `text_17BB70` |
