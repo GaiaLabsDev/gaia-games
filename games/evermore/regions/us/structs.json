@@ -3991,5 +3991,528 @@
             "Byte",
             "Byte"
         ]
+    },
+    "EffectScript": {
+        "discriminator": 0,
+        "discriminatorSize": 2,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff00": {
+        "parent": "EffectScript",
+        "discriminator": 0,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff02": {
+        "parent": "EffectScript",
+        "discriminator": 2,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff04": {
+        "parent": "EffectScript",
+        "discriminator": 4,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff06": {
+        "parent": "EffectScript",
+        "discriminator": 6,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff08": {
+        "parent": "EffectScript",
+        "discriminator": 8,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff0A": {
+        "parent": "EffectScript",
+        "discriminator": 10,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff0C": {
+        "parent": "EffectScript",
+        "discriminator": 12,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff0E": {
+        "parent": "EffectScript",
+        "discriminator": 14,
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Eff10": {
+        "parent": "EffectScript",
+        "discriminator": 16,
+        "types": []
+    },
+    "Eff12": {
+        "parent": "EffectScript",
+        "discriminator": 18,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff14": {
+        "parent": "EffectScript",
+        "discriminator": 20,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff16": {
+        "parent": "EffectScript",
+        "discriminator": 22,
+        "types": []
+    },
+    "Eff18": {
+        "parent": "EffectScript",
+        "discriminator": 24,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff1A": {
+        "parent": "EffectScript",
+        "discriminator": 26,
+        "types": []
+    },
+    "Eff1C": {
+        "parent": "EffectScript",
+        "discriminator": 28,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff1E": {
+        "parent": "EffectScript",
+        "discriminator": 30,
+        "types": []
+    },
+    "Eff20": {
+        "parent": "EffectScript",
+        "discriminator": 32,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff22": {
+        "parent": "EffectScript",
+        "discriminator": 34,
+        "types": []
+    },
+    "Eff24": {
+        "parent": "EffectScript",
+        "discriminator": 36,
+        "types": []
+    },
+    "Eff26": {
+        "parent": "EffectScript",
+        "discriminator": 38,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff28": {
+        "parent": "EffectScript",
+        "discriminator": 40,
+        "types": []
+    },
+    "Eff2A": {
+        "parent": "EffectScript",
+        "discriminator": 42,
+        "types": []
+    },
+    "Eff2C": {
+        "parent": "EffectScript",
+        "discriminator": 44,
+        "types": []
+    },
+    "Eff2E": {
+        "parent": "EffectScript",
+        "discriminator": 46,
+        "types": []
+    },
+    "Eff30": {
+        "parent": "EffectScript",
+        "discriminator": 48,
+        "types": []
+    },
+    "Eff32": {
+        "parent": "EffectScript",
+        "discriminator": 50,
+        "types": []
+    },
+    "Eff34": {
+        "parent": "EffectScript",
+        "discriminator": 52,
+        "types": []
+    },
+    "Eff36": {
+        "parent": "EffectScript",
+        "discriminator": 54,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff38": {
+        "parent": "EffectScript",
+        "discriminator": 56,
+        "types": []
+    },
+    "Eff3A": {
+        "parent": "EffectScript",
+        "discriminator": 58,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff3C": {
+        "parent": "EffectScript",
+        "discriminator": 60,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff3E": {
+        "parent": "EffectScript",
+        "discriminator": 62,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff40": {
+        "parent": "EffectScript",
+        "discriminator": 64,
+        "types": []
+    },
+    "Eff42": {
+        "parent": "EffectScript",
+        "discriminator": 66,
+        "types": []
+    },
+    "Eff44": {
+        "parent": "EffectScript",
+        "discriminator": 68,
+        "types": []
+    },
+    "Eff46": {
+        "parent": "EffectScript",
+        "discriminator": 70,
+        "types": []
+    },
+    "Eff48": {
+        "parent": "EffectScript",
+        "discriminator": 72,
+        "types": []
+    },
+    "Eff4A": {
+        "parent": "EffectScript",
+        "discriminator": 74,
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff4C": {
+        "parent": "EffectScript",
+        "discriminator": 76,
+        "types": []
+    },
+    "Eff4E": {
+        "parent": "EffectScript",
+        "discriminator": 78,
+        "types": []
+    },
+    "Eff50": {
+        "parent": "EffectScript",
+        "discriminator": 80,
+        "types": []
+    },
+    "Eff52": {
+        "parent": "EffectScript",
+        "discriminator": 82,
+        "types": []
+    },
+    "Eff54": {
+        "parent": "EffectScript",
+        "discriminator": 84,
+        "types": []
+    },
+    "Eff56": {
+        "parent": "EffectScript",
+        "discriminator": 86,
+        "types": []
+    },
+    "Eff58": {
+        "parent": "EffectScript",
+        "discriminator": 88,
+        "types": []
+    },
+    "Eff5A": {
+        "parent": "EffectScript",
+        "discriminator": 90,
+        "types": []
+    },
+    "Eff5C": {
+        "parent": "EffectScript",
+        "discriminator": 92,
+        "types": []
+    },
+    "Eff5E": {
+        "parent": "EffectScript",
+        "discriminator": 94,
+        "types": []
+    },
+    "Eff60": {
+        "parent": "EffectScript",
+        "discriminator": 96,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff62": {
+        "parent": "EffectScript",
+        "discriminator": 98,
+        "types": []
+    },
+    "Eff64": {
+        "parent": "EffectScript",
+        "discriminator": 100,
+        "types": [
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "Eff66": {
+        "parent": "EffectScript",
+        "discriminator": 102,
+        "types": []
+    },
+    "Eff68": {
+        "parent": "EffectScript",
+        "discriminator": 104,
+        "types": []
+    },
+    "Eff6A": {
+        "parent": "EffectScript",
+        "discriminator": 106,
+        "types": []
+    },
+    "Eff6C": {
+        "parent": "EffectScript",
+        "discriminator": 108,
+        "types": []
+    },
+    "Eff6E": {
+        "parent": "EffectScript",
+        "discriminator": 110,
+        "types": []
+    },
+    "Eff70": {
+        "parent": "EffectScript",
+        "discriminator": 112,
+        "types": []
+    },
+    "Eff72": {
+        "parent": "EffectScript",
+        "discriminator": 114,
+        "types": []
+    },
+    "Eff74": {
+        "parent": "EffectScript",
+        "discriminator": 116,
+        "types": []
+    },
+    "Eff76": {
+        "parent": "EffectScript",
+        "discriminator": 118,
+        "types": []
+    },
+    "Eff78": {
+        "parent": "EffectScript",
+        "discriminator": 120,
+        "types": []
+    },
+    "Eff7A": {
+        "parent": "EffectScript",
+        "discriminator": 122,
+        "types": [
+            "Word"
+        ]
+    },
+    "Eff7C": {
+        "parent": "EffectScript",
+        "discriminator": 124,
+        "types": []
+    },
+    "Eff7E": {
+        "parent": "EffectScript",
+        "discriminator": 126,
+        "types": []
+    },
+    "Eff80": {
+        "parent": "EffectScript",
+        "discriminator": 128,
+        "types": []
+    },
+    "Eff82": {
+        "parent": "EffectScript",
+        "discriminator": 130,
+        "types": []
+    },
+    "Eff84": {
+        "parent": "EffectScript",
+        "discriminator": 132,
+        "types": []
+    },
+    "Eff86": {
+        "parent": "EffectScript",
+        "discriminator": 134,
+        "types": []
+    },
+    "Eff88": {
+        "parent": "EffectScript",
+        "discriminator": 136,
+        "types": []
+    },
+    "Eff8A": {
+        "parent": "EffectScript",
+        "discriminator": 138,
+        "types": []
+    },
+    "Eff8C": {
+        "parent": "EffectScript",
+        "discriminator": 140,
+        "types": []
+    },
+    "Eff8E": {
+        "parent": "EffectScript",
+        "discriminator": 142,
+        "types": []
+    },
+    "Eff90": {
+        "parent": "EffectScript",
+        "discriminator": 144,
+        "types": []
+    },
+    "Eff92": {
+        "parent": "EffectScript",
+        "discriminator": 146,
+        "types": []
+    },
+    "Eff94": {
+        "parent": "EffectScript",
+        "discriminator": 148,
+        "types": []
+    },
+    "Eff96": {
+        "parent": "EffectScript",
+        "discriminator": 150,
+        "types": []
+    },
+    "Eff98": {
+        "parent": "EffectScript",
+        "discriminator": 152,
+        "types": []
+    },
+    "Eff9A": {
+        "parent": "EffectScript",
+        "discriminator": 154,
+        "types": []
+    },
+    "Eff9C": {
+        "parent": "EffectScript",
+        "discriminator": 156,
+        "types": []
+    },
+    "Eff9E": {
+        "parent": "EffectScript",
+        "discriminator": 158,
+        "types": []
+    },
+    "EffA0": {
+        "parent": "EffectScript",
+        "discriminator": 160,
+        "types": []
+    },
+    "EffA2": {
+        "parent": "EffectScript",
+        "discriminator": 162,
+        "types": []
+    },
+    "EffA4": {
+        "parent": "EffectScript",
+        "discriminator": 164,
+        "types": []
     }
 }
