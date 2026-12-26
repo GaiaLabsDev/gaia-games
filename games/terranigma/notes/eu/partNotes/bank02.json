@@ -1,4 +1,4 @@
 {
     "ActorSpawnLists02": "1110 pointers by scene index ($0480) to the actor spawn lists in this bank; 0 for none. ActorsSpawnMap takes this entry when it is not 0, else the one in ActorSpawnLists03 (both set hangs). A list is a word, then records read by ActorSpawnRecord up to $FF; the scene title follows the $FF as Text, often empty (ActorSpawnListTail).",
-    "binary_027FF4": "The last 12 bytes before $02:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding."
+    "binary_027FF4": "The last 12 bytes before $02:8000, after the last item of the half bank, ending in DE 7B 00 2F. Nothing found reads them; leftovers of an earlier build or padding."
 }
