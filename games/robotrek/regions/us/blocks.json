@@ -49,7 +49,7 @@
                 "word_01B303": { "start": 111363, "end": 112363, "type": "Word" },
                 "map_treasures": { "start": 112363, "end": 114407, "type": "&treasure" },
                 "addr_01C16C": { "start": 115052, "end": 115054, "type": "Offset" },
-                "unk41_01C16E": { "start": 115054, "end": 115611, "type": "unk41" },
+                "unk41_01C16E": { "start": 115054, "end": 115611, "type": "range-value" },
                 "byte_01C39B": { "start": 115611, "end": 115641, "type": "Byte" },
                 "move_patterns": { "start": 115641, "end": 116293, "type": "&move-step" },
                 "byte_01C645": { "start": 116293, "end": 116421, "type": "Byte" },
@@ -240,7 +240,7 @@
                 "code_08F09C": { "start": 585884, "end": 586040, "type": "Code" },
                 "byte_08F138": { "start": 586040, "end": 586043, "type": "Byte" },
                 "code_08F13B": { "start": 586043, "end": 586135, "type": "Code" },
-                "unk41_08F197": { "start": 586135, "end": 586148, "type": "unk41" },
+                "unk41_08F197": { "start": 586135, "end": 586148, "type": "range-value" },
                 "InstallPadProfile": { "start": 586148, "end": 586698, "type": "Code" },
                 "byte_08F3CA": { "start": 586698, "end": 586730, "type": "Byte" },
                 "code_08F3EA": { "start": 586730, "end": 587039, "type": "Code" }

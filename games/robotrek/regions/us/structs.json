@@ -492,5 +492,12 @@
             "pad-button[C]",
             "pad-options[1]"
         ]
+    },
+    "range-value": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
     }
 }
