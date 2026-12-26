@@ -66,9 +66,7 @@
                 "code_004E57": { "start": 20055, "end": 20069, "type": "Code" },
                 "asciistring_004E65": { "start": 20069, "end": 20153, "type": "ASCIIString" },
                 "code_004F7F": { "start": 20351, "end": 21136, "type": "Code" },
-                "Cop00_Yield": { "start": 22185, "end": 22189, "type": "Code" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
-                "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
                 "code_00577F": { "start": 22399, "end": 22419, "type": "Code" },
                 "code_005793": { "start": 22419, "end": 22720, "type": "Code" },
                 "code_0058C0": { "start": 22720, "end": 22743, "type": "Code" },
@@ -76,13 +74,10 @@
                 "code_00591A": { "start": 22810, "end": 22835, "type": "Code" },
                 "code_005933": { "start": 22835, "end": 22977, "type": "Code" },
                 "code_0059C1": { "start": 22977, "end": 23009, "type": "Code" },
-                "Cop1F_StepRandom": { "start": 23009, "end": 23048, "type": "Code" },
                 "code_005A70": { "start": 23152, "end": 23172, "type": "Code" },
                 "code_005ABC": { "start": 23228, "end": 23286, "type": "Code" },
                 "code_005B2A": { "start": 23338, "end": 23458, "type": "Code" },
                 "code_005BA2": { "start": 23458, "end": 23547, "type": "Code" },
-                "Cop31_FadeAndLoadMusic": { "start": 23547, "end": 23611, "type": "Code" },
-                "Cop35_RandomMod": { "start": 23681, "end": 23711, "type": "Code" },
                 "code_005CC9": { "start": 23753, "end": 23766, "type": "Code" },
                 "code_0061B0": { "start": 25008, "end": 25098, "type": "Code" },
                 "code_00620A": { "start": 25098, "end": 25156, "type": "Code" },
@@ -971,6 +966,15 @@
         }
     },
     "cop_handlers": {
+        "cop_script_flow_flags": {
+            "parts": {
+                "Cop00_Yield": { "start": 22185, "end": 22189, "type": "Code" },
+                "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
+                "Cop1F_StepRandom": { "start": 23009, "end": 23048, "type": "Code" },
+                "Cop31_FadeAndLoadMusic": { "start": 23547, "end": 23611, "type": "Code" },
+                "Cop35_RandomMod": { "start": 23681, "end": 23711, "type": "Code" }
+            }
+        },
         "cop_items_stats_text": {
             "parts": {
                 "Cop02_PromptYesNo": { "start": 22216, "end": 22272, "type": "Code" },
