@@ -1548,7 +1548,7 @@
             "parts": {
                 "frame_def_147CA8": { "start": 1342632, "end": 1342684, "type": "frame_def" },
                 "magnet_sphere_anim": { "start": 1342684, "end": 1342689, "type": "anim_def" },
-                "anim_def_147CE1": { "start": 1342689, "end": 1342694, "type": "anim_def" },
+                "magnet_sphere_pull_anim": { "start": 1342689, "end": 1342694, "type": "anim_def" },
                 "SpawnMagnetSphere": { "start": 1342694, "end": 1343176, "type": "Code" },
                 "magnet_sphere_tile_box": { "start": 1343176, "end": 1343192, "type": "tile_box" },
                 "magnet_sphere_body_box": { "start": 1343192, "end": 1343200, "type": "box" }
@@ -1576,8 +1576,8 @@
                 "BossPlatinumShrineTimer": { "start": 1356647, "end": 1357287, "type": "Code" },
                 "frame_def_14B5E7": { "start": 1357287, "end": 1357350, "type": "frame_def" },
                 "boss_platinum_shrine_shot_anim": { "start": 1357350, "end": 1357367, "type": "anim_def" },
-                "anim_def_14B637": { "start": 1357367, "end": 1357380, "type": "anim_def" },
-                "anim_def_14B644": { "start": 1357380, "end": 1357385, "type": "anim_def" },
+                "boss_platinum_shrine_shot_land_anim": { "start": 1357367, "end": 1357380, "type": "anim_def" },
+                "boss_platinum_shrine_shot_shadow_anim": { "start": 1357380, "end": 1357385, "type": "anim_def" },
                 "BossPlatinumShrineSpawnShot": { "start": 1357385, "end": 1357989, "type": "Code" },
                 "frame_def_14B8A5": { "start": 1357989, "end": 1358399, "type": "frame_def" },
                 "boss_platinum_shrine_left_start_anim": { "start": 1358399, "end": 1358404, "type": "anim_def" },
@@ -1591,7 +1591,7 @@
                 "frame_def_14BF11": { "start": 1359633, "end": 1360351, "type": "frame_def" },
                 "boss_platinum_shrine_right_start_anim": { "start": 1360351, "end": 1360356, "type": "anim_def" },
                 "boss_platinum_shrine_right_rise_anim": { "start": 1360356, "end": 1360457, "type": "anim_def" },
-                "anim_def_14C249": { "start": 1360457, "end": 1360474, "type": "anim_def" },
+                "boss_platinum_shrine_right_chase_anim": { "start": 1360457, "end": 1360474, "type": "anim_def" },
                 "BossPlatinumShrineSpawnRight": { "start": 1360474, "end": 1361278, "type": "Code" },
                 "boss_platinum_shrine_side_tile_box": { "start": 1361278, "end": 1361294, "type": "tile_box" },
                 "boss_platinum_shrine_phase2_box": { "start": 1361294, "end": 1361302, "type": "box" },
@@ -1704,7 +1704,7 @@
             "parts": {
                 "TriggerFindAt": { "start": 161543, "end": 161976, "type": "Code" },
                 "frame_def_0278B8": { "start": 161976, "end": 162179, "type": "frame_def" },
-                "anim_def_027983": { "start": 162179, "end": 162212, "type": "anim_def" },
+                "door_open_burst_anim": { "start": 162179, "end": 162212, "type": "anim_def" },
                 "DoorCheckObject": { "start": 162212, "end": 162612, "type": "Code" },
                 "trigger_direction_bits": { "start": 162612, "end": 162616, "type": "Byte" },
                 "TextTrigger": { "start": 162616, "end": 163703, "type": "Code" }
@@ -2232,7 +2232,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_033998": { "start": 211352, "end": 211684, "type": "frame_def" },
-                "anim_def_033AE4": { "start": 211684, "end": 211754, "type": "anim_def" },
+                "enemy_01_anims": { "start": 211684, "end": 211754, "type": "anim_def" },
                 "frame_def_033B2A": { "start": 211754, "end": 211800, "type": "frame_def" },
                 "numb_effect_anim": { "start": 211800, "end": 211825, "type": "anim_def" },
                 "SpawnType01": { "start": 211825, "end": 212164, "type": "Code" },
@@ -2632,7 +2632,7 @@
             "parts": {
                 "frame_def_03B0C6": { "start": 241862, "end": 241946, "type": "frame_def" },
                 "round_spinner_anim": { "start": 241946, "end": 241963, "type": "anim_def" },
-                "anim_def_03B12B": { "start": 241963, "end": 241980, "type": "anim_def" },
+                "round_spinner_fast_anim": { "start": 241963, "end": 241980, "type": "anim_def" },
                 "SpawnRoundSpinner": { "start": 241980, "end": 242644, "type": "Code" },
                 "round_spinner_tile_box": { "start": 242644, "end": 242660, "type": "tile_box" },
                 "round_spinner_body_box": { "start": 242660, "end": 242676, "type": "box" },

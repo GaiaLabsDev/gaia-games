@@ -86,6 +86,7 @@
     "DigitDraw": "One digit tile.",
     "DigitsDraw4": "Draws four digit tiles.",
     "door_check_corner_offsets": "X and Y offset of four corners, 8 pixels from the centre, picked by the low two bits of a record byte in DoorCheckObject2.",
+    "door_open_burst_anim": "Started by DoorCheckObject, which deletes itself when it ends (TriggersAnimThenDelete): five pieces of the fixed tile $5B that spread out from the center over 8 steps of 2 frames.",
     "DoorCellSet": "Writes arg_ptr1 to the map cell at $76.",
     "DoorCheck": "Cell the player walks into: opens the doors of the room's door list.",
     "DoorCheckCompare": "Loop body shared with DoorCheckNext: compares the first word of the record in arg_ptr3 with $76; not equal goes on with DoorCheckNext, equal returns with carry clear.",

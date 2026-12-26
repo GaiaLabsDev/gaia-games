@@ -480,6 +480,7 @@
     "161822": "TriggerFindTypeMatch",
     "161905": "AttackFireSwordSub2",
     "162021": "TriggersBlockSequence",
+    "162319": "door_open_burst_anim",
     "162352": "DoorCheckObject",
     "162383": "TriggersAnimThenDelete",
     "162402": "DoorCheck",
