@@ -8081,7 +8081,11 @@
         },
         "chunk_328000": {
             "parts": {
-                "binary_32DFE0": { "start": 3334112, "end": 3335412, "type": "Binary" },
+                "binary_32DFE0": { "start": 3334112, "end": 3334764, "type": "Binary" },
+                "line_offset_table": { "start": 3334764, "end": 3334816, "type": "motion_entry" },
+                "binary_32E2A0": { "start": 3334816, "end": 3334818, "type": "Word" },
+                "line_offset_steps_32E2A2": { "start": 3334818, "end": 3335410, "type": "motion_step" },
+                "binary_32E4F2": { "start": 3335410, "end": 3335412, "type": "Word" },
                 "motion_table_32EC53": { "start": 3337299, "end": 3337319, "type": "motion_entry" },
                 "binary_32EC67": { "start": 3337319, "end": 3337321, "type": "Word" },
                 "motion_steps_32EC69": { "start": 3337321, "end": 3337921, "type": "motion_step" },
