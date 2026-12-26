@@ -895,7 +895,7 @@
     "54083": "step_speed_frame_masks",
     "54093": "LeaderWalkFrameCheck",
     "54125": "BitTableTest12",
-    "54149": "BitTableTest10",
+    "54149": "StepScrollAligned",
     "54173": "LeaderSpriteHide",
     "55210": "LeaderSpriteAttrSet",
     "55350": "NpcsDrawAll",

@@ -13,6 +13,7 @@
     "BattleUnit0GetField0A": "BattleUnit0GetMonster",
     "BattleUnit0GetField0A_Entry": "BattleUnit0GetMonster_Entry",
     "BattleUnit0GetField0A_Far": "BattleUnit0GetMonster_Far",
+    "BitTableTest10": "StepScrollAligned",
     "BuildDisplayObject": "DisplayFrameBuild",
     "BuildDisplayObjectPair": "DisplayFramePairBuild",
     "BuildTileBlockPattern": "BackdropFarExpand",
