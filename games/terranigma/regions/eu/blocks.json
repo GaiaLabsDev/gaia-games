@@ -3441,7 +3441,8 @@
                 "motion_entry_order_0DFD6C": { "start": 916844, "end": 916860, "type": "Byte" },
                 "motion_entry_ids_0DFD7C": { "start": 916860, "end": 916892, "type": "Word" },
                 "code_0DFD9C": { "start": 916892, "end": 917308, "type": "Code" },
-                "binary_0DFF3C": { "start": 917308, "end": 917504, "type": "Binary" }
+                "code_0DFF3C": { "start": 917308, "end": 917348, "type": "Code" },
+                "binary_0DFF64": { "start": 917348, "end": 917504, "type": "Binary" }
             }
         },
         "chunk_0E0000": {
