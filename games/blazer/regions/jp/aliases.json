@@ -1081,6 +1081,8 @@
     "loc_0141F8": "IrisAdvanceIn",
     "loc_014209": "IrisDone",
     "loc_0FDD75": "ll_enemy_catapult_boulder_0FDD75",
+    "native_mode_brk_005507": "HandleBrk",
+    "native_mode_cop_005529": "HandleCop",
     "pushzone_01FB10": "se_push_zones_water_current_copy_01FB10",
     "table_0099B4": "ScenePlacementIndex",
     "table_00AC96": "ExitListPointers",

@@ -147,9 +147,6 @@
                 "code_00528D": { "start": 21133, "end": 21136, "type": "Code" },
                 "code_005290": { "start": 21136, "end": 21192, "type": "Code" },
                 "code_0052C8": { "start": 21192, "end": 21713, "type": "Code" },
-                "native_mode_cop_005529": { "start": 21801, "end": 21949, "type": "Code" },
-                "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
-                "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" },
                 "Cop00_Yield": { "start": 22185, "end": 22189, "type": "Code" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
                 "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
@@ -255,9 +252,12 @@
                 "HoldActorUntilReleased": { "start": 12302, "end": 12599, "type": "Code" }
             }
         },
-        "native_mode_brk_005507": {
+        "cop_dispatch": {
             "parts": {
-                "native_mode_brk_005507": { "start": 21767, "end": 21801, "type": "Code" }
+                "HandleBrk": { "start": 21767, "end": 21801, "type": "Code" },
+                "HandleCop": { "start": 21801, "end": 21949, "type": "Code" },
+                "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
+                "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" }
             }
         },
         "WorldMetaPointers": {
