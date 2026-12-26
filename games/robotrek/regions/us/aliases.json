@@ -1,5 +1,18 @@
 {
   "unreleased": {
+    "code_008199": "CheckPause",
+    "code_0081FC": "RunTaskQueue",
+    "code_008223": "QueueTask",
+    "code_00823C": "SuspendTask",
+    "code_008244": "YieldTask",
+    "code_008260": "QueueTaskAt",
+    "code_008277": "SetTaskEntry",
+    "code_008297": "SetDeferredTask",
+    "code_00829C": "SetDeferredTaskAt",
+    "code_0082A2": "DeferCurrentTask",
+    "code_0082AD": "QueueDeferredTask",
+    "code_0082CA": "RunOldestTask",
+    "code_0082FF": "InitTaskQueue",
     "code_00A106": "CopGosub",
     "code_00A116": "CopReturn",
     "code_00A12A": "CopReturnMain",

@@ -75,7 +75,7 @@ CopOpenStatusMenu {
 
 ##### `code_04BF87` — status menu subroutine
 
-Sets up palette/config (`$0EE8`/`$0EEA`), spawns a menu sub-actor via `code_008223`/`code_008277`, and runs the inventory/save/status menu loop. Uses `$0672` (active character index) for stat display.
+Sets up palette/config (`$0EE8`/`$0EEA`), spawns a menu sub-actor via `QueueTask`/`SetTaskEntry`, and runs the inventory/save/status menu loop. Uses `$0672` (active character index) for stat display.
 
 ##### All 4 call sites
 

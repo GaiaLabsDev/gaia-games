@@ -97,11 +97,11 @@ The `#$2000` bit in `$06` marks the actor as spawned/child. `#$0800` sets a rend
 
 Primary use case: spawning **screen effect / overlay actors** that run independently at the head of the execution chain. These actors typically:
 - Configure SNES hardware registers (`COLDATA`, `CGADSUB`, `WOBJSEL`) for color math / screen fades
-- Set up interrupt-driven rendering (`code_008277` / `code_008A57`)
+- Set up interrupt-driven rendering (`SetTaskEntry` / `code_008A57`)
 - Yield with `COP [CB]` and self-clean
 
 Common targets:
-- `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `code_008277`, yields
+- `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `SetTaskEntry`, yields
 - `code_0CAC03` (3 sites) — subtractive color fill: writes `CGADSUB` = `#$B3`, `COLDATA` = `#$FF`
 - `code_06F4A1` (2 sites) — Prinky's Mansion brightness controller
 - `code_0BDCE0` — map-dependent NPC table loader (via `unk31_01C7C0`)

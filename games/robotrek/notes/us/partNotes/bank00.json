@@ -1,0 +1,14 @@
+{
+    "CheckPause": "Pause: on START ($0561 bit 4) it dims the screen (INIDISP $0B), draws a box with PAUSE (consolestring_01E84D), waits for $0EE2 bit 0 to clear and for START ($0567 bit 4) to be released and pressed again, restores the brightness and clears the box.",
+    "DeferCurrentTask": "Stores currentTask in deferredTask and its resume point after the caller's JSR, then returns to the scheduler (as YieldTask, but queued only by QueueDeferredTask).",
+    "InitTaskQueue": "Empties taskRing and sets the start entries of the fixed tasks (taskEntry for ids 0, 2, 4, ...).",
+    "QueueDeferredTask": "Queues deferredTask, if there is one, and clears it.",
+    "QueueTask": "Appends task X to taskRing (8-bit A). When the ring would overflow, RunOldestTask runs the oldest queued task first to make room.",
+    "QueueTaskAt": "Sets the resume address of task X to Y, then queues it.",
+    "RunOldestTask": "Takes the oldest id out of taskRing and runs it at once, saving and restoring A, X, Y and D. If the stack pointer is below $0100 afterwards it hangs (overflow trap).",
+    "RunTaskQueue": "Main loop step of the task scheduler. Tasks are even ids whose resume address is taskEntry,X (bank 00). taskRing holds up to 32 queued ids (taskRingRead to taskRingWrite); each is taken out, made currentTask and entered with the return address set to this loop, until the ring is empty. An id with bit 7 set is dropped.",
+    "SetDeferredTask": "deferredTask = X: a task that QueueDeferredTask queues later (one slot).",
+    "SetTaskEntry": "taskEntry,X = Y: where task X starts the next time it runs. Called with JSL from many places to switch what a task does.",
+    "SuspendTask": "Like YieldTask without requeuing: currentTask stops until something queues it again, and then resumes after the caller's JSR.",
+    "YieldTask": "Called with JSR from inside a task: requeues currentTask, stores the address after the caller's JSR as its resume point, drops the return address and returns to the scheduler. The task continues there on its next turn."
+}

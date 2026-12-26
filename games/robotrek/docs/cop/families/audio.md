@@ -54,9 +54,9 @@ CopPlayMusic {
     SEP #$20
     PHX
     LDX #$000A
-    JSL $@code_008297          ; queue slot = $0A
+    JSL $@SetDeferredTask          ; queue slot = $0A
     LDY #$&code_008614         ; ★ hard-stop loader
-    JSL $@code_008277          ; $00D1,X ← callback
+    JSL $@SetTaskEntry          ; $00D1,X ← callback
     PLX
     REP #$20
     LDA [$2C]
