@@ -63,6 +63,7 @@
     "LinkSpriteFirstPass_Entry": "`JSR $09:EA66; RTL` -> `LinkSpriteFirstPass` (docs/reference/rs1-bank09-display-object-farcalls.md, Endpoint range map (73 entries))",
     "LinkSpriteSecondPass": "LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. (docs/reference/rs1-bank09-display-object-farcalls.md, Bank-2 call paths (32))\nLinkSprite/ToggleClass2Flag second pass; calls `$E7AD` (`UpdateDisplayObject`), `$E9C2` (`PaletteA`). (docs/reference/rs1-bank09-display-object-farcalls.md, Endpoint range map (73 entries))",
     "LinkSpriteSecondPass_Entry": "`JSR $09:EAB7; RTL` -> `LinkSpriteSecondPass` (docs/reference/rs1-bank09-display-object-farcalls.md, Endpoint range map (73 entries))",
+    "palette_a_args": "19 pairs (palette-a-args), one per value of +$17 of a display object (LinkSpriteFirstPass first maps it with Class2AssignLinkIndex): byte 0 goes to PaletteA when the object is built (display_object_create) and in the first link pass, byte 1 in the second link pass (LinkSpriteSecondPass). Values $00, $01, $02, $04, $07, $0F. What PaletteA does with them is still to be read (revisit.md).",
     "Palette819A_Restore": "Restores the palette whose address is in palette819A from its backup (PaletteRestore) and queues it for upload.",
     "Palette819A_Rotate": "Rotates the palette whose address is in palette819A (PaletteRotate) and queues it for upload.",
     "Palette819A_Save": "Saves the palette whose address is in palette819A to its backup (PaletteSave).",

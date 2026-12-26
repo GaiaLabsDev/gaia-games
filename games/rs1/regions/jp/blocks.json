@@ -1075,7 +1075,7 @@
             "scene": "display_objects",
             "parts": {
                 "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
-                "data_09EA3C": { "start": 322108, "end": 322146, "type": "Byte" },
+                "palette_a_args": { "start": 322108, "end": 322146, "type": "palette-a-args" },
                 "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }
         },
