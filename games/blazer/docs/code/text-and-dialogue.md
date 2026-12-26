@@ -17,7 +17,7 @@
 [`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) ·
 [`gv_prologue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm) ·
 [`gv_epilogue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) ·
-[`gw_woods_actors_01B98D.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_actors_01B98D.asm) (`gw_npc_dog_restaurant_01B98D`, the worked example)
+[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (`gw_npc_dog_restaurant_01B98D`, the worked example)
 
 ---
 

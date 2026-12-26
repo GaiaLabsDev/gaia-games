@@ -424,8 +424,8 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank1e_b108_table` | 0x0F3108 | `display_objects` | data_1e_b108, open |
 | `display_object_aux_views` | 0x0F3208 | `battle_sprite_records` | = |
 | `bank1e_b3e8_data` | 0x0F33E8 | `display_objects` | data_1e_b3e8, open |
-| `display_object_records` | 0x0F3DE8 | `display_object_tile_data` | = |
-| `bank1e_be68_data` | 0x0F3E68 | `display_object_tile_data` | data_1e_be68, open |
+| `backdrop_records` | 0x0F3DE8 | `display_object_tile_data` | = |
+| `backdrop_tile_sets` | 0x0F3E68 | `display_object_tile_data` | data_1e_be68, open |
 | `bank1e_c668_zero` | 0x0F4668 | `display_object_tile_data` | data_1e_padding_2 |
 | `display_object_descriptor_table` | 0x0F4678 | `display_object_tile_data` | = |
 | `display_object_pointers` | 0x0F50F8 | `display_objects` | = |
@@ -461,7 +461,7 @@ The 28 table ids of the original:
 | `display-object-pointer-table` | 0x0F50F8 | `display_object_pointers` | `display_object_pointer_table` |
 | `display-object-extra-pointer` | 0x0F52F8 |  | `display_object_pointer_100` |
 | `display-object-script-pool` | 0x0F52FA | `display_object_scripts` | `display_object_scripts` |
-| `display-object-tile-records` | 0x0F3DE8 | `display_object_records` | `display_object_tile_records` |
+| `display-object-tile-records` | 0x0F3DE8 | `backdrop_records` | `display_object_tile_records` |
 | `event-script-table` | 0x0E8000 | `event_script_table` | `event_script_table` |
 | `event-script-secondary-table` | 0x0E801C | `event_script_secondary_table` | `event_script_secondary_table` |
 | `event-script-pool` | 0x0E8050 | `event_script_pool` | `event_scripts` |
@@ -584,7 +584,7 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:100A | `global_unknown_100a` | mapEntryIdHigh | observed |
 | $7E:100B | `global_coord_x` | partyX | observed |
 | $7E:100C | `global_coord_y` | partyY | observed |
-| $7E:100D | `global_unknown_100d` | unknown100D | observed |
+| $7E:100D | `global_unknown_100d` | vehiclePlaces | observed |
 | $7E:101D | `party_inventory_slot_1` | bagItems | observed |
 | $7E:1097 | `party_inventory_slot_62` | bagItemsLast | observed |
 | $7E:109D | `region_unlock_word` | storyFlags | observed |
@@ -769,13 +769,13 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A606 | `Bank00_Routine_A606` |  | `TextCmd_SkipIfFlagBits` | derived |
 | $A632 | `Bank00_Routine_A632` |  | `TextCmd_MaskFlag` | derived |
 | $A65F | `Bank00_Routine_A65F` |  | `TextCmd_SkipIfFlagIn` | derived |
-| $A68C | `Bank00_Routine_A68C` |  | `TextCmd_Toggle1686` | derived |
+| $A68C | `Bank00_Routine_A68C` |  | `TextCmd_ToggleUnreadByte` | derived |
 | $A69B | `Bank00_Routine_A69B` |  | `TextCmd_SetFlag` | derived |
 | $A6AA | `Bank00_Routine_A6AA` |  | `TextCmd_IncFlag` | derived |
 | $A6C4 | `Bank00_Routine_A6C4` |  | `TextCmd_DecFlag` | derived |
 | $A6DC | `Bank00_Routine_A6DC` |  | `TextCmd_PartyName` | derived |
-| $A6FD | `Bank00_Routine_A6FD` |  | `TextSys_Clear16d5` | derived |
-| $A704 | `Bank00_Routine_A704` |  | `TextSys_Set16d5` | derived |
+| $A6FD | `Bank00_Routine_A6FD` |  | `TextSys_TopWindowShiftClear` | derived |
+| $A704 | `Bank00_Routine_A704` |  | `TextSys_TopWindowShiftSet` | derived |
 | $A70D | `Bank00_Routine_A70D` |  | `TextSys_PushRam` | derived |
 | $A725 | `Bank00_Routine_A725` |  | `TextSys_PopRam` | derived |
 | $A749 | `Bank00_Routine_A749` |  | `FindBagSlot` | read |
@@ -871,7 +871,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $B9D1 | `Bank00_Routine_B9D1` |  | `TextCmd_MenuKeep` | derived |
 | $B9DB | `Bank00_Routine_B9DB` |  | `TextCmd_PushChoice` | derived |
 | $B9E6 | `Bank00_Routine_B9E6` |  | `TextCmd_PopChoice` | derived |
-| $B9F4 | `Bank00_Routine_B9F4` |  | `TextCmd_Toggle12ef` | derived |
+| $B9F4 | `Bank00_Routine_B9F4` |  | `TextCmd_ToggleUnreadBit` | derived |
 | $B9FE | `Bank00_Routine_B9FE` |  | `TextSys_StoreMenu` | derived |
 | $BA15 | `Bank00_Routine_BA15` |  | `TextSys_LoadMenu` | derived |
 | $BA36 | `Bank00_Routine_BA36` |  | `TextCmd_SetChoice` | derived |
@@ -1242,11 +1242,11 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_DestroyDisplayObject` | `DisplayObjectOp_DestroyDisplayObject` | read |
 | $9BE0 | `Bank02_DisplayObject_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | kept |
 | $9C3F | `Bank02_DisplayObject_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | kept |
-| $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | probable |
+| $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallWindowOpenScript` | `DisplayObjectOp_CallWindowOpenScript` | probable |
 | $9CEF | `Bank02_DisplayObject_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | kept |
 | $9D1D | `Bank02_DisplayObject_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | kept |
 | $9D5B | `Bank02_DisplayObject_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | kept |
-| $9D81 | `Bank02_DisplayObject_CallSubScript9CB3` | `DisplayObjectOp_CallSubScript9CB3` | `DisplayObjectOp_CallSubScript9CB3` | probable |
+| $9D81 | `Bank02_DisplayObject_CallSubScript9CB3` | `DisplayObjectOp_CallWindowCloseScript` | `DisplayObjectOp_CallWindowCloseScript` | probable |
 | $9DA4 | `Bank02_DisplayObject_ActorDraw` | `DisplayObjectOp_ActorDraw` | `DisplayObjectOp_ActorDraw` | kept |
 | $9DD6 | `Bank02_DisplayObject_ActorHide` | `DisplayObjectOp_ActorHide` | `DisplayObjectOp_ActorHide` | kept |
 | $9E0F | `Bank02_DisplayObject_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | probable |
@@ -1283,7 +1283,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A41D | `Bank02_DisplayObject_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | kept |
 | $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | kept |
 | $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | kept |
-| $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | `DisplayObjectOp_Bank09TwoWordCall` | kept |
+| $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_BackdropLoad` | `DisplayObjectOp_BackdropLoad` | kept |
 | $A4E6 | `Bank02_DisplayObject_FadeOut` | `DisplayObjectOp_FadeOut` | `DisplayObjectOp_FadeOut` | kept |
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
 | $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_Palette819ALoad` | `DisplayObjectOp_Palette819ALoad` | probable |
@@ -1309,7 +1309,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | kept |
 | $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | kept |
 | $AA31 | `Bank02_FarCall_C000` | `InitTileRowBuffer_Far` | `InitTileRowBuffer_Far` | read |
-| $AA36 | `Bank02_FarCall_C6C6` | `RecordDispatch_Far` | `RecordDispatch_Far` | read |
+| $AA36 | `Bank02_FarCall_C6C6` | `BackdropLoad_Far` | `BackdropLoad_Far` | read |
 | $AA3B | `Bank02_FarCall_C736` | `QueueVramUpload_4000_Far` | `QueueVramUpload_4000_Far` | read |
 | $AA40 | `Bank02_FarCall_C77D` | `QueueVramUpload_4400_Far` | `QueueVramUpload_4400_Far` | read |
 | $AA45 | `Bank02_FarCall_C7C4` | `GetTileRowFlag_Far` | `GetTileRowFlag_Far` | read |
@@ -1573,7 +1573,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C037 | `Bank09_TileRowUpload_819C` | `Palette819C_LoadObject` | `Palette819C_LoadObject` | probable |
 | $C086 | `Bank09_TileRowUpload_819A` | `Palette819A_LoadObject` | `Palette819A_LoadObject` | probable |
 | $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
-| $C115 | `Bank09_QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | kept |
+| $C115 | `Bank09_QueueTileGraphicsUpload` | `BackdropTilesQueue` | `BackdropTilesQueue` | kept |
 | $C155 | `Bank09_ExpandCompressedTiles` | `ExpandCompressedTiles` | `ExpandCompressedTiles` | kept |
 | $C1C0 | `Bank09_BuildTileBlockPattern` | `BuildTileBlockPattern` | `BuildTileBlockPattern` | kept |
 | $C22C | `Bank09_DrawTileColumnForward` | `DrawTileColumnForward` | `DrawTileColumnForward` | kept |
@@ -1585,11 +1585,11 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C537 | `Bank09_RecordTilePatternB` | `RecordTilePatternB` | `RecordTilePatternB` | probable |
 | $C553 | `Bank09_RecordTilePatternC` | `RecordTilePatternC` | `RecordTilePatternC` | probable |
 | $C56F | `Bank09_RecordTilePatternD` | `RecordTilePatternD` | `RecordTilePatternD` | probable |
-| $C5AF | `Bank09_ExpandTileBlock` | `ExpandTileBlock` | `ExpandTileBlock` | kept |
-| $C5F7 | `Bank09_DrawTileBlock` | `DrawTileBlock` | `DrawTileBlock` | kept |
+| $C5AF | `Bank09_ExpandTileBlock` | `BackdropBlockExpand` | `BackdropBlockExpand` | kept |
+| $C5F7 | `Bank09_DrawTileBlock` | `BackdropDraw` | `BackdropDraw` | kept |
 | $C699 | `Bank09_SetTileRowFlag` | `SetTileRowFlag` | `SetTileRowFlag` | kept |
-| $C6C6 | `Bank09_Thunk_C6C6` | `RecordDispatch_Entry` | `RecordDispatch_Entry` | kept |
-| $C6CA | `Bank09_RecordDispatch` | `RecordDispatch` | `RecordDispatch` | kept |
+| $C6C6 | `Bank09_Thunk_C6C6` | `BackdropLoad_Entry` | `BackdropLoad_Entry` | kept |
+| $C6CA | `Bank09_RecordDispatch` | `BackdropLoad` | `BackdropLoad` | kept |
 | $C736 | `Bank09_Thunk_C736` | `QueueVramUpload_4000_Entry` | `QueueVramUpload_4000_Entry` | probable |
 | $C73A | `Bank09_QueueVramUpload_4000` | `QueueVramUpload_4000` | `QueueVramUpload_4000` | probable |
 | $C77D | `Bank09_Thunk_C77D` | `QueueVramUpload_4400_Entry` | `QueueVramUpload_4400_Entry` | probable |
@@ -1656,8 +1656,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $D031 | `Bank09_FreeTransferQueueBuffers` | `FreeTransferQueueBuffers` | `FreeTransferQueueBuffers` | kept |
 | $D056 | `Bank09_Thunk_D056` | `AllocTransferEntry_Entry` | `AllocTransferEntry_Entry` | kept |
 | $D05A | `Bank09_AllocTransferEntry` | `AllocTransferEntry` | `AllocTransferEntry` | kept |
-| $D09A | `Bank09_Thunk_D09A` | `ClearTransferEntryField0F_Entry` | `ClearTransferEntryField0F_Entry` | probable |
-| $D09E | `Bank09_ClearTransferEntryField0F` | `ClearTransferEntryField0F` | `ClearTransferEntryField0F` | probable |
+| $D09A | `Bank09_Thunk_D09A` | `FreeTransferEntry_Entry` | `FreeTransferEntry_Entry` | probable |
+| $D09E | `Bank09_ClearTransferEntryField0F` | `FreeTransferEntry` | `FreeTransferEntry` | probable |
 | $D0B8 | `Bank09_Thunk_D0B8` | `CommitTransferEntry_Entry` | `CommitTransferEntry_Entry` | kept |
 | $D0BC | `Bank09_CommitTransferEntry` | `CommitTransferEntry` | `CommitTransferEntry` | kept |
 | $D152 | `Bank09_FlushTransferQueue` | `FlushTransferQueue` | `FlushTransferQueue` | kept |
@@ -1718,7 +1718,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DC19 | `Bank09_UploadOamShadow` | `OamBuildCopy` | `OamBuildCopy` | kept |
 | $DC71 | `Bank09_Thunk_DC71` | `RefreshAllSpriteRecords_Entry` | `RefreshAllSpriteRecords_Entry` | kept |
 | $DC75 | `Bank09_RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | kept |
-| $DCDF | `Bank09_CompareRecordField08` | `CompareRecordField08` | `CompareRecordField08` | probable |
+| $DCDF | `Bank09_CompareRecordField08` | `SpriteRecordOrderCompare` | `SpriteRecordOrderCompare` | probable |
 | $DCEE | `Bank09_Thunk_DCEE` | `RebuildOamShadow_Entry` | `RebuildOamShadow_Entry` | kept |
 | $DCF2 | `Bank09_RebuildOamShadow` | `RebuildOamShadow` | `RebuildOamShadow` | kept |
 | $DDA1 | `Bank09_Thunk_DDA1` | `InitSpriteOrderTable_Entry` | `InitSpriteOrderTable_Entry` | kept |

@@ -1,0 +1,4 @@
+{
+    "chunk_1A8000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_1A8000 (32768 bytes): no table head; most common bytes $00 (19 %) and $2E.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
+    "map_flag_patches": "Map flag patches: MapFlagPatchLists (257 offsets from the table's own start) and the scene_flag_entry lists they lead to, with the bytes those entries copy. Read by MapFlagPatches in bank $0D.\nThe Binary part after the lists has not been read."
+}

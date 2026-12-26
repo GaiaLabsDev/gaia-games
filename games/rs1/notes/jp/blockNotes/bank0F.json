@@ -5,7 +5,7 @@
     "bank1f_tiles_fc80": "Bank-$1F 0x340-byte tile block at $1F:FC80-$1F:FFBF, read to VRAM $41E0 by $03:97FE loop $03:992A (CPX #$0340; zero words skip the VRAM write but still advance destination).",
     "battle_sprite_records": "Battle sprite records (a, b, c and the special one) and display_object_aux_views.",
     "character_templates": "character_table: the character templates that MemberRecordFromTemplate copies into a party record.",
-    "display_object_tile_data": "display_object_records (read by RecordDispatch) and display_object_descriptor_table (read by CreateDisplayObject), with the unread bytes between them.",
+    "display_object_tile_data": "Backdrop data of bank $1E (backdrop_records, backdrop_tile_sets, backdrop_blocks; read by BackdropLoad and BackdropDraw) and display_object_descriptor_table (read by CreateDisplayObject).",
     "display_objects": "The display object scripts: display_object_pointers and the do_script records they point to.",
     "formation_tables": "The tables of the formation choice (FormationSelect, formation_grid): roll thresholds, value thresholds, 16 groups of formations and the fixed formations.",
     "monster_data": "Bank $1E data of the battle set-up: the formation cell and chance tables that FormationRoll reads, the monster records ($1E:8A08) with their lists, and bank1e_20a3_zero (no reader found).",

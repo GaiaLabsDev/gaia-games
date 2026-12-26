@@ -18,7 +18,7 @@
 [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) · [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) ·
 [`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`FacePlayerTowardReturnTarget`) ·
 [`we_obj_master_shrine_event.asm`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm) (the stones) ·
-[`gw_woods_actors_01B98D.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_actors_01B98D.asm) (the Magic Bell)
+[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (the Magic Bell)
 
 ---
 
@@ -144,7 +144,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 
 *What:* 256 bits in `$1A5E-$1A7D`. A script flag is tested by `Cop05_WaitWhileFlagEquals` (70 sites; waits while the flag equals the sense bit), `Cop07_JumpIfFlagEquals` (190) and `Cop08_JumpIfFlagNotEquals` (7, the same test with bit 15 inverted in `Cop08` before `CopFlagJumpTail`), and written by `Cop09_SetOrClearFlag` (213 sites). Together the 480 sites name **114 distinct flags** in bytes `$00-$0A` and `$19-$1F`; bytes `$0B-$18` are never named.
 
-*Lifetime:* `InitSceneState` stores one zero byte into `event_flags` (`STZ $event_flags`, M = 8) at every scene load, so the eight flags `$0000-$0007` are **scene-local**. Scripts use them as scratch: the Billy show and its three actors share them (`gw_woods_actors_01D045`), and two boss scripts use the whole byte as a counter (`INC $event_flags` for the Deathtoll fire pillars in `we_deathtolls_shrine_actors`, for the water trail in `gw_boss_light_water_fire_statues`). Every other byte persists across scenes and is saved. `InitFixedState` writes the word `$0080` to `$1A7D` once at boot, which sets flag `$FF` (`$1F07`) and clears the first chest byte; nothing clears `$FF` again (no `COP 09` names it, `ClearBitInArray` has no caller, and the per-scene clear is byte 0), so the 13 `FlagMapPatchTable` rows that test it are permanent (this settles the static part of OQ-I011-13 and OQ-I031-5). `InitSceneState` also reads `$1A7D` bit 2 (flag `$FA`, `$1F02`): once the ending has run, the HUD is no longer marked dirty at scene start.
+*Lifetime:* `InitSceneState` stores one zero byte into `event_flags` (`STZ $event_flags`, M = 8) at every scene load, so the eight flags `$0000-$0007` are **scene-local**. Scripts use them as scratch: the Billy show and its three actors share them (`gw_woods_trio_moles_and_dreams_actors`), and two boss scripts use the whole byte as a counter (`INC $event_flags` for the Deathtoll fire pillars in `we_deathtolls_shrine_actors`, for the water trail in `gw_boss_light_water_fire_statues`). Every other byte persists across scenes and is saved. `InitFixedState` writes the word `$0080` to `$1A7D` once at boot, which sets flag `$FF` (`$1F07`) and clears the first chest byte; nothing clears `$FF` again (no `COP 09` names it, `ClearBitInArray` has no caller, and the per-scene clear is byte 0), so the 13 `FlagMapPatchTable` rows that test it are permanent (this settles the static part of OQ-I011-13 and OQ-I031-5). `InitSceneState` also reads `$1A7D` bit 2 (flag `$FA`, `$1F02`): once the ending has run, the HUD is no longer marked dirty at scene start.
 
 The flags in use, by byte (reads and writes are COP sites; "group" is the area folder of `extracted/` that contains the sites):
 
@@ -206,7 +206,7 @@ The word at `+1E` of a record is non-zero in **27 of the 420 records**, and in n
 |------------|-----------|------|---------------------|--------|
 | `$000F` | `$0107` | 4 | `$01` Grass Valley highlands | Grass Valley |
 | `$001F` / `$0020` / `$004F` | `$0307` / `$0400` / `$0907` | 1 each | `$16` A mole's hole | GreenWood: Monmo at her hole, the digger's story, `$0907` |
-| `$002A` | `$0502` | 1 | `$28` St. Elles Shrine | St. Elles (`se_seabed_sanctuary_actors_0F8D58`) |
+| `$002A` | `$0502` | 1 | `$28` St. Elles Shrine | St. Elles (`se_seabed_sanctuary_queen_actors`) |
 | `$0031` | `$0601` | 1 | `$2C` The Secret Cave | St. Elles |
 | `$003E` | `$0706` | 3 | `$3D` Soul of Mountain House | the grandfather (OQ-I037-4) |
 | `$0046` | `$0806` | 3 | `$65` Castle of King Magridd | Magridd's Castle |
@@ -276,7 +276,7 @@ Items that are also flags:
 
 - **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f_021E8F`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `code_01C0C4` jumps to `code_01C0CE` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
 - **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`code_01D51D`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene_01EC55` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech_01ECB1`) is said once, guarded by `$1F03`.
-- **The Red-Hot items.** The Mountain of Souls scripts take `$32`, `$33` and `$34` with three `Cop0B` for the Phoenix call (`ms_soul_of_mountain_house_actors_020000`); flag `$0A00` follows, `$0A01` is cleared in the World of Evil. Who calls the Phoenix is OQ-I037-1.
+- **The Red-Hot items.** The Mountain of Souls scripts take `$32`, `$33` and `$34` with three `Cop0B` for the Phoenix call (`ms_mountain_house_elders_actors`); flag `$0A00` follows, `$0A01` is cleared in the World of Evil. Who calls the Phoenix is OQ-I037-1.
 
 ### Souls
 
@@ -285,7 +285,7 @@ Items that are also flags:
 | Bit | Soul | Writer | Event flag |
 |-----|------|--------|------------|
 | `$01` | Magician | talk handler `code_01A7DC` in `gv_up_above_trial_room_and_lisa_turbo_actors`: `STA $souls_flags` with 1 (it also gives item `$11`) | `$0504` |
-| `$02` | Light | the root in `gw_woods_actors_01D045`: `ORA #$02` | `$0303` |
+| `$02` | Light | the root in `gw_woods_trio_moles_and_dreams_actors`: `ORA #$02` | `$0303` |
 | `$04` | Shield | `se_npc_angelfish_soul_of_shield_0F80A4`: `ORA #$04` | `$0701` |
 | `$08` | Detection | `ll_npc_door_soul_of_detection_022E10`: `ORA #$08` | `$0603` |
 | `$10` | Reality | `code_025203` in `mc_castle_actors`: `ORA #$10` | `$0604` |

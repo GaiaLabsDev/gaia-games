@@ -114,7 +114,7 @@
                 "StatusIconsInit_Jump": { "start": 6183, "end": 6189, "type": "Code" },
                 "MapScreenSelectStart_Far": { "start": 6189, "end": 6195, "type": "Code" },
                 "GameStartContinue_Jump": { "start": 6195, "end": 6201, "type": "Code" },
-                "CloseAllWindows_Far_9839": { "start": 6201, "end": 6204, "type": "Code" },
+                "CloseAllWindows_Jump": { "start": 6201, "end": 6204, "type": "Code" },
                 "CloseAllWindows_FarJump": { "start": 6204, "end": 6216, "type": "Code" }
             }
         },
@@ -365,7 +365,7 @@
                 "FollowerFacingSync": { "start": 33383, "end": 33410, "type": "Code" },
                 "FieldExitFadeSetup": { "start": 33410, "end": 33432, "type": "Code" },
                 "FieldButtonX": { "start": 33432, "end": 33459, "type": "Code" },
-                "FieldObjectSlotsInit": { "start": 33459, "end": 33506, "type": "Code" },
+                "VehiclePlacesInit": { "start": 33459, "end": 33506, "type": "Code" },
                 "Field_RunPartyPath": { "start": 33506, "end": 33702, "type": "Code" },
                 "party_path_handlers": { "start": 33702, "end": 33734, "type": "&Code" },
                 "PartyPath_Skip": { "start": 33734, "end": 34308, "type": "Code" },
@@ -650,7 +650,7 @@
             "parts": {
                 "DisplayObjectOp_ToggleClass2Flag": { "start": 72504, "end": 72807, "type": "Code" },
                 "sprite_window_open_script": { "start": 72807, "end": 72907, "type": "do_script" },
-                "DisplayObjectOp_CallSubScript9C7D": { "start": 72907, "end": 73124, "type": "Code" }
+                "DisplayObjectOp_CallWindowOpenScript": { "start": 72907, "end": 73124, "type": "Code" }
             }
         },
         "display_object_actors": {
@@ -680,7 +680,7 @@
                 "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
-                "ClearTransferEntryField0F_Far": { "start": 76526, "end": 76531, "type": "Code" },
+                "FreeTransferEntry_Far": { "start": 76526, "end": 76531, "type": "Code" },
                 "CommitTransferEntry_Far": { "start": 76531, "end": 76551, "type": "Code" }
             }
         },
@@ -1018,7 +1018,7 @@
                 "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
                 "Palette819C_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
-                "RecordDispatch_Entry": { "start": 313030, "end": 313314, "type": "Code" }
+                "BackdropLoad_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
         },
         "bg1_scroll": {
@@ -1345,9 +1345,9 @@
         "display_object_tile_data": {
             "scene": "display_objects",
             "parts": {
-                "display_object_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
-                "bank1e_be68_data": { "start": 999016, "end": 1001064, "type": "Byte" },
-                "bank1e_c668_zero": { "start": 1001064, "end": 1001080, "type": "Byte" },
+                "backdrop_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
+                "backdrop_tile_sets": { "start": 999016, "end": 999032, "type": "Byte" },
+                "backdrop_blocks": { "start": 999032, "end": 1001080, "type": "Byte" },
                 "display_object_descriptor_table": { "start": 1001080, "end": 1003768, "type": "Byte" }
             }
         },

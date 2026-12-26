@@ -462,6 +462,7 @@
     "23547": "Cop31_FadeAndLoadMusic",
     "23579": "Cop32_StopAndLoadMusic",
     "23611": "Cop33_ShowPlayerActors",
+    "23646": "Cop34_HidePlayerActors",
     "23681": "Cop35_RandomMod",
     "23711": "Cop36_AddExp",
     "23739": "Cop37_HealPlayerToFull",

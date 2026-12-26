@@ -17,7 +17,7 @@ Static table map of the banking API gap in bank `$09` of the JP SNES ROM (`Roman
 | --- | ---: | --- | --- | --- |
 | `$09:8000-$09:BFFF` | 16,384 | Unindexed | Bank-9 lower half | No indexed entries; outside this map and not claimed by it. |
 | `$09:C037-$09:C0D4` | 158 | Routines | Indexed tile-row upload twins | `$C037` (`Palette819C_LoadObject`) and `$C086` (`Palette819A_LoadObject`); called from `$CAF8` and `$CADA`. |
-| `$09:C6C6-$09:C735` | 112 | Routines | Indexed record dispatcher | Thunk `$C6C6` and body `$C6CA` (`RecordDispatch`), called from bank-2 `$D8` through `$AA36`; indexes 4-byte records at `$1E:BDE8`. |
+| `$09:C6C6-$09:C735` | 112 | Routines | Indexed record dispatcher | Thunk `$C6C6` and body `$C6CA` (`BackdropLoad`), called from bank-2 `$D8` through `$AA36`; indexes 4-byte records at `$1E:BDE8`. |
 | `$09:C736-$09:C77C` | 71 | Routines | Indexed VRAM upload queue | Thunk `$C736` and body `$C73A` (`QueueVramUpload_4000`), called from bank-2 `$D8` through `$AA3B`; queues `$800` bytes from `$7F:8198` to VRAM `$4000`. |
 | `$09:C77D-$09:C7E1` | 101 | Routines | Preceding API block | Indexed thunk/body pairs `$C77D`/`$C781` (`QueueVramUpload_4400`) and `$C7C4`/`$C7C8` (`GetTileRowFlag`); `$C7C8` ends at `$C7E2`. |
 | `$09:C7E2-$09:CB13` | 818 | Routines + padding | Scroll and tile-row API gap (this map) | 18 thunks, 18 endpoint bodies, helper `$C846`, and 2 zero padding bytes; detailed map below. |
@@ -144,7 +144,7 @@ Both `$C037` and `$C086` are already indexed. They compute a 32-byte source row 
 | `$7F:819C` | 16-bit | Slot B tile-row transfer handle. |
 | `$7F:819E` | 16-bit | Staged X scroll for PPU `$210D`; copied from `$818C` by `$C846`. |
 | `$7F:81A0` | 16-bit | Staged Y scroll for PPU `$210E`; copied from `$818E` by `$C846`. |
-| `$7F:81A2` | 16-bit | Gated-scroll flag; written by `$C6CA` (`RecordDispatch`) from a `$1E:BDE8` record; gates `$C8F7`, `$C929`, `$C95B`, `$C98D`. |
+| `$7F:81A2` | 16-bit | Gated-scroll flag; written by `$C6CA` (`BackdropLoad`) from a `$1E:BDE8` record; gates `$C8F7`, `$C929`, `$C95B`, `$C98D`. |
 | `$210D` | PPU write-twice | BG1HOFS; `$C7E6` writes it directly, `$C9BF` flushes `$819E/$819F`. |
 | `$210E` | PPU write-twice | BG1VOFS; `$C7E6` writes it directly, `$C9BF` flushes `$81A0/$81A1`. |
 
@@ -152,7 +152,7 @@ Both `$C037` and `$C086` are already indexed. They compute a 32-byte source row 
 
 | Endpoint | Call path | Static behavior |
 | --- | --- | --- |
-| `$09:C6CA` (`RecordDispatch`) | bank-2 `$D8` (`$02:A4C2`) -> `$02:AA36` -> `$09:C6C6` -> `$C6CA` | Masks its argument to 5 bits and indexes 4-byte records at `$1E:BDE8`. Byte 0 is passed to `$C037` (`Palette819C_LoadObject`); `(byte 1 >> 3) & $1E` is stored to `$7F:81A2` and used as the X index of the local jump table at `$C6BE`; the low nibble of byte 1 is the A argument and bytes 2-3 are loaded into Y for that dispatch. It finishes with calls to `$C5F7` (`DrawTileBlock`) and `$C699` (`SetTileRowFlag`). |
+| `$09:C6CA` (`BackdropLoad`) | bank-2 `$D8` (`$02:A4C2`) -> `$02:AA36` -> `$09:C6C6` -> `$C6CA` | Masks its argument to 5 bits and indexes 4-byte records at `$1E:BDE8`. Byte 0 is passed to `$C037` (`Palette819C_LoadObject`); `(byte 1 >> 3) & $1E` is stored to `$7F:81A2` and used as the X index of the local jump table at `$C6BE`; the low nibble of byte 1 is the A argument and bytes 2-3 are loaded into Y for that dispatch. It finishes with calls to `$C5F7` (`BackdropDraw`) and `$C699` (`SetTileRowFlag`). |
 | `$09:C73A` (`QueueVramUpload_4000`) | bank-2 `$D8` (`$02:A4C2`) -> `$02:AA3B` -> `$09:C736` -> `$C73A` | Calls `$D05A` (`AllocTransferEntry`) with `A=3`, fills a transfer entry with source `$7F:8198`, VRAM destination `$4000`, length `$800`, then calls `$D0BC` (`CommitTransferEntry`) and `JSL $02:BCFE`. |
 
 `$D8` loads the word at data+1 into `X` and the word at data+3 into `A` before calling `$09:C6CA`, then calls `$09:C73A`. The record table `$1E:BDE8` is not fully transcribed in this map; only the fields used by the `$D8` path are recorded.
@@ -173,9 +173,9 @@ Both `$C037` and `$C086` are already indexed. They compute a 32-byte source row 
 - `rs1-baserom/roms/romancing-saga-jp.sfc` - JP ROM; bank-9 bytes for `$C7E2-$CB13` and the `$1E:BDE8` record table.
 - `rs1-baserom/artifacts/ghidra/bank9-hidden-job.json` and `bank9-hidden-trace.json` - four-mode traces for 18 bank-9 endpoint bodies.
 - `rs1-baserom/artifacts/ghidra/bank9-helpers-job.json` and `bank9-helpers-trace.json` - four-mode traces for `$C846` and tile-row helpers `$DFB9`, `$E020`, `$E04A`.
-- `rs1-baserom/artifacts/ghidra/jp-bank09-listing.txt` - indexed bank-9 context disassembly, including `$C037` (`Palette819C_LoadObject`), `$C086` (`Palette819A_LoadObject`), `$C6CA` (`RecordDispatch`), and `$C73A` (`QueueVramUpload_4000`).
+- `rs1-baserom/artifacts/ghidra/jp-bank09-listing.txt` - indexed bank-9 context disassembly, including `$C037` (`Palette819C_LoadObject`), `$C086` (`Palette819A_LoadObject`), `$C6CA` (`BackdropLoad`), and `$C73A` (`QueueVramUpload_4000`).
 - `rs1-baserom/references/rs1-bank02-display-object-opcodes.md` - bank-2 wrapper handlers, hidden stub table, and caller opcodes.
 - `rs1-baserom/db-jp/code/index.json` - indexed bank-9 entries and gap bounds (`$C7E2` to `$CB14`).
 - `rs1-baserom/artifacts/ghidra/bank9-smoke-before.mss` and `bank9-smoke-before.mss.json` - pre-test live snapshot for the 2026-12-18 Mesen2 smoke test; the emulator was restored from it afterwards.
-- `rs1-baserom/tools/ghidra/entry-points.json` - indexed entries `$C037` (`Palette819C_LoadObject`), `$C086` (`Palette819A_LoadObject`), `$C6CA` (`RecordDispatch`), `$C73A` (`QueueVramUpload_4000`), the three declared tile-row helpers `$DFB9`, `$E020`, `$E04A`, and the bank-2 far-call stubs `$AA4A-$AA9F` targeting the 18 gap thunks.
+- `rs1-baserom/tools/ghidra/entry-points.json` - indexed entries `$C037` (`Palette819C_LoadObject`), `$C086` (`Palette819A_LoadObject`), `$C6CA` (`BackdropLoad`), `$C73A` (`QueueVramUpload_4000`), the three declared tile-row helpers `$DFB9`, `$E020`, `$E04A`, and the bank-2 far-call stubs `$AA4A-$AA9F` targeting the 18 gap thunks.
 - `rs1-baserom/references/rs1-bank09-display-object-farcalls.md` - companion map for the 32 bank-2 far-call endpoints outside this range.

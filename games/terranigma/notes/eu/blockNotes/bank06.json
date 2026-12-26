@@ -1,0 +1,4 @@
+{
+    "chunk_060000": "The last 5 bytes of bank $06, after binary_067FA8 (PackedActor). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_067FA8, and look for references to $C67FFB.",
+    "lz_unpack_map_meta": "Decompression and map building: LzUnpack (to RAM or VRAM), and the map meta-command interpreter (MapMetaRun, its commands MapMetaCmd01 to MapMetaCmd80, MapMetaReadByte, MapMetaGoto, MapMetaReadPointer), with the PPU, DMA and register-write tables it uses.\nA few actor scripts sit at the end of the bank."
+}

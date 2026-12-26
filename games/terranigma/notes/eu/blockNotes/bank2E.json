@@ -1,0 +1,4 @@
+{
+    "chunk_2E0000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_2E0000 (3143 bytes): no table head; most common bytes $00 (18 %) and $08.\nbinary_2E7F75 (139 bytes): no table head; most common bytes $00 (14 %) and $24.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
+    "chunk_2E8000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_2EAAC7 (20483 bytes): a table of 21 word offsets from the part's start, then the records they lead to.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json."
+}

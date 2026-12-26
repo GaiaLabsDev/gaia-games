@@ -1,0 +1,4 @@
+{
+    "chunk_3A0000": "The last 3 bytes of bank $3A, after binary_3A7BF3 (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_3A7BF3, and look for references to $FA7FFD.",
+    "chunk_3A8000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_3A8000 (32768 bytes): no table head; most common bytes $00 (2 %) and $AA.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json."
+}

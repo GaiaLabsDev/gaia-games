@@ -4,5 +4,6 @@
     "EnemyDataPointers": "Word 0, then one pointer per enemy graphics index (the byte index of a spawn graphics descriptor) to its EnemyData record; Data Crystal lists the range as enemy data pointers.",
     "LevelStats": "Player stats per level, 11 bytes each (level_stats): experience needed (3 bytes BCD), then hit points, strength, defense and luck words. Level 1 is 0 EXP, 28 HP, 3/2/3; the table ends at level 50 (802435 EXP, 999 HP, 99/99/99), as listed in terranigma_levelupdata.txt (starmen.net, linked from Data Crystal).",
     "MapFlagPatches": "Applies the patches of MapFlagPatchLists to the map in $7E:A000: picks a list by the index made from A, and for each entry whose value matches $047E and whose story flag (bit array at $0740) is set, copies its bytes from bank $DA with MVN.",
+    "scene_change_table": "Scene changes that CopChangeSceneFromTable makes: the actor's byte at $7F101E, X picks a record (1 to 3; 0 means none, so record 0 is unused). A record is the ChangeScene operands: scene word ($047C), two bytes ($0484, $0490), then x and y ($0492, $0494).",
     "SceneAreaFind": "Walks the area list of scene $0480 (SceneAreaLists) and returns carry clear, X on the scene_area record, when $0962/$0964 lie inside one of its boxes; carry set when none does or the scene has no list."
 }

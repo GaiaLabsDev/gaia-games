@@ -1,0 +1,3 @@
+{
+    "chunk_358000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_358000 (4097 bytes): no table head; most common bytes $00 (24 %) and $01.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json."
+}

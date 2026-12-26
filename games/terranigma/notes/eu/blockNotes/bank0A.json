@@ -1,0 +1,3 @@
+{
+    "actor_scripts_0A": "Actor scripts of bank $0A: 64 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 50 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 2669 bytes of code, 0 of text; 30099 bytes are still Binary, mostly scripts that nothing typed points at yet."
+}

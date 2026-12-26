@@ -60,7 +60,7 @@ TextSys_SceneEnding starts EndingMain. It sets up the screen from the title data
 
 ## Open
 
-- What scene 1 and the two opening scenes show.
+- What scene 1 shows. Seen in the emulator from power-on (2026-12-26, no input): OpeningRun starts at frame 37 (parallax layers with story text), OpeningSequence at 2057, scene A at 2147 (a robed figure between two beasts, with text), scene B at 3620 (an armoured warrior in a ring of small coloured objects). Who they are is not settled from the ROM text yet.
 - What $1259 = 2 (A+X+L+R on the title) does later.
 - title_gap_bcb7 in title_unread_table: 841 bytes that nothing reads.
 - TitleSaveSlotsCheck: the unreached copy of the slot checks (see revisit.md).

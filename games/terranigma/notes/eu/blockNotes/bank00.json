@@ -1,0 +1,4 @@
+{
+    "chunk_000000": "The last 1 bytes of bank $00, after binary_007769 (PackedBlocks). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_007769, and look for references to $C07FFF.",
+    "engine_cop_core": "The engine core in bank $00: the reset and interrupt vectors' entry points (Reset, the native NMI, IRQ, COP and BRK stubs), CopDispatch with CopHandlerTable and the handlers of the COP commands that actor scripts use, and the routines they share.\nScripts reach this bank through COP; the handlers read their operands after the COP byte and return past them (CopReturn8 and the like). Guide: local/terranigma/plans/mapping-action-plan.md, section on the COP engine."
+}

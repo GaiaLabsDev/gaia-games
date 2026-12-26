@@ -1,0 +1,4 @@
+{
+    "actor_scripts_09": "Actor scripts of bank $09: 82 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 49 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 3128 bytes of code, 1104 of text; 24991 bytes are still Binary, mostly scripts that nothing typed points at yet.",
+    "chunk_090000": "The last 2 bytes of bank $09, after binary_097AD2 (PackedGraphics). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_097AD2, and look for references to $C97FFE."
+}

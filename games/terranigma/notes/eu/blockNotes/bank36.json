@@ -1,0 +1,3 @@
+{
+    "chunk_360000": "The last 1 bytes of bank $36, after binary_367FBA (PackedBlocks). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_367FBA, and look for references to $F67FFF."
+}

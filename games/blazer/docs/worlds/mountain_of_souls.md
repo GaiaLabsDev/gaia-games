@@ -30,7 +30,7 @@ flowchart LR
 | Extracted folder (scene key) | Area/scene | `loc` | ROM name (extractor) | Walkthrough section | Primary actor file(s) |
 |---|---|---|---|---|---|
 | `up_above/soul_sanctuary` | `00/04` | `$3C` | The Soul s Sanctuary | Master's Shrine (Mountain) | shared [`cm_npc_master_shrine_menu_00766C`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$3D` on all worlds; not in this group) |
-| `soul_of_mountain_house/house` | `0A/01` | `$3D` | `  Soul of Mountain House` (two leading spaces) | Soul of Mountain House | [`ms_soul_of_mountain_house_actors_020000.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_soul_of_mountain_house_actors_020000.asm), [`ms_soul_of_mountain_house_actors_02100B.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_soul_of_mountain_house_actors_02100B.asm) |
+| `soul_of_mountain_house/house` | `0A/01` | `$3D` | `  Soul of Mountain House` (two leading spaces) | Soul of Mountain House | [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm), [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) |
 | `mountain_of_souls_dungeon/north_slope` | `0B/01` | `$3E` | Mountain, North+slope | North Slope | [`ms_multi_area_enemies.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_enemies.asm), [`ms_multi_area_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_actors.asm) (push zones) |
 | `mountain_of_souls_dungeon/aurora_ridge` | `0B/02` | `$3F` | Aurora s Ridge | Aurora's Ridge | same + [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) (HDMA) |
 | `mountain_of_souls_dungeon/old_mans_dream` | `0B/03` | `$40` | An old man s dream | old man's dream (Dream Rod) | `ms_dungeon_actors.asm` |
@@ -46,8 +46,8 @@ flowchart LR
 
 | File | Role (verified block notes) |
 |---|---|
-| [`ms_soul_of_mountain_house_actors_020000.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_soul_of_mountain_house_actors_020000.asm) | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix_020563`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
-| [`ms_soul_of_mountain_house_actors_02100B.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_soul_of_mountain_house_actors_02100B.asm) | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e_021A4B`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
+| [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm) | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix_020563`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
+| [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e_021A4B`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
 | [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) | Old man and mushroom dreams, **Emblem F** pickup (`ms_obj_master_emblem_f_021E8F`), HDMA cold/snow effects. |
 | [`ms_boss_poseidon.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm) | Boss type `$38`, lair record `$103`, attack cycle matching walkthrough boss section. |
 | [`ms_enemy_ice_maker.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_enemy_ice_maker.asm) | Placed Ice Makers (type `$34`) and spike actors for Passage/Lune. |
@@ -58,7 +58,7 @@ flowchart LR
 
 ## Roster
 
-Each freed lair with home location `$3D` spawns one house NPC (see `ms_soul_of_mountain_house_actors_020000.asm` header). Captives use COP 3B until their switch releases.
+Each freed lair with home location `$3D` spawns one house NPC (see `ms_mountain_house_elders_actors.asm` header). Captives use COP 3B until their switch releases.
 
 ### House NPCs (walkthrough names)
 

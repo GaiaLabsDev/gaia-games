@@ -1,0 +1,3 @@
+{
+    "actor_scripts_common": "Actor scripts that most scenes use: the spawn lists place actors with scripts in this bank in about 900 of the 1,110 scenes (local/terranigma/reports/scene-banks.txt). About half of the code lines here are COP commands, the rest plain 65816 that the scripts call.\nBinary parts left: scripts nothing typed points at yet."
+}

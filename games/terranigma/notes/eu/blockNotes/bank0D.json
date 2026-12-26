@@ -1,0 +1,4 @@
+{
+    "chunk_0D0000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_0D2CF5 (704 bytes): no table head; most common bytes $00 (79 %) and $28.\nbinary_0D7A98 (512 bytes): no table head; most common bytes $FF (73 %) and $EF.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
+    "scene_change_enemy_data": "Scene change and scene data: SceneChange, SceneAreaFind and MapFlagPatches, ActorSpriteBanks, LevelStats (player stats per level), EnemyData (one 25-byte record per enemy) and the enemy_stage lists.\nBinary parts left: data next to these tables, not read yet."
+}

@@ -56,19 +56,9 @@
         "end": 700800,
         "type": "Palette"
       },
-      "bank15_palette_c840": {
-        "start": 706624,
-        "end": 706880,
-        "type": "Palette"
-      },
       "bank15_palette_c940": {
         "start": 706880,
         "end": 707136,
-        "type": "Palette"
-      },
-      "bank15_palette_cbe0": {
-        "start": 707552,
-        "end": 707808,
         "type": "Palette"
       },
       "bank0c_tiles_8000": {
@@ -141,7 +131,17 @@
         "end": 936480,
         "type": "Bitmap"
       },
-      "bank15_palette_cce0": {
+      "sprite_palette": {
+        "start": 706624,
+        "end": 706880,
+        "type": "Palette"
+      },
+      "opening_palette": {
+        "start": 707552,
+        "end": 707808,
+        "type": "Palette"
+      },
+      "opening_sprite_palettes": {
         "start": 707808,
         "end": 708032,
         "type": "Palette"
