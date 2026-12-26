@@ -1,4 +1,5 @@
 {
+    "binary_000000": "Display texts, most of them dictionary-packed, reached through text_pointer_table ($91:D000; bit 23 of a pointer marks a packed text). Kept Binary on purpose until request R2 is answered: the packing cannot be expressed byte-exact with the current string types. Format in local/evermore/plans/requests.md R2; decoder local/evermore/scripts/analysis/text-decode.mjs.",
     "CgramUpload": "Copies X bytes from the long address at $26 to CGRAM at the colour in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $1292 (7 bytes each, index $128E) for the NMI.",
     "DiagonalFromSigns": "Returns a diagonal direction (2, 6, 10 or 14) from the signs of the words $02 and $04.",
     "FrameWait": "Waits until frameCounter changes (the next NMI), then runs code_008F85.",

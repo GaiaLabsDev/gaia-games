@@ -1,0 +1,3 @@
+{
+    "binary_020000": "Display texts, most of them dictionary-packed, reached through text_pointer_table ($91:D000; bit 23 of a pointer marks a packed text). Kept Binary on purpose until request R2 is answered: the packing cannot be expressed byte-exact with the current string types. Format in local/evermore/plans/requests.md R2; decoder local/evermore/scripts/analysis/text-decode.mjs."
+}
