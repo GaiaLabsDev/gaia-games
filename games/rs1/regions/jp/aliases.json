@@ -56,6 +56,8 @@
     "InitTileBuffer_Entry": "BattleUnitsInit_Entry",
     "InitTileBuffer_Far": "BattleUnitsInit_Far",
     "LookupObjectTile": "MonsterWeaponListAddress",
+    "MenuCursorToggleF1Clear": "MenuCursorHide",
+    "MenuCursorToggleF1Set": "MenuCursorShow",
     "Palette820C_LoadPreset": "MapLayerPaletteLoadPreset",
     "Palette820C_Restore": "MapLayerPaletteRestore",
     "Palette820C_Rotate": "MapLayerPaletteRotate",

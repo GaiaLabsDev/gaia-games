@@ -192,7 +192,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$12ED` | `$ED` | `choiceStackPointer` | Stack of saved menu choices (TextCmd_PushChoice, TextCmd_PopChoice) |
 | `$12EF` | `$EF` | `textUnreadToggle` | Toggled by TextCmd_ToggleUnreadBit, cleared by RunSystemTextStream; no reader found |
 | `$12F0` | `$F0` | `cursorBlinkTimer` | Frames to the next cursor blink (MenuInput) |
-| `$12F1` | `$F1` | `cursorBlinkState` | Cursor shown or hidden |
+| `$12F1` | `$F1` | `cursorBlinkState` | 0 while the menu highlight is shown, set while the blink hides it (MenuCursorHide, MenuCursorShow) |
 | `$12F2` | `$F2` | `currentMember` | Party slot most $40 text commands use |
 | `$12F3` | `$F3` | `oamAlternateRequest` | 1: copy the sprite set once in the next frame |
 | `$12F4` | `$F4` | `formationEditActive` | Set while the formation is being edited |
