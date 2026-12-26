@@ -1,0 +1,4 @@
+{
+    "binary_0659C2": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
+    "binary_065A44": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles."
+}

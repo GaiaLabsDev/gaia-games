@@ -1142,6 +1142,7 @@
     "binary_02D99E": "text_fill_tiles",
     "binary_066365": "room_buffer_routine_sets",
     "binary_08B9E9": "sound_ids",
+    "binary_08CC59": "MapRandomCellChange",
     "boss_end_03C781": "boss_tower_of_light_end",
     "boss_end_149EB0": "boss_ice_castle_end",
     "boss_end_14CBE9": "boss_platinum_shrine_end",

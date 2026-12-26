@@ -3,6 +3,8 @@
     "arena_fighter_names": "Name text of each arena fighter, 0-11 (object types $3C-$47).",
     "arena_match_table_0605AC": "The two fighters by arena match.",
     "armor_table_0603A5": "Record by armor id.",
+    "binary_066079": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
+    "binary_0660FB": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
     "dictionary_table_06045C": "Words of the text codes $88 and up, long pointers.",
     "door_list_empty": "A door list with no door.",
     "enemy_stat_table_060084": "Stats record by enemy id, 81 long pointers; entry 0 is not a stats record.",

@@ -1,4 +1,6 @@
 {
+    "binary_00046D": "Two zero bytes in front of title_logo_zoom_scales. Not read: the zoom routines read the table from index 0 at its label. Probably padding.",
+    "binary_00FF28": "136 zero bytes in front of the cartridge header at $C0:FFB0. No code reads them: free space at the end of bank $C0.",
     "MenuConfig": "Main menu, line Config. JP: the window has three lines (the Sound line, menus.md), US two.",
     "MenuTalkText": "Handler step; set by MenuFieldTalkStart, itself. JP does not look at $text_routine_state when the text has ended; US clears it there when it is 2 and leaves at once.",
     "TitleSeqNewGameStart": "New game chosen in the title menu: screen off, new game and player set up, map entry new_game_map_entries (its first entry; US takes the second) and the scene load.",

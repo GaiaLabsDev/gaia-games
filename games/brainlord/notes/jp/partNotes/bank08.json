@@ -1,0 +1,4 @@
+{
+    "binary_08B848": "The text \" sndmnger (c)1993 Opus corp. \" (ASCII, 30 bytes): the name of the sound manager and its maker. No code reads it.",
+    "binary_08BA6C": "1,428 zero bytes between the last routine of the sound manager and RoomLoad. No code reads them: free space (docs/code/unknown-data.md)."
+}

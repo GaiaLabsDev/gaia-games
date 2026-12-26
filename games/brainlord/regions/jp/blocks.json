@@ -288,8 +288,7 @@
                 "map_random_cells2_offsets": { "start": 576481, "end": 576521, "type": "Word" },
                 "map_random_cells3_offsets": { "start": 576521, "end": 576561, "type": "Word" },
                 "map_random_cells4_offsets": { "start": 576561, "end": 576601, "type": "Word" },
-                "binary_08CC59": { "start": 576601, "end": 576605, "type": "Binary" },
-                "MapRandomCellChange": { "start": 576605, "end": 578348, "type": "Code" }
+                "MapRandomCellChange": { "start": 576601, "end": 578348, "type": "Code" }
             }
         },
         "map_tile_effects": {

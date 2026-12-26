@@ -36,16 +36,16 @@ No instruction with this address was found, and no logged play read it. A Mesen2
 | `$C1:2000` | 1,024 | words 0, 4, 8, … `$18C`, then the same with `$6000` added: tile numbers |
 | `$C1:4400` | 3,072 | the same table again; the last 2,048 bytes are zeros |
 | `$CB:D800` | 1,024 | between two graphics files, looks like tiles |
-| `$C6:6365` | 34 | behind a palette list |
 | `$C4:8002` | 16 | the text "dboot ver1.03r" |
 | `$C8:B848` | 30 | the text "sndmnger (c)1993 OPUS corp." |
 | `$C0:FF28` | 136 | zeros in front of the header |
-| `$C8:CC59` | 4 | behind the last list of `map_scroll` |
 | `$C6:4F82`, `$C6:5758` | 55 each | two room headers that no map entry has, with their palette lists |
+
+Read on 2026-12-26: `$C6:6365` is `room_buffer_routine_sets`, two records for room header +48 that no room uses ([room-loading.md](room-loading.md)); `$C8:CC59` is the first 4 bytes of the uncalled routine `MapRandomCellChange`.
 
 ## Pieces of one to four bytes
 
-Zeros behind the end of a list (`$C1:ADA9`, `$D4:9ECC`, `$D4:9FB1`, `$D4:A07A`, `$D4:A133`, `$D4:A207`), `$C0:058C`, `$C6:6079` and `$C6:60FB`.
+Zeros behind the end of a list (`$C1:ADA9`, `$D4:9ECC`, `$D4:9FB1`, `$D4:A07A`, `$D4:A133`, `$D4:A207`), `$C0:058C` (two zeros in front of `title_logo_zoom_scales`), `$C6:6079` and `$C6:60FB` (a `tile_anim_loop` entry behind the `tile_anim_end` of a list, never reached). Each has a part note on what reads it.
 
 The instructions that cross a 32 KB page (`$C0:7FFF`, `$C2:7FFF`, `$C3:7FFF`) are code: their blocks are `crossPage`.
 

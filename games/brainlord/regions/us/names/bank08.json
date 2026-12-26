@@ -76,7 +76,7 @@
     "576481": "map_random_cells2_offsets",
     "576521": "map_random_cells3_offsets",
     "576561": "map_random_cells4_offsets",
-    "576605": "MapRandomCellChange",
+    "576601": "MapRandomCellChange",
     "576676": "MapRowDrawStep",
     "576812": "MapDrawBlock",
     "576908": "DoorCellDraw",

@@ -1,6 +1,8 @@
 {
     "Bg2ParallaxHalf": "Room routine: layer 2 moves half as fast as the camera.",
     "Bg2ScrollDrift": "Room routine of the same two rooms: layer 2 moves with the camera and drifts one pixel right and up every second frame.",
+    "binary_08B848": "The text \" sndmnger (c)1993 Opus corp. \" (ASCII, 30 bytes): the name of the sound manager and its maker. No code reads it.",
+    "binary_08BA6C": "1,428 zero bytes between the last routine of the sound manager and RoomLoad. No code reads them: free space (docs/code/unknown-data.md).",
     "CameraScrollBg2": "Layer 2 follows the camera at the same speed.",
     "CameraScrollX": "Moves the background and marks new columns.",
     "CameraScrollY": "Moves the background and marks new rows.",
@@ -25,7 +27,7 @@
     "MapEdgeRightDraw": "Starts drawing the column that came into view on the right (scroll_new_edges bit 1).",
     "MapEdgeTopDraw": "Starts drawing the row that came into view at the top (scroll_new_edges bit 2).",
     "MapRandomCellAt": "For offset Y of the table at arg_ptr1, looks at the cell near ($74, $76); a cell with property $41 or $11 may get a random change.",
-    "MapRandomCellChange": "Not called; it starts with PLY, as the end of MapRandomCellAt. A cell with property $41 changes one time in four to its pair in random_cell_pairs.",
+    "MapRandomCellChange": "Not called. Starts as the cell check of MapRandomCellAt (PHY, the cell of the buffer at [buffer_7f_ptr], its property); a cell with property $41 changes one time in four to its pair in random_cell_pairs.",
     "MapRandomCells1": "Runs MapRandomCellAt for the 10 offsets of map_random_cells1_offsets.",
     "MapRandomCells2": "Runs MapRandomCellAt for the 10 offsets of map_random_cells2_offsets.",
     "MapRandomCells3": "Runs MapRandomCellAt for the 10 offsets of map_random_cells3_offsets.",

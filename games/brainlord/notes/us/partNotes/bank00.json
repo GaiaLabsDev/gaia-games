@@ -38,6 +38,8 @@
     "AttackSwordMidStep": "Middle step of a sword swing; at the end of the animation, AttackSwordEndAnim and AttackSwordEndStep.",
     "AttackSwordStep": "First of the three steps of a sword swing (sword and fire sword; set by AttackSword, AttackFireSword); after the animation, AttackSwordMidAnim and AttackSwordMidStep. Seen in Mesen2: 4 frames, then 5 in the middle step and 2 in the last.",
     "BarrierCapsuleEffect": "Shown on the player while the Barrier Capsule works.",
+    "binary_00058C": "Two zero bytes in front of title_logo_zoom_scales. Not read: the zoom routines read the table from index 0 at its label. Probably padding.",
+    "binary_00FF28": "136 zero bytes in front of the cartridge header at $C0:FFB0. No code reads them: free space at the end of bank $C0.",
     "BitsClearAt7A": "Clears the bits of $7C in the byte at [arg_ptr3] + $7A.",
     "BitsSetAt7A": "ORs $7C into the byte at [arg_ptr3] + $7A.",
     "BodyBoxOverlapTest": "Carry set when the body box ($00-$06) and the box at $64-$6A overlap.",

@@ -1,0 +1,3 @@
+{
+    "binary_17FACA": "1,334 zero bytes after the last dialogue text of bank $D7, to the end of the bank. No code reads them: free space."
+}

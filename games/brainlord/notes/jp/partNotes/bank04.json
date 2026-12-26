@@ -1,0 +1,3 @@
+{
+    "binary_048002": "The text \" dboot ver1.03r\" (ASCII, 16 bytes): the name and version of the sound driver interface. SoundCall jumps over it; no code reads it."
+}

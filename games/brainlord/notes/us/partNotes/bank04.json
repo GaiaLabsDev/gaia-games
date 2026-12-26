@@ -1,4 +1,5 @@
 {
+    "binary_048002": "The text \" dboot ver1.03r\" (ASCII, 16 bytes): the name and version of the sound driver interface. SoundCall jumps over it; no code reads it.",
     "sound_call_table_048031": "Functions of SoundCall.",
     "SoundCall": "Entry of the upload code, function number in A.",
     "SoundCallDispatch": "Keeps all registers, sets direct page $1F00 and the data bank, and jumps to function A of sound_call_table_048031. Each function ends at SoundCallEnd.",
