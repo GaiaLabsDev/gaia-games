@@ -584,7 +584,7 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:100A | `global_unknown_100a` | mapEntryIdHigh | observed |
 | $7E:100B | `global_coord_x` | partyX | observed |
 | $7E:100C | `global_coord_y` | partyY | observed |
-| $7E:100D | `global_unknown_100d` | unknown100D | observed |
+| $7E:100D | `global_unknown_100d` | vehiclePlaces | observed |
 | $7E:101D | `party_inventory_slot_1` | bagItems | observed |
 | $7E:1097 | `party_inventory_slot_62` | bagItemsLast | observed |
 | $7E:109D | `region_unlock_word` | storyFlags | observed |

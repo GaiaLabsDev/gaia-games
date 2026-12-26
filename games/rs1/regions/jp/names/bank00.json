@@ -617,7 +617,7 @@
     "33383": "FollowerFacingSync",
     "33410": "FieldExitFadeSetup",
     "33432": "FieldButtonX",
-    "33459": "FieldObjectSlotsInit",
+    "33459": "VehiclePlacesInit",
     "33506": "Field_RunPartyPath",
     "33674": "PartyPathStep",
     "33702": "party_path_handlers",

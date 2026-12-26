@@ -365,7 +365,7 @@
                 "FollowerFacingSync": { "start": 33383, "end": 33410, "type": "Code" },
                 "FieldExitFadeSetup": { "start": 33410, "end": 33432, "type": "Code" },
                 "FieldButtonX": { "start": 33432, "end": 33459, "type": "Code" },
-                "FieldObjectSlotsInit": { "start": 33459, "end": 33506, "type": "Code" },
+                "VehiclePlacesInit": { "start": 33459, "end": 33506, "type": "Code" },
                 "Field_RunPartyPath": { "start": 33506, "end": 33702, "type": "Code" },
                 "party_path_handlers": { "start": 33702, "end": 33734, "type": "&Code" },
                 "PartyPath_Skip": { "start": 33734, "end": 34308, "type": "Code" },
