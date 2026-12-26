@@ -1170,7 +1170,7 @@
             "gfx_000000": {"start":0,"end":7168,"type":"BitmapRaw"},
             "radar_icons_001C00": {"start":206848,"end":207360,"type":"Bitmap"},
             "radar_layout_001E00": {"start":207360,"end":208768,"type":"Unknown"},
-            "gfx_fonts": {"start":1268094,"end":1270791,"type":"Bitmap","compressed":true},
+            "gfx_fonts": {"start":1268094,"end":1270791,"type":"Bitmap","compressed":true,"view":{"codec":"snes-planar","bpp":2}},
             "hiragana_font": {"start":65536,"end":73728,"type":"Bitmap"},
             "katakana_font": {"start":73728,"end":81920,"type":"Bitmap"},
             "kanji_font_1": {"start":131072,"end":147456,"type":"Bitmap"},

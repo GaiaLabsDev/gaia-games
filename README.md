@@ -45,7 +45,7 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 2. Copy the one you want to change to the same place in `local/<game>/patches/<region>/`, or put a new file there, and edit it. `rebuild` uses it from there.
 3. `npm run pack <game> <region>` writes the deltas, and copies assembly with code as it is. Then delete your copy in `local/<game>/patches/<region>/`, or it keeps winning over the delta.
 
-**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. The commands here load it by themselves. It may import only other files in `types/`.
+**Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. Exports `compression` and `codecs` hold the compression and the view codecs of the game: a view codec turns a file into pixels, colours or map cells, and back, for programs such as the ROM explorer (core guides 10 and 17). The commands here load it by themselves. It may import only other files in `types/`.
 
 ## Work on a game
 

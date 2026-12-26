@@ -9,6 +9,8 @@
 //   npm run compare <game> <region>     what a changed map or gaia-core does to the asm, against the accepted extract
 //   npm run accept <game> <region>      make the compared extract the accepted one (-- --from=<commit>: that of an older map)
 //
+//
+// npm test also reads each file that has a `view` (core guide 10, "Views") and writes it back.
 // The ROM paths come from .env.local (TERRANIGMA_EU_ROM and so on).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -221,7 +223,15 @@ async function testAll() {
             try {
                 await extract(game, romPath);
                 const result = await byteExactTest(game, romPath);
-                results.push([name, region, result.passed ? 'PASS' : failed, result.passed ? result.sha1 : `${result.differing} bytes differ`]);
+                // a view never changes the build, but one that cannot give back its file would let an editor damage it
+                const views = core.checkViews?.(game.module, new Uint8Array(readFileSync(romPath)));
+                if (views) {
+                    const readOnly = Object.entries(views.readOnly).map(([codec, n]) => `${n} read only (${codec})`);
+                    console.log(`Views: ${[`${views.checked} files`, ...readOnly].join(', ')}${views.errors.length ? `, ${views.errors.length} wrong` : ''}`);
+                    for (const line of views.errors.slice(0, 20)) console.log(`  ${line}`);
+                }
+                const passed = result.passed && !views?.errors.length;
+                results.push([name, region, passed ? 'PASS' : failed, passed ? result.sha1 : result.passed ? `${views.errors.length} view(s) wrong` : `${result.differing} bytes differ`]);
             } catch (error) {
                 results.push([name, region, failed, error.message]);   // the other regions still run
             }

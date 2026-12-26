@@ -54,6 +54,10 @@
       },
       "pinnedOnly": {
         "type": "boolean"
+      },
+      "view": {
+        "$ref": "gaia-games:v1/common#/$defs/view",
+        "description": "How a program can show files of this type"
       }
     },
     "required": [

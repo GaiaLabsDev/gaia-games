@@ -1153,12 +1153,14 @@
       "packed_0E1F95": {
         "start": 925589,
         "end": 925878,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_0E21CF": {
         "start": 926159,
         "end": 926428,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0E22DC": {
         "start": 926428,
@@ -1178,7 +1180,8 @@
       "binary_0E25FE": {
         "start": 927230,
         "end": 927496,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_0E610C": {
         "start": 942348,
@@ -1218,7 +1221,8 @@
       "binary_0E6797": {
         "start": 944023,
         "end": 944249,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0E6879": {
         "start": 944249,
@@ -1243,7 +1247,8 @@
       "binary_0E6CB8": {
         "start": 945336,
         "end": 945538,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0E6D82": {
         "start": 945538,
@@ -1368,7 +1373,8 @@
       "binary_0F0A8E": {
         "start": 985742,
         "end": 985896,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0F0B28": {
         "start": 985896,
@@ -1378,7 +1384,8 @@
       "binary_0F0BC2": {
         "start": 986050,
         "end": 986203,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0F0C5B": {
         "start": 986203,
@@ -1408,7 +1415,8 @@
       "binary_0F0FD1": {
         "start": 987089,
         "end": 987226,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_0F10E2": {
         "start": 987362,
@@ -1488,7 +1496,8 @@
       "binary_0F1978": {
         "start": 989560,
         "end": 989620,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_0F19B4": {
         "start": 989620,
@@ -1923,7 +1932,8 @@
       "binary_167F53": {
         "start": 1474387,
         "end": 1474559,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_170000": {
         "start": 1507328,
@@ -2593,12 +2603,14 @@
       "binary_1A363A": {
         "start": 1717818,
         "end": 1718060,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A372C": {
         "start": 1718060,
         "end": 1718291,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A3813": {
         "start": 1718291,
@@ -2628,7 +2640,8 @@
       "binary_1A3D5B": {
         "start": 1719643,
         "end": 1719854,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A3E2E": {
         "start": 1719854,
@@ -2643,7 +2656,8 @@
       "packed_1A4AF7": {
         "start": 1723127,
         "end": 1723319,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A4BB7": {
         "start": 1723319,
@@ -2653,7 +2667,8 @@
       "binary_1A4C76": {
         "start": 1723510,
         "end": 1723698,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A4D32": {
         "start": 1723698,
@@ -2668,7 +2683,8 @@
       "binary_1A4EA5": {
         "start": 1724069,
         "end": 1724253,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A4F5D": {
         "start": 1724253,
@@ -2688,7 +2704,8 @@
       "binary_1A516F": {
         "start": 1724783,
         "end": 1724952,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_1A52C1": {
         "start": 1725121,
@@ -2703,7 +2720,8 @@
       "binary_1A540D": {
         "start": 1725453,
         "end": 1725616,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1A54B0": {
         "start": 1725616,
@@ -2813,7 +2831,11 @@
       "binary_1C0000": {
         "start": 1835008,
         "end": 1861920,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_1C6920": {
         "start": 1861920,
@@ -2828,12 +2850,17 @@
       "binary_1CCFAB": {
         "start": 1888171,
         "end": 1888253,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_1D0000": {
         "start": 1900544,
         "end": 1922916,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_1D5764": {
         "start": 1922916,
@@ -2853,7 +2880,11 @@
       "binary_1E0000": {
         "start": 1966080,
         "end": 1983998,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_1E45FE": {
         "start": 1983998,
@@ -2908,7 +2939,10 @@
       "binary_210000": {
         "start": 2162688,
         "end": 2173791,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_212B5F": {
         "start": 2173791,
@@ -2918,12 +2952,19 @@
       "binary_2155D7": {
         "start": 2184663,
         "end": 2195406,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_220000": {
         "start": 2228224,
         "end": 2238917,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_2229C5": {
         "start": 2238917,
@@ -2943,7 +2984,10 @@
       "binary_230000": {
         "start": 2293760,
         "end": 2302828,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_23236C": {
         "start": 2302828,
@@ -2998,7 +3042,8 @@
       "binary_247FD5": {
         "start": 2392021,
         "end": 2392062,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_24F97C": {
         "start": 2423164,
@@ -3013,7 +3058,10 @@
       "binary_251710": {
         "start": 2430736,
         "end": 2436548,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_252DC4": {
         "start": 2436548,
@@ -3088,7 +3136,10 @@
       "packed_26E278": {
         "start": 2548344,
         "end": 2555861,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_26FFD5": {
         "start": 2555861,
@@ -3113,7 +3164,10 @@
       "binary_273CFC": {
         "start": 2571516,
         "end": 2575263,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_274B9F": {
         "start": 2575263,
@@ -3148,7 +3202,8 @@
       "packed_27FFE3": {
         "start": 2621411,
         "end": 2621425,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_280000": {
         "start": 2621440,
@@ -3223,7 +3278,8 @@
       "packed_28FF9B": {
         "start": 2686875,
         "end": 2686975,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_290000": {
         "start": 2686976,
@@ -3313,7 +3369,10 @@
       "binary_2A1A27": {
         "start": 2759207,
         "end": 2760806,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_2A2066": {
         "start": 2760806,
@@ -3723,7 +3782,8 @@
       "binary_2C7F94": {
         "start": 2916244,
         "end": 2916351,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_2CA41C": {
         "start": 2925596,
@@ -3898,17 +3958,20 @@
       "binary_2D42D9": {
         "start": 2966233,
         "end": 2966430,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D439E": {
         "start": 2966430,
         "end": 2966626,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D4462": {
         "start": 2966626,
         "end": 2966821,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D4525": {
         "start": 2966821,
@@ -3918,12 +3981,14 @@
       "packed_2D5D0F": {
         "start": 2972943,
         "end": 2973121,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D5DC1": {
         "start": 2973121,
         "end": 2973289,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D5E69": {
         "start": 2973289,
@@ -3938,7 +4003,8 @@
       "binary_2D61C8": {
         "start": 2974152,
         "end": 2974268,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D623C": {
         "start": 2974268,
@@ -3948,22 +4014,26 @@
       "binary_2D62B0": {
         "start": 2974384,
         "end": 2974499,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D6323": {
         "start": 2974499,
         "end": 2974612,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D6394": {
         "start": 2974612,
         "end": 2974722,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D6402": {
         "start": 2974722,
         "end": 2974832,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D6470": {
         "start": 2974832,
@@ -3978,27 +4048,32 @@
       "binary_2D6545": {
         "start": 2975045,
         "end": 2975147,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D65AB": {
         "start": 2975147,
         "end": 2975246,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D660E": {
         "start": 2975246,
         "end": 2975339,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_2D666B": {
         "start": 2975339,
         "end": 2975431,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_2D6747": {
         "start": 2975559,
         "end": 2975612,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_2D8B4E": {
         "start": 2984782,
@@ -4038,7 +4113,10 @@
       "binary_2E6557": {
         "start": 3040599,
         "end": 3047285,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_2E8000": {
         "start": 3047424,
@@ -4063,7 +4141,11 @@
       "binary_2F0000": {
         "start": 3080192,
         "end": 3098304,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_2F46C0": {
         "start": 3098304,
@@ -4328,7 +4410,8 @@
       "packed_32E4F4": {
         "start": 3335412,
         "end": 3336044,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_32E76C": {
         "start": 3336044,
@@ -4563,7 +4646,8 @@
       "binary_33E633": {
         "start": 3401267,
         "end": 3401476,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_33E704": {
         "start": 3401476,
@@ -4578,7 +4662,8 @@
       "binary_33E899": {
         "start": 3401881,
         "end": 3402078,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_33E95E": {
         "start": 3402078,
@@ -4603,7 +4688,8 @@
       "packed_3482FF": {
         "start": 3441407,
         "end": 3441576,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3483A8": {
         "start": 3441576,
@@ -4623,12 +4709,14 @@
       "binary_34858E": {
         "start": 3442062,
         "end": 3442221,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_34862D": {
         "start": 3442221,
         "end": 3442374,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_34875F": {
         "start": 3442527,
@@ -4643,12 +4731,14 @@
       "packed_348BBE": {
         "start": 3443646,
         "end": 3443766,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_348C36": {
         "start": 3443766,
         "end": 3443886,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_348CAE": {
         "start": 3443886,
@@ -4658,12 +4748,14 @@
       "packed_348D92": {
         "start": 3444114,
         "end": 3444217,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_348DF9": {
         "start": 3444217,
         "end": 3444319,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_348E5F": {
         "start": 3444319,
@@ -4708,12 +4800,16 @@
       "binary_3663F1": {
         "start": 3564529,
         "end": 3571642,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "mode7-tiles"
+        }
       },
       "binary_367FBA": {
         "start": 3571642,
         "end": 3571711,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_36C000": {
         "start": 3588096,
@@ -4908,7 +5004,8 @@
       "binary_397FD8": {
         "start": 3768280,
         "end": 3768317,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_398780": {
         "start": 3770240,
@@ -5598,7 +5695,8 @@
       "binary_3D3201": {
         "start": 4010497,
         "end": 4010675,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D32B3": {
         "start": 4010675,
@@ -5618,7 +5716,8 @@
       "binary_3D348F": {
         "start": 4011151,
         "end": 4011299,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D3523": {
         "start": 4011299,
@@ -5658,7 +5757,8 @@
       "binary_3D391F": {
         "start": 4012319,
         "end": 4012425,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D3989": {
         "start": 4012425,
@@ -5693,7 +5793,8 @@
       "binary_3D3BD8": {
         "start": 4013016,
         "end": 4013109,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D3C35": {
         "start": 4013109,
@@ -5728,7 +5829,8 @@
       "binary_3D3E71": {
         "start": 4013681,
         "end": 4013752,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D3EB8": {
         "start": 4013752,
@@ -5743,17 +5845,20 @@
       "binary_3D3F3E": {
         "start": 4013886,
         "end": 4013951,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_3D403E": {
         "start": 4014142,
         "end": 4014201,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D4079": {
         "start": 4014201,
         "end": 4014258,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D40B2": {
         "start": 4014258,
@@ -5763,7 +5868,8 @@
       "binary_3D40E9": {
         "start": 4014313,
         "end": 4014367,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3D411F": {
         "start": 4014367,
@@ -5803,7 +5909,8 @@
       "packed_3D428E": {
         "start": 4014734,
         "end": 4014771,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "packed_3D8D38": {
         "start": 4033848,
@@ -5828,7 +5935,8 @@
       "binary_3DFFE5": {
         "start": 4063205,
         "end": 4063219,
-        "type": "PackedBlocks"
+        "type": "PackedBlocks",
+        "view": false
       },
       "binary_3E8000": {
         "start": 4096000,
@@ -6183,7 +6291,11 @@
       "packed_2B9000": {
         "start": 2854912,
         "end": 2858653,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 2
+        }
       },
       "binary_2C327E": {
         "start": 2896510,
@@ -6553,27 +6665,47 @@
       "binary_350000": {
         "start": 3473408,
         "end": 3506176,
-        "type": "Graphics"
+        "type": "Graphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_368000": {
         "start": 3571712,
         "end": 3588096,
-        "type": "Graphics"
+        "type": "Graphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 2
+        }
       },
       "binary_378000": {
         "start": 3637248,
         "end": 3670016,
-        "type": "Graphics"
+        "type": "Graphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 2
+        }
       },
       "binary_388000": {
         "start": 3702784,
         "end": 3735552,
-        "type": "Graphics"
+        "type": "Graphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 2
+        }
       },
       "binary_398000": {
         "start": 3768320,
         "end": 3770240,
-        "type": "Graphics"
+        "type": "Graphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 2
+        }
       },
       "binary_3D1AD5": {
         "start": 4004565,
@@ -6988,7 +7120,11 @@
       "packed_1B13CC": {
         "start": 1774540,
         "end": 1795320,
-        "type": "PackedGraphics"
+        "type": "PackedGraphics",
+        "view": {
+          "codec": "snes-planar",
+          "bpp": 8
+        }
       },
       "binary_1B64F8": {
         "start": 1795320,
