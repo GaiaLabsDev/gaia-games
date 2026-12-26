@@ -950,7 +950,9 @@
                 "data_039DF3": { "start": 105971, "end": 106496, "type": "Byte" },
                 "balloon_styles": { "start": 106496, "end": 106768, "type": "balloon-style" },
                 "unread_a110": { "start": 106768, "end": 107008, "type": "Byte" },
-                "window_shape_lists": { "start": 107008, "end": 110592, "type": "Word" }
+                "window_shape_lists": { "start": 107008, "end": 107060, "type": "window_shape_style" },
+                "window_shape_rows": { "start": 107060, "end": 107648, "type": "Word" },
+                "window_shape_unread_a480": { "start": 107648, "end": 110592, "type": "Word" }
             }
         },
         "scene_tables": {

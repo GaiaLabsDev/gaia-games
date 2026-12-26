@@ -2841,5 +2841,6 @@
   "do_map_all_to_front": {"parent":"do_script","discriminator":238,"types":[]},
   "sprite_piece": {"types":["Byte","Byte","Byte"]},
   "sprite_frame": {"types":["Byte","Byte","Byte","sprite_piece[@0]"]},
-  "song_samples": {"types":["Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word"]}
+  "song_samples": {"types":["Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word","Word"]},
+  "window_shape_style": {"types":["&Word","&Word"]}
 }
