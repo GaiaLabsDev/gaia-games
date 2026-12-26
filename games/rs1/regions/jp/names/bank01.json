@@ -342,7 +342,7 @@
     "82941": "SetSpriteAttr_Far",
     "82946": "CommitSpriteRecord_Far",
     "82951": "FreeSpriteRecord_Far",
-    "82956": "ResetSpriteRecord_Far",
+    "82956": "HideSpriteRecord_Far",
     "82961": "AllocSpriteRecord_Far",
     "82966": "FreeSpritePoolBuffers_Far",
     "82971": "BitsRegroup",

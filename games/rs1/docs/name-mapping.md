@@ -1706,8 +1706,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DAC6 | `Bank09_FindFreeSpriteRecord` | `FindFreeSpriteRecord` | `FindFreeSpriteRecord` | kept |
 | $DB2C | `Bank09_Thunk_DB2C` | `AllocSpriteRecord_Entry` | `AllocSpriteRecord_Entry` | kept |
 | $DB30 | `Bank09_AllocSpriteRecord` | `AllocSpriteRecord` | `AllocSpriteRecord` | kept |
-| $DB54 | `Bank09_Thunk_DB54` | `ResetSpriteRecord_Entry` | `ResetSpriteRecord_Entry` | kept |
-| $DB58 | `Bank09_ResetSpriteRecord` | `ResetSpriteRecord` | `ResetSpriteRecord` | kept |
+| $DB54 | `Bank09_Thunk_DB54` | `HideSpriteRecord_Entry` | `HideSpriteRecord_Entry` | kept |
+| $DB58 | `Bank09_ResetSpriteRecord` | `HideSpriteRecord` | `HideSpriteRecord` | kept |
 | $DB90 | `Bank09_Thunk_DB90` | `FreeSpriteRecord_Entry` | `FreeSpriteRecord_Entry` | kept |
 | $DB94 | `Bank09_FreeSpriteRecord` | `FreeSpriteRecord` | `FreeSpriteRecord` | kept |
 | $DBCF | `Bank09_Thunk_DBCF` | `CommitSpriteRecord_Entry` | `CommitSpriteRecord_Entry` | kept |

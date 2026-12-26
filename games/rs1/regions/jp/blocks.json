@@ -768,7 +768,7 @@
                 "FrameDisplayUpdate": { "start": 82832, "end": 82876, "type": "Code" },
                 "FreeSpriteWindowBuffers_Far": { "start": 82876, "end": 82881, "type": "Code" },
                 "SpriteWindowOpen_Far": { "start": 82881, "end": 82956, "type": "Code" },
-                "ResetSpriteRecord_Far": { "start": 82956, "end": 82961, "type": "Code" },
+                "HideSpriteRecord_Far": { "start": 82956, "end": 82961, "type": "Code" },
                 "AllocSpriteRecord_Far": { "start": 82961, "end": 82966, "type": "Code" },
                 "FreeSpritePoolBuffers_Far": { "start": 82966, "end": 82971, "type": "Code" },
                 "BitsRegroup": { "start": 82971, "end": 83101, "type": "Code" },
