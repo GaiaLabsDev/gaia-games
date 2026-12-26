@@ -27,7 +27,7 @@
                 "word_009644": { "start": 38468, "end": 38596, "type": "Word" },
                 "code_0096C4": { "start": 38596, "end": 41222, "type": "Code" },
                 "word_00BA2A": { "start": 47658, "end": 47670, "type": "Word" },
-                "byte_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
+                "bit_masks_00DC1E": { "start": 56350, "end": 56358, "type": "Byte" },
                 "code_00DC26": { "start": 56358, "end": 61732, "type": "Code" },
                 "word_00F124": { "start": 61732, "end": 61796, "type": "Word" },
                 "code_00F164": { "start": 61796, "end": 64714, "type": "Code" },
@@ -43,7 +43,7 @@
         "music_list_01CA3C": { "start": 117308, "end": 117377, "type": "Address", "movable": true },
         "chunk_018000": {
             "parts": {
-                "table_0183E8": { "start": 99304, "end": 109559, "type": "&unk12" },
+                "map_exit_lists": { "start": 99304, "end": 109559, "type": "&map-exit" },
                 "unk19_01AF7B": { "start": 110459, "end": 111229, "type": "unk19" },
                 "unk20_01B27D": { "start": 111229, "end": 111363, "type": "unk20" },
                 "word_01B303": { "start": 111363, "end": 112363, "type": "Word" },

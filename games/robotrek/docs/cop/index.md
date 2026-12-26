@@ -96,7 +96,7 @@ Families are grouped by **shared handlers / memory**, not by jump-table order. S
 ### Why these family boundaries
 
 - **Control flow** (`00`, `01`, `02`, `03`, `04`, `05`, `06`, `07`, `09`, `27`): Script subroutine call/return, counted repeats, far goto, and player script hijack. These ops move the per-actor script PC (`$2C`/`$2A`) and use return slots in `$7F001A` / `$7F001C`/`$1E` / `$7F0024`.
-- **Event flags** (`08`, `0A`, `0B`, `0C`, `0D`, `1B`): Read/write the story bitfield at `$0730+` via `code_00DBEF` (test) and `code_00DBBD` (set/clear). Includes wait, single/multi branch, rewards, and the map-adjacent `[1B]` reset helper. Largest non-movement family by call-site count.
+- **Event flags** (`08`, `0A`, `0B`, `0C`, `0D`, `1B`): Read/write the story bitfield at `$0730+` via `TestEventFlag` (test) and `WriteEventFlag` (set/clear). Includes wait, single/multi branch, rewards, and the map-adjacent `[1B]` reset helper. Largest non-movement family by call-site count.
 - **Proximity / player position** (`0E`, `0F`, `10`, `11`, `12`, `13`, `14`, `15`, `16`): Branch when the player (or another actor) matches a geometric / facing test. Handlers read globals filled by `code_00FA5E` (`$0BA6`/`$0BA8`/`$0BAA`), not the player actor directly. Covers AABB, exact cell, axis-only, and relative-to-self variants.
 - **Map / placement** (`17`, `18`, `19`, `1A`): Teleport the current actor, request/queue map loads, and branch on the current map id (`$05A8`). Often paired with collision `[44]` after teleport. `[18]` is the primary transition; `[19]` stages an alternate/deferred request.
 - **Dialog / choice** (`1C`, `1D`, `1E`, `1F`, `20`, `21`): Show dialog strings and present choice menus — the second-largest family by usage. Variants differ by bank, yield policy, and whether music-busy (`$0872≠0`) stalls the script before text starts.
@@ -378,7 +378,7 @@ Addresses below are those most frequently touched by COP handlers and actor scri
 | `$056A` | **Pad ack / consume mask** — bits here are `TRB`'d from `$0560` next poll | `[39]` / `[37]` write; poller clears |
 | `$0574`–`$058B` | **12 pad-handler vectors** (word each) | `[35]` patch; `[36]` bulk install; `[37]` dispatch |
 | `$0572` | Pad bits eligible for `[37]` dispatch (`AND` mask) | Loaded from unk21 trailer |
-| `$0730+` | **Event flag bitfield** (tested by `code_00DBEF`, set/cleared by `code_00DBBD`) |
+| `$0730+` | **Event flag bitfield** (tested by `TestEventFlag`, set/cleared by `WriteEventFlag`) |
 | `$0610` / `$05F2` | Dialog mode / saved mode during text (`[1D]`/`[1F]`/`[20]`) |
 | `$0ECE` | Dialog-busy latch per slot — `[1D]`/`[20]` yield; `[1C]` clears |
 | `$05AE` | Textbox active — `[1D]`/`[20]` yield when set |
@@ -513,7 +513,7 @@ Top `$7Fxxxx` refs in actor/script ASM:
 
 ### Flag bitfield helpers
 
-Handlers `JSR $&code_00DBEF` (test) and `JSR $&code_00DBBD` (set/clear) against **`$0730+`**. Full word encoding, polarity, and authoring cheat sheet: see [Event flags — Shared reference](families/event_flags.md#shared-reference).
+Handlers `JSR $&TestEventFlag` (test) and `JSR $&WriteEventFlag` (set/clear) against **`$0730+`**. Full word encoding, polarity, and authoring cheat sheet: see [Event flags — Shared reference](families/event_flags.md#shared-reference).
 
 ### Actor `$06` flag bits
 

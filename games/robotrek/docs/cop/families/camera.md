@@ -47,8 +47,8 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 | `code_00E398` | Set scroll direction/speed |
 | `code_04BC6C` | Scroll animation routine (for `[68]`) |
 | `code_04BC40` | Scroll animation routine (for `[6A]`) |
-| `code_00DBEF` | Test flag in `$0730` bitfield (carry = set) |
-| `code_00DBBD` | Set/clear flag in `$0730` bitfield |
+| `TestEventFlag` | Test flag in `$0730` bitfield (carry = set) |
+| `WriteEventFlag` | Set/clear flag in `$0730` bitfield |
 | `code_04BB8D` | Screen effect child body (`[6C]` — color math / windowing) |
 | `code_04BBC5` | Screen effect cleanup (reset `WOBJSEL`/`WH2`/`WH3`, self-destruct) |
 
@@ -189,10 +189,10 @@ Restores camera from `$7F1030`/`$7F1032` (saved by `[68]`) and yields until the 
 ##### How it works
 
 1. Read Word operand (flag id). If `#$FFFF`, skip flag test.
-2. Otherwise, `JSR code_00DBEF` — test flag in `$0730` bitfield. If not set, yield & retry.
+2. Otherwise, `JSR TestEventFlag` — test flag in `$0730` bitfield. If not set, yield & retry.
 3. Decrement `$30`. If nonzero, yield & retry (pre-wait countdown).
 4. When ready: read remaining 6 Byte operands. Run the same 4-bound interpolation as `[6A]`.
-5. On convergence: `JSR code_00DBBD` with `#$0322` (bit 15 clear = **clear** flag). Skip remaining 4 bytes and continue.
+5. On convergence: `JSR WriteEventFlag` with `#$0322` (bit 15 clear = **clear** flag). Skip remaining 4 bytes and continue.
 
 ##### Difference from `[6A]`
 
@@ -212,7 +212,7 @@ The pair `[6A]` + `[6B]` forms a two-phase cinematic: `[6A]` shakes and sets `#$
 | `credits/credits_inventors/actor_04D524.asm:34` | `#$FFFF, #01, #01, #80, #80, #50, #50` | Unconditional, speed 1 |
 
 - **WRAM:** `$0890`, `$0892`, `$0894`, `$0896`, `$0898`, `$28`, `$2C`, `$30`, `$32`, `$34`
-- **JSR:** `code_00DBEF`, `code_00DBBD`
+- **JSR:** `TestEventFlag`, `WriteEventFlag`
 
 #### COP [6C] — `spawn_screen_effect` (screen flash / color-math child)
 
@@ -228,7 +228,7 @@ The pair `[6A]` + `[6B]` forms a two-phase cinematic: `[6A]` shakes and sets `#$
 2. Set child code body to `code_04BB8D` (`$0028,X` / `$002A,X`)
 3. Read Byte operand → store in child's `$0022,X` (duration/timer)
 4. Store parent actor index in child's `$7F0022,X`
-5. `JSR code_00DBBD` with `#$8323` (bit 15 set = **set** flag `#$0323`)
+5. `JSR WriteEventFlag` with `#$8323` (bit 15 set = **set** flag `#$0323`)
 6. Continue script
 
 ##### `code_04BB8D` — screen effect child
@@ -256,7 +256,7 @@ The child actor configures SNES color math (`COLDATA`) and windowing (`WOBJSEL`,
 
 - **WRAM:** `$0022`, `$0028`, `$002A`, `$0884`, `$0886`, `$0EF4`
 - **Actor RAM:** `$7F0022,X`
-- **JSR:** `AllocateActorBefore`, `code_00DBBD`
+- **JSR:** `AllocateActorBefore`, `WriteEventFlag`
 - **SNES regs:** `WOBJSEL` (`$2125`), `COLDATA` (`$2132`), `WH2` (`$2127`), `WH3` (`$2128`)
 
 #### COP [6D] — `camera_y_shake` (vertical camera jitter)

@@ -8,6 +8,13 @@
     "1376": "padMapped",
     "1378": "padPressed",
     "1382": "padRaw",
+    "1446": "nextMap",
+    "1448": "currentMap",
+    "1450": "currentMapX2",
+    "1452": "mapTransition",
+    "1466": "mapEntryX",
+    "1470": "mapEntryY",
+    "1840": "eventFlags",
     "3828": "actorListFirst",
     "3830": "actorListLast"
 }

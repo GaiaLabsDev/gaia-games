@@ -1,0 +1,3 @@
+{
+    "map_exit_lists": "For each map (by map number), a pointer to its list of exits (0 = none). Each exit: x, y, width, height of the rectangle in tiles; destination map (word); transition and mode (nibbles); entry x and y in tiles. An exit whose byte 6 is 0 points instead at a list of exit_choice records (event flag, map, transition, x, y): the destination depends on the story."
+}

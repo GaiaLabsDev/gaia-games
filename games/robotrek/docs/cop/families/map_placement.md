@@ -48,7 +48,7 @@ ASL $05AA
 STZ $05A6              ; request cleared
 LDA $05AC
 JSR $&code_0097F8      ; fade / entrance mode from $05AC
-; if $05AC < $0A and $05B6 < $0A → also run door/spawn helper code_00833F
+; if $05AC < $0A and $05B6 < $0A → also run door/spawn helper CheckMapExits
 ```
 
 Camera follow (`code_00F9BD`) prefers `$05BC`/`$05C0` when either is non-zero; else `$05BA`/`$05BE`; else live player (`code_00FA5E`).

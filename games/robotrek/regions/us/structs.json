@@ -359,5 +359,49 @@
             "Byte",
             "Byte"
         ]
+    },
+    "exit-choice": {
+        "discriminator": 0,
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "exit-choice-end": {
+        "parent": "exit-choice",
+        "discriminator": 65535,
+        "types": []
+    },
+    "map-exit": {
+        "discriminator": 6,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "map-exit-choice": {
+        "parent": "map-exit",
+        "discriminator": 0,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "&exit-choice",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }

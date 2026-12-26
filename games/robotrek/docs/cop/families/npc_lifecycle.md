@@ -19,13 +19,13 @@ _Deep-audited ops: `[6E]`, `[6F]`, `[70]`_
 
 ### Flag `#$000F`
 
-Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that the scene has been "reset" — NPCs gated by `[6E]`/`[6F]` should not exist. Typically set by story-progression events that change the map's NPC population.
+Tested via `TestEventFlag` against the `$0730` bitfield. When set, signals that the scene has been "reset" — NPCs gated by `[6E]`/`[6F]` should not exist. Typically set by story-progression events that change the map's NPC population.
 
 ### Helpers
 
 | Routine | Purpose |
 |---------|---------|
-| `code_00DBEF` | Test flag in `$0730` bitfield (carry set if bit is set) |
+| `TestEventFlag` | Test flag in `$0730` bitfield (carry set if bit is set) |
 | `code_04FD4E` | Actor self-destruct: unlink from actor chain, push slot to free pool |
 | `code_04BE0E` | Walk-off-and-destroy: turns off collision, walks toward nearest screen edge, self-destructs |
 
@@ -58,7 +58,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 
 ##### What it does
 
-1. Test flag `#$000F` via `code_00DBEF`
+1. Test flag `#$000F` via `TestEventFlag`
 2. If flag **clear** → continue script (NPC spawns normally)
 3. If flag **set** → `JSL code_04FD4E` (self-destruct: unlink actor, free slot) → halt
 
@@ -73,7 +73,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 ```
 
 - **WRAM:** `$2C`
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 - **JSL:** `code_04FD4E`
 
 #### COP [6F] — `npc_idle_guard` (scene-reset + interaction-busy gate)
@@ -107,7 +107,7 @@ Tested via `code_00DBEF` against the `$0730` bitfield. When set, signals that th
 ```
 
 - **WRAM:** `$06`, `$0E`, `$28`, `$2A`, `$2C`
-- **JSR:** `code_00DBEF`
+- **JSR:** `TestEventFlag`
 
 #### COP [70] — `npc_busy_wait` (yield while interaction-busy; unused)
 

@@ -13,7 +13,7 @@ Configure **shop inventory slots** (`$0B86`–`$0B92`) and signal the shop UI vi
 - `$0B86`–`$0B8E` — 5 item/program slot IDs (byte each, stored as low byte of word)
 - `$0B90` — mode byte (stored via `XBA` into high byte of word)
 - `$0B92` — reserved (always `#00` in observed usage)
-- Flag `#$000E` — set via `code_00DBBD` to signal shop inventory is loaded
+- Flag `#$000E` — set via `WriteEventFlag` to signal shop inventory is loaded
 
 ### Menu display
 
@@ -55,7 +55,7 @@ CopLoadShopInventory {
                           → $0B90    ; mode (high byte)
     LDA [$2C]+  AND #$FF → $0B92    ; reserved
     LDA #$800E
-    JSR $&code_00DBBD              ; set flag #$0E
+    JSR $&WriteEventFlag              ; set flag #$0E
     ; continue
 }
 ```
@@ -91,4 +91,4 @@ CopLoadShopInventory {
 | Flag `#$000E` | Set to signal shop ready |
 
 - **WRAM:** `$0B86`–`$0B92`
-- **JSR:** `code_00DBBD` (set flag `#$800E`)
+- **JSR:** `WriteEventFlag` (set flag `#$800E`)

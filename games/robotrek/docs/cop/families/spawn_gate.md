@@ -18,7 +18,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 
 | Address | Role |
 |---------|------|
-| `$0730+` | Story flag bitfield (tested via `code_00DBEF`) |
+| `$0730+` | Story flag bitfield (tested via `TestEventFlag`) |
 | `$05A8` | Current map id (tested by `[76]`) |
 | `$2C` | Script pointer (advanced past operands on continue) |
 
@@ -26,7 +26,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 
 | Label | Role |
 |-------|------|
-| `code_00DBEF` | Test story flag — returns carry set if flag is set |
+| `TestEventFlag` | Test story flag — returns carry set if flag is set |
 | `code_04FD4E` | Actor self-destruct (unlink from chain, decrement `$56`) |
 | `CopReturnSkip2` | Skip Word operand and continue (`INC $2C` ×2, RTI) |
 
@@ -66,7 +66,7 @@ Each Word in the expression encodes a flag id in bits 0–10 and an operator in 
 
 | Bits | Mask | Meaning |
 |------|------|---------|
-| 0–10 | `#$07FF` | Flag id (passed to `code_00DBEF`) |
+| 0–10 | `#$07FF` | Flag id (passed to `TestEventFlag`) |
 | 12 | `#$1000` | AND — test next flag, accumulate with AND |
 | 13 | `#$2000` | AND-NOT — test next flag; if current result is true and next is true, result becomes false |
 | 14 | `#$4000` | OR — test next flag, accumulate with OR |
@@ -95,7 +95,7 @@ CopGateFlagExpr {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF     ; test first flag
+    JSR $&TestEventFlag     ; test first flag
     ROL                    ; carry → bit 0
 
   loc_00BBB6:              ; expression evaluation loop
@@ -114,7 +114,7 @@ CopGateFlagExpr {
     INC $2C
     INC $2C
     STA $30
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     LDA $32
     ADC #$0000             ; carry + accumulated
     BNE loc_00BBB6
@@ -181,7 +181,7 @@ CopGateFlagExpr {
 
 | Bits | Meaning |
 |------|---------|
-| 0–14 | Flag id (passed to `code_00DBEF`) |
+| 0–14 | Flag id (passed to `TestEventFlag`) |
 | 15 | Polarity: `0` = destroy if flag CLEAR; `1` = destroy if flag SET |
 
 ##### What it does
@@ -191,12 +191,12 @@ CopGateFlag {
     TYX
     LDA [$2C]
     BMI loc_00BC46         ; bit 15 set → inverted polarity
-    JSR $&code_00DBEF      ; test flag
+    JSR $&TestEventFlag      ; test flag
     BCS loc_00BC4B         ; flag set → continue
     BRA loc_00BC4E         ; flag clear → destroy
 
   loc_00BC46:              ; inverted path
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCS loc_00BC4E         ; flag set → destroy
                            ; flag clear → continue
 

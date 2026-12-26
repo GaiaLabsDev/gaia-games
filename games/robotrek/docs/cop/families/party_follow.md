@@ -49,7 +49,7 @@ CopSnapToPlayerIfFlag {
     LDA [$2C]
     INC $2C
     INC $2C
-    JSR $&code_00DBEF         ; BCS = flag SET
+    JSR $&TestEventFlag         ; BCS = flag SET
     BCS do_snap
     JMP $&CopReturnSkip2         ; clear → skip &Code, fall through
 
@@ -106,7 +106,7 @@ Same skeleton in illusion forest (`#$004F`), Prinky (`#$0062`), system robots (`
 | Item | Value |
 |------|-------|
 | Suggested alias | `snap_to_player_if_flag #flag, &join` |
-| Flag test | `code_00DBEF` (same as `[0B]`) |
+| Flag test | `TestEventFlag` (same as `[0B]`) |
 | Pairs with | `[45]` → `[2C]` → `[2D]` follow loop |
 
 - **Source examples:**
@@ -268,7 +268,7 @@ code_00A965 {
     LDA #$2000
     TRB $06
     LDA #$0321
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCC +
     LDA #$2000
     TSB $06                    ; optional interact-highlight while following
@@ -284,7 +284,7 @@ code_00A965 {
     INC $2C
     CMP #$FFFF
     BEQ keep_following         ; #$FFFF = never auto-dismiss
-    JSR $&code_00DBEF
+    JSR $&TestEventFlag
     BCC keep_following         ; flag clear → still following
     JMP $&code_00AA6F          ; flag SET → dismiss
 
