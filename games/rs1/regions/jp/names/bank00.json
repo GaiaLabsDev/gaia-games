@@ -939,5 +939,7 @@
     "63966": "MapTileAnimDmaA",
     "64021": "MapTileAnimDmaB",
     "64076": "MapPaletteCycle",
-    "64178": "data_01FAB2"
+    "64178": "data_01FAB2",
+    "65272": "tile_anim6_row_offsets",
+    "65280": "bit_reverse_table"
 }

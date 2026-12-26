@@ -583,8 +583,8 @@
                 "data_01FEC0": { "start": 65216, "end": 65232, "type": "Byte" },
                 "data_01FED0": { "start": 65232, "end": 65248, "type": "Byte" },
                 "data_01FEE0": { "start": 65248, "end": 65272, "type": "Word" },
-                "data_01FEF8": { "start": 65272, "end": 65280, "type": "Word" },
-                "data_01FF00": { "start": 65280, "end": 65536, "type": "Byte" }
+                "tile_anim6_row_offsets": { "start": 65272, "end": 65280, "type": "Byte" },
+                "bit_reverse_table": { "start": 65280, "end": 65536, "type": "Byte" }
             }
         },
         "display_object_far_jumps": {
