@@ -1250,6 +1250,641 @@
         "start": 1884962,
         "end": 1896642,
         "type": "Palette"
+      },
+      "binary_1C831A": {
+        "start": 1868570,
+        "end": 1872770,
+        "type": "MapLayer"
+      },
+      "binary_1CF26F": {
+        "start": 1897071,
+        "end": 1899216,
+        "type": "MapLayer"
+      },
+      "binary_1D8369": {
+        "start": 1934185,
+        "end": 1940077,
+        "type": "MapLayer"
+      },
+      "binary_1DBF96": {
+        "start": 1949590,
+        "end": 1953571,
+        "type": "MapLayer"
+      },
+      "binary_1DEC05": {
+        "start": 1960965,
+        "end": 1963272,
+        "type": "MapLayer"
+      },
+      "binary_1E8268": {
+        "start": 1999464,
+        "end": 2004704,
+        "type": "MapLayer"
+      },
+      "binary_1EAF31": {
+        "start": 2010929,
+        "end": 2014435,
+        "type": "MapLayer"
+      },
+      "binary_1EDC2C": {
+        "start": 2022444,
+        "end": 2025819,
+        "type": "MapLayer"
+      },
+      "binary_1F845B": {
+        "start": 2065499,
+        "end": 2069533,
+        "type": "MapLayer"
+      },
+      "binary_1FAF3A": {
+        "start": 2076474,
+        "end": 2079263,
+        "type": "MapLayer"
+      },
+      "binary_1FD9F8": {
+        "start": 2087416,
+        "end": 2090276,
+        "type": "MapLayer"
+      },
+      "binary_2083E8": {
+        "start": 2130920,
+        "end": 2133326,
+        "type": "MapLayer"
+      },
+      "binary_20AB6F": {
+        "start": 2141039,
+        "end": 2147502,
+        "type": "MapLayer"
+      },
+      "binary_20D076": {
+        "start": 2150518,
+        "end": 2153097,
+        "type": "MapLayer"
+      },
+      "binary_20F2D4": {
+        "start": 2159316,
+        "end": 2160221,
+        "type": "MapLayer"
+      },
+      "binary_20FF58": {
+        "start": 2162520,
+        "end": 2162620,
+        "type": "MapLayer"
+      },
+      "binary_218545": {
+        "start": 2196805,
+        "end": 2199973,
+        "type": "MapLayer"
+      },
+      "binary_21A753": {
+        "start": 2205523,
+        "end": 2207607,
+        "type": "MapLayer"
+      },
+      "binary_21C81C": {
+        "start": 2213916,
+        "end": 2217988,
+        "type": "MapLayer"
+      },
+      "binary_21EA95": {
+        "start": 2222741,
+        "end": 2225065,
+        "type": "MapLayer"
+      },
+      "binary_22840C": {
+        "start": 2262028,
+        "end": 2265271,
+        "type": "MapLayer"
+      },
+      "binary_22A34D": {
+        "start": 2270029,
+        "end": 2274034,
+        "type": "MapLayer"
+      },
+      "binary_22C2FC": {
+        "start": 2278140,
+        "end": 2281474,
+        "type": "MapLayer"
+      },
+      "binary_22E223": {
+        "start": 2286115,
+        "end": 2288660,
+        "type": "MapLayer"
+      },
+      "binary_23835C": {
+        "start": 2327388,
+        "end": 2329453,
+        "type": "MapLayer"
+      },
+      "binary_23A12A": {
+        "start": 2335018,
+        "end": 2338484,
+        "type": "MapLayer"
+      },
+      "binary_23BFBC": {
+        "start": 2342844,
+        "end": 2345767,
+        "type": "MapLayer"
+      },
+      "binary_23DD9D": {
+        "start": 2350493,
+        "end": 2350723,
+        "type": "MapLayer"
+      },
+      "binary_23F905": {
+        "start": 2357509,
+        "end": 2357883,
+        "type": "MapLayer"
+      },
+      "binary_2481CD": {
+        "start": 2392525,
+        "end": 2395492,
+        "type": "MapLayer"
+      },
+      "binary_24A082": {
+        "start": 2400386,
+        "end": 2402096,
+        "type": "MapLayer"
+      },
+      "binary_24BC4B": {
+        "start": 2407499,
+        "end": 2409725,
+        "type": "MapLayer"
+      },
+      "binary_24D62F": {
+        "start": 2414127,
+        "end": 2416353,
+        "type": "MapLayer"
+      },
+      "binary_24F08D": {
+        "start": 2420877,
+        "end": 2422412,
+        "type": "MapLayer"
+      },
+      "binary_258123": {
+        "start": 2457891,
+        "end": 2461391,
+        "type": "MapLayer"
+      },
+      "binary_259C6E": {
+        "start": 2464878,
+        "end": 2466927,
+        "type": "MapLayer"
+      },
+      "binary_25B650": {
+        "start": 2471504,
+        "end": 2473223,
+        "type": "MapLayer"
+      },
+      "binary_25CF18": {
+        "start": 2477848,
+        "end": 2481360,
+        "type": "MapLayer"
+      },
+      "binary_25E8EC": {
+        "start": 2484460,
+        "end": 2486451,
+        "type": "MapLayer"
+      },
+      "binary_25FD9F": {
+        "start": 2489759,
+        "end": 2489841,
+        "type": "MapLayer"
+      },
+      "binary_2681A2": {
+        "start": 2523554,
+        "end": 2526435,
+        "type": "MapLayer"
+      },
+      "binary_2698F2": {
+        "start": 2529522,
+        "end": 2531260,
+        "type": "MapLayer"
+      },
+      "binary_26AE0D": {
+        "start": 2534925,
+        "end": 2536581,
+        "type": "MapLayer"
+      },
+      "binary_26C447": {
+        "start": 2540615,
+        "end": 2542558,
+        "type": "MapLayer"
+      },
+      "binary_26D921": {
+        "start": 2545953,
+        "end": 2547320,
+        "type": "MapLayer"
+      },
+      "binary_26EE6E": {
+        "start": 2551406,
+        "end": 2552214,
+        "type": "MapLayer"
+      },
+      "binary_27827F": {
+        "start": 2589311,
+        "end": 2591144,
+        "type": "MapLayer"
+      },
+      "binary_27973D": {
+        "start": 2594621,
+        "end": 2595666,
+        "type": "MapLayer"
+      },
+      "binary_27AA31": {
+        "start": 2599473,
+        "end": 2601379,
+        "type": "MapLayer"
+      },
+      "binary_27BF5F": {
+        "start": 2604895,
+        "end": 2605950,
+        "type": "MapLayer"
+      },
+      "binary_27D08E": {
+        "start": 2609294,
+        "end": 2610606,
+        "type": "MapLayer"
+      },
+      "binary_27E3C8": {
+        "start": 2614216,
+        "end": 2615319,
+        "type": "MapLayer"
+      },
+      "binary_27F49F": {
+        "start": 2618527,
+        "end": 2619641,
+        "type": "MapLayer"
+      },
+      "binary_288313": {
+        "start": 2654995,
+        "end": 2656309,
+        "type": "MapLayer"
+      },
+      "binary_289577": {
+        "start": 2659703,
+        "end": 2660771,
+        "type": "MapLayer"
+      },
+      "binary_28A430": {
+        "start": 2663472,
+        "end": 2664299,
+        "type": "MapLayer"
+      },
+      "binary_28B634": {
+        "start": 2668084,
+        "end": 2669061,
+        "type": "MapLayer"
+      },
+      "binary_28C69C": {
+        "start": 2672284,
+        "end": 2673321,
+        "type": "MapLayer"
+      },
+      "binary_28D690": {
+        "start": 2676368,
+        "end": 2677199,
+        "type": "MapLayer"
+      },
+      "binary_28E643": {
+        "start": 2680387,
+        "end": 2682389,
+        "type": "MapLayer"
+      },
+      "binary_28F6CE": {
+        "start": 2684622,
+        "end": 2685164,
+        "type": "MapLayer"
+      },
+      "binary_2981F4": {
+        "start": 2720244,
+        "end": 2721249,
+        "type": "MapLayer"
+      },
+      "binary_2992FA": {
+        "start": 2724602,
+        "end": 2725542,
+        "type": "MapLayer"
+      },
+      "binary_29A22C": {
+        "start": 2728492,
+        "end": 2729381,
+        "type": "MapLayer"
+      },
+      "binary_29B0CC": {
+        "start": 2732236,
+        "end": 2733331,
+        "type": "MapLayer"
+      },
+      "binary_29BF68": {
+        "start": 2735976,
+        "end": 2736606,
+        "type": "MapLayer"
+      },
+      "binary_29CC53": {
+        "start": 2739283,
+        "end": 2740138,
+        "type": "MapLayer"
+      },
+      "binary_29D8E8": {
+        "start": 2742504,
+        "end": 2743422,
+        "type": "MapLayer"
+      },
+      "binary_29E5C4": {
+        "start": 2745796,
+        "end": 2746836,
+        "type": "MapLayer"
+      },
+      "binary_29F43D": {
+        "start": 2749501,
+        "end": 2750087,
+        "type": "MapLayer"
+      },
+      "binary_2A81CB": {
+        "start": 2785739,
+        "end": 2786530,
+        "type": "MapLayer"
+      },
+      "binary_2A8EEC": {
+        "start": 2789100,
+        "end": 2789814,
+        "type": "MapLayer"
+      },
+      "binary_2A9BEA": {
+        "start": 2792426,
+        "end": 2793394,
+        "type": "MapLayer"
+      },
+      "binary_2AA644": {
+        "start": 2795076,
+        "end": 2796044,
+        "type": "MapLayer"
+      },
+      "binary_2AB256": {
+        "start": 2798166,
+        "end": 2799435,
+        "type": "MapLayer"
+      },
+      "binary_2ABF13": {
+        "start": 2801427,
+        "end": 2801890,
+        "type": "MapLayer"
+      },
+      "binary_2ACA83": {
+        "start": 2804355,
+        "end": 2805346,
+        "type": "MapLayer"
+      },
+      "binary_2AD5CE": {
+        "start": 2807246,
+        "end": 2808098,
+        "type": "MapLayer"
+      },
+      "binary_2AE13F": {
+        "start": 2810175,
+        "end": 2810518,
+        "type": "MapLayer"
+      },
+      "binary_2AEB85": {
+        "start": 2812805,
+        "end": 2813389,
+        "type": "MapLayer"
+      },
+      "binary_2AF710": {
+        "start": 2815760,
+        "end": 2816620,
+        "type": "MapLayer"
+      },
+      "binary_2B81C9": {
+        "start": 2851273,
+        "end": 2851907,
+        "type": "MapLayer"
+      },
+      "binary_2B8DB1": {
+        "start": 2854321,
+        "end": 2854648,
+        "type": "MapLayer"
+      },
+      "binary_2B975F": {
+        "start": 2856799,
+        "end": 2857240,
+        "type": "MapLayer"
+      },
+      "binary_2BA23E": {
+        "start": 2859582,
+        "end": 2859885,
+        "type": "MapLayer"
+      },
+      "binary_2BACC6": {
+        "start": 2862278,
+        "end": 2862626,
+        "type": "MapLayer"
+      },
+      "binary_2BB53E": {
+        "start": 2864446,
+        "end": 2865048,
+        "type": "MapLayer"
+      },
+      "binary_2BBEC8": {
+        "start": 2866888,
+        "end": 2867492,
+        "type": "MapLayer"
+      },
+      "binary_2BC7F4": {
+        "start": 2869236,
+        "end": 2869894,
+        "type": "MapLayer"
+      },
+      "binary_2BD1E8": {
+        "start": 2871784,
+        "end": 2872319,
+        "type": "MapLayer"
+      },
+      "binary_2BDB08": {
+        "start": 2874120,
+        "end": 2874594,
+        "type": "MapLayer"
+      },
+      "binary_2BE48F": {
+        "start": 2876559,
+        "end": 2876998,
+        "type": "MapLayer"
+      },
+      "binary_2BEDCF": {
+        "start": 2878927,
+        "end": 2879449,
+        "type": "MapLayer"
+      },
+      "binary_2BF5C9": {
+        "start": 2880969,
+        "end": 2881675,
+        "type": "MapLayer"
+      },
+      "binary_2C8A14": {
+        "start": 2918932,
+        "end": 2919613,
+        "type": "MapLayer"
+      },
+      "binary_2C93FD": {
+        "start": 2921469,
+        "end": 2921725,
+        "type": "MapLayer"
+      },
+      "binary_2C9A79": {
+        "start": 2923129,
+        "end": 2923612,
+        "type": "MapLayer"
+      },
+      "binary_2CA29E": {
+        "start": 2925214,
+        "end": 2925731,
+        "type": "MapLayer"
+      },
+      "binary_2CAAB6": {
+        "start": 2927286,
+        "end": 2927782,
+        "type": "MapLayer"
+      },
+      "binary_2CB23C": {
+        "start": 2929212,
+        "end": 2929559,
+        "type": "MapLayer"
+      },
+      "binary_2CBB40": {
+        "start": 2931520,
+        "end": 2931912,
+        "type": "MapLayer"
+      },
+      "binary_2CC1A6": {
+        "start": 2933158,
+        "end": 2933732,
+        "type": "MapLayer"
+      },
+      "binary_2CC9BD": {
+        "start": 2935229,
+        "end": 2935608,
+        "type": "MapLayer"
+      },
+      "binary_2CD135": {
+        "start": 2937141,
+        "end": 2937482,
+        "type": "MapLayer"
+      },
+      "binary_2CD819": {
+        "start": 2938905,
+        "end": 2939653,
+        "type": "MapLayer"
+      },
+      "binary_2CDFCB": {
+        "start": 2940875,
+        "end": 2941221,
+        "type": "MapLayer"
+      },
+      "binary_2CE66F": {
+        "start": 2942575,
+        "end": 2942934,
+        "type": "MapLayer"
+      },
+      "binary_2CEDB4": {
+        "start": 2944436,
+        "end": 2944832,
+        "type": "MapLayer"
+      },
+      "binary_2CF5EE": {
+        "start": 2946542,
+        "end": 2946715,
+        "type": "MapLayer"
+      },
+      "binary_2CFB29": {
+        "start": 2947881,
+        "end": 2948067,
+        "type": "MapLayer"
+      },
+      "binary_2D80CD": {
+        "start": 2982093,
+        "end": 2982325,
+        "type": "MapLayer"
+      },
+      "binary_2D883A": {
+        "start": 2983994,
+        "end": 2984188,
+        "type": "MapLayer"
+      },
+      "binary_2D8DD2": {
+        "start": 2985426,
+        "end": 2985859,
+        "type": "MapLayer"
+      },
+      "binary_2D9475": {
+        "start": 2987125,
+        "end": 2987466,
+        "type": "MapLayer"
+      },
+      "binary_2D9A2A": {
+        "start": 2988586,
+        "end": 2988902,
+        "type": "MapLayer"
+      },
+      "binary_2DA009": {
+        "start": 2990089,
+        "end": 2990575,
+        "type": "MapLayer"
+      },
+      "binary_2DA6A6": {
+        "start": 2991782,
+        "end": 2992051,
+        "type": "MapLayer"
+      },
+      "binary_2DAC73": {
+        "start": 2993267,
+        "end": 2993535,
+        "type": "MapLayer"
+      },
+      "binary_2DB176": {
+        "start": 2994550,
+        "end": 2994748,
+        "type": "MapLayer"
+      },
+      "binary_2DB5E4": {
+        "start": 2995684,
+        "end": 2995865,
+        "type": "MapLayer"
+      },
+      "binary_2DB9D8": {
+        "start": 2996696,
+        "end": 2997348,
+        "type": "MapLayer"
+      },
+      "binary_2DBE0E": {
+        "start": 2997774,
+        "end": 2997928,
+        "type": "MapLayer"
+      },
+      "binary_2DC22E": {
+        "start": 2998830,
+        "end": 2999026,
+        "type": "MapLayer"
+      },
+      "binary_2DC5F8": {
+        "start": 2999800,
+        "end": 2999928,
+        "type": "MapLayer"
+      },
+      "binary_2DC952": {
+        "start": 3000658,
+        "end": 3000796,
+        "type": "MapLayer"
+      },
+      "binary_2DCCCE": {
+        "start": 3001550,
+        "end": 3001675,
+        "type": "MapLayer"
+      },
+      "binary_2DCF68": {
+        "start": 3002216,
+        "end": 3002399,
+        "type": "MapLayer"
       }
     }
   }
