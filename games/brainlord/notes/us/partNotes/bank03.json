@@ -447,6 +447,7 @@
     "SpawnWoodnor2": "Object type $29, evidence in docs/code/object-types.md.",
     "SpawnWoodnor3": "Object type $2F, evidence in docs/code/object-types.md.",
     "spell_on_target_time": "Frames ($280) that SpellOnTargetStart stays on its target before it clears the status bit; the Ice Castle boss loads it too.",
+    "spell_second_anim": "Second animation (Anim2Start) of four spell objects: Ice, Magic Shot, Phaser and the object of SpellSpawnD1B1; one 8 x 8 tile in two frames, 2 frames each.",
     "SpellAnimByDirection": "Starts the animation for the direction in +$52 (0-3) from the table anim_table_03EDC4.",
     "SpellBound": "Magic 9.",
     "SpellBoundSpawn": "Spawns SpellBoundSpawnObject with A in +$60.",

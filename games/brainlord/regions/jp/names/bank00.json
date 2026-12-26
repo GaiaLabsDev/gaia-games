@@ -592,6 +592,7 @@
     "43800": "power_capsule_effect_anim",
     "43925": "barrier_capsule_effect_anim",
     "44217": "cape_herb_anim",
+    "45342": "item_effect_anim",
     "45487": "PowerCapsuleEffect",
     "45571": "BarrierCapsuleEffect",
     "45655": "ItemHeartObject",

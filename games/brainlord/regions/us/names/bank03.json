@@ -749,6 +749,7 @@
     "249818": "SpellsDrawUntilEnd2",
     "249837": "fire_ball_speeds",
     "249853": "fire_ball_start_offsets",
+    "250020": "spell_second_anim",
     "250082": "SpellImpulse",
     "250133": "SpellImpulseObject",
     "250237": "SpellSpawnD1B1",

@@ -75,6 +75,7 @@
     "init_ppu_register_pairs": "Start values of the PPU registers: (register, value) pairs for $2100+reg, ended by $FF.",
     "InitCpuRegisters": "(register, value) pairs of init_cpu_register_pairs written to $4200+reg until $FF.",
     "InitPpuRegisters": "(register, value) pairs of init_ppu_register_pairs written to $2100+reg until $FF.",
+    "item_effect_anim": "36 steps of one frame each, started by the objects of ItemHeart and ItemSourceOfPower (also used by Drop of Protect and the revive item).",
     "item_use_table": "Routines for using an item, by item id, long pointers.",
     "ItemAntidoteHerb": "Item 6.",
     "ItemApple": "Item 1.",
