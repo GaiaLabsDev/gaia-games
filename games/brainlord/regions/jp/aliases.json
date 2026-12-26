@@ -872,6 +872,8 @@
     "anim_def_02EF60": "cheese_drop_anim",
     "anim_def_02EF65": "antidote_herb_drop_anim",
     "anim_def_02EF6A": "heart_drop_anim",
+    "anim_def_02EF6F": "power_capsule_drop_anim",
+    "anim_def_02EF74": "big_heart_drop_anim",
     "anim_def_02EF79": "mushroom_drop_anim",
     "anim_def_02EF7E": "meat_drop_anim",
     "anim_def_02EFB9": "companion_drop_anim",

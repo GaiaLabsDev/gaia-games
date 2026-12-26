@@ -771,6 +771,8 @@
     "192352": "cheese_drop_anim",
     "192357": "antidote_herb_drop_anim",
     "192362": "heart_drop_anim",
+    "192367": "power_capsule_drop_anim",
+    "192372": "big_heart_drop_anim",
     "192377": "mushroom_drop_anim",
     "192382": "meat_drop_anim",
     "192441": "companion_drop_anim",

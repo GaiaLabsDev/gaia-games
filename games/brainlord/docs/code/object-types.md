@@ -41,6 +41,8 @@ Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 
 | `1E` | 13 | heart icon; has its own pick-up code (`DropHeart`) | code, tiles |
 | 1, 2, 3, 6, `22`, `23` | 21 | Apple, Cheese, Warp Gate, Antidote Herb, Mushroom, Meat: the drop byte is the item id, put into the item list by `ItemListAdd` ([items.md](items.md)) | code, ROM text |
 
+Cells hit with the weapon (triggers of type `$2C`, `DoorCheck`) give drops too: byte +3 of the trigger is a byte offset into `door_drop_ids`. They give 1–6, `$0A`, `1E`, `22` and `23`; `$0A` is the item Heart, which raises the HP meter (`arcs_interiors_b_events`, cell `$18C4`). Drops 7, 8 and 9 (Dragon Scale, Barrier Capsule, Power Capsule) have records but nothing gives them.
+
 ## Sprite graphics
 
 Sprite tiles are not loaded per room. Each frame of an animation names the one sheet it needs, and that sheet is sent to VRAM when the frame starts: always `$400` bytes (4bpp, 16 × 2 tiles), at most two per frame, into the object's VRAM slot (`$6000` + `$200` × slot).

@@ -1329,7 +1329,7 @@
                 "words_055D88": { "start": 351624, "end": 351632, "type": "Word" },
                 "block_cell_burst_sequence": { "start": 351632, "end": 351670, "type": "Word" },
                 "tile_blocks_055DB6": { "start": 351670, "end": 351690, "type": "tile_block" },
-                "door_drop_ids": { "start": 351690, "end": 351754, "type": "Word" },
+                "door_drop_ids": { "start": 351690, "end": 351754, "type": "Byte" },
                 "tile_swap_spawn_words": { "start": 351754, "end": 351766, "type": "Word" },
                 "tile_swaps": { "start": 351766, "end": 351887, "type": "tile_swap" },
                 "tile_swap_list_055E8F": { "start": 351887, "end": 352127, "type": "tile_swap_list" },
