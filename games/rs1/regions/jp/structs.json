@@ -3257,5 +3257,11 @@
       "Byte",
       "Byte"
     ]
+  },
+  "text-xy": {
+    "types": [
+      "Byte",
+      "Byte"
+    ]
   }
 }

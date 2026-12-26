@@ -492,7 +492,7 @@
     "23867": "PlaySound81",
     "23874": "PlaySound83",
     "23899": "WaitFrameNear",
-    "23904": "data_00DD60",
+    "23904": "placeholder_name",
     "23932": "EventScriptRun",
     "23970": "EventInterpreter_Step",
     "24001": "EventExecute_Dispatch",

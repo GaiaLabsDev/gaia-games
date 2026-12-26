@@ -296,7 +296,8 @@
                 "RecordsClearAll": { "start": 23744, "end": 23857, "type": "Code" },
                 "data_00DD31": { "start": 23857, "end": 23860, "type": "Byte" },
                 "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" },
-                "data_00DD60": { "start": 23904, "end": 23932, "type": "Byte" }
+                "placeholder_name": { "start": 23904, "end": 23914, "type": "Byte" },
+                "formation_cell_positions": { "start": 23914, "end": 23932, "type": "text-xy" }
             }
         },
         "event_interpreter": {

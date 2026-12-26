@@ -7,6 +7,7 @@
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",
     "code_020175": "SoundCommandReturn",
+    "data_00DD60": "placeholder_name",
     "data_01FEF8": "tile_anim6_row_offsets",
     "data_01FF00": "bit_reverse_table",
     "data_029C67": "sprite_window_open_script",
