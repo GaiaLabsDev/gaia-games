@@ -102,6 +102,7 @@
     "binary_028000": "ActorSpawnLists02",
     "binary_038000": "ActorSpawnLists03",
     "binary_07994F": "hdma_indirect_07994F",
+    "binary_07B1CC": "circle_half_widths",
     "binary_08A263": "choice_table_08A263",
     "binary_09B3B6": "choice_table_09B3B6",
     "binary_09B8F7": "choice_table_09B8F7",

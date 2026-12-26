@@ -899,7 +899,7 @@
                 "code_07AE3D": { "start": 503357, "end": 503990, "type": "Code" },
                 "binary_07B0B6": { "start": 503990, "end": 504118, "type": "Binary" },
                 "binary_07B136": { "start": 504118, "end": 504268, "type": "Code" },
-                "binary_07B1CC": { "start": 504268, "end": 504716, "type": "Binary" },
+                "circle_half_widths": { "start": 504268, "end": 504716, "type": "Word" },
                 "binary_07B38C": { "start": 504716, "end": 504796, "type": "Code" },
                 "binary_07B3DC": { "start": 504796, "end": 504827, "type": "Binary" },
                 "binary_07B3FB": { "start": 504827, "end": 504913, "type": "Code" },
