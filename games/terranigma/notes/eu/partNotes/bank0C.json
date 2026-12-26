@@ -1,0 +1,23 @@
+{
+    "binary_0C7FFD": "3 bytes of $00.",
+    "binary_0C905F": "1 bytes of $6B.",
+    "binary_0C91F0": "1 bytes of $6B.",
+    "binary_0C98D0": "1 bytes of $6B.",
+    "binary_0C9B9B": "1 bytes of $6B.",
+    "binary_0C9E67": "A dialog line, then the actor header and the script of its actor (code_0C9E80). The choice table at binary_0C9E99 that ChoiceJump reads stays hex.",
+    "binary_0CA024": "1 bytes of $6B.",
+    "binary_0CAAF0": "1 bytes of $6B.",
+    "binary_0CB547": "Two bytes (80 22).",
+    "binary_0CBDFC": "1 bytes of $6B.",
+    "binary_0CC6B2": "1 bytes of $6B.",
+    "binary_0CC70C": "1 bytes of $6B.",
+    "binary_0CD7AF": "1 bytes of $6B.",
+    "binary_0CD7C1": "1 bytes of $6B.",
+    "binary_0CD7FC": "1 bytes of $6B.",
+    "binary_0CD828": "1 bytes of $6B.",
+    "binary_0CE099": "1 bytes of $6B.",
+    "binary_0CE99B": "1 bytes of $6B.",
+    "binary_0CED1E": "1 bytes of $D3.",
+    "binary_0CFDB4": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
+    "binary_0CFE46": "Two copies of an idle loop (COP [Cop84] (#00, #00, #00), COP [Cop8E], BRA back), with a stray $D3 between them, reached by nothing; then the bank-end noise (filler_0CFE59). Probably left over from an earlier build. Kept as hex: typed as Code it would add two labels for a loop nobody runs."
+}

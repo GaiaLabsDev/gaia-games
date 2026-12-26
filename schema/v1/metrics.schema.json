@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/metrics",
+  "title": "metrics/<game>/<region>.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "What `gaia-analysis metrics` measured in a region: counts, offsets and names, never bytes of the ROM. Written by `npm run commit`, never by hand.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "game": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "region": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+    },
+    "folder": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Git's ID of the measured game folder"
+    },
+    "core": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "build"
+      ],
+      "additionalProperties": false
+    },
+    "rom": {
+      "type": "object",
+      "properties": {
+        "sha1": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "sha1",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "enum": [
+        "setup",
+        "started"
+      ]
+    },
+    "test": {
+      "enum": [
+        "pass",
+        "fail",
+        null
+      ]
+    },
+    "mapped": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binary": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "bytes",
+        "of",
+        "binary"
+      ],
+      "additionalProperties": false
+    },
+    "verified": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byTrace": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byReference": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byCheck": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byReview": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disputed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "bytes",
+        "byTrace",
+        "byReference",
+        "byCheck",
+        "byReview",
+        "disputed"
+      ],
+      "additionalProperties": false
+    },
+    "documented": {
+      "type": "object",
+      "properties": {
+        "named": {
+          "type": "object",
+          "properties": {
+            "labels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "labels",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        "described": {
+          "type": "object",
+          "properties": {
+            "blocks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ofBlocks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "routines": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ofRoutines": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "blocks",
+            "ofBlocks",
+            "routines",
+            "ofRoutines"
+          ],
+          "additionalProperties": false
+        },
+        "reviewed": {
+          "type": "object",
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "people": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "agents": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "bytes",
+            "people",
+            "agents"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "named",
+        "described",
+        "reviewed"
+      ],
+      "additionalProperties": false
+    },
+    "agreement": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with": {
+              "$ref": "gaia-games:v1/common#/$defs/region"
+            },
+            "shared": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "conflicts": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "with",
+            "shared",
+            "conflicts"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mapped": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "named": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "of": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "noted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "routines": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reviewed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "parts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unnamedRefs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "bytes",
+          "mapped",
+          "verified",
+          "named",
+          "of",
+          "noted",
+          "routines",
+          "reviewed",
+          "parts",
+          "unnamedRefs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lists": {
+      "type": "object",
+      "properties": {
+        "disputed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unfit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unreferencedData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mixedFillers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        }
+      },
+      "required": [
+        "disputed",
+        "unfit",
+        "conflicts",
+        "unreferencedData",
+        "mixedFillers"
+      ],
+      "additionalProperties": false
+    },
+    "unreferenced": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "places",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "traces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[vtd.]{1,128}$"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "game",
+    "region",
+    "date",
+    "folder",
+    "core",
+    "rom",
+    "stage",
+    "test",
+    "mapped",
+    "verified",
+    "documented",
+    "agreement",
+    "groups",
+    "lists",
+    "unreferenced",
+    "traces",
+    "cells"
+  ],
+  "additionalProperties": false
+}

@@ -8,14 +8,15 @@
   "regions": {
     "us": {
       "title": "Robotrek (USA)",
-      "sha1": "e315830e71cc6da91234813f70835d26802c0ea1"
+      "sha1": "e315830e71cc6da91234813f70835d26802c0ea1",
+      "rom": { "size": 1572864, "crc32": "7ad4aadc", "checksum": "6d44", "complement": "92bb", "checksumMatches": true }
     },
     "jp": {
       "title": "Slap Stick (Japan)",
       "sha1": "af9bcfaa13d2cdbed7d946fcb68e7028210a2489",
+      "rom": { "size": 1572864, "crc32": "53fb163b", "checksum": "e3bb", "complement": "1c44", "checksumMatches": true },
       "extends": "us",
-      "own": ["config", "groups", "copdef"],
-      "unfinished": true
+      "own": ["config", "groups", "copdef"]
     }
   },
   "credits": []

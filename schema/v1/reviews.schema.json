@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/reviews",
+  "title": "notes/<region>/reviews.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Who read which part or file, and what they checked. Written by `gaia-analysis review`.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "by": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "kind": {
+        "enum": [
+          "person",
+          "agent"
+        ]
+      },
+      "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+      },
+      "checked": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "type",
+            "name",
+            "note"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "verified": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 2000
+      },
+      "hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{12}$"
+      }
+    },
+    "required": [
+      "by",
+      "kind",
+      "date",
+      "checked",
+      "hash"
+    ],
+    "additionalProperties": false
+  }
+}

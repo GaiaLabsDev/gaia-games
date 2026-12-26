@@ -110,10 +110,14 @@ Party records are $80 bytes apart ($7E:0000, $0080, $0100, $0180); rs1 names onl
 | `$7E:10A7` | `storyFlags+A` | 1 | flag | confirmed | **Walon Isle / Coral Sea area-condition byte (country ids 20/21).** Area-visibility bits for country ids 20 and 21. High nibble, id 20 (even): 0x10 Kant Isle [broken], 0x20 To Melvir, 0x40 To Ligau Isle; 0x80 unused. Low nibble, id 21 (odd): 0x01 Godongo, 0x02 Jungle, 0x04 Oapu, 0x08 To Coral Sea. The file's 0x7F includes Kant Isle; the six safe bits are 0x6F. |
 | `$7E:10A8` | `storyFlags+B` | 1 | flag | confirmed | **Ligau Isle area-condition byte (country ids 22/23).** Area-visibility bits for country ids 22 and 23. High nibble, id 22 (even): 0x10 To Coral Sea, 0x20 Jelton, 0x40 Mt. Tomae, 0x80 Plains. Low nibble, id 23 (odd): 0x01-0x08 empty slots, not used. The four real maps are 0xF0. |
 | `$7E:10FA` | `savedScenario` | 1 | map | observed | **Saved scenario mirror (write-only).** Saved copy of the cave-overlay scenario value at $13:0C, written by the event script at $1D:B6CF and packed into the saved global block at slot+0x08FA. The cave block uses $13:0C itself for its table lookup; this byte is the persisted mirror. It is not the live selector: a direct snesWorkRam read counter saw no read at $7E:10FA through the JP Aisha Crystal City field, the Y menu or the map-entry banner; a write of 0x03 also produced no read and the party remained Aisha. A block copy into a staging buffer would not trigger the exact-byte counter, so a consumer through a staging copy is not excluded. |
+| `$7E:10FC` | `vehicleRidden` | 1 | index | code | **Vehicle the party rides**, as its NPC slot + 1 (0: none): set by party path bytes $91-$9F and field sub-commands $F9x; while it is set the leader is not drawn and the vehicle NPC moves with the party. $10FB is set to the same value. |
 | `$7E:1125` | `eventRank` | 2 | counter | observed | **Event battle rank.** 16-bit little-endian event rank read when a map forces a world-state check. Editing it changes world state only on entering one of those maps, so it is an input consumed at map load, not a value recomputed while the map is drawn. Sits in the saved global block $7E:1000-$7E:11FB, packing to slot+0x0925. |
-| `$7E:1133` | `placeLabelXY` | 4 | map | confirmed | **Symbol map coordinates, symbols 1-2 (X,Y pairs).** Head of the 48-byte map-symbol coordinate table at $7E:1133-$7E:1162: 24 slots of two bytes, X then Y, at +$02 stride. Live map-15 field values were in the 0x20-0x53 range, with the 12 leading pairs populated and the trailing 12 zero. The field code reads $1127,X and $1128,X (X = 12 reached $1133/$1134) and subtracts the party coordinates $7E:100B/$7E:100C to place the symbol on screen. The table sits inside the saved global block $7E:1000-$7E:11FB. |
-| `$7E:115F` | `placeLabelXY+2C` | 4 | map | observed | **Symbol map coordinates, symbols 23-24 (X,Y pairs).** Tail of the same 24-slot map-symbol coordinate table: two final two-byte X/Y pairs at $7E:115F-$7E:1162. Both pairs read 00 00 in the map-15 field state, completing the 48-byte table that starts at $7E:1133. |
+| `$7E:1127` | `npcX` | 62 | map | code | **Places of the NPC slots.** Two bytes per slot (index slot * 2): npcX at +0, npcY ($1128) at +1, in tiles. Slots 0-5 are the vehicles and party objects (PartyNpcsSetup, the vehicle path bytes), the map's NPCs follow from slot 6 ($1133). Was named placeLabelXY: the "map symbol coordinates" seen in a live field were the NPC places. |
 | `$7E:11A0` | `partyFacingSpeed` | 1 | mode | confirmed | **Field party facing and movement speed.** One byte packing the party's field facing and movement speed. In live field values bit 7 (0x80) is set, the high-nibble low two bits are facing (0 down, 1 up, 2 right, 3 left), and the low nibble is speed (0 slow, 4 normal, 0xF fast): 0x84 down, 0x94 up, 0xA4 right, 0xB4 left at normal speed. The game rewrites facing on directional input while preserving the speed nibble. Recorded facing and speed tests: normal 36-frame right walk moved $7E:100B 0x40 -> 0x43; with the byte forced to 0xAF it moved 0x40 -> 0x49; with 0xA0 it moved 0x40 -> 0x41. |
+| `$7E:11A9` | `fieldCgadsub` | 1 | shadow | code | **CGADSUB of the field.** Set by the map load (from the map colour-math byte $15DD) and by the tints; restored from here. |
+| `$7E:11AB` | `fieldTintColor` | 2 | color | code | **Tint colour in use** (BGR555): copied from tintColor when a tint starts, cleared by Field_TintOff, written to COLDATA again by FieldFixedColorApply. |
+| `$7E:11AD` | `fieldEffectFlags` | 1 | bitfield | code | **Field screen effects running.** Bit 0 fade out, bit 1 fade in, bit 2 colour math rising, bit 3 colour math falling (each cleared by its step routine at the end), bit 7 screen shake (field command $FA sets it, $FB clears it). |
+| `$7E:12F9` | `battleMenuResult` | 1 | index | code | **Result of a battle menu page**: 1 picked, 2 previous page, 3 next page, 4 and 5 jump pages (BattlePageJump); 0 while the page runs. Used by the command, item and spell pages. |
 | `$7E:1300` | `scriptPageSel` | 1 | script engine | observed | **Event-script work page field $13:00.** Page selector for the current map cell. $00:AE8D loads $41, masks $0380 and rotates the three bits down to 0-7 (bits 7-9 of the source pointer become the page number); the other path stores $80 when $161B,Y is $10. Streams use it as a multiplier, stride and address offset across 14 tracked graphs. The castle-prologue state reads $80, the same byte that branch stores. |
 | `$7E:1373` | `scriptCellValue` | 1 | script engine | observed | **Event-script work page field $13:73.** Low byte of the current map-cell value. $00:AE77 takes ($51 mod 10) OR $80; $00:AED4 takes $1619,Y instead. Streams mask it with #$7F and use it as a table index; entries 12/secondary 20 also overwrite it. |
 | `$7E:1374` | `scriptCellOffset` | 1 | script engine | observed | **Event-script work page field $13:74.** Adjacent high byte of the engine cell word, and an offset in its own right: streams add it after scaling with $13:08. With the corrected field/width decoding it is accessed as a byte, not the word the old renderer showed, and the script-jsr target graph also writes it. |
@@ -125,6 +129,11 @@ Party records are $80 bytes apart ($7E:0000, $0080, $0100, $0180); rs1 names onl
 | `$7E:1398` | `scriptWorkPtr` | 2 | script script | observed | **Event-script work page field $13:98.** 16-bit scratch pointer assigned from literals (for example #$0053 and #$0045), stepped by 2 or 13 and dereferenced; entry 0 and the script-jsr target graph copy records through it. |
 | `$7E:139A` | `scriptWorkIndex` | 2 | script script | observed | **Event-script work page field $13:9A.** Scratch pointer built as #$FAC0 + $13:B6 and used as a bit field (`1 shl $13:B8` and `*workIndex` reads); the script-jsr target graph also touches it. |
 | `$7E:139C` | `scriptWorkPtr2` | 2 | script script | observed | **Event-script work page field $13:9C.** Address built as $13:D2 * 2 + $9891 (entry 1 / script-jsr) or $97F5 (script-jsr), then dereferenced; the old `$13:91` wording came from the pre-fix decoding. |
+| `$7E:1400` | `npcTileBits` | 31 | bitfield | code | **Tile bits of each NPC slot**, as leaderTileBits for the leader: bits 3-4 from attribute bits 11-12 of the tiles under it, bit 7 when a tile passes TileAttrCheck (NpcTileBitsUpdate). |
+| `$7E:15EA` | `tintRed` | 1 | color | code | **Tint target, red** (0-31), split from tintColor; tintGreen ($15EB) and tintBlue ($15EC) follow. |
+| `$7E:15ED` | `tintLevelRed` | 1 | color | code | **Tint level now, red,** counted toward tintRed by the tint fades; tintLevelGreen ($15EE) and tintLevelBlue ($15EF) follow. |
+| `$7E:15F6` | `tintColor` | 2 | color | code | **Tint colour** (BGR555) for the field commands TINT_SUB and TINT_ADD/SUB_IN/OUT; Field_FlashWhite sets it to $7FFF. |
+| `$7E:15F9` | `eventNpc` | 1 | index | code | **NPC slot of the running event**: the NPC the party talked to or touched; Field_FaceParty turns it to the party, Field_FaceRestore turns it back. |
 | `$7E:1681` | `worldMapNumber` | 1 | map | confirmed | **Current map number.** Low nibble is the active map id used by the field load and by WriteCountryString. Read 0x08 on the Frontier states, 0x0F on Rosalia, 0x0C on the Valhalland capture, and 0 on the select-button overlay. The Select map's page writer ($00:E7CE) stores one value per page as R/L scroll the regions, and closing the viewer does not restore the field's value, so a state captured on the map screen records the region being viewed rather than the party's map. |
 | `$7E:1687` | `formationPending` | 1 | map | observed | **Party member 1 pending formation cell.** Pending 3x3 formation cell for party member 1. Values 0x50-0x58 (80-88 decimal) select cells 1-9; the six bytes at $7E:1687-$7E:168C cover members 1-6. The byte holds the new placement, not the member's current position. In EN state rs1-en-saved-slot2-20261208.mss all six bytes read 00, i.e. no pending move. |
 | `$7E:1688` | `formationPending+1` | 1 | map | observed | **Party member 2 pending formation cell.** Pending 3x3 formation cell for party member 2; same 0x50-0x58 cell range and pending-placement meaning as member 1. |
@@ -133,10 +142,12 @@ Party records are $80 bytes apart ($7E:0000, $0080, $0100, $0180); rs1 names onl
 | `$7E:168B` | `formationPending+4` | 1 | map | observed | **Party member 5 pending formation cell.** Pending 3x3 formation cell for party member 5; same 0x50-0x58 cell range and pending-placement meaning as member 1. |
 | `$7E:168C` | `formationPending+5` | 1 | map | observed | **Party member 6 pending formation cell.** Pending 3x3 formation cell for party member 6; same 0x50-0x58 cell range and pending-placement meaning as member 1. |
 | `$7E:16B2` | `eventCallStub` | 5 | code | confirmed | **Script CALL stub.** Five bytes the script interpreter rebuilds for every CALL opcode: 22 <lo> <hi> <bank> 60, that is JSL <address taken from the script stream> / RTS. The content is only meaningful while the call is in flight, so the address is a call target, never a routine. |
+| `$7E:16B8` | `startExit` | 1 | index | code | **How the start menu goes on**: set by TextSys_StartExitSet from the stream of the continue or new game menu, read by GameStartContinue: 0 the field, 1 text stream $100 then the field, 2 back to the title. |
 | `$7E:1710` | `soundPointer` | 2 | pointer | code | **Sound pointer.** audio_service `$10` (D = $1700): low word of the long pointer `[$10]` (bank in `soundPointer+2`) and a word pointer `($10)` of its own. |
 | `$7E:1712` | `soundPointer+2` | 1 | pointer | code | **Sound pointer byte** (renamed from rs1's `battle_mode`, 2026-12-23). audio_service runs with D = $1700 and reads it as `$12`: the bank byte of the long pointer `[$10]` that the sample uploads read through (`INC $12` when Y wraps), and the low byte of the word pointer `($12)`. rs1 took it for a scene mode from live values (7 on the field, 8 in battle, $E0 after a battle); those are probably what the last upload left there. Open: check in the emulator. |
 | `$7E:1990` | `eventTextStream` | 2 | script | code | **Text stream of an event.** Event scripts set it before calling event_script_run_text, which runs that stream (EventTextStreamRun). |
 | `$7E:1EE9` | `unknown1EE9` | 1 | timer | confirmed | **Frame countdown.** Rewrites itself every frame, counting down 63, 62, 61 and so on. A loop counter or delay, not game state. |
+| `$7E:FE00` | `tileAnimSwapBytes` | 4 | buffer | code | **Mirrored bytes of tile animation kind 6.** MapTileAnim6Step keeps here the bytes of one pixel row, each mirrored through bit_reverse_table, while it swaps two rows. |
 | `$7F:600C` | `partyBattleStatusFlags` | 2 | bitfield | observed | **Party battle status flags (unit 0).** The same 16-bit status word as party record +$0C..+$0D, copied into battle unit 0 at $7F:600C. The display consumer at $03:B87E loops the 16 unit records, reads this word, shifts to the highest set bit and calls $03:B8A3, which turns the bit and the +$6C placement word into a four-byte sprite descriptor in $7F:5350/$7F:53B0. $09:F540 supplies the full word to battle logic. The consumer is observed; the individual bit-to-icon labels remain reported from Tiger's Nest page 28. |
 | `$7F:600E` | `partyBattleHp` | 2 | stat | confirmed | **Party battle HP (unit 0, current).** Current HP of party unit 0 during a battle, 16-bit little-endian. The other three units repeat every 0x100 bytes: $7F:610E, $7F:620E and $7F:630E. Each slot's max HP is the same slot at +0x10. |
 | `$7F:8000` | `displayObjectRequestArray` | 1 | buffer | observed | **Display-object spawn request array (32 request bytes, each a script id).** 32-byte request array at $7F:8000, one byte per request position. A nonzero byte is a display-object script id (0-255): $02:8776 walks positions 0-31 with X and calls $02:874A with the byte in A and the position in B. $02:874A masks A to a byte, shifts left to 2*id, reads the word at $1E:D0F8,X and creates a $1E display-object node through $02:86DF. The position is pushed to $01 and never read (the only $01 accesses in $86DF-$87AD are that push and its pop), so it only orders the loop; any position can request any id and the same id can appear more than once. A zero byte requests nothing, so id $00 is unreachable through this array. The first 32 ids are the first 32 words of the 256-word table at $1E:D0F8-$1E:D2F7; their pointers and first bytes are in RUNBOOK 5.22.2. The writer is the event interpreter's copy opcode $00:DF02, which stages the destination in $1649/$164B, the length in $164C and the source at $164E; the $1F sub-command then runs the copy handler $00:E0BB, which copies up to three bytes per invocation through STA [$69] at $00:E0E2. The screen routines $02:88C4 and $02:891B only consume the array through $02:8776. RUNBOOK 5.22.3 names the on-screen behaviour of all 32 ids. |
@@ -150,7 +161,7 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
 - `temp` + address (136): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, the sprite build bytes of field_npc_sprites, and field bytes ($1800, $1802, $1896, $1899-$18CC) that each routine using them writes before it reads them, or that one routine hands to the ones it calls (map plotting, the tile animation, the NPC drawing) (map plotting, tile atlas, row and column writers, NPC steps). Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1800, $1802, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18FA.
-- `field` + address (6): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18D9 (the map record byte the row writers use for tiles outside the map, not proven), $18E6-$18E7, $18ED, $18FF.
+- `field` + address (3): field variables (D = $1800) whose role is not read yet: $1887 (scratch of MapBuild and Field_RunPartyPath), $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -291,12 +302,15 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18D2` | `$D2` | `tileAnimDmaSource` | Address in bank $7E that the DMA of a map tile animation reads from ($40 tile bytes, or 32 palette bytes); set with tileAnimDmaDest |
 | `$18D6` | `$D6` | `leaderOamIndex` | OAM offset of the leader's sprites |
 | `$18D8` | `$D8` | `mapTileset` | Tileset of the map (record byte 4); FieldCmd_Map sets mapAtlasStart and tileAtlasOffset to it x $100 |
+| `$18D9` | `$D9` | `mapOutsideByte` | Record byte 5: the map byte that the row and column writers use for cells outside the map, drawn as a map byte would be; a block other than 0 in 42 of the 227 maps |
 | `$18DA` | `$DA` | `mapPaletteSet` | Palette set of the map (record byte 6); x $100 gives paletteSource for FieldBgPaletteLoad and the tile animation palettes |
 | `$18DD` | `$DD` | `screenShakeX` | Horizontal shake of the field: while bit 7 of $11AD is set, FieldFrameCountersStep sets it to 2 or 0 every 4 frames; it is added to BG2HOFS (FieldScrollApply, FieldScrollApplyH) and to the x of the NPC and leader sprites; FieldSub_ScreenEffect clears it with the bit. Read as a word, so $18DE stays 0 |
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
 | `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
-| `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors |
+| `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors and field_tile_attributes (tileset * $100) |
+| `$18E6` | `$E6` | `mapPriorityBlock` | Block drawn, with the priority bit, for map bytes of $80 or more on the first layer (MapRowTileA0, MapColumnTileA0); a record byte that follows when bit 2 of mapFlags is set, else kept from the map before |
+| `$18E7` | `$E7` | `mapPriorityBlockAlt` | The same for the other version of the writers (bit 6 of fieldFlags: MapRowTileA1, MapColumnTileA1), for map bytes below $80 |
 | `$18E8` | `$E8` | `mapRecordPointer` | Offset of the map record in bank $18 |
 | `$18EA` | `$EA` | `mapArgsPointer` | Offset in bank $18 of the record's stream arguments (FieldCmd_Map, after the sections); MapBuildRun steps it on by 2 for each word an opcode takes, MapPlotRecord and MapPlotPatternRecord read from it |
 | `$18EC` | `$EC` | `mapObjectSet` | Object set of the map (record section _object_set, MapRecordLoad); FieldTilesetLoad takes it x $30 as tilesetOffset |
@@ -308,7 +322,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 
 ## Display engine RAM at $7F:8020 (2026-12-25)
 
-Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`palette819A`, `unknown81A4`) have no known role yet.
+Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`stripPalette`, `windowPriorityAllowed`) have no known role yet.
 
 | Address | Name | Use |
 |---|---|---|
@@ -327,13 +341,13 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8186` | `coldataShadow` | COLDATA value; `$8187` (`coldataWritten`) holds the last one written |
 | `$7F:8188` | `bg1Scroll` | BG1 scroll record (+$04 X, +$06 Y) |
 | `$7F:8198` | `tilePatternBuffer` | $800 bytes, uploaded to VRAM $4000 |
-| `$7F:819A` | `palette819A` | Palette address (Palette819A_*) |
-| `$7F:819C` | `palette819C` | Palette address (Palette819C_*) |
+| `$7F:819A` | `stripPalette` | Palette slot of the backdrop strip (BackdropDraw, display op $DB; StripPalette_*); $7F:8440 in a Mazewood battle |
+| `$7F:819C` | `backdropPalette` | Palette slot of the backdrop (BackdropLoad, display op $DC; BackdropPalette_*); $7F:8420 in a Mazewood battle |
 | `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
 | `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
-| `$7F:81A4` | `unknown81A4` | 1 when SetTileRowFlag gets 5, 6 or $0D |
-| `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
-| `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
+| `$7F:81A4` | `windowPriorityAllowed` | 1 for backdrops 5, 6 and $0D (BackdropSetWindowPriority): window tiles keep their priority bit; 0 clears it (WindowWriteMapPlain/Special) |
+| `$7F:81A6` | `vramOwnerIds` | $20 bytes: byte n has one bit per kind (0-3) for owner id n of that kind in use (VramOwnerIdAlloc) |
+| `$7F:81C6` | `vramTileOwners` | Pointer to the $320-byte owner map of the VRAM tiles the display code hands out: one byte per 8 x 8 tile, 0 free, else the owner id (VramTilesAlloc, VramTilesFree) |
 | `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |
 | `$7F:81CA` | `transferQueue` | $80 bytes, committed copies of the entries |
 | `$7F:81CC` | `transferQueueCount` | Entries waiting (CommitTransferEntry waits at 8) |
@@ -358,12 +372,12 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8214` | `mapPriorityLimit` | Map buffer address below which tiles get the priority bit |
 | `$7F:8216` | `objectSlots` | $800 bytes (ObjectSlotAllocCore) |
 | `$7F:8218` | `spriteChainNodes` | $280 bytes, $4F nodes of 8; `$821A` (`spriteChainFree`) heads the free list |
-| `$7F:821C` | `spriteDescriptorSlots` | 8 slots of 8 bytes, up to $825B |
+| `$7F:821C` | `spriteSheetSlots` | 8 words: addresses of the sprite sheets (3bpp tiles) a piece picks with bits 5-7; SpriteBuffersInit clears $40 bytes from here |
 | `$7F:825C` | `objectPalette` | Sprite palette; `$825E` (`objectPaletteAlt`) the one a frame picks with bit 7 |
 | `$7F:8260` | `spriteCanvasCache` | $100 bytes |
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
-The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteDescriptorSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `vramOwnerIds` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
 
 ## Records in RAM (records.json, 2026-12-25)
 
@@ -371,11 +385,11 @@ Records in the display engine heap have no fixed address: the code reaches them 
 
 | Record | Reached through | Size | Fields |
 |---|---|---|---|
-| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, sprite +$10, window +$12, tileX +$14, tileY +$15 (map tile of the window) |
+| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, unit +$10 (its battle unit, a monster), window +$12, tileX +$14, tileY +$15 (map tile of the window) |
 | `windowObject` | `windowViewSlots` | $10, 5 slots | template +$00 (address of the $1E:8A08 record), id +$02, flags +$03, palette +$04, tilemap +$06, width +$08, height +$09, posX +$0A, posY +$0B (tiles), openCount +$0C, tiles +$0E (tile buffer) |
 | `displayRecord` | `displayObjectArrayPtr` | $40, 64 nodes at displayObjectPool | inUse +$00, flags +$01, counter +$02, busy +$03, posX +$04, posY +$06, width +$08, height +$09, script +$0A, scriptBank +$0C, object +$10, objectSlot +$12, firstChild +$14, prev +$16, next +$18, field1A +$1A (role open), stackOffset +$1D, stack +$1E |
 | `spriteRecord` | `spriteRecords` | $10, in a $800-byte pool | flags +$00 (bits 6-7 flip, bit 1 size), posY +$01, posX +$02 (word, bit 8 in +$03), tile +$04, tileHigh +$05 (bit 0), palette +$06, oamIndex +$07, order +$08, priority +$09, inUse +$0A (UpdateOamShadow, RebuildOamShadow) |
-| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); field10, field12, field14, field15, field18 mean different things per kind |
+| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); unit +$10 (its battle unit); row +$18 (the formation row of an actor, 0-2, 4 when out, the callers move the place +$70 of its unit by the same step; slot +$19); field12, field14, field15 mean different things per kind |
 | `objectSlot` | `objectSlots` | a sprite object (displayRecord.objectSlot) | inUse +$00, attr +$01 (flip bits 6-7), posX +$04, posY +$06, canvas +$10, chain +$12, pieceCount +$14, palette +$15, field16 +$16 (role open), originX +$1E, originY +$1F |
 | `battleUnit` | the long pointer `temp121C` ($1C-$1E), after BattleUnitPointer | $100, at $7F:6000 | itemSlots +$45 (15 pairs), place +$70, action +$71, actionTechnique +$72, actionTarget +$73, actionSlot +$74, savedAction +$7B, savedTechnique +$7C, savedTarget +$7D (docs/code/battle-menus.md) |
 

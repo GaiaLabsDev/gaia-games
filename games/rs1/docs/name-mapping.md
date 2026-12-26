@@ -116,6 +116,8 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | C2 | `PARTY_SPEED2` | Bits 2-3 of $11A0 | derived |
 | C3 | `PARTY_SPEED3` | Bits 2-3 of $11A0 | derived |
 | E2 | `TINT_OFF` | No tint | read |
+| E3 | (number kept) | Same as F3: the added colour fades in | read |
+| E4 | (number kept) | Same as E5 | read |
 | E5 | `TINT_SUB` | Subtract the colour in $15F6 at once | read |
 | F0 | `FADE_IN` | Brightness 0 to 15 | read |
 | F1 | `FADE_OUT` | Brightness 15 to 0 | read |
@@ -128,7 +130,7 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | FE | `MOSAIC_DARKEN` | Mosaic grows while the picture darkens | read |
 | FF | `FLASH_WHITE` | 64 frames of white flashes, then a fade from white | read |
 | 1n-8n | (number kept) | Walk or turn the party one path step (section 3) | read |
-| FA, FB | (number kept) | Set and clear bit 7 of $11AD; the effect is an open question | open |
+| FA, FB | (number kept) | Screen shake on and off (bit 7 of $11AD): BG1/BG2 move 2 pixels sideways every 4 frames | read |
 
 ## 3. Path steps (operands of `[MOVE]`)
 
@@ -320,12 +322,12 @@ Script variables (`$13xx`):
 |---|---|---|
 | 129 `do_nop_1_XX`, `do_nop_2_XX` | one family `do_unused_XX` | None is used by a decoded script |
 | `do_blit_a`, `_b`, `_c`, `_d` | `do_draw_..` with what differs | Used 240, 3, 4 and 1 times. Read $02:A708, $A7DD, $A74F and $A796 side by side |
-| `do_descriptor_load_a`, `_b` | `do_descriptor_load_..` with what differs | 173 and 18 uses. $02:A642 and $A61C |
-| `do_palette_a`, `_b` | `do_palette_..` with what differs | 104 and 5 uses. $02:9584 and $9551 |
-| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_link_index_00`, `_11`, `_12` | They call $09:E9FF, Class2AssignLinkIndex |
-| `do_class_2_call_c55b`, `_c560` | `do_free_object`, `do_destroy_object` | Targets $09:E867 and $E8C8. Check the arguments |
-| `do_actor_call_XXXX`, `do_buffer_call_XXXX`, `do_timed_...XXXX` | open | Never used in a decoded script. The address stays until the target is named |
-| `do_call_sub_script_9c7d`, `_9cb3` | open | 1 and 0 uses |
+| `do_descriptor_load_a`, `_b`, `do_descriptor_clear_and_load` | `do_sheet_add`, `do_sheet_add_b`, `do_sheets_reset_add` | Done (r138) |
+| `do_palette_a`, `_b` | `do_rebuild_frame`, `do_rebuild_shown_frame` | Done (r138): op $00 rebuilds the hidden frame and shows it next pass, op $01 the shown frame at once |
+| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_pose_00`, `_11`, `_12` | Done (r138); they call DisplayObjectPoseSet |
+| `do_class_2_call_c55b`, `_c560`, `do_toggle_class_2_flag` | `do_free_display_object`, `do_unload`, `do_reload` | Done (r138) |
+| `do_actor_call_XXXX`, `do_buffer_call_XXXX`, `do_timed_...XXXX` | named after their handlers | Done (r138), with the BG1/BG2 scroll, shake and map-shift ops |
+| `do_call_sub_script_9c7d`, `_9cb3` | `do_call_window_open_script`, `do_call_window_close_script` | Done (r138) |
 | `display_object_NN` (101 script labels) | `effect_NN_<what it shows>` | Needs the spell or technique that requests the id. Until then keep the number, which is the script id |
 | `do_script_XXXXXX` (287 labels) | `effect_NN_part_M` | Number them below the script that spawns them |
 
@@ -600,8 +602,8 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:10A8 | `area_condition_10a8` | storyFlags + $b | confirmed |
 | $7E:10FA | `saved_scenario_mirror` | savedScenario | observed |
 | $7E:1125 | `event_rank` | eventRank | observed |
-| $7E:1133 | `symbol_coords_01_02` | placeLabelXY | confirmed |
-| $7E:115F | `symbol_coords_23_24` | placeLabelXYLast | observed |
+| $7E:1133 | `symbol_coords_01_02` | npcX+C | confirmed |
+| $7E:115F | `symbol_coords_23_24` | npcX+38 | confirmed |
 | $7E:11A0 | `field_facing_speed` | partyFacingSpeed | confirmed |
 | $7E:1681 | `map_number` | worldMapNumber | confirmed |
 | $7E:1687 | `party_placement_member_1` | formationPending + (1 - 1) | observed |
@@ -826,7 +828,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AFAC | `Bank00_Routine_AFAC` |  | `TextCmd_Down` | derived |
 | $AFBE | `Bank00_Routine_AFBE` |  | `TextCmd_Left` | derived |
 | $AFC9 | `Bank00_Routine_AFC9` |  | `TextCmd_Right` | derived |
-| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_Linespace` | derived |
+| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_CursorOrigin` | derived |
 | $B007 | `Bank00_Routine_B007` |  | `TextCmd_Clearbox` | derived |
 | $B059 | `Bank00_Routine_B059` |  | `TextCmd_Drawbox` | derived |
 | $B19E | `Bank00_Routine_B19E` |  | `UploadFrameTilemap` | read |
@@ -985,24 +987,24 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DFD4 | `EventOp_03_CallScript` | `EventOp_03_CallCode` | `EventOp_CallCode` | read |
 | $E007 | `Bank00_Thunk_E007` | `EventStep_Far` | `EventStep_Far` | read |
 | $E00A | `EventOp_04_SetOperandBank` | same | `EventOp_SetBank` | read |
-| $E058 | `EventExecute_Entry_31` | same | `EventExpr_Store` | read |
+| $E058 | `EventExpr_Store` | same | `EventExpr_Store` | read |
 | $E0BB | `EventInterpreter_CopyHandler` | same | `EventInterpreter_CopyHandler` | kept |
 | $E13E | `Bank00_Routine_E13E` |  | `AdvanceEventPointer1_Far_00E13E` | read |
 | $E174 | `Bank00_Routine_E174` |  | `AdvanceEventPointer1_Far_00E174` | read |
 | $E177 | `Bank00_Routine_E177` |  | `AdvanceEventPointer1_Far_00E177` | read |
-| $E17D | `EventExecute_Entry_00` | same | `EventExpr_Push` | read |
-| $E18F | `EventExecute_Entry_01` | same | `EventExpr_Mul` | read |
-| $E223 | `EventExecute_Entry_02` | same | `EventExpr_Div` | read |
-| $E274 | `EventExecute_Entry_03` | same | `EventExpr_Add` | read |
-| $E291 | `EventExecute_Entry_04` | same | `EventExpr_Sub` | read |
-| $E29A | `EventExecute_Entry_17` | same | `EventExpr_SubClampZero` | read |
-| $E2AE | `EventExecute_Entry_05` | same | `EventExpr_And` | read |
-| $E2CA | `EventExecute_Entry_06` | same | `EventExpr_Or` | read |
-| $E2E6 | `EventExecute_Entry_07` | same | `EventExpr_AndNot` | read |
-| $E307 | `EventExecute_Entry_08` | same | `EventExpr_Xor` | read |
-| $E323 | `EventExecute_Entry_09` | same | `EventExpr_Not` | read |
-| $E33E | `EventExecute_Entry_10` | same | `EventExpr_Shr` | read |
-| $E357 | `EventExecute_Entry_11` | same | `EventExpr_Shl` | read |
+| $E17D | `EventExpr_Load` | same | `EventExpr_Load` | read |
+| $E18F | `EventExpr_Mul` | same | `EventExpr_Mul` | read |
+| $E223 | `EventExpr_Div` | same | `EventExpr_Div` | read |
+| $E274 | `EventExpr_Add` | same | `EventExpr_Add` | read |
+| $E291 | `EventExpr_Sub` | same | `EventExpr_Sub` | read |
+| $E29A | `EventExpr_SubClampZero` | same | `EventExpr_SubClampZero` | read |
+| $E2AE | `EventExpr_And` | same | `EventExpr_And` | read |
+| $E2CA | `EventExpr_Or` | same | `EventExpr_Or` | read |
+| $E2E6 | `EventExpr_Nand` | same | `EventExpr_Nand` | read |
+| $E307 | `EventExpr_Xor` | same | `EventExpr_Xor` | read |
+| $E323 | `EventExpr_Not` | same | `EventExpr_Not` | read |
+| $E33E | `EventExpr_Shr` | same | `EventExpr_Shr` | read |
+| $E357 | `EventExpr_Shl` | same | `EventExpr_Shl` | read |
 | $E36D | `EventExecute_Default` | same | `EventExpr_Variable` | read |
 | $E42A | `EventOperand_Decode` | same | `ReadEventOperand` | read |
 | $E4A9 | `Bank00_Routine_E4A9` |  | `ReadEventByte` | read |
@@ -1160,102 +1162,102 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8182 | `Bank02_Thunk_8182` | `HeapAlloc_Far` | `AdvanceScriptPointer_Far` | probable |
 | $8186 | `Bank02_Routine_8186` |  | `AdvanceScriptPointer` | probable |
 | $81AE | `Bank02_Thunk_81AE` | `HeapFree_Far` | `HeapFree_Far` | open |
-| $895C | `Bank02_DisplayObject_PushByte` | `DisplayObjectOp_PushByte` | `PushByte` | kept |
-| $8984 | `Bank02_DisplayObject_PopByte` | `DisplayObjectOp_PopByte` | `PopByte` | kept |
-| $89A5 | `Bank02_DisplayObject_PushWord` | `DisplayObjectOp_PushWord` | `PushWord` | kept |
-| $89CC | `Bank02_DisplayObject_PopWord` | `DisplayObjectOp_PopWord` | `PopWord` | kept |
-| $89F6 | `Bank02_DisplayObject_SetNodeXYFromAux` | `DisplayObjectOp_SetNodeXYFromAux` | `SetNodeXYFromAux` | kept |
-| $8A22 | `Bank02_DisplayObject_CopyNodeXYFromDescriptor` | `DisplayObjectOp_CopyNodeXYFromDescriptor` | `CopyNodeXYFromDescriptor` | kept |
-| $8A3E | `Bank02_DisplayObject_SetAuxXYFromNode` | `DisplayObjectOp_SetAuxXYFromNode` | `SetAuxXYFromNode` | kept |
-| $8A71 | `Bank02_DisplayObject_StoreNodeXYToDescriptor` | `DisplayObjectOp_StoreNodeXYToDescriptor` | `StoreNodeXYToDescriptor` | kept |
-| $8A8D | `Bank02_DisplayObject_PushCallFrameAndSwitch` | `DisplayObjectOp_PushCallFrameAndSwitch` | `PushCallFrameAndSwitch` | kept |
-| $8ACC | `Bank02_DisplayObject_PopCallFrameAndReturn` | `DisplayObjectOp_PopCallFrameAndReturn` | `PopCallFrameAndReturn` | kept |
-| $8B09 | `Bank02_DisplayObject_ReadNodeStackByte` | `DisplayObjectOp_ReadNodeStackByte` | `ReadNodeStackByte` | kept |
-| $8B35 | `Bank02_DisplayObject_PushPositionRecord` | `DisplayObjectOp_PushPositionRecord` | `PushPositionRecord` | kept |
-| $8B64 | `Bank02_DisplayObject_PopPositionRecord` | `DisplayObjectOp_PopPositionRecord` | `PopPositionRecord` | kept |
+| $895C | `Bank02_DisplayObject_PushByte` | `DisplayRecordPushByte` | `PushByte` | kept |
+| $8984 | `Bank02_DisplayObject_PopByte` | `DisplayRecordPopByte` | `PopByte` | kept |
+| $89A5 | `Bank02_DisplayObject_PushWord` | `DisplayRecordPushWord` | `PushWord` | kept |
+| $89CC | `Bank02_DisplayObject_PopWord` | `DisplayRecordPopWord` | `PopWord` | kept |
+| $89F6 | `Bank02_DisplayObject_SetNodeXYFromAux` | `DisplayRecordCenterOnLinked` | `SetNodeXYFromAux` | kept |
+| $8A22 | `Bank02_DisplayObject_CopyNodeXYFromDescriptor` | `DisplayRecordPosFromObject` | `CopyNodeXYFromDescriptor` | kept |
+| $8A3E | `Bank02_DisplayObject_SetAuxXYFromNode` | `DisplayObjectPosFromRecord` | `SetAuxXYFromNode` | kept |
+| $8A71 | `Bank02_DisplayObject_StoreNodeXYToDescriptor` | `DisplayRecordPosToObject` | `StoreNodeXYToDescriptor` | kept |
+| $8A8D | `Bank02_DisplayObject_PushCallFrameAndSwitch` | `DisplayRecordCallScript` | `PushCallFrameAndSwitch` | kept |
+| $8ACC | `Bank02_DisplayObject_PopCallFrameAndReturn` | `DisplayRecordReturn` | `PopCallFrameAndReturn` | kept |
+| $8B09 | `Bank02_DisplayObject_ReadNodeStackByte` | `DisplayRecordPeekByte` | `ReadNodeStackByte` | kept |
+| $8B35 | `Bank02_DisplayObject_PushPositionRecord` | `DisplayRecordPushPos` | `PushPositionRecord` | kept |
+| $8B64 | `Bank02_DisplayObject_PopPositionRecord` | `DisplayRecordPopPos` | `PopPositionRecord` | kept |
 | $8B94 | `Bank02_DisplayObject_Nop1` | `DisplayObjectOp_Nop1` | `DisplayObjectOp_Nop1` | probable |
 | $8BA9 | `Bank02_DisplayObject_Nop2` | `DisplayObjectOp_Nop2` | `DisplayObjectOp_Nop2` | probable |
-| $8BBF | `Bank02_DisplayObject_ReturnDataPlus3` | `DisplayObjectOp_ReturnDataPlus3` | `DisplayObjectOp_ReturnDataPlus3` | kept |
-| $8BD6 | `Bank02_DisplayObject_ReturnDataPlus4` | `DisplayObjectOp_ReturnDataPlus4` | `DisplayObjectOp_ReturnDataPlus4` | kept |
-| $8BEE | `Bank02_DisplayObject_ReturnDataPlus5` | `DisplayObjectOp_ReturnDataPlus5` | `DisplayObjectOp_ReturnDataPlus5` | kept |
-| $8C07 | `Bank02_DisplayObject_CallSelector` | `DisplayObjectOp_CallSelector` | `DisplayObjectOp_CallSelector` | kept |
-| $8C39 | `Bank02_DisplayObject_ReturnFromSelector` | `DisplayObjectOp_ReturnFromSelector` | `DisplayObjectOp_ReturnFromSelector` | kept |
-| $8C63 | `Bank02_DisplayObject_PushNodePosition` | `DisplayObjectOp_PushNodePosition` | `PushNodePosition` | kept |
-| $8C7C | `Bank02_DisplayObject_PopNodePosition` | `DisplayObjectOp_PopNodePosition` | `PopNodePosition` | kept |
+| $8BBF | `Bank02_DisplayObject_ReturnDataPlus3` | `DisplayObjectOp_Nop3` | `DisplayObjectOp_Nop3` | kept |
+| $8BD6 | `Bank02_DisplayObject_ReturnDataPlus4` | `DisplayObjectOp_Nop4` | `DisplayObjectOp_Nop4` | kept |
+| $8BEE | `Bank02_DisplayObject_ReturnDataPlus5` | `DisplayObjectOp_Nop5` | `DisplayObjectOp_Nop5` | kept |
+| $8C07 | `Bank02_DisplayObject_CallSelector` | `DisplayObjectOp_Call` | `DisplayObjectOp_Call` | kept |
+| $8C39 | `Bank02_DisplayObject_ReturnFromSelector` | `DisplayObjectOp_Return` | `DisplayObjectOp_Return` | kept |
+| $8C63 | `Bank02_DisplayObject_PushNodePosition` | `DisplayObjectOp_PushPos` | `PushNodePosition` | kept |
+| $8C7C | `Bank02_DisplayObject_PopNodePosition` | `DisplayObjectOp_PopPos` | `PopNodePosition` | kept |
 | $8C95 | `Bank02_DisplayObject_RepeatStart` | `DisplayObjectOp_RepeatStart` | `DisplayObjectOp_RepeatStart` | kept |
 | $8CCA | `Bank02_DisplayObject_RepeatEnd` | `DisplayObjectOp_RepeatEnd` | `DisplayObjectOp_RepeatEnd` | kept |
-| $8D02 | `Bank02_DisplayObject_PushReturnAndContinue` | `DisplayObjectOp_PushReturnAndContinue` | `DisplayObjectOp_PushReturnAndContinue` | kept |
-| $8D2F | `Bank02_DisplayObject_LoopToFrame1C` | `DisplayObjectOp_LoopToFrame1C` | `DisplayObjectOp_LoopToFrame1C` | kept |
+| $8D02 | `Bank02_DisplayObject_PushReturnAndContinue` | `DisplayObjectOp_LoopMark` | `DisplayObjectOp_LoopMark` | kept |
+| $8D2F | `Bank02_DisplayObject_LoopToFrame1C` | `DisplayObjectOp_LoopBack` | `DisplayObjectOp_LoopBack` | kept |
 | $8D4C | `Bank02_DisplayObject_WaitForChildren` | `DisplayObjectOp_WaitForChildren` | `DisplayObjectOp_WaitForChildren` | kept |
-| $8D70 | `Bank02_DisplayObject_WaitOnAB02` | `DisplayObjectOp_WaitCounterDelta` | `DisplayObjectOp_WaitCounterDelta` | read |
-| $8D9D | `Bank02_DisplayObject_TailJump` | `DisplayObjectOp_TailJump` | `DisplayObjectOp_TailJump` | kept |
-| $8DB0 | `Bank02_DisplayObject_ClassGate` | `DisplayObjectOp_ClassGate` | `DisplayObjectOp_ClassGate` | kept |
-| $8DDC | `Bank02_DisplayObject_CallSubScript` | `DisplayObjectOp_CallSubScript` | `DisplayObjectOp_CallSubScript` | kept |
-| $8DFC | `Bank02_DisplayObject_PopCallFrame` | `DisplayObjectOp_PopCallFrame` | `PopCallFrame` | kept |
-| $8E15 | `Bank02_DisplayObject_SpawnChildAliasFE` | `DisplayObjectOp_SpawnChildAliasFE` | `DisplayObjectOp_SpawnChildAliasFE` | kept |
-| $8E40 | `Bank02_DisplayObject_EndFreeNode` | `DisplayObjectOp_EndFreeNode` | `DisplayObjectOp_EndFreeNode` | kept |
-| $8E52 | `Bank02_DisplayObject_ScaledBusyCounter` | `DisplayObjectOp_ScaledBusyCounter` | `DisplayObjectOp_ScaledBusyCounter` | kept |
+| $8D70 | `Bank02_DisplayObject_WaitOnAB02` | `DisplayObjectOp_WaitTransfers` | `DisplayObjectOp_WaitTransfers` | read |
+| $8D9D | `Bank02_DisplayObject_TailJump` | `DisplayObjectOp_Jump` | `DisplayObjectOp_Jump` | kept |
+| $8DB0 | `Bank02_DisplayObject_ClassGate` | `DisplayObjectOp_JumpUnlessKind2` | `DisplayObjectOp_JumpUnlessKind2` | kept |
+| $8DDC | `Bank02_DisplayObject_CallSubScript` | `DisplayObjectOp_CallFar` | `DisplayObjectOp_CallFar` | kept |
+| $8DFC | `Bank02_DisplayObject_PopCallFrame` | `DisplayObjectOp_ReturnFar` | `PopCallFrame` | kept |
+| $8E15 | `Bank02_DisplayObject_SpawnChildAliasFE` | `DisplayObjectOp_SpawnChildHere` | `DisplayObjectOp_SpawnChildHere` | kept |
+| $8E40 | `Bank02_DisplayObject_EndFreeNode` | `DisplayObjectOp_End` | `DisplayObjectOp_End` | kept |
+| $8E52 | `Bank02_DisplayObject_ScaledBusyCounter` | `DisplayObjectOp_WaitRandom` | `DisplayObjectOp_WaitRandom` | kept |
 | $8E8C | `Bank02_DisplayObject_BusyArg` | `DisplayObjectOp_BusyArg` | `DisplayObjectOp_BusyArg` | kept |
 | $8EC3 | `Bank02_DisplayObject_Busy1` | `DisplayObjectOp_Busy1` | `DisplayObjectOp_Busy1` | kept |
 | $8EE2 | `Bank02_DisplayObject_Busy2` | `DisplayObjectOp_Busy2` | `DisplayObjectOp_Busy2` | kept |
-| $8F01 | `Bank02_DisplayObject_ClearHideBit` | `DisplayObjectOp_ClearHideBit` | `DisplayObjectOp_ClearHideBit` | kept |
-| $8F4A | `Bank02_DisplayObject_ShowAllNodes` | `DisplayObjectOp_ShowAllNodes` | `DisplayObjectOp_ShowAllNodes` | kept |
-| $8F84 | `Bank02_DisplayObject_HideUnlessSoleNode` | `DisplayObjectOp_HideUnlessSoleNode` | `DisplayObjectOp_HideUnlessSoleNode` | kept |
-| $8FD4 | `Bank02_DisplayObject_ScrollCompare` | `DisplayObjectOp_ScrollCompare` | `DisplayObjectOp_ScrollCompare` | kept |
-| $9008 | `Bank02_DisplayObject_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | kept |
-| $906F | `Bank02_DisplayObject_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | kept |
-| $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | kept |
-| $9173 | `Bank02_DisplayObject_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | kept |
+| $8F01 | `Bank02_DisplayObject_ClearHideBit` | `DisplayRecordsWakeAtTarget` | `DisplayRecordsWakeAtTarget` | kept |
+| $8F4A | `Bank02_DisplayObject_ShowAllNodes` | `DisplayObjectOp_WakeAll` | `DisplayObjectOp_WakeAll` | kept |
+| $8F84 | `Bank02_DisplayObject_HideUnlessSoleNode` | `DisplayObjectOp_WaitUnlessAlone` | `DisplayObjectOp_WaitUnlessAlone` | kept |
+| $8FD4 | `Bank02_DisplayObject_ScrollCompare` | `DisplayObjectOp_SlotMoveToward` | `DisplayObjectOp_SlotMoveToward` | kept |
+| $9008 | `Bank02_DisplayObject_Spawn6Children` | `DisplayObjectOp_SpawnOnParty` | `DisplayObjectOp_SpawnOnParty` | kept |
+| $906F | `Bank02_DisplayObject_Spawn6Or1Child` | `DisplayObjectOp_SpawnOnPartyOrUnit0` | `DisplayObjectOp_SpawnOnPartyOrUnit0` | kept |
+| $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_SpawnOnListedUnits` | `DisplayObjectOp_SpawnOnListedUnits` | kept |
+| $9173 | `Bank02_DisplayObject_Spawn16Children` | `DisplayObjectOp_SpawnOnFallenMonsters` | `DisplayObjectOp_SpawnOnFallenMonsters` | kept |
 | $91E1 | `Bank02_DisplayObject_SpawnChild` | `DisplayObjectOp_SpawnChild` | `DisplayObjectOp_SpawnChild` | kept |
-| $9219 | `Bank02_DisplayObject_FlushSpawnRequests` | `DisplayObjectOp_FlushSpawnRequests` | `DisplayObjectOp_FlushSpawnRequests` | kept |
-| $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | kept |
-| $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | kept |
-| $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | kept |
+| $9219 | `Bank02_DisplayObject_FlushSpawnRequests` | `DisplayObjectOp_SpawnAtListedUnits` | `DisplayObjectOp_SpawnAtListedUnits` | kept |
+| $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnChildInRect` | `DisplayObjectOp_SpawnChildInRect` | kept |
+| $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnChildRandomX` | `DisplayObjectOp_SpawnChildRandomX` | kept |
+| $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnChildInArea` | `DisplayObjectOp_SpawnChildInArea` | kept |
 | $9412 | `Bank02_DisplayObject_CallBank04_8004` | `DisplayObjectSoundCommand` | `DisplayObjectSoundCommand` | read |
-| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_SoundCommand` | `DisplayObjectOp_SoundCommand` | read |
+| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_PlaySong` | `DisplayObjectOp_PlaySong` | read |
 | $946D | `Bank02_DisplayObject_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | kept |
 | $948D | `Bank02_DisplayObject_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | kept |
 | $94D0 | `Bank02_DisplayObject_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | kept |
 | $9502 | `Bank02_DisplayObject_TimedSpawnLoop` | `DisplayObjectOp_TimedSpawnLoop` | `DisplayObjectOp_TimedSpawnLoop` | kept |
-| $9551 | `Bank02_DisplayObject_PaletteB` | `DisplayObjectOp_PaletteB` | `DisplayObjectOp_PaletteB` | probable |
-| $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_PaletteA` | `DisplayObjectOp_PaletteA` | probable |
-| $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_AnimationTick` | `DisplayObjectOp_AnimationTick` | kept |
-| $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | kept |
-| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_AssignLinkIndex11` | `DisplayObjectOp_AssignLinkIndex11` | read |
-| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_AssignLinkIndex12` | `DisplayObjectOp_AssignLinkIndex12` | read |
-| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_AssignLinkIndex00` | `DisplayObjectOp_AssignLinkIndex00` | read |
-| $96EB | `Bank02_DisplayObject_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | kept |
-| $975D | `Bank02_DisplayObject_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | probable |
-| $97CA | `Bank02_DisplayObject_SetFrame` | `DisplayObjectOp_SetFrame` | `DisplayObjectOp_SetFrame` | kept |
+| $9551 | `Bank02_DisplayObject_PaletteB` | `DisplayObjectOp_RebuildShownFrame` | `DisplayObjectOp_RebuildShownFrame` | probable |
+| $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_RebuildFrame` | `DisplayObjectOp_RebuildFrame` | probable |
+| $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_MoveToward` | `DisplayObjectOp_MoveToward` | kept |
+| $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_BusyArgKind2` | `DisplayObjectOp_BusyArgKind2` | kept |
+| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_SetPose11` | `DisplayObjectOp_SetPose11` | read |
+| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_SetPose12` | `DisplayObjectOp_SetPose12` | read |
+| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_SetPose00` | `DisplayObjectOp_SetPose00` | read |
+| $96EB | `Bank02_DisplayObject_TwoPhasePaletteOp` | `DisplayObjectOp_ChangeLook` | `DisplayObjectOp_ChangeLook` | kept |
+| $975D | `Bank02_DisplayObject_TwoPhasePaletteOpB` | `DisplayObjectOp_RestoreLook` | `DisplayObjectOp_RestoreLook` | probable |
+| $97CA | `Bank02_DisplayObject_SetFrame` | `DisplayObjectOp_FlagsUpdate` | `DisplayObjectOp_FlagsUpdate` | kept |
 | $97FE | `Bank02_DisplayObject_MoveUp` | `DisplayObjectOp_MoveUp` | `DisplayObjectOp_MoveUp` | kept |
-| $9842 | `Bank02_DisplayObject_MoveDown` | `DisplayObjectOp_MoveDown` | `DisplayObjectOp_MoveDown` | kept |
-| $9886 | `Bank02_DisplayObject_MoveRight` | `DisplayObjectOp_MoveRight` | `DisplayObjectOp_MoveRight` | kept |
+| $9842 | `Bank02_DisplayObject_MoveDown` | `DisplayObjectOp_MoveRight` | `DisplayObjectOp_MoveRight` | kept |
+| $9886 | `Bank02_DisplayObject_MoveRight` | `DisplayObjectOp_MoveDown` | `DisplayObjectOp_MoveDown` | kept |
 | $98CA | `Bank02_DisplayObject_MoveLeft` | `DisplayObjectOp_MoveLeft` | `DisplayObjectOp_MoveLeft` | kept |
-| $990E | `Bank02_DisplayObject_BlitSprite` | `DisplayObjectOp_BlitSprite` | `DisplayObjectOp_BlitSprite` | kept |
-| $9961 | `Bank02_DisplayObject_Wait` | `DisplayObjectOp_Wait` | `DisplayObjectOp_Wait` | kept |
+| $990E | `Bank02_DisplayObject_BlitSprite` | `DisplayObjectOp_FrameMoveByKind2` | `DisplayObjectOp_FrameMoveByKind2` | kept |
+| $9961 | `Bank02_DisplayObject_Wait` | `DisplayObjectOp_PaletteFlash` | `DisplayObjectOp_PaletteFlash` | kept |
 | $99BD | `Bank02_DisplayObject_DrawSprite` | `DisplayObjectOp_PaletteCopy` | `DisplayObjectOp_PaletteCopy` | kept |
-| $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | `DisplayObjectOp_QueueAnimation` | kept |
-| $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_DetachChildren` | `DisplayObjectOp_DetachChildren` | kept |
-| $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_LinkSprite` | `DisplayObjectOp_LinkSprite` | kept |
-| $9B38 | `Bank02_DisplayObject_ToggleClass2Flag` | `DisplayObjectOp_ToggleClass2Flag` | `DisplayObjectOp_ToggleClass2Flag` | probable |
+| $99F1 | `Bank02_DisplayObject_QueueAnimation` | `DisplayObjectOp_PaletteCycle` | `DisplayObjectOp_PaletteCycle` | kept |
+| $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_SyncObjectPos` | `DisplayObjectOp_SyncObjectPos` | kept |
+| $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_UnitRefresh` | `DisplayObjectOp_UnitRefresh` | kept |
+| $9B38 | `Bank02_DisplayObject_ToggleClass2Flag` | `DisplayObjectOp_Reload` | `DisplayObjectOp_Reload` | probable |
 | $9B86 | `Bank02_DisplayObject_Class2CallC55B` | `DisplayObjectOp_FreeDisplayObject` | `DisplayObjectOp_FreeDisplayObject` | read |
-| $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_DestroyDisplayObject` | `DisplayObjectOp_DestroyDisplayObject` | read |
-| $9BE0 | `Bank02_DisplayObject_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | kept |
-| $9C3F | `Bank02_DisplayObject_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | kept |
+| $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_Unload` | `DisplayObjectOp_Unload` | read |
+| $9BE0 | `Bank02_DisplayObject_TimedToggleA4` | `DisplayObjectOp_Hop4` | `DisplayObjectOp_Hop4` | kept |
+| $9C3F | `Bank02_DisplayObject_DisplayDataCall` | `DisplayObjectOp_ActorsSetup` | `DisplayObjectOp_ActorsSetup` | kept |
 | $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallWindowOpenScript` | `DisplayObjectOp_CallWindowOpenScript` | probable |
 | $9CEF | `Bank02_DisplayObject_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | `DisplayObjectOp_OpenSpriteWindow` | kept |
-| $9D1D | `Bank02_DisplayObject_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | `DisplayObjectOp_WindowLayoutParams` | kept |
+| $9D1D | `Bank02_DisplayObject_WindowLayoutParams` | `DisplayObjectOp_SpriteWindowPlace` | `DisplayObjectOp_SpriteWindowPlace` | kept |
 | $9D5B | `Bank02_DisplayObject_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | `DisplayObjectOp_CloseSpriteWindow` | kept |
 | $9D81 | `Bank02_DisplayObject_CallSubScript9CB3` | `DisplayObjectOp_CallWindowCloseScript` | `DisplayObjectOp_CallWindowCloseScript` | probable |
-| $9DA4 | `Bank02_DisplayObject_ActorDraw` | `DisplayObjectOp_ActorDraw` | `DisplayObjectOp_ActorDraw` | kept |
-| $9DD6 | `Bank02_DisplayObject_ActorHide` | `DisplayObjectOp_ActorHide` | `DisplayObjectOp_ActorHide` | kept |
-| $9E0F | `Bank02_DisplayObject_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | `DisplayObjectOp_ActorPaletteA` | probable |
-| $9E50 | `Bank02_DisplayObject_ActorPaletteClear` | `DisplayObjectOp_ActorPaletteClear` | `DisplayObjectOp_ActorPaletteClear` | kept |
-| $9E89 | `Bank02_DisplayObject_ActorAnimC` | `DisplayObjectOp_ActorAnimC` | `DisplayObjectOp_ActorAnimC` | probable |
-| $9ECE | `Bank02_DisplayObject_ActorPaletteLoop` | `DisplayObjectOp_ActorPaletteLoop` | `DisplayObjectOp_ActorPaletteLoop` | kept |
-| $9F4D | `Bank02_DisplayObject_Class4TimedActorSequence` | `DisplayObjectOp_Class4TimedActorSequence` | `DisplayObjectOp_Class4TimedActorSequence` | probable |
-| $9FF9 | `Bank02_DisplayObject_CommitBuffer` | `DisplayObjectOp_CommitBuffer` | `DisplayObjectOp_CommitBuffer` | kept |
-| $A010 | `Bank02_DisplayObject_CommitBufferHelper` | `DisplayObjectOp_CommitBufferHelper` | `DisplayObjectOp_CommitBufferHelper` | kept |
+| $9DA4 | `Bank02_DisplayObject_ActorDraw` | `DisplayObjectOp_MonsterToFront` | `DisplayObjectOp_MonsterToFront` | kept |
+| $9DD6 | `Bank02_DisplayObject_ActorHide` | `DisplayObjectOp_MonsterPaletteRestoreB` | `DisplayObjectOp_MonsterPaletteRestoreB` | kept |
+| $9E0F | `Bank02_DisplayObject_ActorPaletteA` | `DisplayObjectOp_MonsterPaletteSet` | `DisplayObjectOp_MonsterPaletteSet` | probable |
+| $9E50 | `Bank02_DisplayObject_ActorPaletteClear` | `DisplayObjectOp_MonsterPaletteRestore` | `DisplayObjectOp_MonsterPaletteRestore` | kept |
+| $9E89 | `Bank02_DisplayObject_ActorAnimC` | `DisplayObjectOp_MapLayerPaletteCycle` | `DisplayObjectOp_MapLayerPaletteCycle` | probable |
+| $9ECE | `Bank02_DisplayObject_ActorPaletteLoop` | `DisplayObjectOp_MonsterFlash` | `DisplayObjectOp_MonsterFlash` | kept |
+| $9F4D | `Bank02_DisplayObject_Class4TimedActorSequence` | `DisplayObjectOp_MonsterSink` | `DisplayObjectOp_MonsterSink` | probable |
+| $9FF9 | `Bank02_DisplayObject_CommitBuffer` | `DisplayObjectOp_MapUpload` | `DisplayObjectOp_MapUpload` | kept |
+| $A010 | `Bank02_DisplayObject_CommitBufferHelper` | `DisplayObjectOp_MapUploadScrollReset` | `DisplayObjectOp_MapUploadScrollReset` | kept |
 | $A02D | `Bank02_DisplayObject_BufferCallE44E` | `DisplayObjectOp_Bg2ScrollAddY` | `DisplayObjectOp_Bg2ScrollAddY` | read |
 | $A049 | `Bank02_DisplayObject_BufferCallE4B1` | `DisplayObjectOp_Bg2ScrollSubX` | `DisplayObjectOp_Bg2ScrollSubX` | read |
 | $A065 | `Bank02_DisplayObject_BufferCallE46F` | `DisplayObjectOp_Bg2ScrollSubY` | `DisplayObjectOp_Bg2ScrollSubY` | read |
@@ -1264,14 +1266,14 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A0B9 | `Bank02_DisplayObject_BufferCallE506` | `DisplayObjectOp_MapBufferShiftRight` | `DisplayObjectOp_MapBufferShiftRight` | read |
 | $A0D5 | `Bank02_DisplayObject_BufferCallE53A` | `DisplayObjectOp_MapBufferShiftDown` | `DisplayObjectOp_MapBufferShiftDown` | read |
 | $A0F1 | `Bank02_DisplayObject_BufferCallE56E` | `DisplayObjectOp_MapBufferShiftLeft` | `DisplayObjectOp_MapBufferShiftLeft` | read |
-| $A10D | `Bank02_DisplayObject_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | kept |
-| $A131 | `Bank02_DisplayObject_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | kept |
+| $A10D | `Bank02_DisplayObject_FinalizeBuffer` | `DisplayObjectOp_MapAllToFront` | `DisplayObjectOp_MapAllToFront` | kept |
+| $A131 | `Bank02_DisplayObject_TimedPlusMinus4Adjustment` | `DisplayObjectOp_ShakeBg2Y` | `DisplayObjectOp_ShakeBg2Y` | kept |
 | $A17D | `Bank02_DisplayObject_ActorCallD7AF` | `DisplayObjectOp_WindowAllocAndDraw` | `DisplayObjectOp_WindowAllocAndDraw` | read |
 | $A1A7 | `Bank02_DisplayObject_TimedActorCallD832` | `DisplayObjectOp_WindowDissolve` | `DisplayObjectOp_WindowDissolve` | read |
 | $A221 | `Bank02_DisplayObject_ActorCallD8F2` | `DisplayObjectOp_WindowFreeImage` | `DisplayObjectOp_WindowFreeImage` | read |
 | $A24B | `Bank02_DisplayObject_ActorCallDC04` | `DisplayObjectOp_ObjectPaletteFade` | `DisplayObjectOp_ObjectPaletteFade` | read |
-| $A2A6 | `Bank02_DisplayObject_ActorAnimA` | `DisplayObjectOp_ActorAnimA` | `DisplayObjectOp_ActorAnimA` | probable |
-| $A2EB | `Bank02_DisplayObject_ActorAnimB` | `DisplayObjectOp_ActorAnimB` | `DisplayObjectOp_ActorAnimB` | probable |
+| $A2A6 | `Bank02_DisplayObject_ActorAnimA` | `DisplayObjectOp_StripPaletteCycle` | `DisplayObjectOp_StripPaletteCycle` | probable |
+| $A2EB | `Bank02_DisplayObject_ActorAnimB` | `DisplayObjectOp_BackdropPaletteCycle` | `DisplayObjectOp_BackdropPaletteCycle` | probable |
 | $A330 | `Bank02_DisplayObject_LazyCounterInit` | `DisplayObjectOp_LazyCounterInit` | `LazyCounterInit` | kept |
 | $A359 | `Bank02_DisplayObject_BG1ScrollYAdd` | `DisplayObjectOp_BG1ScrollYAdd` | `DisplayObjectOp_BG1ScrollYAdd` | kept |
 | $A375 | `Bank02_DisplayObject_BG1ScrollXSub` | `DisplayObjectOp_BG1ScrollXSub` | `DisplayObjectOp_BG1ScrollXSub` | kept |
@@ -1281,38 +1283,38 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A3E5 | `Bank02_DisplayObject_BG1ScrollXSubGated` | `DisplayObjectOp_BG1ScrollXSubGated` | `DisplayObjectOp_BG1ScrollXSubGated` | kept |
 | $A401 | `Bank02_DisplayObject_BG1ScrollYSubGated` | `DisplayObjectOp_BG1ScrollYSubGated` | `DisplayObjectOp_BG1ScrollYSubGated` | kept |
 | $A41D | `Bank02_DisplayObject_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | `DisplayObjectOp_BG1ScrollXAddGated` | kept |
-| $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | `DisplayObjectOp_TimedAlternateGatedYScroll` | kept |
-| $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | `DisplayObjectOp_TimedAlternateYScroll` | kept |
+| $A439 | `Bank02_DisplayObject_TimedAlternateGatedYScroll` | `DisplayObjectOp_BG1ScrollYCountdownGated` | `DisplayObjectOp_BG1ScrollYCountdownGated` | kept |
+| $A476 | `Bank02_DisplayObject_TimedAlternateYScroll` | `DisplayObjectOp_ShakeBg1Y` | `DisplayObjectOp_ShakeBg1Y` | kept |
 | $A4C2 | `Bank02_DisplayObject_Bank09TwoWordCall` | `DisplayObjectOp_BackdropLoad` | `DisplayObjectOp_BackdropLoad` | kept |
 | $A4E6 | `Bank02_DisplayObject_FadeOut` | `DisplayObjectOp_FadeOut` | `DisplayObjectOp_FadeOut` | kept |
 | $A52B | `Bank02_DisplayObject_FadeIn` | `DisplayObjectOp_FadeIn` | `DisplayObjectOp_FadeIn` | kept |
-| $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_Palette819ALoad` | `DisplayObjectOp_Palette819ALoad` | probable |
-| $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_Palette819CLoad` | `DisplayObjectOp_Palette819CLoad` | probable |
+| $A56D | `Bank02_DisplayObject_TileRowUpload_819A` | `DisplayObjectOp_StripPaletteLoad` | `DisplayObjectOp_StripPaletteLoad` | probable |
+| $A589 | `Bank02_DisplayObject_TileRowUpload_819C` | `DisplayObjectOp_BackdropPaletteLoad` | `DisplayObjectOp_BackdropPaletteLoad` | probable |
 | $A5A5 | `Bank02_DisplayObject_VramTilemapUpload` | `DisplayObjectOp_PaletteLoadPreset` | `DisplayObjectOp_PaletteLoadPreset` | kept |
 | $A5C9 | `Bank02_DisplayObject_DescriptorHide` | `DisplayObjectOp_SpriteFree` | `DisplayObjectOp_SpriteFree` | kept |
-| $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | `DisplayObjectOp_DescriptorRelease` | kept |
-| $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | `DisplayObjectOp_DescriptorLoadB` | probable |
-| $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | `DisplayObjectOp_DescriptorLoadA` | probable |
-| $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | kept |
+| $A5E9 | `Bank02_DisplayObject_DescriptorRelease` | `DisplayObjectOp_CenterOnLinked` | `DisplayObjectOp_CenterOnLinked` | kept |
+| $A61C | `Bank02_DisplayObject_DescriptorLoadB` | `DisplayObjectOp_SheetAddB` | `DisplayObjectOp_SheetAddB` | probable |
+| $A642 | `Bank02_DisplayObject_DescriptorLoadA` | `DisplayObjectOp_SheetAdd` | `DisplayObjectOp_SheetAdd` | probable |
+| $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_SheetsResetAdd` | `DisplayObjectOp_SheetsResetAdd` | kept |
 | $A691 | `Bank02_DisplayObject_DescriptorCopy` | `DisplayObjectOp_MoveStep` | `DisplayObjectOp_MoveStep` | kept |
 | $A6BB | `Bank02_DisplayObject_DescriptorRefresh` | `DisplayObjectOp_SpriteRefresh` | `DisplayObjectOp_SpriteRefresh` | kept |
 | $A6E3 | `Bank02_DisplayObject_ActorCallF510` | `DisplayObjectOp_ObjectSetFrame` | `DisplayObjectOp_ObjectSetFrame` | read |
-| $A708 | `Bank02_DisplayObject_BlitA` | `DisplayObjectOp_BlitA` | `DisplayObjectOp_BlitA` | probable |
-| $A74F | `Bank02_DisplayObject_BlitC` | `DisplayObjectOp_BlitC` | `DisplayObjectOp_BlitC` | probable |
-| $A796 | `Bank02_DisplayObject_BlitD` | `DisplayObjectOp_BlitD` | `DisplayObjectOp_BlitD` | probable |
-| $A7DD | `Bank02_DisplayObject_BlitB` | `DisplayObjectOp_BlitB` | `DisplayObjectOp_BlitB` | probable |
-| $A824 | `Bank02_DisplayObject_BlitACentered` | `DisplayObjectOp_BlitACentered` | `DisplayObjectOp_BlitACentered` | kept |
-| $A873 | `Bank02_DisplayObject_BlitBCentered` | `DisplayObjectOp_BlitBCentered` | `DisplayObjectOp_BlitBCentered` | kept |
-| $A8C2 | `Bank02_DisplayObject_BlitAMirrored` | `DisplayObjectOp_BlitAMirrored` | `DisplayObjectOp_BlitAMirrored` | kept |
-| $A914 | `Bank02_DisplayObject_BlitBMirrored` | `DisplayObjectOp_BlitBMirrored` | `DisplayObjectOp_BlitBMirrored` | kept |
-| $A966 | `Bank02_DisplayObject_TimedEffectA6` | `DisplayObjectOp_TimedEffectA6` | `DisplayObjectOp_TimedEffectA6` | kept |
-| $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | kept |
-| $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | kept |
-| $AA31 | `Bank02_FarCall_C000` | `InitTileRowBuffer_Far` | `InitTileRowBuffer_Far` | read |
+| $A708 | `Bank02_DisplayObject_BlitA` | `DisplayObjectOp_FrameMoveBy` | `DisplayObjectOp_FrameMoveBy` | probable |
+| $A74F | `Bank02_DisplayObject_BlitC` | `DisplayObjectOp_FrameMoveXSetY` | `DisplayObjectOp_FrameMoveXSetY` | probable |
+| $A796 | `Bank02_DisplayObject_BlitD` | `DisplayObjectOp_FrameSetXMoveY` | `DisplayObjectOp_FrameSetXMoveY` | probable |
+| $A7DD | `Bank02_DisplayObject_BlitB` | `DisplayObjectOp_FrameAt` | `DisplayObjectOp_FrameAt` | probable |
+| $A824 | `Bank02_DisplayObject_BlitACentered` | `DisplayObjectOp_FrameMoveByDownHalf` | `DisplayObjectOp_FrameMoveByDownHalf` | kept |
+| $A873 | `Bank02_DisplayObject_BlitBCentered` | `DisplayObjectOp_FrameSetXMoveYDownHalf` | `DisplayObjectOp_FrameSetXMoveYDownHalf` | kept |
+| $A8C2 | `Bank02_DisplayObject_BlitAMirrored` | `DisplayObjectOp_FrameMoveByUpHalf` | `DisplayObjectOp_FrameMoveByUpHalf` | kept |
+| $A914 | `Bank02_DisplayObject_BlitBMirrored` | `DisplayObjectOp_FrameSetXMoveYUpHalf` | `DisplayObjectOp_FrameSetXMoveYUpHalf` | kept |
+| $A966 | `Bank02_DisplayObject_TimedEffectA6` | `DisplayObjectOp_Palette6Cycle` | `DisplayObjectOp_Palette6Cycle` | kept |
+| $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_Palette7Cycle` | `DisplayObjectOp_Palette7Cycle` | kept |
+| $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayShadowsWrite` | `DisplayShadowsWrite` | kept |
+| $AA31 | `Bank02_FarCall_C000` | `BackdropBuffersInit_Far` | `BackdropBuffersInit_Far` | read |
 | $AA36 | `Bank02_FarCall_C6C6` | `BackdropLoad_Far` | `BackdropLoad_Far` | read |
-| $AA3B | `Bank02_FarCall_C736` | `QueueVramUpload_4000_Far` | `QueueVramUpload_4000_Far` | read |
-| $AA40 | `Bank02_FarCall_C77D` | `QueueVramUpload_4400_Far` | `QueueVramUpload_4400_Far` | read |
-| $AA45 | `Bank02_FarCall_C7C4` | `GetTileRowFlag_Far` | `GetTileRowFlag_Far` | read |
+| $AA3B | `Bank02_FarCall_C736` | `TilePatternUpload4000_Far` | `TilePatternUpload4000_Far` | read |
+| $AA40 | `Bank02_FarCall_C77D` | `TilePatternUpload4400_Far` | `TilePatternUpload4400_Far` | read |
+| $AA45 | `Bank02_FarCall_C7C4` | `WindowPriorityAllowedGet_Far` | `WindowPriorityAllowedGet_Far` | read |
 | $AA4A | `Bank02_FarCall_C7E2` | `BG1ScrollDeltaDirect_Far` | `BG1ScrollDeltaDirect_Far` | read |
 | $AA4F | `Bank02_FarCall_C85F` | `BG1ScrollYAdd_Far` | `BG1ScrollYAdd_Far` | read |
 | $AA54 | `Bank02_FarCall_C884` | `BG1ScrollYSub_Far` | `BG1ScrollYSub_Far` | read |
@@ -1323,25 +1325,25 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AA6D | `Bank02_FarCall_C957` | `BG1ScrollXAddGated_Far` | `BG1ScrollXAddGated_Far` | read |
 | $AA72 | `Bank02_FarCall_C989` | `BG1ScrollXSubGated_Far` | `BG1ScrollXSubGated_Far` | read |
 | $AA77 | `Bank02_FarCall_C9BB` | `BG1ScrollFlush_Far` | `BG1ScrollFlush_Far` | read |
-| $AA7C | `Bank02_FarCall_C9F8` | `Palette819A_Rotate_Far` | `Palette819A_Rotate_Far` | read |
-| $AA81 | `Bank02_FarCall_CA1F` | `Palette819A_Save_Far` | `Palette819A_Save_Far` | read |
-| $AA86 | `Bank02_FarCall_CA40` | `Palette819A_Restore_Far` | `Palette819A_Restore_Far` | read |
-| $AA8B | `Bank02_FarCall_CA67` | `Palette819C_Rotate_Far` | `Palette819C_Rotate_Far` | read |
-| $AA90 | `Bank02_FarCall_CA8E` | `Palette819C_Save_Far` | `Palette819C_Save_Far` | read |
-| $AA95 | `Bank02_FarCall_CAAF` | `Palette819C_Restore_Far` | `Palette819C_Restore_Far` | read |
-| $AA9A | `Bank02_FarCall_CAD6` | `Palette819A_LoadObject_Far` | `Palette819A_LoadObject_Far` | read |
-| $AA9F | `Bank02_FarCall_CAF4` | `Palette819C_LoadObject_Far` | `Palette819C_LoadObject_Far` | read |
-| $AAA4 | `Bank02_FarCall_CB14` | `InitTilemapBuffer_Far` | `InitTilemapBuffer_Far` | read |
-| $AAAE | `Bank02_FarCall_CD9E` | `ResolveTilemapAddress_Far` | `ResolveTilemapAddress_Far` | read |
-| $AAB3 | `Bank02_FarCall_CE8E` | `FreeTilemapBlock_Far` | `FreeTilemapBlock_Far` | read |
-| $AAB8 | `Bank02_FarCall_CEC1` | `UpdateTilemapRegion_Far` | `UpdateTilemapRegion_Far` | read |
-| $AABD | `Bank02_FarCall_CFC1` | `TileIndexToOffset_Far` | `TileIndexToOffset_Far` | read |
+| $AA7C | `Bank02_FarCall_C9F8` | `StripPalette_Rotate_Far` | `StripPalette_Rotate_Far` | read |
+| $AA81 | `Bank02_FarCall_CA1F` | `StripPalette_Save_Far` | `StripPalette_Save_Far` | read |
+| $AA86 | `Bank02_FarCall_CA40` | `StripPalette_Restore_Far` | `StripPalette_Restore_Far` | read |
+| $AA8B | `Bank02_FarCall_CA67` | `BackdropPalette_Rotate_Far` | `BackdropPalette_Rotate_Far` | read |
+| $AA90 | `Bank02_FarCall_CA8E` | `BackdropPalette_Save_Far` | `BackdropPalette_Save_Far` | read |
+| $AA95 | `Bank02_FarCall_CAAF` | `BackdropPalette_Restore_Far` | `BackdropPalette_Restore_Far` | read |
+| $AA9A | `Bank02_FarCall_CAD6` | `StripPalette_LoadObject_Far` | `StripPalette_LoadObject_Far` | read |
+| $AA9F | `Bank02_FarCall_CAF4` | `BackdropPalette_LoadObject_Far` | `BackdropPalette_LoadObject_Far` | read |
+| $AAA4 | `Bank02_FarCall_CB14` | `VramTileOwnersInit_Far` | `VramTileOwnersInit_Far` | read |
+| $AAAE | `Bank02_FarCall_CD9E` | `VramTilesAlloc_Far` | `VramTilesAlloc_Far` | read |
+| $AAB3 | `Bank02_FarCall_CE8E` | `VramTilesFree_Far` | `VramTilesFree_Far` | read |
+| $AAB8 | `Bank02_FarCall_CEC1` | `VramTilesUpload_Far` | `VramTilesUpload_Far` | read |
+| $AABD | `Bank02_FarCall_CFC1` | `VramAddrToTile_Far` | `VramAddrToTile_Far` | read |
 | $AADF | `Bank02_FarCall_CFE7` | `InitTransferQueue_Far` | `InitTransferQueue_Far` | read |
 | $AAE9 | `Bank02_FarCall_D056` | `AllocTransferEntry_Far` | `AllocTransferEntry_Far` | read |
 | $AAF3 | `Bank02_FarCall_D0B8` | `CommitTransferEntry_Far` | `CommitTransferEntry_Far` | read |
 | $AAF8 | `Bank02_FarCall_D1D5` | `ProcessTransferQueue_Far` | `ProcessTransferQueue_Far` | read |
 | $AAFD | `Bank02_FarCall_D351` | `ReleaseTransferEntries_Far` | `ReleaseTransferEntries_Far` | read |
-| $AB02 | `FUN_00ab02` | `WaitCounterDelta_Far` | `WaitCounterDelta_Far` | kept |
+| $AB02 | `FUN_00ab02` | `TransferPendingCount_Far` | `TransferPendingCount_Far` | kept |
 | $AF20 | `FUN_00af20` | `ActorSlotsClear` | `ActorSlotsClear` | read |
 | $B0DA | `FUN_00b0da` | `ActorSlotIndex` | `ActorSlotIndex` | read |
 | $B133 | `FUN_00b133` | `sub_02B133` | `sub_02B133` | open |
@@ -1354,12 +1356,12 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C3B7 | `Bank02_FarCall_D40A` | `InitSpriteWindowPool_Far` | `InitSpriteWindowPool_Far` | read |
 | $C3C1 | `FUN_00c3c1` | `SpriteWindowOpen_Far` | `SpriteWindowOpen_Far` | kept |
 | $C3C6 | `FUN_00c3c6` | `SpriteWindowClose_Far` | `SpriteWindowClose_Far` | kept |
-| $C3CB | `FUN_00c3cb` | `SpriteWindowSetLayout_Far` | `SpriteWindowSetLayout_Far` | kept |
-| $C3D0 | `FUN_00c3d0` | `SpriteWindowGetLayoutWord_Far` | `SpriteWindowGetLayoutWord_Far` | kept |
-| $C3D5 | `FUN_00c3d5` | `Class7MoveUp_Far` | `Class7MoveUp_Far` | probable |
-| $C3DA | `FUN_00c3da` | `Class7MoveRight_Far` | `Class7MoveRight_Far` | probable |
-| $C3DF | `FUN_00c3df` | `Class7MoveLeft_Far` | `Class7MoveLeft_Far` | probable |
-| $C3E4 | `FUN_00c3e4` | `Class7MoveDown_Far` | `Class7MoveDown_Far` | probable |
+| $C3CB | `FUN_00c3cb` | `SpriteWindowPlace_Far` | `SpriteWindowPlace_Far` | kept |
+| $C3D0 | `FUN_00c3d0` | `SpriteWindowGetSize_Far` | `SpriteWindowGetSize_Far` | kept |
+| $C3D5 | `FUN_00c3d5` | `SpriteWindowMoveUp_Far` | `SpriteWindowMoveUp_Far` | probable |
+| $C3DA | `FUN_00c3da` | `SpriteWindowMoveDown_Far` | `SpriteWindowMoveDown_Far` | probable |
+| $C3DF | `FUN_00c3df` | `SpriteWindowMoveLeft_Far` | `SpriteWindowMoveLeft_Far` | probable |
+| $C3E4 | `FUN_00c3e4` | `SpriteWindowMoveRight_Far` | `SpriteWindowMoveRight_Far` | probable |
 | $C3E9 | `Bank02_FarCall_D95E` | `InitSpritePool_Far` | `InitSpritePool_Far` | read |
 | $C3EE | `Bank02_FarCall_DCEE` | `RebuildOamShadow_Far` | `RebuildOamShadow_Far` | read |
 | $C3F3 | `Bank02_FarCall_DC71` | `RefreshAllSpriteRecords_Far` | `RefreshAllSpriteRecords_Far` | read |
@@ -1371,7 +1373,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C455 | `Bank02_Thunk_C455` | `sub_02C459_Far` | `sub_02C459_Far` | open |
 | $C4C0 | `Bank02_Thunk_C4C0` | `FindFreeRecord_Far` | `FindFreeRecord_Far` | open |
 | $C4FC | `FUN_00c4fc` | `PaletteRestore_Far` | `PaletteRestore_Far` | read |
-| $C501 | `Bank02_FarCall_DDA1` | `InitSpriteOrderTable_Far` | `InitSpriteOrderTable_Far` | read |
+| $C501 | `Bank02_FarCall_DDA1` | `PaletteShadowInit_Far` | `PaletteShadowInit_Far` | read |
 | $C50B | `Bank02_FarCall_DE09` | `PaletteAlloc_Far` | `PaletteAlloc_Far` | read |
 | $C510 | `Bank02_FarCall_DE88` | `PaletteFree_Far` | `PaletteFree_Far` | read |
 | $C515 | `Bank02_FarCall_DEAB` | `PaletteQueueUpload_Far` | `PaletteQueueUpload_Far` | read |
@@ -1386,23 +1388,23 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C547 | `FUN_00c547` | `RebuildDisplayObjectPair_Far` | `RebuildDisplayObjectPair_Far` | kept |
 | $C54C | `Bank02_FarCall_E7A9` | `UpdateDisplayObject_Far` | `UpdateDisplayObject_Far` | read |
 | $C55B | `FUN_00c55b` | `FreeDisplayObject_Far` | `FreeDisplayObject_Far` | kept |
-| $C560 | `FUN_00c560` | `DestroyDisplayObject_Far` | `DestroyDisplayObject_Far` | kept |
-| $C565 | `FUN_00c565` | `Class2Enter_Far` | `Class2Enter_Far` | probable |
+| $C560 | `FUN_00c560` | `DisplayObjectUnload_Far` | `DisplayObjectUnload_Far` | kept |
+| $C565 | `FUN_00c565` | `DisplayObjectReload_Far` | `DisplayObjectReload_Far` | probable |
 | $C56A | `Bank02_FarCall_E939` | `FindDisplayObject_Far` | `FindDisplayObject_Far` | read |
-| $C56F | `FUN_00c56f` | `PaletteB_Far` | `PaletteB_Far` | probable |
+| $C56F | `FUN_00c56f` | `DisplayFrameShownRebuild_Far` | `DisplayFrameShownRebuild_Far` | probable |
 | $C574 | `FUN_00c574` | `ObjectSpriteRebuild_Far` | `ObjectSpriteRebuild_Far` | probable |
-| $C579 | `FUN_00c579` | `Class2AssignLinkIndex_Far` | `Class2AssignLinkIndex_Far` | probable |
-| $C57E | `FUN_00c57e` | `LinkSpriteFirstPass_Far` | `LinkSpriteFirstPass_Far` | kept |
-| $C583 | `FUN_00c583` | `LinkSpriteSecondPass_Far` | `LinkSpriteSecondPass_Far` | kept |
-| $C588 | `Bank02_FarCall_EAF1` | `DecrementObjectCounter_Far` | `DecrementObjectCounter_Far` | read |
-| $C58D | `Bank02_FarCall_EB19` | `IncrementObjectCounter_Far` | `IncrementObjectCounter_Far` | read |
+| $C579 | `FUN_00c579` | `DisplayObjectPoseSet_Far` | `DisplayObjectPoseSet_Far` | probable |
+| $C57E | `FUN_00c57e` | `DisplayObjectPoseShow_Far` | `DisplayObjectPoseShow_Far` | kept |
+| $C583 | `FUN_00c583` | `DisplayObjectPoseShowB_Far` | `DisplayObjectPoseShowB_Far` | kept |
+| $C588 | `Bank02_FarCall_EAF1` | `ActorRowForward_Far` | `ActorRowForward_Far` | read |
+| $C58D | `Bank02_FarCall_EB19` | `ActorRowBack_Far` | `ActorRowBack_Far` | read |
 | $C592 | `FUN_00c592` | `Class2MoveUp_Far` | `Class2MoveUp_Far` | probable |
-| $C597 | `FUN_00c597` | `Class2MoveRight_Far` | `Class2MoveRight_Far` | probable |
+| $C597 | `FUN_00c597` | `Class2MoveDown_Far` | `Class2MoveDown_Far` | probable |
 | $C59C | `FUN_00c59c` | `Class2MoveLeft_Far` | `Class2MoveLeft_Far` | probable |
-| $C5A1 | `FUN_00c5a1` | `Class2MoveDown_Far` | `Class2MoveDown_Far` | probable |
-| $C5BA | `FUN_00c5ba` | `AnimationTick_Far` | `AnimationTick_Far` | kept |
-| $C5BF | `FUN_00c5bf` | `TwoPhasePaletteOpFirstPass_Far` | `TwoPhasePaletteOpFirstPass_Far` | kept |
-| $C5C4 | `FUN_00c5c4` | `TwoPhasePaletteOpBFirstPass_Far` | `TwoPhasePaletteOpBFirstPass_Far` | kept |
+| $C5A1 | `FUN_00c5a1` | `Class2MoveRight_Far` | `Class2MoveRight_Far` | probable |
+| $C5BA | `FUN_00c5ba` | `DisplayObjectStepToward_Far` | `DisplayObjectStepToward_Far` | kept |
+| $C5BF | `FUN_00c5bf` | `DisplayObjectLookSet_Far` | `DisplayObjectLookSet_Far` | kept |
+| $C5C4 | `FUN_00c5c4` | `DisplayObjectLookRestore_Far` | `DisplayObjectLookRestore_Far` | kept |
 | $C63B | `Bank02_Thunk_C63B` | `SquareRoot16_Far` | `SquareRoot16_Far` | read |
 | $C63F | `Bank02_IntegerSqrt16` | `SquareRoot16` | `SquareRoot16` | read |
 | $C6A1 | `Bank02_Thunk_C6A1` | `BitMask16_Far` | `BitMask16_Far` | open |
@@ -1497,7 +1499,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $FFBB | `Bank02_FarCall_F4ED` | `BattleUnitPlaceAdd_Far` | `BattleUnitPlaceAdd_Far` | read |
 | $FFC0 | `FUN_00ffc0` | `SpawnTableLookup_Far` | `SpawnTableLookup_Far` | kept |
 | $FFC5 | `Bank02_FarCall_F53C` | `BattleUnitGetStatus_Far` | `BattleUnitGetStatus_Far` | read |
-| $FFCA | `FUN_00ffca` | `BattleUnit0GetField0A_Far` | `BattleUnit0GetField0A_Far` | probable |
+| $FFCA | `FUN_00ffca` | `BattleUnit0GetMonster_Far` | `BattleUnit0GetMonster_Far` | probable |
 
 ### Bank $03
 
@@ -1568,34 +1570,34 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
-| $C000 | `Bank09_Thunk_C000` | `InitTileRowBuffer_Entry` | `InitTileRowBuffer_Entry` | kept |
-| $C004 | `Bank09_InitTileRowBuffer` | `InitTileRowBuffer` | `InitTileRowBuffer` | kept |
-| $C037 | `Bank09_TileRowUpload_819C` | `Palette819C_LoadObject` | `Palette819C_LoadObject` | probable |
-| $C086 | `Bank09_TileRowUpload_819A` | `Palette819A_LoadObject` | `Palette819A_LoadObject` | probable |
-| $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
+| $C000 | `Bank09_Thunk_C000` | `BackdropBuffersInit_Entry` | `BackdropBuffersInit_Entry` | kept |
+| $C004 | `Bank09_InitTileRowBuffer` | `BackdropBuffersInit` | `BackdropBuffersInit` | kept |
+| $C037 | `Bank09_TileRowUpload_819C` | `BackdropPalette_LoadObject` | `BackdropPalette_LoadObject` | probable |
+| $C086 | `Bank09_TileRowUpload_819A` | `StripPalette_LoadObject` | `StripPalette_LoadObject` | probable |
+| $C0D5 | `Bank09_QueueBank03TileTransfer` | `BackdropFarTilesQueue` | `BackdropFarTilesQueue` | kept |
 | $C115 | `Bank09_QueueTileGraphicsUpload` | `BackdropTilesQueue` | `BackdropTilesQueue` | kept |
-| $C155 | `Bank09_ExpandCompressedTiles` | `ExpandCompressedTiles` | `ExpandCompressedTiles` | kept |
-| $C1C0 | `Bank09_BuildTileBlockPattern` | `BuildTileBlockPattern` | `BuildTileBlockPattern` | kept |
-| $C22C | `Bank09_DrawTileColumnForward` | `DrawTileColumnForward` | `DrawTileColumnForward` | kept |
-| $C2DB | `Bank09_DrawTileColumnBackward` | `DrawTileColumnBackward` | `DrawTileColumnBackward` | kept |
-| $C394 | `Bank09_DrawTilePatternA` | `DrawTilePatternA` | `DrawTilePatternA` | probable |
-| $C3F3 | `Bank09_DrawTilePatternB` | `DrawTilePatternB` | `DrawTilePatternB` | probable |
-| $C452 | `Bank09_DrawTilePatternC` | `DrawTilePatternC` | `DrawTilePatternC` | probable |
-| $C51B | `Bank09_RecordTilePatternA` | `RecordTilePatternA` | `RecordTilePatternA` | probable |
-| $C537 | `Bank09_RecordTilePatternB` | `RecordTilePatternB` | `RecordTilePatternB` | probable |
-| $C553 | `Bank09_RecordTilePatternC` | `RecordTilePatternC` | `RecordTilePatternC` | probable |
-| $C56F | `Bank09_RecordTilePatternD` | `RecordTilePatternD` | `RecordTilePatternD` | probable |
+| $C155 | `Bank09_ExpandCompressedTiles` | `BackdropMapExpand` | `BackdropMapExpand` | kept |
+| $C1C0 | `Bank09_BuildTileBlockPattern` | `BackdropFarExpand` | `BackdropFarExpand` | kept |
+| $C22C | `Bank09_DrawTileColumnForward` | `DrawTileBand` | `DrawTileBand` | kept |
+| $C2DB | `Bank09_DrawTileColumnBackward` | `DrawTileBandReversed` | `DrawTileBandReversed` | kept |
+| $C394 | `Bank09_DrawTilePatternA` | `DrawTileBandsRepeat` | `DrawTileBandsRepeat` | probable |
+| $C3F3 | `Bank09_DrawTilePatternB` | `DrawTileBandsAlternate` | `DrawTileBandsAlternate` | probable |
+| $C452 | `Bank09_DrawTilePatternC` | `DrawTileBandsTwoBlocks` | `DrawTileBandsTwoBlocks` | probable |
+| $C51B | `Bank09_RecordTilePatternA` | `BackdropFarTwoBlocks` | `BackdropFarTwoBlocks` | probable |
+| $C537 | `Bank09_RecordTilePatternB` | `BackdropFarAlternate` | `BackdropFarAlternate` | probable |
+| $C553 | `Bank09_RecordTilePatternC` | `BackdropFarRepeat` | `BackdropFarRepeat` | probable |
+| $C56F | `Bank09_RecordTilePatternD` | `BackdropFarFill` | `BackdropFarFill` | probable |
 | $C5AF | `Bank09_ExpandTileBlock` | `BackdropBlockExpand` | `BackdropBlockExpand` | kept |
 | $C5F7 | `Bank09_DrawTileBlock` | `BackdropDraw` | `BackdropDraw` | kept |
-| $C699 | `Bank09_SetTileRowFlag` | `SetTileRowFlag` | `SetTileRowFlag` | kept |
+| $C699 | `Bank09_SetTileRowFlag` | `BackdropSetWindowPriority` | `BackdropSetWindowPriority` | kept |
 | $C6C6 | `Bank09_Thunk_C6C6` | `BackdropLoad_Entry` | `BackdropLoad_Entry` | kept |
 | $C6CA | `Bank09_RecordDispatch` | `BackdropLoad` | `BackdropLoad` | kept |
-| $C736 | `Bank09_Thunk_C736` | `QueueVramUpload_4000_Entry` | `QueueVramUpload_4000_Entry` | probable |
-| $C73A | `Bank09_QueueVramUpload_4000` | `QueueVramUpload_4000` | `QueueVramUpload_4000` | probable |
-| $C77D | `Bank09_Thunk_C77D` | `QueueVramUpload_4400_Entry` | `QueueVramUpload_4400_Entry` | probable |
-| $C781 | `Bank09_QueueVramUpload_4400` | `QueueVramUpload_4400` | `QueueVramUpload_4400` | probable |
-| $C7C4 | `Bank09_Thunk_C7C4` | `GetTileRowFlag_Entry` | `GetTileRowFlag_Entry` | kept |
-| $C7C8 | `Bank09_GetTileRowFlag` | `GetTileRowFlag` | `GetTileRowFlag` | kept |
+| $C736 | `Bank09_Thunk_C736` | `TilePatternUpload4000_Entry` | `TilePatternUpload4000_Entry` | probable |
+| $C73A | `Bank09_QueueVramUpload_4000` | `TilePatternUpload4000` | `TilePatternUpload4000` | probable |
+| $C77D | `Bank09_Thunk_C77D` | `TilePatternUpload4400_Entry` | `TilePatternUpload4400_Entry` | probable |
+| $C781 | `Bank09_QueueVramUpload_4400` | `TilePatternUpload4400` | `TilePatternUpload4400` | probable |
+| $C7C4 | `Bank09_Thunk_C7C4` | `WindowPriorityAllowedGet_Entry` | `WindowPriorityAllowedGet_Entry` | kept |
+| $C7C8 | `Bank09_GetTileRowFlag` | `WindowPriorityAllowedGet` | `WindowPriorityAllowedGet` | kept |
 | $C7E2 | `Bank09_Thunk_C7E2` | `BG1ScrollDeltaDirect_Entry` | `BG1ScrollDeltaDirect_Entry` | kept |
 | $C7E6 | `Bank09_BG1ScrollDeltaDirect` | `BG1ScrollDeltaDirect` | `BG1ScrollDeltaDirect` | kept |
 | $C846 | `Bank09_BG1ScrollStage` | `BG1ScrollStage` | `BG1ScrollStage` | kept |
@@ -1617,39 +1619,39 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C98D | `Bank09_BG1ScrollXSubGated` | `BG1ScrollXSubGated` | `BG1ScrollXSubGated` | kept |
 | $C9BB | `Bank09_Thunk_C9BB` | `BG1ScrollFlush_Entry` | `BG1ScrollFlush_Entry` | kept |
 | $C9BF | `Bank09_BG1ScrollFlush` | `BG1ScrollFlush` | `BG1ScrollFlush` | kept |
-| $C9F8 | `Bank09_Thunk_C9F8` | `Palette819A_Rotate_Entry` | `Palette819A_Rotate_Entry` | read |
-| $C9FC | `Bank09_TileRowShiftA` | `Palette819A_Rotate` | `Palette819A_Rotate` | read |
-| $CA1F | `Bank09_Thunk_CA1F` | `Palette819A_Save_Entry` | `Palette819A_Save_Entry` | read |
-| $CA23 | `Bank09_TileRowSaveA` | `Palette819A_Save` | `Palette819A_Save` | read |
-| $CA40 | `Bank09_Thunk_CA40` | `Palette819A_Restore_Entry` | `Palette819A_Restore_Entry` | read |
-| $CA44 | `Bank09_TileRowRestoreA` | `Palette819A_Restore` | `Palette819A_Restore` | read |
-| $CA67 | `Bank09_Thunk_CA67` | `Palette819C_Rotate_Entry` | `Palette819C_Rotate_Entry` | read |
-| $CA6B | `Bank09_TileRowShiftB` | `Palette819C_Rotate` | `Palette819C_Rotate` | read |
-| $CA8E | `Bank09_Thunk_CA8E` | `Palette819C_Save_Entry` | `Palette819C_Save_Entry` | read |
-| $CA92 | `Bank09_TileRowSaveB` | `Palette819C_Save` | `Palette819C_Save` | read |
-| $CAAF | `Bank09_Thunk_CAAF` | `Palette819C_Restore_Entry` | `Palette819C_Restore_Entry` | read |
-| $CAB3 | `Bank09_TileRowRestoreB` | `Palette819C_Restore` | `Palette819C_Restore` | read |
-| $CAD6 | `Bank09_Thunk_CAD6` | `Palette819A_LoadObjectDb7F_Entry` | `Palette819A_LoadObjectDb7F_Entry` | probable |
-| $CADA | `Bank09_TileRowQueue819A` | `Palette819A_LoadObjectDb7F` | `Palette819A_LoadObjectDb7F` | probable |
-| $CAF4 | `Bank09_Thunk_CAF4` | `Palette819C_LoadObjectDb7F_Entry` | `Palette819C_LoadObjectDb7F_Entry` | probable |
-| $CAF8 | `Bank09_TileRowQueue819C` | `Palette819C_LoadObjectDb7F` | `Palette819C_LoadObjectDb7F` | probable |
-| $CB14 | `Bank09_Thunk_CB14` | `InitTilemapBuffer_Entry` | `InitTilemapBuffer_Entry` | kept |
-| $CB18 | `Bank09_InitTilemapBuffer` | `InitTilemapBuffer` | `InitTilemapBuffer` | kept |
-| $CB4E | `Bank09_Thunk_CB4E` | `FreeTilemapBuffer_Entry` | `FreeTilemapBuffer_Entry` | kept |
-| $CB52 | `Bank09_FreeTilemapBuffer` | `FreeTilemapBuffer` | `FreeTilemapBuffer` | kept |
-| $CB70 | `Bank09_AllocTileSlot` | `AllocTileSlot` | `AllocTileSlot` | kept |
-| $CBAB | `Bank09_FreeTileSlot` | `FreeTileSlot` | `FreeTileSlot` | kept |
-| $CBE1 | `Bank09_TextWindowRender_81C6` | `TextWindowRender_81C6` | `TextWindowRender_81C6` | probable |
-| $CD05 | `Bank09_AllocTilemapBlock` | `AllocTilemapBlock` | `AllocTilemapBlock` | kept |
-| $CD9E | `Bank09_Thunk_CD9E` | `ResolveTilemapAddress_Entry` | `ResolveTilemapAddress_Entry` | kept |
-| $CDA2 | `Bank09_ResolveTilemapAddress` | `ResolveTilemapAddress` | `ResolveTilemapAddress` | kept |
-| $CE24 | `Bank09_ComputeTilemapPointer` | `ComputeTilemapPointer` | `ComputeTilemapPointer` | kept |
-| $CE8E | `Bank09_Thunk_CE8E` | `FreeTilemapBlock_Entry` | `FreeTilemapBlock_Entry` | kept |
-| $CE92 | `Bank09_FreeTilemapBlock` | `FreeTilemapBlock` | `FreeTilemapBlock` | kept |
-| $CEC1 | `Bank09_Thunk_CEC1` | `UpdateTilemapRegion_Entry` | `UpdateTilemapRegion_Entry` | kept |
-| $CEC5 | `Bank09_UpdateTilemapRegion` | `UpdateTilemapRegion` | `UpdateTilemapRegion` | kept |
-| $CFC1 | `Bank09_Thunk_CFC1` | `TileIndexToOffset_Entry` | `TileIndexToOffset_Entry` | kept |
-| $CFC5 | `Bank09_TileIndexToOffset` | `TileIndexToOffset` | `TileIndexToOffset` | kept |
+| $C9F8 | `Bank09_Thunk_C9F8` | `StripPalette_Rotate_Entry` | `StripPalette_Rotate_Entry` | read |
+| $C9FC | `Bank09_TileRowShiftA` | `StripPalette_Rotate` | `StripPalette_Rotate` | read |
+| $CA1F | `Bank09_Thunk_CA1F` | `StripPalette_Save_Entry` | `StripPalette_Save_Entry` | read |
+| $CA23 | `Bank09_TileRowSaveA` | `StripPalette_Save` | `StripPalette_Save` | read |
+| $CA40 | `Bank09_Thunk_CA40` | `StripPalette_Restore_Entry` | `StripPalette_Restore_Entry` | read |
+| $CA44 | `Bank09_TileRowRestoreA` | `StripPalette_Restore` | `StripPalette_Restore` | read |
+| $CA67 | `Bank09_Thunk_CA67` | `BackdropPalette_Rotate_Entry` | `BackdropPalette_Rotate_Entry` | read |
+| $CA6B | `Bank09_TileRowShiftB` | `BackdropPalette_Rotate` | `BackdropPalette_Rotate` | read |
+| $CA8E | `Bank09_Thunk_CA8E` | `BackdropPalette_Save_Entry` | `BackdropPalette_Save_Entry` | read |
+| $CA92 | `Bank09_TileRowSaveB` | `BackdropPalette_Save` | `BackdropPalette_Save` | read |
+| $CAAF | `Bank09_Thunk_CAAF` | `BackdropPalette_Restore_Entry` | `BackdropPalette_Restore_Entry` | read |
+| $CAB3 | `Bank09_TileRowRestoreB` | `BackdropPalette_Restore` | `BackdropPalette_Restore` | read |
+| $CAD6 | `Bank09_Thunk_CAD6` | `StripPalette_LoadObjectDb7F_Entry` | `StripPalette_LoadObjectDb7F_Entry` | probable |
+| $CADA | `Bank09_TileRowQueue819A` | `StripPalette_LoadObjectDb7F` | `StripPalette_LoadObjectDb7F` | probable |
+| $CAF4 | `Bank09_Thunk_CAF4` | `BackdropPalette_LoadObjectDb7F_Entry` | `BackdropPalette_LoadObjectDb7F_Entry` | probable |
+| $CAF8 | `Bank09_TileRowQueue819C` | `BackdropPalette_LoadObjectDb7F` | `BackdropPalette_LoadObjectDb7F` | probable |
+| $CB14 | `Bank09_Thunk_CB14` | `VramTileOwnersInit_Entry` | `VramTileOwnersInit_Entry` | kept |
+| $CB18 | `Bank09_InitTilemapBuffer` | `VramTileOwnersInit` | `VramTileOwnersInit` | kept |
+| $CB4E | `Bank09_Thunk_CB4E` | `VramTileOwnersFree_Entry` | `VramTileOwnersFree_Entry` | kept |
+| $CB52 | `Bank09_FreeTilemapBuffer` | `VramTileOwnersFree` | `VramTileOwnersFree` | kept |
+| $CB70 | `Bank09_AllocTileSlot` | `VramOwnerIdAlloc` | `VramOwnerIdAlloc` | kept |
+| $CBAB | `Bank09_FreeTileSlot` | `VramOwnerIdFree` | `VramOwnerIdFree` | kept |
+| $CBE1 | `Bank09_TextWindowRender_81C6` | `VramTilesAllocRect` | `VramTilesAllocRect` | probable |
+| $CD05 | `Bank09_AllocTilemapBlock` | `VramTilesAllocRun` | `VramTilesAllocRun` | kept |
+| $CD9E | `Bank09_Thunk_CD9E` | `VramTilesAlloc_Entry` | `VramTilesAlloc_Entry` | kept |
+| $CDA2 | `Bank09_ResolveTilemapAddress` | `VramTilesAlloc` | `VramTilesAlloc` | kept |
+| $CE24 | `Bank09_ComputeTilemapPointer` | `VramTileOwnerAddr` | `VramTileOwnerAddr` | kept |
+| $CE8E | `Bank09_Thunk_CE8E` | `VramTilesFree_Entry` | `VramTilesFree_Entry` | kept |
+| $CE92 | `Bank09_FreeTilemapBlock` | `VramTilesFree` | `VramTilesFree` | kept |
+| $CEC1 | `Bank09_Thunk_CEC1` | `VramTilesUpload_Entry` | `VramTilesUpload_Entry` | kept |
+| $CEC5 | `Bank09_UpdateTilemapRegion` | `VramTilesUpload` | `VramTilesUpload` | kept |
+| $CFC1 | `Bank09_Thunk_CFC1` | `VramAddrToTile_Entry` | `VramAddrToTile_Entry` | kept |
+| $CFC5 | `Bank09_TileIndexToOffset` | `VramAddrToTile` | `VramAddrToTile` | kept |
 | $CFE7 | `Bank09_Thunk_CFE7` | `InitTransferQueue_Entry` | `InitTransferQueue_Entry` | kept |
 | $CFEB | `Bank09_InitTransferQueue` | `InitTransferQueue` | `InitTransferQueue` | kept |
 | $D02D | `Bank09_Thunk_D02D` | `FreeTransferQueueBuffers_Entry` | `FreeTransferQueueBuffers_Entry` | kept |
@@ -1667,37 +1669,37 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $D2D2 | `Bank09_FlushTransferQueueB` | `FlushTransferQueueB` | `FlushTransferQueueB` | probable |
 | $D351 | `Bank09_Thunk_D351` | `ReleaseTransferEntries_Entry` | `ReleaseTransferEntries_Entry` | kept |
 | $D355 | `Bank09_ReleaseTransferEntries` | `ReleaseTransferEntries` | `ReleaseTransferEntries` | kept |
-| $D3E5 | `Bank09_Thunk_D3E5` | `WaitCounterDelta_Entry` | `WaitCounterDelta_Entry` | kept |
-| $D3E9 | `Bank09_WaitCounterDelta` | `WaitCounterDelta` | `WaitCounterDelta` | kept |
+| $D3E5 | `Bank09_Thunk_D3E5` | `TransferPendingCount_Entry` | `TransferPendingCount_Entry` | kept |
+| $D3E9 | `Bank09_WaitCounterDelta` | `TransferPendingCount` | `TransferPendingCount` | kept |
 | $D40A | `Bank09_Thunk_D40A` | `InitSpriteWindowPool_Entry` | `InitSpriteWindowPool_Entry` | kept |
 | $D40E | `Bank09_InitSpriteWindowPool` | `InitSpriteWindowPool` | `InitSpriteWindowPool` | kept |
 | $D46C | `Bank09_Thunk_D46C` | `FreeSpriteWindowBuffers_Entry` | `FreeSpriteWindowBuffers_Entry` | kept |
 | $D470 | `Bank09_FreeSpriteWindowBuffers` | `FreeSpriteWindowBuffers` | `FreeSpriteWindowBuffers` | kept |
 | $D495 | `Bank09_AllocSpriteWindowRecord` | `AllocSpriteWindowRecord` | `AllocSpriteWindowRecord` | kept |
-| $D4B5 | `Bank09_AllocNodeChain` | `AllocNodeChain` | `AllocNodeChain` | kept |
-| $D510 | `Bank09_FreeNodeChain` | `FreeNodeChain` | `FreeNodeChain` | kept |
-| $D542 | `Bank09_ComputeTilemapOffset` | `ComputeTilemapOffset` | `ComputeTilemapOffset` | kept |
-| $D57F | `Bank09_ComputeRowFactor` | `ComputeRowFactor` | `ComputeRowFactor` | kept |
-| $D5B0 | `Bank09_EmitTileRecordRect` | `EmitTileRecordRect` | `EmitTileRecordRect` | kept |
+| $D4B5 | `Bank09_AllocNodeChain` | `SpriteWindowChainAlloc` | `SpriteWindowChainAlloc` | kept |
+| $D510 | `Bank09_FreeNodeChain` | `SpriteWindowChainFree` | `SpriteWindowChainFree` | kept |
+| $D542 | `Bank09_ComputeTilemapOffset` | `MapBufferRectAddr` | `MapBufferRectAddr` | kept |
+| $D57F | `Bank09_ComputeRowFactor` | `SpriteCountForRect` | `SpriteCountForRect` | kept |
+| $D5B0 | `Bank09_EmitTileRecordRect` | `SpriteWindowChainBuild` | `SpriteWindowChainBuild` | kept |
 | $D650 | `Bank09_Thunk_D650` | `SpriteWindowOpen_Entry` | `SpriteWindowOpen_Entry` | kept |
 | $D654 | `Bank09_SpriteWindowOpen` | `SpriteWindowOpen` | `SpriteWindowOpen` | kept |
 | $D6F7 | `Bank09_Thunk_D6F7` | `SpriteWindowClose_Entry` | `SpriteWindowClose_Entry` | kept |
 | $D6FB | `Bank09_SpriteWindowClose` | `SpriteWindowClose` | `SpriteWindowClose` | kept |
-| $D733 | `Bank09_RefreshChildPositions` | `RefreshChildPositions` | `RefreshChildPositions` | kept |
-| $D7EC | `Bank09_CommitChildChain` | `CommitChildChain` | `CommitChildChain` | kept |
+| $D733 | `Bank09_RefreshChildPositions` | `SpriteWindowChainPlace` | `SpriteWindowChainPlace` | kept |
+| $D7EC | `Bank09_CommitChildChain` | `SpriteWindowChainCommit` | `SpriteWindowChainCommit` | kept |
 | $D810 | `Bank09_SignExtend8To16` | `SignExtend8To16` | `SignExtend8To16` | kept |
-| $D828 | `Bank09_Thunk_D828` | `SpriteWindowSetLayout_Entry` | `SpriteWindowSetLayout_Entry` | kept |
-| $D82C | `Bank09_SpriteWindowSetLayout` | `SpriteWindowSetLayout` | `SpriteWindowSetLayout` | kept |
-| $D8A1 | `Bank09_Thunk_D8A1` | `SpriteWindowGetLayoutWord_Entry` | `SpriteWindowGetLayoutWord_Entry` | kept |
-| $D8A5 | `Bank09_SpriteWindowGetLayoutWord` | `SpriteWindowGetLayoutWord` | `SpriteWindowGetLayoutWord` | kept |
-| $D8C2 | `Bank09_Thunk_D8C2` | `Class7MoveUp_Entry` | `Class7MoveUp_Entry` | probable |
-| $D8C6 | `Bank09_Class7MoveUp` | `Class7MoveUp` | `Class7MoveUp` | probable |
-| $D8E9 | `Bank09_Thunk_D8E9` | `Class7MoveRight_Entry` | `Class7MoveRight_Entry` | probable |
-| $D8ED | `Bank09_Class7MoveRight` | `Class7MoveRight` | `Class7MoveRight` | probable |
-| $D910 | `Bank09_Thunk_D910` | `Class7MoveLeft_Entry` | `Class7MoveLeft_Entry` | probable |
-| $D914 | `Bank09_Class7MoveLeft` | `Class7MoveLeft` | `Class7MoveLeft` | probable |
-| $D937 | `Bank09_Thunk_D937` | `Class7MoveDown_Entry` | `Class7MoveDown_Entry` | probable |
-| $D93B | `Bank09_Class7MoveDown` | `Class7MoveDown` | `Class7MoveDown` | probable |
+| $D828 | `Bank09_Thunk_D828` | `SpriteWindowPlace_Entry` | `SpriteWindowPlace_Entry` | kept |
+| $D82C | `Bank09_SpriteWindowSetLayout` | `SpriteWindowPlace` | `SpriteWindowPlace` | kept |
+| $D8A1 | `Bank09_Thunk_D8A1` | `SpriteWindowGetSize_Entry` | `SpriteWindowGetSize_Entry` | kept |
+| $D8A5 | `Bank09_SpriteWindowGetLayoutWord` | `SpriteWindowGetSize` | `SpriteWindowGetSize` | kept |
+| $D8C2 | `Bank09_Thunk_D8C2` | `SpriteWindowMoveUp_Entry` | `SpriteWindowMoveUp_Entry` | probable |
+| $D8C6 | `Bank09_Class7MoveUp` | `SpriteWindowMoveUp` | `SpriteWindowMoveUp` | probable |
+| $D8E9 | `Bank09_Thunk_D8E9` | `SpriteWindowMoveDown_Entry` | `SpriteWindowMoveDown_Entry` | probable |
+| $D8ED | `Bank09_Class7MoveRight` | `SpriteWindowMoveDown` | `SpriteWindowMoveDown` | probable |
+| $D910 | `Bank09_Thunk_D910` | `SpriteWindowMoveLeft_Entry` | `SpriteWindowMoveLeft_Entry` | probable |
+| $D914 | `Bank09_Class7MoveLeft` | `SpriteWindowMoveLeft` | `SpriteWindowMoveLeft` | probable |
+| $D937 | `Bank09_Thunk_D937` | `SpriteWindowMoveRight_Entry` | `SpriteWindowMoveRight_Entry` | probable |
+| $D93B | `Bank09_Class7MoveDown` | `SpriteWindowMoveRight` | `SpriteWindowMoveRight` | probable |
 | $D95E | `Bank09_Thunk_D95E` | `InitSpritePool_Entry` | `InitSpritePool_Entry` | kept |
 | $D962 | `Bank09_InitSpritePool` | `InitSpritePool` | `InitSpritePool` | kept |
 | $D9D4 | `Bank09_Thunk_D9D4` | `FreeSpritePoolBuffers_Entry` | `FreeSpritePoolBuffers_Entry` | kept |
@@ -1706,8 +1708,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DAC6 | `Bank09_FindFreeSpriteRecord` | `FindFreeSpriteRecord` | `FindFreeSpriteRecord` | kept |
 | $DB2C | `Bank09_Thunk_DB2C` | `AllocSpriteRecord_Entry` | `AllocSpriteRecord_Entry` | kept |
 | $DB30 | `Bank09_AllocSpriteRecord` | `AllocSpriteRecord` | `AllocSpriteRecord` | kept |
-| $DB54 | `Bank09_Thunk_DB54` | `ResetSpriteRecord_Entry` | `ResetSpriteRecord_Entry` | kept |
-| $DB58 | `Bank09_ResetSpriteRecord` | `ResetSpriteRecord` | `ResetSpriteRecord` | kept |
+| $DB54 | `Bank09_Thunk_DB54` | `HideSpriteRecord_Entry` | `HideSpriteRecord_Entry` | kept |
+| $DB58 | `Bank09_ResetSpriteRecord` | `HideSpriteRecord` | `HideSpriteRecord` | kept |
 | $DB90 | `Bank09_Thunk_DB90` | `FreeSpriteRecord_Entry` | `FreeSpriteRecord_Entry` | kept |
 | $DB94 | `Bank09_FreeSpriteRecord` | `FreeSpriteRecord` | `FreeSpriteRecord` | kept |
 | $DBCF | `Bank09_Thunk_DBCF` | `CommitSpriteRecord_Entry` | `CommitSpriteRecord_Entry` | kept |
@@ -1721,10 +1723,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DCDF | `Bank09_CompareRecordField08` | `SpriteRecordOrderCompare` | `SpriteRecordOrderCompare` | probable |
 | $DCEE | `Bank09_Thunk_DCEE` | `RebuildOamShadow_Entry` | `RebuildOamShadow_Entry` | kept |
 | $DCF2 | `Bank09_RebuildOamShadow` | `RebuildOamShadow` | `RebuildOamShadow` | kept |
-| $DDA1 | `Bank09_Thunk_DDA1` | `InitSpriteOrderTable_Entry` | `InitSpriteOrderTable_Entry` | kept |
-| $DDA5 | `Bank09_InitSpriteOrderTable` | `InitSpriteOrderTable` | `InitSpriteOrderTable` | kept |
-| $DDE7 | `Bank09_Thunk_DDE7` | `FreeSpriteOrderTable_Entry` | `FreeSpriteOrderTable_Entry` | kept |
-| $DDEB | `Bank09_FreeSpriteOrderTable` | `FreeSpriteOrderTable` | `FreeSpriteOrderTable` | kept |
+| $DDA1 | `Bank09_Thunk_DDA1` | `PaletteShadowInit_Entry` | `PaletteShadowInit_Entry` | kept |
+| $DDA5 | `Bank09_InitSpriteOrderTable` | `PaletteShadowInit` | `PaletteShadowInit` | kept |
+| $DDE7 | `Bank09_Thunk_DDE7` | `PaletteShadowFree_Entry` | `PaletteShadowFree_Entry` | kept |
+| $DDEB | `Bank09_FreeSpriteOrderTable` | `PaletteShadowFree` | `PaletteShadowFree` | kept |
 | $DE09 | `Bank09_Thunk_DE09` | `PaletteAlloc_Entry` | `PaletteAlloc_Entry` | read |
 | $DE0D | `Bank09_AllocDisplaySlot` | `PaletteAlloc` | `PaletteAlloc` | read |
 | $DE88 | `Bank09_Thunk_DE88` | `PaletteFree_Entry` | `PaletteFree_Entry` | read |
@@ -1752,21 +1754,21 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E144 | `Bank09_ComputePaletteAddress` | `SpriteLayoutAddress` | `SpriteLayoutAddress` | kept |
 | $E1BF | `Bank09_QueuePaletteUpload` | `SheetTileCopy` | `SheetTileCopy` | kept |
 | $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
-| $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
-| $E323 | `Bank09_BuildDisplayObjectPair` | `BuildDisplayObjectPair` | `BuildDisplayObjectPair` | kept |
+| $E253 | `Bank09_BuildDisplayObject` | `DisplayFrameBuild` | `DisplayFrameBuild` | kept |
+| $E323 | `Bank09_BuildDisplayObjectPair` | `DisplayFramePairBuild` | `DisplayFramePairBuild` | kept |
 | $E373 | `Bank09_Thunk_E373` | `ObjectPaletteCopy_Entry` | `ObjectPaletteCopy_Entry` | kept |
 | $E377 | `Bank09_UploadDescriptorToVram` | `ObjectPaletteCopy` | `ObjectPaletteCopy` | kept |
 | $E3DD | `Bank09_QueueDescriptorUpload` | `ObjectPaletteLoad` | `ObjectPaletteLoad` | kept |
 | $E406 | `Bank09_Thunk_E406` | `CreateDisplayObject_Entry` | `CreateDisplayObject_Entry` | kept |
 | $E40A | `Bank09_CreateDisplayObject` | `CreateDisplayObject` | `CreateDisplayObject` | kept |
-| $E47C | `Bank09_Thunk_E47C` | `Class2Enter_Entry` | `Class2Enter_Entry` | probable |
-| $E480 | `Bank09_Class2Enter` | `Class2Enter` | `Class2Enter` | probable |
+| $E47C | `Bank09_Thunk_E47C` | `DisplayObjectReload_Entry` | `DisplayObjectReload_Entry` | probable |
+| $E480 | `Bank09_Class2Enter` | `DisplayObjectReload` | `DisplayObjectReload` | probable |
 | $E540 | `Bank09_ResetChildSprites` | `ResetChildSprites` | `ResetChildSprites` | kept |
 | $E571 | `Bank09_RenderChildSprites` | `RenderChildSprites` | `RenderChildSprites` | kept |
 | $E653 | `Bank09_CommitChildSprites` | `CommitChildSprites` | `CommitChildSprites` | kept |
 | $E67A | `Bank09_SetChildSpriteAttr` | `SetChildSpriteAttr` | `SetChildSpriteAttr` | kept |
-| $E6A8 | `Bank09_SetChildField` | `SetChildField` | `SetChildField` | kept |
-| $E6CE | `Bank09_SetChildFieldB` | `SetChildFieldB` | `SetChildFieldB` | probable |
+| $E6A8 | `Bank09_SetChildField` | `SetChildSpritePalette` | `SetChildSpritePalette` | kept |
+| $E6CE | `Bank09_SetChildFieldB` | `SetChildSpriteTiles` | `SetChildSpriteTiles` | probable |
 | $E72A | `Bank09_Thunk_E72A` | `RebuildDisplayObjectPair_Entry` | `RebuildDisplayObjectPair_Entry` | kept |
 | $E72E | `Bank09_RebuildDisplayObjectPair` | `RebuildDisplayObjectPair` | `RebuildDisplayObjectPair` | kept |
 | $E7A9 | `Bank09_Thunk_E7A9` | `UpdateDisplayObject_Entry` | `UpdateDisplayObject_Entry` | kept |
@@ -1777,32 +1779,32 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E842 | `Bank09_SetDisplayObjectAttr` | `SetDisplayObjectAttr` | `SetDisplayObjectAttr` | kept |
 | $E863 | `Bank09_Thunk_E863` | `FreeDisplayObject_Entry` | `FreeDisplayObject_Entry` | kept |
 | $E867 | `Bank09_FreeDisplayObject` | `FreeDisplayObject` | `FreeDisplayObject` | kept |
-| $E8C4 | `Bank09_Thunk_E8C4` | `DestroyDisplayObject_Entry` | `DestroyDisplayObject_Entry` | kept |
-| $E8C8 | `Bank09_DestroyDisplayObject` | `DestroyDisplayObject` | `DestroyDisplayObject` | kept |
+| $E8C4 | `Bank09_Thunk_E8C4` | `DisplayObjectUnload_Entry` | `DisplayObjectUnload_Entry` | kept |
+| $E8C8 | `Bank09_DestroyDisplayObject` | `DisplayObjectUnload` | `DisplayObjectUnload` | kept |
 | $E939 | `Bank09_Thunk_E939` | `FindDisplayObject_Entry` | `FindDisplayObject_Entry` | kept |
 | $E93D | `Bank09_FindDisplayObject` | `FindDisplayObject` | `FindDisplayObject` | kept |
-| $E976 | `Bank09_Thunk_E976` | `PaletteB_Entry` | `PaletteB_Entry` | probable |
-| $E97A | `Bank09_PaletteB` | `PaletteB` | `PaletteB` | probable |
+| $E976 | `Bank09_Thunk_E976` | `DisplayFrameShownRebuild_Entry` | `DisplayFrameShownRebuild_Entry` | probable |
+| $E97A | `Bank09_PaletteB` | `DisplayFrameShownRebuild` | `DisplayFrameShownRebuild` | probable |
 | $E9BE | `Bank09_Thunk_E9BE` | `ObjectSpriteRebuild_Entry` | `ObjectSpriteRebuild_Entry` | probable |
 | $E9C2 | `Bank09_PaletteA` | `ObjectSpriteRebuild` | `ObjectSpriteRebuild` | probable |
-| $E9FF | `Bank09_Thunk_E9FF` | `Class2AssignLinkIndex_Entry` | `Class2AssignLinkIndex_Entry` | probable |
-| $EA03 | `Bank09_Class2AssignLinkIndex` | `Class2AssignLinkIndex` | `Class2AssignLinkIndex` | probable |
-| $EA62 | `Bank09_Thunk_EA62` | `LinkSpriteFirstPass_Entry` | `LinkSpriteFirstPass_Entry` | kept |
-| $EA66 | `Bank09_LinkSpriteFirstPass` | `LinkSpriteFirstPass` | `LinkSpriteFirstPass` | kept |
-| $EAB3 | `Bank09_Thunk_EAB3` | `LinkSpriteSecondPass_Entry` | `LinkSpriteSecondPass_Entry` | kept |
-| $EAB7 | `Bank09_LinkSpriteSecondPass` | `LinkSpriteSecondPass` | `LinkSpriteSecondPass` | kept |
-| $EAF1 | `Bank09_Thunk_EAF1` | `DecrementObjectCounter_Entry` | `DecrementObjectCounter_Entry` | kept |
-| $EAF5 | `Bank09_DecrementObjectCounter` | `DecrementObjectCounter` | `DecrementObjectCounter` | kept |
-| $EB19 | `Bank09_Thunk_EB19` | `IncrementObjectCounter_Entry` | `IncrementObjectCounter_Entry` | kept |
-| $EB1D | `Bank09_IncrementObjectCounter` | `IncrementObjectCounter` | `IncrementObjectCounter` | kept |
+| $E9FF | `Bank09_Thunk_E9FF` | `DisplayObjectPoseSet_Entry` | `DisplayObjectPoseSet_Entry` | probable |
+| $EA03 | `Bank09_Class2AssignLinkIndex` | `DisplayObjectPoseSet` | `DisplayObjectPoseSet` | probable |
+| $EA62 | `Bank09_Thunk_EA62` | `DisplayObjectPoseShow_Entry` | `DisplayObjectPoseShow_Entry` | kept |
+| $EA66 | `Bank09_LinkSpriteFirstPass` | `DisplayObjectPoseShow` | `DisplayObjectPoseShow` | kept |
+| $EAB3 | `Bank09_Thunk_EAB3` | `DisplayObjectPoseShowB_Entry` | `DisplayObjectPoseShowB_Entry` | kept |
+| $EAB7 | `Bank09_LinkSpriteSecondPass` | `DisplayObjectPoseShowB` | `DisplayObjectPoseShowB` | kept |
+| $EAF1 | `Bank09_Thunk_EAF1` | `ActorRowForward_Entry` | `ActorRowForward_Entry` | kept |
+| $EAF5 | `Bank09_DecrementObjectCounter` | `ActorRowForward` | `ActorRowForward` | kept |
+| $EB19 | `Bank09_Thunk_EB19` | `ActorRowBack_Entry` | `ActorRowBack_Entry` | kept |
+| $EB1D | `Bank09_IncrementObjectCounter` | `ActorRowBack` | `ActorRowBack` | kept |
 | $EB41 | `Bank09_Thunk_EB41` | `Class2MoveUp_Entry` | `Class2MoveUp_Entry` | probable |
 | $EB45 | `Bank09_Class2MoveUp` | `Class2MoveUp` | `Class2MoveUp` | probable |
-| $EB6B | `Bank09_Thunk_EB6B` | `Class2MoveRight_Entry` | `Class2MoveRight_Entry` | probable |
-| $EB6F | `Bank09_Class2MoveRight` | `Class2MoveRight` | `Class2MoveRight` | probable |
+| $EB6B | `Bank09_Thunk_EB6B` | `Class2MoveDown_Entry` | `Class2MoveDown_Entry` | probable |
+| $EB6F | `Bank09_Class2MoveRight` | `Class2MoveDown` | `Class2MoveDown` | probable |
 | $EB95 | `Bank09_Thunk_EB95` | `Class2MoveLeft_Entry` | `Class2MoveLeft_Entry` | probable |
 | $EB99 | `Bank09_Class2MoveLeft` | `Class2MoveLeft` | `Class2MoveLeft` | probable |
-| $EBBF | `Bank09_Thunk_EBBF` | `Class2MoveDown_Entry` | `Class2MoveDown_Entry` | probable |
-| $EBC3 | `Bank09_Class2MoveDown` | `Class2MoveDown` | `Class2MoveDown` | probable |
+| $EBBF | `Bank09_Thunk_EBBF` | `Class2MoveRight_Entry` | `Class2MoveRight_Entry` | probable |
+| $EBC3 | `Bank09_Class2MoveDown` | `Class2MoveRight` | `Class2MoveRight` | probable |
 | $EBE9 | `Bank09_SignExtendByteToX` | `SignExtendByteToX` | `SignExtendByteToX` | kept |
 | $EC02 | `Bank09_Thunk_EC02` | `AddSignedPositionPair_Entry` | `AddSignedPositionPair_Entry` | kept |
 | $EC06 | `Bank09_AddSignedPositionPair` | `AddSignedPositionPair` | `AddSignedPositionPair` | kept |
@@ -1812,12 +1814,12 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $EC6E | `Bank09_AddPosXSetPosYBytes` | `AddPosXSetPosYBytes` | `AddPosXSetPosYBytes` | kept |
 | $EC9E | `Bank09_Thunk_EC9E` | `SetPosXAddPosYBytes_Entry` | `SetPosXAddPosYBytes_Entry` | kept |
 | $ECA2 | `Bank09_SetPosXAddPosYBytes` | `SetPosXAddPosYBytes` | `SetPosXAddPosYBytes` | kept |
-| $ECD1 | `Bank09_Thunk_ECD1` | `AnimationTick_Entry` | `AnimationTick_Entry` | kept |
-| $ECD5 | `Bank09_AnimationTick` | `AnimationTick` | `AnimationTick` | kept |
-| $EE62 | `Bank09_Thunk_EE62` | `TwoPhasePaletteOpFirstPass_Entry` | `TwoPhasePaletteOpFirstPass_Entry` | kept |
-| $EE66 | `Bank09_TwoPhasePaletteOpFirstPass` | `TwoPhasePaletteOpFirstPass` | `TwoPhasePaletteOpFirstPass` | kept |
-| $EE9C | `Bank09_Thunk_EE9C` | `TwoPhasePaletteOpBFirstPass_Entry` | `TwoPhasePaletteOpBFirstPass_Entry` | kept |
-| $EEA0 | `Bank09_TwoPhasePaletteOpBFirstPass` | `TwoPhasePaletteOpBFirstPass` | `TwoPhasePaletteOpBFirstPass` | kept |
+| $ECD1 | `Bank09_Thunk_ECD1` | `DisplayObjectStepToward_Entry` | `DisplayObjectStepToward_Entry` | kept |
+| $ECD5 | `Bank09_AnimationTick` | `DisplayObjectStepToward` | `DisplayObjectStepToward` | kept |
+| $EE62 | `Bank09_Thunk_EE62` | `DisplayObjectLookSet_Entry` | `DisplayObjectLookSet_Entry` | kept |
+| $EE66 | `Bank09_TwoPhasePaletteOpFirstPass` | `DisplayObjectLookSet` | `DisplayObjectLookSet` | kept |
+| $EE9C | `Bank09_Thunk_EE9C` | `DisplayObjectLookRestore_Entry` | `DisplayObjectLookRestore_Entry` | kept |
+| $EEA0 | `Bank09_TwoPhasePaletteOpBFirstPass` | `DisplayObjectLookRestore` | `DisplayObjectLookRestore` | kept |
 | $EED4 | `Bank09_TransferToVram` | `MemCopyChunked` | `MemCopyChunked` | kept |
 | $EF4E | `Bank09_Thunk_EF4E` | `BattleUnitsInit_Entry` | `BattleUnitsInit_Entry` | kept |
 | $EF52 | `Bank09_InitTileBuffer` | `BattleUnitsInit` | `BattleUnitsInit` | kept |
@@ -1857,8 +1859,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $F517 | `Bank09_SpawnTableLookup` | `SpawnTableLookup` | `SpawnTableLookup` | kept |
 | $F53C | `Bank09_Thunk_F53C` | `BattleUnitGetStatus_Entry` | `BattleUnitGetStatus_Entry` | probable |
 | $F540 | `Bank09_GetObjectField0C` | `BattleUnitGetStatus` | `BattleUnitGetStatus` | probable |
-| $F55D | `Bank09_Thunk_F55D` | `BattleUnit0GetField0A_Entry` | `BattleUnit0GetField0A_Entry` | probable |
-| $F561 | `Bank09_BattleUnit0GetField0A` | `BattleUnit0GetField0A` | `BattleUnit0GetField0A` | probable |
+| $F55D | `Bank09_Thunk_F55D` | `BattleUnit0GetMonster_Entry` | `BattleUnit0GetMonster_Entry` | probable |
+| $F561 | `Bank09_BattleUnit0GetField0A` | `BattleUnit0GetMonster` | `BattleUnit0GetMonster` | probable |
 
 ### Not renamed
 

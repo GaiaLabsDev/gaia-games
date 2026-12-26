@@ -1,0 +1,14 @@
+{
+    "apu_upload": "The sound driver, sent to the sound processor at boot by code_06AA9C through code_06ABB0 and the IPL handshake on $2140-$2143 ($BBAA, $CC). Blocks of a byte count and an SPC700 address, each followed by its bytes; a count of 0 ends the list, and its address ($0300) is where the driver starts. This first block: $20 bytes to $01E0.",
+    "binary_067FFB": "The last 5 bytes before $06:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
+    "binary_06AC46": "$20 bytes for SPC700 $01E0: 10 words between $06B8 and $0DB2, likely addresses into the driver at $0300, then 12 zero bytes. Binary: the map has no SPC700 type.",
+    "binary_06AC6A": "The SPC700 code of the sound driver ($0300-$0EF4): MOV dp,#imm $8F, MOV dp,A $C4, CALL $3F and branches. Binary: the map has no SPC700 type.",
+    "binary_06B863": "$6F bytes for SPC700 $FF16-$FF84, near the IPL ROM area; not read yet.",
+    "binary_06B9C9": "2 bytes of $FF.",
+    "binary_06FDF2": "526 bytes of small values and long zero runs after the map metadata unpacker. No reader found; settle as the map metadata streams.",
+    "hdma_entry_byte_06CF09": "HDMA table of one byte a run (line count, value; 0 ends), queued with code_0D928A (A = $86, high byte $05) by the routine before it; hdma_entry_06CF10 and hdma_entry_06CF1A follow with a word a run (code_0D9274, $20 and $0E).",
+    "hdma_entry_byte_06D4D8": "HDMA table of one byte a run, queued with code_0D928A ($05); hdma_entry_06D4DD after it with a word a run (code_0D9274, $0E). The same layout as the three tables at $06:CF09.",
+    "word_06AC66": "Second block: $0BF5 bytes to SPC700 $0300, the driver code.",
+    "word_06B85F": "Third block: $6F bytes to SPC700 $FF16.",
+    "word_06B8D2": "End of the upload: count 0, then $0300, where the sound processor jumps."
+}

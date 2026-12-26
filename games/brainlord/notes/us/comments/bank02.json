@@ -46,6 +46,7 @@
     "138012": "cell type",
     "138017": "its property",
     "138030": "state 2 off: the text goes on",
+    "139800": "ShopNextSlotCursorReset, a routine of its own (JSL from the shop files when the shop menu's cursor +$36 changes): the cursor +$36 of the object in the next slot (X + $80) back to 0",
     "161588": "load events of the map entry",
     "161602": "$FFFF ends the list",
     "161613": "type of the record",

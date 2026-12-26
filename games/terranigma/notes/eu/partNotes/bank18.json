@@ -1,0 +1,23 @@
+{
+    "binary_187FF7": "The last 9 bytes before $18:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
+    "binary_188B3F": "1 bytes of $6B.",
+    "binary_188B6B": "1 bytes of $D3.",
+    "binary_188F7E": "1 bytes of $6B.",
+    "binary_188FBA": "1 bytes of $6B.",
+    "binary_188FCC": "1 bytes of $6B.",
+    "binary_18900D": "1 bytes of $6B.",
+    "binary_18991C": "1 bytes of $6B.",
+    "binary_189949": "1 bytes of $6B.",
+    "binary_189BF3": "1 bytes of $6B.",
+    "binary_189D5E": "Six bytes, the start of a dialog ([CmdC4:1][CmdC1] ...) cut off by the part after.",
+    "binary_18A025": "1 bytes of $6B.",
+    "binary_18A144": "1 bytes of $6B.",
+    "binary_18A20E": "1 bytes of $6B.",
+    "binary_18A2CC": "1 bytes of $6B.",
+    "binary_18A396": "1 bytes of $6B.",
+    "binary_18A447": "1 bytes of $6B.",
+    "binary_18B259": "1 bytes of $6B.",
+    "binary_18B4C2": "A speaker name tag, followed by its actor header.",
+    "binary_18C4DE": "Five bytes (03 30 C0 00 00), like an actor header with first byte 3, after a dialog.",
+    "binary_18E3B4": "Eleven $FF and one $F7."
+}

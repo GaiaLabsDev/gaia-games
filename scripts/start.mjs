@@ -11,6 +11,8 @@ import { pathToFileURL } from 'node:url';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
+import { metricsLine, readReport } from './metrics.mjs';
+import { mustPass } from './results.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { sanityLine } from './sanity.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
@@ -48,7 +50,10 @@ function games(root) {
     for (const id of readdirSync(join(root, 'games'))) {
         if (!existsSync(join(root, 'games', id, 'game.json'))) continue;
         const { regions } = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8'));
-        console.log(`  ${id.padEnd(12)} ${Object.entries(regions).map(([r, v]) => `${r}${v.unfinished ? ' (unfinished)' : ''}`).join(', ')}`);
+        for (const [i, region] of Object.keys(regions).entries()) {
+            const report = readReport(root, id, region);
+            console.log(`  ${(i ? '' : id).padEnd(12)} ${region.padEnd(4)} ${report ? metricsLine(report) : 'not measured yet'}`);
+        }
     }
     console.log('\nNext: npm start <game>. For a game that is not listed: npm run new <game> <region>');
 }
@@ -57,10 +62,11 @@ function state(root, id) {
     const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id), last = lastCommit(root, id);
     const show = path => relative(root, path).replaceAll('\\', '/');
     console.log(`\n${manifest.title}`);
-    // "unfinished" is about the test alone: a region that is one Binary part passes it
-    for (const [region, r] of Object.entries(manifest.regions)) {
+    for (const region of Object.keys(manifest.regions)) {
+        const report = readReport(root, id, region);
         const counts = last?.sanity?.[region];
-        console.log(`  ${region.padEnd(4)} ${r.unfinished ? 'its test may fail, but nothing that worked may break' : 'must pass every step of the gate (that says nothing about how much is mapped)'}`);
+        console.log(`  ${region.padEnd(4)} ${report ? metricsLine(report) : `not measured yet: npm run metrics ${id} ${region}`}`);
+        console.log(`       ${mustPass(root, id, region) ? 'It passed the byte-exact test, and must pass every step of the gate' : 'It never passed the byte-exact test: that may fail, but nothing that worked may break'}`);
         console.log(`       ${counts ? `Map sanity at the last commit: ${sanityLine(counts)}` : `Map sanity: not counted yet. npm run audit -- --sanity --game=${id} --region=${region}`}`);
     }
     const messages = openMessages(local);

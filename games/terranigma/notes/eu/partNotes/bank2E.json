@@ -1,0 +1,6 @@
+{
+    "binary_2E0000": "Map metadata scripts, as binary_1A8000.",
+    "binary_2E0C44": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
+    "binary_2E7F75": "BGR555 ramps ($24C5 $0000 $18A4 $20E6 ...): palette data, 139 bytes. Not made a file until the reader is found.",
+    "binary_2EFFFC": "The last 4 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+}

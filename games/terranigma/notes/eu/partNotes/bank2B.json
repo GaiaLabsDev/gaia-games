@@ -1,0 +1,4 @@
+{
+    "binary_2B7FE4": "The last 28 bytes before $2B:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
+    "binary_2BFFFD": "The last 3 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+}

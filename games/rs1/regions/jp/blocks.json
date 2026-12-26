@@ -217,7 +217,7 @@
             "scene": "menus",
             "direct": 4608,
             "parts": {
-                "TextSys_4D": { "start": 16295, "end": 16965, "type": "Code" }
+                "TextSys_StartExitSet": { "start": 16295, "end": 16965, "type": "Code" }
             }
         },
         "text_cmd_window_colour": {
@@ -314,7 +314,7 @@
             "direct": 4608,
             "parts": {
                 "event_op_handlers": { "start": 24600, "end": 24664, "type": "&Code" },
-                "EventExecute_Entry_31": { "start": 24664, "end": 24898, "type": "Code" },
+                "EventExpr_Store": { "start": 24664, "end": 24898, "type": "Code" },
                 "event_subop_handlers": { "start": 24898, "end": 24924, "type": "&Code" },
                 "EventSubopSkipNext": { "start": 24924, "end": 26069, "type": "Code" }
             }
@@ -331,14 +331,25 @@
             "direct": 4608,
             "parts": {
                 "WriteCountryString": { "start": 27658, "end": 28207, "type": "Code" },
-                "map_side_panel_tiles": { "start": 28207, "end": 28672, "type": "Byte" }
+                "map_side_panel_tiles": { "start": 28207, "end": 28288, "type": "Byte" },
+                "map_border_row_tiles": { "start": 28288, "end": 28314, "type": "Byte" },
+                "map_screen_unread_ee9a": { "start": 28314, "end": 28672, "type": "Byte" }
             }
         },
         "system_stream_table": {
             "scene": "text",
+            "origin": "system_text_streams",
             "parts": {
-                "system_stream_index": { "start": 28672, "end": 32648, "type": "Byte" },
+                "system_stream_index": { "start": 28672, "end": 28888, "type": "&PoolString" },
+                "system_stream_index_tail": { "start": 28888, "end": 28928, "type": "Byte" },
                 "build_stamp": { "start": 32648, "end": 32688, "type": "Byte" }
+            }
+        },
+        "system_text_streams": {
+            "scene": "text",
+            "parts": {
+                "system_streams": { "start": 28928, "end": 32393, "type": "PoolString" },
+                "system_streams_tail": { "start": 32393, "end": 32648, "type": "Byte" }
             }
         },
         "field_main_loop": {
@@ -615,20 +626,20 @@
         "display_object_stack": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_PushByte": { "start": 67932, "end": 68209, "type": "Code" },
-                "DisplayObjectOp_StoreNodeXYToDescriptor": { "start": 68209, "end": 68615, "type": "Code" }
+                "DisplayRecordPushByte": { "start": 67932, "end": 68209, "type": "Code" },
+                "DisplayRecordPosToObject": { "start": 68209, "end": 68615, "type": "Code" }
             }
         },
         "display_object_flow": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CallSelector": { "start": 68615, "end": 69202, "type": "Code" }
+                "DisplayObjectOp_Call": { "start": 68615, "end": 69202, "type": "Code" }
             }
         },
         "display_object_spawn": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ScaledBusyCounter": { "start": 69202, "end": 70674, "type": "Code" }
+                "DisplayObjectOp_WaitRandom": { "start": 69202, "end": 70674, "type": "Code" }
             }
         },
         "display_object_colour": {
@@ -642,13 +653,13 @@
         "display_object_motion": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_SetFrame": { "start": 71626, "end": 72504, "type": "Code" }
+                "DisplayObjectOp_FlagsUpdate": { "start": 71626, "end": 72504, "type": "Code" }
             }
         },
         "display_object_windows": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ToggleClass2Flag": { "start": 72504, "end": 72807, "type": "Code" },
+                "DisplayObjectOp_Reload": { "start": 72504, "end": 72807, "type": "Code" },
                 "sprite_window_open_script": { "start": 72807, "end": 72907, "type": "do_script" },
                 "DisplayObjectOp_CallWindowOpenScript": { "start": 72907, "end": 73124, "type": "Code" }
             }
@@ -656,8 +667,8 @@
         "display_object_actors": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ActorDraw": { "start": 73124, "end": 74406, "type": "Code" },
-                "DisplayObjectOp_ActorAnimA": { "start": 74406, "end": 74585, "type": "Code" }
+                "DisplayObjectOp_MonsterToFront": { "start": 73124, "end": 74406, "type": "Code" },
+                "DisplayObjectOp_StripPaletteCycle": { "start": 74406, "end": 74585, "type": "Code" }
             }
         },
         "display_object_scroll": {
@@ -675,9 +686,9 @@
         "display_object_far_calls": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CommitDisplayShadows": { "start": 76284, "end": 76457, "type": "Code" },
-                "FreeTilemapBuffer_Far": { "start": 76457, "end": 76462, "type": "Code" },
-                "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
+                "DisplayShadowsWrite": { "start": 76284, "end": 76457, "type": "Code" },
+                "VramTileOwnersFree_Far": { "start": 76457, "end": 76462, "type": "Code" },
+                "VramTilesAlloc_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
                 "FreeTransferEntry_Far": { "start": 76526, "end": 76531, "type": "Code" },
@@ -768,20 +779,20 @@
                 "FrameDisplayUpdate": { "start": 82832, "end": 82876, "type": "Code" },
                 "FreeSpriteWindowBuffers_Far": { "start": 82876, "end": 82881, "type": "Code" },
                 "SpriteWindowOpen_Far": { "start": 82881, "end": 82956, "type": "Code" },
-                "ResetSpriteRecord_Far": { "start": 82956, "end": 82961, "type": "Code" },
+                "HideSpriteRecord_Far": { "start": 82956, "end": 82961, "type": "Code" },
                 "AllocSpriteRecord_Far": { "start": 82961, "end": 82966, "type": "Code" },
                 "FreeSpritePoolBuffers_Far": { "start": 82966, "end": 82971, "type": "Code" },
                 "BitsRegroup": { "start": 82971, "end": 83101, "type": "Code" },
                 "ObjectTimerTick_Far": { "start": 83101, "end": 83105, "type": "Code" },
                 "ObjectTimerTick": { "start": 83105, "end": 83206, "type": "Code" },
-                "FreeSpriteOrderTable_Far": { "start": 83206, "end": 83211, "type": "Code" },
+                "PaletteShadowFree_Far": { "start": 83206, "end": 83211, "type": "Code" },
                 "PaletteAlloc_Far": { "start": 83211, "end": 83256, "type": "Code" },
                 "FreeDisplayObjectPool_Far": { "start": 83256, "end": 83261, "type": "Code" },
                 "ObjectPaletteCopy_Far": { "start": 83261, "end": 83281, "type": "Code" },
                 "RenderDisplayObject_Far": { "start": 83281, "end": 83291, "type": "Code" },
                 "FreeDisplayObject_Far": { "start": 83291, "end": 83366, "type": "Code" },
                 "AddSignedPositionPair_Far": { "start": 83366, "end": 83386, "type": "Code" },
-                "AnimationTick_Far": { "start": 83386, "end": 83401, "type": "Code" },
+                "DisplayObjectStepToward_Far": { "start": 83386, "end": 83401, "type": "Code" },
                 "BitReverse16_Far": { "start": 83401, "end": 83405, "type": "Code" }
             }
         },
@@ -822,7 +833,7 @@
             "scene": "display_objects",
             "parts": {
                 "PaletteLoadBank15": { "start": 87632, "end": 88336, "type": "Code" },
-                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "Byte" },
+                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "palette_fade_step" },
                 "PaletteColorAdjust": { "start": 88792, "end": 89657, "type": "Code" }
             }
         },
@@ -932,7 +943,7 @@
             "parts": {
                 "EndingScreenSetup": { "start": 105103, "end": 105398, "type": "Code" },
                 "ending_sprite_row_tiles": { "start": 105398, "end": 105411, "type": "Byte" },
-                "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
+                "EndingTitleMapUpload": { "start": 105411, "end": 105971, "type": "Code" }
             }
         },
         "window_shape_data": {
@@ -941,7 +952,9 @@
                 "data_039DF3": { "start": 105971, "end": 106496, "type": "Byte" },
                 "balloon_styles": { "start": 106496, "end": 106768, "type": "balloon-style" },
                 "unread_a110": { "start": 106768, "end": 107008, "type": "Byte" },
-                "window_shape_lists": { "start": 107008, "end": 110592, "type": "Word" }
+                "window_shape_lists": { "start": 107008, "end": 107060, "type": "window_shape_style" },
+                "window_shape_rows": { "start": 107060, "end": 107648, "type": "Word" },
+                "window_shape_unread_a480": { "start": 107648, "end": 110592, "type": "Word" }
             }
         },
         "scene_tables": {
@@ -950,10 +963,14 @@
                 "ending_band_init": { "start": 110592, "end": 110624, "type": "Byte" },
                 "opening_script": { "start": 110624, "end": 110867, "type": "Byte" },
                 "bank03_scene1_color_script": { "start": 110867, "end": 110991, "type": "Byte" },
-                "scene_object_data": { "start": 110991, "end": 112009, "type": "Byte" },
+                "scene_object_data": { "start": 110991, "end": 111037, "type": "Byte" },
+                "scene_object_templates": { "start": 111037, "end": 111277, "type": "scene_object_template" },
+                "scene_frame_lists": { "start": 111277, "end": 111497, "type": "scene_frame_step" },
+                "scene_sprite_frames": { "start": 111497, "end": 112009, "type": "scene_sprite_frame" },
                 "ending_slide_offsets": { "start": 112009, "end": 112029, "type": "Byte" },
                 "ending_sprite_tiles": { "start": 112029, "end": 112077, "type": "Byte" },
-                "ending_oam_script": { "start": 112077, "end": 112640, "type": "Byte" }
+                "ending_oam_script": { "start": 112077, "end": 112106, "type": "Byte" },
+                "ending_oam_unread_b5ea": { "start": 112106, "end": 112640, "type": "Byte" }
             }
         },
         "battle_status_display": {
@@ -972,7 +989,9 @@
         "ending_text": {
             "scene": "ending",
             "parts": {
-                "ending_text_data": { "start": 127168, "end": 129216, "type": "Byte" }
+                "ending_text_data": { "start": 127168, "end": 127169, "type": "Byte" },
+                "staff_roll_text": { "start": 127169, "end": 128441, "type": "Byte" },
+                "staff_roll_tail": { "start": 128441, "end": 129216, "type": "Byte" }
             }
         },
         "ending_tiles": {
@@ -996,7 +1015,7 @@
                 "data_04C74F": { "start": 149327, "end": 149504, "type": "Byte" },
                 "audio_sequence_pointers": { "start": 149504, "end": 149696, "type": "audio-pointer" },
                 "audio_sample_pointers": { "start": 149696, "end": 149888, "type": "audio-pointer" },
-                "audio_table_c980": { "start": 149888, "end": 151936, "type": "Byte" },
+                "audio_table_c980": { "start": 149888, "end": 151936, "type": "song_samples" },
                 "audio_sample_loop_offsets": { "start": 151936, "end": 152064, "type": "Word" },
                 "audio_sample_d200": { "start": 152064, "end": 152128, "type": "Byte" },
                 "audio_sample_d240": { "start": 152128, "end": 152256, "type": "Word" }
@@ -1006,8 +1025,8 @@
             "scene": "display_objects",
             "parts": {
                 "data_09A875": { "start": 305269, "end": 307200, "type": "Byte" },
-                "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&Byte" },
-                "sprite_frames": { "start": 307410, "end": 309936, "type": "Byte" },
+                "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&sprite_frame" },
+                "sprite_frames": { "start": 307410, "end": 309936, "type": "sprite_frame" },
                 "sprite_frames_fill": { "start": 309936, "end": 310272, "type": "Byte" },
                 "unread_bc00": { "start": 310272, "end": 311296, "type": "Byte" }
             }
@@ -1015,8 +1034,8 @@
         "tile_rows": {
             "scene": "display_objects",
             "parts": {
-                "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
-                "Palette819C_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
+                "BackdropBuffersInit_Entry": { "start": 311296, "end": 311351, "type": "Code" },
+                "BackdropPalette_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
                 "BackdropLoad_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
@@ -1030,15 +1049,15 @@
         "palette_buffers": {
             "scene": "display_objects",
             "parts": {
-                "Palette819A_Rotate_Entry": { "start": 313848, "end": 314130, "type": "Code" },
+                "StripPalette_Rotate_Entry": { "start": 313848, "end": 314130, "type": "Code" },
                 "data_09CB12": { "start": 314130, "end": 314132, "type": "Byte" }
             }
         },
         "tilemap_buffers": {
             "scene": "display_objects",
             "parts": {
-                "InitTilemapBuffer_Entry": { "start": 314132, "end": 314224, "type": "Code" },
-                "AllocTileSlot": { "start": 314224, "end": 315367, "type": "Code" }
+                "VramTileOwnersInit_Entry": { "start": 314132, "end": 314224, "type": "Code" },
+                "VramOwnerIdAlloc": { "start": 314224, "end": 315367, "type": "Code" }
             }
         },
         "vram_transfer_queue": {
@@ -1063,7 +1082,7 @@
         "palette_slots": {
             "scene": "display_objects",
             "parts": {
-                "InitSpriteOrderTable_Entry": { "start": 318881, "end": 319299, "type": "Code" },
+                "PaletteShadowInit_Entry": { "start": 318881, "end": 319299, "type": "Code" },
                 "palette_mono": { "start": 319299, "end": 319331, "type": "Byte" },
                 "PaletteUploadMono_Entry": { "start": 319331, "end": 319601, "type": "Code" }
             }
@@ -1083,9 +1102,9 @@
         "display_object_palettes": {
             "scene": "display_objects",
             "parts": {
-                "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
+                "DisplayFrameShownRebuild_Entry": { "start": 321910, "end": 322108, "type": "Code" },
                 "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "kind-sprite-layouts" },
-                "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 322369, "type": "Code" }
+                "DisplayObjectPoseShow_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }
         },
         "display_object_movement": {
@@ -1127,7 +1146,8 @@
         "field_map_tables": {
             "scene": "field",
             "parts": {
-                "field_tile_atlas_descriptors": { "start": 829440, "end": 845824, "type": "Word" },
+                "field_tile_atlas_descriptors": { "start": 829440, "end": 837632, "type": "Word" },
+                "field_tile_attributes": { "start": 837632, "end": 845824, "type": "Word" },
                 "map_entrances": { "start": 845824, "end": 849920, "type": "map-entrance" },
                 "tilesets": { "start": 849920, "end": 851456, "type": "tileset" },
                 "single_tile_blocks": { "start": 851456, "end": 851968, "type": "Word" }
@@ -1348,7 +1368,8 @@
                 "backdrop_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
                 "backdrop_tile_sets": { "start": 999016, "end": 999032, "type": "Byte" },
                 "backdrop_blocks": { "start": 999032, "end": 1001080, "type": "Byte" },
-                "display_object_descriptor_table": { "start": 1001080, "end": 1003768, "type": "Byte" }
+                "display_object_descriptor_table": { "start": 1001080, "end": 1001144, "type": "Byte" },
+                "display_object_unread_c6b8": { "start": 1001144, "end": 1003768, "type": "Byte" }
             }
         },
         "display_objects": {

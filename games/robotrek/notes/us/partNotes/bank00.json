@@ -30,9 +30,12 @@
     "SignExtendByteX16": "Sign-extends the byte in A to 16 bits and multiplies it by 16 (pixel offset to the 1/16-pixel units of actor positions, as an inference from the callers).",
     "SpawnBattleActors": "As SpawnMapActors for battle: battle_spawn_lists entry 0, then the entry of battleGroup, then the map's own map_spawn_lists entry.",
     "SpawnMapActors": "Empties the actor list, then allocates and links an actor for each record of the current map's map_spawn_lists entry and fills it with InitActorFromSpawn; actors with bit $0400 of field $06 get code_00F9BD as well.",
+    "StartActorWindow": "Fills the two HDMA tables of window 1 (WH0 at $7E3FA6, WH1 at $7E3FB6: 50 lines, three bands of 32, then 80), sets colour math from $0596, and starts the task UpdateActorWindow.",
     "SuspendTask": "Like YieldTask without requeuing: currentTask stops until something queues it again, and then resumes after the caller's JSR.",
     "TakeMapExit": "Reads the exit record at X: destination map (bytes 4-5; a negative value is a list of exit_choice records, PickExitChoice), byte 6 = transition (high nibble, mapTransition) and $05B6 (low nibble), bytes 7-8 = entry tile, kept in pixels in mapEntryX/mapEntryY. Carry set: no exit taken.",
     "TestEventFlag": "A = flag number (bits 0-10): carry set when the flag is set.",
+    "UpdateActorWindow": "Each frame: puts the left and right edge of window 1 around the actor in $0886, per band, from its X minus the camera ($0812), its size ($0020,X times 16) and the insets of window_insets_008A2B at the offset in $0884. Edges are kept inside 1..255.",
+    "window_insets_008A2B": "Insets in pixels of the three bands of the window drawn by UpdateActorWindow, one record per shape; $0884 holds the offset of the record (0, 6, 12 or 18).",
     "WriteEventFlag": "A = flag number (bits 0-10) and bit 15 = value: sets or clears that bit of eventFlags ($0730, 2048 flags).",
     "YieldTask": "Called with JSR from inside a task: requeues currentTask, stores the address after the caller's JSR as its resume point, drops the return address and returns to the scheduler. The task continues there on its next turn."
 }

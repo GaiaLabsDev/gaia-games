@@ -9,12 +9,14 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 | Game | Folder | Regions |
 |---|---|---|
 | Brain Lord | [games/brainlord](games/brainlord) | USA, Japan |
-| Illusion of Gaia | [games/iog](games/iog) | USA; Japan unfinished |
-| Robotrek | [games/robotrek](games/robotrek) | USA; Japan unfinished |
+| Illusion of Gaia | [games/iog](games/iog) | USA, Japan |
+| Robotrek | [games/robotrek](games/robotrek) | USA, Japan |
 | Romancing SaGa | [games/rs1](games/rs1) | Japan (Rev 1) |
-| Secret of Evermore | [games/evermore](games/evermore) | USA, in progress |
-| Soul Blazer | [games/blazer](games/blazer) | USA; Japan unfinished |
-| Terranigma | [games/terranigma](games/terranigma) | Europe, in progress; Japan not mapped yet (raw bytes) |
+| Secret of Evermore | [games/evermore](games/evermore) | USA |
+| Soul Blazer | [games/blazer](games/blazer) | USA, Japan |
+| Terranigma | [games/terranigma](games/terranigma) | Europe, Japan |
+
+How far each one is: `npm start`, or the reports in [metrics/](metrics) ("How far a map is" below).
 
 Questions, ideas or bug reports? Join the [GaiaLabs Discord](https://discord.com/invite/TbeN7YA2F7).
 
@@ -52,8 +54,8 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 Needs Node 22.18 or later.
 
-1. `npm install`. This also installs `@gaialabs/core`, so `extract`, `test`, `rebuild` and `compare` work.
-2. For the mapping commands (`audit`, `names`, `merge`, `blocks`), or to work on the tools themselves, clone [gaia-kit](https://github.com/GaiaLabsDev/gaia-kit) next to this repository, run `npm install` and `npm run build` there, and link its two packages here:
+1. `npm install`. This also installs `@gaialabs/core` and `@gaialabs/analysis`, so the build commands (`extract`, `test`, `rebuild`, `compare`) and the mapping commands (`audit`, `names`, `merge`, `blocks`, `metrics`) work.
+2. To map with the newest tools, or to work on the tools themselves, clone [gaia-kit](https://github.com/GaiaLabsDev/gaia-kit) next to this repository, run `npm install` and `npm run build` there, and link its two packages here:
 
    ```powershell
    npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis
@@ -86,25 +88,52 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
-| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
-| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
+| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `metrics`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
+| `npm run metrics terranigma eu` | How much is mapped, supported and named, and the places to work on. `-- --write` also writes the reports |
+| `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
+| `npm run snapshot` | Measure the newest commit of `dev` while others work, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
+| `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
+| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
 | `npm run audit -- --sanity --game=terranigma --region=eu` | Where the map contradicts itself or says less than it knows, with reasons and remedies. The gate cannot see this |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
+| `npm run review`, `trace` | Record what you read and checked, and what an emulator ran, as evidence; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
 
-`names`, `merge`, `blocks`, `census` and `audit` belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+`names`, `merge`, `blocks`, `census`, `audit`, `review`, `trace` and what `metrics` measures belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
+
+### How far a map is
+
+The byte-exact test says that nothing was lost, not that the map is right: a ROM that is one `Binary` part passes it. Three numbers say more. They are never added up.
+
+| | |
+|---|---|
+| **Mapped** | Bytes with a type that says what they are, of the whole ROM. `Binary` does not count |
+| **Accuracy** | Of those, the bytes that something else supports: code that the CPU vectors or a trace lead to, data that such code uses and that fits its type |
+| **Named** | Labels with a name of their own |
+
+`npm run commit` writes them to `metrics/<game>/<region>.json`, and to `<region>.history.json` when a number changed. Nobody writes these by hand, and nobody marks a region as finished: it is "set up" until its map says more than the header, and "started" from then on. It must pass the byte-exact test from the first time it did.
+
+GitHub has no ROM. It computes Mapped again from the map, which has to match, and finds reports that are older than their map: a warning on `dev`, an error in a pull request to `main`. There, fewer verified bytes, more disputed or more `Binary` bytes are an error too, unless `games/<game>/CHANGELOG.md` says why, in a line `- Metrics <region>: <why>` under `## Unreleased`. [metrics/settings.json](metrics/settings.json) says what fails where, and from which day.
+
+A report belongs to one state of its game folder, so a merge, or a commit made without `npm run commit`, leaves it outdated. When a merge stops at files in `metrics/<game>/`, keep either side (`git checkout --ours -- metrics/<game>`), finish the merge, and then run `npm run metrics <game> -- --write`.
+
+### Send dev to main while agents work
+
+`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count, and nothing in this folder changes, so nobody has to stop.
+
+It ends with a branch `snapshot/<date>-<commit>`: push it and open a pull request from it to `main`. When something fails, no branch stays: repair it on `dev` and run it again. `dev` does not need the branch back.
 
 ### See what a change does to the asm
 
 The asm is not in this repository, so a pull request shows changes to the map, not their effect. To see that, keep an accepted extract (the "truth") on your computer and compare with it:
 
-1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless `game.json` calls the region unfinished.
+1. `npm run accept iog us`, once, with an unchanged map. It extracts, tests, builds and stores the result. It takes only a map that passes the byte-exact test, unless the region never passed it.
 2. Change the map with `names`, `merge` or `blocks`, or build another gaia-core.
 3. `npm run compare iog us` does all of that again (it reads the ROM twice: once for the asm you see, once in memory for the exact asm that the byte-exact test needs) and shows what changed:
    - the extracted files: changed, renamed, new and removed, with line counts;
@@ -141,11 +170,11 @@ local/terranigma/
 Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
 
 1. Commit your work on `dev`. If you like, describe it under `## Unreleased` in `games/<game>/CHANGELOG.md`; otherwise the commits are listed.
-2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a finished region does not pass, nothing changes.
+2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a region that passed before does not pass, nothing changes.
 3. Push `dev` and open a pull request to `main`. The "Release check" lists what will be published.
 4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag follows within a day.
 
-The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. Regions marked `unfinished` may fail; the changelog says so. The report is a record and not proof, so only maintainers make releases.
+The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. A region may fail until it passed in one release (`passedSince` in the report); the changelog says so. The report is a record and not proof, so only maintainers make releases.
 
 **Once per package** (maintainers): publish the first version by hand with `npm publish` in `games/<game>/`, then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish`. npm drops the connection if nothing is published within two days, so do it right before a release.
 

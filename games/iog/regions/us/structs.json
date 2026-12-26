@@ -106,5 +106,6 @@
   "statue-reward": { "types": [ "Byte", "Byte", "Byte" ], "tail": 1 },
   "option-entry": { "types": [  ], "delimiter": 65535 },
   "key-entry": { "types": [ "Byte", "Byte" ], "delimiter": 255 },
-  "chest-entry": { "types": [ "Byte", "Byte", "Byte", "Byte" ], "delimiter": 255 }
+  "chest-entry": { "types": [ "Byte", "Byte", "Byte", "Byte" ], "delimiter": 255 },
+  "warp-record": {"types":["Byte","Word","Word","Byte","Word"]}
 }

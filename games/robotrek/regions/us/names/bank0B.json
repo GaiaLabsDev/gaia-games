@@ -1,4 +1,12 @@
 {
+    "754080": "MenuCursorUp",
+    "754085": "MenuCursor2Up",
+    "754265": "MenuCursorDown",
+    "754270": "MenuCursor2Down",
+    "754450": "MenuCursorRight",
+    "754455": "MenuCursor2Right",
+    "754495": "MenuCursorLeft",
+    "754500": "MenuCursor2Left",
     "767375": "pad_profiles",
     "775473": "GetItemDef",
     "777440": "CurrentZonesTask",

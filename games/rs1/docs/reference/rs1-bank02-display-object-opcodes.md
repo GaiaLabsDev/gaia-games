@@ -26,7 +26,7 @@ Static table map of the display-object bytecode handler library in bank `$02` of
 | `+$10` | aux pointer | Aux `+$00` is render class: `2` sprite, `4` battle actor, `7` direct position. |
 | `+$12` | draw descriptor pointer | Used by class-2 and class-4 opcodes and position helpers. |
 | `+$14` | first child | `$F8` repeats while nonzero; `$7C`/`$D0-$D3`/`$3F` spawn children. |
-| `+$1A`/`+$1B` | child position bytes | Written by `$3B`; matched by `$8F01` hide-bit clear. |
+| `+$1A`/`+$1B` | target (x, y) | Written by `$3B` (SpawnChild); the point ops `$02` and `$3D` move toward; on arrival `$8F01` (DisplayRecordsWakeAtTarget) wakes the records whose position matches it. |
 | `+$1C`/`+$1D` | node stack / frame | `+$1D` is the stack byte offset; frames occupy `+$1C` upward (`+$1E` is first data byte). |
 
 ### Handler calling convention
@@ -91,10 +91,10 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:8E8C-$02:8EC2` | 55 | Opcode | Busy arg | $7E |
 | `$02:8EC3-$02:8EE1` | 31 | Opcode | Busy 1 | $7D |
 | `$02:8EE2-$02:8F00` | 31 | Opcode | Busy 2 | $7F |
-| `$02:8F01-$02:8F49` | 73 | Helper | Clear hide bit 3 on nodes matching node+$1A/+$1B | - |
-| `$02:8F4A-$02:8F83` | 58 | Opcode | Show all nodes | $3C |
-| `$02:8F84-$02:8FD3` | 80 | Opcode | Hide unless sole node | $3E |
-| `$02:8FD4-$02:9007` | 52 | Opcode | Scroll compare | $3D |
+| `$02:8F01-$02:8F49` | 73 | Helper | Wake (clear waiting bit 3 of) the records whose position matches node+$1A/+$1B | - |
+| `$02:8F4A-$02:8F83` | 58 | Opcode | Wake all | $3C |
+| `$02:8F84-$02:8FD3` | 80 | Opcode | Wait unless alone | $3E |
+| `$02:8FD4-$02:9007` | 52 | Opcode | Slot move toward | $3D |
 | `$02:9008-$02:906E` | 103 | Opcode | Spawn 6 children | $D0 |
 | `$02:906F-$02:910F` | 161 | Opcode | Spawn 6 or 1 child | $D2 |
 | `$02:9110-$02:9172` | 99 | Opcode | Spawn 32 children | $D1 |
@@ -105,41 +105,41 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:9307-$02:936C` | 102 | Opcode | Spawn fixed-offset child | $42 |
 | `$02:936D-$02:9411` | 165 | Opcode | Spawn rectangle children | $43 |
 | `$02:9412-$02:9424` | 19 | Helper | Call $04:8004 | - |
-| `$02:9425-$02:946C` | 72 | Opcode | Bank-4 command | $22 |
+| `$02:9425-$02:946C` | 72 | Opcode | Play song | $22 |
 | `$02:946D-$02:948C` | 32 | Opcode | Set fixed color | $76 |
 | `$02:948D-$02:94CF` | 67 | Opcode | Adjust brightness | $77 |
 | `$02:94D0-$02:94EC` | 29 | Opcode | Reset fixed color | $78 |
 | `$02:94ED-$02:9501` | 21 | Data | Embedded bytecode streams (3 streams) | - |
 | `$02:9502-$02:9550` | 79 | Opcode | Timed spawn loop | $7C |
-| `$02:9551-$02:9583` | 51 | Opcode | Palette B | $01 |
-| `$02:9584-$02:95DA` | 87 | Opcode | Palette A | $00 |
-| `$02:95DB-$02:961D` | 67 | Opcode | Animation tick | $02 |
+| `$02:9551-$02:9583` | 51 | Opcode | Rebuild shown frame | $01 |
+| `$02:9584-$02:95DA` | 87 | Opcode | Rebuild frame | $00 |
+| `$02:95DB-$02:961D` | 67 | Opcode | Move toward | $02 |
 | `$02:961E-$02:9660` | 67 | Opcode | Multiply counter | $03 |
-| `$02:9661-$02:968E` | 46 | Opcode | Class-2 call $C579 A=$11 | $71 |
-| `$02:968F-$02:96BC` | 46 | Opcode | Class-2 call $C579 A=$12 | $72 |
-| `$02:96BD-$02:96EA` | 46 | Opcode | Class-2 call $C579 A=$00 | $73 |
-| `$02:96EB-$02:975C` | 114 | Opcode | Two-phase palette op | $74 |
-| `$02:975D-$02:97C9` | 109 | Opcode | Two-phase palette op B | $75 |
+| `$02:9661-$02:968E` | 46 | Opcode | Set pose (default $11) | $71 |
+| `$02:968F-$02:96BC` | 46 | Opcode | Set pose (default $12) | $72 |
+| `$02:96BD-$02:96EA` | 46 | Opcode | Set pose (default $00) | $73 |
+| `$02:96EB-$02:975C` | 114 | Opcode | Change look | $74 |
+| `$02:975D-$02:97C9` | 109 | Opcode | Restore look | $75 |
 | `$02:97CA-$02:97FD` | 52 | Opcode | Set frame | $08 |
 | `$02:97FE-$02:9841` | 68 | Opcode | Move up | $04 |
-| `$02:9842-$02:9885` | 68 | Opcode | Move down | $05 |
-| `$02:9886-$02:98C9` | 68 | Opcode | Move right | $06 |
+| `$02:9842-$02:9885` | 68 | Opcode | Move right | $05 |
+| `$02:9886-$02:98C9` | 68 | Opcode | Move down | $06 |
 | `$02:98CA-$02:990D` | 68 | Opcode | Move left | $07 |
 | `$02:990E-$02:9960` | 83 | Opcode | Blit sprite | $0C |
 | `$02:9961-$02:99BC` | 92 | Opcode | Wait | $09 |
 | `$02:99BD-$02:99F0` | 52 | Opcode | Draw sprite | $0A |
 | `$02:99F1-$02:9A6D` | 125 | Opcode | Queue animation | $0B |
 | `$02:9A6E-$02:9AAC` | 63 | Opcode | Detach children | $0D |
-| `$02:9AAD-$02:9B37` | 139 | Opcode | Link sprite | $0E |
-| `$02:9B38-$02:9B85` | 78 | Opcode | Toggle class-2 flag | $83 |
-| `$02:9B86-$02:9BB2` | 45 | Opcode | Class-2 call $C55B | $81 |
-| `$02:9BB3-$02:9BDF` | 45 | Opcode | Class-2 call $C560 | $82 |
-| `$02:9BE0-$02:9C3E` | 95 | Opcode | Timed toggle A=4 | $8F |
-| `$02:9C3F-$02:9C66` | 40 | Opcode | Display data call | $80 |
+| `$02:9AAD-$02:9B37` | 139 | Opcode | Unit refresh | $0E |
+| `$02:9B38-$02:9B85` | 78 | Opcode | Reload graphics (two passes) | $83 |
+| `$02:9B86-$02:9BB2` | 45 | Opcode | Free object | $81 |
+| `$02:9BB3-$02:9BDF` | 45 | Opcode | Unload graphics | $82 |
+| `$02:9BE0-$02:9C3E` | 95 | Opcode | Hop 4 | $8F |
+| `$02:9C3F-$02:9C66` | 40 | Opcode | Actors setup | $80 |
 | `$02:9C67-$02:9CCA` | 100 | Data | Embedded bytecode streams (4 streams) | - |
 | `$02:9CCB-$02:9CEE` | 36 | Opcode | Call sub-script $9C7D | $50 |
 | `$02:9CEF-$02:9D1C` | 46 | Opcode | Open sprite window | $90 |
-| `$02:9D1D-$02:9D5A` | 62 | Opcode | Window layout params | $92 |
+| `$02:9D1D-$02:9D5A` | 62 | Opcode | Place sprite window | $92 |
 | `$02:9D5B-$02:9D80` | 38 | Opcode | Close sprite window | $91 |
 | `$02:9D81-$02:9DA3` | 35 | Opcode | Call sub-script $9CB3 | $5F |
 | `$02:9DA4-$02:9DD5` | 50 | Opcode | Actor draw | $2A |
@@ -160,7 +160,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A0D5-$02:A0F0` | 28 | Opcode | Buffer call E53A | $EA |
 | `$02:A0F1-$02:A10C` | 28 | Opcode | Buffer call E56E | $EB |
 | `$02:A10D-$02:A130` | 36 | Opcode | Finalize buffer | $EE |
-| `$02:A131-$02:A17C` | 76 | Opcode | Timed +/-4 adjustment | $EF |
+| `$02:A131-$02:A17C` | 76 | Opcode | Shake BG2 (Y +4, -4) | $EF |
 | `$02:A17D-$02:A1A6` | 42 | Opcode | Actor call D7AF | $B8 |
 | `$02:A1A7-$02:A220` | 122 | Opcode | Timed actor call D832 | $B9 |
 | `$02:A221-$02:A24A` | 42 | Opcode | Actor call D8F2 | $BA |
@@ -176,8 +176,8 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A3E5-$02:A400` | 28 | Opcode | Bank-9 wrapper C989 | $D5 |
 | `$02:A401-$02:A41C` | 28 | Opcode | Bank-9 wrapper C925 | $D6 |
 | `$02:A41D-$02:A438` | 28 | Opcode | Bank-9 wrapper C957 | $D7 |
-| `$02:A439-$02:A475` | 61 | Opcode | Timed alternation AA63/AA68 | $DE |
-| `$02:A476-$02:A4C1` | 76 | Opcode | Timed alternation AA4F/AA54 | $DF |
+| `$02:A439-$02:A475` | 61 | Opcode | BG1 Y scroll countdown, gated | $DE |
+| `$02:A476-$02:A4C1` | 76 | Opcode | Shake BG1 (Y +4, -4) | $DF |
 | `$02:A4C2-$02:A4E5` | 36 | Opcode | Bank-9 two-word call | $D8 |
 | `$02:A4E6-$02:A52A` | 69 | Opcode | Fade out | $D9 |
 | `$02:A52B-$02:A56C` | 66 | Opcode | Fade in | $DA |
@@ -185,10 +185,10 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:A589-$02:A5A4` | 28 | Opcode | Bank-9 wrapper CAF4 | $DC |
 | `$02:A5A5-$02:A5C8` | 36 | Opcode | VRAM tilemap upload | $1F |
 | `$02:A5C9-$02:A5E8` | 32 | Opcode | Descriptor hide | $1C |
-| `$02:A5E9-$02:A61B` | 51 | Opcode | Descriptor release | $1D |
-| `$02:A61C-$02:A641` | 38 | Opcode | Descriptor load B | $12 |
-| `$02:A642-$02:A667` | 38 | Opcode | Descriptor load A | $11 |
-| `$02:A668-$02:A690` | 41 | Opcode | Descriptor clear and load | $10 |
+| `$02:A5E9-$02:A61B` | 51 | Opcode | Centre on linked record | $1D |
+| `$02:A61C-$02:A641` | 38 | Opcode | Sheet add B | $12 |
+| `$02:A642-$02:A667` | 38 | Opcode | Sheet add | $11 |
+| `$02:A668-$02:A690` | 41 | Opcode | Sheets reset and add | $10 |
 | `$02:A691-$02:A6BA` | 42 | Opcode | Descriptor copy | $13 |
 | `$02:A6BB-$02:A6E2` | 40 | Opcode | Descriptor refresh | $1E |
 | `$02:A6E3-$02:A707` | 37 | Opcode | Actor call F510 | $A0 |
@@ -223,117 +223,117 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 
 | Opcode(s) | Handler | Width | Name | Static behavior / calls |
 | --- | --- | --- | --- | --- |
-| `$00` | `$02:9584` | 2 | Palette A | Aux class 2 only. First pass: arg byte at data+1 -> `$C574` on `aux+$12`; sets `+$02=+$03=1` and repeats current pointer. Next pass: clears `+$02`, calls `$C54C` with `A=$10`, advances 2. |
-| `$01` | `$02:9551` | 2 | Palette B | Aux class 2: `$C56F` on `aux+$12` with arg byte; advances 2. |
-| `$02` | `$02:95DB` | 2 | Animation tick | Aux class 2: `$C5BA` with X=`aux+$12`, Y=`aux+$1A`, A=arg; if returned frame is below arg, calls `$8F01` and returns 0 (frees node); else advances 2. |
-| `$03` | `$02:961E` | 2 | Multiply counter | Aux class 2: writes arg to `$4202`, stores `$4216` low to `+$03`; advances 2. |
+| `$00` | `$02:9584` | 2 | Rebuild frame | Aux class 2 only. First pass: layout byte 1 -> ObjectSpriteRebuild (`$C574`) on the record object (+$10), building the hidden frame; sets `+$02=+$03=1` and repeats current pointer. Next pass: clears `+$02`, calls `$C54C` with `A=$10`, advances 2. |
+| `$01` | `$02:9551` | 2 | Rebuild shown frame | Aux class 2: DisplayFrameShownRebuild (`$C56F`) on the record object (+$10) with layout byte 1; advances 2. |
+| `$02` | `$02:95DB` | 2 | Move toward | Aux class 2: DisplayObjectStepToward (`$C5BA`) with X = the record object (+$10), Y = record `+$1A` (target), A = speed; if the distance left is below the speed, calls `$8F01` and returns 0 (frees node); else advances 2. |
+| `$03` | `$02:961E` | 2 | Busy arg, kind 2 | Kind 2 only: busy `+$03` = arg (written through the multiplier as arg x 1); advances 2. |
 | `$04` | `$02:97FE` | 2 | Move up | Aux class 2: `$C592`; aux class 7: `$C3D5`; arg byte; advances 2. |
-| `$05` | `$02:9842` | 2 | Move down | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
-| `$06` | `$02:9886` | 2 | Move right | Aux class 2: `$C597`; aux class 7: `$C3DA`; arg byte; advances 2. |
+| `$05` | `$02:9842` | 2 | Move right | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
+| `$06` | `$02:9886` | 2 | Move down | Aux class 2: `$C597`; aux class 7: `$C3DA`; arg byte; advances 2. |
 | `$07` | `$02:98CA` | 2 | Move left | Aux class 2: `$C59C`; aux class 7: `$C3DF`; arg byte; advances 2. |
-| `$08` | `$02:97CA` | 2 | Set frame | Aux class 2: `$C41B` with arg, then `$C54C`; advances 2. |
-| `$09` | `$02:9961` | 2 | Wait | Aux class 2: `+$02=arg*2`; uses `$C51F` or `$C515` by bit 0; busy while counter is nonzero; advances 2 when zero. |
+| `$08` | `$02:97CA` | 2 | Flags update | Kind 2: changes the flags +$01 of the record object by byte 1 (BitsRegroup, then UpdateDisplayObject: set, clear or flip bits 4-7; bit 4 is the frame shown); advances 2. |
+| `$09` | `$02:9961` | 2 | Palette flash | Kind 2: for arg x 2 frames uploads the all-black palette (PaletteUploadMono) and the object palette (`+$12`) by turns, busy each frame; advances 2 at the end. |
 | `$0A` | `$02:99BD` | 2 | Draw sprite | Aux class 2: `$C53D` on `aux+$12` with arg; advances 2. |
-| `$0B` | `$02:99F1` | 2 | Queue animation | Aux class 2: first pass `$C52E` on `aux+$12`, `+$02=arg*2`; then `$C524`/`$C515`; `$C4FC` at end; busy; advances 2. |
-| `$0C` | `$02:990E` | 5 | Blit sprite | Aux class 2: `$C41B` with data[4]; packs data[1..3] and calls `$F53F`; aux class 4 ORs `#$11` into flags; advances 5. |
-| `$0D` | `$02:9A6E` | 1 | Detach children | Aux class 2: `$8A22`, `$8A3E`, `$C54C` with A=`$0F`; advances 1. |
-| `$0E` | `$02:9AAD` | 1 | Link sprite | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
+| `$0B` | `$02:99F1` | 2 | Palette cycle | Kind 2: saves the object palette (`+$12`), then for arg x 2 frames rotates colors 1-15 and uploads it, busy each frame; at the end restores and uploads it; advances 2. |
+| `$0C` | `$02:990E` | 5 | Frame and move, kind 2 | Kind 2 only: as `$14`; advances 5. |
+| `$0D` | `$02:9A6E` | 1 | Sync object position | Kind 2: record position from its slot (DisplayRecordPosFromObject), object position from the record (DisplayObjectPosFromRecord), UpdateDisplayObject with A=`$0F`; advances 1. |
+| `$0E` | `$02:9AAD` | 1 | Unit refresh (status, palette, pose) | Aux class 2: first pass `$FFBB`, stores `aux+$18`, `$C53D` with `aux+$15`, `$B133`, `$85E8`, `$8A3E`, sets `+$02=1`, calls `$C57E`; later pass clears `+$02`, calls `$C583`; advances 1. |
 | `$0F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$10` | `$02:A668` | 3 | Descriptor clear and load | `$F2E9`, then `$F1AE` from word at data+1; advances 3. |
-| `$11` | `$02:A642` | 3 | Descriptor load A | `$F1AE` from word at data+1; advances 3. |
-| `$12` | `$02:A61C` | 3 | Descriptor load B | `$F1E2` from word at data+1; advances 3. |
+| `$10` | `$02:A668` | 3 | Sheets reset and add (SpriteSystemReset, SpriteSheetSlotAdd) | `$F2E9`, then `$F1AE` from word at data+1; advances 3. |
+| `$11` | `$02:A642` | 3 | Sheet add (SpriteSheetSlotAdd) | `$F1AE` from word at data+1; advances 3. |
+| `$12` | `$02:A61C` | 3 | Sheet add B (SpriteSheetSlotAddB, same code) | `$F1E2` from word at data+1; advances 3. |
 | `$13` | `$02:A691` | 3 | Descriptor copy | `$FD20` with X=`aux+$12`, from word at data+1; advances 3. |
-| `$14` | `$02:A708` | 5 | Blit A | `$C41B` with data[4], packs data[1..3], calls `$F53F`; aux class 4 ORs `#$11`; advances 5. |
-| `$15` | `$02:A7DD` | 5 | Blit B | Same wrapper as `$14`, calls `$F665`; advances 5. |
-| `$16` | `$02:A74F` | 5 | Blit C | Same wrapper as `$14`, calls `$F5A7`; advances 5. |
-| `$17` | `$02:A796` | 5 | Blit D | Same wrapper as `$14`, calls `$F60E`; advances 5. |
-| `$18` | `$02:A824` | 5 | Blit A centered | Adds `+$09 / 2` to the first coordinate, then `$F53F`; advances 5. |
-| `$19` | `$02:A873` | 5 | Blit B centered | Same centering, then `$F60E`; advances 5. |
-| `$1A` | `$02:A8C2` | 5 | Blit A mirrored | Subtracts the centered coordinate and negates it, then `$F53F`; advances 5. |
-| `$1B` | `$02:A914` | 5 | Blit B mirrored | Same mirroring, then `$F60E`; advances 5. |
+| `$14` | `$02:A708` | 5 | Frame and move | ObjectSetFrameMoveBy on the record slot: byte 1 the frame, byte 2 x and byte 3 y (signed), byte 4 a flag change for +$01 (BitsRegroup; kind 4 adds $11, frame B shown); moves by x/y; advances 5. |
+| `$15` | `$02:A7DD` | 5 | Frame at | As `$14` with ObjectSetFrameAt: places at x/y; advances 5. |
+| `$16` | `$02:A74F` | 5 | Frame, move x, set y | As `$14` with ObjectSetFrameMoveXSetY; advances 5. |
+| `$17` | `$02:A796` | 5 | Frame, set x, move y | As `$14` with ObjectSetFrameSetXMoveY; advances 5. |
+| `$18` | `$02:A824` | 5 | Frame and move, down half | As `$14` with y + half the record height (`+$09`); advances 5. |
+| `$19` | `$02:A873` | 5 | Frame, set x, move y down half | As `$17` with y + half the record height; advances 5. |
+| `$1A` | `$02:A8C2` | 5 | Frame and move, up half | As `$14` with y - half the record height; advances 5. |
+| `$1B` | `$02:A914` | 5 | Frame, set x, move y up half | As `$17` with y - half the record height; advances 5. |
 | `$1C` | `$02:A5C9` | 1 | Descriptor hide | `$F48A` on `aux+$12`; advances 1. |
-| `$1D` | `$02:A5E9` | 1 | Descriptor release | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
+| `$1D` | `$02:A5E9` | 1 | Centre on linked record (DisplayRecordCenterOnLinked, DisplayRecordPosToObject, ObjectSpriteRefresh) | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
 | `$1E` | `$02:A6BB` | 2 | Descriptor refresh | `$C41B` with arg, then `$F4AF`; advances 2. |
 | `$1F` | `$02:A5A5` | 3 | VRAM tilemap upload | `$F24B` with word at data+1; advances 3. |
-| `$20` | `$02:9E0F` | 2 | Actor palette A | Aux class 4: `$E5DB` with arg; `$E271` with A=`$10` and X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 2. |
+| `$20` | `$02:9E0F` | 2 | Monster palette set | Kind 4 (a monster shown as a window, +$12 the window object, +$14 its map cell): loads preset byte 1 into the map layer palette (MapLayerPaletteLoadPreset) and rewrites the window map with palette bit $10 (WindowWriteMapAtCell), so the monster shows in it; uploads the map; advances 2. |
 | `$21` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$22` | `$02:9425` | 2 | Bank-4 command | Writes `$7F:1701=arg`, `$1702=$0F`, `$1703=$2F` (`$6F` if aux class != 4), `$1700=1`, calls `$9412` (`$04:8004`); advances 2. |
-| `$23` | `$02:9E50` | 1 | Actor palette clear | Aux class 4: `$E271` with A=0, X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 1. |
-| `$24` | `$02:A2A6` (`DisplayObjectOp_ActorAnimA`) | 2 | Actor anim A | Timed `$AA81` (`Palette819A_Save_Far`) -> `$09:CA1F` (`Palette819A_Save_Entry`) -> `$CA23` (`Palette819A_Save`), `$AA7C` (`Palette819A_Rotate_Far`) -> `$09:C9F8` (`Palette819A_Rotate_Entry`) -> `$C9FC` (`Palette819A_Rotate`), and `$AA86` (`Palette819A_Restore_Far`) -> `$09:CA40` (`Palette819A_Restore_Entry`) -> `$CA44` (`Palette819A_Restore`) with `+$02=arg*2`; advances 2 when done. |
-| `$25` | `$02:A2EB` (`DisplayObjectOp_ActorAnimB`) | 2 | Actor anim B | Timed `$AA90` (`Palette819C_Save_Far`) -> `$09:CA8E` (`Palette819C_Save_Entry`) -> `$CA92` (`Palette819C_Save`), `$AA8B` (`Palette819C_Rotate_Far`) -> `$09:CA67` (`Palette819C_Rotate_Entry`) -> `$CA6B` (`Palette819C_Rotate`), and `$AA95` (`Palette819C_Restore_Far`) -> `$09:CAAF` (`Palette819C_Restore_Entry`) -> `$CAB3` (`Palette819C_Restore`) with `+$02=arg*2`; advances 2 when done. |
-| `$26` | `$02:9E89` | 2 | Actor anim C | Timed `$E67F`/`$E65C`/`$E69C` with `+$02=arg*2`; advances 2 when done. |
-| `$27` | `$02:9ECE` | 1 | Actor palette loop | Aux class 4: six-step loop using `$E5DB`/`$E271`/`$E28B` and alternating `$E622`/`$E63F`; clears on exit; advances 1. |
+| `$22` | `$02:9425` | 2 | Play song | Writes `$7F:1701=arg`, `$1702=$0F`, `$1703=$2F` (`$6F` if aux class != 4), `$1700=1`, calls `$9412` (`$04:8004`); advances 2. |
+| `$23` | `$02:9E50` | 1 | Monster palette restore | Kind 4: rewrites the window map with its own palette (A = 0) and uploads it; advances 1. |
+| `$24` | `$02:A2A6` (`DisplayObjectOp_StripPaletteCycle`) | 2 | Strip palette cycle | Saves the strip palette, rotates it each frame for byte 1 x 2 frames (busy), then restores it; advances 2. |
+| `$25` | `$02:A2EB` (`DisplayObjectOp_BackdropPaletteCycle`) | 2 | Backdrop palette cycle | As `$24` for the backdrop palette; advances 2. |
+| `$26` | `$02:9E89` | 2 | Map layer palette cycle | As `$24` for the map layer palette; advances 2. |
+| `$27` | `$02:9ECE` | 1 | Monster flash | Kind 4: loads the preset numbered by the window id into the map layer palette and puts the window on it, then for 6 frames uploads the all-black palette and the preset by turns (busy), then puts the window back on its own palette; advances 1. |
 | `$28` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$29` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
-| `$2A` | `$02:9DA4` | 1 | Actor draw | Aux class 4: `$E7FA`, `$E28B`; advances 1. |
-| `$2B` | `$02:9DD6` | 1 | Actor hide | Aux class 4: `$E271` with A=0, `$E28B`; advances 1. |
+| `$2A` | `$02:9DA4` | 1 | Monster to front | Kind 4: sets the priority bit of the window map words (WindowSetPriority) and uploads the map; advances 1. |
+| `$2B` | `$02:9DD6` | 1 | Monster palette restore (copy) | Same code as `$23`; advances 1. |
 | `$2C` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$2D` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
 | `$2E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$2F` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
 | `$30-$3A` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$3B` | `$02:91E1` | 5 | Spawn child | `$8552` with Y=word at data+1 and A=`node+$0C`; sets child `+$1A=data[3]`, `+$1B=data[4]`, calls `$8698`; advances 5. |
-| `$3C` | `$02:8F4A` | 1 | Show all nodes | Clears `+$01` bit 3 on all 64 pool slots at `$7F:8180`; advances 1. |
-| `$3D` | `$02:8FD4` | 2 | Scroll compare | `$FD75` with X=`aux+$12`, Y=`aux+$1A`, A=arg; if result < arg, calls `$8F01` and returns 0; else advances 2. |
-| `$3E` | `$02:8F84` | 1 | Hide unless sole node | Counts nodes with type != 0 and hide bit 3 clear; sets own `+$01` bit 3 unless the count is 1; advances 1. |
-| `$3F` | `$02:9219` | 3 | Flush spawn requests | Loops `$20` entries through `$FFB6`/`$FFC0`/`$FFB1`, spawns children with `$8552`/`$8698`; advances 3. |
+| `$3C` | `$02:8F4A` | 1 | Wake all | Clears waiting bit 3 of `+$01` on all 64 pool slots at `$7F:8180`; advances 1. |
+| `$3D` | `$02:8FD4` | 2 | Slot move toward | ObjectStepToward (`$FD75`) with X = record `+$12` (object slot), Y = record `+$1A` (target), A = speed; if the distance left is below the speed, calls `$8F01` (wake) and returns 0; else advances 2. |
+| `$3E` | `$02:8F84` | 1 | Wait unless alone | Counts records in use with waiting bit 3 clear; sets own `+$01` bit 3 unless the count is 1; advances 1. |
+| `$3F` | `$02:9219` | 3 | Spawn at listed units | For each of the 32 battle units with a word at `$7F:6F00`: a child on the script at word byte 1-2, its target (`+$1A/+$1B`) the pixel center of the unit grid rectangle; advances 3. |
 
 ### Opcode table: `$40-$FF`
 
 | Opcode(s) | Handler | Width | Name | Static behavior / calls |
 | --- | --- | --- | --- | --- |
 | `$40, $FE` | `$02:8E15` | 3 | Spawn child (alias FE) | Calls `$8A22`, then `$8552` with Y=word at data+1 and A=`node+$0C`; calls `$8698`; advances 3. |
-| `$41` | `$02:9298` | 3 | Spawn centered child | Pushes node position (`$8B35`), centers via `$CB90` and calls `$F6BB`; spawns child with `$8552`/`$8698`; restores position (`$8B64`, `$8A71`); advances 3. |
-| `$42` | `$02:9307` | 3 | Spawn fixed-offset child | Uses `$F713` with fixed `$A0`/`$30` offset; same spawn and position restore sequence; advances 3. |
-| `$43` | `$02:936D` | 7 | Spawn rectangle children | Builds rectangle args from data[3..6], calls `$F713`, spawns with `$8552`/`$8698`, restores node position; advances 7. |
+| `$41` | `$02:9298` | 3 | Spawn child in rect | Moves the record slot by a random offset inside its width x height, centered; spawns a child there on the script at word byte 1-2; puts the record back; advances 3. |
+| `$42` | `$02:9307` | 3 | Spawn child, random x | Same, with a random x inside the record width and y = `$30` + random below `$A0`; advances 3. |
+| `$43` | `$02:936D` | 7 | Spawn child in area | Same, at a random point of the area byte 3-6 (x from byte 4 to 6, y from byte 3 to 5), mirrored for objects of kind other than 2 and 7; advances 7. |
 | `$44` | `$02:8DB0` | 3 or jump | Class gate | Aux class 2: advances 3. Other classes: jumps to word at data+1. |
 | `$45-$4F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$50` | `$02:9CCB` | 1 | Call sub-script $9C7D | Stores continuation data+1 in `node+$0A`; calls `$8A8D` with A=2, Y=`$9C7D`; on return advances 1. |
 | `$51-$5E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$5F` | `$02:9D81` | 1 | Call sub-script $9CB3 | Stores continuation data+1 in `node+$0A`; calls `$8A8D` with A=2, Y=`$9CB3`; on return advances 1. |
 | `$60-$6F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$70` | `$02:8E52` | 2 | Scaled busy counter | Scales arg byte via `$CB90`; stores hardware multiply result (`$4202`/`$4216`) in `+$03`; advances 2. |
-| `$71` | `$02:9661` | 1 | Class-2 call $C579 A=$11 | Aux class 2: `$C579` with A=`$11`; advances 1. |
-| `$72` | `$02:968F` | 1 | Class-2 call $C579 A=$12 | Aux class 2: `$C579` with A=`$12`; advances 1. |
-| `$73` | `$02:96BD` | 1 | Class-2 call $C579 A=$00 | Aux class 2: `$C579` with A=`$00`; advances 1. |
-| `$74` | `$02:96EB` | 3 | Two-phase palette op | Aux class 2. First pass: `$C5BF` (data[2]), `$C574` (data[1]), sets `+$02=+$03=1`, repeats. Next pass: `$C53D` with `aux+$12`, `aux+$15`; clears `+$02`, calls `$C54C` with A=`$10`; advances 3. |
-| `$75` | `$02:975D` | 2 | Two-phase palette op B | Aux class 2. First pass: `$C5C4`, `$C574` (arg), sets `+$02=+$03=1`, repeats. Next pass: `$C53D`, clears `+$02`, calls `$C54C` with A=`$10`; advances 2. |
+| `$70` | `$02:8E52` | 2 | Wait random | Busy `+$03` = random below arg; advances 2. |
+| `$71` | `$02:9661` | 1 | Set pose (default $11) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$11`; advances 1. |
+| `$72` | `$02:968F` | 1 | Set pose (default $12) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$12`; advances 1. |
+| `$73` | `$02:96BD` | 1 | Set pose (default $00) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$00`; advances 1. |
+| `$74` | `$02:96EB` | 3 | Change look | Aux class 2. First pass: `$C5BF` (data[2]), `$C574` (data[1]), sets `+$02=+$03=1`, repeats. Next pass: `$C53D` with `aux+$12`, `aux+$15`; clears `+$02`, calls `$C54C` with A=`$10`; advances 3. |
+| `$75` | `$02:975D` | 2 | Restore look | Aux class 2. First pass: `$C5C4`, `$C574` (arg), sets `+$02=+$03=1`, repeats. Next pass: `$C53D`, clears `+$02`, calls `$C54C` with A=`$10`; advances 2. |
 | `$76` | `$02:946D` | 2 | Set fixed color | `$7F:8186 = arg`; advances 2. |
 | `$77` | `$02:948D` | 2 | Adjust brightness | Adds signed arg to nibble of `$7F:8184` (bit 7 selects high nibble); clamps; advances 2. |
 | `$78` | `$02:94D0` | 1 | Reset fixed color | `$7F:8186 = $E0`; advances 1. Verified against 18 real `$1E` opcode occurrences; all parse with width 1. |
 | `$79` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
-| `$7A` | `$02:A966` | 2 | Timed effect A=6 | First pass `$FF37` with A=6, `+$02=arg*2`; while counter nonzero calls `$FF0E` with A=6; at zero calls `$FF5B` with A=6; advances 2. |
-| `$7B` | `$02:A9B1` | 2 | Timed effect A=7 | First pass `$FF37` with A=7, `+$02=arg*2`; while counter nonzero calls `$FF0E` with A=7; at zero calls `$FF5B` with A=7; advances 2. |
+| `$7A` | `$02:A966` | 2 | Palette 6 cycle | For byte 1 x 2 frames rotates object palette 6 (ObjectPaletteSave first, ObjectPaletteRotate each frame, busy), then restores it; advances 2. |
+| `$7B` | `$02:A9B1` | 2 | Palette 7 cycle | As `$7A` for object palette 7; advances 2. |
 | `$7C` | `$02:9502` | 2 | Timed spawn loop | First pass `+$02=arg`, spawns child id 2 on script `$94F7` via `$8552`; busy while counter is nonzero; at zero frees children through `$84E2`; advances 2. |
 | `$7D` | `$02:8EC3` | 1 | Busy 1 | Sets `+$03=1`; advances 1. |
 | `$7E` | `$02:8E8C` | 2 | Busy arg | Sets `+$03` via hardware multiply from arg; advances 2. |
 | `$7F` | `$02:8EE2` | 1 | Busy 2 | Sets `+$03=2`; advances 1. |
-| `$80` | `$02:9C3F` | 1 | Display data call | Calls `$AF20`, packs `$7F:15FB` byte and `$7F:119D` byte, calls `$AF42`; advances 1. |
-| `$81` | `$02:9B86` | 1 | Class-2 call $C55B | Aux class 2: `$C55B` with X=aux pointer; advances 1. |
-| `$82` | `$02:9BB3` | 1 | Class-2 call $C560 | Aux class 2: `$C560` with X=aux pointer; advances 1. |
-| `$83` | `$02:9B38` | 1 | Toggle class-2 flag | Aux class 2: toggles `+$02`; first pass calls `$C565`, second pass calls `$C583`; advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
+| `$80` | `$02:9C3F` | 1 | Actors setup | ActorSlotsClear (`$AF20`), then ActorsSetup (`$AF42`) with A low byte from `$0015FB` and high byte from `$00119D`; advances 1. |
+| `$81` | `$02:9B86` | 1 | Free object | Aux class 2: FreeDisplayObject (`$C55B`) with X=aux pointer; advances 1. |
+| `$82` | `$02:9BB3` | 1 | Unload graphics | Aux class 2: DisplayObjectUnload (`$C560`) with X=aux pointer; advances 1. |
+| `$83` | `$02:9B38` | 1 | Reload graphics (two passes) | Aux class 2: counter `+$02`; first pass DisplayObjectReload (`$C565`) and stays, second pass DisplayObjectPoseShowB (`$C583`); advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
 | `$84-$8E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$8F` | `$02:9BE0` | 1 | Timed toggle A=4 | Aux class 2: timed two-phase toggle `$C592`/`$C597` with A=`$04`, counter `+$02`; advances 1. |
-| `$90` | `$02:9CEF` | 1 | Open sprite window | `$FFCA`, `$C3C1` stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
+| `$8F` | `$02:9BE0` | 1 | Hop 4 | Aux class 2 only: moves the object up 4 pixels (`$C592`), and on the next pass down 4 (`$C597`), counter `+$02` from 2; holds the script (busy) between the two and advances 1 after the second. |
+| `$90` | `$02:9CEF` | 1 | Open sprite window | BattleUnit0GetMonster (`$FFCA`, the monster of unit 0), SpriteWindowOpen (`$C3C1`) stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
 | `$91` | `$02:9D5B` | 1 | Close sprite window | `$C3C6` with X=`$7F:8182`, `$FFBB` with X=`$6000`, clears `$7F:8182`; advances 1. |
-| `$92` | `$02:9D1D` | 3 | Window layout params | Uses `$7F:8182`; `$C3D0`, then `$C3CB` with A=`$0F` and args data[1..2] plus computed coordinates; advances 3. |
+| `$92` | `$02:9D1D` | 3 | Place sprite window | Uses `$7F:8182`; SpriteWindowGetSize (`$C3D0`), then SpriteWindowPlace (`$C3CB`) with A=`$0F`, column `$13` + data[1], row `$0E` + data[2] - height / 2; advances 3. |
 | `$93-$9F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$A0` | `$02:A6E3` | 2 | Actor call F510 | `$F510` with X=`aux+$12`, A=arg; advances 2. |
+| `$A0` | `$02:A6E3` | 2 | Object set frame | ObjectSetFrame on the record slot with frame byte 1 (no flag change, not placed); advances 2. |
 | `$A1-$B7` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$B8` | `$02:A17D` | 1 | Actor call D7AF | Aux class 4: `$D7AF` with X=`aux+$12`; advances 1. |
-| `$B9` | `$02:A1A7` | 2 | Timed actor call D832 | Aux class 4: maintains a stack frame and calls `$D832`; if nonzero, sets busy from arg multiply; advances 2 when zero. |
-| `$BA` | `$02:A221` | 1 | Actor call D8F2 | Aux class 4: `$D8F2` with X=`aux+$12`; advances 1. |
-| `$BB` | `$02:A24B` | 2 | Actor call DC04 | Aux class 4: `$DC04` with state `+$02` and `aux+$12`; if nonzero, sets busy from arg multiply; advances 2. |
+| `$B8` | `$02:A17D` | 1 | Monster image draw | Kind 4: takes the tile buffer of the window and draws the monster image into it (WindowAllocAndDraw); advances 1. |
+| `$B9` | `$02:A1A7` | 2 | Monster dissolve | Kind 4: clears pixels of the window image in a scattered order (WindowDissolveStep, position kept on the record stack), waiting byte 1 frames between steps, until done; advances 2. |
+| `$BA` | `$02:A221` | 1 | Monster image free | Kind 4: gives the window tile buffer back (WindowFreeImage); advances 1. |
+| `$BB` | `$02:A24B` | 2 | Monster palette fade | Kind 4: fades the window palettes one step (ObjectPaletteFadeStep, step kept in `+$02`), waiting byte 1 frames between steps, until the fade ends; advances 2. |
 | `$BC-$C3` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$C4` | `$02:A359` (`DisplayObjectOp_BG1ScrollYAdd`) | 2 | Bank-9 Y scroll +arg | Calls `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`): adds arg to BG1 Y shadow `$7F:818E`, then copies shadows to staging via `$C846`; advances 2. |
 | `$C5` | `$02:A375` (`DisplayObjectOp_BG1ScrollXSub`) | 2 | Bank-9 X scroll -arg | Calls `$AA5E` (`BG1ScrollXSub_Far`) -> `$09:C8CE` (`BG1ScrollXSub_Entry`) -> `$C8D2` (`BG1ScrollXSub`): subtracts arg from BG1 X shadow `$7F:818C`, then stages via `$C846`; advances 2. |
 | `$C6` | `$02:A391` (`DisplayObjectOp_BG1ScrollYSub`) | 2 | Bank-9 Y scroll -arg | Calls `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`): subtracts arg from BG1 Y shadow `$7F:818E`, then stages via `$C846`; advances 2. |
 | `$C7` | `$02:A3AD` (`DisplayObjectOp_BG1ScrollXAdd`) | 2 | Bank-9 X scroll +arg | Calls `$AA59` (`BG1ScrollXAdd_Far`) -> `$09:C8A9` (`BG1ScrollXAdd_Entry`) -> `$C8AD` (`BG1ScrollXAdd`): adds arg to BG1 X shadow `$7F:818C`, then stages via `$C846`; advances 2. |
 | `$C8-$CF` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$D0` | `$02:9008` | 3 | Spawn 6 children | Loops six times through `$C56A`/`$FFB6`; each child uses pointer word at data+1 via `$8552`; uses `$8650`/`$84E2`/`$8698`; advances 3. |
-| `$D1` | `$02:9110` | 3 | Spawn 32 children | Loops `$20` times through `$FFB6`/`$FFC0`; each child uses pointer word at data+1; advances 3. |
-| `$D2` | `$02:906F` | 3 | Spawn 6 or 1 child | If `$7F:8182` is zero, six-child `$C56A` loop; otherwise one child; pointer word at data+1; advances 3. |
-| `$D3` | `$02:9173` | 3 | Spawn 16 children | Loops `$10` times with `$FFA2` filter; children use pointer word at data+1; advances 3. |
+| `$D0` | `$02:9008` | 3 | Spawn on party units | For units 0-5 (the party: BattleUnitFromParty fills unit B for member B) that have a display object: a child on the script at word byte 1-2, attached to the unit (DisplayRecordAttach; freed if it got no object); advances 3. |
+| `$D1` | `$02:9110` | 3 | Spawn on listed units | Same for the 32 units with a word at `$7F:6F00`; advances 3. |
+| `$D2` | `$02:906F` | 3 | Spawn on party units or unit 0 | When `displayOpSpriteWindow` is 0: as `$D0`, but skips units with any of status bits 13-15; otherwise one child on unit 0; advances 3. |
+| `$D3` | `$02:9173` | 3 | Spawn on fallen monsters | As `$D1`, for units 16-31 (the monsters, taken from $7F:7000 by BattleUnitFromMonster) with a word at `$7F:6F00` and HP 0; advances 3. |
 | `$D4` | `$02:A3C9` (`DisplayObjectOp_BG1ScrollYAddGated`) | 2 | Gated Y scroll +arg | Calls `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`): if `$7F:81A2` is nonzero, adds arg to BG1 Y shadow `$7F:818E` and stages via `$C846`; advances 2. |
 | `$D5` | `$02:A3E5` (`DisplayObjectOp_BG1ScrollXSubGated`) | 2 | Gated X scroll -arg | Calls `$AA72` (`BG1ScrollXSubGated_Far`) -> `$09:C989` (`BG1ScrollXSubGated_Entry`) -> `$C98D` (`BG1ScrollXSubGated`): if `$7F:81A2` is nonzero, subtracts arg from BG1 X shadow `$7F:818C` and stages via `$C846`; advances 2. |
 | `$D6` | `$02:A401` (`DisplayObjectOp_BG1ScrollYSubGated`) | 2 | Gated Y scroll -arg | Calls `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`): if `$7F:81A2` is nonzero, subtracts arg from BG1 Y shadow `$7F:818E` and stages via `$C846`; advances 2. |
@@ -341,15 +341,15 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$D8` | `$02:A4C2` | 4 | Tile-record dispatch + upload | Word at data+1 goes to X, word at data+3 goes to A; calls `$AA36` -> `$09:C6C6` -> `$C6CA` (indexes the 4-byte `$1E:BDE8` record table, calls `$C037`, sets `$7F:81A2`) then `$AA3B` -> `$09:C736` -> `$C73A` (queues `$800` bytes from `$7F:8198` to VRAM `$4000`); advances 4. |
 | `$D9` | `$02:A4E6` | 1 | Fade out | Starts `$2131=$81`; increments `+$02`; writes `A OR $E0` to `$7F:8186`; busy 2; at `$1F` resets counter and advances 1. |
 | `$DA` | `$02:A52B` | 1 | Fade in | Starts `+$02=$1F`; decrements; writes `A OR $E0` to `$7F:8186`; busy 2; at 0 writes `$2131=$43` and advances 1. |
-| `$DB` | `$02:A56D` (`DisplayObjectOp_Palette819ALoad`) | 2 | Tile-row upload on $819A | Calls `$AA9A` (`Palette819A_LoadObject_Far`) -> `$09:CAD6` (`Palette819A_LoadObjectDb7F_Entry`) -> `$CADA` (`Palette819A_LoadObjectDb7F`) -> `$C086` (`Palette819A_LoadObject`); advances 2. |
-| `$DC` | `$02:A589` (`DisplayObjectOp_Palette819CLoad`) | 2 | Tile-row upload on $819C | Calls `$AA9F` (`Palette819C_LoadObject_Far`) -> `$09:CAF4` (`Palette819C_LoadObjectDb7F_Entry`) -> `$CAF8` (`Palette819C_LoadObjectDb7F`) -> `$C037` (`Palette819C_LoadObject`); advances 2. |
+| `$DB` | `$02:A56D` (`DisplayObjectOp_StripPaletteLoad`) | 2 | Tile-row upload on $819A | Calls `$AA9A` (`StripPalette_LoadObject_Far`) -> `$09:CAD6` (`StripPalette_LoadObjectDb7F_Entry`) -> `$CADA` (`StripPalette_LoadObjectDb7F`) -> `$C086` (`StripPalette_LoadObject`); advances 2. |
+| `$DC` | `$02:A589` (`DisplayObjectOp_BackdropPaletteLoad`) | 2 | Tile-row upload on $819C | Calls `$AA9F` (`BackdropPalette_LoadObject_Far`) -> `$09:CAF4` (`BackdropPalette_LoadObjectDb7F_Entry`) -> `$CAF8` (`BackdropPalette_LoadObjectDb7F`) -> `$C037` (`BackdropPalette_LoadObject`); advances 2. |
 | `$DD` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$DE` | `$02:A439` (`DisplayObjectOp_TimedAlternateGatedYScroll`) | 1 | Timed alternation AA63/AA68 | Alternates `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`) and `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`) by counter `+$02`; advances 1 when zero. The handler does not initialize `+$02`; first entry at zero wraps to `$FF`. |
-| `$DF` | `$02:A476` (`DisplayObjectOp_TimedAlternateYScroll`) | 1 | Timed alternation AA4F/AA54 | Initializes `+$02=2`; alternates `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`) and `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`) with A=4; busy; advances 1 when zero. |
-| `$E0` | `$02:9F4D` | 2 | Class-4 timed actor sequence | Aux class 4 actor sequence using `$E3FA`, `$BBB2`, `$BBF6`; `+$03` busy comes from hardware multiply of arg; advances 2 when counter is zero. |
+| `$DE` | `$02:A439` (`DisplayObjectOp_BG1ScrollYCountdownGated`) | 1 | BG1 Y scroll countdown, gated | Does not set the counter; each pass subtracts 2 x counter from the BG1 Y scroll (the add path only when the shift carries). Calls `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`) and `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`) by counter `+$02`; advances 1 when zero. The handler does not initialize `+$02`; first entry at zero wraps to `$FF`. |
+| `$DF` | `$02:A476` (`DisplayObjectOp_ShakeBg1Y`) | 1 | Shake BG1 (Y +4, -4) | Initializes `+$02=2`; alternates `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`) and `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`) with A=4; busy; advances 1 when zero. |
+| `$E0` | `$02:9F4D` | 2 | Monster sink | Kind 4: the window sinks row by row: each pass moves its contents down one row (WindowScrollDown) and clears the priority of a row (WindowRowClearPriority), waiting byte 1 frames; height + 1 passes; advances 2. |
 | `$E1` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$E2` | `$02:9FF9` | 1 | Commit buffer | `$E28B`; advances 1. |
-| `$E3` | `$02:A010` | 1 | Commit buffer + helper | `$E28B`, `$E435` inside SEI; advances 1. |
+| `$E2` | `$02:9FF9` | 1 | Map upload | MapBufferUpload; advances 1. |
+| `$E3` | `$02:A010` | 1 | Map upload, scroll reset | MapBufferUpload and Bg2ScrollReset with interrupts off; advances 1. |
 | `$E4` | `$02:A02D` | 2 | Buffer call E44E | `$E44E` with arg byte; advances 2. |
 | `$E5` | `$02:A049` | 2 | Buffer call E4B1 | `$E4B1` with arg byte; advances 2. |
 | `$E6` | `$02:A065` | 2 | Buffer call E46F | `$E46F` with arg byte; advances 2. |
@@ -359,8 +359,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$EA` | `$02:A0D5` | 2 | Buffer call E53A | `$E53A` with arg byte; advances 2. |
 | `$EB` | `$02:A0F1` | 2 | Buffer call E56E | `$E56E` with arg byte; advances 2. |
 | `$EC-$ED` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$EE` | `$02:A10D` | 1 | Finalize buffer | `$E85E`, `$E28B`, clears `$212D`; advances 1. |
-| `$EF` | `$02:A131` | 1 | Timed +/-4 adjustment | Timed two-frame `$E44E`/`$E46F` with A=`$04`; busy counter `+$02`; advances 1. |
+| `$EE` | `$02:A10D` | 1 | Map all to front | Sets the priority bit of every nonzero map word (TilemapSetPriorityAll), uploads the map and clears TS (no layer on the subscreen); advances 1. |
+| `$EF` | `$02:A131` | 1 | Shake BG2 (Y +4, -4) | Two passes, `$E44E`/`$E46F` with A=`$04`; busy counter `+$02`; advances 1. |
 | `$F0` | `$02:8C07` | 3 (call) | Call selector | Adds 3 to data pointer, pushes return address on node stack (`+$1D` offset), returns word at data+1 as next X. |
 | `$F1` | `$02:8C39` | flow | Return from selector | Pops saved return address from node stack into X. |
 | `$F2` | `$02:8C63` | 1 | Push node position | `$8B35` pushes 4-byte position record; advances 1. |
@@ -373,7 +373,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$F9` | `$02:8D9D` | 3 (jump) | Tail jump | Returns word at data+1 as next X without pushing a return address. |
 | `$FA` | `$02:8DDC` | 4 (call) | Call sub-script | Loads Y=word data+1 and A=byte data+3, calls `$8A8D`; enters a sub-script frame. |
 | `$FB` | `$02:8DFC` | 2 (return) | Pop call frame | Loads A=byte data+1, calls `$8ACC`; returns old data pointer. |
-| `$FC` | `$02:8D70` | 1 (on zero) | Wait on AB02 | Calls `$AB02`; repeats current pointer while result is nonzero; advances 1 when zero. |
+| `$FC` | `$02:8D70` | 1 (on zero) | Wait for transfers | Calls `$AB02` (TransferPendingCount); repeats current pointer while result is nonzero; advances 1 when zero. |
 | `$FD` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$FF` | `$02:8E40` | flow | End/free node | Returns X=0 so dispatcher frees the node. |
 
@@ -385,7 +385,7 @@ Three streams used by the `$7C` child controller. The stream bytes are decoded w
 
 | Stream | Range | Bytes | Called by | Bytes (hex) / decoded behavior |
 | --- | --- | ---: | --- | --- |
-| `$94ED` | `$02:94ED-$02:94F1` | 5 | `$D0 ED 94` (six children) | `F6 8F 7D F7 FF`: `$F6` pushes `$94EE`; loop `$8F` (timed toggle A=4), `$7D` (busy 1), `$F7` (jump to `$94EE`); `$FF` unreachable. |
+| `$94ED` | `$02:94ED-$02:94F1` | 5 | `$D0 ED 94` (six children) | `F6 8F 7D F7 FF`: `$F6` pushes `$94EE`; loop `$8F` (hop 4), `$7D` (busy 1), `$F7` (jump to `$94EE`); `$FF` unreachable. |
 | `$94F2` | `$02:94F2-$02:94F6` | 5 | `$40 F2 94` (one child) | `F6 DF 7D F7 FF`: `$F6` pushes `$94F3`; loop `$DF` (timed alternation `$C85F`/`$C884`), `$7D`, `$F7`; `$FF` unreachable. |
 | `$94F7` | `$02:94F7-$02:9501` | 11 | `$7C` (`$9502`) spawns child id 2 | `D0 ED 94 40 F2 94 F6 EF 7D F7 FF`: spawns six `$94ED` children (`$D0`), one `$94F2` child (`$40`), then loops `$EF` (timed +/-4 adjustment), `$7D`, `$F7`; `$FF` unreachable. |
 

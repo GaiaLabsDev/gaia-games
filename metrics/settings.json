@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "guards": { "main": "fail", "dev": "warn" },
+  "stale": { "main": "fail", "dev": "warn" },
+  "failFrom": "2027-01-03"
+}

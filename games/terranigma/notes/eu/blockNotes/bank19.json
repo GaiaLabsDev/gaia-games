@@ -1,4 +1,4 @@
 {
-    "chunk_190000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_190000 (32768 bytes): no table head; most common bytes $AB (41 %) and $AA.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
-    "chunk_198000": "Scene setup data and actor scripts: SceneObjects (scene_object records read by $12:E2FC), TileTriggerLists (1,110 pointers by scene index to tile_trigger lists), layer_mode and scroll_screens records, scene lists, and object_tile lists. Actor scripts fill the first part of the bank.\nOpen: the COP 22 at $19:A79D (request R9)."
+    "chunk_198000": "Scene setup data and actor scripts: SceneObjects (scene_object records read by $12:E2FC), TileTriggerLists (1,110 pointers by scene index to tile_trigger lists), layer_mode and scroll_screens records, scene lists, and object_tile lists. Actor scripts fill the first part of the bank.\nOpen: the COP 22 at $19:A79D (request R9).",
+    "mode7_map_190000": "First half of a 64 KB Mode 7 map: the spawn_mode7 records (code_00F689, spawn record $F0) name $D9:0000, which goes to $0882/$0884; code_0D850A copies rows from it to $7E:A000 with an MVN built in RAM at $0402. Offsets from $8000 up come from mode7_map_1B8000."
 }

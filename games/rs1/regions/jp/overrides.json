@@ -3479,6 +3479,9 @@
         "M": 1,
         "X": 0
     },
+    "62504": {
+        "B": 126
+    },
     "63966": {
         "M": 1,
         "X": 0
@@ -6533,7 +6536,8 @@
         "recordX": "objectSlot"
     },
     "93763": {
-        "recordX": "objectSlot"
+        "recordX": "objectSlot",
+        "B": 127
     },
     "93901": {
         "recordX": "objectSlot"

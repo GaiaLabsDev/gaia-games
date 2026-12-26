@@ -90,7 +90,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$02:A350` | `ClearBg3Page` | Fill the page with `$2000`; `ClearBg3UpperHalf` at `$02:A370` |
 | `$02:A390` | `ExpandMenuTileGroups` | `MenuTileGroupMap` to the BG2 page |
 | `$02:A3EA` | `SaveCgramBuffer` | CGRAM buffer to `$7E:6000`; `RestoreCgramBuffer` at `$02:A400` |
-| `$02:A416` | `LoadMenuBg2Graphics` | `graphics_04B000` to VRAM `$2000` |
+| `$02:A416` | `LoadMenuBg2Graphics` | `menu_bg2_tiles` to VRAM `$2000` |
 | `$02:A43D` | `LoadMenuPalette` | `MenuBgPalette` to `cgram_buffer`; `LoadItemPagePalette` at `$02:A450` |
 | `$02:A463` | `RestoreSceneBgGfxAndPalette` | The field's character data and palettes 11-15 back |
 | `$02:A49C` | `LoadEquippedMagicGfx` | Graphics and palette of the equipped spell |
@@ -228,7 +228,7 @@ On the way out (the tail of `OpenEquipmentMenu`, after `RunEquipmentMenu` return
 
 The order matters twice. Step 2 would undo step 1's palette work and step 3 undoes step 2's, so the spell palette must come last. And the spell's graphics go to VRAM word `$2600`, which lies inside the 4096-word block `$2000`-`$2FFF` that `LoadMenuBg2Graphics` overwrites (8192 bytes from `$2000`); the menu therefore destroys the spell graphics, and `LoadEquippedMagicGfx` runs unconditionally on exit, not only when the magic changed. If it did change (`equipped_magic` ≠ `menu_magic_on_open`), `KillAllProjectiles` removes the old spell's actors and `spell_active_count` and `$0434` are cleared (OQ-I009-11). The rest of the exit is `ApplyPlayerWeaponPose` (the weapon may have changed), `ClearBg3Page`, `hud_dirty_flags` = `$1F` (the whole HUD is redrawn), one sub-frame, and `INIDISP` = `$0F`. Both `LoadEquippedMagicGfx` and `RestoreSceneBgGfxAndPalette` also run at a scene change (`lib_boot_and_scene_init`, when the reload flag is set).
 
-`MagicGraphicsPointers` and `MagicPalettePointers` are both eight 3-byte pointers. `LoadEquippedMagicGfx` indexes both with 3 × (`equipped_magic` − `$11`): it DMAs `$800` bytes of `graphics_07B000` from the graphics pointer (some spells share graphics: offsets 0, 0, `$800`, `$1000`, `$1000`, `$1800`, `$1800`, `$800`), and copies 32 bytes of `palette_07D000` + `$20` × *n* with `MVN`, reading only the low word of the palette pointer because the source bank is fixed to `$0F`.
+`MagicGraphicsPointers` and `MagicPalettePointers` are both eight 3-byte pointers. `LoadEquippedMagicGfx` indexes both with 3 × (`equipped_magic` − `$11`): it DMAs `$800` bytes of `magic_effect_tiles` from the graphics pointer (some spells share graphics: offsets 0, 0, `$800`, `$1000`, `$1000`, `$1800`, `$1800`, `$800`), and copies 32 bytes of `palette_07D000` + `$20` × *n* with `MVN`, reading only the low word of the palette pointer because the source bank is fixed to `$0F`.
 
 ### Rows and pages
 

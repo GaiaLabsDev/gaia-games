@@ -19,5 +19,9 @@
     "286175": "formula_use_effects",
     "286245": "formula_object_values",
     "286315": "formula_power",
-    "286751": "formula_recipes"
+    "286751": "formula_recipes",
+    "286894": "talons_text",
+    "286901": "jewels_text",
+    "286908": "gold_pieces_text",
+    "286920": "credits_text"
 }

@@ -1,5 +1,8 @@
 {
+    "binary_0DA040": "2 handlers of code_0DA01D, picked by $0B21 after a call to code_009033 with $7C, $40 and $3A in $02, $04 and $06: each passes a different long pointer ($CC:34CB or $CC:355D) to the code that follows. What $0B21 selects is not settled.",
     "byte_0DBEC8": "Ten screen positions in steps of 13 ($A1 down to $2C), indexed by the line of the alchemy setup list (LDA byte_0DBEC8,X).",
     "code_0DC22B": "Four words $034D, $0379, $03A5, $03DD: the window records of the menu at $7E:034D..., as the save menu uses them (LDY #$0379 / JSL code_0CAC8A).",
-    "max_level_exp_text": "\"---\", shown instead of the experience to the next level when the Dog is at level 99 (the code before compares dogLevel with 99). It sat inside the code part as data."
+    "max_level_exp_text": "\"---\", shown instead of the experience to the next level when the Dog is at level 99 (the code before compares dogLevel with 99). It sat inside the code part as data.",
+    "option_decrease_handlers": "4 handlers of code_0D8720, picked by the cursor row $0D11: each lowers the same option values by 1 while they stay at 0 or above.",
+    "option_increase_handlers": "4 handlers of code_0D867A, picked by the cursor row $0D11: each raises one option value ($0B09, $0B0D ...) by 1 while it stays below 7."
 }

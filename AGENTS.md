@@ -6,7 +6,8 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 
 1. Run `npm start <game>` before anything else, in every session. It checks the setup, says whether the tools changed, shows the state of the game, and lists what to read. Do each `FIX` it prints first, then each message under "MESSAGES" ([below](#messages)).
 2. Read what it lists, in that order. The commands and the guide are the way to work: do not read the source of gaia-kit to find out how to map, and do not write a tool of your own for something a command does.
-3. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
+3. See what the map lacks: `npm run metrics <game> [<region>]` tests and measures, and lists the places behind the numbers (`-- --top=50` for more). Settle **Disputed** first: there the bytes speak against the type. Then what **does not fit** its type, mostly a wrong end. Then the largest entries under **nothing refers to**: mostly a link that the map lacks, such as a table whose pointers are still numbers, and one link can support everything behind it. Put them into the plan. It writes nothing; `npm run commit` keeps the reports.
+4. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
 
 ## What the work is for
 
@@ -16,20 +17,20 @@ A map says **what every byte is**, so that somebody who does not know the ROM ca
 - **`Binary` means "nobody has looked".** It is where you start, not a decision. What stays has a note: what it looks like, and what would settle it.
 - **Illusion of Gaia is the model:** few large parts, each typed for what it is, 6 `Binary` parts, 67 entries in `types.json`.
 - **The same repair twice means that the cause is somewhere else.** Stop, find it, and repair it, or write a request.
-- **Check yourself** every ten steps, and before you call anything done: `npm run audit -- --sanity --game=<game> --region=<region>`, and the five questions of [guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#check-yourself). Write the answers in the plan. `wrong` counts come before new ground.
+- **Check yourself** every ten steps, and before you call anything done: `npm run audit -- --sanity --game=<game> --region=<region>`, and the five questions of [guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#check-yourself). Write the answers in the plan. `wrong` counts come before new ground, and so does what `npm run metrics` calls disputed.
 
 ## The loop
 
 1. **Change** one kind of thing, with `names`, `merge`, `blocks` or `json` and a spec in `local/<game>/specs/`. Always pass `--game=<id> --region=<region>`, and `--dry-run` first. Read the whole output, also when it exits with 0.
-2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
-3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` alone, and `local/<game>/` with the same message.
+2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. The `metrics` line shows what the step did to Mapped, accuracy and named: Mapped up with accuracy down means that you claimed something you did not show ([guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#mapped-accuracy-named)). After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
+3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` and the reports in `metrics/<game>/` alone, and `local/<game>/` with the same message.
 4. **Note** the result in the plan, and take the next item. Do not wait for an answer: a finished step and a progress report are not reasons to stop.
 
 Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here. Other agents share this folder and its index, and a commit made by hand has already swept up another game's files, although its author had looked at the index first.
 
 ## Your folders
 
-`games/<game>/` and `local/<game>/`. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours.
+`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours.
 
 ## When something is missing or wrong
 
@@ -41,11 +42,13 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 | Tools that changed (`npm start` says so) | Read what is new (`npm start` prints it from `CHANGES.md`), run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
 | A name or note that is wrong or thin, in a block you work on | Fix it. What you cannot settle now goes into `local/<game>/plans/revisit.md`: the label, what is doubtful, what would settle it |
 | A `wrong` count of `audit --sanity` | Settle it before you map new ground. It is above 0 from earlier work: that is an item of the plan, near the top |
+| A number of `metrics` that has to go down, because the map was wrong (the gate warns) | A line `- Metrics <region>: <why>` under `## Unreleased` in `games/<game>/CHANGELOG.md`, in the same commit |
+| Something read closely, or a Mesen2 code/data log of the original ROM | It is evidence: record it with `npm run review` or `npm run trace` (gaia-analysis `AGENTS.md`). Only what you read yourself |
 | A step that fails the gate | Repair it, or take back your own change with the same commands. Never loosen a check |
 
 **Test your premise.** Most requests so far were not needed. Look at the raw bytes, the same place in the other region, and a similar case in this ROM. Is it padding? Is it a mistake in the game itself? Does the [list of existing features](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/13-core-changes-and-regression.md#before-you-ask-for-a-feature) have it?
 
-**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
+**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
 
 **A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Its status tag follows the id; write `{open}`, or none:
 
@@ -88,7 +91,7 @@ Do them before the next item of the plan. Test what they claim, as with everythi
 
 Say what you tried, what you found, and the one decision you need.
 
-**Only User** pushes, merges, tags, releases (`npm run release`), runs `accept` unless asked to, and decides which build of gaia-kit the agents run. Never write `releases/*.json` or a version number by hand.
+**Only User** pushes, merges, tags, releases (`npm run release`), runs `accept` unless asked to, and decides which build of gaia-kit the agents run. Never write `releases/*.json`, `metrics/` or a version number by hand.
 
 ## Rules for the map
 
@@ -98,7 +101,7 @@ Say what you tried, what you found, and the one decision you need.
 - **A name from another region needs the same behavior, not the same position.** A script may list candidates with how sure each one is. Exact matches (the same instructions and constants, only addresses differ) may go in together, through a `names` spec. Read all others one by one.
 - **Never invent game facts** (places, people, items, songs). Use the ROM's own text or a cited source, otherwise a neutral name and an open question.
 - **A name says what a thing does or holds**, not where it stands in a sequence. How to name and how much to write: [guide 14](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/14-naming-notes-docs.md).
-- **`pinnedLayout`** may be `true` in the `config.json` of an unfinished region until its pointer tables are mapped, so that it boots. Never set it to make the test pass: the test sets it by itself.
+- **`pinnedLayout`** may be `true` in the `config.json` of a region until its pointer tables are mapped, so that it boots. Never set it to make the test pass: the test sets it by itself.
 - **Your scripts** live in `local/<game>/scripts/`. They read, or write a spec; they never write the map. Run them with `npm run local <game> <script>` and build paths from `GAIA_LOCAL_DIR`.
 - **Graphics, palettes, maps and sprites of a patch** go in as `.delta.json` through `npm run pack`, never as they are and never encoded by hand. That includes assembly with only sprite data (`.sprite.asm`, `spriteset_*.asm`). Put comments of such a file at its top: others are lost.
 - **Guides and wikis are copyrighted.** Saved copies and tables made from them stay in `local/`. In the repository write facts in your own words, with a link.

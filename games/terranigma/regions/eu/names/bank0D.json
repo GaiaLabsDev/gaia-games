@@ -3,8 +3,15 @@
     "886520": "SceneChange",
     "886614": "SceneAreaFind",
     "889863": "ActorSpriteBanks",
+    "896055": "actor_header_fb_0DAC37",
     "899338": "scene_change_table",
     "899370": "LevelStats",
     "900291": "EnemyDataPointers",
-    "900489": "EnemyData"
+    "900489": "EnemyData",
+    "903073": "item_use_handlers",
+    "907472": "text_0DD8D0",
+    "907965": "item_effect_rts_targets",
+    "907997": "item_effect_bytes",
+    "916844": "motion_entry_order_0DFD6C",
+    "916860": "motion_entry_ids_0DFD7C"
 }

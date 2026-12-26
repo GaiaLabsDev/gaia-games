@@ -1,4 +1,8 @@
 {
+    "344": "title_push_start_anim",
+    "349": "title_copyright_anim",
+    "354": "title_ornament_left_anim",
+    "359": "title_ornament_right_anim",
     "364": "title_htime",
     "366": "TitleSeqAttractDemoEnd",
     "424": "TitleSeqReloadAfterDemo",

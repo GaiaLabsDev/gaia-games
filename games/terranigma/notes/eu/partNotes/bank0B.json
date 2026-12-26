@@ -1,0 +1,17 @@
+{
+    "binary_0B7FF5": "The last 11 bytes before $0B:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
+    "binary_0B82C4": "1 bytes of $6B.",
+    "binary_0B8846": "1 bytes of $6B.",
+    "binary_0B9347": "1 bytes of $6B.",
+    "binary_0B9365": "1 bytes of $6B.",
+    "binary_0BAC6C": "1 bytes of $6B.",
+    "binary_0BAC97": "1 bytes of $6B.",
+    "binary_0BBABF": "1 bytes of $6B.",
+    "binary_0BC1CA": "1 bytes of $6B.",
+    "binary_0BD322": "1 bytes of $6B.",
+    "binary_0BD979": "1 bytes of $6B.",
+    "binary_0BE2D0": "1 bytes of $6B.",
+    "binary_0BEA57": "1 bytes of $6B.",
+    "binary_0BF4F5": "1 bytes of $6B.",
+    "binary_0BF513": "1 bytes of $6B."
+}

@@ -27,6 +27,8 @@ const allowed = [
     new RegExp(`^${GAME}/notes/${REGION}/(blockNotes|partNotes|comments)/bank[0-9A-F]{2}\\.json$`),
     new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*(\\.asm|\\.delta\\.json))$`),
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
+    new RegExp(`^${GAME}/notes/${REGION}/reviews\\.json$`),
+    /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
 
@@ -97,10 +99,12 @@ const compile = root => {
 };
 
 function schemaOf(path) {
+    if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
     if (isAssetDelta(path)) return 'assetDelta';
+    if (/^notes\/[^/]+\/reviews$/.test(file)) return 'reviews';
     if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
     if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
     return file.split('/').at(-1);
@@ -166,7 +170,7 @@ export function readIndex(root, paths) {
 
 export function checkRepository(root, { staged = false, game: only = null } = {}) {
     const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
-    const scope = only ? ['--', `games/${only}`] : [];
+    const scope = only ? ['--', `games/${only}`, `metrics/${only}`] : [];
     const listed = git('ls-files', '-z', ...(staged ? ['--cached'] : ['--cached', '--others', '--exclude-standard']), ...scope).toString('utf-8').split('\0').filter(Boolean);
     if (only && !listed.length) throw new Error(`there is no games/${only}`);
     const tracked = new Set(git('ls-files', '-z', '--cached', ...scope).toString('utf-8').split('\0').filter(Boolean));
@@ -203,6 +207,14 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
     }
     for (const game of games) problems.push(...gameProblems(game, text, paths));
+    for (const path of paths) {   // a report of a region that is not there would show up on the site
+        const [, id, name] = /^metrics\/([^/]+)\/((?:traces\/)?[^/]+)\.json$/.exec(path) ?? [];
+        if (!id) continue;
+        let regions = [];
+        try { regions = Object.keys(JSON.parse(text(`games/${id}/game.json`)).regions); } catch { /* there is no such game */ }
+        const known = name.startsWith('traces/') ? regions.some(r => name.startsWith(`traces/${r}-`)) : regions.includes(name.replace(/\.history$/, ''));
+        if (!known) problems.push(`${path}: is about a region that games/${id} does not have`);
+    }
     const warnings = games.flatMap(game => gameWarnings(game, text, paths));
     return { problems, warnings, files: paths.size, games, tracked: tracked.size };
 }

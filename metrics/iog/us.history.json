@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "game": "iog",
+  "region": "us",
+  "entries": [
+    {"date":"2026-12-26","folder":"d8267fd1280fe45ea0dab73e25c89a26b1a4d302","stage":"started","test":"pass","mapped":2066037,"of":2097152,"binary":31115,"verified":1890684,"disputed":0,"named":4231,"labels":13326,"noted":1437,"routines":4927,"reviewedByPeople":0,"reviewedByAgents":0}
+  ]
+}
