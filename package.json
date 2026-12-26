@@ -34,8 +34,8 @@
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.2.0",
-    "@gaialabs/core": "1.0.20",
+    "@gaialabs/analysis": "0.2.1",
+    "@gaialabs/core": "1.0.21",
     "ajv": "8.20.0"
   }
 }

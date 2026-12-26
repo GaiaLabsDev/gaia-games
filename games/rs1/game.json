@@ -3,7 +3,7 @@
   "id": "rs1",
   "title": "Romancing SaGa",
   "version": "0.2.0",
-  "minCore": "1.0.19",
+  "minCore": "1.0.21",
   "code": "types/index.mjs",
   "regions": {
     "jp": {
