@@ -3777,7 +3777,7 @@
                 "binary_0F829D": { "start": 1016477, "end": 1016482, "type": "actor_header" },
                 "code_0F82A2": { "start": 1016482, "end": 1019298, "type": "Code" },
                 "code_0F8DA2": { "start": 1019298, "end": 1019349, "type": "Code" },
-                "binary_0F8DD5": { "start": 1019349, "end": 1019386, "type": "Binary" },
+                "actor_header_0F8DF5": { "start": 1019381, "end": 1019386, "type": "actor_header" },
                 "code_0F8DFA": { "start": 1019386, "end": 1019578, "type": "Code" },
                 "code_0F8EBA": { "start": 1019578, "end": 1020240, "type": "Code" },
                 "code_0F9150": { "start": 1020240, "end": 1020541, "type": "Code" },

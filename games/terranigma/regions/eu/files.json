@@ -1512,7 +1512,8 @@
             "tiles_1EE0C0": {"start":2023616,"end":2024000,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "tiles_1EE261": {"start":2024033,"end":2024161,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "tiles_1EE3A2": {"start":2024354,"end":2028578,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
-            "tiles_1EF42B": {"start":2028587,"end":2029227,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"}
+            "tiles_1EF42B": {"start":2028587,"end":2029227,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
+            "palette_0F8DD5": {"start":1019349,"end":1019381,"type":"Palette"}
         }
     },
     "sound": {
