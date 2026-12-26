@@ -26,5 +26,9 @@
   "Palette": {
     "extension": "pal",
     "type": "Palette"
+  },
+  "MapLayer": {
+    "extension": "layer",
+    "type": "Binary"
   }
 }
