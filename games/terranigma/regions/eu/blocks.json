@@ -929,7 +929,7 @@
                 "binary_07EA6A": { "start": 518762, "end": 518982, "type": "Code" },
                 "binary_07EB46": { "start": 518982, "end": 518987, "type": "actor_header" },
                 "code_07EB4B": { "start": 518987, "end": 519460, "type": "Code" },
-                "credits_text": { "start": 519460, "end": 521047, "type": "Binary" },
+                "credits_text": { "start": 519460, "end": 521047, "type": "CreditsText" },
                 "actor_header_07F357": { "start": 521047, "end": 521249, "type": "Code" },
                 "binary_07F421": { "start": 521249, "end": 521265, "type": "Code" },
                 "binary_07F431": { "start": 521265, "end": 521270, "type": "actor_header" },
