@@ -53,6 +53,7 @@
     "binary_009F4C": "CopEDHandler",
     "binary_00A0F2": "Cop74Handler",
     "binary_00A10D": "Cop75Handler",
+    "binary_00A24F": "actor_sprite_sources",
     "binary_00A2D9": "Cop8BHandler",
     "binary_00A302": "Cop8DHandler",
     "binary_00A36A": "Cop90Handler",

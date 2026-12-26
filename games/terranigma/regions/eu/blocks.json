@@ -126,7 +126,7 @@
                 "Cop75Handler": { "start": 41229, "end": 41331, "type": "Code" },
                 "binary_00A173": { "start": 41331, "end": 41346, "type": "Code" },
                 "Cop85Handler": { "start": 41346, "end": 41551, "type": "Code" },
-                "binary_00A24F": { "start": 41551, "end": 41611, "type": "Address" },
+                "actor_sprite_sources": { "start": 41551, "end": 41611, "type": "Address" },
                 "Cop89Handler": { "start": 41611, "end": 41689, "type": "Code" },
                 "Cop8BHandler": { "start": 41689, "end": 41699, "type": "Code" },
                 "Cop8AHandler": { "start": 41699, "end": 41730, "type": "Code" },
