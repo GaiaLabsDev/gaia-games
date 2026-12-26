@@ -58,5 +58,10 @@
         "extension": "dmp",
         "header": 4,
         "type": "Meta17"
+    },
+    "Filler": {
+        "extension": "fill",
+        "type": "Unknown",
+        "pinnedOnly": true
     }
 }
