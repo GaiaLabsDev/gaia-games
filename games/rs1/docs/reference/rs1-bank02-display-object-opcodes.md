@@ -26,7 +26,7 @@ Static table map of the display-object bytecode handler library in bank `$02` of
 | `+$10` | aux pointer | Aux `+$00` is render class: `2` sprite, `4` battle actor, `7` direct position. |
 | `+$12` | draw descriptor pointer | Used by class-2 and class-4 opcodes and position helpers. |
 | `+$14` | first child | `$F8` repeats while nonzero; `$7C`/`$D0-$D3`/`$3F` spawn children. |
-| `+$1A`/`+$1B` | child position bytes | Written by `$3B`; matched by `$8F01` hide-bit clear. |
+| `+$1A`/`+$1B` | target (x, y) | Written by `$3B` (SpawnChild); the point ops `$02` and `$3D` move toward; on arrival `$8F01` (DisplayRecordsWakeAtTarget) wakes the records whose position matches it. |
 | `+$1C`/`+$1D` | node stack / frame | `+$1D` is the stack byte offset; frames occupy `+$1C` upward (`+$1E` is first data byte). |
 
 ### Handler calling convention
@@ -91,10 +91,10 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:8E8C-$02:8EC2` | 55 | Opcode | Busy arg | $7E |
 | `$02:8EC3-$02:8EE1` | 31 | Opcode | Busy 1 | $7D |
 | `$02:8EE2-$02:8F00` | 31 | Opcode | Busy 2 | $7F |
-| `$02:8F01-$02:8F49` | 73 | Helper | Clear hide bit 3 on nodes matching node+$1A/+$1B | - |
-| `$02:8F4A-$02:8F83` | 58 | Opcode | Show all nodes | $3C |
-| `$02:8F84-$02:8FD3` | 80 | Opcode | Hide unless sole node | $3E |
-| `$02:8FD4-$02:9007` | 52 | Opcode | Scroll compare | $3D |
+| `$02:8F01-$02:8F49` | 73 | Helper | Wake (clear waiting bit 3 of) the records whose position matches node+$1A/+$1B | - |
+| `$02:8F4A-$02:8F83` | 58 | Opcode | Wake all | $3C |
+| `$02:8F84-$02:8FD3` | 80 | Opcode | Wait unless alone | $3E |
+| `$02:8FD4-$02:9007` | 52 | Opcode | Slot move toward | $3D |
 | `$02:9008-$02:906E` | 103 | Opcode | Spawn 6 children | $D0 |
 | `$02:906F-$02:910F` | 161 | Opcode | Spawn 6 or 1 child | $D2 |
 | `$02:9110-$02:9172` | 99 | Opcode | Spawn 32 children | $D1 |
@@ -273,9 +273,9 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$2F` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
 | `$30-$3A` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$3B` | `$02:91E1` | 5 | Spawn child | `$8552` with Y=word at data+1 and A=`node+$0C`; sets child `+$1A=data[3]`, `+$1B=data[4]`, calls `$8698`; advances 5. |
-| `$3C` | `$02:8F4A` | 1 | Show all nodes | Clears `+$01` bit 3 on all 64 pool slots at `$7F:8180`; advances 1. |
-| `$3D` | `$02:8FD4` | 2 | Scroll compare | `$FD75` with X=`aux+$12`, Y=`aux+$1A`, A=arg; if result < arg, calls `$8F01` and returns 0; else advances 2. |
-| `$3E` | `$02:8F84` | 1 | Hide unless sole node | Counts nodes with type != 0 and hide bit 3 clear; sets own `+$01` bit 3 unless the count is 1; advances 1. |
+| `$3C` | `$02:8F4A` | 1 | Wake all | Clears waiting bit 3 of `+$01` on all 64 pool slots at `$7F:8180`; advances 1. |
+| `$3D` | `$02:8FD4` | 2 | Slot move toward | ObjectStepToward (`$FD75`) with X = record `+$12` (object slot), Y = record `+$1A` (target), A = speed; if the distance left is below the speed, calls `$8F01` (wake) and returns 0; else advances 2. |
+| `$3E` | `$02:8F84` | 1 | Wait unless alone | Counts records in use with waiting bit 3 clear; sets own `+$01` bit 3 unless the count is 1; advances 1. |
 | `$3F` | `$02:9219` | 3 | Flush spawn requests | Loops `$20` entries through `$FFB6`/`$FFC0`/`$FFB1`, spawns children with `$8552`/`$8698`; advances 3. |
 
 ### Opcode table: `$40-$FF`

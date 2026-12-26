@@ -1198,10 +1198,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8E8C | `Bank02_DisplayObject_BusyArg` | `DisplayObjectOp_BusyArg` | `DisplayObjectOp_BusyArg` | kept |
 | $8EC3 | `Bank02_DisplayObject_Busy1` | `DisplayObjectOp_Busy1` | `DisplayObjectOp_Busy1` | kept |
 | $8EE2 | `Bank02_DisplayObject_Busy2` | `DisplayObjectOp_Busy2` | `DisplayObjectOp_Busy2` | kept |
-| $8F01 | `Bank02_DisplayObject_ClearHideBit` | `DisplayObjectOp_ClearHideBit` | `DisplayObjectOp_ClearHideBit` | kept |
-| $8F4A | `Bank02_DisplayObject_ShowAllNodes` | `DisplayObjectOp_ShowAllNodes` | `DisplayObjectOp_ShowAllNodes` | kept |
-| $8F84 | `Bank02_DisplayObject_HideUnlessSoleNode` | `DisplayObjectOp_HideUnlessSoleNode` | `DisplayObjectOp_HideUnlessSoleNode` | kept |
-| $8FD4 | `Bank02_DisplayObject_ScrollCompare` | `DisplayObjectOp_ScrollCompare` | `DisplayObjectOp_ScrollCompare` | kept |
+| $8F01 | `Bank02_DisplayObject_ClearHideBit` | `DisplayRecordsWakeAtTarget` | `DisplayRecordsWakeAtTarget` | kept |
+| $8F4A | `Bank02_DisplayObject_ShowAllNodes` | `DisplayObjectOp_WakeAll` | `DisplayObjectOp_WakeAll` | kept |
+| $8F84 | `Bank02_DisplayObject_HideUnlessSoleNode` | `DisplayObjectOp_WaitUnlessAlone` | `DisplayObjectOp_WaitUnlessAlone` | kept |
+| $8FD4 | `Bank02_DisplayObject_ScrollCompare` | `DisplayObjectOp_SlotMoveToward` | `DisplayObjectOp_SlotMoveToward` | kept |
 | $9008 | `Bank02_DisplayObject_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | kept |
 | $906F | `Bank02_DisplayObject_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | kept |
 | $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | kept |
