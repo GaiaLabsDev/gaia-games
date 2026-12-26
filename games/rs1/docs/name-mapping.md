@@ -1752,8 +1752,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E144 | `Bank09_ComputePaletteAddress` | `SpriteLayoutAddress` | `SpriteLayoutAddress` | kept |
 | $E1BF | `Bank09_QueuePaletteUpload` | `SheetTileCopy` | `SheetTileCopy` | kept |
 | $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
-| $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
-| $E323 | `Bank09_BuildDisplayObjectPair` | `BuildDisplayObjectPair` | `BuildDisplayObjectPair` | kept |
+| $E253 | `Bank09_BuildDisplayObject` | `DisplayFrameBuild` | `DisplayFrameBuild` | kept |
+| $E323 | `Bank09_BuildDisplayObjectPair` | `DisplayFramePairBuild` | `DisplayFramePairBuild` | kept |
 | $E373 | `Bank09_Thunk_E373` | `ObjectPaletteCopy_Entry` | `ObjectPaletteCopy_Entry` | kept |
 | $E377 | `Bank09_UploadDescriptorToVram` | `ObjectPaletteCopy` | `ObjectPaletteCopy` | kept |
 | $E3DD | `Bank09_QueueDescriptorUpload` | `ObjectPaletteLoad` | `ObjectPaletteLoad` | kept |

@@ -4,6 +4,8 @@
     "AdjustObjectField70_Entry": "BattleUnitPlaceAdd_Entry",
     "AdjustObjectField70_Far": "BattleUnitPlaceAdd_Far",
     "AllocTileBufferSlot": "BattleUnitAlloc",
+    "BuildDisplayObject": "DisplayFrameBuild",
+    "BuildDisplayObjectPair": "DisplayFramePairBuild",
     "BuildTileBlockPattern": "BackdropFarExpand",
     "BuildTileObject": "BattleUnitFromMonster",
     "CgramLoadCbe0": "OpeningPaletteLoad",
