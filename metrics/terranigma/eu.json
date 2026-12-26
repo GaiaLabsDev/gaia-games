@@ -3,22 +3,22 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-26",
-  "folder": "72e24f7d904bf9d87f5f45b90e54ce1f5ba1fb65",
+  "folder": "447403e62105f3374467ca443e7e9fc2b7f37d1b",
   "core": {"version":"1.0.20","build":"d566d791"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":3960398,"of":4194304,"binary":233906},
-  "verified": {"bytes":1143926,"byTrace":0,"byReference":1143845,"byCheck":81,"byReview":0,"disputed":739},
+  "mapped": {"bytes":3960483,"of":4194304,"binary":233821},
+  "verified": {"bytes":1143936,"byTrace":0,"byReference":1143855,"byCheck":81,"byReview":0,"disputed":739},
   "documented": {
-    "named": {"labels":350,"of":24876},
-    "described": {"blocks":102,"ofBlocks":143,"routines":31,"ofRoutines":9261},
+    "named": {"labels":350,"of":24880},
+    "described": {"blocks":102,"ofBlocks":143,"routines":33,"ofRoutines":9263},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":978146,"mapped":947573,"verified":305632,"named":350,"of":24876,"noted":31,"routines":9261,"reviewed":0,"parts":7763,"unnamedRefs":40708},
+    "system": {"bytes":978146,"mapped":947658,"verified":305642,"named":350,"of":24880,"noted":33,"routines":9263,"reviewed":0,"parts":7765,"unnamedRefs":40710},
     "unsorted": {"bytes":3114390,"mapped":2911057,"verified":736526,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1508,"unnamedRefs":0}
   },
   "lists": {
@@ -163,7 +163,7 @@
       "filler_3DFFF3"
     ]
   },
-  "unreferenced": {"places":3058,"bytes":1458030},
+  "unreferenced": {"places":3058,"bytes":1457981},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvddvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
