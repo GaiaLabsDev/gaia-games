@@ -243,5 +243,7 @@
     "124929": "we_obj_dazzling_space_hazard_damage_01E801",
     "124940": "we_obj_dazzling_space_hazard_next_01E80C",
     "125317": "we_fx_bg2_vofs_wobble_01E985",
-    "125553": "we_fx_battle_bg2_hofs_bands_01EA71"
+    "125553": "we_fx_battle_bg2_hofs_bands_01EA71",
+    "129790": "se_obj_water_current_copy_01FAFE",
+    "129808": "se_push_zones_water_current_copy_01FB10"
 }
