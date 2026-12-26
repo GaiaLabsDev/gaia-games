@@ -2358,104 +2358,6 @@
         "discriminator": 161,
         "types": []
     },
-    "Obj22": {
-        "parent": "ObjectScript",
-        "discriminator": 34,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj22Last": {
-        "parent": "ObjectScript",
-        "discriminator": 162,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj23": {
-        "parent": "ObjectScript",
-        "discriminator": 35,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj23Last": {
-        "parent": "ObjectScript",
-        "discriminator": 163,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj24": {
-        "parent": "ObjectScript",
-        "discriminator": 36,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj24Last": {
-        "parent": "ObjectScript",
-        "discriminator": 164,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj25": {
-        "parent": "ObjectScript",
-        "discriminator": 37,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj25Last": {
-        "parent": "ObjectScript",
-        "discriminator": 165,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj26": {
-        "parent": "ObjectScript",
-        "discriminator": 38,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj26Last": {
-        "parent": "ObjectScript",
-        "discriminator": 166,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj27": {
-        "parent": "ObjectScript",
-        "discriminator": 39,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj27Last": {
-        "parent": "ObjectScript",
-        "discriminator": 167,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj28": {
-        "parent": "ObjectScript",
-        "discriminator": 40,
-        "types": [
-            "Word"
-        ]
-    },
-    "Obj28Last": {
-        "parent": "ObjectScript",
-        "discriminator": 168,
-        "types": [
-            "Word"
-        ]
-    },
     "Obj29": {
         "parent": "ObjectScript",
         "discriminator": 41,
@@ -3967,6 +3869,104 @@
             "Byte",
             "Byte",
             "SpriteChunk[@0]"
+        ]
+    },
+    "Obj22SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 34,
+        "types": [
+            "FrameCA"
+        ]
+    },
+    "Obj22SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 162,
+        "types": [
+            "FrameCA"
+        ]
+    },
+    "Obj23SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 35,
+        "types": [
+            "FrameCB"
+        ]
+    },
+    "Obj23SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 163,
+        "types": [
+            "FrameCB"
+        ]
+    },
+    "Obj24SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 36,
+        "types": [
+            "FrameCC"
+        ]
+    },
+    "Obj24SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 164,
+        "types": [
+            "FrameCC"
+        ]
+    },
+    "Obj25SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 37,
+        "types": [
+            "FrameCD"
+        ]
+    },
+    "Obj25SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 165,
+        "types": [
+            "FrameCD"
+        ]
+    },
+    "Obj26SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 38,
+        "types": [
+            "FrameCE"
+        ]
+    },
+    "Obj26SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 166,
+        "types": [
+            "FrameCE"
+        ]
+    },
+    "Obj27SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 39,
+        "types": [
+            "FrameCF"
+        ]
+    },
+    "Obj27SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 167,
+        "types": [
+            "FrameCF"
+        ]
+    },
+    "Obj28SetFrame": {
+        "parent": "ObjectScript",
+        "discriminator": 40,
+        "types": [
+            "FrameD0"
+        ]
+    },
+    "Obj28SetFrameLast": {
+        "parent": "ObjectScript",
+        "discriminator": 168,
+        "types": [
+            "FrameD0"
         ]
     }
 }

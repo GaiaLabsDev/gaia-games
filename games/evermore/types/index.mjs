@@ -266,6 +266,30 @@ function mapAnimOffset(target = 'Binary') {
 }
 
 /**
+ * FrameCA-FrameD0: the operand of object opcodes $22-$28 (handler code_108418), the address of a sprite frame in a
+ * lower half; the opcode gives the bank ($A8 + opcode, so $CA-$D0).
+ *
+ * @param {number} bank
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function framePointer(bank) {
+    const base = (bank - 0xC0) << 16;
+    return {
+        size: 2,
+        read(rom, position) {
+            const value = rom[position] | rom[position + 1] << 8;
+            if (value & 0x8000) return value;
+            return { target: base | value };
+        },
+        write(target) {
+            const location = target.location;
+            if ((location & 0xFF0000) !== base || location & 0x8000) throw new Error(`sprite frame at ${location.toString(16)} is not in bank ${bank.toString(16)}`);
+            return [location & 0xFF, location >> 8 & 0xFF];
+        },
+    };
+}
+
+/**
  * ObjectJump: the operand of an object script jump, a 16-bit address in the bank of the script.
  *
  * @returns {import("@gaialabs/core").DbMemberType}
@@ -349,6 +373,13 @@ export default () => ({
     LongPointer: longPointer(),
     ObjectScriptPointer: longPointer('ObjectScript'),
     ObjectJump: objectJump(),
+    FrameCA: framePointer(0xCA),
+    FrameCB: framePointer(0xCB),
+    FrameCC: framePointer(0xCC),
+    FrameCD: framePointer(0xCD),
+    FrameCE: framePointer(0xCE),
+    FrameCF: framePointer(0xCF),
+    FrameD0: framePointer(0xD0),
     MapAnimOffset: mapAnimOffset(),
     MapTileAnimOffset: mapAnimOffset('MapTileAnimFrame'),
     SpriteTilePointer: spriteTilePointer(false),
