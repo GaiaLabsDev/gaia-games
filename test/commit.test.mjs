@@ -10,7 +10,7 @@ import { commit, commitGame, gateProblems, lastCommit } from '../scripts/commit.
 import { initLocal } from '../scripts/local.mjs';
 import { openRequests, setupChecks } from '../scripts/start.mjs';
 
-const passed = { check: true, regions: { us: { test: true, build: true } } };
+const passed = { check: true, regions: { us: { test: true, build: true } }, sanity: { us: { counts: { islands: 3 } } } };
 
 function repository(run) {
     const root = mkdtempSync(join(tmpdir(), 'gaia-commit-'));
@@ -67,6 +67,7 @@ test('commit runs the gate first, records it, and commits local/<game> too', () 
     assert.equal(git('log', '--format=%s').trim(), 'start');
     const made = commit(root, 'one', 'm', { log, gate: () => passed });
     assert.equal(lastCommit(root, 'one').commit, made);
+    assert.deepEqual(lastCommit(root, 'one').sanity, passed.sanity);
     assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: local, encoding: 'utf-8' }), '');
     git('switch', '-qc', 'main'); write('games/one/a.json', '4');
     assert.throws(() => commit(root, 'one', 'm', { log, gate: () => passed }), /this is main/);

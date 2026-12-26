@@ -10,7 +10,9 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
+import { openMessages } from './messages.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
+import { sanityLine } from './sanity.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
@@ -55,7 +57,14 @@ function state(root, id) {
     const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id), last = lastCommit(root, id);
     const show = path => relative(root, path).replaceAll('\\', '/');
     console.log(`\n${manifest.title}`);
-    for (const [region, r] of Object.entries(manifest.regions)) console.log(`  ${region.padEnd(4)} ${r.unfinished ? 'unfinished: its test may fail, but nothing that worked may break' : 'finished: must pass every step of the gate'}`);
+    // "unfinished" is about the test alone: a region that is one Binary part passes it
+    for (const [region, r] of Object.entries(manifest.regions)) {
+        const counts = last?.sanity?.[region];
+        console.log(`  ${region.padEnd(4)} ${r.unfinished ? 'its test may fail, but nothing that worked may break' : 'must pass every step of the gate (that says nothing about how much is mapped)'}`);
+        console.log(`       ${counts ? `Map sanity at the last commit: ${sanityLine(counts)}` : `Map sanity: not counted yet. npm run audit -- --sanity --game=${id} --region=${region}`}`);
+    }
+    const messages = openMessages(local);
+    if (messages.length) console.log(`\nMESSAGES for whoever works on this game (${show(join(local, 'plans/messages.md'))}). Do these before the next item of the plan, and tick [x] with a line on what you did\n${messages.map(m => `  ${m.title}\n${m.body.split('\n').map(l => `    ${l}`.trimEnd()).join('\n')}`).join('\n')}\n`);
     console.log(`  Last commit: ${git(root, 'log', '-1', '--format=%h %ad %s', '--date=short', '--', `games/${id}`) || 'none'}`);
     const changed = git(root, 'status', '--porcelain', '--', `games/${id}`).split('\n').filter(Boolean);
     if (changed.length) console.log(`  Not committed: ${changed.length} file(s) in games/${id}. If they are not yours, someone else is at work here: stop and ask User`);
@@ -79,7 +88,7 @@ function state(root, id) {
     const answered = answeredRequests(requests, changes, id), open = requests.filter(r => !r.done && !answered.some(a => a.request === r));
     if (answered.length) console.log(`\nBuilt in the tools you run now: retest each with its Case, tick [x] in ${show(path)}, and unpark its plan item\n${answered.map(a => `  ${a.request.short} ${a.request.title}\n    ${a.change.heading}`).join('\n')}`);
     if (open.length) console.log(`\nParked, waiting for User or the tools (${show(path)})\n${open.map(r => `  ${r.short ? `${r.short} ` : ''}{${[r.status, ...r.words].join(' ')}} ${r.title}`).join('\n')}`);
-    console.log(`\nThen take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"`);
+    console.log(`\n${messages.length ? 'Do the messages above first. ' : ''}Then take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"`);
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {

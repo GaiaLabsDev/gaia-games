@@ -12,8 +12,9 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 | Illusion of Gaia | [games/iog](games/iog) | USA; Japan unfinished |
 | Robotrek | [games/robotrek](games/robotrek) | USA; Japan unfinished |
 | Romancing SaGa | [games/rs1](games/rs1) | Japan (Rev 1) |
+| Secret of Evermore | [games/evermore](games/evermore) | USA, in progress |
 | Soul Blazer | [games/blazer](games/blazer) | USA; Japan unfinished |
-| Terranigma | [games/terranigma](games/terranigma) | Europe, Japan |
+| Terranigma | [games/terranigma](games/terranigma) | Europe, in progress; Japan not mapped yet (raw bytes) |
 
 Questions, ideas or bug reports? Join the [GaiaLabs Discord](https://discord.com/invite/TbeN7YA2F7).
 
@@ -85,11 +86,12 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
-| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
+| `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
 | `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
+| `npm run audit -- --sanity --game=terranigma --region=eu` | Where the map contradicts itself or says less than it knows, with reasons and remedies. The gate cannot see this |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
