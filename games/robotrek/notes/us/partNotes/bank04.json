@@ -13,6 +13,8 @@
     "MapMetaGotoIfFlag": "Map meta command $FD: byte = event flag $1F4 + bits 0-6, bit 7 inverts the test; when the test passes, reads a map number and goes on in that map's record, else skips the two bytes. Lets a map change its look with the story.",
     "Multiply8x8": "A = low byte of A times high byte of A, with the PPU multiplier.",
     "NextRandom": "Steps the additive generator in $0529-$0539 (16 bytes, each added to the next, then the whole number incremented) and returns the new byte $052A in A. COP $31 (CopRngTick) calls it; scripts read $052A afterwards.",
+    "PrintDictionaryWord": "Reads a byte at Y (the next byte of the text) and prints that word of text_dictionary.",
+    "PrintPromptString": "Reads a byte at Y (the next byte of the text) and prints that entry of name_entry_prompts.",
     "ReadMapMetaByte": "Returns the next byte of the map meta record at [$3C],Y in A (high byte 0) and advances Y.",
     "reg_write_04A4A1": "Register and value pairs for ResetPpuRegisters. Write-twice registers (scroll, Mode 7) appear twice.",
     "ResetPpuRegisters": "Writes the value of each entry of reg_write_04A4A1 to its register, up to the $FFFF end mark: DMA and HDMA off, forced blank, BG mode 1, PPU scroll, window and colour math registers cleared, NMITIMEN $00, MEMSEL $01 (FastROM).",

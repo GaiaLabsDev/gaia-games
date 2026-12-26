@@ -20,6 +20,8 @@
     "299078": "SetMapScrollArea",
     "299268": "UploadSoundDriver",
     "299538": "UploadToApu",
+    "299859": "PrintPromptString",
+    "299891": "PrintDictionaryWord",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
     "314875": "code_04CDFB",

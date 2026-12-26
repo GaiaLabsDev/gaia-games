@@ -1,8 +1,14 @@
 {
+    "item_descriptions": "Description of each item, by item number ($0B82 or $0B9E); entry 0 is \"There's nothing there.\"",
+    "item_level_names": "Level suffixes \"Lv1\", \"Lv2\" ... printed after an item name, by $0BA0.",
+    "item_names": "Name of each item, by item number (entry 1 = \"Nothing\"); the text command TBL prints it from $05EA, $05EE, $0676, $0B82 or $0B9E.",
     "map_current_zones": "Maps with current zones (by map number, $FFFF ends the list) and the address of each map's current_zone list. Read by CurrentZonesTask.",
     "map_exit_lists": "For each map (by map number), a pointer to its list of exits (0 = none). Each exit: x, y, width, height of the rectangle in tiles; destination map (word); transition and mode (nibbles); entry x and y in tiles. An exit whose byte 6 is 0 points instead at a list of exit_choice records (event flag, map, transition, x, y): the destination depends on the story.",
     "map_treasures": "Treasure boxes of each map (by map number; an empty list is just $FF): x, y in tiles; box number (event flag $500 + number marks it opened); contents (0 = empty, positive = item, negative = handled apart, probably money); an event flag (bits 0-9) that must be set before the box gives anything, 0 = none. Read at 0x0BE4D8.",
+    "menu_help_texts": "Help lines at the bottom of the menus, by index $0BA2.",
     "move_patterns": "Pointers to the move patterns that COP commands such as set_anim_vx and set_anim_vy give an actor for x and y. A pattern is a ring of move_step records: a step in pixels (signed word) and the address of the next step. 1, 0, 0, 0 moves one pixel every 4 frames; a single step that points at itself moves at a constant speed.",
+    "name_entry_prompts": "Prompts of the name entry screens (\"Enter name.\", \"Name the skill.\"), by number; printed by PrintPromptString.",
     "tile_marks": "Map, x, y and a 2-bit kind per record, one bit of tileMarkFlags each; read by ApplyTileMarks. What the kinds show is open.",
-    "tile_patches": "Tile changes that stay once a story bit is set (perhaps opened chests or doors; not checked in the emulator): map (bits 0-13), x and y in tiles, 4 tile bytes. One bit of tilePatchFlags per record."
+    "tile_patches": "Tile changes that stay once a story bit is set (perhaps opened chests or doors; not checked in the emulator): map (bits 0-13), x and y in tiles, 4 tile bytes. One bit of tilePatchFlags per record.",
+    "treasure_messages": "Messages of treasure boxes by index $0B82: \"Found ...\" for items and \"... Megs Bonus.\" for money (Megs are the game's money)."
 }

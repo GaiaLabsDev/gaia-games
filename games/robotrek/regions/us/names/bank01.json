@@ -6,5 +6,11 @@
     "112363": "map_treasures",
     "114407": "item_defs",
     "115641": "move_patterns",
-    "116672": "map_current_zones"
+    "116672": "map_current_zones",
+    "118353": "name_entry_prompts",
+    "118610": "treasure_messages",
+    "119715": "menu_help_texts",
+    "121470": "item_descriptions",
+    "123654": "item_names",
+    "124717": "item_level_names"
 }
