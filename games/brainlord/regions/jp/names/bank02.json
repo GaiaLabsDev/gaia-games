@@ -31,6 +31,8 @@
     "132759": "arrow_start_offsets",
     "132799": "boomerang_anim",
     "132816": "PlayerShotSlotEmpty",
+    "132834": "boomerang_out_move_scripts",
+    "132910": "boomerang_curve_move_scripts",
     "132986": "boomerang_start_offsets",
     "133002": "AttackBoomerangObject",
     "133178": "PlayerShotFree",
