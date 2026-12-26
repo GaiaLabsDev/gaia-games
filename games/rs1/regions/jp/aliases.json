@@ -13,6 +13,7 @@
     "data_02C8C2": "MemCopyBackward_AfterMove",
     "data_02C93D": "MemCopyFar_AfterMove",
     "data_09EF25": "TransferToVram_AfterMove",
+    "data_1EB13B": "tile_palettes_2bit",
     "display_object_lookup": "formation_roll_thresholds",
     "display_object_lookup_blocks": "formation_groups",
     "display_object_lookup_buckets": "formation_value_thresholds",

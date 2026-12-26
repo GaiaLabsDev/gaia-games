@@ -3239,5 +3239,17 @@
       "Byte",
       "Byte"
     ]
+  },
+  "tile-mask-8x8": {
+    "types": [
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte"
+    ]
   }
 }

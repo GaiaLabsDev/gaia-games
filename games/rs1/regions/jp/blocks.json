@@ -1319,13 +1319,14 @@
             "scene": "display_objects",
             "parts": {
                 "battle_sprite_record_special": { "start": 995592, "end": 995643, "type": "battle_sprite_record_special" },
-                "data_1EB13B": { "start": 995643, "end": 995848, "type": "Byte" },
+                "tile_palettes_2bit": { "start": 995643, "end": 995848, "type": "Byte" },
                 "display_object_aux_views": { "start": 995848, "end": 996328, "type": "Byte" },
                 "battle_sprite_records_a": { "start": 996328, "end": 997032, "type": "battle_sprite_record" },
                 "battle_sprite_records_b": { "start": 997032, "end": 997732, "type": "battle_sprite_record_large" },
                 "data_1EB964": { "start": 997732, "end": 997736, "type": "Byte" },
                 "battle_sprite_records_c": { "start": 997736, "end": 998671, "type": "battle_sprite_record" },
-                "data_1EBD0F": { "start": 998671, "end": 998888, "type": "Byte" }
+                "data_1EBD0F": { "start": 998671, "end": 998696, "type": "Byte" },
+                "tile_masks_8x8": { "start": 998696, "end": 998888, "type": "tile-mask-8x8" }
             }
         },
         "display_object_tile_data": {

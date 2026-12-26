@@ -113,7 +113,7 @@
     "StatusIconsBuild": "For each of the $119D party records, walks the 16 bits of partyBattleStatusFlags from the top and adds one icon per set bit (table status_icon_sprites). The icons go into two sprite buffers at $7F:5350 and $7F:53B0.",
     "StatusIconsClearBuffer": "Clears the status icon sprite buffer at $7F:5350 ($C0 bytes, filled by MVN from its first 4 bytes: 0, $F0, 0, 0, so every entry is off screen at Y = $F0) and $16CE.",
     "StatusIconsInit": "Called when the battle scene starts (scene_launch): uploads the upper font as 4bpp at VRAM $6000, clears the status icon buffer, sets $16CD to 1 and writes $A0 words from bank15_tiles_efc0+$100 to VRAM $6000.",
-    "TileAttr2Bits": "Reads the 2-bit value of tile X from data_1EB13B (4 per byte) and returns it times $400 plus A (a palette or priority field for a map tile).",
+    "TileAttr2Bits": "Reads the 2-bit value of tile X from tile_palettes_2bit (4 per byte) and returns it times $400 plus A (a palette or priority field for a map tile).",
     "title_data_fde0": "$03:FDE0: $03:9955 reads $1C0 bytes and writes the low and high nibbles to VMDATA.",
     "title_gap_bcb7": "$03:BCB7: no reader found.",
     "TitleCheckSaves": "Shows BG1 only and resets the scroll. If any of the three save slots in SRAM carries the $CDCD mark (at $70:09FE, $70:13FE, $70:1DFE), draws the two menu lines with the second highlighted; otherwise sets the last used slot ($70:1E00) to 0.",
