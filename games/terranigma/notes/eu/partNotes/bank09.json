@@ -1,3 +1,3 @@
 {
-    "binary_09B876": "COP $1B/$1F/$BF commands, then a dialog ([CmdC4:1][CmdDA] and letters, ending $D3), then an actor header. Not split yet."
+    "binary_09B876": "Script piece that nothing calls: shows text_09B881 and goes on at binary_09B831."
 }

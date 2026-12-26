@@ -1,4 +1,4 @@
 {
     "binary_088CCB": "Script commands (COP $89, $8F, $CB, $84, $BC, RTL) cut off from the script before them; the pop-up texts text_088CDC and text_088CF1 follow. A pop-up text is a dialog that starts with [CmdC2:...] or with E0 xx FF C0 FF 00, then 4C 08 C6 nn C7 FF, a word (Zzzz, Yummy!, Tasty!, Clang!) and [CmdDF] with two bytes; scripts/analysis/popup-text.mjs finds them. Settle: the script these bytes belong to.",
-    "binary_08D606": "Script commands (COP $3B, $21, $BC, RTL ...) with a dialog of other form inside. Not decoded as a whole."
+    "binary_08D606": "An actor header; the script it starts follows at binary_08D60B, its dialog at text_08D61B."
 }
