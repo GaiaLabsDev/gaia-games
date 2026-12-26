@@ -22,6 +22,8 @@
     "data_1EF921": "Display script with no pointer to it: two blits with descriptor copies and a loop to frame+$1C.",
     "data_1EFA33": "Display script with no pointer to it; ends with a tail jump to do_script_0F544A.",
     "data_1EFB09": "Display script with no pointer to it; it has no end of its own and runs on into do_script_0F7B0F.",
+    "data_1EFBB9": "One $FF after a display script that ends with a call (no end of its own); nothing points at it. data_1EFBC5 is the same.",
+    "data_1EFBC5": "One $FF after a display script, like data_1EFBB9; nothing points at it.",
     "display_object_aux_views": "Union of two overlapping 256-byte indexed views at $1E:B208-$1E:B307 (attr, readers $09:E428/$00:961E) and $1E:B2E8-$1E:B3E7 (byteMap, readers $02:D738/$09:E42E); 32-byte overlap $1E:B2E8-$1E:B307. Declared once to avoid overlapping regions; structured attr data ends at $1E:B2E7. Partial because the table-index views overlap and are not separate regions.",
     "display_object_descriptor_table": "Descriptor table around the $1E:C678-$1E:C777 indexed view read by $09:E42E (256 bytes); structured word entries with repeated 5f 5b words begin at $1E:C6B8 and continue past the indexed window toward $1E:D0F1; bytes $1E:D0F2-$1E:D0F7 sit before the $1E:D0F8 pointer table. Registered as one non-overlapping region because the extension has no separate reader; partial.",
     "display_object_FD": "Display object script $FD (display_object_pointers): a class gate and two calls, do_bank_4_command $95, frame $50, then two child scripts (do_script_0F7EB9, waited for, and do_script_0F7EDE), a wait, the sprite link, frame $0C, and it frees its node. Where the game shows object $FD is still to be seen (phase 8).",

@@ -22,7 +22,7 @@
     "312751": "ExpandTileBlock",
     "312823": "DrawTileBlock",
     "312985": "SetTileRowFlag",
-    "313022": "data_09C6BE",
+    "313022": "tile_pattern_handlers",
     "313030": "RecordDispatch_Entry",
     "313034": "RecordDispatch",
     "313142": "QueueVramUpload_4000_Entry",

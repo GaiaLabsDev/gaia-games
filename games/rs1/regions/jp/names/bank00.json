@@ -496,7 +496,7 @@
     "23932": "EventScriptRun",
     "23970": "EventInterpreter_Step",
     "24001": "EventExecute_Dispatch",
-    "24015": "data_00DDCF",
+    "24015": "event_command_handlers",
     "24041": "EventOp_0B_MirrorLowToHigh",
     "24082": "EventOp_0C_MirrorHighToLow",
     "24123": "EventInterpreter_IncrementOpcode",
@@ -942,6 +942,7 @@
     "64178": "data_01FAB2",
     "65216": "event_facing_from_party",
     "65232": "event_facing_from_15f9",
+    "65248": "tile_anim_row_steps",
     "65272": "tile_anim6_row_offsets",
     "65280": "bit_reverse_table"
 }

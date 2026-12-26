@@ -26,7 +26,7 @@ flowchart LR
 
 ## Ops
 
-The op table is data_00DDCF in event_interpreter. The script names are the struct names in `regions/jp/structs.json`; a suffix `_1` to `_7` gives the top 3 bits of the op byte (`ev_copy_3` is op $0A with 3 in the top bits).
+The op table is event_command_handlers in event_interpreter. The script names are the struct names in `regions/jp/structs.json`; a suffix `_1` to `_7` gives the top 3 bits of the op byte (`ev_copy_3` is op $0A with 3 in the top bits).
 
 | Op | Script name | What it does |
 |---|---|---|

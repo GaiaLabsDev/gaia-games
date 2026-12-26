@@ -305,7 +305,7 @@
             "direct": 4608,
             "parts": {
                 "EventScriptRun": { "start": 23932, "end": 24015, "type": "Code" },
-                "data_00DDCF": { "start": 24015, "end": 24041, "type": "&Code" },
+                "event_command_handlers": { "start": 24015, "end": 24041, "type": "&Code" },
                 "EventOp_0B_MirrorLowToHigh": { "start": 24041, "end": 24600, "type": "Code" }
             }
         },
@@ -583,7 +583,8 @@
                 "data_01FAB2": { "start": 64178, "end": 65216, "type": "Byte" },
                 "event_facing_from_party": { "start": 65216, "end": 65232, "type": "Byte" },
                 "event_facing_from_15f9": { "start": 65232, "end": 65248, "type": "Byte" },
-                "data_01FEE0": { "start": 65248, "end": 65272, "type": "Word" },
+                "tile_anim_row_steps": { "start": 65248, "end": 65256, "type": "Byte" },
+                "bit_pair_masks": { "start": 65256, "end": 65272, "type": "Word" },
                 "tile_anim6_row_offsets": { "start": 65272, "end": 65280, "type": "Byte" },
                 "bit_reverse_table": { "start": 65280, "end": 65536, "type": "Byte" }
             }
@@ -1013,7 +1014,7 @@
             "parts": {
                 "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
                 "TileRowUpload_819C": { "start": 311351, "end": 313022, "type": "Code" },
-                "data_09C6BE": { "start": 313022, "end": 313030, "type": "&Code" },
+                "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
                 "RecordDispatch_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
         },
