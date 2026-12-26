@@ -1,5 +1,6 @@
 {
-    "binary_100000": "Map metadata streams, as binary_1A8000.",
+    "binary_100000": "Map metadata scripts, as binary_1A8000.",
+    "binary_100AFE": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
     "binary_107FFF": "1 bytes of $00.",
     "binary_10CD03": "The twelve values of binary_118483, then 01 00 41 00 00 (an actor header?). Not split yet.",
     "binary_10CF35": "A dialog start ([CmdC4:1][CmdC1] Big guy: Let's ...) without its end in this part. Not split yet.",

@@ -5761,7 +5761,6 @@
     "1706398": "scene_flag_entry",
     "1706420": "scene_flag_entry",
     "1706442": "scene_flag_entry",
-    "1736706": "Binary",
     "1741274": "anim_seq",
     "1741520": "anim_seq",
     "1741526": "anim_seq",
@@ -8202,7 +8201,5 @@
     "3443422": "sprite_frame",
     "3443467": "sprite_frame",
     "3443512": "Word",
-    "3506341": "Binary",
-    "3508671": "Binary",
     "4194296": "Binary"
 }

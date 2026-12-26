@@ -1,6 +1,6 @@
 {
     "binary_327FFF": "1 bytes of $00.",
-    "binary_32D564": "A sprite set in the format of the actor sprite sets (offsets to 7 animation lists, the first frame last; frames of 17 bytes and 7-byte parts; $FFFF at the end), found by its format. Which actor uses it is not known: nothing found points to it.",
+    "binary_32D564": "A sprite set in the format of the actor sprite sets (offsets to 8 animation lists, the first frame last; frames of 17 bytes and 7-byte parts; $FFFF at the end), found by its format. Which actor uses it is not known: nothing found points to it.",
     "binary_32DFE0": "1,300 bytes of short records (04 03 00 00 18 00 7D FF F8 ...). Next to the COP B0 tables; no reader found.",
     "binary_32EC53": "Data of COP [CopB0] (#$FF, @this): CopB0Handler stores this address for the actor ($7F0022/$7F0024), and code_00B6F9 and code_00BBE4 later read entry n of it, 4 bytes at +n*4: two words into $7F0010 and $7F0012. The words are small offsets inside this part, and the lists they lead to end with $FFFF. Not typed: how many entries each table has and what the lists hold is not read yet.",
     "binary_32FFF5": "The last 11 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
