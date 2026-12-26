@@ -485,6 +485,8 @@
     "1357937": "BossPlatinumShrineSpeedToPlayer",
     "1358021": "BossPlatinumShrineDivide",
     "1358486": "boss_platinum_shrine_left_start_anim",
+    "1358556": "boss_platinum_shrine_left_still_anim",
+    "1358561": "boss_platinum_shrine_left_move_anim",
     "1358570": "BossPlatinumShrineSpawnLeft",
     "1358606": "BossPlatinumShrineLeftGfxAlloc",
     "1358767": "BossPlatinumShrineLeftEmerge",

@@ -969,6 +969,8 @@
     "anim_def_14AE52": "boss_platinum_shrine_chain_swing_anim",
     "anim_def_14B67D": "boss_platinum_shrine_shot_anim",
     "anim_def_14BA96": "boss_platinum_shrine_left_start_anim",
+    "anim_def_14BADC": "boss_platinum_shrine_left_still_anim",
+    "anim_def_14BAE1": "boss_platinum_shrine_left_move_anim",
     "anim_def_14C251": "boss_platinum_shrine_right_start_anim",
     "anim_def_14D7F9": "dragon_rest_anim",
     "anim_def_14D7FE": "dragon_raise_head_anim",
