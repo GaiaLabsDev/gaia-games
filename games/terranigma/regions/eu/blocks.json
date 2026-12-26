@@ -8144,8 +8144,10 @@
         },
         "chunk_338000": {
             "parts": {
-                "binary_33C408": { "start": 3392520, "end": 3392575, "type": "Binary" },
-                "binary_33C43F": { "start": 3392575, "end": 3392868, "type": "Binary" },
+                "motion_table_33C408": { "start": 3392520, "end": 3392600, "type": "motion_entry" },
+                "binary_33C458": { "start": 3392600, "end": 3392602, "type": "Word" },
+                "motion_steps_33C45A": { "start": 3392602, "end": 3392866, "type": "motion_step" },
+                "binary_33C562": { "start": 3392866, "end": 3392868, "type": "Word" },
                 "motion_table_33CE5E": { "start": 3395166, "end": 3395178, "type": "motion_entry" },
                 "binary_33CE6A": { "start": 3395178, "end": 3395180, "type": "Word" },
                 "motion_steps_33CE6C": { "start": 3395180, "end": 3395480, "type": "motion_step" },
@@ -8169,7 +8171,11 @@
         },
         "chunk_348000": {
             "parts": {
-                "binary_3487F0": { "start": 3442672, "end": 3443098, "type": "Binary" },
+                "binary_3487F0": { "start": 3442672, "end": 3442958, "type": "Binary" },
+                "motion_table_34890E": { "start": 3442958, "end": 3442974, "type": "motion_entry" },
+                "binary_34891E": { "start": 3442974, "end": 3442976, "type": "Word" },
+                "motion_steps_348920": { "start": 3442976, "end": 3443096, "type": "motion_step" },
+                "binary_348998": { "start": 3443096, "end": 3443098, "type": "Word" },
                 "motion_table_348B3A": { "start": 3443514, "end": 3443546, "type": "motion_entry" },
                 "binary_348B5A": { "start": 3443546, "end": 3443548, "type": "Word" },
                 "motion_steps_348B5C": { "start": 3443548, "end": 3443644, "type": "motion_step" },
