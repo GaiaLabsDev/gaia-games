@@ -1,0 +1,4 @@
+{
+    "gv_hdma_gradient_table_01B1AC": "HDMA table of the castle gradient: COLDATA values $E0 to $F0. Same bytes as US gv_hdma_gradient_table_01B24E.",
+    "gv_hdma_gradient_table_01B1E2": "HDMA table of the painting gradient: COLDATA values $F2 down to $E0. Same bytes as US gv_hdma_gradient_table_01B284."
+}

@@ -1,3 +1,4 @@
 {
-    "asciistring_024F30": "JP only: this line has no [JMP] at its end, so the text engine reads on into the next string, and the game shows \"あーあ また はずれちゃったな\" after it (seen in GaiaMesen). A script bug of the JP version: its US twin in mc_castle_actors ('Hey, you already have one.') ends with its own JMP. The other five 'already have a herb' lines of JP end properly. [>] marks the open end."
+    "asciistring_024F30": "JP only: this line has no [JMP] at its end, so the text engine reads on into the next string, and the game shows \"あーあ また はずれちゃったな\" after it (seen in GaiaMesen). A script bug of the JP version: its US twin in mc_castle_actors ('Hey, you already have one.') ends with its own JMP. The other five 'already have a herb' lines of JP end properly. [>] marks the open end.",
+    "ms_hdma_coldata_table_0223FC": "COLDATA gradient table: $F3 for 9 lines, then $F2 down to $E1 for 10 lines each, then $E0 for 34 lines, end 0. Same bytes as US ms_hdma_coldata_table_022471."
 }
