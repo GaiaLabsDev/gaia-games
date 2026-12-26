@@ -176,7 +176,9 @@
             "parts": {
                 "binary_080000": { "start": 524288, "end": 524289, "type": "Binary" },
                 "objscript_080001": { "start": 524289, "end": 524644, "type": "ObjectScript" },
-                "binary_080164": { "start": 524644, "end": 525169, "type": "Binary" },
+                "binary_080164": { "start": 524644, "end": 525064, "type": "ObjectScript" },
+                "binary_080308": { "start": 525064, "end": 525079, "type": "Binary" },
+                "binary_080317": { "start": 525079, "end": 525169, "type": "ObjectScript" },
                 "objscript_080371": { "start": 525169, "end": 525726, "type": "ObjectScript" },
                 "binary_08059E": { "start": 525726, "end": 525950, "type": "Binary" },
                 "objscript_08067E": { "start": 525950, "end": 527523, "type": "ObjectScript" },
