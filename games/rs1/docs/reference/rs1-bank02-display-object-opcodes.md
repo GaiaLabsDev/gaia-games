@@ -111,15 +111,15 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:94D0-$02:94EC` | 29 | Opcode | Reset fixed color | $78 |
 | `$02:94ED-$02:9501` | 21 | Data | Embedded bytecode streams (3 streams) | - |
 | `$02:9502-$02:9550` | 79 | Opcode | Timed spawn loop | $7C |
-| `$02:9551-$02:9583` | 51 | Opcode | Palette B | $01 |
+| `$02:9551-$02:9583` | 51 | Opcode | Rebuild shown frame | $01 |
 | `$02:9584-$02:95DA` | 87 | Opcode | Palette A | $00 |
-| `$02:95DB-$02:961D` | 67 | Opcode | Animation tick | $02 |
+| `$02:95DB-$02:961D` | 67 | Opcode | Move toward | $02 |
 | `$02:961E-$02:9660` | 67 | Opcode | Multiply counter | $03 |
 | `$02:9661-$02:968E` | 46 | Opcode | Set pose (default $11) | $71 |
 | `$02:968F-$02:96BC` | 46 | Opcode | Set pose (default $12) | $72 |
 | `$02:96BD-$02:96EA` | 46 | Opcode | Set pose (default $00) | $73 |
-| `$02:96EB-$02:975C` | 114 | Opcode | Two-phase palette op | $74 |
-| `$02:975D-$02:97C9` | 109 | Opcode | Two-phase palette op B | $75 |
+| `$02:96EB-$02:975C` | 114 | Opcode | Change look | $74 |
+| `$02:975D-$02:97C9` | 109 | Opcode | Restore look | $75 |
 | `$02:97CA-$02:97FD` | 52 | Opcode | Set frame | $08 |
 | `$02:97FE-$02:9841` | 68 | Opcode | Move up | $04 |
 | `$02:9842-$02:9885` | 68 | Opcode | Move right | $05 |
@@ -224,8 +224,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | Opcode(s) | Handler | Width | Name | Static behavior / calls |
 | --- | --- | --- | --- | --- |
 | `$00` | `$02:9584` | 2 | Palette A | Aux class 2 only. First pass: arg byte at data+1 -> `$C574` on `aux+$12`; sets `+$02=+$03=1` and repeats current pointer. Next pass: clears `+$02`, calls `$C54C` with `A=$10`, advances 2. |
-| `$01` | `$02:9551` | 2 | Palette B | Aux class 2: `$C56F` on `aux+$12` with arg byte; advances 2. |
-| `$02` | `$02:95DB` | 2 | Animation tick | Aux class 2: `$C5BA` with X=`aux+$12`, Y=`aux+$1A`, A=arg; if returned frame is below arg, calls `$8F01` and returns 0 (frees node); else advances 2. |
+| `$01` | `$02:9551` | 2 | Rebuild shown frame | Aux class 2: DisplayFrameShownRebuild (`$C56F`) on the record object (+$10) with layout byte 1; advances 2. |
+| `$02` | `$02:95DB` | 2 | Move toward | Aux class 2: DisplayObjectStepToward (`$C5BA`) with X = the record object (+$10), Y = record `+$1A` (target), A = speed; if the distance left is below the speed, calls `$8F01` and returns 0 (frees node); else advances 2. |
 | `$03` | `$02:961E` | 2 | Multiply counter | Aux class 2: writes arg to `$4202`, stores `$4216` low to `+$03`; advances 2. |
 | `$04` | `$02:97FE` | 2 | Move up | Aux class 2: `$C592`; aux class 7: `$C3D5`; arg byte; advances 2. |
 | `$05` | `$02:9842` | 2 | Move right | Aux class 2: `$C5A1`; aux class 7: `$C3E4`; arg byte; advances 2. |
@@ -296,8 +296,8 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$71` | `$02:9661` | 1 | Set pose (default $11) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$11`; advances 1. |
 | `$72` | `$02:968F` | 1 | Set pose (default $12) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$12`; advances 1. |
 | `$73` | `$02:96BD` | 1 | Set pose (default $00) | Aux class 2: DisplayObjectPoseSet (`$C579`) with A=`$00`; advances 1. |
-| `$74` | `$02:96EB` | 3 | Two-phase palette op | Aux class 2. First pass: `$C5BF` (data[2]), `$C574` (data[1]), sets `+$02=+$03=1`, repeats. Next pass: `$C53D` with `aux+$12`, `aux+$15`; clears `+$02`, calls `$C54C` with A=`$10`; advances 3. |
-| `$75` | `$02:975D` | 2 | Two-phase palette op B | Aux class 2. First pass: `$C5C4`, `$C574` (arg), sets `+$02=+$03=1`, repeats. Next pass: `$C53D`, clears `+$02`, calls `$C54C` with A=`$10`; advances 2. |
+| `$74` | `$02:96EB` | 3 | Change look | Aux class 2. First pass: `$C5BF` (data[2]), `$C574` (data[1]), sets `+$02=+$03=1`, repeats. Next pass: `$C53D` with `aux+$12`, `aux+$15`; clears `+$02`, calls `$C54C` with A=`$10`; advances 3. |
+| `$75` | `$02:975D` | 2 | Restore look | Aux class 2. First pass: `$C5C4`, `$C574` (arg), sets `+$02=+$03=1`, repeats. Next pass: `$C53D`, clears `+$02`, calls `$C54C` with A=`$10`; advances 2. |
 | `$76` | `$02:946D` | 2 | Set fixed color | `$7F:8186 = arg`; advances 2. |
 | `$77` | `$02:948D` | 2 | Adjust brightness | Adds signed arg to nibble of `$7F:8184` (bit 7 selects high nibble); clamps; advances 2. |
 | `$78` | `$02:94D0` | 1 | Reset fixed color | `$7F:8186 = $E0`; advances 1. Verified against 18 real `$1E` opcode occurrences; all parse with width 1. |
@@ -314,7 +314,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$83` | `$02:9B38` | 1 | Reload graphics (two passes) | Aux class 2: counter `+$02`; first pass DisplayObjectReload (`$C565`) and stays, second pass DisplayObjectPoseShowB (`$C583`); advances 1. `$84-$86` are Nop 1 aliases, not operands; the RUNBOOK 3-byte claim is a mis-parse of `$74`'s operand. |
 | `$84-$8E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$8F` | `$02:9BE0` | 1 | Hop 4 | Aux class 2 only: moves the object up 4 pixels (`$C592`), and on the next pass down 4 (`$C597`), counter `+$02` from 2; holds the script (busy) between the two and advances 1 after the second. |
-| `$90` | `$02:9CEF` | 1 | Open sprite window | BattleUnit0GetField0A (`$FFCA`, the monster of unit 0), SpriteWindowOpen (`$C3C1`) stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
+| `$90` | `$02:9CEF` | 1 | Open sprite window | BattleUnit0GetMonster (`$FFCA`, the monster of unit 0), SpriteWindowOpen (`$C3C1`) stores X to `$7F:8182`, `$8650` with A=0, `$FFBB` with X=`$6000`; advances 1. |
 | `$91` | `$02:9D5B` | 1 | Close sprite window | `$C3C6` with X=`$7F:8182`, `$FFBB` with X=`$6000`, clears `$7F:8182`; advances 1. |
 | `$92` | `$02:9D1D` | 3 | Place sprite window | Uses `$7F:8182`; SpriteWindowGetSize (`$C3D0`), then SpriteWindowPlace (`$C3CB`) with A=`$0F`, column `$13` + data[1], row `$0E` + data[2] - height / 2; advances 3. |
 | `$93-$9F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
@@ -373,7 +373,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$F9` | `$02:8D9D` | 3 (jump) | Tail jump | Returns word at data+1 as next X without pushing a return address. |
 | `$FA` | `$02:8DDC` | 4 (call) | Call sub-script | Loads Y=word data+1 and A=byte data+3, calls `$8A8D`; enters a sub-script frame. |
 | `$FB` | `$02:8DFC` | 2 (return) | Pop call frame | Loads A=byte data+1, calls `$8ACC`; returns old data pointer. |
-| `$FC` | `$02:8D70` | 1 (on zero) | Wait on AB02 | Calls `$AB02`; repeats current pointer while result is nonzero; advances 1 when zero. |
+| `$FC` | `$02:8D70` | 1 (on zero) | Wait for transfers | Calls `$AB02` (TransferPendingCount); repeats current pointer while result is nonzero; advances 1 when zero. |
 | `$FD` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$FF` | `$02:8E40` | flow | End/free node | Returns X=0 so dispatcher frees the node. |
 

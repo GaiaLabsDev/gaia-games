@@ -781,7 +781,7 @@
                 "RenderDisplayObject_Far": { "start": 83281, "end": 83291, "type": "Code" },
                 "FreeDisplayObject_Far": { "start": 83291, "end": 83366, "type": "Code" },
                 "AddSignedPositionPair_Far": { "start": 83366, "end": 83386, "type": "Code" },
-                "AnimationTick_Far": { "start": 83386, "end": 83401, "type": "Code" },
+                "DisplayObjectStepToward_Far": { "start": 83386, "end": 83401, "type": "Code" },
                 "BitReverse16_Far": { "start": 83401, "end": 83405, "type": "Code" }
             }
         },
@@ -1083,7 +1083,7 @@
         "display_object_palettes": {
             "scene": "display_objects",
             "parts": {
-                "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
+                "DisplayFrameShownRebuild_Entry": { "start": 321910, "end": 322108, "type": "Code" },
                 "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "kind-sprite-layouts" },
                 "DisplayObjectPoseShow_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }
