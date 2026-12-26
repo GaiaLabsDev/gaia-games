@@ -4423,7 +4423,7 @@
         },
         "item_shop_text": {
             "parts": {
-                "binary_128000": { "start": 1212416, "end": 1212836, "type": "Binary" },
+                "binary_128000": { "start": 1212416, "end": 1212836, "type": "Text" },
                 "item_name_pointers": { "start": 1212836, "end": 1213348, "type": "&Text" },
                 "item_name_pointers_chest": { "start": 1213348, "end": 1213860, "type": "&Text" },
                 "item_names": { "start": 1213860, "end": 1216164, "type": "Text" },
@@ -4487,7 +4487,7 @@
                 "text_words": { "start": 1231251, "end": 1233595, "type": "Text" },
                 "TextPhrasePointers": { "start": 1233595, "end": 1234107, "type": "&Text" },
                 "text_phrases": { "start": 1234107, "end": 1236496, "type": "Text" },
-                "binary_12DE10": { "start": 1236496, "end": 1237747, "type": "Binary" },
+                "binary_12DE10": { "start": 1236496, "end": 1237747, "type": "Text" },
                 "code_12E2F3": { "start": 1237747, "end": 1237751, "type": "Code" },
                 "binary_12E2F7": { "start": 1237751, "end": 1237756, "type": "actor_header" },
                 "code_12E2FC": { "start": 1237756, "end": 1237972, "type": "Code" },
