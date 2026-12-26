@@ -413,7 +413,9 @@
                 "MapBuildStateReset": { "start": 41103, "end": 41190, "type": "Code" },
                 "MapPlotPattern": { "start": 41190, "end": 41265, "type": "Code" },
                 "map_pattern_column_bits": { "start": 41265, "end": 41273, "type": "Word" },
-                "map_pattern_row_nibbles": { "start": 41273, "end": 41486, "type": "Byte" },
+                "map_pattern_row_nibbles": { "start": 41273, "end": 41281, "type": "Word" },
+                "MapPlotRecord": { "start": 41281, "end": 41344, "type": "Code" },
+                "MapPlotPatternRecord": { "start": 41344, "end": 41486, "type": "Code" },
                 "MapTileRead": { "start": 41486, "end": 41503, "type": "Code" },
                 "MapTileTest95": { "start": 41503, "end": 43036, "type": "Code" },
                 "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" }
@@ -721,7 +723,8 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayStart1": { "start": 81214, "end": 81325, "type": "Code" },
-                "start_scripts_3": { "start": 81325, "end": 81624, "type": "Byte" },
+                "start_scripts_3": { "start": 81325, "end": 81517, "type": "Byte" },
+                "RunStartScript3": { "start": 81517, "end": 81624, "type": "Code" },
                 "DisplayEngineInitRoll": { "start": 81624, "end": 81921, "type": "Code" },
                 "DisplayEngineStop": { "start": 81921, "end": 81956, "type": "Code" },
                 "start_script_1": { "start": 81956, "end": 82022, "type": "Byte" },
