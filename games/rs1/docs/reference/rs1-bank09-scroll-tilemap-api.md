@@ -21,7 +21,7 @@ Static table map of the banking API gap in bank `$09` of the JP SNES ROM (`Roman
 | `$09:C736-$09:C77C` | 71 | Routines | Indexed VRAM upload queue | Thunk `$C736` and body `$C73A` (`TilePatternUpload4000`), called from bank-2 `$D8` through `$AA3B`; queues `$800` bytes from `$7F:8198` to VRAM `$4000`. |
 | `$09:C77D-$09:C7E1` | 101 | Routines | Preceding API block | Indexed thunk/body pairs `$C77D`/`$C781` (`TilePatternUpload4400`) and `$C7C4`/`$C7C8` (`WindowPriorityAllowedGet`); `$C7C8` ends at `$C7E2`. |
 | `$09:C7E2-$09:CB13` | 818 | Routines + padding | Scroll and tile-row API gap (this map) | 18 thunks, 18 endpoint bodies, helper `$C846`, and 2 zero padding bytes; detailed map below. |
-| `$09:CB14-$09:CB4D` | 58 | Routines | Next indexed block | Thunk `$CB14` and body `$CB18` (`InitTilemapBuffer`); outside this map. |
+| `$09:CB14-$09:CB4D` | 58 | Routines | Next indexed block | Thunk `$CB14` and body `$CB18` (`VramTileOwnersInit`); outside this map. |
 
 ## Detailed range map: `$09:C7E2-$09:CB13`
 

@@ -335,8 +335,8 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
 | `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
 | `$7F:81A4` | `windowPriorityAllowed` | 1 for backdrops 5, 6 and $0D (BackdropSetWindowPriority): window tiles keep their priority bit; 0 clears it (WindowWriteMapPlain/Special) |
-| `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
-| `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
+| `$7F:81A6` | `vramOwnerIds` | $20 bytes: byte n has one bit per kind (0-3) for owner id n of that kind in use (VramOwnerIdAlloc) |
+| `$7F:81C6` | `vramTileOwners` | Pointer to the $320-byte owner map of the VRAM tiles the display code hands out: one byte per 8 x 8 tile, 0 free, else the owner id (VramTilesAlloc, VramTilesFree) |
 | `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |
 | `$7F:81CA` | `transferQueue` | $80 bytes, committed copies of the entries |
 | `$7F:81CC` | `transferQueueCount` | Entries waiting (CommitTransferEntry waits at 8) |
@@ -366,7 +366,7 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8260` | `spriteCanvasCache` | $100 bytes |
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
-The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `vramOwnerIds` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
 
 ## Records in RAM (records.json, 2026-12-25)
 

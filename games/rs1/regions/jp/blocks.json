@@ -676,8 +676,8 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayObjectOp_CommitDisplayShadows": { "start": 76284, "end": 76457, "type": "Code" },
-                "FreeTilemapBuffer_Far": { "start": 76457, "end": 76462, "type": "Code" },
-                "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
+                "VramTileOwnersFree_Far": { "start": 76457, "end": 76462, "type": "Code" },
+                "VramTilesAlloc_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
                 "FreeTransferEntry_Far": { "start": 76526, "end": 76531, "type": "Code" },
@@ -1037,8 +1037,8 @@
         "tilemap_buffers": {
             "scene": "display_objects",
             "parts": {
-                "InitTilemapBuffer_Entry": { "start": 314132, "end": 314224, "type": "Code" },
-                "AllocTileSlot": { "start": 314224, "end": 315367, "type": "Code" }
+                "VramTileOwnersInit_Entry": { "start": 314132, "end": 314224, "type": "Code" },
+                "VramOwnerIdAlloc": { "start": 314224, "end": 315367, "type": "Code" }
             }
         },
         "vram_transfer_queue": {
