@@ -381,7 +381,7 @@
     "ObjectPaletteRestore": "Restores objectPalette (objectPaletteAlt when A is 7) from its backup (PaletteRestore) and queues its upload.",
     "ObjectPaletteRotate": "Rotates colors 1-15 of objectPalette (objectPaletteAlt when A is 7) by one place (PaletteRotate) and queues its upload.",
     "ObjectPaletteSave": "Saves objectPalette (objectPaletteAlt when A is 7) to its backup (PaletteSave).",
-    "ObjectPaletteUpload": "Queues the upload of the palette in objectPalette (objectPaletteAlt when A is 7). ObjectPaletteRotate rotates it first, ObjectPaletteSave saves it and ObjectPaletteRestore restores and uploads it (used by the timed effects A6 and A7).",
+    "ObjectPaletteUpload": "Queues the upload of the palette in objectPalette (objectPaletteAlt when A is 7). ObjectPaletteRotate rotates it first, ObjectPaletteSave saves it and ObjectPaletteRestore restores and uploads it (used by ops $7A and $7B, Palette6Cycle and Palette7Cycle).",
     "ObjectSetFrame": "Shows frame A of object X (ObjectSetFrameCore with no flag change), without placing it.",
     "ObjectSetFrameAt": "Shows frame A of object X at x = Y low, y = Y high, then places and commits its sprites.",
     "ObjectSetFrameCore": "Common part of the ObjectSetFrame routines: frees the sprite chain of object X, applies the flag change A high to +$01 (ObjectField1Priority, which also sets +$16), loads frame A low (ObjectLoadFrame) and lays its pieces out (SpriteChainLayoutGrid). Leaves displayUpdateLock raised; the caller lowers it.",
