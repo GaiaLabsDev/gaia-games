@@ -32,6 +32,7 @@
     "ColorFade": "Moves one color one step toward the new one.",
     "ColorFadeComponent": "Steps one color component toward its target.",
     "CommitVramDmaQueue": "Copies the staging queue $0300-$0317 to $0318-$032F, $CF -> $D0; skipped while pause_a or pause_b is set.",
+    "debug_digit_steps": "Amount added per press for the chosen digit of the debug warp and flag numbers: 1, 10, 100, 100.",
     "DebugEscapeOff": "Clears debug_escape.",
     "DebugEscapeOn": "Sets debug_escape.",
     "DebugFlagToggle": "Clears the flag debug_flag if it is set, sets it if it is clear.",

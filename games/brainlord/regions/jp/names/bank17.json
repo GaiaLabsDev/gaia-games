@@ -67,6 +67,7 @@
     "1543369": "text_card_bet_next",
     "1555829": "text_anti_magic_field_ahead",
     "1555954": "text_anti_magic_field_left",
+    "1561503": "text_person_unused",
     "1561505": "text_question_end",
     "1561506": "text_empty",
     "1561507": "text_item_discard_ask",
@@ -459,5 +460,6 @@
     "1569310": "word_free",
     "1569415": "word_poison",
     "1569419": "word_paralysis",
-    "1569549": "digit_cursor_text"
+    "1569549": "digit_cursor_text",
+    "1569806": "dictionary_word_unused"
 }

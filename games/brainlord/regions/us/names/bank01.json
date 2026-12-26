@@ -370,6 +370,7 @@
     "123240": "DebugMenuFlagUp",
     "123263": "DebugMenuFlagDown",
     "123283": "DebugMenuFlagDraw",
+    "123511": "debug_digit_steps",
     "123515": "DebugMenuItems",
     "123529": "DebugMenuItemsStep",
     "123548": "DebugMenuItemsAdd",

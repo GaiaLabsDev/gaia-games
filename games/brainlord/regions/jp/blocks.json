@@ -9,7 +9,7 @@
                 "anim_def_0000F9": { "start": 249, "end": 254, "type": "anim_def" },
                 "anim_def_0000FE": { "start": 254, "end": 259, "type": "anim_def" },
                 "anim_def_000103": { "start": 259, "end": 264, "type": "anim_def" },
-                "words_000108": { "start": 264, "end": 266, "type": "Word" },
+                "title_htime": { "start": 264, "end": 266, "type": "Word" },
                 "TitleSeqAttractDemoEnd": { "start": 266, "end": 1133, "type": "Code" },
                 "binary_00046D": { "start": 1133, "end": 1135, "type": "Binary" },
                 "title_logo_zoom_scales": { "start": 1135, "end": 1169, "type": "Word" },
@@ -399,7 +399,7 @@
                 "DebugWarp": { "start": 124249, "end": 124814, "type": "Code" },
                 "debug_flag_toggle_handlers": { "start": 124814, "end": 124817, "type": "@Code" },
                 "DebugFlagToggle": { "start": 124817, "end": 125220, "type": "Code" },
-                "bytes_01E924": { "start": 125220, "end": 125224, "type": "Byte" },
+                "debug_digit_steps": { "start": 125220, "end": 125224, "type": "Byte" },
                 "DebugMenuItems": { "start": 125224, "end": 125535, "type": "Code" },
                 "code_table_01EA5F": { "start": 125535, "end": 125541, "type": "@Code" },
                 "DebugMusicPlay": { "start": 125541, "end": 126148, "type": "Code" },
@@ -477,7 +477,7 @@
                 "SaveMenuContinueBack": { "start": 1314236, "end": 1314885, "type": "Code" },
                 "save_menu_load_fade_set_handlers": { "start": 1314885, "end": 1314888, "type": "@Code" },
                 "SaveMenuNewGameBack": { "start": 1314888, "end": 1315164, "type": "Code" },
-                "text_14115C": { "start": 1315164, "end": 1315179, "type": "Text!" },
+                "save_slot_line": { "start": 1315164, "end": 1315179, "type": "Text!" },
                 "SaveMenuSlotsDraw": { "start": 1315179, "end": 1315590, "type": "Code" }
             }
         }

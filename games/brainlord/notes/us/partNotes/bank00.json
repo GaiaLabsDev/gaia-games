@@ -432,6 +432,7 @@
     "shield_box_table": "Box of the shield by direction (0 up, 1 right, 2 down, 3 left).",
     "shield_box_tables": "Box table of each shield (+$55), read by PlayerShieldBoxPick; all point to shield_box_table.",
     "spell_table_006D06": "Spell routine and object priority by magic id.",
+    "title_htime": "Horizontal position of the IRQ in the title sequence, written to htime_shadow by the four routines that set the Mode 7 split up.",
     "TitleSeqAfterLogo": "Frames 359-381, black screen.",
     "TitleSeqAttractDemo": "Attract demo in the field (child slot $0480 = $C0:0FFC); frames 1811-3128, then back to TitleSeqIntroStart.",
     "TitleSeqAttractDemoEnd": "Ends the demo: sound, brightness, music and typing off, next demo number (0-2), back to TitleSeqReloadAfterDemo.",
