@@ -502,7 +502,7 @@
                 "ScriptOpSetBrightness": { "start": 842838, "end": 843227, "type": "Code" },
                 "code_0CDDDB": { "start": 843227, "end": 843245, "type": "Code" },
                 "code_0CDDED": { "start": 843245, "end": 843263, "type": "Code" },
-                "code_0CDDFF": { "start": 843263, "end": 843310, "type": "Code" },
+                "ScriptOpSetMapAnimFromFlag": { "start": 843263, "end": 843310, "type": "Code" },
                 "code_0CDE2E": { "start": 843310, "end": 843357, "type": "Code" },
                 "code_0CDE5D": { "start": 843357, "end": 843383, "type": "Code" },
                 "code_0CDE77": { "start": 843383, "end": 843407, "type": "Code" },

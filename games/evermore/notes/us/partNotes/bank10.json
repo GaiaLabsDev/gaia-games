@@ -7,6 +7,7 @@
     "binary_10D967": "15 handlers, called by code_10DCA4 with JSR (t,X), X the word at +8 of a record in bank $90 (the record at $06). Entry 0 is a STP (code_10D985): a halt for a bad index.",
     "binary_10D986": "16 pointers to records of settings ($10:D9A6-$10:DB9D, mostly 24 bytes apart). A routine in bank $0C reads the pointer by the same handler index (LDA $10:D986,X) and passes it to code_10DCC0. Fields not read.",
     "code_10D985": "A single STP: entry 0 of binary_10D967, which stops the CPU if a record names handler 0.",
+    "MapAnimSetFrame": "A = frame, X = map animation index. Clamps A to the length byte of the animation's list (found through mapAnimListOffsets), stores it as the target frame at $107E,X, and when it differs from the current frame at $10CE,X, clears $111E,X so the animation steps; with bit 7 of $13 set or the screen off it applies the frame at once.",
     "MapTileFlagsAt": "Takes a map position in pixels (X across, Y down), finds the tile at (X / 16, Y / 16) in the map at [$56] (row length mapWidth) and returns the flags of that tile from $7F:0004 + tile.",
     "object_script_op_table": "Handlers of the object script bytes, by byte × 2 with bit 7 left out (103 entries, $00-$66), called by ObjectScriptRun. $01-$1E share one handler, as do $22-$2B.",
     "object_velocity_by_direction_8dir": "8 handlers of code_10DD61, picked by the direction at +$1A of the object at Y: each stores the speed (from +$0E of its record in bank $90) to the velocity pair +$20 / +$22, negated or zero as the direction needs.",
