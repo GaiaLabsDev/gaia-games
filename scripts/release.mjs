@@ -153,13 +153,25 @@ async function check(root, stage) {
 
 /** `## Unreleased` of CHANGELOG.md gets the version. Without that section, the commits since the last report are listed. */
 export function changelogWith(text, version, date, commits, unfinished) {
-    const heading = `## ${version} (${date})`, note = unfinished.length ? `\n\nUnfinished: ${unfinished.join(', ')}. The byte-exact test does not pass there yet.` : '';
+    const heading = `## ${version} (${date})`, note = unfinished.length ? `\n\nUnfinished: ${unfinished.join(', ')}. The mapping is still in progress there, and the byte-exact test may fail.` : '';
     const old = text ?? '# Changelog\n';
     if (old.includes(`\n## ${version} (`)) return old;   // the same version again, after a change
     if (/^## Unreleased[ \t]*$/m.test(old)) return old.replace(/^## Unreleased[ \t]*$/m, () => heading + note);
     const entry = `${heading}${note}\n\n${commits.length ? commits.map(c => `- ${c}`).join('\n') : '- First release from this repository'}\n`;
     const at = old.search(/^## /m);
     return at < 0 ? `${old.trimEnd()}\n\n${entry}` : `${old.slice(0, at)}${entry}\n${old.slice(at)}`;
+}
+
+/** The text of an aliases.json with its `unreleased` renames under the version, or null when it has none */
+export function releasedAliases(text, version) {
+    const { unreleased, ...released } = JSON.parse(text);
+    if (!unreleased) return null;
+    // The same version again, after a change: a name it renamed already leads on to the newest one
+    const { [version]: before = {}, ...older } = released;
+    const names = { ...Object.fromEntries(Object.entries(before).map(([old, name]) => [old, unreleased[name] ?? name])), ...unreleased };
+    const renames = Object.fromEntries(Object.entries(names).filter(([old, name]) => old !== name).sort(([a], [b]) => (a < b ? -1 : 1)));
+    const out = JSON.stringify({ [version]: renames, ...older }, null, 2) + '\n';
+    return text.includes('\r\n') ? out.replaceAll('\n', '\r\n') : out;
 }
 
 async function release(root, id, step, dryRun) {
@@ -175,7 +187,8 @@ async function release(root, id, step, dryRun) {
     // Everybody must be able to use the gaia-core that the game was tested with
     const dist = dirname(realpathSync(fileURLToPath(import.meta.resolve(CORE)))), core = { version: readJson(join(dist, '../package.json')).version, build: buildOf(dist) };
     const temp = mkdtempSync(join(tmpdir(), 'gaia-release-'));
-    const files = ['game.json', 'package.json', 'aliases.json', 'CHANGELOG.md'].map(f => join(folder, f)).concat(join(root, reportPath(id)));
+    const aliases = Object.keys(manifest.regions).map(region => join(folder, 'regions', region, 'aliases.json')).filter(existsSync);   // each region has its own
+    const files = ['game.json', 'package.json', 'CHANGELOG.md'].map(f => join(folder, f)).concat(aliases, join(root, reportPath(id)));
     const before = new Map(files.map(f => [f, existsSync(f) ? readFileSync(f) : null]));
     let done = false;
     try {
@@ -189,10 +202,9 @@ async function release(root, id, step, dryRun) {
             const text = readFileSync(join(folder, file), 'utf-8');
             writeFileSync(join(folder, file), text.replace(/^(\s*"version":\s*")[^"]+"/m, (_, start) => `${start}${version}"`));
         }
-        const aliases = join(folder, 'aliases.json');
-        if (existsSync(aliases) && version !== manifest.version) {
-            const { unreleased, ...rest } = readJson(aliases);
-            if (unreleased) writeFileSync(aliases, JSON.stringify({ ...rest, [version]: unreleased }, null, 2) + '\n');
+        for (const file of aliases) {
+            const text = releasedAliases(readFileSync(file, 'utf-8'), version);
+            if (text) writeFileSync(file, text);
         }
         const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]);
         const commits = last ? git(root, ['log', '--format=%s', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n').filter(Boolean) : [];
