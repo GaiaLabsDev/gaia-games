@@ -1,3 +1,5 @@
 {
+    "ApplyTileMarks": "As ApplyTilePatches for tile_marks and the bits of tileMarkFlags ($07F4); byte 4 (low 2 bits) selects what code_0AF7CA writes.",
+    "ApplyTilePatches": "On map load: for each record of tile_patches whose bit in tilePatchFlags ($0798, one bit per record, low bit first) is set and whose map is currentMap, writes its 4 tile bytes at its x, y (via $0960 and code_0AF749). A record with bit 15 of the map word set ends the list.",
     "QueueHdmaChannel": "Queues one HDMA channel for the next frames: A high byte = B-bus register ($21xx low byte), A low byte = bank of the table, Y = its address. The transfer mode comes from byte_0AF29B by register. Fills the next 5-byte slot at $6C,X ($6A = slot offset) and sets the channel's bit ($68) in $66."
 }

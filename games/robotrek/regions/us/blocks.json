@@ -44,8 +44,8 @@
         "chunk_018000": {
             "parts": {
                 "map_exit_lists": { "start": 99304, "end": 109559, "type": "&map-exit" },
-                "unk19_01AF7B": { "start": 110459, "end": 111229, "type": "unk19" },
-                "unk20_01B27D": { "start": 111229, "end": 111363, "type": "unk20" },
+                "tile_patches": { "start": 110459, "end": 111229, "type": "tile-patch" },
+                "tile_marks": { "start": 111229, "end": 111363, "type": "tile-mark" },
                 "word_01B303": { "start": 111363, "end": 112363, "type": "Word" },
                 "unk28_list_01B6EB": { "start": 112363, "end": 114407, "type": "&unk28" },
                 "addr_01C16C": { "start": 115052, "end": 115054, "type": "Offset" },

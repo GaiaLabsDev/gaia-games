@@ -409,5 +409,19 @@
             "Byte",
             "Byte"
         ]
+    },
+    "tile-patch": {
+        "delimiter": 65535,
+        "types": ["Word","Byte","Byte","Byte","Byte","Byte","Byte"]
+    },
+    "tile-mark": {
+        "delimiter": 65535,
+        "types": [
+            "Word",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }

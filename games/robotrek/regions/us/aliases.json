@@ -297,10 +297,14 @@
     "code_049212": "UploadToApu",
     "code_04A484": "ResetPpuRegisters",
     "code_0AF26D": "QueueHdmaChannel",
+    "code_0AFAD2": "ApplyTilePatches",
+    "code_0AFB7F": "ApplyTileMarks",
     "table_0183E8": "map_exit_lists",
     "unk10_04A4A1": "reg_write_04A4A1",
     "unk17_table_018000": "map_scroll_areas",
     "unk18_008C49": "hdma_indirect_008C49",
+    "unk19_01AF7B": "tile_patches",
+    "unk20_01B27D": "tile_marks",
     "unk38_008FF9": "hdma_bg3vofs_008FF9",
     "unk38_0092C6": "hdma_indirect_0092C6"
   }

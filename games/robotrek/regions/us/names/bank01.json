@@ -1,4 +1,6 @@
 {
     "98304": "map_scroll_areas",
-    "99304": "map_exit_lists"
+    "99304": "map_exit_lists",
+    "110459": "tile_patches",
+    "111229": "tile_marks"
 }

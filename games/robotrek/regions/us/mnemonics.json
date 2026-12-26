@@ -15,6 +15,8 @@
     "1466": "mapEntryX",
     "1470": "mapEntryY",
     "1840": "eventFlags",
+    "1944": "tilePatchFlags",
+    "2036": "tileMarkFlags",
     "2144": "scrollAreaLeft",
     "2146": "scrollAreaTop",
     "2148": "scrollAreaWidth",
