@@ -217,7 +217,7 @@
             "scene": "menus",
             "direct": 4608,
             "parts": {
-                "TextSys_4D": { "start": 16295, "end": 16965, "type": "Code" }
+                "TextSys_StartExitSet": { "start": 16295, "end": 16965, "type": "Code" }
             }
         },
         "text_cmd_window_colour": {

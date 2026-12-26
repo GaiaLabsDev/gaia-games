@@ -329,6 +329,7 @@
     "TextCmd_Toggle1686": "TextCmd_ToggleUnreadByte",
     "TextSys_33": "TextSys_FaceAddDraw",
     "TextSys_43": "TextSys_PoolToggle",
+    "TextSys_4D": "TextSys_StartExitSet",
     "TextSys_59": "TextSys_GotoIfB",
     "TextSys_67": "TextSys_SongStart",
     "TextSys_Clear16d5": "TextSys_TopWindowShiftClear",

@@ -343,7 +343,7 @@
     "16120": "SpriteRangeCopy",
     "16162": "FormationPickSprites",
     "16182": "FormationPickSpritesMark",
-    "16295": "TextSys_4D",
+    "16295": "TextSys_StartExitSet",
     "16305": "TextSys_SkipIfSpells",
     "16344": "TextSys_FormationPick",
     "16440": "FormationGridDraw",
