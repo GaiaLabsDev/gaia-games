@@ -4,7 +4,7 @@
 //     --dry-run          only says which games have an older report than their map
 //     --ref=<commit>     another commit than the newest of dev
 //     --base=<commit>    what it goes to: origin/main, which is fetched first
-//     --all              measures every game, also those whose report is up to date
+//     --all              measures every game, also those whose report is up to date: after a release of gaia-analysis
 //     --jobs=<n>         how many games at a time (3)
 //
 // Everything happens in a worktree in the temp folder, with a local/ of its own and the packages of package.json, which

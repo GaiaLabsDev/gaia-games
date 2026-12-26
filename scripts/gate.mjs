@@ -8,16 +8,16 @@
 // (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
 // `metrics` then says how much is mapped, supported and named, with the change since the last report, and names the largest
-// data that nothing refers to.
+// data that nothing refers to. What main refuses without a reason in the changelog is a warning here.
 // A region that never passed its test may fail it: the line says "fail ... (it never passed so far: allowed)".
 // `npm run commit` runs it with --json=<file> and gets there which step passed in which region.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
-import { measure, metricsLine, readReport } from './metrics.mjs';
+import { measure, metricsLine, readReport, setbackWarning } from './metrics.mjs';
 import { mustPass } from './results.mjs';
 import { sanityGrowth, sanityLine, sanityOf } from './sanity.mjs';
 import { warningsOf } from './warnings.mjs';
@@ -87,8 +87,11 @@ function countMetrics(region, tested) {
     console.log(`ok    ${'metrics'.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s\n      ${metricsLine(report, before)}`);
     const name = f => `${f.name} (${f.bytes} bytes)`;
     if (disputed.length) console.log(`      The bytes speak against the type: ${disputed.slice(0, 3).map(name).join(', ')}${disputed.length > 3 ? `, and ${disputed.length - 3} more` : ''}`);
-    if (lost.length) console.log(`      Nothing refers to: ${lost.slice(0, 3).map(name).join(', ')}${report.unreferenced.places > 3 ? `, and ${report.unreferenced.places - 3} more` : ''}`);
+    if (lost.length) console.log(`      Nothing refers to these yet, mostly because the map lacks a link to them: ${lost.slice(0, 3).map(name).join(', ')}${report.unreferenced.places > 3 ? `, and ${report.unreferenced.places - 3} more` : ''}`);
     if (disputed.length || lost.length) console.log(`      All of them, with reasons: npm run metrics ${id} ${region}`);
+    const file = `games/${id}/CHANGELOG.md`, atHead = () => { try { return execFileSync('git', ['show', `HEAD:${file}`], { cwd: root, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+    const warnings = [...out.split(/\r?\n/).filter(l => l.startsWith('Warning: ')).map(l => l.slice(9)), setbackWarning(before, report, existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '', atHead())].filter(Boolean);
+    if (warnings.length) { warned = true; console.log(`      Warnings:\n${warnings.map(w => `      ! ${w}`).join('\n')}`); }
     return true;
 }
 

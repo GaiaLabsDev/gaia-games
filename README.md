@@ -121,6 +121,8 @@ The byte-exact test says that nothing was lost, not that the map is right: a ROM
 
 GitHub has no ROM. It computes Mapped again from the map, which has to match, and finds reports that are older than their map: a warning on `dev`, an error in a pull request to `main`. There, fewer verified bytes, more disputed or more `Binary` bytes are an error too, unless `games/<game>/CHANGELOG.md` says why, in a line `- Metrics <region>: <why>` under `## Unreleased`. [metrics/settings.json](metrics/settings.json) says what fails where, and from which day.
 
+A report belongs to one state of its game folder, so a merge, or a commit made without `npm run commit`, leaves it outdated. When a merge stops at files in `metrics/<game>/`, keep either side (`git checkout --ours -- metrics/<game>`), finish the merge, and then run `npm run metrics <game> -- --write`.
+
 ### Send dev to main while agents work
 
 `main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count, and nothing in this folder changes, so nobody has to stop.
