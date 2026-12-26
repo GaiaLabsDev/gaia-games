@@ -1,6 +1,9 @@
 {
+    "binary_179190": "1 bytes of $D4.",
     "binary_17B06B": "A pop-up text (Zzzz) as described at binary_088CCB; the actor header after it is what a spawn_body points at.",
+    "binary_17B298": "1 bytes of $D4.",
     "binary_17B755": "Dead branch back, then a script piece that shows text_17B75E.",
     "binary_17BC9B": "Nine byte pairs (05 87, 04 86, 03 85 ... 00 80): a count and a value each, like a run-length list. No reader found.",
-    "binary_17BCBA": "Byte pairs 03 FF, 03 FE, 03 FD ...: a count and a falling value, as binary_17BC9B. No reader found."
+    "binary_17BCBA": "Byte pairs 03 FF, 03 FE, 03 FD ...: a count and a falling value, as binary_17BC9B. No reader found.",
+    "binary_17E69F": "1 bytes of $FF."
 }

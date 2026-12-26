@@ -1,3 +1,4 @@
 {
-    "apu_upload": "Sent to the sound processor by code_06AA9C (source $86:AC42) through code_06ABB0 and the IPL handshake on $2140-$2143 ($BBAA, $CC). Read as SPC700 it is code (MOV dp,#imm $8F, MOV dp,A $C4, CALL $3F, branches), the sound driver; it stays Binary because the map has no SPC700 type. Its block headers are not read yet."
+    "apu_upload": "Sent to the sound processor by code_06AA9C (source $86:AC42) through code_06ABB0 and the IPL handshake on $2140-$2143 ($BBAA, $CC). Read as SPC700 it is code (MOV dp,#imm $8F, MOV dp,A $C4, CALL $3F, branches), the sound driver; it stays Binary because the map has no SPC700 type. Its block headers are not read yet.",
+    "binary_06B9C9": "2 bytes of $FF."
 }

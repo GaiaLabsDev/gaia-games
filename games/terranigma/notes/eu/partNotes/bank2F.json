@@ -1,0 +1,4 @@
+{
+    "binary_2F7FFD": "3 bytes of $00.",
+    "binary_2FFFFE": "The last 2 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+}

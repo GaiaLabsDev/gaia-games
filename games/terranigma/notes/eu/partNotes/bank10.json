@@ -1,3 +1,5 @@
 {
-    "binary_100000": "Map metadata streams, as binary_1A8000."
+    "binary_100000": "Map metadata streams, as binary_1A8000.",
+    "binary_107FFF": "1 bytes of $00.",
+    "binary_10E0AE": "1 bytes of $D4."
 }

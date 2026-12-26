@@ -1,3 +1,4 @@
 {
+    "binary_3A7FFD": "3 bytes of $00.",
     "binary_3A8000": "BRR sound samples 00-0E (0E goes on at $3B:8000): a chain of a size word and the sample, walked by $06:AADD from $BA:8000 to find the sample with a given number. To become 57 files of a chain (scripts/analysis/sample-chain.mjs), waiting on request R11."
 }

@@ -1,5 +1,6 @@
 {
     "actor_sprite_sources": "Ten pairs of long pointers, read by Cop84Handler with the third operand of COP 84 times 6: a sprite set (table of animation sequences and frames, struct anim_seq / sprite_frame) and the graphics its frames use. Pair 8 is $00:0000 with $7F:E000 (graphics already in work RAM).",
     "ActorSpawnListTail": "Called at the $FF that ends a spawn list: stores the address of the bytes after it in $7F0806 and starts an actor running $05:8008, which shows them as the scene title (Text, ended by [End]).",
+    "binary_007FFF": "1 bytes of $2F.",
     "CopChoiceJump": "COP $1A ( Byte, &table ): waits while the dialog choice runs, then jumps on the answer. The answer index (0 for cancel) is doubled and added to the table address; the word found there is the return address, in the bank of the script. So each table (choice_table_*) is a list of near script addresses, the first one for cancel, usually the same as one of the others. The byte operand is not the length: 0, 1, 2 and 4 come with 3 words, 8 with 4 and 9 with 5 in this ROM; its meaning is still open."
 }

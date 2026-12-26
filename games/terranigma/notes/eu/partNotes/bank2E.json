@@ -1,4 +1,5 @@
 {
     "binary_2E0000": "Map metadata streams, as binary_1A8000.",
-    "binary_2EB2CA": "After sprite_set_2EAAC7: about 1 KB that draws as 4bpp tiles, then words that look like a tile map (repeating high bytes). Split and type once a reader is known."
+    "binary_2EB2CA": "After sprite_set_2EAAC7: about 1 KB that draws as 4bpp tiles, then words that look like a tile map (repeating high bytes). Split and type once a reader is known.",
+    "binary_2EFFFC": "The last 4 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
 }

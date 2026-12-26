@@ -1,3 +1,6 @@
 {
-    "binary_1C8000": "97 near pointers (the first is the end of the table, the last list ends with the part), then lists of records that start with a byte and a near pointer into the same lists (01 F3 80 81 1D 01 ...). Same shape as binary_208000. Reader not found."
+    "binary_1C7FF8": "8 bytes of $00: unused space.",
+    "binary_1C8000": "97 near pointers (the first is the end of the table, the last list ends with the part), then lists of records that start with a byte and a near pointer into the same lists (01 F3 80 81 1D 01 ...). Same shape as binary_208000. Reader not found.",
+    "binary_1CCFFD": "3 bytes of $AB.",
+    "binary_1CFFFE": "2 bytes of $AB."
 }

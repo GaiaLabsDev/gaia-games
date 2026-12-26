@@ -1,4 +1,5 @@
 {
     "binary_1B0000": "Map metadata streams, as binary_1A8000.",
+    "binary_1B7FF8": "8 bytes of $00: unused space.",
     "binary_1B8000": "A second world map of the same shape as binary_190000 (256 by 128 bytes, $AB the sea), with other land masses. The MVN #$7E,#$9B at $0D:8548 copies from $9B:A000 on, inside it. Settle as binary_190000."
 }

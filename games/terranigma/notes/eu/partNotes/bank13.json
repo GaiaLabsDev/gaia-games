@@ -1,4 +1,5 @@
 {
     "binary_138CDE": "37 bytes of $FF between two routines: unused space.",
-    "binary_13A9F8": "Script piece that nothing calls; the two dialogs after it are not opened by any script found."
+    "binary_13A9F8": "Script piece that nothing calls; the two dialogs after it are not opened by any script found.",
+    "binary_13E3E7": "25 bytes of $FF: unused space."
 }

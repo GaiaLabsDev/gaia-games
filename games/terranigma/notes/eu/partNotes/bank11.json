@@ -1,4 +1,10 @@
 {
     "binary_11815C": "101 bytes of $00 between two routines: unused space.",
-    "binary_11F198": "32 bytes of $FF between two routines: unused space."
+    "binary_11D286": "1 bytes of $D4.",
+    "binary_11E1CB": "1 bytes of $D4.",
+    "binary_11E675": "1 bytes of $D4.",
+    "binary_11F036": "1 bytes of $D4.",
+    "binary_11F198": "32 bytes of $FF between two routines: unused space.",
+    "binary_11F514": "1 bytes of $D4.",
+    "binary_11FA5D": "1 bytes of $D3."
 }

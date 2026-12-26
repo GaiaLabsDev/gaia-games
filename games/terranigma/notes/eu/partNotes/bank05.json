@@ -1,4 +1,5 @@
 {
+    "binary_057FFF": "1 bytes of $00.",
     "binary_058645": "17 small values (1 to 8) after a script's ReturnLong. No reader or pointer found. Settle: a GaiaMesen access summary on $05:8645 while the scripts of this bank run.",
     "binary_05AB68": "83 bytes of pairs (78 E0, 10 E0, 02 E1, 02 E2 ...): rising and falling second bytes, like a list of offsets and tile numbers. No reader found; settle as binary_058645."
 }
