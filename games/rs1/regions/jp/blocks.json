@@ -1315,7 +1315,10 @@
             "parts": {
                 "formation_cell_tables": { "start": 984072, "end": 985096, "type": "Byte" },
                 "formation_chance_tables": { "start": 985096, "end": 985608, "type": "Byte" },
-                "monster_records": { "start": 985608, "end": 991395, "type": "Byte" },
+                "monster_records": { "start": 985608, "end": 988936, "type": "monster-record" },
+                "monster_lists_a": { "start": 988936, "end": 989192, "type": "Byte" },
+                "monster_records_e0": { "start": 989192, "end": 989704, "type": "monster-record" },
+                "monster_lists": { "start": 989704, "end": 991395, "type": "Byte" },
                 "bank1e_20a3_zero": { "start": 991395, "end": 991752, "type": "Byte" }
             }
         },

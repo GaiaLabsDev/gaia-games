@@ -3277,5 +3277,23 @@
       "Byte",
       "Byte"
     ]
+  },
+  "monster-record": {
+    "types": [
+      "Word",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Byte",
+      "Word",
+      "Byte",
+      "Byte"
+    ]
   }
 }
