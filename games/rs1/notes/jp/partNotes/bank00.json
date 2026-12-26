@@ -462,6 +462,8 @@
     "StartButtonStreamRun": "Runs text stream $040C (system stream $0C) for the Start button.",
     "step_speed_frame_masks": "One mask per step speed (8, 8, then eight times 4): the leader sprite ANDs it with fieldScrollX to pick the walk frame (LeaderWalkFrameCheck), and tests it against $12.",
     "StepBlockFlagsCheck": "Carry set (blocked) when an NPC moves with the party ($10FB) and a target tile has attribute bit 13, or when fieldFlags bit 3 is set.",
+    "system_stream_index_tail": "40 bytes between the index and the streams that nothing reads: no index word or code points here, and they do not look like offsets or text. Left as bytes.",
+    "system_streams_tail": "255 bytes after the last system stream, up to the build stamp, that nothing reads; they look like random fill. Left as bytes.",
     "target_colours": "32 records of two BGR555 words, picked by $15FD AND $1F (x 4) in TargetColorsLoad: colour 1 and colour 3 of palette 0 while a target is picked (TargetColorsApply). All are $7FFF/$001A (white, red) except record 9, $7C00/$001A (blue, red).",
     "TargetChoicesSort": "Puts the menu entries of the target picker in screen order: copies the table at $7F:0608 ($1616 entries of column and row) to $7F:2B50, then rebuilds it by row $1C (0-$1F) and column $1D (0-$1F); the old number of each entry goes to $7F:3B50 for TargetChoiceUnsort.",
     "TargetChoiceStore": "After the picker: unless it was cancelled ($1615,Y), $57 gets the picked unit - $60 (from the list at $7F:2C50), or $FF when there was no target.",

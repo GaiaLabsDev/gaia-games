@@ -45,7 +45,8 @@ The command pool text banks, their indexes, the name tables and their reader.
 | `text_cmd_window_colour` | $00:C245-$00:C291 | 77 | 1 (1 code) | Window colour. |
 | `text_cmd_wait_clear` | $00:C500-$00:C7A3 | 676 | 2 (2 code) | Waits, closing and clearing windows. |
 | `flag_nibbles_and_names` | $00:C7A4-$00:C82E | 139 | 1 (1 code) | 4-bit flags, printing names. |
-| `system_stream_table` | $00:F000-$00:FFAF | 4016 | 2 | System text stream index, build stamp. |
+| `system_stream_table` | $00:F000-$00:F0FF, $00:FF88-$00:FFAF | 296 | 3 | System text stream index (offsets from system_streams), 40 unused bytes, build stamp. |
+| `system_text_streams` | $00:F100-$00:FF87 | 3720 | 2 | The 107 system text streams (PoolString) and 255 unused bytes. |
 | `window_shape_data` | $03:9DF3-$03:AFFF | 4621 | 4 | Window data: data_039DF3 (no reader found), balloon_styles, data_03A008 (read by BalloonWindowOpen and BalloonWindowShape) and window_shape_lists. |
 | `command_pool_a` | $1A:8000-$1A:FFFF | 32768 | 1 | The text pool, first bank ($1A). Its streams are shared by many scenes. |
 | `command_pool_b` | $1B:8000-$1B:FFFF | 32768 | 1 | The text pool, second bank ($1B). |

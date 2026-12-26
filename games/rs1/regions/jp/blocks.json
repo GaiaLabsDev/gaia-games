@@ -336,9 +336,18 @@
         },
         "system_stream_table": {
             "scene": "text",
+            "origin": "system_text_streams",
             "parts": {
-                "system_stream_index": { "start": 28672, "end": 32648, "type": "Byte" },
+                "system_stream_index": { "start": 28672, "end": 28888, "type": "&PoolString" },
+                "system_stream_index_tail": { "start": 28888, "end": 28928, "type": "Byte" },
                 "build_stamp": { "start": 32648, "end": 32688, "type": "Byte" }
+            }
+        },
+        "system_text_streams": {
+            "scene": "text",
+            "parts": {
+                "system_streams": { "start": 28928, "end": 32393, "type": "PoolString" },
+                "system_streams_tail": { "start": 32393, "end": 32648, "type": "Byte" }
             }
         },
         "field_main_loop": {
