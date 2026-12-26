@@ -3942,5 +3942,31 @@
         "types": [
             "PackedSmallSpriteTilePointer"
         ]
+    },
+    "SpriteChunk": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "SpriteFrame": {
+        "types": [
+            "Byte",
+            "Byte",
+            "SpriteChunk[@0]"
+        ]
+    },
+    "SpriteFrameBox": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "SpriteChunk[@0]"
+        ]
     }
 }

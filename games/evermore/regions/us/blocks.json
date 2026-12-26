@@ -815,9 +815,7 @@
         },
         "chunk_100000": {
             "parts": {
-                "binary_100000": { "start": 1048576, "end": 1055441, "type": "Binary" },
-                "code_101AD1": { "start": 1055441, "end": 1055449, "type": "Code" },
-                "binary_101AD9": { "start": 1055449, "end": 1081344, "type": "Binary" }
+                "binary_100000": { "start": 1048576, "end": 1081344, "type": "Binary" }
             }
         },
         "chunk_108000": {
