@@ -4,7 +4,7 @@
     "binary_058645": "17 small values (1 to 8) after a script's ReturnLong. No reader or pointer found. Settle: a GaiaMesen access summary on $05:8645 while the scripts of this bank run.",
     "binary_05AB68": "83 bytes of pairs (78 E0, 10 E0, 02 E1, 02 E2 ...): rising and falling second bytes, like a list of offsets and tile numbers. No reader found; settle as binary_058645.",
     "binary_05C65C": "25 bytes between the colour ramp and code_05C675: 30 FF 00 70 00 FF 30 00 FF ... No reader found (no reference to $C65C or near it). Settle: a reader, or a log of the scene that runs code_05C4E5.",
-    "binary_05E996": "64 bytes, $20 $28 then zeros. No reader found.",
+    "binary_05E996": "One tilemap row of 32 words ($2820 at both ends, zeros between), copied five times by MVN from $85:E996 into the tilemap buffer at $7F:D000 before the rows of tilemap_0D2CF5 (code at $05:E859-$05:E894).",
     "word_05C61C": "32 colour words (a ramp $4088 ... $478F and back), copied three times to $7E5100, $7E5140 and $7E5180 by code_05C4E5 (MVN of $40 bytes from $85:C61C each time).",
     "word_05C9EC": "Read by code_05C99C with the actor's $0026: first three words of two bytes each, added to $081E and $0822 into $7F201A/$7F201C of the actor; then four records of four words at +6 (index times 8), copied into $7F2004/$7F2006 and passed on.",
     "word_05CB81": "Ten RAM addresses ($06A6-$06BA, two of them 0) picked by $06BC (minus 1 when not 0) in code_05CB6E, which returns the word at that address."

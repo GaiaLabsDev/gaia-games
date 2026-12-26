@@ -1,5 +1,8 @@
 {
     "AllocateActorSlot": "Pops a free actor slot from the stack of free slots at ($56) (D = 0): Y = slot, carry clear. Carry set and Y = $1FC0 when none is left.",
+    "ApplyColorMath": "Loads the colour math setup number $30 of the actor from color_math_04BA1B into the shadows $05A4 (CGWSEL), $05A2 (CGADSUB) and $05A0 (TM), and the fixed colour level, ORed with $E0, into $7F0C2E.",
+    "color_math_04BA1B": "Colour math setups for ApplyColorMath: CGWSEL, CGADSUB, TM, and the fixed colour level (0-31). Read from the register values: CGADSUB $A3 subtracts at half from BG1, BG2 and sprites; TM $15/$17 shows BG1, BG3 and sprites, with or without BG2.",
+    "ColorMathHideBg2": "Writes the TM value of setup $30 without BG2 into $05A0.",
     "DisableNmi": "NMITIMEN = $01: NMI off, automatic pad reading on.",
     "Divide16By8": "Divides Y by the low byte of A with the hardware divider: Y = quotient, A = remainder.",
     "EnableNmi": "NMITIMEN = $81: NMI on, automatic pad reading on.",

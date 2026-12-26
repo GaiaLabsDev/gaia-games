@@ -1,4 +1,5 @@
 {
     "binary_1E7FED": "The last 19 bytes before $1E:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_1EFFFC": "The last 4 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+    "binary_1EFFFC": "The last 4 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
+    "tile_anim_table_1E": "Second table of tile animations (ActorSpriteBanks entry 1, $9E:8000), read by code_0D940D / code_0D9470 when an entry of tile_anim_table_1D has bit 15 set. 63 words: 0 for the animations 0-25 that live in bank $1D, then offsets from $9E:8000 to the step lists of animations 26-62. Same format as tile_anims_1D: each list of tile_anim_step is followed by the tiles its steps copy, a Graphics file kept in this bank."
 }

@@ -116,6 +116,8 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | C2 | `PARTY_SPEED2` | Bits 2-3 of $11A0 | derived |
 | C3 | `PARTY_SPEED3` | Bits 2-3 of $11A0 | derived |
 | E2 | `TINT_OFF` | No tint | read |
+| E3 | (number kept) | Same as F3: the added colour fades in | read |
+| E4 | (number kept) | Same as E5 | read |
 | E5 | `TINT_SUB` | Subtract the colour in $15F6 at once | read |
 | F0 | `FADE_IN` | Brightness 0 to 15 | read |
 | F1 | `FADE_OUT` | Brightness 15 to 0 | read |
@@ -128,7 +130,7 @@ The byte is a sub-command, dispatched at $01:BEFC by its high nibble. `MAP5` to 
 | FE | `MOSAIC_DARKEN` | Mosaic grows while the picture darkens | read |
 | FF | `FLASH_WHITE` | 64 frames of white flashes, then a fade from white | read |
 | 1n-8n | (number kept) | Walk or turn the party one path step (section 3) | read |
-| FA, FB | (number kept) | Set and clear bit 7 of $11AD; the effect is an open question | open |
+| FA, FB | (number kept) | Screen shake on and off (bit 7 of $11AD): BG1/BG2 move 2 pixels sideways every 4 frames | read |
 
 ## 3. Path steps (operands of `[MOVE]`)
 
@@ -600,8 +602,8 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:10A8 | `area_condition_10a8` | storyFlags + $b | confirmed |
 | $7E:10FA | `saved_scenario_mirror` | savedScenario | observed |
 | $7E:1125 | `event_rank` | eventRank | observed |
-| $7E:1133 | `symbol_coords_01_02` | placeLabelXY | confirmed |
-| $7E:115F | `symbol_coords_23_24` | placeLabelXYLast | observed |
+| $7E:1133 | `symbol_coords_01_02` | npcX+C | confirmed |
+| $7E:115F | `symbol_coords_23_24` | npcX+38 | confirmed |
 | $7E:11A0 | `field_facing_speed` | partyFacingSpeed | confirmed |
 | $7E:1681 | `map_number` | worldMapNumber | confirmed |
 | $7E:1687 | `party_placement_member_1` | formationPending + (1 - 1) | observed |
@@ -826,7 +828,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AFAC | `Bank00_Routine_AFAC` |  | `TextCmd_Down` | derived |
 | $AFBE | `Bank00_Routine_AFBE` |  | `TextCmd_Left` | derived |
 | $AFC9 | `Bank00_Routine_AFC9` |  | `TextCmd_Right` | derived |
-| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_Linespace` | derived |
+| $AFD4 | `Bank00_Routine_AFD4` |  | `TextCmd_CursorOrigin` | derived |
 | $B007 | `Bank00_Routine_B007` |  | `TextCmd_Clearbox` | derived |
 | $B059 | `Bank00_Routine_B059` |  | `TextCmd_Drawbox` | derived |
 | $B19E | `Bank00_Routine_B19E` |  | `UploadFrameTilemap` | read |
@@ -985,24 +987,24 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DFD4 | `EventOp_03_CallScript` | `EventOp_03_CallCode` | `EventOp_CallCode` | read |
 | $E007 | `Bank00_Thunk_E007` | `EventStep_Far` | `EventStep_Far` | read |
 | $E00A | `EventOp_04_SetOperandBank` | same | `EventOp_SetBank` | read |
-| $E058 | `EventExecute_Entry_31` | same | `EventExpr_Store` | read |
+| $E058 | `EventExpr_Store` | same | `EventExpr_Store` | read |
 | $E0BB | `EventInterpreter_CopyHandler` | same | `EventInterpreter_CopyHandler` | kept |
 | $E13E | `Bank00_Routine_E13E` |  | `AdvanceEventPointer1_Far_00E13E` | read |
 | $E174 | `Bank00_Routine_E174` |  | `AdvanceEventPointer1_Far_00E174` | read |
 | $E177 | `Bank00_Routine_E177` |  | `AdvanceEventPointer1_Far_00E177` | read |
-| $E17D | `EventExecute_Entry_00` | same | `EventExpr_Push` | read |
-| $E18F | `EventExecute_Entry_01` | same | `EventExpr_Mul` | read |
-| $E223 | `EventExecute_Entry_02` | same | `EventExpr_Div` | read |
-| $E274 | `EventExecute_Entry_03` | same | `EventExpr_Add` | read |
-| $E291 | `EventExecute_Entry_04` | same | `EventExpr_Sub` | read |
-| $E29A | `EventExecute_Entry_17` | same | `EventExpr_SubClampZero` | read |
-| $E2AE | `EventExecute_Entry_05` | same | `EventExpr_And` | read |
-| $E2CA | `EventExecute_Entry_06` | same | `EventExpr_Or` | read |
-| $E2E6 | `EventExecute_Entry_07` | same | `EventExpr_AndNot` | read |
-| $E307 | `EventExecute_Entry_08` | same | `EventExpr_Xor` | read |
-| $E323 | `EventExecute_Entry_09` | same | `EventExpr_Not` | read |
-| $E33E | `EventExecute_Entry_10` | same | `EventExpr_Shr` | read |
-| $E357 | `EventExecute_Entry_11` | same | `EventExpr_Shl` | read |
+| $E17D | `EventExpr_Load` | same | `EventExpr_Load` | read |
+| $E18F | `EventExpr_Mul` | same | `EventExpr_Mul` | read |
+| $E223 | `EventExpr_Div` | same | `EventExpr_Div` | read |
+| $E274 | `EventExpr_Add` | same | `EventExpr_Add` | read |
+| $E291 | `EventExpr_Sub` | same | `EventExpr_Sub` | read |
+| $E29A | `EventExpr_SubClampZero` | same | `EventExpr_SubClampZero` | read |
+| $E2AE | `EventExpr_And` | same | `EventExpr_And` | read |
+| $E2CA | `EventExpr_Or` | same | `EventExpr_Or` | read |
+| $E2E6 | `EventExpr_Nand` | same | `EventExpr_Nand` | read |
+| $E307 | `EventExpr_Xor` | same | `EventExpr_Xor` | read |
+| $E323 | `EventExpr_Not` | same | `EventExpr_Not` | read |
+| $E33E | `EventExpr_Shr` | same | `EventExpr_Shr` | read |
+| $E357 | `EventExpr_Shl` | same | `EventExpr_Shl` | read |
 | $E36D | `EventExecute_Default` | same | `EventExpr_Variable` | read |
 | $E42A | `EventOperand_Decode` | same | `ReadEventOperand` | read |
 | $E4A9 | `Bank00_Routine_E4A9` |  | `ReadEventByte` | read |

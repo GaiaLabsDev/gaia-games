@@ -20,7 +20,7 @@ Configure **shop inventory slots** (`$0B86`–`$0B92`) and signal the shop UI vi
 Menu strings in `chunk_018000.asm` reference these addresses:
 - `consolestring_01ED62`: `[NUM:2,0B86]  [NUM:2,0B88]  [NUM:2,0B8A]`
 - `consolestring_01F4D0`: `CHANGE` screen with paired item names + quantities
-- `consolestring_01EA8F`: `ITEM [NUM:4,0B86]` / `PROGRAM [NUM:4,0B88]`
+- `status_hero`: `ITEM [NUM:4,0B86]` / `PROGRAM [NUM:4,0B88]`
 
 ## Usage statistics
 

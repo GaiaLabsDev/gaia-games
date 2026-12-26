@@ -247,7 +247,7 @@
     "DragonFlag6Wait": "Plays dragon_head_raised_anim until flag 6 is set, then dragon_lower_head_anim.",
     "DragonIdle": "Draws the dragon (dragon_rest_anim).",
     "DragonOnScreenWait": "Event $35: empties the jade slots each frame (JadesRemove, as in all steps up to the idle ones) and waits until the dragon is at least $18 pixels down the screen, then starts dragon_raise_head_anim.",
-    "DragonScene": "Load event type $39: spawns DragonSceneObject (platinum_3_room).",
+    "DragonScene": "Load event type $39: spawns DragonSceneObject. No event list in the ROM holds type $39 (2026-12-26), so what places it is not known.",
     "DragonSceneAnim": "Plays dragon_scene_anim to its end, then dragon_scene_end_anim with palette 7, and waits $80 frames.",
     "DragonSceneIdle": "Draws the dragon.",
     "DragonSceneObject": "Object spawned by DragonScene.",
