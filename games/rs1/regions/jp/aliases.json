@@ -94,6 +94,7 @@
     "DisplayObjectOp_LinkSprite": "DisplayObjectOp_UnitRefresh",
     "DisplayObjectOp_MoveDown": "DisplayObjectOp_MoveRight",
     "DisplayObjectOp_MoveRight": "DisplayObjectOp_MoveDown",
+    "DisplayObjectOp_PaletteA": "DisplayObjectOp_RebuildFrame",
     "DisplayObjectOp_PaletteB": "DisplayObjectOp_RebuildShownFrame",
     "DisplayObjectOp_ScrollCompare": "DisplayObjectOp_SlotMoveToward",
     "DisplayObjectOp_SetNodeXYFromAux": "DisplayRecordCenterOnLinked",

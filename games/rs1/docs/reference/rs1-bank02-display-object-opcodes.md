@@ -112,7 +112,7 @@ The 148 routines and two data islands below tile `$895C-$AA30` exactly. Kind `Op
 | `$02:94ED-$02:9501` | 21 | Data | Embedded bytecode streams (3 streams) | - |
 | `$02:9502-$02:9550` | 79 | Opcode | Timed spawn loop | $7C |
 | `$02:9551-$02:9583` | 51 | Opcode | Rebuild shown frame | $01 |
-| `$02:9584-$02:95DA` | 87 | Opcode | Palette A | $00 |
+| `$02:9584-$02:95DA` | 87 | Opcode | Rebuild frame | $00 |
 | `$02:95DB-$02:961D` | 67 | Opcode | Move toward | $02 |
 | `$02:961E-$02:9660` | 67 | Opcode | Multiply counter | $03 |
 | `$02:9661-$02:968E` | 46 | Opcode | Set pose (default $11) | $71 |
@@ -223,7 +223,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 
 | Opcode(s) | Handler | Width | Name | Static behavior / calls |
 | --- | --- | --- | --- | --- |
-| `$00` | `$02:9584` | 2 | Palette A | Aux class 2 only. First pass: arg byte at data+1 -> `$C574` on `aux+$12`; sets `+$02=+$03=1` and repeats current pointer. Next pass: clears `+$02`, calls `$C54C` with `A=$10`, advances 2. |
+| `$00` | `$02:9584` | 2 | Rebuild frame | Aux class 2 only. First pass: layout byte 1 -> ObjectSpriteRebuild (`$C574`) on the record object (+$10), building the hidden frame; sets `+$02=+$03=1` and repeats current pointer. Next pass: clears `+$02`, calls `$C54C` with `A=$10`, advances 2. |
 | `$01` | `$02:9551` | 2 | Rebuild shown frame | Aux class 2: DisplayFrameShownRebuild (`$C56F`) on the record object (+$10) with layout byte 1; advances 2. |
 | `$02` | `$02:95DB` | 2 | Move toward | Aux class 2: DisplayObjectStepToward (`$C5BA`) with X = the record object (+$10), Y = record `+$1A` (target), A = speed; if the distance left is below the speed, calls `$8F01` and returns 0 (frees node); else advances 2. |
 | `$03` | `$02:961E` | 2 | Multiply counter | Aux class 2: writes arg to `$4202`, stores `$4216` low to `+$03`; advances 2. |

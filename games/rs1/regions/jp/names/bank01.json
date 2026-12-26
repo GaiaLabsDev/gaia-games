@@ -110,7 +110,7 @@
     "70893": "data_0294ED",
     "70914": "DisplayObjectOp_TimedSpawnLoop",
     "70993": "DisplayObjectOp_RebuildShownFrame",
-    "71044": "DisplayObjectOp_PaletteA",
+    "71044": "DisplayObjectOp_RebuildFrame",
     "71131": "DisplayObjectOp_MoveToward",
     "71198": "DisplayObjectOp_MultiplyCounter",
     "71265": "DisplayObjectOp_SetPose11",

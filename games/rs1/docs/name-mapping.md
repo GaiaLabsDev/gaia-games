@@ -320,12 +320,12 @@ Script variables (`$13xx`):
 |---|---|---|
 | 129 `do_nop_1_XX`, `do_nop_2_XX` | one family `do_unused_XX` | None is used by a decoded script |
 | `do_blit_a`, `_b`, `_c`, `_d` | `do_draw_..` with what differs | Used 240, 3, 4 and 1 times. Read $02:A708, $A7DD, $A74F and $A796 side by side |
-| `do_descriptor_load_a`, `_b` | `do_descriptor_load_..` with what differs | 173 and 18 uses. $02:A642 and $A61C |
-| `do_palette_a`, `_b` | `do_palette_..` with what differs | 104 and 5 uses. $02:9584 and $9551 |
-| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_link_index_00`, `_11`, `_12` | They call $09:E9FF, DisplayObjectPoseSet |
-| `do_class_2_call_c55b`, `_c560` | `do_free_object`, `do_destroy_object` | Targets $09:E867 and $E8C8. Check the arguments |
-| `do_actor_call_XXXX`, `do_buffer_call_XXXX`, `do_timed_...XXXX` | open | Never used in a decoded script. The address stays until the target is named |
-| `do_call_sub_script_9c7d`, `_9cb3` | open | 1 and 0 uses |
+| `do_descriptor_load_a`, `_b`, `do_descriptor_clear_and_load` | `do_sheet_add`, `do_sheet_add_b`, `do_sheets_reset_add` | Done (r138) |
+| `do_palette_a`, `_b` | `do_rebuild_frame`, `do_rebuild_shown_frame` | Done (r138): op $00 rebuilds the hidden frame and shows it next pass, op $01 the shown frame at once |
+| `do_class_2_call_c579_a_00`, `_11`, `_12` | `do_set_pose_00`, `_11`, `_12` | Done (r138); they call DisplayObjectPoseSet |
+| `do_class_2_call_c55b`, `_c560`, `do_toggle_class_2_flag` | `do_free_display_object`, `do_unload`, `do_reload` | Done (r138) |
+| `do_actor_call_XXXX`, `do_buffer_call_XXXX`, `do_timed_...XXXX` | named after their handlers | Done (r138), with the BG1/BG2 scroll, shake and map-shift ops |
+| `do_call_sub_script_9c7d`, `_9cb3` | `do_call_window_open_script`, `do_call_window_close_script` | Done (r138) |
 | `display_object_NN` (101 script labels) | `effect_NN_<what it shows>` | Needs the spell or technique that requests the id. Until then keep the number, which is the script id |
 | `do_script_XXXXXX` (287 labels) | `effect_NN_part_M` | Number them below the script that spawns them |
 
@@ -1218,7 +1218,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $94D0 | `Bank02_DisplayObject_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | kept |
 | $9502 | `Bank02_DisplayObject_TimedSpawnLoop` | `DisplayObjectOp_TimedSpawnLoop` | `DisplayObjectOp_TimedSpawnLoop` | kept |
 | $9551 | `Bank02_DisplayObject_PaletteB` | `DisplayObjectOp_RebuildShownFrame` | `DisplayObjectOp_RebuildShownFrame` | probable |
-| $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_PaletteA` | `DisplayObjectOp_PaletteA` | probable |
+| $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_RebuildFrame` | `DisplayObjectOp_RebuildFrame` | probable |
 | $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_MoveToward` | `DisplayObjectOp_MoveToward` | kept |
 | $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | kept |
 | $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_SetPose11` | `DisplayObjectOp_SetPose11` | read |
