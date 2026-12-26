@@ -36,7 +36,7 @@ FindMapMeta! {
 ------------------------------------
 ;Adjustment for bgm meta entries (FC) to load from the music_list
 
-code_048E00! {
+MapMetaCall! {
     LDA #$01
     STA $086E
     JSR $&ReadMapMetaByte
@@ -77,7 +77,7 @@ code_048E00! {
 ---------------------------------------
 ;Adjustment for jump meta entries (FF)
 
-code_048D95! {
+SeekMapMeta! {
     REP #$20
     ASL
     TAX
