@@ -13,7 +13,7 @@
                 "code_008552": { "start": 34130, "end": 34285, "type": "Code" },
                 "ScreenBrightnessFull": { "start": 34285, "end": 34298, "type": "Code" },
                 "CgramUpload": { "start": 34298, "end": 34647, "type": "Code" },
-                "binary_008757": { "start": 34647, "end": 34872, "type": "Binary" },
+                "IntToDecimalText": { "start": 34647, "end": 34872, "type": "Code" },
                 "PadAutoRepeat": { "start": 34872, "end": 34912, "type": "Code" },
                 "code_008860": { "start": 34912, "end": 34979, "type": "Code" },
                 "sine_table": { "start": 34979, "end": 35491, "type": "SineValue" },
@@ -36,7 +36,7 @@
                 "code_00ACF5": { "start": 44277, "end": 44372, "type": "Code" },
                 "Sub32": { "start": 44372, "end": 44386, "type": "Code" },
                 "code_00AD62": { "start": 44386, "end": 44528, "type": "Code" },
-                "binary_00ADF0": { "start": 44528, "end": 44636, "type": "Binary" },
+                "DirectionFromVector": { "start": 44528, "end": 44636, "type": "Code" },
                 "DiagonalFromSigns": { "start": 44636, "end": 45402, "type": "Code" },
                 "code_00B15A": { "start": 45402, "end": 45427, "type": "Code" },
                 "NameWordFilter": { "start": 45427, "end": 45583, "type": "Code" },
@@ -49,7 +49,8 @@
                 "code_00B523": { "start": 46371, "end": 46385, "type": "Code" },
                 "binary_00B531": { "start": 46385, "end": 46513, "type": "Binary" },
                 "code_00B5B1": { "start": 46513, "end": 46892, "type": "Code" },
-                "binary_00B72C": { "start": 46892, "end": 48128, "type": "Binary" },
+                "build_date_text": { "start": 46892, "end": 46911, "type": "Text" },
+                "binary_00B73F": { "start": 46911, "end": 48128, "type": "Binary" },
                 "code_00BC00": { "start": 48128, "end": 65456, "type": "Code" }
             }
         },
