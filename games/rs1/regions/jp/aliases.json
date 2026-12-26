@@ -326,6 +326,7 @@
     "SpriteWindowSetLayout_Far": "SpriteWindowPlace_Far",
     "TextCmd_Toggle12ef": "TextCmd_ToggleUnreadBit",
     "TextCmd_Toggle1686": "TextCmd_ToggleUnreadByte",
+    "TextSys_33": "TextSys_FaceAddDraw",
     "TextSys_Clear16d5": "TextSys_TopWindowShiftClear",
     "TextSys_Set16d5": "TextSys_TopWindowShiftSet",
     "TextWindowRender_81C6": "VramTilesAllocRect",

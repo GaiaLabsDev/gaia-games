@@ -371,7 +371,7 @@
     "17394": "TextSys_ResetRoster",
     "17426": "MemberRecordFromTemplate",
     "17664": "TextSys_SaveFaces",
-    "17737": "TextSys_33",
+    "17737": "TextSys_FaceAddDraw",
     "17766": "TextSys_DrawPose",
     "17784": "TextCmd_DrawChar",
     "17803": "TextCmd_BalloonAt",
