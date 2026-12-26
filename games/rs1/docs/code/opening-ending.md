@@ -61,7 +61,7 @@ TextSys_SceneEnding starts EndingMain. It sets up the screen from the title data
 - What scene 1 and the two opening scenes show.
 - What $1259 = 2 (A+X+L+R on the title) does later.
 - title_gap_bcb7 in title_unread_table: 841 bytes that nothing reads.
-- data_0382D2: the unreached copy of the slot checks (see revisit.md).
+- TitleSaveSlotsCheck: the unreached copy of the slot checks (see revisit.md).
 
 ## See also
 

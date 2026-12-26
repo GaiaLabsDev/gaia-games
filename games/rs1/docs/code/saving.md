@@ -58,7 +58,7 @@ The title shows the continue line only when a slot has the marker (TitleCheckSav
 
 - Which magic schools share an entry of the packed arrays, and whether the game ever lets both bytes of an entry be set.
 - Whether slot number 3 can be passed to SaveGame at all (its area would overlap $70:1E00).
-- data_0382D2 in title_screen is a copy of the slot checks that nothing reaches; see revisit.md.
+- TitleSaveSlotsCheck in title_screen is a copy of the slot checks that nothing reaches; see revisit.md.
 
 ## See also
 

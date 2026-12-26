@@ -63,7 +63,7 @@ SoundRomPointersMap turns a 3-byte table pointer into the bank and address to re
 - Which song number is which piece of music.
 - The driver commands $80 and up, and the meaning of the song arguments.
 - The layout of audio_table_c980 (word lists of sample ids per song), the meaning of audio_sample_d200 and audio_sample_d240 (sent to the driver with each sample), and the sequence and sample formats inside the driver.
-- data_0482AC: 3 bytes between two routines of audio_service that nothing reads.
+- SoundSampleSlotsUpdateAll: 3 bytes between two routines of audio_service that nothing reads.
 - data_04C74F: bytes between the driver blocks and the pointer tables that nothing reads.
 
 ## See also

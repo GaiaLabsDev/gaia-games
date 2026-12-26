@@ -5,7 +5,7 @@
     "131385": "SoundCommand",
     "131406": "SoundCommandRun",
     "131445": "SoundCommandReturn",
-    "131756": "data_0482AC",
+    "131756": "SoundSampleSlotsUpdateAll",
     "131759": "SoundSampleSlotsUpdate",
     "131944": "SoundSamplesUpload",
     "132175": "SoundSampleDirUpload",

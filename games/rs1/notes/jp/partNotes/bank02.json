@@ -11,6 +11,7 @@
     "SoundCommandReturn": "Restores the registers and returns: the end of every sound command. After it comes the start of a song (command 1 and $70): a song number of $80 and up goes out raw; the song already playing only gets its new arguments (driver command $81); otherwise the song playing is saved (unless it is $80 and up), the new song is announced on the ports and its sequence is sent from audio_sequence_pointers, then its samples (SoundSamplesUpload).",
     "SoundCommandSend": "Writes $1701-$1703 to APUIO1-3 and the command to APUIO0, waits for the echo, then clears the ports and $1700.",
     "SoundDriverUpload": "Sends spc_driver to the SPC700 with the IPL handshake ($BBAA, then blocks of address and bytes). When the driver is already there (marker $4800 at $1760 and $F0 at $1700) it only clears the sound state at $1700-$17FF and $1F20-$1FFF.",
+    "SoundSampleSlotsUpdateAll": "X = $1E (the last of the 16 sample slots), then runs on into SoundSampleSlotsUpdate. No caller: nothing in the ROM reaches $04:82AC; it was typed Byte until 2026-12-26.",
     "SoundSamplesUpload": "Uploads the samples the song needs (list at $17E0) from audio_sample_pointers (3 bytes each) to the driver (command 3); SoundSampleSlotsUpdate first drops samples no longer used (command 7) and SoundSampleDirUpload sends the sample directory (command 2). SoundRomPointersMap turns the 3-byte pointers into bank and address for reading.",
     "UploadSoundDriverFar": "Long entry (JSL) at $04:8000 to SoundDriverUpload."
 }

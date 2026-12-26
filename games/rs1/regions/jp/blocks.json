@@ -294,7 +294,7 @@
             "direct": 4608,
             "parts": {
                 "RecordsClearAll": { "start": 23744, "end": 23857, "type": "Code" },
-                "data_00DD31": { "start": 23857, "end": 23860, "type": "Byte" },
+                "PlaySound80Twice": { "start": 23857, "end": 23860, "type": "Code" },
                 "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" },
                 "placeholder_name": { "start": 23904, "end": 23914, "type": "Byte" },
                 "formation_cell_positions": { "start": 23914, "end": 23932, "type": "text-xy" }
@@ -914,7 +914,7 @@
             "direct": 4608,
             "parts": {
                 "Scene1Main": { "start": 101639, "end": 101725, "type": "Code" },
-                "data_038D5D": { "start": 101725, "end": 101731, "type": "Byte" },
+                "LoadGameZeroThenEnding": { "start": 101725, "end": 101731, "type": "Code" },
                 "EndingMain": { "start": 101731, "end": 104909, "type": "Code" }
             }
         },
@@ -985,7 +985,7 @@
             "direct": 5888,
             "parts": {
                 "UploadSoundDriverFar": { "start": 131072, "end": 131756, "type": "Code" },
-                "data_0482AC": { "start": 131756, "end": 131759, "type": "Byte" },
+                "SoundSampleSlotsUpdateAll": { "start": 131756, "end": 131759, "type": "Code" },
                 "SoundSampleSlotsUpdate": { "start": 131759, "end": 132610, "type": "Code", "index": 0 }
             }
         },
@@ -4430,7 +4430,7 @@
             "direct": 4608,
             "parts": {
                 "TitleStart": { "start": 98832, "end": 99026, "type": "Code" },
-                "data_0382D2": { "start": 99026, "end": 99065, "type": "Byte" },
+                "TitleSaveSlotsCheck": { "start": 99026, "end": 99065, "type": "Code" },
                 "TitleChoiceSet81": { "start": 99065, "end": 99781, "type": "Code" }
             }
         },

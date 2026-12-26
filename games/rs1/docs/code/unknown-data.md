@@ -49,7 +49,7 @@ can retype any of them with `npm run blocks`.
 | `data_1EF40C` | system/display_objects | $1E:F40C | 56 | 4.07 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_02FFCF` | system/display_far_entries | $02:FFCF | 49 | 0.00 | Byte | fill: all $00 |  |
 | `event_tail_flags_f650` | system/unread_tables_after_items | $1D:F650 | 48 | 0.95 | Byte | fragment between code or script records, not reached by the decoded code | Bank-$1D $F650-$F67F (48 B): 0/1 flag area with 30 ones and 18 zeros. No direct reader; the $8795 computed pointer can land here only if the $877A block is entered (no static incoming edge, zero live hits). Provisional. |
-| `data_0382D2` | title/title_screen | $03:82D2 | 39 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `TitleSaveSlotsCheck` | title/title_screen | $03:82D2 | 39 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DC509` | system/event_scripts | $1D:C509 | 39 | 0.00 | Byte | fill: all $00 |  |
 | `data_02CBDE` | system/runtime_library | $02:CBDE | 36 | 0.37 | Byte | the code builds a pointer to it (runtime_library), but its layout is not known |  |
 | `palette_mono` | system/palette_slots | $09:DF43 | 32 | 0.40 | Byte | the code builds a pointer to it (palette_slots), but its layout is not known |  |
@@ -69,14 +69,14 @@ can retype any of them with `npm run blocks`.
 | `data_018604` | system/field_party_path | $01:8604 | 7 | 2.81 | Byte | the code builds a pointer to it (field_party_path), but its layout is not known |  |
 | `data_1DC64E` | system/event_scripts | $1D:C64E | 7 | 2.52 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DD8F9` | system/event_scripts | $1D:D8F9 | 7 | 0.00 | Byte | fill: all $FF |  |
-| `data_038D5D` | system/ending_scenes | $03:8D5D | 6 | 2.25 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `LoadGameZeroThenEnding` | system/ending_scenes | $03:8D5D | 6 | 2.25 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1ED3DE` | system/display_objects | $1E:D3DE | 6 | 2.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EFB09` | system/display_objects | $1E:FB09 | 6 | 2.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EB964` | system/battle_sprite_records | $1E:B964 | 4 | 0.00 | Byte | fill: all $00 |  |
 | `data_1EF8A1` | system/display_objects | $1E:F8A1 | 4 | 2.00 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1EF8B2` | system/display_objects | $1E:F8B2 | 4 | 2.00 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_00DD31` | system/menu_helpers | $00:DD31 | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
-| `data_0482AC` | system/audio_service | $04:82AC | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `PlaySound80Twice` | system/menu_helpers | $00:DD31 | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
+| `SoundSampleSlotsUpdateAll` | system/audio_service | $04:82AC | 3 | 1.58 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_09CB12` | system/palette_buffers | $09:CB12 | 2 | 0.00 | Byte | fill: all $00 |  |
 | `data_1EFBB9` | system/display_objects | $1E:FBB9 | 1 | 0.00 | Byte | fill: all $FF |  |
 | `data_1EFBC5` | system/display_objects | $1E:FBC5 | 1 | 0.00 | Byte | fill: all $FF |  |
