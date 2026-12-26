@@ -125,7 +125,7 @@ A report belongs to one state of its game folder, so a merge, or a commit made w
 
 ### Send dev to main while agents work
 
-`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count and stay as they are, so nobody has to stop.
+`main` takes only reports that belong to their map, and `dev` does not stand still. `npm run snapshot` takes the newest commit of `dev` into a worktree in the temp folder, with a `local/` of its own and the published packages of `package.json`, merges `main` into it, runs the tests of the scripts, measures the games whose report is outdated or was made with another build of gaia-core, and checks the result as GitHub does for `main`. Files that are not committed do not count and stay as they are, so nobody has to stop.
 
 It ends with a branch `snapshot/<date>-<commit>` and merges it into the local `dev`, so that `dev` and `main` have the same numbers. A report that somebody committed meanwhile is newer and stays. Then push both, and open a pull request from the snapshot branch to `main`, because `dev` may have moved on. Merge it with a merge commit, not a squash. When something fails, no branch stays: repair it on `dev` and run it again. If somebody is writing one of the reports, `dev` stays as it was, and the next snapshot brings it the numbers. `-- --no-merge` leaves `dev` alone.
 

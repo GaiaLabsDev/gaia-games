@@ -107,13 +107,15 @@ const STEPS = {
         const run = spawnSync('npm install --ignore-scripts --no-package-lock --no-audit --no-fund --prefer-offline', { cwd: dir, shell: true, encoding: 'utf-8' });
         if (run.status !== 0) throw new Error(`npm install failed: ${run.stdout}${run.stderr}`);
     },
+    /** As `npm run test:check` on GitHub, so without what .env.local sets: the tests make folders of their own */
+    test: dir => node(dir, Object.fromEntries(Object.keys(process.env).filter(name => /^GAIA_|_ROM$/.test(name)).map(name => [name, undefined])), '--test', '--test-reporter=tap', 'test/*.test.mjs'),
     measure: (dir, env, id) => node(dir, env, 'scripts/metrics.mjs', 'run', id, '--write'),
     check: (dir, env, base) => node(dir, env, 'scripts/metrics.mjs', 'check', `--base=${base}`, '--branch=main'),
 };
 
 /** Returns { branch, commit, measured, merged }, or null when `dryRun`. `steps` replaces what needs npm or a ROM */
 export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = false, dryRun = false, merge = ref === 'dev', jobs = 3, texts = [], steps = {}, retry, env = process.env, log = console.log } = {}) {
-    const { install, measure, check } = { ...STEPS, ...steps }, started = Date.now(), commit = git(root, ['rev-parse', '--verify', `${ref}^{commit}`]), short = commit.slice(0, 7);
+    const { install, test, measure, check } = { ...STEPS, ...steps }, started = Date.now(), commit = git(root, ['rev-parse', '--verify', `${ref}^{commit}`]), short = commit.slice(0, 7);
     git(root, ['rev-parse', '--verify', `${base}^{commit}`]);
     const show = regions => { for (const { id, region, why } of regions) log(`  ${`${id} ${region}`.padEnd(16)} ${why}`); if (!regions.length) log('  every report is up to date'); };
     log(`${ref} is at ${short}: ${git(root, ['log', '-1', '--format=%s', commit])}`);
@@ -133,6 +135,10 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         mkdirSync(local);
         install(dir);   // before the first commit: its check needs a package
         if (mergeBase(dir, base, message(`Merge ${base} into the snapshot of ${ref} at ${short}`))) log(`Merged ${base}`);
+        // Before the slow part. GitHub tests main with these packages, dev with the newest build of gaia-kit
+        const tests = await test(dir);
+        if (!tests.ok) throw new Error(`the tests of the scripts fail with the published packages of package.json\n  ${tests.out.split(/\r?\n/).filter(l => /^not ok |^# \w*Error: /.test(l)).slice(0, 8).join('\n  ') || tests.out.trim().split('\n').slice(-6).join('\n  ')}\nIf they pass in this folder, the scripts need a gaia-kit that is not published yet: release that, and change package.json`);
+        log('The tests of the scripts pass');
         const regions = outdated(dir, 'HEAD', { all, core: toolBuilds(toolState(dir)).core }), games = [...new Set(regions.map(r => r.id))];
         show(regions);
         const without = regions.filter(({ id, region }) => !env[romVariable(id, region)]);
