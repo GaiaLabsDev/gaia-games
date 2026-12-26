@@ -246,6 +246,8 @@
     "1335585": "ChestFullClose",
     "1335604": "ChestOpenedGfxShare",
     "1335691": "ChestOpenIdle",
+    "1335825": "heal_spot_anim",
+    "1335838": "heal_spot_still_anim",
     "1335843": "HealSpot",
     "1335869": "HealSpotGfxShare",
     "1335992": "HealSpotActWait",

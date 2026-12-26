@@ -1863,8 +1863,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_1461B4": { "start": 1335732, "end": 1335825, "type": "frame_def" },
-                "anim_def_146211": { "start": 1335825, "end": 1335838, "type": "anim_def" },
-                "anim_def_14621E": { "start": 1335838, "end": 1335843, "type": "anim_def" },
+                "heal_spot_anim": { "start": 1335825, "end": 1335838, "type": "anim_def" },
+                "heal_spot_still_anim": { "start": 1335838, "end": 1335843, "type": "anim_def" },
                 "HealSpot": { "start": 1335843, "end": 1336331, "type": "Code" }
             }
         },

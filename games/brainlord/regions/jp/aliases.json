@@ -1121,6 +1121,8 @@
     "anim_def_145CAE": "cell_burst_mark_anim",
     "anim_def_145E4C": "chest_closed_anim",
     "anim_def_145E51": "chest_opened_anim",
+    "anim_def_146211": "heal_spot_anim",
+    "anim_def_14621E": "heal_spot_still_anim",
     "anim_def_147197": "sand_worm_emerge_anim",
     "anim_def_147224": "sand_worm_sink_anim",
     "anim_def_147235": "sand_worm_out_loop_anim",

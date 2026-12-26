@@ -275,6 +275,8 @@
     "FlagRemovedObject": "Load event type $1B: unless the flag at record +4 is set, spawns FlagRemovedObjectInit. No room uses it.",
     "FlagRemovedObjectInit": "Object spawned by FlagRemovedObject.",
     "FlagRemovedObjectWait": "Deletes itself when the flag of its event record is set.",
+    "heal_spot_anim": "Three frames, $0A frames each.",
+    "heal_spot_still_anim": "The first frame of heal_spot_anim held: used when record +3 is 3 (a text, not an effect).",
     "HealSceneStart": "Spawns the long healing lights and waits 64 frames.",
     "HealSpot": "Load event type $0E: spawns the object the player acts on (HealSpotActWait).",
     "HealSpotActWait": "An object the player can act on (PlayerReachesObject). By record +3: 0 heals (HealSceneStart), 1 sets player_condition bit $4000 and 2 bit $8000 (with player_flags $22, facing back), any other value starts the text at record +4.",
