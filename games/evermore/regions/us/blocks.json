@@ -965,7 +965,7 @@
                 "binary_11AD17": { "start": 1158423, "end": 1158511, "type": "Code" },
                 "binary_11AD6F": { "start": 1158511, "end": 1158705, "type": "Code" },
                 "binary_11AE31": { "start": 1158705, "end": 1158865, "type": "Binary" },
-                "binary_11AED1": { "start": 1158865, "end": 1160081, "type": "Binary" },
+                "binary_11AED1": { "start": 1158865, "end": 1160081, "type": "Code" },
                 "code_11B391": { "start": 1160081, "end": 1160082, "type": "Code" },
                 "binary_11B392": { "start": 1160082, "end": 1160260, "type": "Binary" },
                 "code_11B444": { "start": 1160260, "end": 1160358, "type": "Code" },
