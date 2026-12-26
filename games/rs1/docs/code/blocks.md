@@ -236,7 +236,6 @@ Title screen assets, loaded by the bank $03 title code.
 | --- | --- | ---: | --- | --- |
 | `title_screen` | $03:8210-$03:85C4 | 949 | 3 (2 code) | Title menu, save check. |
 | `title_unread_table` | $03:BCB7-$03:BFFF | 841 | 1 | title_gap_bcb7 ($03:BCB7, 841 bytes): no reader found. |
-| `title_palettes` | $03:DC80-$03:DCFF | 128 | 1 | title_data_dc80 ($03:DC80): TitleRestart, TitleScreenSetup and EndingScreenSetup copy $40, $80 or $100 bytes of it to $7F:2B90. |
 
 ## world_map/world_tables
 

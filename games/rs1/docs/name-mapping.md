@@ -369,7 +369,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank15_palette_c940` | 0x0AC940 |  | pal_15_c940, open |
 | `bank15_tiles_ca40` | 0x0ACA40 |  | gfx_15_ca40, open |
 | `bank15_palette_cbe0` | 0x0ACBE0 |  | pal_title |
-| `bank15_palette_ccc0` | 0x0ACCC0 |  | pal_15_ccc0, open |
+| `bank15_palette_cce0` | 0x0ACCE0 |  | pal_15_ccc0, open (was bank15_palette_ccc0 at 0x0ACCC0 until 2026-12-25) |
 | `bank15_tiles_cdc0` | 0x0ACDC0 |  | gfx_15_cdc0, open |
 | `bank15_tiles_cfc0` | 0x0ACFC0 |  | gfx_15_cfc0, open |
 | `bank15_tiles_d7c0` | 0x0AD7C0 |  | gfx_15_d7c0, open |
@@ -1751,7 +1751,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E128 | `Bank09_GetChildSpriteRecord` | `GetChildSpriteRecord` | `GetChildSpriteRecord` | kept |
 | $E144 | `Bank09_ComputePaletteAddress` | `ComputePaletteAddress` | `ComputePaletteAddress` | kept |
 | $E1BF | `Bank09_QueuePaletteUpload` | `QueuePaletteUpload` | `QueuePaletteUpload` | kept |
-| $E204 | `Bank09_ComputePaletteSlot` | `ComputePaletteSlot` | `FieldSpriteSheetPointer` | read |
+| $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
 | $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
 | $E323 | `Bank09_BuildDisplayObjectPair` | `BuildDisplayObjectPair` | `BuildDisplayObjectPair` | kept |
 | $E373 | `Bank09_Thunk_E373` | `UploadDescriptorToVram_Entry` | `UploadDescriptorToVram_Entry` | kept |

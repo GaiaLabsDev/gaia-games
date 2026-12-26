@@ -68,7 +68,7 @@
       },
       "bank15_palette_cbe0": {
         "start": 707552,
-        "end": 707776,
+        "end": 707808,
         "type": "Palette"
       },
       "bank0c_tiles_8000": {
@@ -126,11 +126,6 @@
         "end": 707552,
         "type": "Bitmap"
       },
-      "bank15_palette_ccc0": {
-        "start": 707776,
-        "end": 708032,
-        "type": "Palette"
-      },
       "bank15_tiles_cdc0": {
         "start": 708032,
         "end": 708544,
@@ -145,6 +140,11 @@
         "start": 929314,
         "end": 936480,
         "type": "Bitmap"
+      },
+      "bank15_palette_cce0": {
+        "start": 707808,
+        "end": 708032,
+        "type": "Palette"
       }
     },
     "battle_sprites": {
@@ -943,122 +943,146 @@
       "field_sprite_sheet_00": {
         "start": 622592,
         "end": 624640,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_01": {
         "start": 624640,
         "end": 626688,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_02": {
         "start": 626688,
         "end": 628736,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_03": {
         "start": 628736,
         "end": 630784,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_04": {
         "start": 630784,
         "end": 632832,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_05": {
         "start": 632832,
         "end": 634880,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_06": {
         "start": 634880,
         "end": 636928,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_07": {
         "start": 636928,
         "end": 638976,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_08": {
         "start": 638976,
         "end": 641024,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_09": {
         "start": 641024,
         "end": 643072,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0a": {
         "start": 643072,
         "end": 645120,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0b": {
         "start": 645120,
         "end": 647168,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0c": {
         "start": 647168,
         "end": 649216,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0d": {
         "start": 649216,
         "end": 651264,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0e": {
         "start": 651264,
         "end": 653312,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_0f": {
         "start": 653312,
         "end": 655360,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_13"
       },
       "field_sprite_sheet_10": {
         "start": 655360,
         "end": 657408,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_11": {
         "start": 657408,
         "end": 659456,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_12": {
         "start": 659456,
         "end": 661504,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_13": {
         "start": 661504,
         "end": 663552,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_14": {
         "start": 663552,
         "end": 665600,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_15": {
         "start": 665600,
         "end": 667648,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_16": {
         "start": 667648,
         "end": 669696,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_17": {
         "start": 669696,
         "end": 671744,
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "chain": "field_sprite_sheets_14"
       },
       "field_sprite_sheet_special": {
         "start": 583936,
@@ -4882,7 +4906,8 @@
       "title_palette_dd00": {
         "start": 122112,
         "end": 122240,
-        "type": "Palette"
+        "type": "Palette",
+        "chain": "title_palette"
       },
       "title_map_dd80": {
         "start": 122240,
@@ -4938,6 +4963,12 @@
         "start": 130048,
         "end": 130528,
         "type": "Tilemap"
+      },
+      "title_data_dc80": {
+        "start": 121984,
+        "end": 122112,
+        "type": "Palette",
+        "chain": "title_palette"
       }
     }
   }

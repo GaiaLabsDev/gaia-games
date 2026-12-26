@@ -2,7 +2,7 @@
 
 [RS1 code](README.md). The scenes of bank $03 that run outside the field: the title screen, the opening that plays when the title is left alone, the scene before the last battle and the ending.
 
-Blocks: opening_sequence, opening_scenes, opening_gradient_hdma, title_screen, title_palettes, title_unread_table, ending_scenes, ending_screen, ending_text, ending_tiles, and the title screen files (title_map_*, title_palette_*, title_tiles_c000).
+Blocks: opening_sequence, opening_scenes, opening_gradient_hdma, title_screen, title_unread_table, ending_scenes, ending_screen, ending_text, ending_tiles, and the title screen files (title_map_*, title_palette_*, title_data_dc80, title_tiles_c000).
 
 ## Overview
 

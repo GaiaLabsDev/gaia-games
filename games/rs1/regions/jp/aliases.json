@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "ComputePaletteSlot": "FieldSpriteSheetPointer",
     "EventOp_03_CallScript": "EventOp_03_CallCode",
     "FieldCmd_Tint": "FieldCmd_EventReload",
     "code_001A40": "WindowShapeShow",

@@ -962,7 +962,10 @@
                 "data_04C74F": { "start": 149327, "end": 149504, "type": "Byte" },
                 "audio_sequence_pointers": { "start": 149504, "end": 149696, "type": "audio-pointer" },
                 "audio_sample_pointers": { "start": 149696, "end": 149888, "type": "audio-pointer" },
-                "audio_table_c980": { "start": 149888, "end": 152256, "type": "Byte" }
+                "audio_table_c980": { "start": 149888, "end": 151936, "type": "Byte" },
+                "audio_sample_loop_offsets": { "start": 151936, "end": 152064, "type": "Word" },
+                "audio_sample_d200": { "start": 152064, "end": 152128, "type": "Byte" },
+                "audio_sample_d240": { "start": 152128, "end": 152256, "type": "Word" }
             }
         },
         "sprite_frame_table": {
@@ -4402,12 +4405,6 @@
             "scene": "title_screen",
             "parts": {
                 "title_gap_bcb7": { "start": 113847, "end": 114688, "type": "Byte" }
-            }
-        },
-        "title_palettes": {
-            "scene": "title_screen",
-            "parts": {
-                "title_data_dc80": { "start": 121984, "end": 122112, "type": "Byte" }
             }
         }
     }

@@ -191,7 +191,7 @@
     "319784": "GetChildSpriteRecord",
     "319812": "ComputePaletteAddress",
     "319935": "QueuePaletteUpload",
-    "320004": "ComputePaletteSlot",
+    "320004": "FieldSpriteSheetPointer",
     "320083": "BuildDisplayObject",
     "320291": "BuildDisplayObjectPair",
     "320371": "UploadDescriptorToVram_Entry",
