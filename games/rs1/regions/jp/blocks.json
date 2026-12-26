@@ -331,7 +331,9 @@
             "direct": 4608,
             "parts": {
                 "WriteCountryString": { "start": 27658, "end": 28207, "type": "Code" },
-                "map_side_panel_tiles": { "start": 28207, "end": 28672, "type": "Byte" }
+                "map_side_panel_tiles": { "start": 28207, "end": 28288, "type": "Byte" },
+                "map_border_row_tiles": { "start": 28288, "end": 28314, "type": "Byte" },
+                "map_screen_unread_ee9a": { "start": 28314, "end": 28672, "type": "Byte" }
             }
         },
         "system_stream_table": {
