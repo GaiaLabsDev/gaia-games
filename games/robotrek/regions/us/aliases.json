@@ -299,6 +299,7 @@
     "code_049104": "UploadSoundDriver",
     "code_049212": "UploadToApu",
     "code_04A484": "ResetPpuRegisters",
+    "code_04CE37": "ShowNextCredit",
     "code_08E757": "LoadEffectFrame",
     "code_08F1A4": "InstallPadProfile",
     "code_0AF26D": "QueueHdmaChannel",

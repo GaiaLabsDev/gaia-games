@@ -545,5 +545,13 @@
             "Word",
             "Word"
         ]
+    },
+    "credit-entry": {
+        "types": [
+            "&String$2",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }

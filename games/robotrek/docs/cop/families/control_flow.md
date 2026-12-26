@@ -106,7 +106,7 @@ Class `#68` directors repeatedly gosub into `extracted/credits/credit_functions.
 | Target | Role | Ends with |
 |--------|------|-----------|
 | `code_04CDFB` | Spawn credit UI actor, fade/setup, first string | `COP [01]` |
-| `code_04CE37` | Emit next credit-table line + IRQ hook; `INC $20` | `COP [01]` |
+| `ShowNextCredit` | Emit next credit-table line + IRQ hook; `INC $20` | `COP [01]` |
 | `code_04CE2E` | Multi-frame **wait**: `STZ $20`, poll until `$20≠0`, else `RTL` | falls into CE37 / returns via its `[01]` |
 | `code_04CE89` | Same wait pattern, then explicit `COP [01]` | `COP [01]` |
 | `code_04CE94` | Short IRQ pulse helper | `COP [01]` |
@@ -116,7 +116,7 @@ Example (`credits/credits_festival/actor_04C9A3.asm`):
 ```asm
 COP [00] ( &code_04CDFB )    ; gosub setup
 COP [68] ( #00, #00, #F0, #11 )
-COP [00] ( &code_04CE37 )    ; gosub show one credit line
+COP [00] ( &ShowNextCredit )    ; gosub show one credit line
 COP [D0] ( #$00F0 )
 COP [05] ( #$0002 )
 COP [00] ( &code_04CE2E )    ; gosub wait (may span frames via RTL)
@@ -187,7 +187,7 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 | Count | Target | Purpose |
 |------:|--------|---------|
 | 17 | `code_04CE89` | Credits wait+return |
-| 17 | `code_04CE37` | Credits line emit |
+| 17 | `ShowNextCredit` | Credits line emit |
 | 17 | `code_04CE2E` | Credits wait |
 | 16 | `code_04CDFB` | Credits setup |
 | 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `code_03F4B0` | Scene-local shared beats |

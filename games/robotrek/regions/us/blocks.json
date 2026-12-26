@@ -1115,7 +1115,7 @@
         "actor_04DAAA": { "start": 318122, "end": 318141, "type": "actor", "movable": true },
         "actor_04DABD": { "start": 318141, "end": 318149, "type": "actor", "movable": true },
         "actor_04DAC5": { "start": 318149, "end": 318221, "type": "actor", "movable": true },
-        "credit_table": { "start": 324800, "end": 324995, "type": "unk35", "movable": true },
+        "credit_table": { "start": 324800, "end": 324995, "type": "credit-entry", "movable": true },
         "credit_strings": {
             "parts": {
                 "string_04F583": { "start": 324995, "end": 325026, "type": "String" },
