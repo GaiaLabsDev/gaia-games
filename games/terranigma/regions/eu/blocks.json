@@ -401,11 +401,6 @@
                 "code_00FE04": { "start": 65028, "end": 65294, "type": "Code" }
             }
         },
-        "chunk_010000": {
-            "parts": {
-                "binary_017F9E": { "start": 98206, "end": 98304, "type": "Binary" }
-            }
-        },
         "scene_areas": {
             "parts": {
                 "SceneAreaLists": { "start": 98304, "end": 100524, "type": "&Binary" },
@@ -7946,13 +7941,6 @@
         },
         "chunk_2D0000": {
             "parts": {
-                "binary_2D0416": { "start": 2950166, "end": 2951190, "type": "Binary" },
-                "binary_2D11BE": { "start": 2953662, "end": 2954622, "type": "Binary" },
-                "binary_2D174E": { "start": 2955086, "end": 2956878, "type": "Binary" },
-                "binary_2D21AC": { "start": 2957740, "end": 2958156, "type": "Binary" },
-                "binary_2D3A92": { "start": 2964114, "end": 2965138, "type": "Binary" },
-                "binary_2D5966": { "start": 2972006, "end": 2972198, "type": "Binary" },
-                "binary_2D5F10": { "start": 2973456, "end": 2973776, "type": "Binary" },
                 "binary_2D66C7": { "start": 2975431, "end": 2975559, "type": "Binary" },
                 "binary_2D6811": { "start": 2975761, "end": 2976256, "type": "Binary" }
             }
@@ -8289,8 +8277,6 @@
         },
         "chunk_3C0000": {
             "parts": {
-                "binary_3C3957": { "start": 3946839, "end": 3947351, "type": "Binary" },
-                "binary_3C432D": { "start": 3949357, "end": 3951717, "type": "Binary" },
                 "binary_3C7FF4": { "start": 3964916, "end": 3964928, "type": "Binary" }
             }
         },
@@ -8301,10 +8287,6 @@
         },
         "chunk_3D0000": {
             "parts": {
-                "binary_3D03A4": { "start": 3998628, "end": 4000610, "type": "Binary" },
-                "binary_3D0E85": { "start": 4001413, "end": 4002181, "type": "Binary" },
-                "binary_3D3F7F": { "start": 4013951, "end": 4014079, "type": "Binary" },
-                "binary_3D42D8": { "start": 4014808, "end": 4015000, "type": "Binary" },
                 "binary_3D43FB": { "start": 4015099, "end": 4015232, "type": "Binary" }
             }
         },

@@ -1419,7 +1419,21 @@
             "filler_0EFF1E": {"start":982814,"end":983040,"type":"Filler"},
             "binary_10FD75": {"start":1113461,"end":1114112,"type":"Filler"},
             "binary_11FE4F": {"start":1179215,"end":1179648,"type":"Filler"},
-            "binary_05FE12": {"start":392722,"end":393216,"type":"Filler"}
+            "binary_05FE12": {"start":392722,"end":393216,"type":"Filler"},
+            "binary_017F9E": {"start":98206,"end":98304,"type":"Palette"},
+            "binary_2D0416": {"start":2950166,"end":2951190,"type":"Palette"},
+            "binary_2D11BE": {"start":2953662,"end":2954622,"type":"Palette"},
+            "binary_2D174E": {"start":2955086,"end":2956878,"type":"Palette"},
+            "binary_2D21AC": {"start":2957740,"end":2958156,"type":"Palette"},
+            "binary_2D3A92": {"start":2964114,"end":2965138,"type":"Palette"},
+            "binary_2D5966": {"start":2972006,"end":2972198,"type":"Palette"},
+            "binary_2D5F10": {"start":2973456,"end":2973776,"type":"Palette"},
+            "binary_3C3957": {"start":3946839,"end":3947351,"type":"Palette"},
+            "binary_3C432D": {"start":3949357,"end":3951717,"type":"Palette"},
+            "binary_3D03A4": {"start":3998628,"end":4000610,"type":"Palette"},
+            "binary_3D0E85": {"start":4001413,"end":4002181,"type":"Palette"},
+            "binary_3D3F7F": {"start":4013951,"end":4014079,"type":"Palette"},
+            "binary_3D42D8": {"start":4014808,"end":4015000,"type":"Palette"}
         }
     }
 }
