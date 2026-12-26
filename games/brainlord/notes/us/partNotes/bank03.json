@@ -369,6 +369,7 @@
     "PigDrummerWander": "Wanders in four directions (EnemyWander4). When its timer +$50 ($100-$17F frames, PigDrummerTimerRandom) runs out it attacks (PigDrummerAttack).",
     "Random": "Random word from the seed $A1; 0 while attract_mode is set.",
     "RandomNext": "Next number of the seed $A1, below X.",
+    "round_spinner_anim": "Four frames of 10 frames each, looped; started by RoundSpinnerObject and RoundSpinnerStep1.",
     "RoundSpinnerEdgeTest": "Tests the screen edge the object moves toward (by the signs of its speeds).",
     "RoundSpinnerFrame1": "Every frame: far away, jades, drawing, hits.",
     "RoundSpinnerFrame2": "Every frame: far away, jades, drawing, hits.",

@@ -712,6 +712,7 @@
     "TypingSoundStart": "Sound 3 with the first character of a text.",
     "TypingSoundStop": "Sound 4, ends the sound of the text.",
     "UploadTextBlocks": "Sends the list of blocks at $7E:3280.",
+    "warp_gate_use_anim": "Two frames in turn, 2 frames each, of the object that TextFn4EWarpGate spawns (TextFn4EWarpGateObject, TextEventsStep8).",
     "WindowClose": "Puts back what was behind the window.",
     "WindowCloseAt": "As WindowClose, for the window at $82.",
     "WindowCloseAtRows": "Puts back the tiles behind the window a row at a time.",

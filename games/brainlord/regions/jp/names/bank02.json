@@ -383,6 +383,7 @@
     "157268": "TextFn4DObject3",
     "157605": "gate_form_anim",
     "157642": "gate_anim",
+    "158744": "warp_gate_use_anim",
     "158762": "TextFn4EWarpGate",
     "158866": "TextEventsGateObject",
     "159023": "TextEventsGateForm",

@@ -651,6 +651,7 @@
     "241774": "mace_swinger_body_box",
     "241782": "mace_swinger_anims",
     "241790": "mace_swinger_attack_anims",
+    "241946": "round_spinner_anim",
     "241980": "SpawnRoundSpinner",
     "242023": "RoundSpinnerObject",
     "242078": "RoundSpinnerFrame1",

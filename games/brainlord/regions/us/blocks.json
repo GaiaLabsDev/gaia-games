@@ -1547,7 +1547,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_147CB7": { "start": 1342647, "end": 1342699, "type": "frame_def" },
-                "anim_def_147CEB": { "start": 1342699, "end": 1342704, "type": "anim_def" },
+                "magnet_sphere_anim": { "start": 1342699, "end": 1342704, "type": "anim_def" },
                 "anim_def_147CF0": { "start": 1342704, "end": 1342709, "type": "anim_def" },
                 "SpawnMagnetSphere": { "start": 1342709, "end": 1343191, "type": "Code" },
                 "tile_box_147ED7": { "start": 1343191, "end": 1343207, "type": "tile_box" },
@@ -1694,7 +1694,7 @@
                 "anim_def_026B59": { "start": 158553, "end": 158810, "type": "anim_def" },
                 "anim_def_026C5A": { "start": 158810, "end": 158851, "type": "anim_def" },
                 "anim_def_026C83": { "start": 158851, "end": 158884, "type": "anim_def" },
-                "anim_def_026CA4": { "start": 158884, "end": 158893, "type": "anim_def" },
+                "warp_gate_use_anim": { "start": 158884, "end": 158893, "type": "anim_def" },
                 "anim_def_026CAD": { "start": 158893, "end": 158902, "type": "anim_def" },
                 "TextFn4EWarpGate": { "start": 158902, "end": 161683, "type": "Code" }
             }
@@ -2633,7 +2633,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_03B0C6": { "start": 241862, "end": 241946, "type": "frame_def" },
-                "anim_def_03B11A": { "start": 241946, "end": 241963, "type": "anim_def" },
+                "round_spinner_anim": { "start": 241946, "end": 241963, "type": "anim_def" },
                 "anim_def_03B12B": { "start": 241963, "end": 241980, "type": "anim_def" },
                 "SpawnRoundSpinner": { "start": 241980, "end": 242644, "type": "Code" },
                 "tile_box_03B3D4": { "start": 242644, "end": 242660, "type": "tile_box" },
@@ -2719,8 +2719,8 @@
             "index": 3840,
             "parts": {
                 "frame_def_14702E": { "start": 1339438, "end": 1339814, "type": "frame_def" },
-                "anim_def_1471A6": { "start": 1339814, "end": 1339955, "type": "anim_def" },
-                "anim_def_147233": { "start": 1339955, "end": 1339972, "type": "anim_def" },
+                "sand_worm_emerge_anim": { "start": 1339814, "end": 1339955, "type": "anim_def" },
+                "sand_worm_sink_anim": { "start": 1339955, "end": 1339972, "type": "anim_def" },
                 "sand_worm_out_loop_anim": { "start": 1339972, "end": 1339989, "type": "anim_def" },
                 "SpawnSandWorm": { "start": 1339989, "end": 1340201, "type": "Code" },
                 "box_147329": { "start": 1340201, "end": 1340217, "type": "box" },
