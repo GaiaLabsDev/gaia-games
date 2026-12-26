@@ -89,7 +89,7 @@ The graphics are 50 files, `spritegfx_<address>` (`BitmapRaw`). Six enemy graphi
 | `1C` | `SpawnLaserTurretB` | 52 | 12 | 100 | 13 in 3 | Laser turret, other direction | S G |
 | `1D` | `SpawnTetsujin` | 50 | 14 | 200 | 21 in 8 | Tetsujin | S G |
 | `1E` | `SpawnMimicChest` | 52 | 42 | 200 | 3 in 3 | Mimic chest | S G |
-| `1F` | `SpawnType1F` | 56 | 47 | 100 | 31 in 5 | *knife fighter*; probably the guide's Ouk (100 gold, road to Toronto), not named | S |
+| `1F` | `SpawnKnifeFighter` | 56 | 47 | 100 | 31 in 5 | *knife fighter*; probably the guide's Ouk (100 gold, road to Toronto), not named | S |
 | `20` | `SpawnHunchback` | 7 | 3 | 200 | 33 in 4 | Hunchback | S G |
 | `21` | `SpawnGhostWarrior` | 120 | 88 | 300 | 31 in 6 | Ghost warrior | S G |
 | `22` | `SpawnPigDrummer2` | 66 | 40 | 200 | 33 in 7 | recolour of `17` | S |

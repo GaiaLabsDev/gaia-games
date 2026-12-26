@@ -7,7 +7,7 @@ Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is
 - The borders are places that no private reference crosses (`local/brainlord/scripts/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
 - Blocks are contiguous and stay at their original address, so the split does not change the ROM. Three blocks run over the end of a 32 KB page (`player_helpers`, `triggers`, `harpy`): they are marked `crossPage` and keep their place when the rest moves.
 - A block is in an area's group when only rooms of that area use it, and has a scene when only one room does. "Type" is the object type of [object-types.md](object-types.md), "event" and "trigger" are the numbers of [room-loading.md](room-loading.md).
-- Names say what the code was read to do. Numbered names (`event_0c`, `enemy_1f`) are not identified further.
+- Names say what the code was read to do. Numbered names (`event_0c`, `knife_fighter`) are not identified further.
 
 133 of 174 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). The reason for each pinned block, read from the listing:
 
@@ -245,7 +245,7 @@ People and enemies used in several areas
 | `$C3:6A30` | 2368 | `woodnor` |  |  | types 18, 29, 2F |
 | `$C3:7370` | 1901 | `armored_giant` |  |  | types 19, 30 |
 | `$C3:7ADD` | 1107 | `enemy_1a` | yes |  | type 1A |
-| `$C3:8CF3` | 1008 | `enemy_1f` |  |  | type 1F |
+| `$C3:8CF3` | 1008 | `knife_fighter` |  |  | type 1F |
 | `$C3:90E3` | 1620 | `hunchback` |  |  | types 20, 2A |
 | `$C3:9737` | 1356 | `ghost_warrior` |  |  | type 21 |
 | `$C3:9EE7` | 1959 | `skeleton` | yes |  | types 23, 31 |

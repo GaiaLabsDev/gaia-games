@@ -6,7 +6,7 @@
     "arena_ghost_warrior_attack_reach_boxes": "By direction (from +$60): ArenaGhostWarriorStep puts the box of its direction in +$50 before ArenaMoveStep; the same reach as the field enemy.",
     "arena_hunchback_attack_boxes": "By direction: the box used on anim step 2 of the attack, as for the field enemy.",
     "arena_hunchback_attack_reach_boxes": "By direction (from +$60): ArenaHunchbackStep puts the box of its direction in +$50 before ArenaMoveStep; the same reach as the field enemy.",
-    "arena_knife_fighter_anims": "The animations of enemy 1F (enemy_1f_anims). The other arena fighters also use the animations of their field enemy.",
+    "arena_knife_fighter_anims": "The animations of enemy 1F (knife_fighter_anims). The other arena fighters also use the animations of their field enemy.",
     "arena_knife_fighter_attack_boxes": "By direction: the box used on anim step 2 of the attack, as for the field enemy.",
     "arena_knife_fighter_attack_reach_boxes": "By direction (from +$60): ArenaKnifeFighterStep puts the box of its direction in +$50 before ArenaMoveStep; the same reach as the field enemy.",
     "arena_knife_fighter_boxes": "Entry 0 is both its +$53 and +$56 box; entry 1 ($20 on each side) has no reader by label.",

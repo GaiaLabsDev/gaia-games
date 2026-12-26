@@ -2354,18 +2354,18 @@
                 "enemy_1a_near_box": { "start": 229160, "end": 229168, "type": "box" }
             }
         },
-        "enemy_1f": {
+        "knife_fighter": {
             "index": 3840,
             "parts": {
                 "frame_def_038CF3": { "start": 232691, "end": 232967, "type": "frame_def" },
-                "enemy_1f_up_anim": { "start": 232967, "end": 233087, "type": "anim_def" },
-                "SpawnType1F": { "start": 233087, "end": 233595, "type": "Code" },
-                "enemy_1f_tile_box": { "start": 233595, "end": 233611, "type": "tile_box" },
-                "enemy_1f_body_box": { "start": 233611, "end": 233619, "type": "box" },
-                "enemy_1f_anims": { "start": 233619, "end": 233627, "type": "&anim_def$C3" },
-                "enemy_1f_attack_anims": { "start": 233627, "end": 233635, "type": "&anim_def$C3" },
-                "enemy_1f_attack_reach_boxes": { "start": 233635, "end": 233667, "type": "box" },
-                "enemy_1f_attack_boxes": { "start": 233667, "end": 233699, "type": "box" }
+                "knife_fighter_up_anim": { "start": 232967, "end": 233087, "type": "anim_def" },
+                "SpawnKnifeFighter": { "start": 233087, "end": 233595, "type": "Code" },
+                "knife_fighter_tile_box": { "start": 233595, "end": 233611, "type": "tile_box" },
+                "knife_fighter_body_box": { "start": 233611, "end": 233619, "type": "box" },
+                "knife_fighter_anims": { "start": 233619, "end": 233627, "type": "&anim_def$C3" },
+                "knife_fighter_attack_anims": { "start": 233627, "end": 233635, "type": "&anim_def$C3" },
+                "knife_fighter_attack_reach_boxes": { "start": 233635, "end": 233667, "type": "box" },
+                "knife_fighter_attack_boxes": { "start": 233667, "end": 233699, "type": "box" }
             }
         },
         "hunchback": {
