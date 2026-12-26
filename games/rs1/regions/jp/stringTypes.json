@@ -298,5 +298,75 @@
         ]
       }
     }
+  },
+  "StaffString": {
+    "delimiter": "¦",
+    "layers": [
+      {
+        "map": [
+          " ",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
+      }
+    ],
+    "commands": {
+      "ATTR4": {
+        "id": 250,
+        "types": []
+      },
+      "WAIT": {
+        "id": 251,
+        "types": [
+          "Byte"
+        ]
+      },
+      "DELAY": {
+        "id": 252,
+        "types": [
+          "Byte"
+        ]
+      },
+      "DELAY2": {
+        "id": 253,
+        "types": []
+      },
+      "END": {
+        "id": 254,
+        "types": [
+          "Byte"
+        ],
+        "halt": true
+      },
+      "N": {
+        "id": 255,
+        "types": [],
+        "newline": true
+      }
+    }
   }
 }
