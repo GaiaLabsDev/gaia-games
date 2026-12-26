@@ -938,7 +938,7 @@
                 "code_07E04B": { "start": 516171, "end": 516520, "type": "Code" },
                 "code_07E1A8": { "start": 516520, "end": 516584, "type": "Code" },
                 "code_07E1E8": { "start": 516584, "end": 516603, "type": "Code" },
-                "binary_07E1FB": { "start": 516603, "end": 517062, "type": "Binary" },
+                "code_07E1FB": { "start": 516603, "end": 517062, "type": "Code" },
                 "code_07E3C6": { "start": 517062, "end": 518611, "type": "Code" },
                 "code_07E9D3": { "start": 518611, "end": 518762, "type": "Code" },
                 "code_07EA6A": { "start": 518762, "end": 518982, "type": "Code" },
