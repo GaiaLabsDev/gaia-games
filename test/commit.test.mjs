@@ -2,12 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
 import { commit, commitGame, gateProblems, lastCommit } from '../scripts/commit.mjs';
-import { mustPass, mustPassAt } from '../scripts/results.mjs';
+import { folderId, mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
 import { openRequests, setupChecks } from '../scripts/start.mjs';
 
@@ -96,6 +96,17 @@ test('a region must pass once it did, in a release or at a commit, with the same
     release({ rom: '0', result: 'unfinished' }); assert.equal(mustPass(root, 'one', 'us'), false);
     release({ rom: '0', result: 'pass' }); assert.equal(mustPass(root, 'one', 'us'), true);
     release({ rom: '0', result: 'fail', passedSince: '1.0.0' }); assert.equal(mustPass(root, 'one', 'us'), true);
+}));
+
+test('the ID of a folder sees a change of the same size, made at the moment of the commit', () => repository(({ root, git, write }) => {
+    // Git compares the content of such a file only while the index is not newer than it
+    const at = 1_700_000_000, file = join(root, 'games/one/a.json'), stamp = path => utimesSync(path, at, at);
+    git('config', 'core.checkStat', 'minimal'); git('config', 'core.trustctime', 'false');
+    stamp(file); git('add', '.');
+    const before = folderId(root, 'one');
+    assert.equal(before, git('rev-parse', 'HEAD:games/one').trim());
+    write('games/one/a.json', '2'); stamp(file); stamp(join(root, '.git/index'));
+    assert.notEqual(folderId(root, 'one'), before);
 }));
 
 test('an older map must pass what it passed then, not what it passes today', () => repository(({ root, git, write }) => {
