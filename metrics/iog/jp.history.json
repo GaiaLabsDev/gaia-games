@@ -3,6 +3,7 @@
   "game": "iog",
   "region": "jp",
   "entries": [
-    {"date":"2026-12-26","folder":"d8267fd1280fe45ea0dab73e25c89a26b1a4d302","stage":"started","test":"pass","mapped":2081762,"of":2097152,"binary":15390,"verified":1985518,"disputed":59904,"named":3582,"labels":12220,"noted":1375,"routines":4925,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-26","folder":"d8267fd1280fe45ea0dab73e25c89a26b1a4d302","stage":"started","test":"pass","mapped":2081762,"of":2097152,"binary":15390,"verified":1985518,"disputed":59904,"named":3582,"labels":12220,"noted":1375,"routines":4925,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-26","folder":"d8267fd1280fe45ea0dab73e25c89a26b1a4d302","stage":"started","test":"pass","mapped":2081762,"of":2097152,"binary":15390,"verified":1986424,"disputed":59904,"named":3582,"labels":12220,"noted":1375,"routines":4925,"reviewedByPeople":0,"reviewedByAgents":0}
   ]
 }
