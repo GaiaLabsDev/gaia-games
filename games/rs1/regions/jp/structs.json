@@ -2846,5 +2846,6 @@
   "scene_sprite_piece": {"types":["Byte","Byte","Byte","Byte"]},
   "scene_sprite_frame": {"types":["Byte","Byte","scene_sprite_piece[@1]"]},
   "scene_frame_step": {"types":["Word","Word"]},
-  "scene_object_template": {"types":["Byte","Byte","Byte","Byte","Byte","&scene_frame_step","Byte","Byte","Byte"]}
+  "scene_object_template": {"types":["Byte","Byte","Byte","Byte","Byte","&scene_frame_step","Byte","Byte","Byte"]},
+  "palette_fade_step": {"types":["Byte","Byte","Byte"]}
 }

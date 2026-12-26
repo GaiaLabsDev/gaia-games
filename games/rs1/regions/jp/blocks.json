@@ -833,7 +833,7 @@
             "scene": "display_objects",
             "parts": {
                 "PaletteLoadBank15": { "start": 87632, "end": 88336, "type": "Code" },
-                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "Byte" },
+                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "palette_fade_step" },
                 "PaletteColorAdjust": { "start": 88792, "end": 89657, "type": "Code" }
             }
         },
