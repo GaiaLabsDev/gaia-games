@@ -672,7 +672,7 @@ Variables that the code uses all the time and that have no name yet:
 | $1684 | `textFlags` | Bit 0: WRAM text pool; bit 1: name entry; bit 2: spell target |
 | $16BC | `glyphDelay` | Frames per character |
 | $1700 | `soundCommand` | 4 bytes read by $04:8139 |
-| $1A00 | `oamShadow` | 512 bytes |
+| $1A00 | `oamBuildBuffer` | 512 bytes |
 | $1C00 | `oamShadowHigh` | 32 bytes |
 | $7E:A300 | `partyPath` | Written by MOVE $20 |
 | $7E:A400 | `npcPaths` | 16 bytes per NPC: count, steps |
@@ -1363,7 +1363,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C3E9 | `Bank02_FarCall_D95E` | `InitSpritePool_Far` | `InitSpritePool_Far` | read |
 | $C3EE | `Bank02_FarCall_DCEE` | `RebuildOamShadow_Far` | `RebuildOamShadow_Far` | read |
 | $C3F3 | `Bank02_FarCall_DC71` | `RefreshAllSpriteRecords_Far` | `RefreshAllSpriteRecords_Far` | read |
-| $C3F8 | `Bank02_FarCall_DC15` | `UploadOamShadow_Far` | `UploadOamShadow_Far` | read |
+| $C3F8 | `Bank02_FarCall_DC15` | `OamBuildCopy_Far` | `OamBuildCopy_Far` | read |
 | $C3FD | `FUN_00c3fd` | `SetSpriteAttr_Far` | `SetSpriteAttr_Far` | kept |
 | $C402 | `FUN_00c402` | `CommitSpriteRecord_Far` | `CommitSpriteRecord_Far` | kept |
 | $C407 | `Bank02_FarCall_DB90` | `FreeSpriteRecord_Far` | `FreeSpriteRecord_Far` | read |
@@ -1714,8 +1714,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $DBD3 | `Bank09_CommitSpriteRecord` | `CommitSpriteRecord` | `CommitSpriteRecord` | kept |
 | $DBED | `Bank09_Thunk_DBED` | `SetSpriteAttr_Entry` | `SetSpriteAttr_Entry` | kept |
 | $DBF1 | `Bank09_SetSpriteAttr` | `SetSpriteAttr` | `SetSpriteAttr` | kept |
-| $DC15 | `Bank09_Thunk_DC15` | `UploadOamShadow_Entry` | `UploadOamShadow_Entry` | kept |
-| $DC19 | `Bank09_UploadOamShadow` | `UploadOamShadow` | `UploadOamShadow` | kept |
+| $DC15 | `Bank09_Thunk_DC15` | `OamBuildCopy_Entry` | `OamBuildCopy_Entry` | kept |
+| $DC19 | `Bank09_UploadOamShadow` | `OamBuildCopy` | `OamBuildCopy` | kept |
 | $DC71 | `Bank09_Thunk_DC71` | `RefreshAllSpriteRecords_Entry` | `RefreshAllSpriteRecords_Entry` | kept |
 | $DC75 | `Bank09_RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | `RefreshAllSpriteRecords` | kept |
 | $DCDF | `Bank09_CompareRecordField08` | `CompareRecordField08` | `CompareRecordField08` | probable |

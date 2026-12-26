@@ -414,7 +414,7 @@
     "8356330": "spriteWindowNodes",
     "8356332": "spriteWindowNodeFree",
     "8356334": "spriteRecords",
-    "8356336": "oamShadow",
+    "8356336": "oamBuildBuffer",
     "8356338": "spriteRecordsDirty",
     "8356340": "paletteShadow",
     "8356342": "displayObjectTable",

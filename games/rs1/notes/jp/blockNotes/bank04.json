@@ -6,7 +6,7 @@
     "display_object_palettes": "Bodies of the display script palette op PaletteB, ObjectSpriteRebuild (the sprite of a display object rebuilt from a layout), linked sprites and object counters.",
     "display_object_pool": "The display object table (displayObjectTable): allocate an object, build its sprite pair and palette, and queue its descriptor for upload to VRAM.",
     "mem_copy_chunked": "MemCopyChunked: the block copy of the display engine (MVN between any two banks), used to fill and copy the $7F buffers (tiles, palettes, the sprite buffer to the OAM shadow at $1A00). The block was called vram_transfers: it writes no VRAM.",
-    "oam_sprites": "The sprite records of the display engine (spriteRecords): allocate, change and free them, and rebuild and upload the OAM shadow (oamShadow) when one changed.",
+    "oam_sprites": "The sprite records of the display engine (spriteRecords): allocate, change and free them, rebuild the OAM image in the heap buffer that oamBuildBuffer points to when one changed, and copy it to the OAM shadow at $00:1A00 that the NMI sends (OamDmaQueue).",
     "palette_buffers": "Rotate, save and restore of the two palettes whose addresses are in palette819A and palette819C, and the queue of their rows for upload.",
     "palette_slots": "The palette shadow of the display engine (paletteShadow): claim and free a 32-byte palette, queue it for CGRAM, rotate it, save and restore it from its backup.",
     "sprite_frame_table": "data_09A875 ($09:A875, 1931 bytes, no reader found), then sprite_frame_pointers and sprite_frames, the frames that ObjectLoadFrame and SpriteCanvasBuild read, and 1 KB with no reader (unread_bc00).",

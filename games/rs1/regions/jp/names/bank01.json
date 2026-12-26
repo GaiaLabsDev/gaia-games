@@ -338,7 +338,7 @@
     "82921": "InitSpritePool_Far",
     "82926": "RebuildOamShadow_Far",
     "82931": "RefreshAllSpriteRecords_Far",
-    "82936": "UploadOamShadow_Far",
+    "82936": "OamBuildCopy_Far",
     "82941": "SetSpriteAttr_Far",
     "82946": "CommitSpriteRecord_Far",
     "82951": "FreeSpriteRecord_Far",

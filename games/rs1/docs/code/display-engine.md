@@ -48,13 +48,13 @@ The ops, by group (one block each):
 
 ## Frames and the IRQ
 
-The engine draws in the IRQ. IrqFrameHandler, unless displayUpdateLock is set, sends the transfer queue (ProcessTransferQueue) and the OAM shadow (UploadOamShadow); then it counts irqFrameCount, waits for the next frame, writes the BG1 and BG2 scroll shadows and the INIDISP and COLDATA shadows (FrameDisplayUpdate) and releases the sent transfer entries. Code that changes OAM, the queue or objects raises displayUpdateLock around the change. WaitIrqFrame lets a script loop wait for the next IRQ frame.
+The engine draws in the IRQ. IrqFrameHandler, unless displayUpdateLock is set, sends the transfer queue (ProcessTransferQueue) and the OAM shadow (OamBuildCopy); then it counts irqFrameCount, waits for the next frame, writes the BG1 and BG2 scroll shadows and the INIDISP and COLDATA shadows (FrameDisplayUpdate) and releases the sent transfer entries. Code that changes OAM, the queue or objects raises displayUpdateLock around the change. WaitIrqFrame lets a script loop wait for the next IRQ frame.
 
 ## Pools
 
 DisplayEngineInitPools sets up, all from the heap: the transfer queue (8 entries), the sprite records and the OAM shadow, the tilemap buffers, the display object table, the map layer (mapBuffer, windowViewSlots, the map layer palette), the sprite windows, and (SpriteBuffersInit) object slots, sprite chains, the canvas cache, the descriptor slots and the two sprite palettes. The heap block map is heapMap ($7F:8080).
 
-- **Sprites:** a frame from sprite_frame_table is measured, drawn into a canvas and placed as a chain of hardware sprites (ObjectLoadFrame, sprite_canvas). Sprite records are rebuilt into oamShadow when spriteRecordsDirty is set.
+- **Sprites:** a frame from sprite_frame_table is measured, drawn into a canvas and placed as a chain of hardware sprites (ObjectLoadFrame, sprite_canvas). Sprite records are rebuilt into oamBuildBuffer when spriteRecordsDirty is set.
 - **Palettes:** paletteShadow holds 32-byte palettes with a backup $200 bytes later; PaletteAlloc claims one in a range, PaletteRotate, PaletteSave and PaletteRestore work on it, PaletteQueueUpload sends it to CGRAM.
 - **Windows:** a window object (window_objects) is a picture made of parts copied into a tile buffer (window_tiles) and placed in the map buffer (map_buffer), up to 5 at once; WindowDissolveStep clears it pixel by pixel.
 - **Formation grid and actor slots:** see formation_grid and actor_slots; FormationSelect picks a formation from the formation tables in bank $1E.
@@ -70,7 +70,7 @@ DisplayEngineInitPools sets up, all from the heap: the transfer queue (8 entries
 | HeapInit, HeapAlloc, HeapFree | display_object_runtime | The heap at $7F:8264 and up |
 | IrqFrameHandler | display_irq | Uploads and register writes once per frame |
 | ProcessTransferQueue | vram_transfer_queue | Sends queued VRAM transfers |
-| RebuildOamShadow, UploadOamShadow | oam_sprites | Sprite records to OAM |
+| RebuildOamShadow, OamBuildCopy | oam_sprites | Sprite records to OAM |
 | PaletteAlloc, PaletteQueueUpload | palette_slots | Palettes in the shadow and to CGRAM |
 | FormationSelect, FormationStep | formation_grid | Picks a formation, moves the grid |
 | ActorSlotsFrame | actor_slots | Per-frame step of the 6 actor slots (blinking of the selected one) |
