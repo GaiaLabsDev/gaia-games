@@ -1,0 +1,4 @@
+{
+    "binary_088CCB": "Script commands, then from $08:8CDC a run of the kind C2 20 40 00 4C 08 C6 04 C7 FF followed by letter-like bytes, and the actor header at $08:8D06. The same run (4C 08 C6 04 C7 FF and bytes that read as letters) stands in several script banks (09B876, 0AD46B, 15C16B, 16C6A5, 17B06B, 17B755, 13A9F8): it is not dialog that text-runs.mjs accepts, and no reader was found. Settle: a breakpoint on reads of one of them in GaiaMesen.",
+    "binary_08D606": "Script commands (COP $3B, $21, $BC, RTL ...) mixed with a run of the kind noted at binary_088CCB. Not decoded as a whole."
+}

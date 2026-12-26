@@ -1,0 +1,4 @@
+{
+    "binary_138CDE": "37 bytes of $FF between two routines: unused space.",
+    "binary_13A9F8": "Script commands (COP $3C, $A7, RTL) and a run of the kind noted at $08:8CCB."
+}

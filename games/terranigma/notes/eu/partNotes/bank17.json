@@ -1,0 +1,6 @@
+{
+    "binary_17B06B": "A run of the kind noted at $08:8CCB; a spawn_body points at +$12, an actor header there.",
+    "binary_17B755": "A branch, COP $1B/$1F, RTL, then a run of the kind noted at $08:8CCB.",
+    "binary_17BC9B": "Nine byte pairs (05 87, 04 86, 03 85 ... 00 80): a count and a value each, like a run-length list. No reader found.",
+    "binary_17BCBA": "Byte pairs 03 FF, 03 FE, 03 FD ...: a count and a falling value, as binary_17BC9B. No reader found."
+}
