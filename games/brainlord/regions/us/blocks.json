@@ -1832,7 +1832,7 @@
             "index": 3840,
             "parts": {
                 "frame_def_144749": { "start": 1328969, "end": 1328990, "type": "frame_def" },
-                "anim_def_14475E": { "start": 1328990, "end": 1328995, "type": "anim_def" },
+                "path_platform_anim": { "start": 1328990, "end": 1328995, "type": "anim_def" },
                 "Event09": { "start": 1328995, "end": 1329620, "type": "Code" }
             }
         },

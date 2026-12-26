@@ -933,6 +933,7 @@
     "anim_def_143D37": "push_block_shake_vertical_anim",
     "anim_def_143D48": "push_block_shake_horizontal_anim",
     "anim_def_143D59": "push_block_anim",
+    "anim_def_14475E": "path_platform_anim",
     "anim_def_1449FE": "moving_platform_anim",
     "anim_def_144A07": "moving_platform_ridden_anim",
     "anim_def_144C40": "steered_platform_anim",
