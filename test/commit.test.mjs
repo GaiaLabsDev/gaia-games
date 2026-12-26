@@ -78,6 +78,19 @@ test('commit runs the gate first, records it, and commits local/<game> too', () 
     assert.throws(() => commit(root, 'one', 'm', { log, gate: () => passed }), /this is main/);
 }));
 
+test('commit refuses a requests.md written back from before, ahead of the gate', () => repository(({ root, git, write }) => {
+    const local = join(root, 'local/one'), lgit = (...args) => execFileSync('git', args, { cwd: local, encoding: 'utf-8' });
+    initLocal(root, 'one', {});
+    lgit('config', 'user.name', 'Test'); lgit('config', 'user.email', 'test@example.invalid');
+    write('local/one/plans/requests.md', '- [ ] R1 {released abc} a\n  Kit (2026-12-26, released): in dev.\n');
+    lgit('add', '.'); lgit('commit', '-qm', 'requests');
+    write('local/one/plans/requests.md', '- [ ] R1 {open} a\n'); write('games/one/a.json', '2');
+    let gated = false;
+    assert.throws(() => commit(root, 'one', 'm', { log: () => {}, gate: () => { gated = true; return passed; } }), /R1 went from \{released\} back to \{open\}[^]*npm run request/);
+    assert.equal(gated, false);
+    assert.equal(git('log', '--format=%s').trim(), 'start');
+}));
+
 test('a region that never passed may fail what failed before, and nothing else', () => {
     const gate = (us, jp) => ({ check: true, must: { us: true, jp: false }, regions: { us: { build: us }, jp: { build: jp } } });
     assert.deepEqual(gateProblems(gate(true, false), null), []);

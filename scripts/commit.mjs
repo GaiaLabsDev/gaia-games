@@ -11,6 +11,10 @@
 //    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
 // 3. Commits local/<game>/ with the same message, when that is a Git repository of its own.
 //
+// First it refuses a change to plans/requests.md or plans/messages.md that goes backwards since their last commit (a
+// status, a tick, a signed line): `npm run request` and `npm run message` commit each change of theirs at once, so such
+// a change comes from an older copy of the file written back.
+//
 // It never pushes, and refuses to commit on main.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -20,6 +24,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { localDir } from './local.mjs';
 import { writeReport } from './metrics.mjs';
+import { planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 
@@ -100,6 +105,8 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
     const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
+    const plan = planProblems(local);
+    if (plan.length) throw new Error(`nothing committed: a change to the plan files of local/${id} goes backwards, as when an older copy of the whole file was written back:\n  ${plan.join('\n  ')}\nPut back what is gone (git -C ${local} diff), and change requests and messages with npm run request and npm run message only`);
     let made = null, last, tools, result;
     if (changed()) {
         const before = fingerprint(root, path);

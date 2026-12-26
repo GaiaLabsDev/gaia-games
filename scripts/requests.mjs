@@ -1,21 +1,13 @@
 // Requests for the tools (local/<game>/plans/requests.md) and the changes of the tools for mapping agents
-// (CHANGES.md of @gaialabs/analysis). gaia-kit reads the same two formats in its scripts/requests.mjs: keep them in step.
+// (CHANGES.md of @gaialabs/analysis). Both are read by @gaialabs/analysis, which gaia-kit uses too. Change requests
+// with `npm run request` (scripts/plans.mjs), never by hand.
 //
 //   - [ ] R1 {built tools/iog-r1 a1b2c3d} `blocks`: what is wrong
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ENTRY = /^- \[( |x)\] (?:(R\d+)\b\s*)?(?:\{([^}]*)\}\s*)?(.*)$/;
-
-/** Every entry of a requests.md: { short, done, status, words, title, text }. `status` is "open" without a tag */
-export function parseRequests(text) {
-    return text.split(/\r?\n/).flatMap(line => {
-        const m = ENTRY.exec(line);
-        if (!m) return [];
-        const [, mark, short = null, tag = '', title] = m, [status = 'open', ...words] = tag.trim().split(/\s+/).filter(Boolean);
-        return [{ short, done: mark === 'x', status, words, title, text: line.slice(6) }];
-    });
-}
+/** Every entry of a requests.md: { short, done, status, words, title, text, body }. `status` is "open" without a tag */
+export { parseRequests } from '@gaialabs/analysis';
 
 /** The entries of CHANGES.md, newest first: { heading, ids, body }. A heading is "## <date> · [<game>-R<n>, ...] · <topic>" */
 export function parseChanges(text) {
