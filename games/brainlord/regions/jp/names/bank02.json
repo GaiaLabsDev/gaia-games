@@ -468,6 +468,7 @@
     "162262": "DoorCheck",
     "162543": "DoorFind",
     "162574": "DoorCheckNext",
+    "162612": "trigger_direction_bits",
     "162616": "Trigger02Text",
     "162685": "MapSetBlock",
     "162763": "DoorCellSet",

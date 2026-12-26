@@ -400,9 +400,9 @@
                 "DebugFlagToggle": { "start": 123108, "end": 123511, "type": "Code" },
                 "debug_digit_steps": { "start": 123511, "end": 123515, "type": "Byte" },
                 "DebugMenuItems": { "start": 123515, "end": 123826, "type": "Code" },
-                "code_table_01E3B2": { "start": 123826, "end": 123832, "type": "@Code" },
+                "debug_sound_play_routines": { "start": 123826, "end": 123832, "type": "@Code" },
                 "DebugMusicPlay": { "start": 123832, "end": 124439, "type": "Code" },
-                "code_table_01E617": { "start": 124439, "end": 124445, "type": "@Code" },
+                "debug_level_routines": { "start": 124439, "end": 124445, "type": "@Code" },
                 "DebugMenuRecordInput": { "start": 124445, "end": 125144, "type": "Code" },
                 "debug_task_handlers": { "start": 125144, "end": 125150, "type": "@Code" },
                 "DebugTaskOn": { "start": 125150, "end": 125929, "type": "Code" },
@@ -451,7 +451,7 @@
                 "windows_140815": { "start": 1312789, "end": 1312839, "type": "window" },
                 "save_menu_handlers": { "start": 1312839, "end": 1312851, "type": "@Code" },
                 "save_menu_new_game_handlers": { "start": 1312851, "end": 1312854, "type": "@Code" },
-                "code_table_140856": { "start": 1312854, "end": 1312860, "type": "@Code" },
+                "save_menu_choice_routines": { "start": 1312854, "end": 1312860, "type": "@Code" },
                 "file_menu_continue_erase": { "start": 1312860, "end": 1312870, "type": "menu_2" },
                 "file_menu_beginning": { "start": 1312870, "end": 1312877, "type": "menu_1" },
                 "file_menu_all": { "start": 1312877, "end": 1312893, "type": "menu_4" },
@@ -877,7 +877,7 @@
                 "stop_spell_start_offsets": { "start": 256564, "end": 256580, "type": "Word" },
                 "box_03EA44": { "start": 256580, "end": 256588, "type": "box" },
                 "SpellGhost": { "start": 256588, "end": 257476, "type": "Code" },
-                "anim_table_03EDC4": { "start": 257476, "end": 257484, "type": "&anim_def$C3" },
+                "ghost_spell_anims": { "start": 257476, "end": 257484, "type": "&anim_def$C3" },
                 "spell_move_table": { "start": 257484, "end": 257564, "type": "Word" },
                 "box_03EE1C": { "start": 257564, "end": 257572, "type": "box" },
                 "box_03EE24": { "start": 257572, "end": 257580, "type": "box" },
@@ -1707,7 +1707,7 @@
                 "frame_def_027944": { "start": 162116, "end": 162319, "type": "frame_def" },
                 "anim_def_027A0F": { "start": 162319, "end": 162352, "type": "anim_def" },
                 "DoorCheckObject": { "start": 162352, "end": 162752, "type": "Code" },
-                "bytes_027BC0": { "start": 162752, "end": 162756, "type": "Byte" },
+                "trigger_direction_bits": { "start": 162752, "end": 162756, "type": "Byte" },
                 "Trigger02Text": { "start": 162756, "end": 163843, "type": "Code" }
             }
         },
@@ -1985,7 +1985,7 @@
                 "box_039E9F": { "start": 237215, "end": 237223, "type": "box" },
                 "box_039EA7": { "start": 237223, "end": 237231, "type": "box" },
                 "pig_drummer_2_anims": { "start": 237231, "end": 237239, "type": "&anim_def$C3" },
-                "anim_table_039EB7": { "start": 237239, "end": 237263, "type": "&anim_def$C3" },
+                "pig_drummer_2_move_anims": { "start": 237239, "end": 237263, "type": "&anim_def$C3" },
                 "box_039ECF": { "start": 237263, "end": 237279, "type": "box" },
                 "box_039EDF": { "start": 237279, "end": 237287, "type": "box" }
             }
@@ -2021,7 +2021,7 @@
                 "Event12": { "start": 1332995, "end": 1333588, "type": "Code" },
                 "words_145954": { "start": 1333588, "end": 1333604, "type": "Word" },
                 "words_145964": { "start": 1333604, "end": 1333620, "type": "Word" },
-                "bytes_145974": { "start": 1333620, "end": 1333624, "type": "Byte" }
+                "event12_direction_bits": { "start": 1333620, "end": 1333624, "type": "Byte" }
             }
         },
         "events_1b_1c": {
@@ -2552,7 +2552,7 @@
                 "Event17GfxShare": { "start": 1336440, "end": 1336856, "type": "Code" },
                 "event17_block_offsets": { "start": 1336856, "end": 1336898, "type": "Byte" },
                 "ArenaFighterSpawn": { "start": 1336898, "end": 1337034, "type": "Code" },
-                "pointer_table_1466CA": { "start": 1337034, "end": 1337082, "type": "@anim_def" }
+                "arena_fighter_down_anims": { "start": 1337034, "end": 1337082, "type": "@anim_def" }
             }
         }
     },

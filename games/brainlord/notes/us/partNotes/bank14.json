@@ -1,5 +1,6 @@
 {
     "arena_armored_giant_front_boxes": "One box by direction (+$60: up, right, down, left), reaching $20-$40 pixels in front; put in +$50 on each step that does not wait.",
+    "arena_fighter_down_anims": "Facing-down animation of each fighter ArenaFighterSpawnObject can show, two entries per fighter.",
     "arena_knife_fighter_anims": "The animations of enemy 1F (enemy_1f_anims). The other arena fighters also use the animations of their field enemy.",
     "arena_knife_fighter_boxes": "Entry 0 is both its +$53 and +$56 box; entry 1 ($20 on each side) has no reader by label.",
     "arena_pig_drummer_body_box": "Its +$53 box, which the opponent tests (ArenaHitBox1). The arena fighters' body boxes are the same size as those of the field enemies.",
@@ -227,6 +228,7 @@
     "Event11Draw": "Draws the object.",
     "Event11GfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "Event12": "Load event type $12.",
+    "event12_direction_bits": "Bit of each direction (up 8, right 4, down 2, left 1), as trigger_direction_bits, for Event12Step1.",
     "Event12BlockMoveEnd": "Puts the position back and moves on.",
     "Event12GfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "Event12Step1": "Handler step; set by code_145734.",
@@ -392,6 +394,7 @@
     "save_erased_one_menu": "Window with the text word_memory2erased.",
     "save_file_addresses": "Addresses of the save files: file 1, file 2 and the second copy of each.",
     "save_game_mark": "Text brain0us, the mark of the game. The last two letters mark a file in use.",
+    "save_menu_choice_routines": "The two choices of the save menu at start: continue a saved game or erase one.",
     "save_menu_handlers": "Handlers of the file menu on the title screen: Continue, Beginning (new game), Erase, Copy.",
     "save_slot_bits": "Bit of each save slot (0, 1) in the used-file bits that SaveSlotsUsed puts in $72.",
     "save_slot_line": "Line of a used save slot; SaveMenuSlotsDraw writes the slot's numbers into its copy at $7E:4320.",

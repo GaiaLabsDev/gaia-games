@@ -597,6 +597,7 @@
     "237014": "PigDrummer2Chase",
     "237181": "PigDrummer2AnimByDirection",
     "237231": "pig_drummer_2_anims",
+    "237239": "pig_drummer_2_move_anims",
     "238022": "skeleton_up_anim",
     "238039": "skeleton_right_anim",
     "238056": "skeleton_down_anim",
@@ -845,5 +846,6 @@
     "257401": "SpellDeleteNextFrame",
     "257406": "SpellSpawnTrail",
     "257457": "SpellSpawnTrailObject",
+    "257476": "ghost_spell_anims",
     "257484": "spell_move_table"
 }
