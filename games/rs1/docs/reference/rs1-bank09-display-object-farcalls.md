@@ -60,30 +60,30 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D3E5-$09:D3E8` | 4 | Thunk | `WaitCounterDelta_Entry` | `JSR $09:D3E9; RTL` -> `WaitCounterDelta` |
 | `$09:D3E9-$09:D409` | 33 | Body | `WaitCounterDelta` | WaitOnAB02 helper; returns `A = $7F:81CC - $7F:81CE + 8`. |
 | `$09:D495-$09:D4B4` | 32 | Helper | `AllocSpriteWindowRecord` | Allocates the 32-byte sprite-window record from `$7F:81E8` through `$02:C4C0` with `A=$0120`; writes type 7. |
-| `$09:D4B5-$09:D50F` | 91 | Helper | `AllocNodeChain` | Allocates a node chain from the `$7F:81EC` free list, attaches sprite records through `$DB30`, and frees the chain through `$D510` on failure. |
-| `$09:D510-$09:D541` | 50 | Helper | `FreeNodeChain` | Frees a node chain, releases sprite records through `$DB94`, and pushes nodes onto the `$7F:81EC` free list. |
-| `$09:D542-$09:D57E` | 61 | Helper | `ComputeTilemapOffset` | Computes `((A*$20 + X)*2 + Y)` with the PPU multiplier and returns the tilemap offset in `X`. |
-| `$09:D57F-$09:D5AF` | 49 | Helper | `ComputeRowFactor` | Rounds and halves the 16-bit argument, multiplies through `$4202`/`$4216`, and returns the row factor. |
-| `$09:D5B0-$09:D64F` | 160 | Helper | `EmitTileRecordRect` | Emits a rectangle of tile records through `$D57F` and `$D4B5`. |
+| `$09:D4B5-$09:D50F` | 91 | Helper | `SpriteWindowChainAlloc` | Allocates a node chain from the `$7F:81EC` free list, attaches sprite records through `$DB30`, and frees the chain through `$D510` on failure. |
+| `$09:D510-$09:D541` | 50 | Helper | `SpriteWindowChainFree` | Frees a node chain, releases sprite records through `$DB94`, and pushes nodes onto the `$7F:81EC` free list. |
+| `$09:D542-$09:D57E` | 61 | Helper | `MapBufferRectAddr` | Computes `((A*$20 + X)*2 + Y)` with the PPU multiplier and returns the tilemap offset in `X`. |
+| `$09:D57F-$09:D5AF` | 49 | Helper | `SpriteCountForRect` | Rounds and halves the 16-bit argument, multiplies through `$4202`/`$4216`, and returns the row factor. |
+| `$09:D5B0-$09:D64F` | 160 | Helper | `SpriteWindowChainBuild` | Emits a rectangle of tile records through `$D57F` and `$D4B5`. |
 | `$09:D650-$09:D653` | 4 | Thunk | `SpriteWindowOpen_Entry` | `JSR $09:D654; RTL` -> `SpriteWindowOpen` |
-| `$09:D654-$09:D6F6` | 163 | Body | `SpriteWindowOpen` | OpenSpriteWindow setup; calls `$D495` (`AllocSpriteWindowRecord`), `$D542` (`ComputeTilemapOffset`), `$D5B0` (`EmitTileRecordRect`) and bank-2 helpers. |
+| `$09:D654-$09:D6F6` | 163 | Body | `SpriteWindowOpen` | OpenSpriteWindow setup; calls `$D495` (`AllocSpriteWindowRecord`), `$D542` (`MapBufferRectAddr`), `$D5B0` (`SpriteWindowChainBuild`) and bank-2 helpers. |
 | `$09:D6F7-$09:D6FA` | 4 | Thunk | `SpriteWindowClose_Entry` | `JSR $09:D6FB; RTL` -> `SpriteWindowClose` |
-| `$09:D6FB-$09:D732` | 56 | Body | `SpriteWindowClose` | CloseSpriteWindow teardown; calls `$D510` (`FreeNodeChain`). |
-| `$09:D733-$09:D7EB` | 185 | Helper | `RefreshChildPositions` | Refreshes child sprite positions and calls `$DBF1` per child. |
-| `$09:D7EC-$09:D80F` | 36 | Helper | `CommitChildChain` | Commits the child chain through `$DBD3` per child. |
+| `$09:D6FB-$09:D732` | 56 | Body | `SpriteWindowClose` | CloseSpriteWindow teardown; calls `$D510` (`SpriteWindowChainFree`). |
+| `$09:D733-$09:D7EB` | 185 | Helper | `SpriteWindowChainPlace` | Refreshes child sprite positions and calls `$DBF1` per child. |
+| `$09:D7EC-$09:D80F` | 36 | Helper | `SpriteWindowChainCommit` | Commits the child chain through `$DBD3` per child. |
 | `$09:D810-$09:D827` | 24 | Helper | `SignExtend8To16` | Sign-extends 8-bit `A` to 16-bit. |
 | `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowPlace_Entry` | `JSR $09:D82C; RTL` -> `SpriteWindowPlace` |
-| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowPlace` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`RefreshChildPositions`), `$D7EC` (`CommitChildChain`), `$F4CB` (`BattleUnitAddress`), `$F2E3` (`BattleUnitPlaceInWindow`). |
+| `$09:D82C-$09:D8A0` | 117 | Body | `SpriteWindowPlace` | WindowLayoutParams; calls `$D810` (`SignExtend8To16`), `$D733` (`SpriteWindowChainPlace`), `$D7EC` (`SpriteWindowChainCommit`), `$F4CB` (`BattleUnitAddress`), `$F2E3` (`BattleUnitPlaceInWindow`). |
 | `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetSize_Entry` | `JSR $09:D8A5; RTL` -> `SpriteWindowGetSize` |
 | `$09:D8A5-$09:D8C1` | 29 | Body | `SpriteWindowGetSize` | WindowLayoutParams helper; returns word `X+$18` in X. |
 | `$09:D8C2-$09:D8C5` | 4 | Thunk | `SpriteWindowMoveUp_Entry` | `JSR $09:D8C6; RTL` -> `SpriteWindowMoveUp` |
-| `$09:D8C6-$09:D8E8` | 35 | Body | `SpriteWindowMoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D8C6-$09:D8E8` | 35 | Body | `SpriteWindowMoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`SpriteWindowChainPlace`)/`$D7EC` (`SpriteWindowChainCommit`). |
 | `$09:D8E9-$09:D8EC` | 4 | Thunk | `SpriteWindowMoveDown_Entry` | `JSR $09:D8ED; RTL` -> `SpriteWindowMoveDown` |
-| `$09:D8ED-$09:D90F` | 35 | Body | `SpriteWindowMoveDown` | Class-7 MoveDown; adjusts `X+$06`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D8ED-$09:D90F` | 35 | Body | `SpriteWindowMoveDown` | Class-7 MoveDown; adjusts `X+$06`, calls `$D733` (`SpriteWindowChainPlace`)/`$D7EC` (`SpriteWindowChainCommit`). |
 | `$09:D910-$09:D913` | 4 | Thunk | `SpriteWindowMoveLeft_Entry` | `JSR $09:D914; RTL` -> `SpriteWindowMoveLeft` |
-| `$09:D914-$09:D936` | 35 | Body | `SpriteWindowMoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D914-$09:D936` | 35 | Body | `SpriteWindowMoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`SpriteWindowChainPlace`)/`$D7EC` (`SpriteWindowChainCommit`). |
 | `$09:D937-$09:D93A` | 4 | Thunk | `SpriteWindowMoveRight_Entry` | `JSR $09:D93B; RTL` -> `SpriteWindowMoveRight` |
-| `$09:D93B-$09:D95D` | 35 | Body | `SpriteWindowMoveRight` | Class-7 MoveRight; adjusts `X+$04`, calls `$D733` (`RefreshChildPositions`)/`$D7EC` (`CommitChildChain`). |
+| `$09:D93B-$09:D95D` | 35 | Body | `SpriteWindowMoveRight` | Class-7 MoveRight; adjusts `X+$04`, calls `$D733` (`SpriteWindowChainPlace`)/`$D7EC` (`SpriteWindowChainCommit`). |
 | `$09:DB2C-$09:DB2F` | 4 | Thunk | `AllocSpriteRecord_Entry` | `JSR $09:DB30; RTL` -> `AllocSpriteRecord` |
 | `$09:DB30-$09:DB53` | 36 | Body | `AllocSpriteRecord` | Allocates a sprite record from the `$7F:81EE` pool with type `A` and marks `+$0A` active. |
 | `$09:DBCF-$09:DBD2` | 4 | Thunk | `CommitSpriteRecord_Entry` | `JSR $09:DBD3; RTL` -> `CommitSpriteRecord` |
@@ -138,11 +138,11 @@ These call-discovered routines are reached by `JSR` from the newly mapped bodies
 | Range | Bytes | Instructions | Callers | Callees | Behavior |
 | --- | ---: | ---: | --- | --- | --- |
 | `$09:D495-$09:D4B4` | 32 | 20 | `SpriteWindowOpen` | `$02:C4C0` | Allocates the 32-byte sprite-window record from `$7F:81E8` through `$02:C4C0` with `A=$0120` and writes type 7. |
-| `$09:D4B5-$09:D50F` | 91 | 47 | `EmitTileRecordRect` | `$DB30` (`AllocSpriteRecord`), `$D510` (`FreeNodeChain`) | Allocates a node chain from the `$7F:81EC` free list, unlinks each node, clears `+$06`, attaches a sprite record through `$DB30`, and calls `$D510` when `$DB30` returns zero. |
-| `$09:D510-$09:D541` | 50 | 28 | `AllocNodeChain`, `SpriteWindowClose` | `$DB94` (`FreeSpriteRecord`) | Frees a node chain at X, calls `$DB94` when word `+$00` is nonzero, clears `+$00`, and pushes each node onto the `$7F:81EC` free-list head. |
+| `$09:D4B5-$09:D50F` | 91 | 47 | `SpriteWindowChainBuild` | `$DB30` (`AllocSpriteRecord`), `$D510` (`SpriteWindowChainFree`) | Allocates a node chain from the `$7F:81EC` free list, unlinks each node, clears `+$06`, attaches a sprite record through `$DB30`, and calls `$D510` when `$DB30` returns zero. |
+| `$09:D510-$09:D541` | 50 | 28 | `SpriteWindowChainAlloc`, `SpriteWindowClose` | `$DB94` (`FreeSpriteRecord`) | Frees a node chain at X, calls `$DB94` when word `+$00` is nonzero, clears `+$00`, and pushes each node onto the `$7F:81EC` free-list head. |
 | `$09:D542-$09:D57E` | 61 | 40 | `SpriteWindowOpen` | none | Computes `((A*$20 + X)*2 + Y)` with the PPU multiplier and returns the tilemap offset in X. |
-| `$09:D57F-$09:D5AF` | 49 | 32 | `EmitTileRecordRect` | none | Rounds the 16-bit argument with `ADC #$0101`/`AND #$FEFE`, halves it, multiplies through `$4202`/`$4216`, and returns the row factor. |
-| `$09:D5B0-$09:D64F` | 160 | 93 | `SpriteWindowOpen` | `$D57F` (`ComputeRowFactor`), `$D4B5` (`AllocNodeChain`) | Emits a rectangle of tile records: loops over row and column counts, reads a word per source entry at Y, fills X-linked record fields, and advances Y by 4 or `$80` per row. |
+| `$09:D57F-$09:D5AF` | 49 | 32 | `SpriteWindowChainBuild` | none | Rounds the 16-bit argument with `ADC #$0101`/`AND #$FEFE`, halves it, multiplies through `$4202`/`$4216`, and returns the row factor. |
+| `$09:D5B0-$09:D64F` | 160 | 93 | `SpriteWindowOpen` | `$D57F` (`SpriteCountForRect`), `$D4B5` (`SpriteWindowChainAlloc`) | Emits a rectangle of tile records: loops over row and column counts, reads a word per source entry at Y, fills X-linked record fields, and advances Y by 4 or `$80` per row. |
 | `$09:D733-$09:D7EB` | 185 | 91 | `SpriteWindowPlace`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBF1` (`SetSpriteAttr`) | Refreshes child sprite positions: applies `X+$01` bit-`$40`/`$80` centering to the Y=`X+$1C` child chain and calls `$DBF1` per child. |
 | `$09:D7EC-$09:D80F` | 36 | 22 | `SpriteWindowPlace`, `$D8C6`, `$D8ED`, `$D914`, `$D93B` | `$DBD3` (`CommitSpriteRecord`) | Commits the child chain at `X+$1C`: walks the chain, calls `$DBD3` for each child, and advances through `+$06`. |
 | `$09:D810-$09:D827` | 24 | 16 | `SpriteWindowPlace` | none | Sign-extends 8-bit A: masks A to `$00FF` and sets the high byte to `$FF` when bit 7 is set. |
