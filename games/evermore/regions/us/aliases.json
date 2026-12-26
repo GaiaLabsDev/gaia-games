@@ -157,6 +157,7 @@
     "code_109815": "MapTileFlagsAt",
     "code_10D34C": "PaletteBlend",
     "loc_0CD0A6": "ScriptRunNextOp",
+    "loc_0DAD3C": "max_level_exp_text",
     "word_0459A4": "weapon_flag_addresses",
     "word_0459C0": "weapon_flag_masks",
     "word_0459DC": "weapon_groups"

@@ -1,0 +1,3 @@
+{
+    "max_level_exp_text": "\"---\", shown instead of the experience to the next level when the Dog is at level 99 (the code before compares dogLevel with 99). It sat inside the code part as data."
+}
