@@ -675,7 +675,7 @@
         "display_object_far_calls": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CommitDisplayShadows": { "start": 76284, "end": 76457, "type": "Code" },
+                "DisplayShadowsWrite": { "start": 76284, "end": 76457, "type": "Code" },
                 "VramTileOwnersFree_Far": { "start": 76457, "end": 76462, "type": "Code" },
                 "VramTilesAlloc_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },

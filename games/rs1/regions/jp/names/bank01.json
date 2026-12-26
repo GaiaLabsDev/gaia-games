@@ -201,7 +201,7 @@
     "76052": "DisplayObjectOp_FrameSetXMoveYUpHalf",
     "76134": "DisplayObjectOp_Palette6Cycle",
     "76209": "DisplayObjectOp_Palette7Cycle",
-    "76284": "DisplayObjectOp_CommitDisplayShadows",
+    "76284": "DisplayShadowsWrite",
     "76337": "BackdropBuffersInit_Far",
     "76342": "BackdropLoad_Far",
     "76347": "TilePatternUpload4000_Far",

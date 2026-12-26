@@ -1307,7 +1307,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A914 | `Bank02_DisplayObject_BlitBMirrored` | `DisplayObjectOp_FrameSetXMoveYUpHalf` | `DisplayObjectOp_FrameSetXMoveYUpHalf` | kept |
 | $A966 | `Bank02_DisplayObject_TimedEffectA6` | `DisplayObjectOp_Palette6Cycle` | `DisplayObjectOp_Palette6Cycle` | kept |
 | $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_Palette7Cycle` | `DisplayObjectOp_Palette7Cycle` | kept |
-| $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | kept |
+| $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayShadowsWrite` | `DisplayShadowsWrite` | kept |
 | $AA31 | `Bank02_FarCall_C000` | `BackdropBuffersInit_Far` | `BackdropBuffersInit_Far` | read |
 | $AA36 | `Bank02_FarCall_C6C6` | `BackdropLoad_Far` | `BackdropLoad_Far` | read |
 | $AA3B | `Bank02_FarCall_C736` | `TilePatternUpload4000_Far` | `TilePatternUpload4000_Far` | read |

@@ -108,6 +108,7 @@
     "DisplayObjectOp_ClearHideBit": "DisplayRecordsWakeAtTarget",
     "DisplayObjectOp_CommitBuffer": "DisplayObjectOp_MapUpload",
     "DisplayObjectOp_CommitBufferHelper": "DisplayObjectOp_MapUploadScrollReset",
+    "DisplayObjectOp_CommitDisplayShadows": "DisplayShadowsWrite",
     "DisplayObjectOp_CopyNodeXYFromDescriptor": "DisplayRecordPosFromObject",
     "DisplayObjectOp_DescriptorClearAndLoad": "DisplayObjectOp_SheetsResetAdd",
     "DisplayObjectOp_DescriptorCopy": "DisplayObjectOp_MoveStep",
