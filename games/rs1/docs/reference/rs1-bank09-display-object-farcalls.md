@@ -48,7 +48,7 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C5BA` | `DisplayObjectOp_MoveToward` | `$09:ECD1` | `$09:ECD5-$09:EE61` (`DisplayObjectStepToward`) | DisplayObjectStepToward: PPU multiply update, calls `$02:C63B`, adjusts `X+$04/$06/$1A/$1C`, then calls `$E571`/`$E653`. |
 | `$02:C5BF` | `DisplayObjectOp_ChangeLook` | `$09:EE62` | `$09:EE66-$09:EE9B` (`DisplayObjectLookSet`) | TwoPhasePaletteOp first pass: copies `X+$14/$15` to `X+$1E/$1F` when `X+$1E` is `$FF`, then swaps via `XBA`. |
 | `$02:C5C4` | `DisplayObjectOp_RestoreLook` | `$09:EE9C` | `$09:EEA0-$09:EED3` (`DisplayObjectLookRestore`) | TwoPhasePaletteOpB first pass: copies `X+$1E/$1F` back to `X+$14/$15` when `X+$1E` is not `$FF`, writes `$FF` to `X+$1E/$1F`. |
-| `$02:FFC0` | `DisplayObjectOp_Spawn32Children`, `DisplayObjectOp_Spawn16Children`, `DisplayObjectOp_SpawnAtListedUnits` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
+| `$02:FFC0` | `DisplayObjectOp_SpawnOnListedUnits`, `DisplayObjectOp_SpawnOnFallenMonsters`, `DisplayObjectOp_SpawnAtListedUnits` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
 | `$02:FFCA` | `DisplayObjectOp_OpenSpriteWindow` | `$09:F55D` | `$09:F561-$09:F57A` (`BattleUnit0GetMonster`) | Reads and returns the byte at `$7F:600A` in A. |
 
 ## Endpoint range map (73 entries)

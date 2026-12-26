@@ -2720,26 +2720,6 @@
     "discriminator": 207,
     "types": []
   },
-  "do_spawn_6_children": {
-    "parent": "do_script",
-    "discriminator": 208,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_32_children": {
-    "parent": "do_script",
-    "discriminator": 209,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_6_or_1_child": {
-    "parent": "do_script",
-    "discriminator": 210,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_16_children": {
-    "parent": "do_script",
-    "discriminator": 211,
-    "types": [ "&do_script" ]
-  },
   "do_fade_out": {
     "parent": "do_script",
     "discriminator": 217,
@@ -2950,5 +2930,9 @@
   "do_spawn_child_in_rect": {"parent":"do_script","discriminator":65,"types":["&do_script"]},
   "do_spawn_child_random_x": {"parent":"do_script","discriminator":66,"types":["&do_script"]},
   "do_spawn_child_in_area": {"parent":"do_script","discriminator":67,"types":["&do_script","Byte","Byte","Byte","Byte"]},
-  "do_wait_random": {"parent":"do_script","discriminator":112,"types":["Byte"]}
+  "do_wait_random": {"parent":"do_script","discriminator":112,"types":["Byte"]},
+  "do_spawn_on_party": {"parent":"do_script","discriminator":208,"types":["&do_script"]},
+  "do_spawn_on_party_or_unit_0": {"parent":"do_script","discriminator":210,"types":["&do_script"]},
+  "do_spawn_on_listed_units": {"parent":"do_script","discriminator":209,"types":["&do_script"]},
+  "do_spawn_on_fallen_monsters": {"parent":"do_script","discriminator":211,"types":["&do_script"]}
 }

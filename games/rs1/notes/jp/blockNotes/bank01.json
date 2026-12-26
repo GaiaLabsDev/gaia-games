@@ -21,7 +21,7 @@
     "ending_screen": "Screen setup of the ending: tilemaps and tiles from the title data, palette fades by scaling the saved colours, and bands of the screen that scroll at their own speeds.",
     "ending_text": "ending_text_data, read by EndingTextScrollSetup, EndingTextScrollStep, EndingTextRowBuild and EndingTextStart.",
     "ending_tiles": "title_data_fde0 ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. The zero bytes from $03:FFA0 to the end of the bank are the filler file title_zero_ffa0.",
-    "formation_grid": "The formation grid of the display engine: 16 cells filled from the formation tables (a random roll or one fixed formation), placed on screen, closed and moved forward as cells are lost. What the cells show (probably the enemies of a battle) is still open.",
+    "formation_grid": "The formation grid of the display engine: 16 cells filled from the formation tables (a random roll or one fixed formation), placed on screen, closed and moved forward as cells are lost. Each open cell is a monster of the battle: a window object with its image, and a battle unit made from it (BattleUnitCreate A = 1, BattleUnitFromMonster).",
     "map_buffer": "The map buffer of the display engine (mapBuffer): places a picture's parts as tiles, sets which tiles get the priority bit, writes windows into it and uploads it.",
     "object_movement": "Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point.",
     "object_palettes": "Upload, rotate, save and restore of the two sprite palettes objectPalette and objectPaletteAlt.",

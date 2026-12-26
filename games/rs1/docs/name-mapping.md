@@ -1202,10 +1202,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8F4A | `Bank02_DisplayObject_ShowAllNodes` | `DisplayObjectOp_WakeAll` | `DisplayObjectOp_WakeAll` | kept |
 | $8F84 | `Bank02_DisplayObject_HideUnlessSoleNode` | `DisplayObjectOp_WaitUnlessAlone` | `DisplayObjectOp_WaitUnlessAlone` | kept |
 | $8FD4 | `Bank02_DisplayObject_ScrollCompare` | `DisplayObjectOp_SlotMoveToward` | `DisplayObjectOp_SlotMoveToward` | kept |
-| $9008 | `Bank02_DisplayObject_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | `DisplayObjectOp_Spawn6Children` | kept |
-| $906F | `Bank02_DisplayObject_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | `DisplayObjectOp_Spawn6Or1Child` | kept |
-| $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | `DisplayObjectOp_Spawn32Children` | kept |
-| $9173 | `Bank02_DisplayObject_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | `DisplayObjectOp_Spawn16Children` | kept |
+| $9008 | `Bank02_DisplayObject_Spawn6Children` | `DisplayObjectOp_SpawnOnParty` | `DisplayObjectOp_SpawnOnParty` | kept |
+| $906F | `Bank02_DisplayObject_Spawn6Or1Child` | `DisplayObjectOp_SpawnOnPartyOrUnit0` | `DisplayObjectOp_SpawnOnPartyOrUnit0` | kept |
+| $9110 | `Bank02_DisplayObject_Spawn32Children` | `DisplayObjectOp_SpawnOnListedUnits` | `DisplayObjectOp_SpawnOnListedUnits` | kept |
+| $9173 | `Bank02_DisplayObject_Spawn16Children` | `DisplayObjectOp_SpawnOnFallenMonsters` | `DisplayObjectOp_SpawnOnFallenMonsters` | kept |
 | $91E1 | `Bank02_DisplayObject_SpawnChild` | `DisplayObjectOp_SpawnChild` | `DisplayObjectOp_SpawnChild` | kept |
 | $9219 | `Bank02_DisplayObject_FlushSpawnRequests` | `DisplayObjectOp_SpawnAtListedUnits` | `DisplayObjectOp_SpawnAtListedUnits` | kept |
 | $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnChildInRect` | `DisplayObjectOp_SpawnChildInRect` | kept |
