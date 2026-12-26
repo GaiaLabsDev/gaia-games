@@ -602,8 +602,8 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:10A8 | `area_condition_10a8` | storyFlags + $b | confirmed |
 | $7E:10FA | `saved_scenario_mirror` | savedScenario | observed |
 | $7E:1125 | `event_rank` | eventRank | observed |
-| $7E:1133 | `symbol_coords_01_02` | placeLabelXY | confirmed |
-| $7E:115F | `symbol_coords_23_24` | placeLabelXYLast | observed |
+| $7E:1133 | `symbol_coords_01_02` | npcX+C | confirmed |
+| $7E:115F | `symbol_coords_23_24` | npcX+38 | confirmed |
 | $7E:11A0 | `field_facing_speed` | partyFacingSpeed | confirmed |
 | $7E:1681 | `map_number` | worldMapNumber | confirmed |
 | $7E:1687 | `party_placement_member_1` | formationPending + (1 - 1) | observed |
