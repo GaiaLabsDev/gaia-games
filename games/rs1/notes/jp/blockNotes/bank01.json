@@ -13,7 +13,7 @@
     "display_object_flow": "Display script ops for flow: calls and returns, repeats, waits for child objects or for the transfer queue, jumps, and the end of a script that frees its object.",
     "display_object_motion": "Display script ops that move an object up, down, left or right, set and draw its frame, wait, and link or detach sprites.",
     "display_object_runtime": "The bank $02 heap (HeapInit, HeapAlloc, HeapFree), the display script records (alloc, step, free, spawn, place, attach) and the script queue.",
-    "display_object_scroll": "Display script ops that scroll BG1 (plain and gated, and timed back-and-forth), fade the screen out and in, and upload palette rows (palette819A, palette819C).",
+    "display_object_scroll": "Display script ops that scroll BG1 (plain and gated, and timed back-and-forth), fade the screen out and in, and upload palette rows (stripPalette, backdropPalette).",
     "display_object_spawn": "Display script ops that create child objects (one, 6, 16, 32, or a rectangle of them), show and hide objects, and wait (busy counters).",
     "display_object_stack": "Display script ops: node stack bytes and words, node and descriptor positions, call frames and position records.",
     "display_object_windows": "Display script ops that free or destroy objects, open and close a sprite window and set its layout, and call two fixed sub-scripts.",

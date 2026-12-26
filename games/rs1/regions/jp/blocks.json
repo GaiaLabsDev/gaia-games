@@ -1016,7 +1016,7 @@
             "scene": "display_objects",
             "parts": {
                 "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
-                "Palette819C_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
+                "BackdropPalette_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
                 "BackdropLoad_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
@@ -1030,7 +1030,7 @@
         "palette_buffers": {
             "scene": "display_objects",
             "parts": {
-                "Palette819A_Rotate_Entry": { "start": 313848, "end": 314130, "type": "Code" },
+                "StripPalette_Rotate_Entry": { "start": 313848, "end": 314130, "type": "Code" },
                 "data_09CB12": { "start": 314130, "end": 314132, "type": "Byte" }
             }
         },

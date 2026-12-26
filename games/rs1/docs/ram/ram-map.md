@@ -308,7 +308,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 
 ## Display engine RAM at $7F:8020 (2026-12-25)
 
-Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`palette819A`, `unknown81A4`) have no known role yet.
+Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most of these words hold the address of a buffer that the display engine takes from its heap (HeapAlloc) when it starts; the size in the table is that buffer's. Names with an address in them (`stripPalette`, `unknown81A4`) have no known role yet.
 
 | Address | Name | Use |
 |---|---|---|
@@ -327,8 +327,8 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8186` | `coldataShadow` | COLDATA value; `$8187` (`coldataWritten`) holds the last one written |
 | `$7F:8188` | `bg1Scroll` | BG1 scroll record (+$04 X, +$06 Y) |
 | `$7F:8198` | `tilePatternBuffer` | $800 bytes, uploaded to VRAM $4000 |
-| `$7F:819A` | `palette819A` | Palette address (Palette819A_*) |
-| `$7F:819C` | `palette819C` | Palette address (Palette819C_*) |
+| `$7F:819A` | `stripPalette` | Palette slot of the backdrop strip (BackdropDraw, display op $DB; StripPalette_*); $7F:8440 in a Mazewood battle |
+| `$7F:819C` | `backdropPalette` | Palette slot of the backdrop (BackdropLoad, display op $DC; BackdropPalette_*); $7F:8420 in a Mazewood battle |
 | `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
 | `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
 | `$7F:81A4` | `unknown81A4` | 1 when SetTileRowFlag gets 5, 6 or $0D |
