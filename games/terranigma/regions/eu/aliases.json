@@ -134,6 +134,8 @@
     "binary_0DC7A1": "item_use_handlers",
     "binary_0DD8D0": "text_0DD8D0",
     "binary_0DDADD": "item_effect_bytes",
+    "binary_0DFD6C": "motion_entry_order_0DFD6C",
+    "binary_0DFD7C": "motion_entry_ids_0DFD7C",
     "binary_0F8DD5": "palette_0F8DD5",
     "binary_10CD03": "follow_anims_10CD03",
     "binary_1181FE": "choice_table_1181FE",

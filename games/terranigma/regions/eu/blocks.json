@@ -3437,8 +3437,9 @@
                 "code_0DF133": { "start": 913715, "end": 914001, "type": "Code" },
                 "binary_0DF251": { "start": 914001, "end": 914339, "type": "Word" },
                 "code_0DF3A3": { "start": 914339, "end": 915805, "type": "Code" },
-                "code_0DF95D": { "start": 915805, "end": 916726, "type": "Code" },
-                "binary_0DFCF6": { "start": 916726, "end": 916892, "type": "Binary" },
+                "code_0DF95D": { "start": 915805, "end": 916844, "type": "Code" },
+                "motion_entry_order_0DFD6C": { "start": 916844, "end": 916860, "type": "Byte" },
+                "motion_entry_ids_0DFD7C": { "start": 916860, "end": 916892, "type": "Word" },
                 "code_0DFD9C": { "start": 916892, "end": 917308, "type": "Code" },
                 "binary_0DFF3C": { "start": 917308, "end": 917504, "type": "Binary" }
             }
