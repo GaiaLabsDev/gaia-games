@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "binary_008000": "dma_zero_fill",
     "binary_008523": "SetIrqTimer",
     "binary_0085ED": "ScreenBrightnessFull",
     "binary_008757": "IntToDecimalText",
@@ -9,6 +10,8 @@
     "binary_008BB5": "code_008BB5",
     "binary_008C11": "code_008C11",
     "binary_008CAD": "the_dog_text",
+    "binary_008DB2": "dma_fill_ff",
+    "binary_008DB3": "dma_fill_e0",
     "binary_00A87F": "bit_masks_8",
     "binary_00A89F": "bit_masks_16",
     "binary_00A927": "isqrt_byte_table",

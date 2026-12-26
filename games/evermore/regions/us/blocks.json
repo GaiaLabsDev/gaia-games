@@ -7,7 +7,7 @@
         },
         "chunk_008000": {
             "parts": {
-                "binary_008000": { "start": 32768, "end": 32800, "type": "Binary" },
+                "dma_zero_fill": { "start": 32768, "end": 32800, "type": "Byte" },
                 "Reset": { "start": 32800, "end": 34083, "type": "Code" },
                 "SetIrqTimer": { "start": 34083, "end": 34130, "type": "Code" },
                 "code_008552": { "start": 34130, "end": 34285, "type": "Code" },
@@ -28,7 +28,8 @@
                 "the_dog_text": { "start": 36013, "end": 36021, "type": "Text" },
                 "code_008CB5": { "start": 36021, "end": 36041, "type": "Code" },
                 "code_008CC9": { "start": 36041, "end": 36274, "type": "Code" },
-                "binary_008DB2": { "start": 36274, "end": 36277, "type": "Binary" },
+                "dma_fill_ff": { "start": 36274, "end": 36275, "type": "Byte" },
+                "dma_fill_e0": { "start": 36275, "end": 36277, "type": "Byte" },
                 "code_008DB5": { "start": 36277, "end": 38009, "type": "Code" },
                 "binary_009479": { "start": 38009, "end": 38105, "type": "Byte" },
                 "binary_0094D9": { "start": 38105, "end": 38201, "type": "Byte" },

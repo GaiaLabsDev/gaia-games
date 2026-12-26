@@ -1,4 +1,5 @@
 {
+    "32768": "dma_zero_fill",
     "32800": "Reset",
     "33338": "NmiHandler",
     "34026": "IrqHandler",
@@ -18,6 +19,8 @@
     "35765": "code_008BB5",
     "35857": "code_008C11",
     "36013": "the_dog_text",
+    "36274": "dma_fill_ff",
+    "36275": "dma_fill_e0",
     "38654": "SpriteTileUnpack",
     "43135": "bit_masks_8",
     "43167": "bit_masks_16",
