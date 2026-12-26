@@ -501,8 +501,7 @@
       "Byte",
       "Byte",
       "Byte",
-      "Byte",
-      "Byte"
+      "&Code"
     ]
   },
   "Cop62": {

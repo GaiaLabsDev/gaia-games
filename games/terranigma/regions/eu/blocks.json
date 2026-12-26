@@ -475,7 +475,7 @@
                 "binary_048D9D": { "start": 298397, "end": 298520, "type": "Code" },
                 "binary_048E18": { "start": 298520, "end": 298643, "type": "Code" },
                 "code_048E93": { "start": 298643, "end": 298745, "type": "Code" },
-                "binary_048EF9": { "start": 298745, "end": 299089, "type": "Binary" },
+                "binary_048EF9": { "start": 298745, "end": 299089, "type": "Code" },
                 "binary_049051": { "start": 299089, "end": 299170, "type": "Code" },
                 "binary_0490A2": { "start": 299170, "end": 299332, "type": "Code" },
                 "binary_049144": { "start": 299332, "end": 299602, "type": "Code" },
