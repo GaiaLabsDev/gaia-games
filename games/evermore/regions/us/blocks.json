@@ -131,7 +131,7 @@
                 "attack_and_ingredient_names": { "start": 286661, "end": 286751, "type": "&Text$C4" },
                 "formula_recipes": { "start": 286751, "end": 286891, "type": "FormulaRecipe" },
                 "binary_0460AB": { "start": 286891, "end": 286894, "type": "Byte" },
-                "names_0460AE": { "start": 286894, "end": 292892, "type": "Text" },
+                "talons_text": { "start": 286894, "end": 292892, "type": "Text" },
                 "binary_04781C": { "start": 292892, "end": 294912, "type": "Binary" }
             }
         },
@@ -777,7 +777,7 @@
                 "reaches_level_text_2": { "start": 1017197, "end": 1017213, "type": "Text" },
                 "DogStatsUpdate": { "start": 1017213, "end": 1017594, "type": "Code" },
                 "received_text": { "start": 1017594, "end": 1017604, "type": "Text" },
-                "binary_0F8704": { "start": 1017604, "end": 1017616, "type": "Binary" },
+                "currency_name_pointers": { "start": 1017604, "end": 1017616, "type": "@Text" },
                 "code_0F8710": { "start": 1017616, "end": 1020164, "type": "Code" },
                 "binary_0F9104": { "start": 1020164, "end": 1020228, "type": "Binary" },
                 "code_0F9144": { "start": 1020228, "end": 1020781, "type": "Code" },
