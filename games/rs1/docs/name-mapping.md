@@ -424,8 +424,8 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank1e_b108_table` | 0x0F3108 | `display_objects` | data_1e_b108, open |
 | `display_object_aux_views` | 0x0F3208 | `battle_sprite_records` | = |
 | `bank1e_b3e8_data` | 0x0F33E8 | `display_objects` | data_1e_b3e8, open |
-| `display_object_records` | 0x0F3DE8 | `display_object_tile_data` | = |
-| `bank1e_be68_data` | 0x0F3E68 | `display_object_tile_data` | data_1e_be68, open |
+| `backdrop_records` | 0x0F3DE8 | `display_object_tile_data` | = |
+| `backdrop_tile_sets` | 0x0F3E68 | `display_object_tile_data` | data_1e_be68, open |
 | `bank1e_c668_zero` | 0x0F4668 | `display_object_tile_data` | data_1e_padding_2 |
 | `display_object_descriptor_table` | 0x0F4678 | `display_object_tile_data` | = |
 | `display_object_pointers` | 0x0F50F8 | `display_objects` | = |
@@ -461,7 +461,7 @@ The 28 table ids of the original:
 | `display-object-pointer-table` | 0x0F50F8 | `display_object_pointers` | `display_object_pointer_table` |
 | `display-object-extra-pointer` | 0x0F52F8 |  | `display_object_pointer_100` |
 | `display-object-script-pool` | 0x0F52FA | `display_object_scripts` | `display_object_scripts` |
-| `display-object-tile-records` | 0x0F3DE8 | `display_object_records` | `display_object_tile_records` |
+| `display-object-tile-records` | 0x0F3DE8 | `backdrop_records` | `display_object_tile_records` |
 | `event-script-table` | 0x0E8000 | `event_script_table` | `event_script_table` |
 | `event-script-secondary-table` | 0x0E801C | `event_script_secondary_table` | `event_script_secondary_table` |
 | `event-script-pool` | 0x0E8050 | `event_script_pool` | `event_scripts` |
@@ -1309,7 +1309,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A9B1 | `Bank02_DisplayObject_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | `DisplayObjectOp_TimedEffectA7` | kept |
 | $A9FC | `Bank02_DisplayObject_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | `DisplayObjectOp_CommitDisplayShadows` | kept |
 | $AA31 | `Bank02_FarCall_C000` | `InitTileRowBuffer_Far` | `InitTileRowBuffer_Far` | read |
-| $AA36 | `Bank02_FarCall_C6C6` | `RecordDispatch_Far` | `RecordDispatch_Far` | read |
+| $AA36 | `Bank02_FarCall_C6C6` | `BackdropLoad_Far` | `BackdropLoad_Far` | read |
 | $AA3B | `Bank02_FarCall_C736` | `QueueVramUpload_4000_Far` | `QueueVramUpload_4000_Far` | read |
 | $AA40 | `Bank02_FarCall_C77D` | `QueueVramUpload_4400_Far` | `QueueVramUpload_4400_Far` | read |
 | $AA45 | `Bank02_FarCall_C7C4` | `GetTileRowFlag_Far` | `GetTileRowFlag_Far` | read |
@@ -1573,7 +1573,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C037 | `Bank09_TileRowUpload_819C` | `Palette819C_LoadObject` | `Palette819C_LoadObject` | probable |
 | $C086 | `Bank09_TileRowUpload_819A` | `Palette819A_LoadObject` | `Palette819A_LoadObject` | probable |
 | $C0D5 | `Bank09_QueueBank03TileTransfer` | `QueueBank03TileTransfer` | `QueueBank03TileTransfer` | kept |
-| $C115 | `Bank09_QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | `QueueTileGraphicsUpload` | kept |
+| $C115 | `Bank09_QueueTileGraphicsUpload` | `BackdropTilesQueue` | `BackdropTilesQueue` | kept |
 | $C155 | `Bank09_ExpandCompressedTiles` | `ExpandCompressedTiles` | `ExpandCompressedTiles` | kept |
 | $C1C0 | `Bank09_BuildTileBlockPattern` | `BuildTileBlockPattern` | `BuildTileBlockPattern` | kept |
 | $C22C | `Bank09_DrawTileColumnForward` | `DrawTileColumnForward` | `DrawTileColumnForward` | kept |
@@ -1585,11 +1585,11 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C537 | `Bank09_RecordTilePatternB` | `RecordTilePatternB` | `RecordTilePatternB` | probable |
 | $C553 | `Bank09_RecordTilePatternC` | `RecordTilePatternC` | `RecordTilePatternC` | probable |
 | $C56F | `Bank09_RecordTilePatternD` | `RecordTilePatternD` | `RecordTilePatternD` | probable |
-| $C5AF | `Bank09_ExpandTileBlock` | `ExpandTileBlock` | `ExpandTileBlock` | kept |
-| $C5F7 | `Bank09_DrawTileBlock` | `DrawTileBlock` | `DrawTileBlock` | kept |
+| $C5AF | `Bank09_ExpandTileBlock` | `BackdropBlockExpand` | `BackdropBlockExpand` | kept |
+| $C5F7 | `Bank09_DrawTileBlock` | `BackdropDraw` | `BackdropDraw` | kept |
 | $C699 | `Bank09_SetTileRowFlag` | `SetTileRowFlag` | `SetTileRowFlag` | kept |
-| $C6C6 | `Bank09_Thunk_C6C6` | `RecordDispatch_Entry` | `RecordDispatch_Entry` | kept |
-| $C6CA | `Bank09_RecordDispatch` | `RecordDispatch` | `RecordDispatch` | kept |
+| $C6C6 | `Bank09_Thunk_C6C6` | `BackdropLoad_Entry` | `BackdropLoad_Entry` | kept |
+| $C6CA | `Bank09_RecordDispatch` | `BackdropLoad` | `BackdropLoad` | kept |
 | $C736 | `Bank09_Thunk_C736` | `QueueVramUpload_4000_Entry` | `QueueVramUpload_4000_Entry` | probable |
 | $C73A | `Bank09_QueueVramUpload_4000` | `QueueVramUpload_4000` | `QueueVramUpload_4000` | probable |
 | $C77D | `Bank09_Thunk_C77D` | `QueueVramUpload_4400_Entry` | `QueueVramUpload_4400_Entry` | probable |

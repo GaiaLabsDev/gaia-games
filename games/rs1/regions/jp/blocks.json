@@ -1018,7 +1018,7 @@
                 "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
                 "Palette819C_LoadObject": { "start": 311351, "end": 313022, "type": "Code" },
                 "tile_pattern_handlers": { "start": 313022, "end": 313030, "type": "&Code" },
-                "RecordDispatch_Entry": { "start": 313030, "end": 313314, "type": "Code" }
+                "BackdropLoad_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
         },
         "bg1_scroll": {
@@ -1345,9 +1345,9 @@
         "display_object_tile_data": {
             "scene": "display_objects",
             "parts": {
-                "display_object_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
-                "bank1e_be68_data": { "start": 999016, "end": 1001064, "type": "Byte" },
-                "bank1e_c668_zero": { "start": 1001064, "end": 1001080, "type": "Byte" },
+                "backdrop_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
+                "backdrop_tile_sets": { "start": 999016, "end": 999032, "type": "Byte" },
+                "backdrop_blocks": { "start": 999032, "end": 1001080, "type": "Byte" },
                 "display_object_descriptor_table": { "start": 1001080, "end": 1003768, "type": "Byte" }
             }
         },

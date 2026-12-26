@@ -203,7 +203,7 @@
     "76209": "DisplayObjectOp_TimedEffectA7",
     "76284": "DisplayObjectOp_CommitDisplayShadows",
     "76337": "InitTileRowBuffer_Far",
-    "76342": "RecordDispatch_Far",
+    "76342": "BackdropLoad_Far",
     "76347": "QueueVramUpload_4000_Far",
     "76352": "QueueVramUpload_4400_Far",
     "76357": "GetTileRowFlag_Far",
