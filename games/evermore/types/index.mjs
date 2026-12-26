@@ -241,6 +241,28 @@ function spriteTilePointer(packed) {
 }
 
 /**
+ * MapAnimOffset: in a step of a map's tile animation, the offset of its patch from the start of the animation area
+ * at the end of the map record (code_10A5D0 adds it to $AA). The area is a part of its own, so its start is the
+ * part's location.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function mapAnimOffset() {
+    return {
+        size: 2,
+        target: 'Binary',
+        read(rom, position, context) {
+            return { target: context.part.location + (rom[position] | rom[position + 1] << 8) };
+        },
+        write(target, position, context) {
+            const offset = target.location - context.part.location;
+            if (offset < 0 || offset > 0xFFFF) throw new Error(`map animation patch at ${target.location.toString(16)} is out of reach`);
+            return [offset & 0xFF, offset >> 8];
+        },
+    };
+}
+
+/**
  * ObjectJump: the operand of an object script jump, a 16-bit address in the bank of the script.
  *
  * @returns {import("@gaialabs/core").DbMemberType}
@@ -324,6 +346,7 @@ export default () => ({
     LongPointer: longPointer(),
     ObjectScriptPointer: longPointer('ObjectScript'),
     ObjectJump: objectJump(),
+    MapAnimOffset: mapAnimOffset(),
     SpriteTilePointer: spriteTilePointer(false),
     PackedSpriteTilePointer: spriteTilePointer(true),
     PlainTextPointer: textPointer(false, 'Text'),

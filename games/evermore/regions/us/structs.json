@@ -3901,5 +3901,19 @@
             "Byte",
             "Word[@0]"
         ]
+    },
+    "MapAnimStep": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "MapAnimOffset"
+        ]
+    },
+    "MapAnimList": {
+        "types": [
+            "Byte",
+            "MapAnimStep[@0]"
+        ]
     }
 }
