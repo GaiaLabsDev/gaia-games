@@ -211,7 +211,7 @@ Used only in this area
 | `$D4:4FC9` | 719 | `ice_block` | yes |  | load event 14 |
 | `$D4:5298` | 1131 | `breakable_ice_block` | yes | castle_2 | load event 15 |
 | `$D4:5703` | 629 | `wandering_ice_block` | yes | castle_1 | load event 12 |
-| `$D4:5978` | 435 | `events_1b_1c` | yes |  | load events 1B, 1C |
+| `$D4:5978` | 435 | `patrol_bumpers` | yes |  | load events 1B, 1C |
 | `$D4:871E` | 420 | `boss_child_2c` | yes | castle_boss | type 2C |
 | `$D4:88C2` | 562 | `pig_drummer_3` |  |  | type 2E |
 | `$D4:95A5` | 4749 | `boss_ice_castle` |  | castle_boss | types 35, 3B |

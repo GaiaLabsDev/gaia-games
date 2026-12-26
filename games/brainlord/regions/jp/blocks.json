@@ -1309,7 +1309,7 @@
                 "event17_block_tiles": { "start": 350472, "end": 350474, "type": "Word" },
                 "event09_move_scripts": { "start": 350474, "end": 350522, "type": "@move_script" },
                 "move_script_05593A": { "start": 350522, "end": 350866, "type": "move_script" },
-                "events_1b_1c_move_scripts": { "start": 350866, "end": 350914, "type": "@move_script" },
+                "patrol_bumper_move_scripts": { "start": 350866, "end": 350914, "type": "@move_script" },
                 "move_script_055AC2": { "start": 350914, "end": 351158, "type": "move_script" },
                 "event20_move_scripts": { "start": 351158, "end": 351206, "type": "@move_script" },
                 "move_script_055BE6": { "start": 351206, "end": 351440, "type": "move_script" },
@@ -2022,15 +2022,15 @@
                 "event12_direction_bits": { "start": 1333605, "end": 1333609, "type": "Byte" }
             }
         },
-        "events_1b_1c": {
+        "patrol_bumpers": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event1B": { "start": 1333609, "end": 1333700, "type": "Code" },
+                "FlagRemovedObject": { "start": 1333609, "end": 1333700, "type": "Code" },
                 "frame_def_1459C4": { "start": 1333700, "end": 1333793, "type": "frame_def" },
                 "anim_def_145A21": { "start": 1333793, "end": 1333798, "type": "anim_def" },
                 "anim_def_145A26": { "start": 1333798, "end": 1333815, "type": "anim_def" },
-                "Event1C": { "start": 1333815, "end": 1334044, "type": "Code" }
+                "PatrolBumper": { "start": 1333815, "end": 1334044, "type": "Code" }
             }
         },
         "boss_child_2c": {

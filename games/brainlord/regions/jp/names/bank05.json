@@ -59,7 +59,7 @@
     "350304": "event0d_block_tiles",
     "350472": "event17_block_tiles",
     "350474": "event09_move_scripts",
-    "350866": "events_1b_1c_move_scripts",
+    "350866": "patrol_bumper_move_scripts",
     "351158": "event20_move_scripts",
     "351440": "cell_collapse_tiles",
     "351521": "event19_flag_steps",
