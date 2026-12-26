@@ -195,7 +195,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
 | `monster_data` | $1E:8408-$1E:A207 | 7680 | 7 | Formation cell and chance tables, monster records and gear lists, zero fill; was display_unread_data. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
-| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 4 | Backdrop records, tile sets and blocks (BackdropLoad, BackdropDraw), display_object_descriptor_table (CreateDisplayObject). |
+| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 5 | Backdrop records, tile sets and blocks (BackdropLoad, BackdropDraw), display_object_descriptor_table (palette per type, CreateDisplayObject), display_object_unread_c6b8 (2624 bytes nothing reads). |
 | `display_objects` | $1E:D0F8-$1E:FFFF | 12040 | 274 | The display object scripts: display_object_pointers and the do_script records they point to. |
 
 ## system/opening
