@@ -104,7 +104,7 @@ const node = (dir, env, ...args) => new Promise(done => {
 
 const STEPS = {
     install(dir) {
-        const run = spawnSync('npm install --ignore-scripts --no-package-lock --no-audit --no-fund --prefer-offline', { cwd: dir, shell: true, encoding: 'utf-8' });
+        const run = spawnSync('npm install --ignore-scripts --no-package-lock --no-audit --no-fund', { cwd: dir, shell: true, encoding: 'utf-8' });
         if (run.status !== 0) throw new Error(`npm install failed: ${run.stdout}${run.stderr}`);
     },
     /** As `npm run test:check` on GitHub, so without what .env.local sets: the tests make folders of their own */
