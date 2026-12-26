@@ -70,6 +70,7 @@
     "UploadObjectPalette": "MonsterStatsCopy",
     "UploadObjectTileRow": "BattleUnitFromParty",
     "UploadObjectTiles": "MonsterUnitList53Copy",
+    "bank1e_8408_data": "formation_cell_tables",
     "code_001A40": "WindowShapeShow",
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",

@@ -418,7 +418,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `event_tail_status_text` | 0x0EFF30 | `unread_tables_after_items` | battle_status_words |
 | `event_tail_zero_ffed` | 0x0EFFED | `unread_tables_after_items` | event_tail_padding_2 |
 | `formation_roll_thresholds` | 0x0F0000 | `formation_tables` | = |
-| `bank1e_8408_data` | 0x0F0408 | `display_unread_data` | data_1e_8408, open |
+| `formation_cell_tables` | 0x0F0408 | `display_unread_data` | data_1e_8408, open |
 | `bank1e_20a3_zero` | 0x0F20A3 | `display_unread_data` | data_1e_padding_1 |
 | `character_table` | 0x0F2208 | `character_templates` | character_templates |
 | `bank1e_b108_table` | 0x0F3108 | `display_objects` | data_1e_b108, open |

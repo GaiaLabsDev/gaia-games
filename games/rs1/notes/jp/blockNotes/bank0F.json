@@ -7,7 +7,7 @@
     "character_templates": "character_table: the character templates that MemberRecordFromTemplate copies into a party record.",
     "display_object_tile_data": "display_object_records (read by RecordDispatch) and display_object_descriptor_table (read by CreateDisplayObject), with the unread bytes between them.",
     "display_objects": "The display object scripts: display_object_pointers and the do_script records they point to.",
-    "display_unread_data": "bank1e_8408_data and bank1e_20a3_zero: no reader found yet.",
+    "display_unread_data": "Bank $1E data of the battle set-up: the formation cell and chance tables that FormationRoll reads, the monster records ($1E:8A08) with their lists, and bank1e_20a3_zero (no reader found).",
     "formation_tables": "The tables of the formation choice (FormationSelect, formation_grid): roll thresholds, value thresholds, 16 groups of formations and the fixed formations.",
     "rom_end_padding": "The last 64 bytes of the ROM ($1F:FFC0-$FFFF): 63 zero bytes and one $80; no reader."
 }

@@ -1313,7 +1313,9 @@
         "display_unread_data": {
             "scene": "display_objects",
             "parts": {
-                "bank1e_8408_data": { "start": 984072, "end": 991395, "type": "Byte" },
+                "formation_cell_tables": { "start": 984072, "end": 985096, "type": "Byte" },
+                "formation_chance_tables": { "start": 985096, "end": 985608, "type": "Byte" },
+                "monster_records": { "start": 985608, "end": 991395, "type": "Byte" },
                 "bank1e_20a3_zero": { "start": 991395, "end": 991752, "type": "Byte" }
             }
         },
