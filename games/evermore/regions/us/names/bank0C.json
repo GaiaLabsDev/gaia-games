@@ -102,6 +102,8 @@
     "841161": "code_0CD5C9",
     "841383": "ScriptOpPlaySound",
     "841430": "ScriptOpPlayMusic",
+    "841579": "ScriptOpSetWordsTimes8",
+    "841629": "ScriptOpSetWordConst",
     "841676": "ScriptOpSetTempWord",
     "841681": "ScriptOpSetWord",
     "841702": "code_0CD7E6",

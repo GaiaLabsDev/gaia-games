@@ -1728,9 +1728,7 @@
     "Script": {"discriminator":0,"types":["Byte"]},
     "ScriptTargets": {"discriminator":0,"types":["Expr[1]","ScriptTargets[1]"]},
     "ScriptTargetsEnd": {"parent":"ScriptTargets","discriminator":176,"types":[]},
-    "Script17": {"parent":"Script","discriminator":23,"types":["Word","Word"]},
     "Script1A": {"parent":"Script","discriminator":26,"types":["Byte","Expr[1]"]},
-    "Script1B": {"parent":"Script","discriminator":27,"types":["Word","Word","Byte","Byte"]},
     "Script1E": {"parent":"Script","discriminator":30,"types":["Byte","Expr[1]"]},
     "Script26": {"parent":"Script","discriminator":38,"types":[]},
     "Script2C": {"parent":"Script","discriminator":44,"types":["Byte"]},
@@ -4514,5 +4512,23 @@
         "parent": "EffectScript",
         "discriminator": 164,
         "types": []
+    },
+    "Script17SetWordConst": {
+        "parent": "Script",
+        "discriminator": 23,
+        "types": [
+            "Word",
+            "Word"
+        ]
+    },
+    "Script1BSetWordsTimes8": {
+        "parent": "Script",
+        "discriminator": 27,
+        "types": [
+            "Word",
+            "Word",
+            "Byte",
+            "Byte"
+        ]
     }
 }

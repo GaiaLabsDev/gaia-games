@@ -408,6 +408,8 @@
     "code_0CD557": "ScriptOpGiveMoney",
     "code_0CD6A7": "ScriptOpPlaySound",
     "code_0CD6D6": "ScriptOpPlayMusic",
+    "code_0CD76B": "ScriptOpSetWordsTimes8",
+    "code_0CD79D": "ScriptOpSetWordConst",
     "code_0CD7CC": "ScriptOpSetTempWord",
     "code_0CD7D1": "ScriptOpSetWord",
     "code_0CD7FF": "ScriptOpSetTempByte",
