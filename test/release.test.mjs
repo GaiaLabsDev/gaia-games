@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { changelogWith, folderId, nextVersion, refusal, releasedAliases, releaseStates, reportProblems } from '../scripts/release.mjs';
+import { changelogWith, folderId, nextVersion, refusal, release, releasedAliases, releaseStates, reportProblems } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -61,6 +61,36 @@ test('a report counts only for the folder, version and ROMs it was made with', a
     write('games/demo/game.json', { ...manifest, version: '1.2.0' });
     report();
     assert.match((await state()).notes.join(), /was tested as 1\.1\.0, but is 1\.2\.0/);
+});
+
+test('a release tests, measures and commits; a region that passed once must pass from then on', async t => {
+    const { root, git, write } = repository(t), json = path => JSON.parse(readFileSync(join(root, path), 'utf-8'));
+    git('config', 'user.name', 't'); git('config', 'user.email', 't@localhost'); git('config', 'commit.gpgsign', 'false');
+    write('games/demo/game.json', JSON.stringify(json('games/demo/game.json'), null, 2)); write('games/demo/package.json', JSON.stringify(json('games/demo/package.json'), null, 2));
+    git('add', '.'); git('commit', '-q', '-m', 'Name the menu');
+    const tools = { log: () => {}, versionsOf: () => [], coreHere: () => ({ version: '1.0.20', build: 'x' }), publishedBuild: () => 'x' };
+    const measureRegion = (_root, game, region, { test: result }) => ({ report: {
+        game, region, date: '2026-12-26', folder: folderId(root, 'demo'), stage: 'started', test: result, rom: { sha1: ROM }, mapped: {}, verified: {}, documented: { named: {}, described: {}, reviewed: {} },
+    } });
+    const run = (step, us, jp, dryRun = false) => release(root, 'demo', step, dryRun, { ...tools, measureRegion, test: () => [{ region: 'us', state: us }, { region: 'jp', state: jp }] });
+
+    const clean = () => { assert.equal(git('status', '--porcelain'), ''); assert.equal(git('diff', '--cached', '--name-only'), ''); };
+    await run('minor', 'PASS', 'MAY FAIL', true);
+    clean(); assert.equal(existsSync(join(root, 'releases/demo.json')), false);
+    await run('minor', 'PASS', 'MAY FAIL');
+    clean();
+    assert.deepEqual(json('releases/demo.json').regions, { us: { rom: ROM, result: 'pass', passedSince: '1.2.0' }, jp: { rom: ROM, result: 'fail' } });
+    assert.match(readFileSync(join(root, 'games/demo/CHANGELOG.md'), 'utf-8'), /does not pass yet: jp/);
+    assert.equal(json('metrics/demo/us.json').folder, folderId(root, 'demo'), 'the metrics name the released folder');
+    assert.deepEqual(await reportProblems(root, 'demo'), []);
+
+    await run('minor', 'PASS', 'PASS');
+    assert.equal(json('releases/demo.json').regions.us.passedSince, '1.2.0');
+    assert.equal(json('releases/demo.json').regions.jp.passedSince, '1.3.0');
+    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did in 1\.3\.0/);
+    clean();
+    await assert.rejects(run('minor', 'PASS', 'NOT TESTED'), /jp was not tested/);
+    clean(); assert.equal(json('games/demo/game.json').version, '1.3.0');
 });
 
 test('a refusal of npm says why', () => {
