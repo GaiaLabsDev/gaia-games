@@ -4,11 +4,11 @@
 //   npm run commit <game> -- --file=<message.txt>
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
-//    Every step must pass. In a region that game.json calls unfinished, a step may fail only if it also failed at the
-//    last commit made with this command: what once worked must keep working.
-// 2. Commits games/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
+//    Every step must pass. In a region that never passed its byte-exact test, a step may fail only if it also failed at
+//    the last commit made with this command: what once worked must keep working.
+// 2. Writes what the gate measured to metrics/<game>/, and commits games/<game>/ and metrics/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
 //    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
-//    this path, and holds the lock of the index meanwhile. When another agent holds it, this waits.
+//    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
 // 3. Commits local/<game>/ with the same message, when that is a Git repository of its own.
 //
 // It never pushes, and refuses to commit on main.
@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { localDir } from './local.mjs';
+import { writeReport } from './metrics.mjs';
 import { toolChanges } from './requests.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 
@@ -43,13 +44,13 @@ export function lastCommit(root, id) {
     try { return JSON.parse(readFileSync(path, 'utf-8')); } catch { return null; }
 }
 
-/** Why this gate result must not be committed: [] when it may */
-export function gateProblems(gate, manifest, before) {
+/** Why this gate result must not be committed: [] when it may. `gate.must` names the regions that passed their test before */
+export function gateProblems(gate, before) {
     const problems = gate.check ? [] : ['npm run check fails'];
     if (!Object.keys(gate.regions).length) problems.push('no region was tested');
     for (const [region, steps] of Object.entries(gate.regions)) for (const [step, passed] of Object.entries(steps)) {
         if (passed) continue;
-        if (!manifest.regions[region].unfinished) problems.push(`${region}: ${step} fails`);
+        if (gate.must?.[region] !== false) problems.push(`${region}: ${step} fails`);
         else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit`);
     }
     return problems;
@@ -65,20 +66,23 @@ function fingerprint(root, path) {
     return hash.digest('hex');
 }
 
-/** Commits games/<id>/ and nothing else. Returns the commit, or null when nothing changed. */
+/** The folders of a game that are committed together */
+const pathsOf = (root, id) => [`games/${id}`, `metrics/${id}`].filter(path => existsSync(join(root, path)) || git(root, ['ls-files', '--', path]).trim());
+
+/** Commits games/<id>/ and metrics/<id>/, and nothing else. Returns the commit, or null when nothing changed. */
 export function commitGame(root, id, message, { tries = 240 } = {}) {
-    const path = `games/${id}`;
-    if (!git(root, ['status', '--porcelain', '--', path]).trim()) return null;
+    const paths = pathsOf(root, id);
+    if (!git(root, ['status', '--porcelain', '--', ...paths]).trim()) return null;
     try {
-        git(root, ['add', '--all', '--', path], { tries });   // for new files: `commit --only` knows only what the index knows
-        git(root, ['commit', '--quiet', '--only', '--file=-', '--', path], { input: message, tries });
+        git(root, ['add', '--all', '--', ...paths], { tries });   // for new files: `commit --only` knows only what the index knows
+        git(root, ['commit', '--quiet', '--only', '--file=-', '--', ...paths], { input: message, tries });
     } catch (error) {
-        try { git(root, ['reset', '--quiet', '--', path], { tries }); } catch { /* the first error says more */ }
+        try { git(root, ['reset', '--quiet', '--', ...paths], { tries }); } catch { /* the first error says more */ }
         throw error;
     }
-    const commit = git(root, ['log', '-1', '--format=%H', '--', path]).trim();
-    const other = git(root, ['show', '--format=', '--name-only', '-z', commit]).split('\0').filter(f => f && !f.startsWith(`${path}/`));
-    if (other.length) throw new Error(`commit ${commit.slice(0, 7)} also holds ${other.length} file(s) outside ${path}, such as ${other[0]}: stop and tell User`);
+    const commit = git(root, ['log', '-1', '--format=%H', '--', ...paths]).trim();
+    const other = git(root, ['show', '--format=', '--name-only', '-z', commit]).split('\0').filter(f => f && !paths.some(path => f.startsWith(`${path}/`)));
+    if (other.length) throw new Error(`commit ${commit.slice(0, 7)} also holds ${other.length} file(s) outside ${paths.join(' and ')}, such as ${other[0]}: stop and tell User`);
     return commit;
 }
 
@@ -92,17 +96,22 @@ function runGate(root, id) {
 }
 
 export function commit(root, id, message, { gate = runGate, log = console.log } = {}) {
-    const path = `games/${id}`, manifest = JSON.parse(readFileSync(join(root, path, 'game.json'), 'utf-8'));
+    const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id)]).trim();
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
     const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
-    let made = null;
-    if (git(root, ['status', '--porcelain', '--', path]).trim()) {
-        const before = fingerprint(root, path), last = lastCommit(root, id), tools = toolBuilds(toolState(root));
-        const result = gate(root, id), problems = gateProblems(result, manifest, last);
+    let made = null, last, tools, result;
+    if (changed()) {
+        const before = fingerprint(root, path);
+        last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id);
+        const problems = gateProblems(result, last);
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
+        for (const report of Object.values(result.metrics ?? {})) writeReport(root, report);
         made = commitGame(root, id, message);
+    }
+    // Only a report was different, and measuring gave the committed one again: nothing is left to commit
+    if (made) {
         mkdirSync(local, { recursive: true });
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
@@ -113,7 +122,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
         git(local, ['commit', '--quiet', '--file=-'], { input: message, tries: 20 });
         log(`Committed local/${id}: ${git(local, ['rev-parse', '--short', 'HEAD']).trim()}`);
     } else if (!versioned) log(`local/${id} has no history: npm run local ${id} -- --init`);
-    const mine = git(root, ['status', '--porcelain', '--', path]).trim();
+    const mine = changed();
     if (mine) log(`Left over in ${path}:\n${mine}`);
     return made;
 }

@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "game": "blazer",
+  "region": "jp",
+  "entries": [
+    {"date":"2026-12-26","folder":"d17d1a1c4287a75ac156fcc2929d39eec2df866c","stage":"started","test":"pass","mapped":1025595,"of":1048576,"binary":22981,"verified":1001014,"disputed":0,"named":356,"labels":6283,"noted":304,"routines":3452,"reviewedByPeople":0,"reviewedByAgents":0}
+  ]
+}

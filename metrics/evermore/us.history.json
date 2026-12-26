@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "game": "evermore",
+  "region": "us",
+  "entries": [
+    {"date":"2026-12-26","folder":"bdf365bec966ccee00c1510d78ba32cba5bf1c26","stage":"started","test":"pass","mapped":1966362,"of":3145728,"binary":1179366,"verified":163272,"disputed":13,"named":279,"labels":40361,"noted":76,"routines":1541,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-26","folder":"cb35f1bb60d0cd5b47b7e8d72d7e3ad1e97d37e9","stage":"started","test":"pass","mapped":1966362,"of":3145728,"binary":1179366,"verified":163272,"disputed":13,"named":281,"labels":40361,"noted":78,"routines":1541,"reviewedByPeople":0,"reviewedByAgents":0}
+  ]
+}

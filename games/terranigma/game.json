@@ -8,11 +8,13 @@
   "regions": {
     "eu": {
       "title": "Terranigma (Europe)",
-      "sha1": "911239b4b21106ae4a284454d345c55554985525"
+      "sha1": "911239b4b21106ae4a284454d345c55554985525",
+      "rom": { "size": 4194304, "crc32": "974523ff", "checksum": "f9ce", "complement": "0631", "checksumMatches": true }
     },
     "jp": {
       "title": "Tenchi Souzou (Japan)",
       "sha1": "f787672e766a43a73d9bd310fcb3c2cac024b227",
+      "rom": { "size": 4194304, "crc32": "3cc7fdf4", "checksum": "27c6", "complement": "d839", "checksumMatches": true },
       "extends": "eu",
       "own": ["copdef"]
     }

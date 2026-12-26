@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/metrics-settings",
+  "title": "metrics/settings.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "What `npm run metrics:check` does about a problem, for each branch.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "guards": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        },
+        "dev": {
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        }
+      },
+      "required": [
+        "main",
+        "dev"
+      ],
+      "additionalProperties": false,
+      "description": "Fewer verified bytes, more disputed or more Binary bytes, without a reason in the changelog"
+    },
+    "stale": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        },
+        "dev": {
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        }
+      },
+      "required": [
+        "main",
+        "dev"
+      ],
+      "additionalProperties": false,
+      "description": "A report that is older than its game folder"
+    },
+    "failFrom": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$",
+      "description": "Until this day, guards only warn"
+    }
+  },
+  "required": [
+    "format",
+    "guards",
+    "stale",
+    "failFrom"
+  ],
+  "additionalProperties": false
+}

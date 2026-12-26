@@ -7,9 +7,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
 import { commit, commitGame, gateProblems, lastCommit } from '../scripts/commit.mjs';
+import { mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
 import { openRequests, setupChecks } from '../scripts/start.mjs';
 
+const report = () => ({
+    format: 1, game: 'one', region: 'us', date: '2026-12-26', folder: null, stage: 'started', test: 'pass', rom: { sha1: '0', size: 10 }, mapped: { bytes: 5, of: 10, binary: 5 }, verified: { bytes: 4, disputed: 0 },
+    documented: { named: { labels: 1, of: 2 }, described: { routines: 0, ofRoutines: 0 }, reviewed: { people: 0, agents: 0 } },
+});
 const passed = { check: true, regions: { us: { test: true, build: true } }, sanity: { us: { counts: { islands: 3 } } } };
 
 function repository(run) {
@@ -73,14 +78,50 @@ test('commit runs the gate first, records it, and commits local/<game> too', () 
     assert.throws(() => commit(root, 'one', 'm', { log, gate: () => passed }), /this is main/);
 }));
 
-test('an unfinished region may fail what failed before, and nothing else', () => {
-    const manifest = { regions: { us: {}, jp: { unfinished: true } } }, gate = (us, jp) => ({ check: true, regions: { us: { build: us }, jp: { build: jp } } });
-    assert.deepEqual(gateProblems(gate(true, false), manifest, null), []);
-    assert.deepEqual(gateProblems(gate(true, false), manifest, gate(true, false)), []);
-    assert.deepEqual(gateProblems(gate(true, false), manifest, gate(true, true)), ['jp: build fails, and passed at the last commit']);
-    assert.deepEqual(gateProblems(gate(false, true), manifest, gate(false, true)), ['us: build fails']);
-    assert.equal(gateProblems({ check: false, regions: {} }, manifest, null).length, 2);
+test('a region that never passed may fail what failed before, and nothing else', () => {
+    const gate = (us, jp) => ({ check: true, must: { us: true, jp: false }, regions: { us: { build: us }, jp: { build: jp } } });
+    assert.deepEqual(gateProblems(gate(true, false), null), []);
+    assert.deepEqual(gateProblems(gate(true, false), gate(true, false)), []);
+    assert.deepEqual(gateProblems(gate(true, false), gate(true, true)), ['jp: build fails, and passed at the last commit']);
+    assert.deepEqual(gateProblems(gate(false, true), gate(false, true)), ['us: build fails']);
+    assert.equal(gateProblems({ check: false, regions: {} }, null).length, 2);
 });
+
+test('a region must pass once it did, in a release or at a commit, with the same ROM', () => repository(({ root, write }) => {
+    const release = us => write('releases/one.json', JSON.stringify({ version: '1.2.0', regions: { us } })), metrics = (test, sha1 = '0') => write('metrics/one/us.json', JSON.stringify({ test, rom: { sha1 } }));
+    assert.equal(mustPass(root, 'one', 'us'), false);
+    metrics('fail'); assert.equal(mustPass(root, 'one', 'us'), false);
+    metrics('pass'); assert.equal(mustPass(root, 'one', 'us'), true);
+    metrics('pass', '1'); assert.equal(mustPass(root, 'one', 'us'), false);
+    release({ rom: '0', result: 'unfinished' }); assert.equal(mustPass(root, 'one', 'us'), false);
+    release({ rom: '0', result: 'pass' }); assert.equal(mustPass(root, 'one', 'us'), true);
+    release({ rom: '0', result: 'fail', passedSince: '1.0.0' }); assert.equal(mustPass(root, 'one', 'us'), true);
+}));
+
+test('an older map must pass what it passed then, not what it passes today', () => repository(({ root, git, write }) => {
+    const at = join(root, 'local/then'), save = text => { git('add', '.'); git('commit', '-qm', text); return git('rev-parse', 'HEAD').trim(); };
+    const game = more => { const text = JSON.stringify({ id: 'one', regions: { us: { sha1: '0', ...more } } }); write('games/one/game.json', text); write('local/then/games/one/game.json', text); };
+    game({ unfinished: true }); assert.equal(mustPassAt(root, save('a'), 'one', 'us', at), false);
+    game({}); const plain = save('b'); assert.equal(mustPassAt(root, plain, 'one', 'us', at), true, 'before there were reports');
+    write('metrics/one/us.json', JSON.stringify({ test: 'fail', rom: { sha1: '0' } })); const failed = save('c');
+    write('metrics/one/us.json', JSON.stringify({ test: 'pass', rom: { sha1: '0' } })); const good = save('d');
+    assert.deepEqual([failed, good].map(c => mustPassAt(root, c, 'one', 'us', at)), [false, true]);
+}));
+
+test('a report that only differed by hand is measured again, and nothing is committed', () => repository(({ root, git, write }) => {
+    const gate = () => ({ ...passed, metrics: { us: report() } }), log = () => {};
+    write('games/one/a.json', '2');
+    const made = commit(root, 'one', 'm', { log, gate });
+    write('metrics/one/us.json', '{}');
+    assert.equal(commit(root, 'one', 'm', { log, gate }), null);
+    assert.deepEqual([git('status', '--porcelain'), lastCommit(root, 'one').commit], ['', made]);
+}));
+
+test('the metrics of the gate go into the same commit, and nobody else\'s', () => repository(({ root, write, files }) => {
+    write('games/one/a.json', '2'); write('metrics/two/us.json', '{}');
+    const made = commit(root, 'one', 'm', { log: () => {}, gate: () => ({ ...passed, metrics: { us: report() } }) });
+    assert.deepEqual(files(made), ['games/one/a.json', 'metrics/one/us.history.json', 'metrics/one/us.json']);
+}));
 
 test('readIndex gives the staged content, byte for byte', () => repository(({ root, git, write }) => {
     write('games/one/b.json', 'ä\n\nx'); write('games/one/empty.json', ''); git('add', '.'); write('games/one/b.json', 'later');
