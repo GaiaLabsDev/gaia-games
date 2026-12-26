@@ -404,7 +404,8 @@
             "parts": {
                 "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" },
                 "binary_015305": { "start": 86789, "end": 91824, "type": "ASCIIString" },
-                "binary_016762": { "start": 92002, "end": 93715, "type": "Binary" },
+                "binary_016762": { "start": 92002, "end": 92214, "type": "ASCIIString" },
+                "StaffRollText": { "start": 92214, "end": 93715, "type": "StaffString" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
                 "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
                 "table_0177FF": { "start": 96255, "end": 96904, "type": "unk13" },
