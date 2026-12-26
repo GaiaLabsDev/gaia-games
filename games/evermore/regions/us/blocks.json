@@ -1032,7 +1032,9 @@
         },
         "chunk_118000": {
             "parts": {
-                "binary_118000": { "start": 1146880, "end": 1152830, "type": "Binary" },
+                "effect_script_op_handlers": { "start": 1146880, "end": 1147046, "type": "&Code" },
+                "effect_script_pointers": { "start": 1147046, "end": 1147152, "type": "&Binary" },
+                "effect_scripts": { "start": 1147152, "end": 1152830, "type": "Binary" },
                 "code_11973E": { "start": 1152830, "end": 1152887, "type": "Code" },
                 "code_119777": { "start": 1152887, "end": 1152917, "type": "Code" },
                 "code_119795": { "start": 1152917, "end": 1152957, "type": "Code" },
