@@ -141,6 +141,18 @@ test('a report that only differed by hand is measured again, and nothing is comm
     assert.deepEqual([git('status', '--porcelain'), lastCommit(root, 'one').commit], ['', made]);
 }));
 
+test('a metrics setback is refused until the changelog says why', () => repository(({ root, write, git }) => {
+    const grouped = (verified) => ({ ...report(), verified: { bytes: verified, disputed: 0 }, groups: { system: { mapped: 5, verified } }, lists: { disputed: [] } });
+    const log = () => {};
+    write('games/one/a.json', '2');
+    assert.ok(commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(4) } }) }));
+    write('games/one/a.json', '3');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(2) } }) }), /us: 2 fewer bytes are verified.*- Metrics us: <why>/s);
+    assert.equal(git('status', '--porcelain', '--', 'metrics').trim(), '', 'nothing written');
+    write('games/one/CHANGELOG.md', '## Unreleased\n\n- Metrics us: the table at 1F was typed as code by mistake\n');
+    assert.ok(commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(2) } }) }));
+}));
+
 test('the metrics of the gate go into the same commit, and nobody else\'s', () => repository(({ root, write, files }) => {
     write('games/one/a.json', '2'); write('metrics/two/us.json', '{}');
     const made = commit(root, 'one', 'm', { log: () => {}, gate: () => ({ ...passed, metrics: { us: report() } }) });

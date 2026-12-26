@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
-import { metricsLine, readReport } from './metrics.mjs';
+import { metricsLine, readHistory, readReport } from './metrics.mjs';
 import { mustPass } from './results.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { sanityLine } from './sanity.mjs';
@@ -45,6 +45,52 @@ export function setupChecks(root, ids, env = process.env) {
     return checks;
 }
 
+const readJson = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : null;
+const share = (part, of) => of ? 100 * part / of : 0;
+
+/** "Trend over 7 changes since 2026-12-24: Mapped 91.1 -> 94.4, accuracy 14.7 -> 29.3, named 1.5 -> 1.4", or null */
+export function trendLine(entries, last = 10) {
+    const list = entries.filter(e => e.stage !== 'setup').slice(-last);
+    if (list.length < 2) return null;
+    const [a, b] = [list[0], list.at(-1)], pts = e => [share(e.mapped, e.of), share(e.verified, e.mapped), share(e.named, e.labels)];
+    const [x, y] = [pts(a), pts(b)], flat = x.every((v, i) => Math.abs(v - y[i]) < 0.05);
+    return `Trend over ${list.length - 1} change(s) since ${a.date}: ${['Mapped', 'accuracy', 'named'].map((n, i) => `${n} ${x[i].toFixed(1)} -> ${y[i].toFixed(1)}`).join(', ')}${flat ? '. Flat: try another kind of work (guide 04, "Mapped, accuracy, named")' : ''}`;
+}
+
+/** The thresholds of metrics/settings.json for a region that others may be ported from */
+export const portThresholds = settings => ({ mapped: 95, accuracy: 90, disputed: 0, wrong: 0, ...settings?.port });
+
+/** What still keeps a base region from being ported: [] when it is ready */
+export function portGaps(report, sanity, limits) {
+    if (!report || report.stage === 'setup') return ['not measured'];
+    const gaps = [], mapped = share(report.mapped.bytes, report.mapped.of), accuracy = share(report.verified.bytes, report.mapped.bytes);
+    const wrong = sanity ? Object.entries(sanity.counts).filter(([id, n]) => n && sanity.levels[id] === 'wrong').reduce((s, [, n]) => s + n, 0) : null;
+    if (mapped < limits.mapped) gaps.push(`Mapped ${mapped.toFixed(1)} % of ${limits.mapped}`);
+    if (accuracy < limits.accuracy) gaps.push(`accuracy ${accuracy.toFixed(1)} % of ${limits.accuracy}`);
+    if (report.verified.disputed > limits.disputed) gaps.push(`${report.verified.disputed} bytes disputed`);
+    if (wrong === null) gaps.push('sanity not counted');
+    else if (wrong > limits.wrong) gaps.push(`${wrong} wrong in audit --sanity`);
+    return gaps;
+}
+
+/** Lines of the plans that name a request as what they wait for: "parked on R4", "R4 blocks ..." */
+export function parkedOn(plans, short) {
+    const id = new RegExp(`\\b${short}\\b`), waits = /park|block|wait/i, found = [];
+    for (const [file, text] of plans) for (const line of text.split(/\r?\n/)) if (id.test(line) && waits.test(line) && !/^\s*- \[x\]/i.test(line)) found.push(`${file}: ${line.trim().slice(0, 160)}`);
+    return found;
+}
+
+/** What the numbers say to do next in one region: a trace, the disputed bytes, the largest links that are missing */
+export function nextByNumbers(id, region, report) {
+    if (!report || report.stage === 'setup') return [];
+    const out = [], name = f => `${f.name} (${f.bytes} bytes)`;
+    if (report.verified.disputed) out.push(`${report.verified.disputed} bytes disputed: settle them first (npm run metrics ${id} ${region})`);
+    if (!report.traces?.length) out.push('No trace: record a play-through as a Mesen2 code/data log and keep it with npm run trace (guide 03). Code that ran counts as verified, with all it leads to');
+    const lost = report.lists?.unreferencedData ?? [];
+    if (lost.length) out.push(`Largest data nothing refers to, mostly a missing link: ${lost.slice(0, 3).map(name).join(', ')}`);
+    return out;
+}
+
 function games(root) {
     console.log('\nGames');
     for (const id of readdirSync(join(root, 'games'))) {
@@ -68,6 +114,14 @@ function state(root, id) {
         console.log(`  ${region.padEnd(4)} ${report ? metricsLine(report) : `not measured yet: npm run metrics ${id} ${region}`}`);
         console.log(`       ${mustPass(root, id, region) ? 'It passed the byte-exact test, and must pass every step of the gate' : 'It never passed the byte-exact test: that may fail, but nothing that worked may break'}`);
         console.log(`       ${counts ? `Map sanity at the last commit: ${sanityLine(counts)}` : `Map sanity: not counted yet. npm run audit -- --sanity --game=${id} --region=${region}`}`);
+        const trend = trendLine(readHistory(root, id, region));
+        if (trend) console.log(`       ${trend}`);
+        for (const line of nextByNumbers(id, region, report)) console.log(`       Next: ${line}`);
+        const base = manifest.regions[region].extends, limits = portThresholds(readJson(join(root, 'metrics/settings.json')));
+        if (base) {
+            const gaps = portGaps(readReport(root, id, base), last?.sanity?.[base], limits);
+            console.log(`       ${gaps.length ? `Port only: ${base} is not ready (${gaps.join(', ')}). Work on ${base} first; here only what ${base} cannot have` : `${base} is ready to port: npm run port -- --game=${id} --region=${region} (guide 04, "Second region")`}`);
+        } else if (Object.values(manifest.regions).some(r => r.extends === region) && !portGaps(report, counts, limits).length) console.log(`       Ready to port: write "ready to port" in the plan with today's numbers, then port the regions that extend ${region}`);
     }
     const messages = openMessages(local);
     if (messages.length) console.log(`\nMESSAGES for whoever works on this game (${show(join(local, 'plans/messages.md'))}). Do these before the next item of the plan, and tick [x] with a line on what you did\n${messages.map(m => `  ${m.title}\n${m.body.split('\n').map(l => `    ${l}`.trimEnd()).join('\n')}`).join('\n')}\n`);
@@ -92,7 +146,8 @@ function state(root, id) {
     if (!found.length) console.log(`  No plan yet: start ${show(plans)}/mapping-action-plan.md with the order of work of guide 04`);
     const path = join(plans, 'requests.md'), requests = existsSync(path) ? parseRequests(readFileSync(path, 'utf-8')) : [];
     const answered = answeredRequests(requests, changes, id), open = requests.filter(r => !r.done && !answered.some(a => a.request === r));
-    if (answered.length) console.log(`\nBuilt in the tools you run now: retest each with its Case, tick [x] in ${show(path)}, and unpark its plan item\n${answered.map(a => `  ${a.request.short} ${a.request.title}\n    ${a.change.heading}`).join('\n')}`);
+    const planTexts = found.map(f => [f, readFileSync(join(root, f), 'utf-8')]);
+    if (answered.length) console.log(`\nBuilt in the tools you run now: retest each with its Case, tick [x] in ${show(path)}, and unpark its plan item\n${answered.map(a => `  ${a.request.short} ${a.request.title}\n    ${a.change.heading}${parkedOn(planTexts, a.request.short).slice(0, 5).map(l => `\n    Parked on it: ${l}`).join('')}`).join('\n')}`);
     if (open.length) console.log(`\nParked, waiting for User or the tools (${show(path)})\n${open.map(r => `  ${r.short ? `${r.short} ` : ''}{${[r.status, ...r.words].join(' ')}} ${r.title}`).join('\n')}`);
     console.log(`\n${messages.length ? 'Do the messages above first. ' : ''}Then take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"`);
 }
