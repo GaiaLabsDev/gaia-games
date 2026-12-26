@@ -655,7 +655,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "pointer_table_009BF6": { "start": 39926, "end": 39938, "type": "data_pointer" },
+                "player_hit_box_by_direction": { "start": 39926, "end": 39938, "type": "data_pointer" },
                 "weapon_boxes": { "start": 39938, "end": 40040, "type": "data_pointer" },
                 "attack_boxes": { "start": 40040, "end": 40080, "type": "&box$C0" },
                 "shield_box_tables": { "start": 40080, "end": 40182, "type": "data_pointer" },
@@ -667,7 +667,7 @@
                 "player_draw_order_shield": { "start": 40254, "end": 40266, "type": "@box" },
                 "draw_player_first": { "start": 40266, "end": 40272, "type": "@Code" },
                 "draw_player_second": { "start": 40272, "end": 40278, "type": "@Code" },
-                "box_009D56": { "start": 40278, "end": 40454, "type": "box" },
+                "player_hit_box": { "start": 40278, "end": 40454, "type": "box" },
                 "ItemUseTextEndLeave4": { "start": 40454, "end": 41432, "type": "Code" },
                 "item_use_table": { "start": 41432, "end": 41816, "type": "@Code" },
                 "ItemUseNothing": { "start": 41816, "end": 42056, "type": "Code" }
