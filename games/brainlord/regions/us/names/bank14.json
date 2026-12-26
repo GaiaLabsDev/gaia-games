@@ -291,6 +291,7 @@
     "1339989": "SpawnSandWorm",
     "1340018": "SandWormHide",
     "1340068": "SandWormHideStep",
+    "1340217": "sand_worm_part_offsets",
     "1340249": "SandWormSpawnPart",
     "1340327": "SandWormSpawnPartObject",
     "1340420": "SandWormEmerge",

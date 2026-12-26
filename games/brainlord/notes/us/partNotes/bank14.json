@@ -388,6 +388,7 @@
     "PlayerReturn": "Halves the gold and enters the last return point.",
     "push_block_shake_vertical_anim": "The push block shaking by one pixel up and down, when pushed up or down; push_block_shake_horizontal_anim shakes it left and right, when pushed sideways. Both alternate with frame_def_143CDA, the block of push_block_anim. The Abell Ruins boss parts and events $10, $11 and $13 use the same animations.",
     "sand_worm_emerge_anim": "The sand worm comes out of the sand (started by SandWormSpawnPartObject), then sand_worm_out_loop_anim.",
+    "sand_worm_part_offsets": "X and Y offset, picked by +$68, that SandWormSpawnPartObject adds to the part's position.",
     "sand_worm_sink_anim": "The sand worm goes back into the sand: started by SandWormEmerge after three loops and by SandWormBite at its end; SandWormSink waits for its end.",
     "SandWormAnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "SandWormBite": "Faces the player and bites: on animation step 3 the box for its direction (sand_worm_bite_boxes); at the end it sinks.",

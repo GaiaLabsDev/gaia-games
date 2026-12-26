@@ -60,6 +60,7 @@
     "DialogueBoxTiles": "Copies the tilemap of the dialogue box to $7E:E438.",
     "DigitDraw": "One digit tile.",
     "DigitsDraw4": "Draws four digit tiles.",
+    "door_check_corner_offsets": "X and Y offset of four corners, 8 pixels from the centre, picked by the low two bits of a record byte in DoorCheckObject2.",
     "DoorCellSet": "Writes arg_ptr1 to the map cell at $76.",
     "DoorCheck": "Cell the player walks into: opens the doors of the room's door list.",
     "DoorCheckDropMove": "Drop spawned by DoorCheck: moves on its arc (ObjectAccelerate) for +$40 frames, then DoorCheckDropPickupWait.",

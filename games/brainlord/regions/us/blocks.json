@@ -774,7 +774,7 @@
                 "jade_water_shot_near_box": { "start": 203035, "end": 203043, "type": "box" },
                 "jade_water_shot_far_box": { "start": 203043, "end": 203051, "type": "box" },
                 "JadeDeceased": { "start": 203051, "end": 203224, "type": "Code" },
-                "words_0319D8": { "start": 203224, "end": 203244, "type": "Word" },
+                "jade_light_player_offsets": { "start": 203224, "end": 203244, "type": "Word" },
                 "JadeLightSub2": { "start": 203244, "end": 203531, "type": "Code" },
                 "jade_light_near_box": { "start": 203531, "end": 203539, "type": "box" },
                 "jade_light_far_box": { "start": 203539, "end": 203547, "type": "box" },
@@ -2226,7 +2226,7 @@
                 "EnemyRemove": { "start": 192905, "end": 194215, "type": "Code" },
                 "gold_drop_amounts": { "start": 194215, "end": 194350, "type": "gold_anim" },
                 "DropGoldRise": { "start": 194350, "end": 195887, "type": "Code" },
-                "words_02FD2F": { "start": 195887, "end": 195903, "type": "Word" }
+                "door_check_corner_offsets": { "start": 195887, "end": 195903, "type": "vector" }
             }
         },
         "enemy_01": {
@@ -2724,7 +2724,7 @@
                 "sand_worm_out_loop_anim": { "start": 1339972, "end": 1339989, "type": "anim_def" },
                 "SpawnSandWorm": { "start": 1339989, "end": 1340201, "type": "Code" },
                 "box_147329": { "start": 1340201, "end": 1340217, "type": "box" },
-                "words_147339": { "start": 1340217, "end": 1340249, "type": "Word" },
+                "sand_worm_part_offsets": { "start": 1340217, "end": 1340249, "type": "vector" },
                 "SandWormSpawnPart": { "start": 1340249, "end": 1340997, "type": "Code" },
                 "tile_box_147645": { "start": 1340997, "end": 1341013, "type": "tile_box" },
                 "sand_worm_hit_box": { "start": 1341013, "end": 1341021, "type": "box" },

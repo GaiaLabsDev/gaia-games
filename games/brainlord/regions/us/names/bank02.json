@@ -783,6 +783,7 @@
     "195230": "DoorCheckObject2",
     "195487": "DoorCheckDropMove",
     "195541": "DoorCheckDropPickupWait",
+    "195887": "door_check_corner_offsets",
     "195995": "SoundInit",
     "196006": "SoundQueueInit",
     "196028": "SoundQueueRun",
