@@ -1,4 +1,4 @@
-// Measures one commit of dev while others go on working, and leaves a branch that can go to main.
+// Measures one commit of dev while others go on working, brings the reports back into dev, and leaves a branch for main.
 //
 //   npm run snapshot [-- "<paragraph>" ...]    each text goes below the message of the commits, such as Co-Authored-By
 //     --dry-run          only says which games have an older report than their map
@@ -6,16 +6,19 @@
 //     --base=<commit>    what it goes to: origin/main, which is fetched first
 //     --all              measures every game, also those whose report is up to date: after a release of gaia-analysis
 //     --jobs=<n>         how many games at a time (3)
+//     --no-merge         leaves dev as it is. So does --ref
 //
 // Everything happens in a worktree in the temp folder, with a local/ of its own and the packages of package.json, which
-// are those that main is tested with. So files that agents have not committed do not count, and nothing here changes:
-// not the files, not the index, not dev, not local/. It ends with a branch snapshot/<date>-<commit>, or with none when
-// anything failed. It never pushes. dev does not need the branch back: the next snapshot takes over what main has.
+// are those that main is tested with. So files that agents have not committed do not count, and their work stays as it is.
+// It ends with a branch snapshot/<date>-<commit>, or with none when anything failed. The branch then goes into the local
+// dev, so that both have the same numbers: dev moves forward in one step, to a commit made in the worktree, and Git
+// refuses that step if it would touch a file that somebody is changing. It never pushes.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { setTimeout as wait } from 'node:timers/promises';
 import { toolBuilds, toolState } from './tools.mjs';
 
 function git(cwd, args, { input, may = false } = {}) {
@@ -65,6 +68,32 @@ export function mergeBase(dir, base, message) {
     return true;
 }
 
+/**
+ * Brings `branch` into dev, wherever dev is checked out. `dir` is a worktree for the merge that is needed when dev moved on
+ * meanwhile; reports that agents committed since then stay. Returns null, or why dev is as it was.
+ */
+export async function intoDev(root, dir, branch, message, { tries = 5, pause = 1000 } = {}) {
+    let why = '';
+    for (let n = 0; n < tries; n++) {
+        if (n) await wait(pause);
+        const tip = git(root, ['rev-parse', 'refs/heads/dev']), has = (commit, part) => git(root, ['merge-base', '--is-ancestor', part, commit], { may: true }) !== null;
+        if (has(tip, branch)) return null;
+        try {
+            git(dir, ['switch', '--quiet', '--detach', has(branch, tip) ? branch : tip]);
+            mergeBase(dir, branch, message);
+            const commit = git(dir, ['rev-parse', 'HEAD']);
+            const at = git(root, ['worktree', 'list', '--porcelain']).split('\n\n').find(w => w.split('\n').includes('branch refs/heads/dev'))?.split('\n')[0].slice('worktree '.length);
+            // --ff-only fails when an agent committed since `tip` was read: then again, from the new one
+            if (at) git(at, ['merge', '--quiet', '--ff-only', commit]); else git(root, ['update-ref', 'refs/heads/dev', commit, tip]);
+            return null;
+        } catch (error) {
+            why = error.message;
+            git(dir, ['reset', '--quiet', '--hard'], { may: true });   // a merge that stopped, in the temp worktree
+        }
+    }
+    return why;
+}
+
 /** Runs a script of the worktree. { ok, out } */
 const node = (dir, env, ...args) => new Promise(done => {
     const run = spawn(process.execPath, args, { cwd: dir, env: { ...process.env, ...env } });
@@ -82,8 +111,8 @@ const STEPS = {
     check: (dir, env, base) => node(dir, env, 'scripts/metrics.mjs', 'check', `--base=${base}`, '--branch=main'),
 };
 
-/** Returns { branch, commit, measured }, or null when `dryRun`. `steps` replaces what needs npm or a ROM */
-export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = false, dryRun = false, jobs = 3, texts = [], steps = {}, env = process.env, log = console.log } = {}) {
+/** Returns { branch, commit, measured, merged }, or null when `dryRun`. `steps` replaces what needs npm or a ROM */
+export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = false, dryRun = false, merge = ref === 'dev', jobs = 3, texts = [], steps = {}, retry, env = process.env, log = console.log } = {}) {
     const { install, measure, check } = { ...STEPS, ...steps }, started = Date.now(), commit = git(root, ['rev-parse', '--verify', `${ref}^{commit}`]), short = commit.slice(0, 7);
     git(root, ['rev-parse', '--verify', `${base}^{commit}`]);
     const show = regions => { for (const { id, region, why } of regions) log(`  ${`${id} ${region}`.padEnd(16)} ${why}`); if (!regions.length) log('  every report is up to date'); };
@@ -127,8 +156,12 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         log(`\nAs a pull request to main:\n${result.out.trimEnd()}`);
         if (!result.ok) throw new Error('main would refuse this. Repair it on dev, commit, and make a new snapshot');
         done = true;
-        log(`\nReady after ${Math.round((Date.now() - started) / 1000)} s: ${branch}. Nothing was pushed. To send it to main:\n  git push origin ${branch}\n  then open a pull request from it to main`);
-        return { branch, commit: git(dir, ['rev-parse', 'HEAD']), measured: games };
+        const made = git(dir, ['rev-parse', 'HEAD']), why = merge ? await intoDev(root, dir, branch, message(`Merge ${branch} into dev`), retry) : null, merged = merge && why === null;
+        log(`\nReady after ${Math.round((Date.now() - started) / 1000)} s: ${branch}`);
+        if (merged) log('dev has the same reports now, apart from those that somebody committed meanwhile');
+        else if (merge) log(`dev stays as it was, and the next snapshot brings it the reports: ${why}`);
+        log(`Nothing was pushed. To send it to main:\n  git push origin ${merged ? 'dev ' : ''}${branch}\n  then open a pull request from ${branch} to main`);
+        return { branch, commit: made, measured: games, merged };
     } finally {
         // On Windows, `git worktree remove` follows a link to a package and deletes what it points to. rmSync only takes the link
         rmSync(join(dir, 'node_modules'), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -142,12 +175,12 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), args = process.argv.slice(2), value = name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const unknown = args.find(a => a.startsWith('--') && !/^--(dry-run|all|(ref|base|jobs)=.+)$/.test(a)), jobs = Number(value('jobs') ?? 3);
+        const unknown = args.find(a => a.startsWith('--') && !/^--(dry-run|all|no-merge|(ref|base|jobs)=.+)$/.test(a)), jobs = Number(value('jobs') ?? 3);
         if (unknown) throw new Error(`unknown option ${unknown}`);
         if (!Number.isInteger(jobs) || jobs < 1) throw new Error('--jobs= needs a number from 1');
         for (const [name, path] of Object.entries(process.env)) if (/_ROM$/.test(name) && path) process.env[name] = resolve(root, path);   // the worktree is elsewhere
         const dryRun = args.includes('--dry-run');
         if (!dryRun && !value('base') && git(root, ['fetch', '--quiet', 'origin', 'main'], { may: true }) === null) throw new Error('cannot fetch origin/main. Without a network: --base=origin/main takes the one that is here');
-        await snapshot(root, { ref: value('ref'), base: value('base'), all: args.includes('--all'), dryRun, jobs, texts: args.filter(a => !a.startsWith('--')) });
+        await snapshot(root, { ref: value('ref'), base: value('base'), all: args.includes('--all'), dryRun, ...(args.includes('--no-merge') ? { merge: false } : {}), jobs, texts: args.filter(a => !a.startsWith('--')) });
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }
