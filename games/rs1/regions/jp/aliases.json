@@ -180,6 +180,8 @@
     "ResetSpriteRecord_Far": "HideSpriteRecord_Far",
     "RunTextStreamAt1990": "EventTextStreamRun",
     "RunTextStreamAt1990_Jump": "EventTextStreamRun_Jump",
+    "SetChildField": "SetChildSpritePalette",
+    "SetChildFieldB": "SetChildSpriteTiles",
     "SetObjectBounds": "BattleUnitGridPlace",
     "SetObjectBounds_Entry": "BattleUnitGridPlace_Entry",
     "SetObjectBounds_Far": "BattleUnitGridPlace_Far",

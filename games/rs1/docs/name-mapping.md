@@ -1765,8 +1765,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E571 | `Bank09_RenderChildSprites` | `RenderChildSprites` | `RenderChildSprites` | kept |
 | $E653 | `Bank09_CommitChildSprites` | `CommitChildSprites` | `CommitChildSprites` | kept |
 | $E67A | `Bank09_SetChildSpriteAttr` | `SetChildSpriteAttr` | `SetChildSpriteAttr` | kept |
-| $E6A8 | `Bank09_SetChildField` | `SetChildField` | `SetChildField` | kept |
-| $E6CE | `Bank09_SetChildFieldB` | `SetChildFieldB` | `SetChildFieldB` | probable |
+| $E6A8 | `Bank09_SetChildField` | `SetChildSpritePalette` | `SetChildSpritePalette` | kept |
+| $E6CE | `Bank09_SetChildFieldB` | `SetChildSpriteTiles` | `SetChildSpriteTiles` | probable |
 | $E72A | `Bank09_Thunk_E72A` | `RebuildDisplayObjectPair_Entry` | `RebuildDisplayObjectPair_Entry` | kept |
 | $E72E | `Bank09_RebuildDisplayObjectPair` | `RebuildDisplayObjectPair` | `RebuildDisplayObjectPair` | kept |
 | $E7A9 | `Bank09_Thunk_E7A9` | `UpdateDisplayObject_Entry` | `UpdateDisplayObject_Entry` | kept |
