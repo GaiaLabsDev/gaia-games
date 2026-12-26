@@ -27,9 +27,6 @@
   "Cop36": {"id":54,"parts":["Byte"]},
   "Cop37": {"id":55,"parts":["Byte"]},
   "Cop38": {"id":56,"parts":["Word"]},
-  "Cop3B": {"id":59,"parts":[]},
-  "Cop3C": {"id":60,"parts":[]},
-  "Cop3D": {"id":61,"parts":["Byte","Byte","Byte"]},
   "Cop3E": {"id":62,"parts":["Byte","Byte","Byte"]},
   "Cop3F": {"id":63,"parts":["Byte","Byte","Byte"]},
   "Cop40": {"id":64,"parts":["Byte","Byte","Byte"]},
@@ -245,5 +242,8 @@
   "BranchIfButtons": {"id":43,"parts":["Word","&Code"]},
   "BranchIfAnyButton": {"id":46,"parts":["Word","&Code"]},
   "BranchIfNoButton": {"id":47,"parts":["Word","&Code"]},
-  "MoveToY": {"id":58,"parts":["Byte","Byte","Byte"]}
+  "MoveToY": {"id":58,"parts":["Byte","Byte","Byte"]},
+  "MarkActorTiles": {"id":59,"parts":[]},
+  "UnmarkActorTiles": {"id":60,"parts":[]},
+  "MarkTilesAt": {"id":61,"parts":["Byte","Byte","Byte"]}
 }
