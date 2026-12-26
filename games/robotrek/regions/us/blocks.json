@@ -427,8 +427,8 @@
     "prinkys_mansion": {
         "actor_06B06E": { "start": 438382, "end": 438426, "type": "actor", "scene": "mansion_tower0_foyer", "movable": true },
         "actor_06B09A": {
-            "movable": false,
             "scene": "mansion_tower0_foyer",
+            "movable": false,
             "parts": {
                 "actor_06B09A": { "start": 438426, "end": 438468, "type": "actor" },
                 "actor_06B0C4": { "start": 438468, "end": 438498, "type": "actor" }
@@ -466,8 +466,8 @@
         "actor_06CCE2": { "start": 445666, "end": 445938, "type": "actor", "scene": "mansion_underground_storage", "movable": true },
         "actor_06CDF2": { "start": 445938, "end": 446115, "type": "actor", "scene": "mansion_underground_storage", "movable": false },
         "actor_06CEEB": {
-            "movable": false,
             "scene": "mansion_underground_storage",
+            "movable": false,
             "parts": {
                 "actor_06CEA3": { "start": 446115, "end": 446139, "type": "actor" },
                 "actor_06CEBB": { "start": 446139, "end": 446163, "type": "actor" },
