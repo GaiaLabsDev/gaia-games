@@ -1156,8 +1156,7 @@
             "scene": "text",
             "origin": "command_pool_c",
             "parts": {
-                "command_pool_index_1c": { "start": 929012, "end": 929312, "type": "&PoolString" },
-                "command_pool_index_end": { "start": 929312, "end": 929314, "type": "Word" }
+                "command_pool_index_1c": { "start": 929012, "end": 929312, "type": "&PoolString" }
             }
         },
         "item_technique_name_table": {

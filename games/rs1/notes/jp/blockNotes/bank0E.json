@@ -3,6 +3,7 @@
     "command_pool_ab_index": "The stream pointers of the text pool banks $1A and $1B, read by TextStreamPointerSet and TextCmd_GotoAt.",
     "command_pool_c": "The text pool, third bank ($1C:8000-$A61F), with a gap and the boundary word.",
     "command_pool_c_index": "The stream pointers of the text pool bank $1C.",
+    "command_pool_graphics_1c": "7168 bytes, 224 tiles of 4bpp, from $1C:AE20. OpeningSetup ($03:89E3) copies $2000 bytes from its start to VRAM $2000 by words: the last $400 bytes of that copy are the start of item_technique_name_table, which follows this file in the original ROM. Whether those 32 tiles are ever shown is open; a free layout puts other bytes there.",
     "event_scripts": "The event scripts: the entry tables at $1D:8000 and $1D:801C, the script pool and the scripts the tables point to.",
     "item_and_spell_tables": "Tables read by the item, equipment and spell code: event_record_table, event_aux_table, spell_entry_table, event_block_table and event_word_table (the event_ names are older guesses; renamed in phase 6).",
     "item_technique_name_table": "item_technique_names: 10-byte names read by ItemNamePointer and ItemTechLinePrint, then 80 bytes of $FF.",
