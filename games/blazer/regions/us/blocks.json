@@ -110,7 +110,7 @@
         },
         "data_scene_placements": {
             "parts": {
-                "ScenePlacementIndex": { "start": 39348, "end": 43486, "type": "unk1" }
+                "ScenePlacementIndex": { "start": 39348, "end": 43486, "type": "ScenePlacementIndexRow" }
             }
         },
         "data_chest_lists": {
@@ -120,27 +120,27 @@
         },
         "data_exit_lists": {
             "parts": {
-                "ExitListPointers": { "start": 44182, "end": 46746, "type": "&unk6" }
+                "ExitListPointers": { "start": 44182, "end": 46746, "type": "&ExitRecord" }
             }
         },
         "data_plate_lists": {
             "parts": {
-                "PlateListPointers": { "start": 46746, "end": 47629, "type": "&unk7" }
+                "PlateListPointers": { "start": 46746, "end": 47629, "type": "&PlateRecord" }
             }
         },
         "data_lair_records": {
             "parts": {
-                "LairRecords": { "start": 47629, "end": 61070, "type": "unk8" }
+                "LairRecords": { "start": 47629, "end": 61070, "type": "LairRecord" }
             }
         },
         "data_lair_formations": {
             "parts": {
-                "FormationPointers": { "start": 61070, "end": 63898, "type": "&unk9" }
+                "FormationPointers": { "start": 61070, "end": 63898, "type": "&FormationSlot" }
             }
         },
         "data_scene_variant_rules": {
             "parts": {
-                "SceneVariantRules": { "start": 63898, "end": 63991, "type": "unk10" }
+                "SceneVariantRules": { "start": 63898, "end": 63991, "type": "SceneVariantRule" }
             }
         },
         "data_engine_tables": {
@@ -177,7 +177,7 @@
             "movable": true,
             "parts": {
                 "IrisFrames": { "start": 294912, "end": 295424, "type": "Binary(10)" },
-                "IconTileRecords": { "start": 296960, "end": 297984, "type": "unk17" }
+                "IconTileRecords": { "start": 296960, "end": 297984, "type": "IconTiles" }
             }
         },
         "data_menu_palettes_and_groups": {
@@ -190,32 +190,32 @@
         },
         "data_anim_player_unarmed": {
             "parts": {
-                "PlayerUnarmedAnims": { "start": 327680, "end": 330952, "type": "&unk3" }
+                "PlayerUnarmedAnims": { "start": 327680, "end": 330952, "type": "&AnimStep" }
             }
         },
         "data_anim_player": {
             "parts": {
-                "PlayerAnims": { "start": 360448, "end": 365596, "type": "&unk3" }
+                "PlayerAnims": { "start": 360448, "end": 365596, "type": "&AnimStep" }
             }
         },
         "data_anim_weapon_overlay": {
             "parts": {
-                "WeaponOverlayAnims": { "start": 393216, "end": 395766, "type": "&unk3" }
+                "WeaponOverlayAnims": { "start": 393216, "end": 395766, "type": "&AnimStep" }
             }
         },
         "data_anim_palette_cycles": {
             "parts": {
-                "PaletteAnimLists": { "start": 425984, "end": 440320, "type": "&unk11" }
+                "PaletteAnimLists": { "start": 425984, "end": 440320, "type": "&PaletteAnimStep" }
             }
         },
         "data_anim_effects": {
             "parts": {
-                "EffectAnims": { "start": 458752, "end": 460527, "type": "&unk12" }
+                "EffectAnims": { "start": 458752, "end": 460527, "type": "&AnimStep" }
             }
         },
         "data_anim_magic": {
             "parts": {
-                "MagicAnims": { "start": 491520, "end": 500834, "type": "&unk12" }
+                "MagicAnims": { "start": 491520, "end": 500834, "type": "&AnimStep" }
             }
         },
         "data_dictionary": {
@@ -404,7 +404,7 @@
         "gv_multi_area_actors": {
             "parts": {
                 "gv_obj_push_zone_setup_01AFFD": { "start": 110589, "end": 110658, "type": "Code" },
-                "gv_push_zones_underground_west_01B042": { "start": 110658, "end": 110945, "type": "unk16" },
+                "gv_push_zones_underground_west_01B042": { "start": 110658, "end": 110945, "type": "PushZone" },
                 "gv_obj_bg2_scroll_drift_01B1F7": { "start": 111095, "end": 111130, "type": "Code" }
             }
         },
@@ -621,7 +621,7 @@
                 "se_npc_fairy_exp_300_0FA494": { "start": 1025172, "end": 1025220, "type": "Code" },
                 "se_npc_fairy_exp_250_0FA4C4": { "start": 1025220, "end": 1025268, "type": "Code" },
                 "se_obj_water_current_0FA59C": { "start": 1025436, "end": 1025454, "type": "Code" },
-                "unk16_0FA5AE": { "start": 1025454, "end": 1025471, "type": "unk16" },
+                "se_push_zones_water_current_0FA5AE": { "start": 1025454, "end": 1025471, "type": "PushZone" },
                 "se_effect_underwater_breath_0FA64B": { "start": 1025611, "end": 1025781, "type": "Code" },
                 "se_effect_seabed_wave_hdma_0FA874": { "start": 1026164, "end": 1026309, "type": "Code" },
                 "word_0FA905": { "start": 1026309, "end": 1026373, "type": "Word" }
@@ -749,14 +749,14 @@
                 "ms_npc_fairy_return_prompt_021EFB": { "start": 139003, "end": 139042, "type": "Code" },
                 "ms_npc_fairy_exp_400_021F22": { "start": 139042, "end": 139090, "type": "Code" },
                 "ms_obj_push_zone_setup_02220D": { "start": 139789, "end": 139837, "type": "Code" },
-                "ms_push_zones_north_slope_02223D": { "start": 139837, "end": 139913, "type": "unk16" }
+                "ms_push_zones_north_slope_02223D": { "start": 139837, "end": 139913, "type": "PushZone" }
             }
         },
         "ms_snow_mountain_actors": {
             "scene": "snow_mountain",
             "parts": {
                 "ms_obj_ice_marker_scan_021F52": { "start": 139090, "end": 139177, "type": "Code" },
-                "ms_ice_markers_summit_021FA9": { "start": 139177, "end": 139271, "type": "unk15" },
+                "ms_ice_markers_summit_021FA9": { "start": 139177, "end": 139271, "type": "IceMarker" },
                 "ms_obj_ice_slide_022007": { "start": 139271, "end": 139314, "type": "Code" },
                 "ms_ice_walk_anims_022032": { "start": 139314, "end": 139378, "type": "Byte" },
                 "ms_obj_ice_slide_move_022072": { "start": 139378, "end": 139789, "type": "Code" }
@@ -926,7 +926,7 @@
                 "mc_dream_bg2_scroll_y_026F53": { "start": 159571, "end": 159575, "type": "Code" },
                 "mc_dock_key_wheel_026F57": { "start": 159575, "end": 159769, "type": "Code" },
                 "mc_deck_push_zones_027019": { "start": 159769, "end": 159787, "type": "Code" },
-                "mc_deck_push_zone_records_02702B": { "start": 159787, "end": 159852, "type": "unk16" }
+                "mc_deck_push_zone_records_02702B": { "start": 159787, "end": 159852, "type": "PushZone" }
             }
         },
         "mc_unreferenced_string_stub_02623C": {
@@ -1195,8 +1195,8 @@
                 "InitExitListOffset": { "start": 70864, "end": 70884, "type": "Code" },
                 "ShowOpenedChests": { "start": 70884, "end": 71038, "type": "Code" },
                 "ApplyLairStatesToScene": { "start": 71038, "end": 71317, "type": "Code" },
-                "FlagMapPatchTable": { "start": 94861, "end": 95492, "type": "unk13" },
-                "MapPatchRectsAndMapSizes": { "start": 95492, "end": 95788, "type": "unk14" }
+                "FlagMapPatchTable": { "start": 94861, "end": 95492, "type": "FlagMapPatch" },
+                "MapPatchRectsAndMapSizes": { "start": 95492, "end": 95788, "type": "MapPatchRect" }
             }
         },
         "lib_tile_triggers_and_lair_return": {
@@ -1402,7 +1402,7 @@
                 "cm_fx_palette_cycle_loop_0029E8": { "start": 10728, "end": 10732, "type": "Code" },
                 "cm_enemy_aimed_shot_body_002D67": { "start": 11623, "end": 11968, "type": "Code" },
                 "cm_npc_master_shrine_menu_00766C": { "start": 30316, "end": 30419, "type": "Code" },
-                "cm_data_master_move_hub_positions_0076D3": { "start": 30419, "end": 30447, "type": "unk4" },
+                "cm_data_master_move_hub_positions_0076D3": { "start": 30419, "end": 30447, "type": "HubPosition" },
                 "cm_npc_master_record_0076EF": { "start": 30447, "end": 31099, "type": "Code" },
                 "asciistring_007A52": { "start": 31314, "end": 31319, "type": "ASCIIString" }
             }
