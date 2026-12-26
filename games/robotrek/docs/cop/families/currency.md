@@ -124,7 +124,7 @@ CopSpendGp {
     BEQ clear_all
     JSL $@code_08EE99      ; BCD subtract
     BCS insufficient       ; SEC = not enough
-    JMP $&code_009F00      ; success → skip &Code
+    JMP $&CopReturnSkip2      ; success → skip &Code
   insufficient:
     LDA [$2C]              ; fail → goto &Code
     STA $02, S
@@ -132,7 +132,7 @@ CopSpendGp {
   clear_all:
     STZ $06E6              ; #$FFFF → zero GP
     STZ $06E8
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 }
 ```
 
@@ -208,7 +208,7 @@ CopBranchIfCanAfford {
     STA $02, S
     RTI
   not_enough:
-    JMP $&code_009F00      ; can't afford → fall through
+    JMP $&CopReturnSkip2      ; can't afford → fall through
 }
 ```
 

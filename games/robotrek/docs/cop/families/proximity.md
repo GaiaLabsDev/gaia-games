@@ -118,20 +118,20 @@ CopBranchIfInRect {
     BNE fail_skip4          ; facing mismatch
 
   rect_test:
-    JSR $&code_00E510       ; minX
+    JSR $&ReadOperandByteSx16       ; minX
     CMP $0BA6
     BEQ +
     BCS fail_skip3          ; minX > playerX
   +:
-    JSR $&code_00E510       ; minY
+    JSR $&ReadOperandByteSx16       ; minY
     CMP $0BA8
     BEQ +
     BCS fail_skip2
   +:
-    JSR $&code_00E510       ; maxX
+    JSR $&ReadOperandByteSx16       ; maxX
     CMP $0BA6
     BMI fail_skip1          ; maxX < playerX
-    JSR $&code_00E510       ; maxY
+    JSR $&ReadOperandByteSx16       ; maxY
     CMP $0BA8
     BMI fail_take           ; maxY < playerY
     PLA
@@ -151,7 +151,7 @@ CopBranchIfInRect {
     BIT #$0080
     BNE take                ; invert: outside → jump
   skip_code:
-    JMP $&code_009F00       ; skip &Code
+    JMP $&CopReturnSkip2       ; skip &Code
 }
 ```
 
@@ -175,7 +175,7 @@ Almost always `#7F` (any facing). Rare `#00` / `#FF` for facing-gated or inverte
 | Suggested alias | `branch_if_in_rect #face, #$minYminX, #$maxYmaxX, &label` |
 | Units | Map **cells** (same as `$0BA6`/`$0BA8`) |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `native_village/shaman_altar/actor_07D661.asm:17` — `#$0514, #$0519`
   - `prinkys_mansion/mansion_west_foyer/actor_06E3A9.asm:9-10` — twin vertical strips
@@ -209,7 +209,7 @@ cell_x + dx0  ≤  player_x  ≤  cell_x + dx1
 cell_y + dy0  ≤  player_y  ≤  cell_y + dy1
 ```
 
-So the four bytes are **cell deltas from this actor**. Call sites heavily use `$80+` values (`#FE`, `#F8`, `#FC`…) as small negatives (−2, −8, −4…). `code_00E510` zero-extends the byte (`AND #$00FF`); authoring treats bit7 as two’s-complement sign so those deltas form a valid AABB around the NPC.
+So the four bytes are **cell deltas from this actor**. Call sites heavily use `$80+` values (`#FE`, `#F8`, `#FC`…) as small negatives (−2, −8, −4…). `ReadOperandByteSx16` zero-extends the byte (`AND #$00FF`); authoring treats bit7 as two’s-complement sign so those deltas form a valid AABB around the NPC.
 
 ```asm
 ; Handler (complete)
@@ -226,7 +226,7 @@ CopBranchIfNear {
     BNE fail_skip4
 
   near_test:
-    JSR $&code_00E510       ; dx0
+    JSR $&ReadOperandByteSx16       ; dx0
     SEC
     SBC #$0008
     CLC
@@ -238,7 +238,7 @@ CopBranchIfNear {
     BEQ +
     BCS fail_skip3          ; left > playerX
   +:
-    JSR $&code_00E510       ; dy0
+    JSR $&ReadOperandByteSx16       ; dy0
     SEC
     SBC #$0010
     CLC
@@ -250,14 +250,14 @@ CopBranchIfNear {
     BEQ +
     BCS fail_skip2
   +:
-    JSR $&code_00E510       ; dx1
+    JSR $&ReadOperandByteSx16       ; dx1
     SEC
     SBC #$0008
     CLC
     ADC $00
     CMP $0BA6
     BMI fail_skip1          ; right < playerX
-    JSR $&code_00E510       ; dy1
+    JSR $&ReadOperandByteSx16       ; dy1
     SEC
     SBC #$0010
     CLC
@@ -281,7 +281,7 @@ CopBranchIfNear {
     BIT #$0080
     BNE take
   skip_code:
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 }
 ```
 
@@ -307,7 +307,7 @@ COP [0F] ( #FF, #00, #00, #00, #00, &away )
 | Suggested alias | `branch_if_near #face, #dx0, #dy0, #dx1, #dy1, &label` |
 | vs `[0E]` | Relative to **this** actor, not absolute map cells |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `fathers_house/chicken_farm/actor_07A78C.asm:10` — `#04,#0D,#0A,#0D` zone
   - `prinkys_mansion/mansion_east_hallway/actor_06DD4C.asm:43,49` — walk+near ladder
@@ -337,10 +337,10 @@ Unlike `[0E]`/`[0F]`, the facing byte here has **no invert bit** — `#FF` is on
 ; Handler (complete)
 CopBranchIfAtXyFacing {
     TYX
-    JSR $&code_00E510       ; X
+    JSR $&ReadOperandByteSx16       ; X
     CMP $0BA6
     BNE fail_skip2
-    JSR $&code_00E510       ; Y
+    JSR $&ReadOperandByteSx16       ; Y
     CMP $0BA8
     BNE fail_skip1
 
@@ -361,11 +361,11 @@ CopBranchIfAtXyFacing {
   fail_skip2: INC $2C
   fail_skip1: INC $2C
   skip_code:
-    JMP $&code_009F00       ; skip facing byte + &Code
+    JMP $&CopReturnSkip2       ; skip facing byte + &Code
 }
 ```
 
-Note: miss paths cascade `INC $2C` so leftover operands are skipped — X-miss skips Y then facing then `&Code`; Y-miss skips facing then `&Code`; facing-miss only skips `&Code` via `code_009F00`.
+Note: miss paths cascade `INC $2C` so leftover operands are skipped — X-miss skips Y then facing then `&Code`; Y-miss skips facing then `&Code`; facing-miss only skips `&Code` via `CopReturnSkip2`.
 
 ##### Why / how used
 
@@ -392,7 +392,7 @@ Facing operand counts: `#FF` (71), `#01` (32), `#00` (27), `#02` (9), `#03` (6).
 | Suggested alias | `branch_if_at_xy_facing #x, #y, #face, &label` |
 | Related | `[11]` = same test but X/Y are **relative** to this actor (`−8/+00`, `−16/+02`) |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `fathers_house/fathers_house/actor_078AA9.asm:9-10` — dual tile watchers
   - `rococo/tunnel_entrance/actor_05F686.asm:33` — `#07,#26,#01`
@@ -428,14 +428,14 @@ player_y == actor_cell_y + dy
 ; Handler (complete) — falls into [10]'s facing / fail epilogue
 CopBranchIfRelXyFacing {
     TYX
-    JSR $&code_00E510       ; dx
+    JSR $&ReadOperandByteSx16       ; dx
     SEC
     SBC #$0008
     CLC
     ADC $00
     CMP $0BA6
     BNE loc_00A3FA          ; miss → skip dy, facing, &Code ([10] path)
-    JSR $&code_00E510       ; dy
+    JSR $&ReadOperandByteSx16       ; dy
     SEC
     SBC #$0010
     CLC
@@ -477,7 +477,7 @@ COP [11] ( #00, #00, #FF, &on_me )
 | vs `[10]` | Absolute map cell vs actor-relative |
 | vs `[0F]` | Exact point vs AABB |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `native_village/shaman_house/actor_07D621.asm:9` — `#00,#00,#00`
   - `seaside_cave/cave_base_entrance/actor_069061.asm:14-15` — `#00,#FF` / `#00,#00`
@@ -506,7 +506,7 @@ Y is ignored — a vertical line / column trigger on the map.
 ; Handler (complete)
 CopBranchIfXFacing {
     TYX
-    JSR $&code_00E510       ; absolute cell X
+    JSR $&ReadOperandByteSx16       ; absolute cell X
     CMP $0BA6
     BNE miss_x
 
@@ -527,7 +527,7 @@ CopBranchIfXFacing {
   miss_x:
     INC $2C                 ; skip facing
   skip_code:
-    JMP $&code_009F00       ; skip &Code
+    JMP $&CopReturnSkip2       ; skip &Code
 }
 ```
 
@@ -550,7 +550,7 @@ All 5 call sites: `#2A,#FF`, `#11,#FF`, `#21,#FF`, `#1D,#FF`, `#0D,#03` (only on
 | Suggested alias | `branch_if_x_facing #x, #face, &label` |
 | Relative twin | `[14]` (`CopBranchIfRelXFacing`) — unused |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `prinkys_mansion/mansion_east_hallway/actor_06DD4C.asm:16` — `#2A,#FF`
   - `seaside_cave/cave_transport/actor_069AF5.asm:27` — `#11,#FF`
@@ -577,7 +577,7 @@ X ignored — a horizontal row / latitude trigger. Handler is the Y mirror of `[
 ; Handler (complete)
 CopBranchIfYFacing {
     TYX
-    JSR $&code_00E510       ; absolute cell Y
+    JSR $&ReadOperandByteSx16       ; absolute cell Y
     CMP $0BA8
     BNE miss_y
 
@@ -597,7 +597,7 @@ CopBranchIfYFacing {
   miss_y:
     INC $2C                 ; skip facing
   skip_code:
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 }
 ```
 
@@ -624,7 +624,7 @@ Facing mix: many `#01` (map_162 / forest), also `#FF`, rare `#00`.
 | Suggested alias | `branch_if_y_facing #y, #face, &label` |
 | Relative twin | `[15]` (`CopBranchIfRelYFacing`) — unused |
 
-- **JSR:** `code_00E510`
+- **JSR:** `ReadOperandByteSx16`
 - **Source examples:**
   - `forest_of_illusions/illusion_warning/actor_06AF58.asm:13-14` — `#1A,#01` / `#10,#01`
   - `rococo/rococo/actor_05A48F.asm:15` — `#17,#FF`
@@ -644,7 +644,7 @@ Facing mix: many `#01` (map_162 / forest), also `#FF`, rare `#00`.
 ```asm
 CopBranchIfRelXFacing {
     TYX
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     SEC
     SBC #$0008
     CLC
@@ -667,7 +667,7 @@ CopBranchIfRelXFacing {
 ```asm
 CopBranchIfRelYFacing {
     TYX
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     SEC
     SBC #$0010
     CLC
@@ -710,7 +710,7 @@ Then (with `X` = that base):
 ```
 
 On success: restore the **calling** actor’s slot index (`PLX`), jump to `&Code`.  
-On miss: skip leftover operands, `PLX`, fall through (`code_009F00`).
+On miss: skip leftover operands, `PLX`, fall through (`CopReturnSkip2`).
 
 ```asm
 ; Handler (complete)
@@ -722,12 +722,12 @@ CopBranchIfActorAtXy {
     AND #$00FF              ; slot N
     JSR $&code_00E524       ; Y = $1000 + N*$38
     TYX                     ; X → target actor DP base
-    JSR $&code_00E510       ; cell X
+    JSR $&ReadOperandByteSx16       ; cell X
     CLC
     ADC #$0008
     CMP $0000, X            ; == target.$00 ?
     BNE miss_x
-    JSR $&code_00E510       ; Y
+    JSR $&ReadOperandByteSx16       ; Y
     CMP $0002, X            ; == target.$02 ?  (no ±16)
     BNE miss_y
     LDA [$2C]
@@ -748,7 +748,7 @@ CopBranchIfActorAtXy {
   miss_y:     INC $2C       ; skip facing
   miss_facing:
     PLX
-    JMP $&code_009F00       ; skip &Code
+    JMP $&CopReturnSkip2       ; skip &Code
 }
 ```
 
@@ -786,5 +786,5 @@ COP [16] ( #02, #07, #1C, #01, &code_talk )
 | vs `[10]` | Player snapshot vs arbitrary actor slot |
 | vs `[17]` | Read test vs write teleport (same XY/facing packing) |
 
-- **JSR:** `code_00E510`, `code_00E524` → `code_0480FA` (WRMPY × `$38`)
+- **JSR:** `ReadOperandByteSx16`, `code_00E524` → `code_0480FA` (WRMPY × `$38`)
 - **Source examples:** none in extracted corpus

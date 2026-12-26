@@ -4,5 +4,7 @@
     "203": "taskRingRead",
     "205": "currentTask",
     "208": "deferredTask",
-    "209": "taskEntry"
+    "209": "taskEntry",
+    "3828": "actorListFirst",
+    "3830": "actorListLast"
 }

@@ -64,7 +64,7 @@ CopBranchIfCompanions {
   found:
     TYA  CMP [$2C]          ; count vs operand
     BEQ match
-    JMP $&code_009F07       ; skip &Code + Word
+    JMP $&CopReturnSkip4       ; skip &Code + Word
   match:
     INC $2C  INC $2C
     LDA [$2C]  STA $02,S  RTI  ; goto &Code

@@ -41,7 +41,7 @@ All four handlers share the same core allocation sequence:
 ```asm
     JSR $&code_00E616      ; check if child actor is alive
     BCC loc_spawn          ; carry clear → no child, proceed
-    JMP $&code_009F00      ; carry set → child exists, skip operands
+    JMP $&CopReturnSkip2      ; carry set → child exists, skip operands
 ```
 
 `code_00E616` reads `$7F0020,X` (parent's child link), decrements it, then checks if the child's `$7F0E20,X` matches the parent. If the child is still alive and linked, spawn is skipped and operands are consumed without effect.
@@ -55,7 +55,7 @@ All four handlers share the same core allocation sequence:
 | `code_08E757` | Load animation frame data from spritemap table into `$7F0D78`/`$7F0D90`/`$7F0DA8` |
 | `code_08E805` | Queue VRAM DMA for the loaded sprite tiles |
 | `code_08F322` | Spritemap setup (used by `[8B]`, not by this family) |
-| `code_009F00` | Skip 2 operand bytes and continue (used by guard skip path) |
+| `CopReturnSkip2` | Skip 2 operand bytes and continue (used by guard skip path) |
 
 ### Actor fields written (child slot)
 

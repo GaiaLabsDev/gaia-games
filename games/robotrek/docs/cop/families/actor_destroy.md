@@ -164,7 +164,7 @@ free_self:
   PLD : RTL
 ```
 
-The walk only frees **consecutive** children in the `$26` direction. Since `code_00E535` and `code_00E55E` insert children immediately after/before the parent, consecutive children are the normal case. Non-child actors interleaved in the chain act as a stop condition.
+The walk only frees **consecutive** children in the `$26` direction. Since `AllocateActorBefore` and `AllocateActorAfter` insert children immediately after/before the parent, consecutive children are the normal case. Non-child actors interleaved in the chain act as a stop condition.
 
 ### Usage (6 sites)
 
@@ -206,7 +206,7 @@ RTL
 
 1. **Single execution chain**: Both `$0EF4` (head) and `$0EF6` (tail) are endpoints of the same doubly-linked chain. `$24` links toward the head; `$26` links toward the tail. `code_04FD4E` and `code_04FD85` correctly handle unlinking from any position (head, middle, tail).
 
-2. **Free pool mechanism**: The slot allocator at `$56` is a downward-growing stack. `code_0481EE` pops a slot by reading `($56)` and incrementing `$56` by 2. The destroy helpers push slots back by decrementing `$56` by 2 and writing the slot index. This is a true stack — slots are recycled in LIFO order.
+2. **Free pool mechanism**: The slot allocator at `$56` is a downward-growing stack. `AllocateActorSlot` pops a slot by reading `($56)` and incrementing `$56` by 2. The destroy helpers push slots back by decrementing `$56` by 2 and writing the slot index. This is a true stack — slots are recycled in LIFO order.
 
 3. **B3 consecutive-only limitation**: `code_04FD85` only frees children that are consecutive in the `$26` chain. If a non-child actor has been inserted between children (via another spawn op), children beyond that point won't be freed. In practice this is rarely an issue since child spawns cluster together.
 

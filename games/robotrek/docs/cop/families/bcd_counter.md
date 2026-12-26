@@ -73,7 +73,7 @@ CopBranchIfCounter {
 
   loc_00BCA0:             ; condition not met
     TYX
-    JMP $&code_009F00     ; skip &Code (2 bytes), continue
+    JMP $&CopReturnSkip2     ; skip &Code (2 bytes), continue
 
   loc_00BCA4:             ; counter > threshold
     LDA $0000

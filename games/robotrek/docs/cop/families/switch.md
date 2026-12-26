@@ -44,7 +44,7 @@ COP [2x] ( #lo, #hi, &case_lo, &case_lo+step, …, &case_hi )
 | If selector **> hi** | fall through **after** the table | same |
 | If selector **< lo** | still indexes (`sel−lo`); usually avoid | same |
 
-`$04` is loaded from actor pool offset `$0004` at DP setup (`code_00E587`) — instance/spawn param (credits chickens `LDA $04` / `LS` for anim variant).  
+`$04` is loaded from actor pool offset `$0004` at DP setup (`CopyActorState`) — instance/spawn param (credits chickens `LDA $04` / `LS` for anim variant).  
 `$22` is a free actor-local (scripts/`STA $22` in menus); often a mode or step counter.
 
 ## Opcodes

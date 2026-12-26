@@ -51,7 +51,7 @@ CopSnapToPlayerIfFlag {
     INC $2C
     JSR $&code_00DBEF         ; BCS = flag SET
     BCS do_snap
-    JMP $&code_009F00         ; clear → skip &Code, fall through
+    JMP $&CopReturnSkip2         ; clear → skip &Code, fall through
 
   do_snap:
     LDA $00

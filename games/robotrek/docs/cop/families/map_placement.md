@@ -85,11 +85,11 @@ CopTeleportXyFacing {
     LDA $02
     STA $36                 ; old Y
     JSR $&code_00E2D2       ; clear solid at old cell
-    JSR $&code_00E510       ; x
+    JSR $&ReadOperandByteSx16       ; x
     CLC
     ADC #$0008
     STA $00
-    JSR $&code_00E510       ; y
+    JSR $&ReadOperandByteSx16       ; y
     STA $02
     LDA [$2C]
     INC $2C
@@ -124,7 +124,7 @@ COP [1D] ( &string_… )
 | Pairs with | `[44]` solid_on; `[16]` tests same packing; `[10]` player-at-cell |
 | vs walk COPs | Instant — no anim / path |
 
-- **JSR:** `code_00E2D2`, `code_00E510`
+- **JSR:** `code_00E2D2`, `ReadOperandByteSx16`
 - **Source examples:**
   - `rococo/tunnel_entrance/actor_05F686.asm:14-15` — `#07,#26,#00` then `[44]`
   - `native_village/elders_hut/actor_07D0D7.asm:47` — `#07,#08,#01`
@@ -172,9 +172,9 @@ CopRequestMap {
     INC $2C
     AND #$00FF
     STA $05B6              ; param
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05BA              ; cam/spawn X
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05BE              ; cam/spawn Y
     STZ $05BC
     STZ $05C0              ; clear alt cam
@@ -257,9 +257,9 @@ CopQueueMapAlt {
     INC $2C
     AND #$00FF
     STA $05E2
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05E4
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     STA $05E6
     LDA $2C
     STA $02, S
@@ -321,7 +321,7 @@ Compares the operand to **`$05A8`** (current map / scene id, set when a `[18]`/`
 | `#$00xx` (bit15 clear) | `$05A8 == xx` |
 | `#$80xx` (bit15 set) | `$05A8 != xx` |
 
-Miss → `code_009F00` (skip `&Code`). Match → `STA $02,S` with `&Code`.
+Miss → `CopReturnSkip2` (skip `&Code`). Match → `STA $02,S` with `&Code`.
 
 ```asm
 ; Handler (complete)
@@ -337,7 +337,7 @@ CopBranchIfMap {
     CMP $05A8
     BEQ take
   skip:
-    JMP $&code_009F00
+    JMP $&CopReturnSkip2
 
   take:
     LDA [$2C]

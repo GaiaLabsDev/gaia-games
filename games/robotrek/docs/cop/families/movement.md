@@ -18,7 +18,7 @@ These are among the hottest opcodes in the game (`[51]` / `[52]` ≈ 662 uses ea
 - `$7F0012,X` / `$7F0014,X` — footprint W/H (also temps during the step)
 - `$7F000C,X` — animation id written by walk setup
 - `$10` — cleared when a walk packet arms a step
-- `code_00E510` / `E517` — read signed cell → pixels (`E510` falls into `E517`)
+- `ReadOperandByteSx16` / `E517` — read signed cell → pixels (`E510` falls into `E517`)
 - `code_00E257` — paint solid **on** at destination (`[51]`)
 - `code_00E2D2` — clear actor-solid nibble at footprint (`[52]`)
 
@@ -73,7 +73,7 @@ The COP dispatcher (`code_009EE8`) backs up one byte from the 65816 return PC so
 2. Else push `$7F0012/14`, then branch on `$0C & 3`:
    - **right (`3`)**: `code_00E34D` → add to `$00` → `$34`; `$36 = $02`; force `$7F0012 = 1`
    - **left (`2`)**: same helper, negate → `$34`
-   - **down (`0`)**: `$7F0014` via `code_00E517` added to `$02` → `$36`; `$34 = $00`
+   - **down (`0`)**: `$7F0014` via `SignExtendByteX16` added to `$02` → `$36`; `$34 = $00`
    - **up (`1`)**: `$36 = $02 + #$FFF0` (−16)
 3. `JSR code_00E257` — mark destination cell(s) solid (`$7FA000 |= #$F0`).
 4. `TSB $0C` with `#$8000` — arm “step in progress”.
@@ -118,7 +118,7 @@ Always the first half of the step bracket after a walk/wander setup:
 
 - **WRAM:** `$0C`, `$1C`, `$1E`, `$00`, `$02`, `$34`, `$36`, `$28`
 - **Actor RAM:** `$7F0012`, `$7F0014`
-- **JSR:** `code_00E257`, `code_00E34D`, `code_00E517`
+- **JSR:** `code_00E257`, `code_00E34D`, `SignExtendByteX16`
 - **Source examples:**
   - `credits/credits_cafeteria/actor_04D48A.asm:14`
   - `system/actor_05A9DD.asm:35` — after wander `[28]`
@@ -167,7 +167,7 @@ Second half of every step bracket. Harmless if `[51]` was a no-op (bit15 never s
 | vs `[51]` | begin paints solid via `E257`; end clears via `E2D2` |
 
 - **WRAM:** `$0C`, `$00`, `$02`, `$34`, `$36`
-- **JSR:** `code_00E2D2`, `code_00E34D`, `code_00E517`
+- **JSR:** `code_00E2D2`, `code_00E34D`, `SignExtendByteX16`
 - **Source examples:** same sites as `[51]` (+2 lines)
 
 #### COP [53] — `walk_to_x` (horizontal walk packet)
@@ -182,7 +182,7 @@ Second half of every step bracket. Harmless if `[51]` was a no-op (bit15 never s
 ##### What it does
 
 1. Read anim → `$32`, step index → `$30`.
-2. `code_00E510` reads target cell X → pixels; compare `A+8` to sprite `$00`.
+2. `ReadOperandByteSx16` reads target cell X → pixels; compare `A+8` to sprite `$00`.
 3. **If equal (arrived):** if anim bit7 set, skip +4 script bytes; then skip **+8** more (standard `[51]` / wait / `[52]` / `BRA` epilogue) and continue past the walk loop.
 4. **If not arrived:** pick facing `#02` (left) or `#03` (right); optionally nudge anim / `$30` for parity; write `$7F000C = anim & #$FF7F`; `STY $0C`; `STZ $10`; `code_00E398(step_index) → $1C`; continue into `[51]` same tick.
 
@@ -274,10 +274,10 @@ A **re-entrant** walker. Scripts `STZ $30` then loop:
 Handler phases (actor `$30` as phase counter; also uses `$20`, `$06` bit3):
 
 1. Snapshot sprite → cell-ish `$34` / `$36` (−8 / −16).
-2. While `$30 == 0`, probe `dir_a` via `code_00B438` (dispatches to collision walk trials `code_00E045` / `DF84` / `DDF4` / `DEB5`). Failure → skip packet (`code_00B428` → `code_009F07`).
+2. While `$30 == 0`, probe `dir_a` via `code_00B438` (dispatches to collision walk trials `code_00E045` / `DF84` / `DDF4` / `DEB5`). Failure → skip packet (`code_00B428` → `CopReturnSkip4`).
 3. Read four operands; may flip `dir_b` and `TSB $06,#$0008` if the alternate probe is blocked.
 4. Across yields, alternate applying `dir_a` / `dir_b`: set `$7F000C = anim_base + dir`, bump step index for diagonal facings, `code_00E398` → `$1C` or `$1E`, clear `$10`, **rewind `$28 = $2C`** so the next tick re-enters `[55]`.
-5. When the phase counter finishes (`loc_00B430`), `TRB $06,#$0008` and skip ahead with `code_009F07`.
+5. When the phase counter finishes (`loc_00B430`), `TRB $06,#$0008` and skip ahead with `CopReturnSkip4`.
 
 `code_00B438` preserves `$30` / `$32` across the collision probe.
 

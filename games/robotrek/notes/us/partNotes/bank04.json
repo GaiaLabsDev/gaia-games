@@ -1,0 +1,4 @@
+{
+    "AllocateActorSlot": "Pops a free actor slot from the stack of free slots at ($56) (D = 0): Y = slot, carry clear. Carry set and Y = $1FC0 when none is left.",
+    "FreeActorSlot": "Pushes slot X back onto the free-slot stack at ($56)."
+}

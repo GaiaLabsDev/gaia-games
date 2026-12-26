@@ -145,13 +145,13 @@ Top tile ids (11 sites): `#F9` (4), `#FD` (2), `#FB`/`#FC`/`#03`/`#E9`/`#EA` (1 
 CopBranchIfTileAt {
     TYX
     PHX
-    JSR $&code_00E510         ; dx → signed cells×16 (fall into E517)
+    JSR $&ReadOperandByteSx16         ; dx → signed cells×16 (fall into E517)
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $34
-    JSR $&code_00E510         ; dy
+    JSR $&ReadOperandByteSx16         ; dy
     CLC
     ADC $02
     SEC
@@ -200,7 +200,7 @@ Top patterns: `(#00,#FF,#F4/#FA/#F8/#FD/#FC)` player-facing checks; `(#00,#00,#F
 | Units | dx/dy = signed **cells** |
 | vs `[4A]` | Offset form; same `$7EA000` compare |
 
-- **JSR/JSL:** `code_00E510`, `code_0AF4B6`
+- **JSR/JSL:** `ReadOperandByteSx16`, `code_0AF4B6`
 - **Source examples:**
   - `system/chunk_0B8000.asm:10613-10618` — player tile cues
   - `prinkys_mansion/mansion_underground_switch/actor_06C5C5.asm:84` — `#00,#FE,#EA`
@@ -236,9 +236,9 @@ CopSetTile {
     LDY $095E
     CPY #$0080
     BCS yield                 ; BG queue full → retry next tick
-    JSR $&code_00E510         ; cell_x → pixels (signed×16)
+    JSR $&ReadOperandByteSx16         ; cell_x → pixels (signed×16)
     STA $0014                 ; absolute map X (not actor-relative)
-    JSR $&code_00E510         ; cell_y → pixels
+    JSR $&ReadOperandByteSx16         ; cell_y → pixels
     STA $0018
     BRA loc_00B086            ; read tile_id, JSL code_0AF5A4
 }
@@ -279,7 +279,7 @@ COP [4C] ( #07, #12, #F5 )
 | Coordinates | Absolute **cells** (×16 → pixels in `$14`/`$18`) |
 | Side effects | `$7EA000` + `$7FA000` + optional BG queue |
 
-- **JSR/JSL:** `code_00E510`, `code_0AF5A4`
+- **JSR/JSL:** `ReadOperandByteSx16`, `code_0AF5A4`
 - **Source examples:**
   - `prinkys_mansion/mansion_exterior/actor_06DA20.asm:9,14` — `#17,#24,#FC/#FD`
   - `prinkys_mansion/actor_06C227.asm:28-29,37-38` — dual-cell state swap
@@ -298,7 +298,7 @@ COP [4C] ( #07, #12, #F5 )
 
 ##### Operand packing
 
-The handler reads **three bytes** via two `code_00E510` calls + one `LDA [$2C]`; the `Byte, Word` operand layout packs `dy` (low) + `tile_id` (high) into the Word:
+The handler reads **three bytes** via two `ReadOperandByteSx16` calls + one `LDA [$2C]`; the `Byte, Word` operand layout packs `dy` (low) + `tile_id` (high) into the Word:
 
 | Assembler form | Stream bytes | Runtime |
 |----------------|--------------|---------|
@@ -328,13 +328,13 @@ CopSetTileAt {
     LDY $095E
     CPY #$0080
     BCS yield
-    JSR $&code_00E510         ; dx
+    JSR $&ReadOperandByteSx16         ; dx
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $0014                 ; actor-relative cell X
-    JSR $&code_00E510         ; dy (low byte of Word)
+    JSR $&ReadOperandByteSx16         ; dy (low byte of Word)
     CLC
     ADC $02
     SEC
@@ -422,7 +422,7 @@ CopDrawTileAt {
 }
 ```
 
-Runtime position math matches `[4D]` (signed cell Δ via `code_00E510`→`E517`, then tile byte → `code_0AF5A4`). Difference is only the `$0000` flag:
+Runtime position math matches `[4D]` (signed cell Δ via `ReadOperandByteSx16`→`E517`, then tile byte → `code_0AF5A4`). Difference is only the `$0000` flag:
 
 | `$0000` | `[4D]` (`0`) | `[4E]` (`1`) |
 |---------|--------------|--------------|
@@ -481,14 +481,14 @@ CopRefreshTileAt {
     LDY $095E
     CPY #$0080
     BCS yield
-    JSR $&code_00E510         ; dx → $14 / $34
+    JSR $&ReadOperandByteSx16         ; dx → $14 / $34
     CLC
     ADC $00
     SEC
     SBC #$0008
     STA $0014
     STA $34
-    JSR $&code_00E510         ; dy → $18 / $36
+    JSR $&ReadOperandByteSx16         ; dy → $18 / $36
     …
     JSL $@code_0AF4B6
     LDA $7EA000, X            ; ★ current id at that cell
@@ -530,7 +530,7 @@ Re-applies metatile graphics and collision for whatever id is already stored —
 - **Preferred name:** `redraw_tile_rows`
 - **Aliases:** `scan_redraw_tiles`, `blit_tile_strip`, `anim_frame_table` (old misnomer)
 - **Handler:** `CopRedrawTileRows` @ `extracted/system/chunk_008000.asm:6830-6909`
-- **Parameters:** `Byte` row_limit, `Byte` width_m1, `Byte` x0, `Byte` y0, `Byte` x1, `Byte` y1 — last four are signed cells via `code_00E510`
+- **Parameters:** `Byte` row_limit, `Byte` width_m1, `Byte` x0, `Byte` y0, `Byte` x1, `Byte` y1 — last four are signed cells via `ReadOperandByteSx16`
 - **Usage count:** 128
 
 ##### What it does
@@ -605,7 +605,7 @@ Force a region of the map to re-draw from `$7EA000` after flags / switches chang
 | vs `[4E]` / `[4F]` | whole strip over frames; `[4E]`/`[4F]` are one-shot cells |
 
 - **WRAM:** `$30`, `$095E`, `$34`, `$36`, `$000C`, `$0014`, `$0018`, `$28`, `$7EA000`
-- **JSR / JSL:** `code_00E510`, `code_0AF4B6`, `code_0AF514`, `code_0AF5A4`
+- **JSR / JSL:** `ReadOperandByteSx16`, `code_0AF4B6`, `code_0AF514`, `code_0AF5A4`
 - **Source examples:**
   - `fathers_house/fathers_yard/actor_0787B0.asm:18` — `#00,#00,#03,#1F,#17,#16`
   - `prinkys_mansion/actor_06C370.asm:10` — `#00,#02,#0D,#32,#02,#26`

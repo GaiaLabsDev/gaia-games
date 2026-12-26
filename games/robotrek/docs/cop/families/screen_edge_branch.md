@@ -30,7 +30,7 @@ Branches if the actor is near the **top** edge of the visible screen.
   operand = read byte (margin)
   test = $02 - margin - 16 - 1
   if test < $0862 → branch to &Code (near top edge)
-  else → skip &Code, continue (JMP code_009F00)
+  else → skip &Code, continue (JMP CopReturnSkip2)
 ```
 
 The `−16` offset centers the check on the actor's body (same as the tile collision probe).
@@ -129,7 +129,7 @@ These are the visible viewport boundaries in world coordinates. They are updated
 
 ## Skip mechanism
 
-When the edge condition is **not** met, all four handlers jump to `code_009F00`, which skips the 2-byte &Code operand (`INC $2C; INC $2C`) and returns via RTI. This is the standard COP "skip branch target and continue" dispatcher shared with many conditional branch opcodes.
+When the edge condition is **not** met, all four handlers jump to `CopReturnSkip2`, which skips the 2-byte &Code operand (`INC $2C; INC $2C`) and returns via RTI. This is the standard COP "skip branch target and continue" dispatcher shared with many conditional branch opcodes.
 
 ---
 

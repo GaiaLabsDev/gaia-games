@@ -28,7 +28,7 @@ All three share the same destroy path (`code_04FD4E` — actor self-destruct) an
 |-------|------|
 | `code_00DBEF` | Test story flag — returns carry set if flag is set |
 | `code_04FD4E` | Actor self-destruct (unlink from chain, decrement `$56`) |
-| `code_009F00` | Skip Word operand and continue (`INC $2C` ×2, RTI) |
+| `CopReturnSkip2` | Skip Word operand and continue (`INC $2C` ×2, RTI) |
 
 ## Family notes
 
@@ -201,7 +201,7 @@ CopGateFlag {
                            ; flag clear → continue
 
   loc_00BC4B:
-    JMP $&code_009F00      ; skip operand, continue script
+    JMP $&CopReturnSkip2      ; skip operand, continue script
 
   loc_00BC4E:
     JSL $@code_04FD4E      ; destroy actor

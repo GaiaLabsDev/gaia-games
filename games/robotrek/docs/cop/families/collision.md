@@ -12,7 +12,7 @@ Occupy or vacate cells in `$7FA000`, and probe terrain / blocked state. High nib
 
 - `$7FA000` — collision / occupancy map
 - `code_0AF4B6` — pixel XY → cell index
-- `code_00E510`→`E517` — signed cell offsets ×16
+- `ReadOperandByteSx16`→`E517` — signed cell offsets ×16
 - `$7F0012`/`$14` — footprint W/H when sum ≥ 3
 - `[48]`/`[49]` leave results in `$30`
 
@@ -155,11 +155,11 @@ Credits puppets and cutscene actors spam `[45]` when sprites leave the stage.
 ```asm
 CopSolidOnAt {
     TYX
-    JSR $&code_00E510         ; read Byte; fall into E517
+    JSR $&ReadOperandByteSx16         ; read Byte; fall into E517
     CLC
     ADC $00
     STA $34                   ; X + dx*16
-    JSR $&code_00E510
+    JSR $&ReadOperandByteSx16
     CLC
     ADC $02
     STA $36                   ; Y + dy*16
@@ -168,7 +168,7 @@ CopSolidOnAt {
 }
 ```
 
-`code_00E510` has **no `RTS`** — it falls into `code_00E517`, which sign-extends bit7 and `ASL×4` (cell → pixel). So `#FF` = −1 cell, `#FE` = −2, `#01` = +1.
+`ReadOperandByteSx16` has **no `RTS`** — it falls into `SignExtendByteX16`, which sign-extends bit7 and `ASL×4` (cell → pixel). So `#FF` = −1 cell, `#FE` = −2, `#01` = +1.
 
 ##### Why / how used
 
@@ -361,6 +361,6 @@ All 9 sites immediately `LDA $30` (`BEQ` / `BNE` / `CMP #$000F`).
 | `[48]` | `sample_tile_at` | no (read lo nibble) | `$30` = terrain |
 | `[49]` | `probe_blocked` | no (read lo+hi) | `$30` = `$0F` if blocked |
 
-Shared: `$34`/`$36` pixel probe point; `code_0AF4B6` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `code_00E510`→`E517` (signed cell × 16).
+Shared: `$34`/`$36` pixel probe point; `code_0AF4B6` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `ReadOperandByteSx16`→`E517` (signed cell × 16).
 
 > **Neighbor family:** `[4A]`/`[4B]` use the **same cell index** but read `$7EA000` (tile id), not `$7FA000` (collision).

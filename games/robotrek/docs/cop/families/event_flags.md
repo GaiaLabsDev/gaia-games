@@ -104,8 +104,8 @@ code_00DBEF {
     RTS
 }
 
-; code_009F00 — skip 2 bytes (one Word) past current $2C
-; code_009F07 — skip 4 bytes (Word + &Code) past current $2C
+; CopReturnSkip2 — skip 2 bytes (one Word) past current $2C
+; CopReturnSkip4 — skip 4 bytes (Word + &Code) past current $2C
 ```
 
 ## Opcodes
@@ -154,7 +154,7 @@ CopWaitFlag {
     RTL                    ; end tick; next entry re-hits this COP [08]
 
   done:
-    JMP $&code_009F00      ; skip Word, continue at next opcode
+    JMP $&CopReturnSkip2      ; skip Word, continue at next opcode
 }
 ```
 
@@ -267,7 +267,7 @@ CopBranchIfFlag {
     ; else flag clear → skip
 
   skip:
-    JMP $&code_009F07      ; $2C += 4 (Word + &Code), continue
+    JMP $&CopReturnSkip4      ; $2C += 4 (Word + &Code), continue
 
   take:
     INC $2C
@@ -315,7 +315,7 @@ Top first-args: `#$8001` (85), `#$8002` (36), `#$8005` (28), …
 
 ##### What it does
 
-Evaluates a boolean expression over flag words into `$32`, then either jumps to `&Code` or skips the final pointer (`code_009F00`).
+Evaluates a boolean expression over flag words into `$32`, then either jumps to `&Code` or skips the final pointer (`CopReturnSkip2`).
 
 **Per-term high bits** (on top of flag index + `$8000` polarity):
 
@@ -399,7 +399,7 @@ CopBranchIfFlags {
 
   fallthrough:
     STZ $32
-    JMP $&code_009F00      ; skip &Code
+    JMP $&CopReturnSkip2      ; skip &Code
 
   finish_normal:
     LDA $32
@@ -487,7 +487,7 @@ CopGiveReward {
     BCS still_waiting      ; $0D still set → keep yielding (await clear)
     LDA $30
     BEQ first_entry
-    JMP $&code_009F00      ; $30≠0 and $0D clear → ack done, skip Word
+    JMP $&CopReturnSkip2      ; $30≠0 and $0D clear → ack done, skip Word
 
   first_entry:
     INC $30                ; latch: award initiated

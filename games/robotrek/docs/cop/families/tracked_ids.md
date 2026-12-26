@@ -71,7 +71,7 @@ CopClaimId {
     STA $05EA
     JSL $@code_08EF28
     BCS full
-    JMP $&code_009F00        ; success → skip &Code (2 bytes)
+    JMP $&CopReturnSkip2        ; success → skip &Code (2 bytes)
   full:
     LDA [$2C]
     STA $02, S               ; fail → goto &Code
@@ -198,7 +198,7 @@ CopBranchIfSlotsBelow {
     STA $30
     JSL $@code_08EFC3      ; count free slots ≥ threshold?
     BCS insufficient       ; SEC = free_count < threshold
-    JMP $&code_009F00      ; enough room → skip &Code
+    JMP $&CopReturnSkip2      ; enough room → skip &Code
   insufficient:
     LDA [$2C]              ; not enough → goto &Code
     STA $02, S
@@ -289,7 +289,7 @@ CopBranchIfIdClaimed {
     BNE scan
     REP #$20
     PLX
-    JMP $&code_009F00      ; not found → skip &Code
+    JMP $&CopReturnSkip2      ; not found → skip &Code
   claimed:
     REP #$20
     PLX
@@ -348,7 +348,7 @@ CopBranchIfFocusId {
     AND #$00FF
     CMP $0676              ; compare to focus id
     BEQ match
-    JMP $&code_009F00      ; no match → fall through
+    JMP $&CopReturnSkip2      ; no match → fall through
   match:
     LDA [$2C]              ; match → goto &Code
     STA $02, S

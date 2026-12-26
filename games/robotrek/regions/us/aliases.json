@@ -13,6 +13,8 @@
     "code_0082AD": "QueueDeferredTask",
     "code_0082CA": "RunOldestTask",
     "code_0082FF": "InitTaskQueue",
+    "code_009F00": "CopReturnSkip2",
+    "code_009F07": "CopReturnSkip4",
     "code_00A106": "CopGosub",
     "code_00A116": "CopReturn",
     "code_00A12A": "CopReturnMain",
@@ -262,6 +264,13 @@
     "code_00DACE": "CopResetPartyState",
     "code_00DB08": "CopSetOrbitAccum",
     "code_00DB22": "CopOrbitStep",
-    "code_00DB86": "CopChildRenderYield"
+    "code_00DB86": "CopChildRenderYield",
+    "code_00E510": "ReadOperandByteSx16",
+    "code_00E517": "SignExtendByteX16",
+    "code_00E535": "AllocateActorBefore",
+    "code_00E55E": "AllocateActorAfter",
+    "code_00E587": "CopyActorState",
+    "code_0481EE": "AllocateActorSlot",
+    "code_04820B": "FreeActorSlot"
   }
 }

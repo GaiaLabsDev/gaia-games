@@ -12,7 +12,7 @@ Used for brief visual effects during cutscenes: inventor sparks, earthquake rubb
 
 | Address | Role |
 |---------|------|
-| `$56` | Actor allocation stack pointer (used by `code_0481EE`) |
+| `$56` | Actor allocation stack pointer (used by `AllocateActorSlot`) |
 | `$0EF6` | Linked list head for child actors |
 | `$052A` | Global frame counter (used for motion randomization) |
 
@@ -32,10 +32,10 @@ Used for brief visual effects during cutscenes: inventor sparks, earthquake rubb
 
 | Label | Role |
 |-------|------|
-| `code_00E55E` | Allocate child actor slot and link into actor chain |
-| `code_0481EE` | Actor slot allocator — reads from pool at `($56)` |
-| `code_00E510` | Read byte from script, sign-extend, shift left 4 (tile→pixel) |
-| `code_00E587` | Copy parent actor template data to child |
+| `AllocateActorAfter` | Allocate child actor slot and link into actor chain |
+| `AllocateActorSlot` | Actor slot allocator — reads from pool at `($56)` |
+| `ReadOperandByteSx16` | Read byte from script, sign-extend, shift left 4 (tile→pixel) |
+| `CopyActorState` | Copy parent actor template data to child |
 | `loc_04C7E5` | Child animation loop — moves sprite, plays SFX, counts down, self-destructs |
 
 ## Opcode
@@ -70,24 +70,24 @@ If target X/Y is non-zero, the handler computes a movement delta: `delta = (targ
 CopSpawnEffect {
     TYX
     PHX                        ; save parent actor index
-    JSR $&code_00E55E          ; allocate child actor, link into chain
+    JSR $&AllocateActorAfter          ; allocate child actor, link into chain
     TYX                        ; X = new child's direct page
     LDA #$&loc_04C7E5
     STA $0028, X               ; child code pointer (low)
     LDA #$*loc_04C7E5
     STA $002A, X               ; child code pointer (bank)
-    JSR $&code_00E510           ; read byte 1 → start X (pixels)
+    JSR $&ReadOperandByteSx16           ; read byte 1 → start X (pixels)
     STA $0000, X
-    JSR $&code_00E510           ; read byte 2 → start Y (pixels)
+    JSR $&ReadOperandByteSx16           ; read byte 2 → start Y (pixels)
     STA $0002, X
-    JSR $&code_00E510           ; read byte 3 → target X
+    JSR $&ReadOperandByteSx16           ; read byte 3 → target X
     CMP #$0000
     BEQ no_dx
     SEC
     SBC $0000, X               ; delta X = target - start
   no_dx:
     STA $0034, X               ; child dx
-    JSR $&code_00E510           ; read byte 4 → target Y
+    JSR $&ReadOperandByteSx16           ; read byte 4 → target Y
     CMP #$0000
     BEQ no_dy
     SEC
@@ -145,4 +145,4 @@ The child actor loops:
 - The child actor's code is **hardcoded** to `loc_04C7E5` — there is no way for the caller to specify different behavior. The visual appearance comes from `spritemap_128000` and the `$0032` flip flag.
 - A target coordinate of `#$00` means "no movement on that axis." The delta is stored as 0, so the child remains stationary on that axis.
 - The frame countdown (`$30`) determines how long the effect persists. Observed values range from 6 to 32 (decimal, not BCD).
-- The `code_00E510` helper sign-extends the byte operand before shifting: values `#$80`–`#$FF` produce negative pixel positions (screen-relative left/above origin).
+- The `ReadOperandByteSx16` helper sign-extends the byte operand before shifting: values `#$80`–`#$FF` produce negative pixel positions (screen-relative left/above origin).

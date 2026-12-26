@@ -147,7 +147,7 @@ CopSetSprmapRenderSpd {
 - **Parameters:** `Byte` (child_mode), `Byte` (anim_id), `Address` (spritemap_bank)
 - **Usage count:** 20
 
-Spawns a **child rendering actor** via `code_00E55E` (full actor allocator), assigns it the `loc_04B7C3` rendering loop (which allocates child sprite slots and renders frames indefinitely), stores the child mode byte in the child's `$0022,X`, then configures the parent's animation and spritemap — same as `[91]`.
+Spawns a **child rendering actor** via `AllocateActorAfter` (full actor allocator), assigns it the `loc_04B7C3` rendering loop (which allocates child sprite slots and renders frames indefinitely), stores the child mode byte in the child's `$0022,X`, then configures the parent's animation and spritemap — same as `[91]`.
 
 The child actor runs `loc_04B7C3` in `actor_04B763`, which:
 1. Allocates a child sprite slot via `code_04FDDD`
@@ -165,7 +165,7 @@ Used in battle for spawning persistent visual effects that need their own render
 CopSpawnRenderActor {
     PHY
     LDX $0EF6                  ; head of actor free chain
-    JSR $&code_00E55E          ; allocate child actor
+    JSR $&AllocateActorAfter          ; allocate child actor
     TYX
     LDA #$&loc_04B7C3
     STA $0028, X               ; child script entry = render loop

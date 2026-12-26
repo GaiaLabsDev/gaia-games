@@ -127,7 +127,7 @@ CopBranchIfLevelGe {
     CMP $0686              ; vs current level
     BEQ match              ; equal → met
     BCC match              ; below level → met
-    JMP $&code_009F00      ; above level → not met, skip &Code
+    JMP $&CopReturnSkip2      ; above level → not met, skip &Code
   match:
     LDA [$2C]              ; goto &Code
     STA $02, S

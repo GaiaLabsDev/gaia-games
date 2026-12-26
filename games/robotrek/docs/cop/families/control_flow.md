@@ -886,7 +886,7 @@ CopQueuePlayerScript {
     STZ $0E                   ; clear delay so it runs next
 
   skip_redirect:
-    JMP $&code_009F00         ; caller continues (no RTI rewrite)
+    JMP $&CopReturnSkip2         ; caller continues (no RTI rewrite)
 }
 ```
 
@@ -895,7 +895,7 @@ Critical details:
 1. **Target is the player.** Index comes from `$0EEE` (player host slot). The NPC that issued `[27]` does **not** change its own `$7F001A`.
 2. **`STA $28` runs in the caller’s COP context.** Interact dispatch (`code_0BE478`) already switched the active script context onto the player before running the interact body, so `$28`/`$0E` updates apply to the **player** when `[27]` is used from a talk script. Standalone uses with `#$0000` only plant cleanup.
 3. **Mode byte indexes `code_list_0BE679`** (`chunk_0B8000.asm:10646`) — 13 entries `$00`–`$0C`. Every vector ends with `COP [02]` (`return_main`).
-4. Caller always falls through via `code_009F00` (advance past operands / continue).
+4. Caller always falls through via `CopReturnSkip2` (advance past operands / continue).
 
 ##### Mode table (`code_list_0BE679`)
 

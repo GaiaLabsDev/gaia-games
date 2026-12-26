@@ -484,7 +484,7 @@ CopBranchIfPad {
     INC $2C
     BIT $0560
     BNE taken                 ; any mask bit set → branch
-    JMP $&code_009F00         ; else skip &Code
+    JMP $&CopReturnSkip2         ; else skip &Code
 
   taken:
     LDA [$2C]
@@ -526,7 +526,7 @@ Exact inverse of `[3A]`:
 ```asm
 BIT $0560
 BEQ taken                     ; no mask bits down → branch
-JMP $&code_009F00             ; pressed → fall through
+JMP $&CopReturnSkip2             ; pressed → fall through
 ```
 
 Canonical “press to talk” gate after facing/proximity already matched:

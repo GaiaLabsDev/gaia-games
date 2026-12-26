@@ -41,9 +41,9 @@ _Deep-audited ops: `[68]`, `[69]`, `[6A]`, `[6B]`, `[6C]`, `[6D]`_
 
 | Routine | Purpose |
 |---------|---------|
-| `code_00E55E` | Spawn child scroll actor (`[68]`) |
-| `code_00E535` | Spawn child scroll actor (`[6A]`) |
-| `code_00E510` | Compute delta position from operand |
+| `AllocateActorAfter` | Spawn child scroll actor (`[68]`) |
+| `AllocateActorBefore` | Spawn child scroll actor (`[6A]`) |
+| `ReadOperandByteSx16` | Compute delta position from operand |
 | `code_00E398` | Set scroll direction/speed |
 | `code_04BC6C` | Scroll animation routine (for `[68]`) |
 | `code_04BC40` | Scroll animation routine (for `[6A]`) |
@@ -224,7 +224,7 @@ The pair `[6A]` + `[6B]` forms a two-phase cinematic: `[6A]` shakes and sets `#$
 
 ##### What it does
 
-1. `JSR code_00E535` — allocate child actor slot
+1. `JSR AllocateActorBefore` — allocate child actor slot
 2. Set child code body to `code_04BB8D` (`$0028,X` / `$002A,X`)
 3. Read Byte operand → store in child's `$0022,X` (duration/timer)
 4. Store parent actor index in child's `$7F0022,X`
@@ -256,7 +256,7 @@ The child actor configures SNES color math (`COLDATA`) and windowing (`WOBJSEL`,
 
 - **WRAM:** `$0022`, `$0028`, `$002A`, `$0884`, `$0886`, `$0EF4`
 - **Actor RAM:** `$7F0022,X`
-- **JSR:** `code_00E535`, `code_00DBBD`
+- **JSR:** `AllocateActorBefore`, `code_00DBBD`
 - **SNES regs:** `WOBJSEL` (`$2125`), `COLDATA` (`$2132`), `WH2` (`$2127`), `WH3` (`$2128`)
 
 #### COP [6D] — `camera_y_shake` (vertical camera jitter)
@@ -318,7 +318,7 @@ Each frame: `DEC $30` → if negative, done. Otherwise `$30 AND #$0003` indexes 
   │                                                       │
   │  [68] camera_scroll ──► spawn child actor             │
   │       $080A/$080E → $7F1030/$7F1032 (save)            │
-  │       $0034/$0036 (target) via code_00E510            │
+  │       $0034/$0036 (target) via ReadOperandByteSx16            │
   │       code_04BC6C (scroll anim)                       │
   │                                                       │
   │  [69] camera_return ──► $7F1030/$7F1032 → target      │
