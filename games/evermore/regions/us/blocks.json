@@ -669,7 +669,9 @@
         },
         "chunk_0E8000": {
             "parts": {
-                "binary_0E8000": { "start": 950272, "end": 954746, "type": "Binary" },
+                "menu_entry_table": { "start": 950272, "end": 950596, "type": "MenuEntryRef" },
+                "menu_entries": { "start": 950596, "end": 951892, "type": "MenuEntry" },
+                "code_0E8654": { "start": 951892, "end": 954746, "type": "Code" },
                 "code_0E917A": { "start": 954746, "end": 954863, "type": "Code" },
                 "binary_0E91EF": { "start": 954863, "end": 955054, "type": "Binary" },
                 "code_0E92AE": { "start": 955054, "end": 955121, "type": "Code" },

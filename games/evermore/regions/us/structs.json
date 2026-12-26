@@ -3970,5 +3970,18 @@
             "Word",
             "Word"
         ]
+    },
+    "MenuEntry": {
+        "types": [
+            "&Text$C4",
+            "Word",
+            "Word",
+            "Word"
+        ]
+    },
+    "MenuEntryRef": {
+        "types": [
+            "&MenuEntry$CE"
+        ]
     }
 }
