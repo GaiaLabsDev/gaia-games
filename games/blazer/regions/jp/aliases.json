@@ -181,6 +181,7 @@
     "code_001953": "FacePlayerTowardReturnTarget",
     "code_0019D7": "InitPlayerActor",
     "code_001D08": "StartIdleDown",
+    "code_001D26": "StartIdleLeft",
     "code_001D62": "StartWalkUp",
     "code_001D80": "StartWalkDown",
     "code_001D9E": "StartWalkLeft",
