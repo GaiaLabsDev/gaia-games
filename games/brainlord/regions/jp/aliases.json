@@ -1908,6 +1908,8 @@
     "words_14031D": "save_file_addresses",
     "words_14044C": "save_slot_bits",
     "words_14044E": "save_slot_move_bits",
+    "words_143CAB": "speeds_2px_by_direction",
+    "words_143CAD": "speeds_2px_by_direction_y",
     "words_144025": "event08_push_speeds",
     "words_144035": "event08_push_steps",
     "words_14435E": "event10_push_speeds",

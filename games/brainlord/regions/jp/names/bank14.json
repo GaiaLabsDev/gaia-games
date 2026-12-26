@@ -129,6 +129,8 @@
     "1326056": "BlockSpotIsFree",
     "1326105": "Events0731CellTestKeepPos",
     "1326132": "ObjectCornersCellTest",
+    "1326251": "speeds_2px_by_direction",
+    "1326253": "speeds_2px_by_direction_y",
     "1326376": "push_block_shake_vertical_anim",
     "1326393": "push_block_shake_horizontal_anim",
     "1326410": "push_block_anim",

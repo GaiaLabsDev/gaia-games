@@ -1900,6 +1900,8 @@
     "words_14032C": "save_file_addresses",
     "words_14045B": "save_slot_bits",
     "words_14045D": "save_slot_move_bits",
+    "words_143CBA": "speeds_2px_by_direction",
+    "words_143CBC": "speeds_2px_by_direction_y",
     "words_144034": "event08_push_speeds",
     "words_144044": "event08_push_steps",
     "words_14436D": "event10_push_speeds",

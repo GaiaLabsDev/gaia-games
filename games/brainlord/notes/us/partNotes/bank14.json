@@ -486,6 +486,8 @@
     "SpawnType2C": "Object type $2C.",
     "SpawnType3B": "Object type $3B.",
     "SpawnType54": "Object type $54.",
+    "speeds_2px_by_direction": "X and Y speed, 2 pixels a frame, for the directions up, right, down, left (4 bytes each). Read whole by events 07/31, and as two tables offset by 2 by the stone statue.",
+    "speeds_2px_by_direction_y": "The Y halves of speeds_2px_by_direction (the stone statue's second table).",
     "speeds_none": "16 zero vectors: no movement.",
     "TitleSeqEnixLogoObject": "Object started by TitleSeqEnixLogo (in $menu_handler).",
     "TitleSeqMenuObject": "Object started by TitleSeqMenu (in $menu_handler).",
