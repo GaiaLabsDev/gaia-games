@@ -851,7 +851,7 @@
                 "code_0FC761": { "start": 1034081, "end": 1034099, "type": "Code" },
                 "code_0FC773": { "start": 1034099, "end": 1034276, "type": "Code" },
                 "code_0FC824": { "start": 1034276, "end": 1034348, "type": "Code" },
-                "binary_0FC86C": { "start": 1034348, "end": 1034462, "type": "Binary" },
+                "code_0FC86C": { "start": 1034348, "end": 1034462, "type": "Code" },
                 "code_0FC8DE": { "start": 1034462, "end": 1035232, "type": "Code" },
                 "binary_0FCBE0": { "start": 1035232, "end": 1035294, "type": "Binary" },
                 "code_0FCC1E": { "start": 1035294, "end": 1037204, "type": "Code" },
