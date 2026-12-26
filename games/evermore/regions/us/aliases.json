@@ -67,6 +67,8 @@
     "binary_0CBC42": "code_0CBC42",
     "binary_0CBE28": "code_0CBE28",
     "binary_0CC609": "code_0CC609",
+    "binary_0CCC40": "tilemap_command_table",
+    "binary_0CCC72": "VramStoreRun",
     "binary_0CCD33": "code_0CCD33",
     "binary_0CD086": "code_0CD086",
     "binary_0CD0C3": "code_0CD0C3",
@@ -336,6 +338,7 @@
     "loc_0DAD3C": "max_level_exp_text",
     "word_0459A4": "weapon_flag_addresses",
     "word_0459C0": "weapon_flag_masks",
-    "word_0459DC": "weapon_groups"
+    "word_0459DC": "weapon_groups",
+    "word_0CCC60": "tilemap_zero_word"
   }
 }

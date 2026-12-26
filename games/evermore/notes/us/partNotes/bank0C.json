@@ -1,4 +1,5 @@
 {
+    "binary_0CD029": "Entry 0 of the jump table at $0C:D02B: its value $E8BC lands inside ScriptOpResetGame, not on a routine, so index 0 seems unused (the index comes from byte 3 of a record, not read yet).",
     "boy_attack_curve": "Boy attack at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_defense_curve": "Boy defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_evade_curve": "Boy evade at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
@@ -53,5 +54,8 @@
     "SpcUpload": "Sends an upload stream at bank A, offset X to the sound CPU with the IPL handshake on $2140-$2143: blocks of a size word, a target address word and the bytes; a block of size 0 ends the stream and starts the code at its address.",
     "SpcUploadFromTable": "Sends data to the sound CPU in the driver's own protocol, from the table at [$A0] (not traced in detail).",
     "TextLookup": "A is a display text id (a byte offset into text_pointer_table, a multiple of 3). Leaves the text's address in $22-$24. A plain text is read where it is; a packed one (bit 23 of its pointer) is unpacked by TextUnpack into textUnpackBuffer, and $22-$24 then point there.",
-    "TextUnpack": "Unpacks the text at [$22] into the buffer at Y in bank $7F. Each byte: $00-$3F one character of text_chars; $40-$7F the next n bytes as they are; $80-$BF two characters of text_pairs; $C1-$FF a word of text_words through text_word_offsets; $C0 and a byte, a word of text_long_words through text_long_word_offsets. A character 0 ends the text."
+    "TextUnpack": "Unpacks the text at [$22] into the buffer at Y in bank $7F. Each byte: $00-$3F one character of text_chars; $40-$7F the next n bytes as they are; $80-$BF two characters of text_pairs; $C1-$FF a word of text_words through text_word_offsets; $C0 and a byte, a word of text_long_words through text_long_word_offsets. A character 0 ends the text.",
+    "tilemap_command_table": "The 16 handlers of the command nibbles in a packed map tile piece (see MapTileDraw); the reader masks the nibble times 2 with $1E, so all 16 are used.",
+    "tilemap_zero_word": "The zero word that MapTileDraw sends to VRAM with a fixed-source DMA (mode $09) to fill a run of the tilemap with $0000.",
+    "VramStoreRun": "32 STX $18 in a row: with the direct page at $2100 each writes a word to VRAM. code_0CCC62 pushes $CCF1 minus twice the count and returns into the run, so the jump lands n stores before its end at $CCF2."
 }
