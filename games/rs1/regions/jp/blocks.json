@@ -967,7 +967,8 @@
                 "scene_sprite_frames": { "start": 111497, "end": 112009, "type": "scene_sprite_frame" },
                 "ending_slide_offsets": { "start": 112009, "end": 112029, "type": "Byte" },
                 "ending_sprite_tiles": { "start": 112029, "end": 112077, "type": "Byte" },
-                "ending_oam_script": { "start": 112077, "end": 112640, "type": "Byte" }
+                "ending_oam_script": { "start": 112077, "end": 112106, "type": "Byte" },
+                "ending_oam_unread_b5ea": { "start": 112106, "end": 112640, "type": "Byte" }
             }
         },
         "battle_status_display": {

@@ -240,6 +240,8 @@
     "DisplayStart2_JumpB": "Jump table stub: DisplayStart2.",
     "DisplayStart2_JumpC": "Jump table stub: DisplayStart2.",
     "DisplayStart3": "Screen mode 1, displayFlags = 1, the pools with one formation cell (DisplayEngineInitSingle), then start script 1 (RunStartScript1).",
+    "ending_oam_script": "The OAM script of the ending (EndingOamScriptStep), 29 bytes: per step the low byte of a field at $00:1Bxx in the OAM shadow; an odd one adds 2 to that field of four sprites, an even one is followed by a tile number written to the four as n to n + 3; then the delay to the next step. $FF after a delay ends it.",
+    "ending_oam_unread_b5ea": "$03:B5EA-$03:B7FF (534 bytes) after the end of the OAM script: a few sparse bytes, then noise-like data up to the end of the bank half. No reader found; the script ends at its $FF.",
     "ending_sprite_row_tiles": "13 tile numbers of a row of sprites in the ending: each goes to $1A02 of an OAM entry at Y $A8, X from $50 on, attribute $34. $00 is a gap.",
     "ending_text_data": "$03:F0C0: read at $03:A???: the first byte to $69, then indexed ($03:F0C0,X and $03:F0C1,X).",
     "EndingBandScroll": "Adds 1 to the HDMA scroll value of band X in the table at $7F:0200 (Y the first entry) for the rows of the band (the band height at $7F:0B4A + X, / 4): one step of a band of the ending scroll.",
