@@ -5,10 +5,10 @@
             "index": 3840,
             "parts": {
                 "frame_def_000000": { "start": 0, "end": 344, "type": "frame_def" },
-                "anim_def_000158": { "start": 344, "end": 349, "type": "anim_def" },
-                "anim_def_00015D": { "start": 349, "end": 354, "type": "anim_def" },
-                "anim_def_000162": { "start": 354, "end": 359, "type": "anim_def" },
-                "anim_def_000167": { "start": 359, "end": 364, "type": "anim_def" },
+                "title_push_start_anim": { "start": 344, "end": 349, "type": "anim_def" },
+                "title_copyright_anim": { "start": 349, "end": 354, "type": "anim_def" },
+                "title_ornament_left_anim": { "start": 354, "end": 359, "type": "anim_def" },
+                "title_ornament_right_anim": { "start": 359, "end": 364, "type": "anim_def" },
                 "title_htime": { "start": 364, "end": 366, "type": "Word" },
                 "TitleSeqAttractDemoEnd": { "start": 366, "end": 1420, "type": "Code" },
                 "binary_00058C": { "start": 1420, "end": 1422, "type": "Binary" },
@@ -61,8 +61,8 @@
                 "TileAnimPause": { "start": 106496, "end": 106504, "type": "Code" },
                 "frame_def_01A008": { "start": 106504, "end": 108122, "type": "frame_def" },
                 "enix_logo_text_anim": { "start": 108122, "end": 108175, "type": "anim_def" },
-                "anim_def_01A68F": { "start": 108175, "end": 108272, "type": "anim_def" },
-                "anim_def_01A6F0": { "start": 108272, "end": 108277, "type": "anim_def" },
+                "enix_logo_e_stroke_anim": { "start": 108175, "end": 108272, "type": "anim_def" },
+                "enix_logo_text_held_anim": { "start": 108272, "end": 108277, "type": "anim_def" },
                 "enix_logo_e_anim": { "start": 108277, "end": 108282, "type": "anim_def" },
                 "TitleSeqStartObject": { "start": 108282, "end": 108996, "type": "Code" }
             }
