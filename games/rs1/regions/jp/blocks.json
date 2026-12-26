@@ -981,7 +981,9 @@
         "ending_text": {
             "scene": "ending",
             "parts": {
-                "ending_text_data": { "start": 127168, "end": 129216, "type": "Byte" }
+                "ending_text_data": { "start": 127168, "end": 127169, "type": "Byte" },
+                "staff_roll_text": { "start": 127169, "end": 128441, "type": "Byte" },
+                "staff_roll_tail": { "start": 128441, "end": 129216, "type": "Byte" }
             }
         },
         "ending_tiles": {
