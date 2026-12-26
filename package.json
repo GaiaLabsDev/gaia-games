@@ -35,7 +35,8 @@
     "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json",
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
-    "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port"
+    "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
+    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render"
   },
   "devDependencies": {
     "@gaialabs/analysis": "0.2.3",
