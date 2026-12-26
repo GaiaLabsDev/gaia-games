@@ -7,7 +7,9 @@
 // the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
 // (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
-// A region that game.json calls unfinished may fail its test: the line says "fail ... (unfinished region: allowed)".
+// `metrics` then says how much is mapped, supported and named, with the change since the last report, and names the largest
+// data that nothing refers to.
+// A region that never passed its test may fail it: the line says "fail ... (it never passed so far: allowed)".
 // `npm run commit` runs it with --json=<file> and gets there which step passed in which region.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -15,6 +17,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
+import { measure, metricsLine, readReport } from './metrics.mjs';
+import { mustPass } from './results.mjs';
 import { sanityGrowth, sanityLine, sanityOf } from './sanity.mjs';
 import { warningsOf } from './warnings.mjs';
 
@@ -26,20 +30,22 @@ const noCompare = process.argv.includes('--no-compare');
 const jsonFile = process.argv.find(a => a.startsWith('--json='))?.slice(7);
 const results = {};   // region -> step -> passed
 const sanity = {};    // region -> counts of audit --sanity
+const metrics = {};   // region -> report of gaia-analysis metrics
+const must = {};      // region -> it passed before, so it must pass
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
 const shown = new Set();   // compare extracts and builds again, with the same warnings
-function step(label, argv, { show = null, skip = null, unfinished = null } = {}) {
+function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
     const started = Date.now();
     const run = spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
     const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
     const ok = run.status === 0;
     const why = !ok && skip ? skip(out) : null;
     if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
-    // an unfinished region's test exits 0 when it fails: show it as failed, with its reason, without failing the gate
-    const failed = ok && unfinished ? unfinished(out) : null;
-    if (failed) { console.log(`fail  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s  (unfinished region: allowed)\n      ${failed}`); return false; }
+    // the test of a region that never passed exits 0 when it fails: show it as failed, with its reason, without failing the gate
+    const failed = ok && mayFail ? mayFail(out) : null;
+    if (failed) { console.log(`fail  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s  (it never passed so far: allowed)\n      ${failed}`); return false; }
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s`);
     if (!ok) console.log(out.split(/\r?\n/).filter(l => l.trim() && !/^Page [0-9A-F]+ matched|^\s+[0-9A-F]{6}: /.test(l)).slice(-25).map(l => `      ${l}`).join('\n'));
     else {
@@ -69,6 +75,23 @@ function countSanity(region) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+/** Measures the extract of the byte-exact test. False when the tool failed, not when a number went down */
+function countMetrics(region, tested) {
+    const started = Date.now(), { report, why, out } = measure(root, id, region, { test: tested ? 'pass' : 'fail' });
+    if (!report) {
+        console.log(why ? `skip  ${'metrics'.padEnd(34)} ${why}` : `FAIL  metrics\n${out.trim().split(/\r?\n/).slice(-15).map(l => `      ${l}`).join('\n')}`);
+        return why !== null;
+    }
+    const before = readReport(root, id, region), { unreferencedData: lost, disputed } = report.lists;
+    metrics[region] = report;
+    console.log(`ok    ${'metrics'.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s\n      ${metricsLine(report, before)}`);
+    const name = f => `${f.name} (${f.bytes} bytes)`;
+    if (disputed.length) console.log(`      The bytes speak against the type: ${disputed.slice(0, 3).map(name).join(', ')}${disputed.length > 3 ? `, and ${disputed.length - 3} more` : ''}`);
+    if (lost.length) console.log(`      Nothing refers to: ${lost.slice(0, 3).map(name).join(', ')}${report.unreferenced.places > 3 ? `, and ${report.unreferenced.places - 3} more` : ''}`);
+    if (disputed.length || lost.length) console.log(`      All of them, with reasons: npm run metrics ${id} ${region}`);
+    return true;
+}
+
 try {
     const gameJson = join(root, 'games', id ?? '', 'game.json');
     if (!id || !existsSync(gameJson)) throw new Error('usage: npm run gate <game> [<region>] [-- --no-compare]');
@@ -80,16 +103,17 @@ try {
     let ok = true;
     for (const region of regions) {
         shown.clear();
-        const unfinished = manifest.regions[region].unfinished === true;
-        console.log(`\n${id} ${region}${unfinished ? ' (unfinished)' : ''}`);
-        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { unfinished: out => /^UNFINISHED\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
+        const required = must[region] = mustPass(root, id, region);
+        console.log(`\n${id} ${region}${required ? '' : ' (never passed its test so far)'}`);
+        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
         const passed = results[region] = { test: tested };
-        if (!tested && !unfinished) ok = false;
+        if (!tested && required) ok = false;
         ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
         ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
         ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
         countSanity(region);
+        ok = (passed.metrics = countMetrics(region, tested)) && ok;
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
         ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
@@ -99,7 +123,7 @@ try {
     console.log('');
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
-    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity }));
+    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must }));
     if (ok) console.log('\nThe gate proves the bytes, not the meaning: see the audit --sanity lines for that.');
     console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
     if (!ok) process.exitCode = 1;

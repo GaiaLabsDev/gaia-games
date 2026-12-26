@@ -15,11 +15,11 @@ function repository(t) {
     const write = (path, data) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), typeof data === 'string' ? data : JSON.stringify(data)); };
     const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@localhost', '-c', 'commit.gpgsign=false', ...args], { cwd: root, stdio: 'pipe', encoding: 'utf-8' }).trim();
     git('init', '-q');
-    const manifest = { id: 'demo', version: '1.1.0', regions: { us: { sha1: ROM }, jp: { sha1: ROM, unfinished: true } } };
+    const manifest = { id: 'demo', version: '1.1.0', regions: { us: { sha1: ROM }, jp: { sha1: ROM } } };
     write('games/demo/game.json', manifest);
     write('games/demo/package.json', { name: '@x/demo', version: '1.1.0' });
     write('games/demo/regions/us/a.json', '{}\n');
-    const report = change => write('releases/demo.json', { format: 1, game: 'demo', version: '1.1.0', folder: folderId(root, 'demo'), core: { version: '1.0.16', build: 'x' }, regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'unfinished' } }, ...change });
+    const report = change => write('releases/demo.json', { format: 1, game: 'demo', version: '1.1.0', folder: folderId(root, 'demo'), core: { version: '1.0.16', build: 'x' }, regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'fail' } }, ...change });
     const state = async (versions = ['1.0.0'], options = {}) => (await releaseStates(root, { versionsOf: () => versions, ...options }))[0];
     return { root, write, git, manifest, report, state };
 }
@@ -28,7 +28,7 @@ test('a report counts only for the folder, version and ROMs it was made with', a
     const { root, write, git, manifest, report, state } = repository(t);
     assert.equal((await state()).state, 'waiting');
     report();
-    assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp is unfinished']]);
+    assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp does not pass the byte-exact test yet']]);
     assert.equal((await state(['1.0.0', '1.1.0'])).state, 'published');
     assert.match((await state([])).notes.join(), /first version by hand/);
     assert.equal((await state(['1.0.0'], { coreProblem: async () => 'other build' })).state, 'blocked');
@@ -48,8 +48,14 @@ test('a report counts only for the folder, version and ROMs it was made with', a
     rmSync(join(root, 'games/demo/new.json'));
     assert.equal((await state()).state, 'ready');
 
-    report({ regions: { us: { rom: ROM, result: 'not tested' }, jp: { rom: ROM, result: 'unfinished' } } });
-    assert.match((await state()).notes.join(), /us does not pass/);
+    report({ regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'unfinished' } } });   // a report from before 2026-12-26
+    assert.equal((await state()).state, 'ready');
+    report({ regions: { us: { rom: ROM, result: 'not tested' }, jp: { rom: ROM, result: 'pass' } } });
+    assert.match((await state()).notes.join(), /us was not tested/);
+    report({ regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'fail', passedSince: '1.0.0' } } });
+    assert.match((await state()).notes.join(), /jp does not pass the byte-exact test, and did in 1\.0\.0/);
+    report({ regions: { us: { rom: ROM, result: 'fail' }, jp: { rom: ROM, result: 'fail' } } });
+    assert.match((await state()).notes.join(), /no region that passes/);
     report({ regions: { us: { rom: 'b'.repeat(40), result: 'pass' }, jp: { rom: ROM, result: 'pass' } } });
     assert.match((await state()).notes.join(), /us was not tested with the ROM/);
     write('games/demo/game.json', { ...manifest, version: '1.2.0' });
@@ -67,7 +73,7 @@ test('versions and changelog', () => {
     assert.deepEqual(['patch', 'minor', 'major', '2.5.0', undefined].map(s => nextVersion('1.2.3', s)), ['1.2.4', '1.3.0', '2.0.0', '2.5.0', '1.2.3']);
     assert.throws(() => nextVersion('1.2.3', 'big'), /not patch/);
     const first = changelogWith(undefined, '1.0.0', '2026-12-24', [], ['jp']);
-    assert.match(first, /^# Changelog\n\n## 1\.0\.0 \(2026-12-24\)\n\nUnfinished: jp\..*\n\n- First release/);
+    assert.match(first, /^# Changelog\n\n## 1\.0\.0 \(2026-12-24\)\n\nThe byte-exact test does not pass yet: jp\..*\n\n- First release/);
     const second = changelogWith(first, '1.1.0', '2027-01-02', ['Name the menu'], []);
     assert.match(second, /^# Changelog\n\n## 1\.1\.0 \(2027-01-02\)\n\n- Name the menu\n\n## 1\.0\.0/);
     assert.equal(changelogWith(second, '1.1.0', '2027-01-03', ['x'], []), second);

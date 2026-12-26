@@ -8,14 +8,15 @@
   "regions": {
     "us": {
       "title": "Soul Blazer (USA)",
-      "sha1": "f2832eb02547c39cae3bdaab5c2a53e4f8b31810"
+      "sha1": "f2832eb02547c39cae3bdaab5c2a53e4f8b31810",
+      "rom": { "size": 1048576, "crc32": "31b965db", "checksum": "6059", "complement": "9fa6", "checksumMatches": true }
     },
     "jp": {
       "title": "Soul Blader (Japan)",
       "sha1": "9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e",
+      "rom": { "size": 1048576, "crc32": "cd6dbc1c", "checksum": "430e", "complement": "bcf1", "checksumMatches": true },
       "extends": "us",
-      "own": ["config", "structs", "fileTypes", "groups", "mnemonics"],
-      "unfinished": true
+      "own": ["config", "structs", "fileTypes", "groups", "mnemonics"]
     }
   },
   "credits": []

@@ -8,7 +8,8 @@
   "regions": {
     "jp": {
       "title": "Romancing Sa-Ga (Japan) (Rev 1)",
-      "sha1": "6ab826e716869d4065307186a09925dde7cd488d"
+      "sha1": "6ab826e716869d4065307186a09925dde7cd488d",
+      "rom": { "size": 1048576, "crc32": "9684526d", "checksum": "e893", "complement": "176c", "checksumMatches": true }
     }
   },
   "credits": [

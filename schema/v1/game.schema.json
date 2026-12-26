@@ -64,9 +64,40 @@
             "minItems": 1,
             "description": "Shared files not taken from the region in extends"
           },
-          "unfinished": {
-            "type": "boolean",
-            "description": "The byte-exact test is not expected to pass yet"
+          "rom": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 32768
+              },
+              "crc32": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "checksum": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{4}$",
+                "description": "As the header has it, in hex"
+              },
+              "complement": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{4}$"
+              },
+              "checksumMatches": {
+                "type": "boolean",
+                "description": "Whether the checksum of the header is the one of the bytes"
+              }
+            },
+            "required": [
+              "size",
+              "crc32",
+              "checksum",
+              "complement",
+              "checksumMatches"
+            ],
+            "additionalProperties": false,
+            "description": "Facts of the original ROM, written by `npm run new`"
           }
         },
         "required": [

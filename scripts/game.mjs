@@ -17,6 +17,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSyn
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mustPass } from './results.mjs';
 import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -148,22 +149,22 @@ const inputOf = game => inputHash(game.folder, join(game.localDir, 'patches', ga
 
 /** Extracts, tests and builds, and puts the result into the working copy of the truth */
 async function produce(game, dir) {
-    const input = inputOf(game), rom = romOf(game), unfinished = game.manifest.regions[game.region].unfinished === true;
+    const input = inputOf(game), rom = romOf(game), mayFail = !mustPass(root, game.manifest.id, game.region);
     await extract(game, rom);
     let passed = false, artifacts = {};
     try { passed = (await byteExactTest(game, rom)).passed; } catch (error) { console.log(`Byte-exact test: ${error.message}`); }
     try { artifacts = await rebuild(game); } catch (error) {
-        if (!unfinished) throw error;
+        if (!mayFail) throw error;
         console.log(`No artifacts, the region does not build yet: ${error.message}`);
     }
-    putResult(dir, game.extractedDir, artifacts, { input, passed, unfinished });
+    putResult(dir, game.extractedDir, artifacts, { input, passed, mayFail });
 }
 
 async function compare(game) {
     const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
     if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
     await produce(game, dir);
-    const { files, lists, sections } = differences(dir), { passed, unfinished } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
+    const { files, lists, sections } = differences(dir), { passed, mayFail } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
     const report = join(game.localDir, 'truth', `${game.region}.changes.txt`), patch = join(game.localDir, 'truth', `${game.region}.diff`);
     const lines = asm.map(f => {
         const path = f.to.slice('extracted/'.length);
@@ -182,10 +183,10 @@ async function compare(game) {
         if (!lists.labels) console.log('No lists of files and labels to compare: the region does not build, or did not when it was accepted');
         console.log(`The ROM of the normal build ${files.some(f => f.to === 'artifacts/build.json') ? 'changed' : 'is the same'}`);
         console.log(`\nAll changes:  ${report}\nAll lines:    ${patch}\nIn an editor with Git, open ${dir}`);
-        if (passed || unfinished) console.log(`To take it over: npm run accept ${name}`);
+        if (passed || mayFail) console.log(`To take it over: npm run accept ${name}`);
     }
     console.log(`Byte-exact test: ${passed ? 'PASS' : 'FAIL'}`);
-    return passed || unfinished;
+    return passed || mayFail === true;
 }
 
 async function accept(game) {
@@ -200,8 +201,8 @@ async function accept(game) {
             await produce(old, dir);
         } else if (!hasTruth(dir)) await produce(game, dir);
         else if (lastState(dir)?.input !== inputOf(game)) throw new Error(`the map, the patches or gaia-core changed since the last compare. Look at it first: npm run compare ${name}`);
-        const { passed, unfinished } = lastState(dir);
-        if (!passed && !unfinished) throw new Error('not accepted: the byte-exact test does not pass');
+        const { passed, mayFail } = lastState(dir);
+        if (!passed && !mayFail) throw new Error('not accepted: the byte-exact test does not pass');
         const done = commitTruth(dir, `${name} ${game.manifest.version} from ${from}, gaia-core ${coreVersion()}`);
         console.log(done ? `Accepted ${name} from ${from}: ${dir}` : `Nothing to accept: ${name} is the accepted extract already`);
     } finally { if (temp) rmSync(temp, { recursive: true, force: true }); }
@@ -219,7 +220,7 @@ async function testAll() {
             // Named regions must run; without a name, a region whose ROM is not set is reported as not tested
             if (!regionName && !process.env[game.romVariable]) { results.push([name, region, 'NOT TESTED', `${game.romVariable} is not set`]); continue; }
             const romPath = romOf(game);
-            const failed = manifest.regions[region].unfinished === true ? 'UNFINISHED' : 'FAIL';
+            const failed = mustPass(root, name, region) ? 'FAIL' : 'MAY FAIL';   // it never passed so far
             try {
                 await extract(game, romPath);
                 const result = await byteExactTest(game, romPath);
@@ -240,7 +241,7 @@ async function testAll() {
     console.log('');
     for (const [game, region, state, detail] of results) console.log(`${state.padEnd(11)} ${game} ${region}  ${detail}`);
     if (resultsFile) writeFileSync(resultsFile, JSON.stringify(results.map(([game, region, state]) => ({ game, region, state }))));
-    return results.some(r => r[2] === 'PASS' || r[2] === 'UNFINISHED') && !results.some(r => r[2] === 'FAIL');
+    return results.some(r => r[2] === 'PASS' || r[2] === 'MAY FAIL') && !results.some(r => r[2] === 'FAIL');
 }
 
 try {

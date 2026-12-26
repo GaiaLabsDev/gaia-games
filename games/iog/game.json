@@ -8,14 +8,15 @@
   "regions": {
     "us": {
       "title": "Illusion of Gaia (USA)",
-      "sha1": "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3"
+      "sha1": "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3",
+      "rom": { "size": 2097152, "crc32": "1c3848c0", "checksum": "bea9", "complement": "4156", "checksumMatches": true }
     },
     "jp": {
       "title": "Gaia Gensouki (Japan)",
       "sha1": "01bd54e220d5208433ecfdf0b9fa1a08b2260a89",
+      "rom": { "size": 2097152, "crc32": "b344e9a0", "checksum": "bcb3", "complement": "434c", "checksumMatches": true },
       "extends": "us",
-      "own": ["config", "stringTypes", "mnemonics"],
-      "unfinished": true
+      "own": ["config", "stringTypes", "mnemonics"]
     }
   },
   "credits": [

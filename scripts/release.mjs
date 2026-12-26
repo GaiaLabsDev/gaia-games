@@ -7,13 +7,16 @@
 // `release.mjs tag` adds the Git tag and GitHub release of versions that are on npm.
 //
 // releases/<game>.json is the report: which regions passed with which gaia-core, and Git's ID of the tested folder. If a
-// file of the game changes later, the ID is another one and the report no longer counts.
+// file of the game changes later, the ID is another one and the report no longer counts. A region that never passed may
+// fail; `passedSince` is the version in which it first passed, and from then on it must.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { historyPath, measure, reportPath as metricsPath, writeReport } from './metrics.mjs';
+import { folderId, passedRelease } from './results.mjs';
 
 const CORE = '@gaialabs/core';
 const readJson = path => JSON.parse(readFileSync(path, 'utf-8'));
@@ -24,19 +27,9 @@ const npm = (args, options = {}) => {
     return spawnSync(`npm ${args.join(' ')}`, { encoding: 'utf-8', shell: true, ...options });
 };
 
+export { folderId };
 export const gamesIn = root => readdirSync(join(root, 'games')).filter(id => existsSync(join(root, 'games', id, 'game.json'))).sort();
 const reportPath = id => `releases/${id}.json`;
-
-/** Git's ID of a game folder as it is on disk. The index of the user stays as it is. */
-export function folderId(root, id) {
-    const temp = mkdtempSync(join(tmpdir(), 'gaia-index-'));
-    try {
-        const index = resolve(root, git(root, ['rev-parse', '--git-path', 'index'])), env = { GIT_INDEX_FILE: join(temp, 'index') };
-        if (existsSync(index)) copyFileSync(index, env.GIT_INDEX_FILE);
-        git(root, ['add', '--all', '--', `games/${id}`], env);
-        return git(root, ['write-tree', `--prefix=games/${id}/`], env);
-    } finally { rmSync(temp, { recursive: true, force: true }); }
-}
 
 export function nextVersion(version, step) {
     if (step === undefined) return version;
@@ -74,11 +67,13 @@ export async function reportProblems(root, id, coreProblem = async () => null) {
     if (report.format !== 1 || report.game !== id) return [`${reportPath(id)} is not a report of ${id}`];
     if (report.version !== manifest.version) problems.push(`was tested as ${report.version}, but is ${manifest.version} now; ${again}`);
     if (report.folder !== folderId(root, id)) problems.push(`has changed since it was tested; ${again}`);
-    for (const [region, { sha1, unfinished }] of Object.entries(manifest.regions)) {
+    for (const [region, { sha1 }] of Object.entries(manifest.regions)) {
         const tested = report.regions?.[region];
         if (!tested || tested.rom !== sha1) problems.push(`${region} was not tested with the ROM of game.json; ${again}`);
-        else if (tested.result !== 'pass' && !unfinished) problems.push(`${region} does not pass the byte-exact test`);
+        else if (tested.result === 'not tested') problems.push(`${region} was not tested; ${again}`);
+        else if (tested.result !== 'pass' && tested.passedSince) problems.push(`${region} does not pass the byte-exact test, and did in ${tested.passedSince}`);
     }
+    if (!Object.values(report.regions ?? {}).some(r => r.result === 'pass')) problems.push('has no region that passes the byte-exact test');
     if (!problems.length) { const problem = await coreProblem(report); if (problem) problems.push(problem); }
     return problems;
 }
@@ -113,8 +108,8 @@ export async function releaseStates(root, { versionsOf = npmVersions, coreProble
         } else {
             state.notes = await reportProblems(root, id, coreProblem);
             state.state = !state.notes.length ? 'ready' : existsSync(join(root, reportPath(id))) ? 'blocked' : 'waiting';
-            const unfinished = Object.entries(readJson(join(root, 'games', id, 'game.json')).regions).filter(([, r]) => r.unfinished).map(([r]) => r);
-            if (state.state === 'ready' && unfinished.length) state.notes.push(`${unfinished.join(', ')} is unfinished`);
+            const failing = state.state === 'ready' ? Object.entries(readJson(join(root, reportPath(id))).regions).filter(([, r]) => r.result !== 'pass').map(([r]) => r) : [];
+            if (failing.length) state.notes.push(`${failing.join(', ')} does not pass the byte-exact test yet`);
             if (state.state === 'ready' && state.isNew) state.notes.push('not on npm yet: User publishes the first version by hand');
         }
         states.push(state);
@@ -152,8 +147,8 @@ async function check(root, stage) {
 }
 
 /** `## Unreleased` of CHANGELOG.md gets the version. Without that section, the commits since the last report are listed. */
-export function changelogWith(text, version, date, commits, unfinished) {
-    const heading = `## ${version} (${date})`, note = unfinished.length ? `\n\nUnfinished: ${unfinished.join(', ')}. The mapping is still in progress there, and the byte-exact test may fail.` : '';
+export function changelogWith(text, version, date, commits, failing) {
+    const heading = `## ${version} (${date})`, note = failing.length ? `\n\nThe byte-exact test does not pass yet: ${failing.join(', ')}. The mapping is still in progress there.` : '';
     const old = text ?? '# Changelog\n';
     if (old.includes(`\n## ${version} (`)) return old;   // the same version again, after a change
     if (/^## Unreleased[ \t]*$/m.test(old)) return old.replace(/^## Unreleased[ \t]*$/m, () => heading + note);
@@ -177,7 +172,7 @@ export function releasedAliases(text, version) {
 async function release(root, id, step, dryRun) {
     if (!id || !gamesIn(root).includes(id)) throw new Error(`there is no game '${id ?? ''}' (there is ${gamesIn(root).join(', ')})`);
     if (git(root, ['diff', '--cached', '--name-only'])) throw new Error('there are staged changes: commit or unstage them first');
-    if (git(root, ['status', '--porcelain', '--', `games/${id}`, reportPath(id)])) throw new Error(`games/${id} has changes: commit them first`);
+    if (git(root, ['status', '--porcelain', '--', `games/${id}`, `metrics/${id}`, reportPath(id)])) throw new Error(`games/${id} or metrics/${id} has changes: commit them first`);
     const folder = join(root, 'games', id), manifest = readJson(join(folder, 'game.json')), version = nextVersion(manifest.version, step);
     const name = readJson(join(folder, 'package.json')).name;
     const parts = v => v.split('.').map(Number), older = parts(version).map((n, i) => n - parts(manifest.version)[i]).find(Boolean) < 0;
@@ -188,7 +183,7 @@ async function release(root, id, step, dryRun) {
     const dist = dirname(realpathSync(fileURLToPath(import.meta.resolve(CORE)))), core = { version: readJson(join(dist, '../package.json')).version, build: buildOf(dist) };
     const temp = mkdtempSync(join(tmpdir(), 'gaia-release-'));
     const aliases = Object.keys(manifest.regions).map(region => join(folder, 'regions', region, 'aliases.json')).filter(existsSync);   // each region has its own
-    const files = ['game.json', 'package.json', 'CHANGELOG.md'].map(f => join(folder, f)).concat(aliases, join(root, reportPath(id)));
+    const files = ['game.json', 'package.json', 'CHANGELOG.md'].map(f => join(folder, f)).concat(aliases, Object.keys(manifest.regions).flatMap(region => [join(root, metricsPath(id, region)), join(root, historyPath(id, region))]), join(root, reportPath(id)));
     const before = new Map(files.map(f => [f, existsSync(f) ? readFileSync(f) : null]));
     let done = false;
     try {
@@ -197,7 +192,7 @@ async function release(root, id, step, dryRun) {
         if (problem && !dryRun) throw new Error(`${problem}. Publish gaia-core under a new version first, then release the game`);
         if (problem) console.log(`A real release would stop here: ${problem}`);
 
-        const date = new Date().toISOString().slice(0, 10), unfinished = Object.entries(manifest.regions).filter(([, r]) => r.unfinished).map(([r]) => r);
+        const date = new Date().toISOString().slice(0, 10), previous = existsSync(join(root, reportPath(id))) ? readJson(join(root, reportPath(id))) : null;
         for (const file of ['game.json', 'package.json']) {
             const text = readFileSync(join(folder, file), 'utf-8');
             writeFileSync(join(folder, file), text.replace(/^(\s*"version":\s*")[^"]+"/m, (_, start) => `${start}${version}"`));
@@ -208,18 +203,26 @@ async function release(root, id, step, dryRun) {
         }
         const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]);
         const commits = last ? git(root, ['log', '--format=%s', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n').filter(Boolean) : [];
-        const log = join(folder, 'CHANGELOG.md');
-        writeFileSync(log, changelogWith(existsSync(log) ? readFileSync(log, 'utf-8') : undefined, version, date, commits, unfinished));
 
         const resultFile = join(temp, 'results.json');
         const test = spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, `--results=${resultFile}`], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
         const results = existsSync(resultFile) ? readJson(resultFile) : [];
         const regions = Object.fromEntries(Object.entries(manifest.regions).map(([region, { sha1 }]) => {
             const state = results.find(r => r.region === region)?.state;
-            return [region, { rom: sha1, result: { PASS: 'pass', UNFINISHED: 'unfinished' }[state] ?? 'not tested' }];
+            const result = { PASS: 'pass', 'MAY FAIL': 'fail', FAIL: 'fail' }[state] ?? 'not tested', passedSince = passedRelease(previous, region, sha1) ?? (result === 'pass' ? version : null);
+            return [region, { rom: sha1, result, ...(passedSince ? { passedSince } : {}) }];
         }));
-        const missing = Object.entries(regions).filter(([region, r]) => r.result !== 'pass' && !manifest.regions[region].unfinished);
-        if (test.status !== 0 || missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'did not pass or has no ROM' : r.result}`).join(', ') || 'the test failed'}`);
+        const missing = Object.entries(regions).filter(([, r]) => r.result === 'not tested' || (r.result !== 'pass' && r.passedSince));
+        if (test.status !== 0 || missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'was not tested or has no ROM' : `does not pass, and did in ${r.passedSince}`}`).join(', ') || 'the test failed'}`);
+
+        const log = join(folder, 'CHANGELOG.md');
+        writeFileSync(log, changelogWith(existsSync(log) ? readFileSync(log, 'utf-8') : undefined, version, date, commits, Object.keys(regions).filter(r => regions[r].result !== 'pass')));
+        // The version and the changelog are part of the folder: the metrics of the last commit no longer name this one
+        for (const region of Object.keys(regions)) {
+            const { report, out } = measure(root, id, region, { test: regions[region].result });
+            if (!report) throw new Error(`no release: the metrics of ${region} failed: ${out.trim()}`);
+            writeReport(root, report);
+        }
 
         const report = { format: 1, game: id, version, date, folder: folderId(root, id), core, regions };
         mkdirSync(join(root, 'releases'), { recursive: true });
@@ -228,14 +231,14 @@ async function release(root, id, step, dryRun) {
         if (problems.length) throw new Error(`no release: ${problems.join('; ')}`);
         console.log(`\n${readFileSync(join(root, reportPath(id)), 'utf-8')}`);
         if (dryRun) { console.log(`Dry run: ${name} ${version} could be released. Nothing was changed.`); return true; }
-        git(root, ['add', '--', `games/${id}`, reportPath(id)]);
+        git(root, ['add', '--', `games/${id}`, `metrics/${id}`, reportPath(id)]);
         git(root, ['commit', '-m', `Release ${id} ${version}`]);
         done = true;
         console.log(`Committed: Release ${id} ${version}\nNext: push dev, then open a pull request from dev to main. Merging it stages the package on npm.`);
         return true;
     } finally {
         if (!done) {
-            git(root, ['reset', '-q', '--', `games/${id}`, ...(before.get(files.at(-1)) ? [reportPath(id)] : [])]);
+            git(root, ['reset', '-q', '--', `games/${id}`, ...(before.get(files.at(-1)) ? [reportPath(id)] : []), ...(git(root, ['ls-files', '--', `metrics/${id}`]) ? [`metrics/${id}`] : [])]);
             for (const [file, data] of before) data ? writeFileSync(file, data) : rmSync(file, { force: true });
         }
         rmSync(temp, { recursive: true, force: true });

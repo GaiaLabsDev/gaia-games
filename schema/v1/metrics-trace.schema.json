@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/metrics-trace",
+  "title": "metrics/<game>/traces/<region>-<name>.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Which bytes an emulator ran as code, as ranges. Written by `gaia-analysis trace`.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "game": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "region": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+    },
+    "rom": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "executed": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  },
+  "required": [
+    "format",
+    "game",
+    "region",
+    "date",
+    "rom",
+    "what",
+    "executed"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,5 @@
-# dev is tested with the gaia-core of gaia-kit's dev branch, which is what the mapping agents run. main, and pull requests
-# into it, are tested with the published gaia-core of package.json, as in publish.yml and release-check.yml.
+# dev is tested with the gaia-core and gaia-analysis of gaia-kit's dev branch, which is what the mapping agents run. main, and pull requests
+# into it, are tested with the published ones of package.json, as in publish.yml and release-check.yml.
 name: Check
 on:
   push:
@@ -11,13 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the metrics are compared with an older commit
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
       # base_ref is the target of a pull request, and empty for a push.
       # The clone is outside this repository, because `npm run check` looks at every file in it.
-      - name: Use gaia-core from gaia-kit dev
+      - name: Use the tools from gaia-kit dev
         if: (github.base_ref || github.ref_name) == 'dev'
         run: |
           kit="$RUNNER_TEMP/gaia-kit"
@@ -25,6 +27,12 @@ jobs:
           git -C "$kit" log -1 --oneline
           npm --prefix "$kit" install --ignore-scripts --no-package-lock --no-audit --no-fund
           npm --prefix "$kit" run build --workspace packages/core
-          npm install --no-save --ignore-scripts --no-package-lock --no-audit --no-fund "$kit/packages/core"
+          npm --prefix "$kit" run build --workspace packages/analysis
+          npm install --no-save --ignore-scripts --no-package-lock --no-audit --no-fund "$kit/packages/core" "$kit/packages/analysis"
       - run: npm run check
       - run: npm run test:check
+      # Without a ROM: Mapped again from the map, reports older than their map, and what went down since the base
+      - run: npm run metrics:check
+        env:
+          METRICS_BRANCH: ${{ (github.base_ref || github.ref_name) == 'main' && 'main' || 'dev' }}
+          METRICS_BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}
