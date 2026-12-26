@@ -131,7 +131,7 @@ The field map engine, the map record index and the field tables.
 | `field_tile_animation` | $01:ED55-$01:FFFF | 4779 | 15 (9 code) | Water and other moving tiles. |
 | `map_record_index` | $18:8000-$18:8227 | 552 | 1 | Map record index, $18:8000-$18:8227: 276 words, one per record index (the low 12 bits of $15E0, from the map-id table at $19:E800: map id $0500 + n -> word flags << 12 \| index, word start position). |
 | `map_lookup_table` | $18:FE00-$18:FFFF | 512 | 1 | bank18_lookup_table at $18:FE00 (512 bytes). |
-| `field_map_tables` | $19:A800-$19:FFFF | 22528 | 4 | Field tables: tile atlas descriptors, map entrances, tilesets and single tile blocks. |
+| `field_map_tables` | $19:A800-$19:FFFF | 22528 | 5 | Field tables: tile atlas descriptors and tile attributes (32 tilesets of 128 words each), map entrances, tilesets and single tile blocks. |
 
 ## system/world_map
 

@@ -1138,7 +1138,8 @@
         "field_map_tables": {
             "scene": "field",
             "parts": {
-                "field_tile_atlas_descriptors": { "start": 829440, "end": 845824, "type": "Word" },
+                "field_tile_atlas_descriptors": { "start": 829440, "end": 837632, "type": "Word" },
+                "field_tile_attributes": { "start": 837632, "end": 845824, "type": "Word" },
                 "map_entrances": { "start": 845824, "end": 849920, "type": "map-entrance" },
                 "tilesets": { "start": 849920, "end": 851456, "type": "tileset" },
                 "single_tile_blocks": { "start": 851456, "end": 851968, "type": "Word" }

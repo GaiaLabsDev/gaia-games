@@ -308,7 +308,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
 | `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
-| `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors |
+| `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors and field_tile_attributes (tileset * $100) |
 | `$18E6` | `$E6` | `mapPriorityBlock` | Block drawn, with the priority bit, for map bytes of $80 or more on the first layer (MapRowTileA0, MapColumnTileA0); a record byte that follows when bit 2 of mapFlags is set, else kept from the map before |
 | `$18E7` | `$E7` | `mapPriorityBlockAlt` | The same for the other version of the writers (bit 6 of fieldFlags: MapRowTileA1, MapColumnTileA1), for map bytes below $80 |
 | `$18E8` | `$E8` | `mapRecordPointer` | Offset of the map record in bank $18 |
