@@ -12,6 +12,7 @@
     "boy_magic_defense_curve": "Boy magic defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "charm_flag_addresses": "Where each of the 20 charms (goods 13-32 of goods_names) is kept: a WRAM address ($7E:2261-$7E:2264), with the bit in charm_flag_masks. Read by the inventory screen (code_0CC331, which draws charm_icons for the charms held) and by bank $0F code.",
     "charm_flag_masks": "The bit of each charm at its address in charm_flag_addresses.",
+    "charms_title_text": "Title text, loaded with LDA # by the routine before it; the two words after it (word_0CC168) are read by that routine with LDA long,X.",
     "code_0C9DFA": "Sets bit 6 of the word at +$12 of the record Y points to, then runs on into code_0C9E03. Nothing found that reaches it: no call, jump or table entry; typed as code by its bytes.",
     "dog_attack_curve": "Dog attack at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by DogStatsUpdate.",
     "dog_defense_curve": "Dog defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by DogStatsUpdate.",
@@ -24,6 +25,8 @@
     "goods_names": "Names of the 33 goods (trade goods, charms, key items), read by the inventory list at $8C:BDDB with the bank set to $C4.",
     "MapTileDraw": "Draws map tile A to VRAM at $2E through map_tile_table. The first byte of a tile picks its form: bit 7 set goes to $8C:C9C0; otherwise bit 6 and the low 6 bits choose between a DMA fill and copied data (not fully traced).",
     "MusicLoad": "Sends music number A (1-70) to the sound CPU from music_table, unless it is the one already loaded ($0E4B); 0 does nothing.",
+    "name_entry_letters": "73 character codes, one per cell of a letter grid: A-Z, 1-9, 0, a-z, then , . ! ' - & # and a space, $7F and $7E (two special cells, purpose not read), and 0 at the end. code_0CB81A and code_0CBAAB read it with LDA long,X while a cursor moves with pad repeat; that the grid is the one for entering names is likely but not checked in the game.",
+    "null_life_ptr_error_text": "A debug message left in the game, printed by code_0CD9C4 (through code_0CC521) for a script command that finds no object.",
     "resource_mode_table": "Handlers of the resource modes 0-7. Modes 1 and 2 point at STP bytes, modes 5 and 6 are 0: none of them is used.",
     "ResourceCopy": "Mode 0: copies the size in $34 (rounded up to words) from after the header to [$3A].",
     "ResourceLoad": "Loads the resource at [$36] to [$3A]. Its first byte is the mode, an index into resource_mode_table; the word after it goes to $34 (the size for mode 0). Jumps to the mode's handler with Y = 3.",
@@ -61,5 +64,6 @@
     "TextUnpack": "Unpacks the text at [$22] into the buffer at Y in bank $7F. Each byte: $00-$3F one character of text_chars; $40-$7F the next n bytes as they are; $80-$BF two characters of text_pairs; $C1-$FF a word of text_words through text_word_offsets; $C0 and a byte, a word of text_long_words through text_long_word_offsets. A character 0 ends the text.",
     "tilemap_command_table": "The 16 handlers of the command nibbles in a packed map tile piece (see MapTileDraw); the reader masks the nibble times 2 with $1E, so all 16 are used.",
     "tilemap_zero_word": "The zero word that MapTileDraw sends to VRAM with a fixed-source DMA (mode $09) to fill a run of the tilemap with $0000.",
+    "trade_goods_title_text": "Title text, loaded with LDA # by the routine before it.",
     "VramStoreRun": "32 STX $18 in a row: with the direct page at $2100 each writes a word to VRAM. code_0CCC62 pushes $CCF1 minus twice the count and returns into the run, so the jump lands n stores before its end at $CCF2."
 }
