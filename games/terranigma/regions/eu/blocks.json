@@ -6206,8 +6206,8 @@
         "actor_scripts_16": {
             "parts": {
                 "binary_168000": { "start": 1474560, "end": 1474565, "type": "actor_header" },
-                "code_168005": { "start": 1474565, "end": 1474727, "type": "Code" },
-                "binary_1680A7": { "start": 1474727, "end": 1474731, "type": "Binary" },
+                "code_168005": { "start": 1474565, "end": 1474726, "type": "Code" },
+                "actor_header_1680A6": { "start": 1474726, "end": 1474731, "type": "actor_header" },
                 "code_1680AB": { "start": 1474731, "end": 1474785, "type": "Code" },
                 "binary_1680E1": { "start": 1474785, "end": 1474790, "type": "actor_header" },
                 "code_1680E6": { "start": 1474790, "end": 1474883, "type": "Code" },

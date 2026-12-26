@@ -1,6 +1,6 @@
 {
+    "actor_header_1680A6": "The header of the actor script code_1680AB, which entry 21 of the spawn list binary_039678 starts. Was read as a one-byte text and four bytes of hex before.",
     "binary_167FFF": "1 bytes of $00.",
-    "binary_1680A7": "4 bytes (00 C0 00 00) after the one-byte text_1680A6. No reader found.",
     "binary_16A072": "1 bytes of $6B.",
     "binary_16A65D": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_16B6CF": "1 bytes of $6B.",
