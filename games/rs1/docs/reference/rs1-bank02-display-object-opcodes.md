@@ -255,18 +255,18 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$1D` | `$02:A5E9` | 1 | Centre on linked record (DisplayRecordCenterOnLinked, DisplayRecordPosToObject, ObjectSpriteRefresh) | `$89F6`, `$8A71`, `$F4AF` with A=`$0E` on `aux+$12`; advances 1. |
 | `$1E` | `$02:A6BB` | 2 | Descriptor refresh | `$C41B` with arg, then `$F4AF`; advances 2. |
 | `$1F` | `$02:A5A5` | 3 | VRAM tilemap upload | `$F24B` with word at data+1; advances 3. |
-| `$20` | `$02:9E0F` | 2 | Actor palette A | Aux class 4: `$E5DB` with arg; `$E271` with A=`$10` and X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 2. |
+| `$20` | `$02:9E0F` | 2 | Monster palette set | Kind 4 (a monster shown as a window, +$12 the window object, +$14 its map cell): loads preset byte 1 into the map layer palette (MapLayerPaletteLoadPreset) and rewrites the window map with palette bit $10 (WindowWriteMapAtCell), so the monster shows in it; uploads the map; advances 2. |
 | `$21` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$22` | `$02:9425` | 2 | Play song | Writes `$7F:1701=arg`, `$1702=$0F`, `$1703=$2F` (`$6F` if aux class != 4), `$1700=1`, calls `$9412` (`$04:8004`); advances 2. |
-| `$23` | `$02:9E50` | 1 | Actor palette clear | Aux class 4: `$E271` with A=0, X=`aux+$12`, Y=`aux+$14`; `$E28B`; advances 1. |
-| `$24` | `$02:A2A6` (`DisplayObjectOp_ActorAnimA`) | 2 | Actor anim A | Timed `$AA81` (`StripPalette_Save_Far`) -> `$09:CA1F` (`StripPalette_Save_Entry`) -> `$CA23` (`StripPalette_Save`), `$AA7C` (`StripPalette_Rotate_Far`) -> `$09:C9F8` (`StripPalette_Rotate_Entry`) -> `$C9FC` (`StripPalette_Rotate`), and `$AA86` (`StripPalette_Restore_Far`) -> `$09:CA40` (`StripPalette_Restore_Entry`) -> `$CA44` (`StripPalette_Restore`) with `+$02=arg*2`; advances 2 when done. |
-| `$25` | `$02:A2EB` (`DisplayObjectOp_ActorAnimB`) | 2 | Actor anim B | Timed `$AA90` (`BackdropPalette_Save_Far`) -> `$09:CA8E` (`BackdropPalette_Save_Entry`) -> `$CA92` (`BackdropPalette_Save`), `$AA8B` (`BackdropPalette_Rotate_Far`) -> `$09:CA67` (`BackdropPalette_Rotate_Entry`) -> `$CA6B` (`BackdropPalette_Rotate`), and `$AA95` (`BackdropPalette_Restore_Far`) -> `$09:CAAF` (`BackdropPalette_Restore_Entry`) -> `$CAB3` (`BackdropPalette_Restore`) with `+$02=arg*2`; advances 2 when done. |
-| `$26` | `$02:9E89` | 2 | Actor anim C | Timed `$E67F`/`$E65C`/`$E69C` with `+$02=arg*2`; advances 2 when done. |
-| `$27` | `$02:9ECE` | 1 | Actor palette loop | Aux class 4: six-step loop using `$E5DB`/`$E271`/`$E28B` and alternating `$E622`/`$E63F`; clears on exit; advances 1. |
+| `$23` | `$02:9E50` | 1 | Monster palette restore | Kind 4: rewrites the window map with its own palette (A = 0) and uploads it; advances 1. |
+| `$24` | `$02:A2A6` (`DisplayObjectOp_StripPaletteCycle`) | 2 | Strip palette cycle | Saves the strip palette, rotates it each frame for byte 1 x 2 frames (busy), then restores it; advances 2. |
+| `$25` | `$02:A2EB` (`DisplayObjectOp_BackdropPaletteCycle`) | 2 | Backdrop palette cycle | As `$24` for the backdrop palette; advances 2. |
+| `$26` | `$02:9E89` | 2 | Map layer palette cycle | As `$24` for the map layer palette; advances 2. |
+| `$27` | `$02:9ECE` | 1 | Monster flash | Kind 4: loads the preset numbered by the window id into the map layer palette and puts the window on it, then for 6 frames uploads the all-black palette and the preset by turns (busy), then puts the window back on its own palette; advances 1. |
 | `$28` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$29` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
-| `$2A` | `$02:9DA4` | 1 | Actor draw | Aux class 4: `$E7FA`, `$E28B`; advances 1. |
-| `$2B` | `$02:9DD6` | 1 | Actor hide | Aux class 4: `$E271` with A=0, `$E28B`; advances 1. |
+| `$2A` | `$02:9DA4` | 1 | Monster to front | Kind 4: sets the priority bit of the window map words (WindowSetPriority) and uploads the map; advances 1. |
+| `$2B` | `$02:9DD6` | 1 | Monster palette restore (copy) | Same code as `$23`; advances 1. |
 | `$2C` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$2D` | `$02:8BA9` | 2 | Nop 2 | Advance data pointer by 2 (`X = data+2`). |
 | `$2E` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
@@ -320,10 +320,10 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$93-$9F` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$A0` | `$02:A6E3` | 2 | Object set frame | ObjectSetFrame on the record slot with frame byte 1 (no flag change, not placed); advances 2. |
 | `$A1-$B7` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$B8` | `$02:A17D` | 1 | Actor call D7AF | Aux class 4: `$D7AF` with X=`aux+$12`; advances 1. |
-| `$B9` | `$02:A1A7` | 2 | Timed actor call D832 | Aux class 4: maintains a stack frame and calls `$D832`; if nonzero, sets busy from arg multiply; advances 2 when zero. |
-| `$BA` | `$02:A221` | 1 | Actor call D8F2 | Aux class 4: `$D8F2` with X=`aux+$12`; advances 1. |
-| `$BB` | `$02:A24B` | 2 | Actor call DC04 | Aux class 4: `$DC04` with state `+$02` and `aux+$12`; if nonzero, sets busy from arg multiply; advances 2. |
+| `$B8` | `$02:A17D` | 1 | Monster image draw | Kind 4: takes the tile buffer of the window and draws the monster image into it (WindowAllocAndDraw); advances 1. |
+| `$B9` | `$02:A1A7` | 2 | Monster dissolve | Kind 4: clears pixels of the window image in a scattered order (WindowDissolveStep, position kept on the record stack), waiting byte 1 frames between steps, until done; advances 2. |
+| `$BA` | `$02:A221` | 1 | Monster image free | Kind 4: gives the window tile buffer back (WindowFreeImage); advances 1. |
+| `$BB` | `$02:A24B` | 2 | Monster palette fade | Kind 4: fades the window palettes one step (ObjectPaletteFadeStep, step kept in `+$02`), waiting byte 1 frames between steps, until the fade ends; advances 2. |
 | `$BC-$C3` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$C4` | `$02:A359` (`DisplayObjectOp_BG1ScrollYAdd`) | 2 | Bank-9 Y scroll +arg | Calls `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`): adds arg to BG1 Y shadow `$7F:818E`, then copies shadows to staging via `$C846`; advances 2. |
 | `$C5` | `$02:A375` (`DisplayObjectOp_BG1ScrollXSub`) | 2 | Bank-9 X scroll -arg | Calls `$AA5E` (`BG1ScrollXSub_Far`) -> `$09:C8CE` (`BG1ScrollXSub_Entry`) -> `$C8D2` (`BG1ScrollXSub`): subtracts arg from BG1 X shadow `$7F:818C`, then stages via `$C846`; advances 2. |
@@ -346,10 +346,10 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$DD` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
 | `$DE` | `$02:A439` (`DisplayObjectOp_BG1ScrollYCountdownGated`) | 1 | BG1 Y scroll countdown, gated | Does not set the counter; each pass subtracts 2 x counter from the BG1 Y scroll (the add path only when the shift carries). Calls `$AA63` (`BG1ScrollYAddGated_Far`) -> `$09:C8F3` (`BG1ScrollYAddGated_Entry`) -> `$C8F7` (`BG1ScrollYAddGated`) and `$AA68` (`BG1ScrollYSubGated_Far`) -> `$09:C925` (`BG1ScrollYSubGated_Entry`) -> `$C929` (`BG1ScrollYSubGated`) by counter `+$02`; advances 1 when zero. The handler does not initialize `+$02`; first entry at zero wraps to `$FF`. |
 | `$DF` | `$02:A476` (`DisplayObjectOp_ShakeBg1Y`) | 1 | Shake BG1 (Y +4, -4) | Initializes `+$02=2`; alternates `$AA4F` (`BG1ScrollYAdd_Far`) -> `$09:C85F` (`BG1ScrollYAdd_Entry`) -> `$C863` (`BG1ScrollYAdd`) and `$AA54` (`BG1ScrollYSub_Far`) -> `$09:C884` (`BG1ScrollYSub_Entry`) -> `$C888` (`BG1ScrollYSub`) with A=4; busy; advances 1 when zero. |
-| `$E0` | `$02:9F4D` | 2 | Class-4 timed actor sequence | Aux class 4 actor sequence using `$E3FA`, `$BBB2`, `$BBF6`; `+$03` busy comes from hardware multiply of arg; advances 2 when counter is zero. |
+| `$E0` | `$02:9F4D` | 2 | Monster sink | Kind 4: the window sinks row by row: each pass moves its contents down one row (WindowScrollDown) and clears the priority of a row (WindowRowClearPriority), waiting byte 1 frames; height + 1 passes; advances 2. |
 | `$E1` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$E2` | `$02:9FF9` | 1 | Commit buffer | `$E28B`; advances 1. |
-| `$E3` | `$02:A010` | 1 | Commit buffer + helper | `$E28B`, `$E435` inside SEI; advances 1. |
+| `$E2` | `$02:9FF9` | 1 | Map upload | MapBufferUpload; advances 1. |
+| `$E3` | `$02:A010` | 1 | Map upload, scroll reset | MapBufferUpload and Bg2ScrollReset with interrupts off; advances 1. |
 | `$E4` | `$02:A02D` | 2 | Buffer call E44E | `$E44E` with arg byte; advances 2. |
 | `$E5` | `$02:A049` | 2 | Buffer call E4B1 | `$E4B1` with arg byte; advances 2. |
 | `$E6` | `$02:A065` | 2 | Buffer call E46F | `$E46F` with arg byte; advances 2. |
@@ -359,7 +359,7 @@ The remaining 256 - 125 - 4 - 2 = 125 entries are the single-opcode handlers, so
 | `$EA` | `$02:A0D5` | 2 | Buffer call E53A | `$E53A` with arg byte; advances 2. |
 | `$EB` | `$02:A0F1` | 2 | Buffer call E56E | `$E56E` with arg byte; advances 2. |
 | `$EC-$ED` | `$02:8B94` | 1 | Nop 1 | Advance data pointer by 1 (`X = data+1`). |
-| `$EE` | `$02:A10D` | 1 | Finalize buffer | `$E85E`, `$E28B`, clears `$212D`; advances 1. |
+| `$EE` | `$02:A10D` | 1 | Map all to front | Sets the priority bit of every nonzero map word (TilemapSetPriorityAll), uploads the map and clears TS (no layer on the subscreen); advances 1. |
 | `$EF` | `$02:A131` | 1 | Shake BG2 (Y +4, -4) | Two passes, `$E44E`/`$E46F` with A=`$04`; busy counter `+$02`; advances 1. |
 | `$F0` | `$02:8C07` | 3 (call) | Call selector | Adds 3 to data pointer, pushes return address on node stack (`+$1D` offset), returns word at data+1 as next X. |
 | `$F1` | `$02:8C39` | flow | Return from selector | Pops saved return address from node stack into X. |

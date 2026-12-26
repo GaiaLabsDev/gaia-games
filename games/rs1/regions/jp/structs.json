@@ -1955,39 +1955,9 @@
     "discriminator": 15,
     "types": []
   },
-  "do_actor_palette_a": {
-    "parent": "do_script",
-    "discriminator": 32,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_21": {
     "parent": "do_script",
     "discriminator": 33,
-    "types": []
-  },
-  "do_actor_palette_clear": {
-    "parent": "do_script",
-    "discriminator": 35,
-    "types": []
-  },
-  "do_actor_anim_a": {
-    "parent": "do_script",
-    "discriminator": 36,
-    "types": [ "Byte" ]
-  },
-  "do_actor_anim_b": {
-    "parent": "do_script",
-    "discriminator": 37,
-    "types": [ "Byte" ]
-  },
-  "do_actor_anim_c": {
-    "parent": "do_script",
-    "discriminator": 38,
-    "types": [ "Byte" ]
-  },
-  "do_actor_palette_loop": {
-    "parent": "do_script",
-    "discriminator": 39,
     "types": []
   },
   "do_nop_1_28": {
@@ -1999,16 +1969,6 @@
     "parent": "do_script",
     "discriminator": 41,
     "types": [ "Byte" ]
-  },
-  "do_actor_draw": {
-    "parent": "do_script",
-    "discriminator": 42,
-    "types": []
-  },
-  "do_actor_hide": {
-    "parent": "do_script",
-    "discriminator": 43,
-    "types": []
   },
   "do_nop_1_2c": {
     "parent": "do_script",
@@ -2675,24 +2635,9 @@
     "discriminator": 221,
     "types": []
   },
-  "do_class_4_timed_actor_sequence": {
-    "parent": "do_script",
-    "discriminator": 224,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_e1": {
     "parent": "do_script",
     "discriminator": 225,
-    "types": []
-  },
-  "do_commit_buffer": {
-    "parent": "do_script",
-    "discriminator": 226,
-    "types": []
-  },
-  "do_commit_buffer_plus_helper": {
-    "parent": "do_script",
-    "discriminator": 227,
     "types": []
   },
   "do_nop_1_ec": {
@@ -2703,11 +2648,6 @@
   "do_nop_1_ed": {
     "parent": "do_script",
     "discriminator": 237,
-    "types": []
-  },
-  "do_finalize_buffer": {
-    "parent": "do_script",
-    "discriminator": 238,
     "types": []
   },
   "do_repeat_start": {
@@ -2886,5 +2826,17 @@
   "do_frame_move_by_up_half": {"parent":"do_script","discriminator":26,"types":["Byte","Byte","Byte","Byte"]},
   "do_frame_set_x_move_y_up_half": {"parent":"do_script","discriminator":27,"types":["Byte","Byte","Byte","Byte"]},
   "do_palette6_cycle": {"parent":"do_script","discriminator":122,"types":["Byte"]},
-  "do_palette7_cycle": {"parent":"do_script","discriminator":123,"types":["Byte"]}
+  "do_palette7_cycle": {"parent":"do_script","discriminator":123,"types":["Byte"]},
+  "do_monster_palette_set": {"parent":"do_script","discriminator":32,"types":["Byte"]},
+  "do_monster_palette_restore": {"parent":"do_script","discriminator":35,"types":[]},
+  "do_strip_palette_cycle": {"parent":"do_script","discriminator":36,"types":["Byte"]},
+  "do_backdrop_palette_cycle": {"parent":"do_script","discriminator":37,"types":["Byte"]},
+  "do_map_layer_palette_cycle": {"parent":"do_script","discriminator":38,"types":["Byte"]},
+  "do_monster_flash": {"parent":"do_script","discriminator":39,"types":[]},
+  "do_monster_to_front": {"parent":"do_script","discriminator":42,"types":[]},
+  "do_monster_palette_restore_b": {"parent":"do_script","discriminator":43,"types":[]},
+  "do_monster_sink": {"parent":"do_script","discriminator":224,"types":["Byte"]},
+  "do_map_upload": {"parent":"do_script","discriminator":226,"types":[]},
+  "do_map_upload_scroll_reset": {"parent":"do_script","discriminator":227,"types":[]},
+  "do_map_all_to_front": {"parent":"do_script","discriminator":238,"types":[]}
 }

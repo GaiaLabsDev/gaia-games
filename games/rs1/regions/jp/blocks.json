@@ -656,8 +656,8 @@
         "display_object_actors": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ActorDraw": { "start": 73124, "end": 74406, "type": "Code" },
-                "DisplayObjectOp_ActorAnimA": { "start": 74406, "end": 74585, "type": "Code" }
+                "DisplayObjectOp_MonsterToFront": { "start": 73124, "end": 74406, "type": "Code" },
+                "DisplayObjectOp_StripPaletteCycle": { "start": 74406, "end": 74585, "type": "Code" }
             }
         },
         "display_object_scroll": {
