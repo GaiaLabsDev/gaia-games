@@ -184,7 +184,7 @@ Load events, tile triggers and text routines used in several areas
 | `$D4:4054` | 825 | `event_10` | yes |  | load event 10 |
 | `$D4:438D` | 956 | `event_11` | yes |  | load event 11 |
 | `$D4:4749` | 651 | `events_09_20` | yes |  | load events 09, 20 |
-| `$D4:4C16` | 947 | `event_1f` | yes |  | load event 1F |
+| `$D4:4C16` | 947 | `steered_platform` | yes |  | load event 1F |
 | `$D4:5E31` | 914 | `chests` | yes |  | load event 01 |
 | `$D4:61C3` | 599 | `event_0e` | yes |  | load event 0E |
 | `$D4:66FA` | 231 | `event_1d` | yes |  | load event 1D |
@@ -283,7 +283,7 @@ Used only in this area
 | `$C3:8281` | 1624 | `tetsujin` |  |  | type 1D |
 | `$C3:88D9` | 1050 | `mimic_chest` | yes |  | type 1E |
 | `$C3:B0C6` | 830 | `round_spinner` | yes |  | type 25 |
-| `$D4:49D4` | 578 | `event_1e` | yes | ruins_1 | load event 1E |
+| `$D4:49D4` | 578 | `sliding_platform` | yes | ruins_1 | load event 1E |
 | `$D4:82B0` | 1134 | `laser_turret` | yes |  | types 0E, 1C |
 | `$D4:8AF4` | 2737 | `boss_abell_ruins` | yes | ruins_boss | type 34 |
 

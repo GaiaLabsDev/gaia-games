@@ -1834,14 +1834,14 @@
                 "Event09": { "start": 1328995, "end": 1329620, "type": "Code" }
             }
         },
-        "event_1f": {
+        "steered_platform": {
             "movable": true,
             "index": 3840,
             "parts": {
                 "frame_def_144C16": { "start": 1330198, "end": 1330240, "type": "frame_def" },
                 "steered_platform_anim": { "start": 1330240, "end": 1330249, "type": "anim_def" },
                 "steered_platform_ridden_anim": { "start": 1330249, "end": 1330254, "type": "anim_def" },
-                "Event1F": { "start": 1330254, "end": 1331081, "type": "Code" },
+                "SteeredPlatform": { "start": 1330254, "end": 1331081, "type": "Code" },
                 "steered_platform_speeds": { "start": 1331081, "end": 1331097, "type": "vector" },
                 "steered_platform_probe_offsets": { "start": 1331097, "end": 1331113, "type": "vector" },
                 "steered_platform_push_probe_offsets": { "start": 1331113, "end": 1331129, "type": "vector" },
@@ -2640,17 +2640,17 @@
                 "round_spinner_column_box": { "start": 242684, "end": 242692, "type": "box" }
             }
         },
-        "event_1e": {
+        "sliding_platform": {
             "scene": "ruins_1",
             "movable": true,
             "index": 3840,
             "parts": {
                 "frame_def_1449D4": { "start": 1329620, "end": 1329662, "type": "frame_def" },
                 "moving_platform_anim": { "start": 1329662, "end": 1329671, "type": "anim_def" },
-                "moving_platform_ridden_anim": { "start": 1329671, "end": 1329676, "type": "anim_def" },
-                "Event1E": { "start": 1329676, "end": 1330166, "type": "Code" },
-                "moving_platform_speeds": { "start": 1330166, "end": 1330182, "type": "vector" },
-                "moving_platform_probe_offsets": { "start": 1330182, "end": 1330198, "type": "vector" }
+                "sliding_platform_ridden_anim": { "start": 1329671, "end": 1329676, "type": "anim_def" },
+                "SlidingPlatform": { "start": 1329676, "end": 1330166, "type": "Code" },
+                "sliding_platform_speeds": { "start": 1330166, "end": 1330182, "type": "vector" },
+                "sliding_platform_probe_offsets": { "start": 1330182, "end": 1330198, "type": "vector" }
             }
         },
         "laser_turret": {
