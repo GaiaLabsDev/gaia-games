@@ -89,7 +89,7 @@
             }
         },
         "palettes_026BE8": { "start": 158696, "end": 159080, "type": "Word[10]", "movable": true },
-        "map_spawn_lists": { "start": 163840, "end": 190890, "type": "&unk1" },
+        "map_spawn_lists": { "start": 163840, "end": 190890, "type": "&map-spawn" },
         "actor_02E9AA": { "start": 190890, "end": 191413, "type": "actor", "movable": true },
         "actor_02EBB5": { "start": 191413, "end": 191970, "type": "actor", "movable": true },
         "actor_02EDE2": { "start": 191970, "end": 192415, "type": "actor", "movable": true },
@@ -107,7 +107,7 @@
         },
         "chunk_038000": {
             "parts": {
-                "battle_spawn_lists": { "start": 229376, "end": 236651, "type": "&unk4" },
+                "battle_spawn_lists": { "start": 229376, "end": 236651, "type": "&battle-spawn" },
                 "code_list_039C6B": { "start": 236651, "end": 237904, "type": "&Code" },
                 "code_03A150": { "start": 237904, "end": 238457, "type": "Code" },
                 "unk15_03A379": { "start": 238457, "end": 240800, "type": "range-routine" },

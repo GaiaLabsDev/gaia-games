@@ -579,5 +579,87 @@
             "Byte",
             "&Code"
         ]
+    },
+    "map-spawn": {
+        "discriminator": 0,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "map-spawn-fe": {
+        "parent": "map-spawn",
+        "discriminator": 254,
+        "types": [
+            "Byte",
+            "@actor"
+        ]
+    },
+    "map-spawn-fd": {
+        "parent": "map-spawn",
+        "discriminator": 253,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor"
+        ]
+    },
+    "map-spawn-fc": {
+        "parent": "map-spawn",
+        "discriminator": 252,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn": {
+        "discriminator": 0,
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn-fe": {
+        "parent": "battle-spawn",
+        "discriminator": 254,
+        "types": [
+            "@actor",
+            "@unk11"
+        ]
+    },
+    "battle-spawn-fd": {
+        "parent": "battle-spawn",
+        "discriminator": 253,
+        "types": [
+            "Address",
+            "@Binary"
+        ]
+    },
+    "battle-spawn-fc": {
+        "parent": "battle-spawn",
+        "discriminator": 252,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "@actor"
+        ]
     }
 }
