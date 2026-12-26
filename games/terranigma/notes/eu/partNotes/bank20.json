@@ -1,5 +1,5 @@
 {
     "binary_207FFD": "3 bytes of $00.",
-    "binary_208000": "10 near pointers, then lists of 6-byte records (01, a near pointer into the lists, 01, two bytes), ending where graphics_20885E begins; actor_sprite_sources pairs graphics_20885E with sprite_set_26A1E4. Reader not found.",
-    "binary_20FFFF": "1 bytes of $0D."
+    "binary_20FFFF": "1 bytes of $0D.",
+    "PaletteAnimSets20": "Palette animations in the layout of PaletteAnimSets, for scripts that put $A0 in $7F0104 and $8000 in $7F0106 (code in lz_unpack_map_meta, $06:B4xx-$06:B7xx): 10 near pointers, then lists of 6-byte pal_anim_step records and the colours they copy."
 }

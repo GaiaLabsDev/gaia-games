@@ -1736,7 +1736,6 @@
     "Script3C": {"parent":"Script","discriminator":60,"types":["Word","Word","Byte","Byte"]},
     "Script5A": {"parent":"Script","discriminator":90,"types":[]},
     "Script5B": {"parent":"Script","discriminator":91,"types":[]},
-    "Script5D": {"parent":"Script","discriminator":93,"types":["Expr[1]","Word"]},
     "Script62": {"parent":"Script","discriminator":98,"types":["Byte","Word","Word"]},
     "Script6C": {"parent":"Script","discriminator":108,"types":["Expr[1]","Byte","Byte"]},
     "Script6D": {"parent":"Script","discriminator":109,"types":["Expr[1]","Expr[1]","Expr[1]"]},
@@ -4529,6 +4528,14 @@
             "Word",
             "Byte",
             "Byte"
+        ]
+    },
+    "Script5DSetMapAnimFromFlag": {
+        "parent": "Script",
+        "discriminator": 93,
+        "types": [
+            "Expr[1]",
+            "Word"
         ]
     }
 }

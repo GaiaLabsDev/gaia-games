@@ -335,8 +335,8 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:819E` | `bg1HofsShadow` | BG1HOFS staged by BG1ScrollStage; `$81A0` (`bg1VofsShadow`) BG1VOFS |
 | `$7F:81A2` | `bg1ScrollGate` | The gated BG1 scroll routines move only while it is not 0 |
 | `$7F:81A4` | `windowPriorityAllowed` | 1 for backdrops 5, 6 and $0D (BackdropSetWindowPriority): window tiles keep their priority bit; 0 clears it (WindowWriteMapPlain/Special) |
-| `$7F:81A6` | `tileSlotBits` | $20 bytes, one bit per tile slot (AllocTileSlot) |
-| `$7F:81C6` | `tilemapBuffer` | Tilemap buffer |
+| `$7F:81A6` | `vramOwnerIds` | $20 bytes: byte n has one bit per kind (0-3) for owner id n of that kind in use (VramOwnerIdAlloc) |
+| `$7F:81C6` | `vramTileOwners` | Pointer to the $320-byte owner map of the VRAM tiles the display code hands out: one byte per 8 x 8 tile, 0 free, else the owner id (VramTilesAlloc, VramTilesFree) |
 | `$7F:81C8` | `transferEntryPool` | $80 bytes, 8 transfer entries of $10 |
 | `$7F:81CA` | `transferQueue` | $80 bytes, committed copies of the entries |
 | `$7F:81CC` | `transferQueueCount` | Entries waiting (CommitTransferEntry waits at 8) |
@@ -366,7 +366,7 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | `$7F:8260` | `spriteCanvasCache` | $100 bytes |
 | `$7F:8262` | `unknown8262` | Not 0: CopyTile3bppFlipHigh is used |
 
-The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `tileSlotBits` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
+The code also loads `bg1Scroll`, `bg2Scroll`, `actorSlots`, `spriteSheetSlots`, `vramOwnerIds` and `heapMap` as constants (`LDX #$8188`); those 43 operands print the RAM name (`LDX #$S_bg1Scroll`).
 
 ## Records in RAM (records.json, 2026-12-25)
 
@@ -374,11 +374,11 @@ Records in the display engine heap have no fixed address: the code reaches them 
 
 | Record | Reached through | Size | Fields |
 |---|---|---|---|
-| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, sprite +$10, window +$12, tileX +$14, tileY +$15 (map tile of the window) |
+| `formationCell` | `formationGrid` | $18, 16 cells | state +$00, posX +$04, posY +$06 (pixels), width +$08, height +$09, unit +$10 (its battle unit, a monster), window +$12, tileX +$14, tileY +$15 (map tile of the window) |
 | `windowObject` | `windowViewSlots` | $10, 5 slots | template +$00 (address of the $1E:8A08 record), id +$02, flags +$03, palette +$04, tilemap +$06, width +$08, height +$09, posX +$0A, posY +$0B (tiles), openCount +$0C, tiles +$0E (tile buffer) |
 | `displayRecord` | `displayObjectArrayPtr` | $40, 64 nodes at displayObjectPool | inUse +$00, flags +$01, counter +$02, busy +$03, posX +$04, posY +$06, width +$08, height +$09, script +$0A, scriptBank +$0C, object +$10, objectSlot +$12, firstChild +$14, prev +$16, next +$18, field1A +$1A (role open), stackOffset +$1D, stack +$1E |
 | `spriteRecord` | `spriteRecords` | $10, in a $800-byte pool | flags +$00 (bits 6-7 flip, bit 1 size), posY +$01, posX +$02 (word, bit 8 in +$03), tile +$04, tileHigh +$05 (bit 0), palette +$06, oamIndex +$07, order +$08, priority +$09, inUse +$0A (UpdateOamShadow, RebuildOamShadow) |
-| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); field10, field12, field14, field15, field18 mean different things per kind |
+| `displayObject` | `displayObjectTable` | the object of a display record (displayRecord.object) | kind +$00 (the op handlers test for 2 and 4); unit +$10 (its battle unit); row +$18 (the formation row of an actor, 0-2, 4 when out, the callers move the place +$70 of its unit by the same step; slot +$19); field12, field14, field15 mean different things per kind |
 | `objectSlot` | `objectSlots` | a sprite object (displayRecord.objectSlot) | inUse +$00, attr +$01 (flip bits 6-7), posX +$04, posY +$06, canvas +$10, chain +$12, pieceCount +$14, palette +$15, field16 +$16 (role open), originX +$1E, originY +$1F |
 | `battleUnit` | the long pointer `temp121C` ($1C-$1E), after BattleUnitPointer | $100, at $7F:6000 | itemSlots +$45 (15 pairs), place +$70, action +$71, actionTechnique +$72, actionTarget +$73, actionSlot +$74, savedAction +$7B, savedTechnique +$7C, savedTarget +$7D (docs/code/battle-menus.md) |
 

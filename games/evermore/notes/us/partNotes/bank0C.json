@@ -67,6 +67,7 @@
     "ScriptOpEnd": "Opcode $00: ends the script.",
     "ScriptOpGiveMoney": "Opcode $7C: an expression picks the currency; adds the 24-bit amount that follows to it in moneyAmounts.",
     "ScriptOpSetFlag": "Opcode $0C: the word that follows is a bit number in gameFlags; an expression decides whether the bit is set or cleared.",
+    "ScriptOpSetMapAnimFromFlag": "Event opcode $5D (Script5DSetMapAnimFromFlag): the expression picks a map animation, the word is a flag number (bit of the variables at $2258). Flag clear: frame 0; flag set: $7F, which MapAnimSetFrame clamps to the last frame of that animation. Used for things that show an open or closed state; which ones is not checked in the emulator.",
     "ScriptOpSetTempFlag": "Opcode $0D: like ScriptOpSetFlag, for the bits at scriptTempVars.",
     "ScriptOpSetWordConst": "Event opcode $17 (Script17SetWordConst): stores the second word operand as it is into the script variable at $2258 plus the first operand. ScriptOpSetWord ($18) does the same with an expression.",
     "ScriptOpSetWordsTimes8": "Event opcode $1B (Script1BSetWordsTimes8): two variable offsets (from $2258) and two bytes; stores each byte times 8 into its variable. Scripts use it with pairs such as $0195/$0197 or $023B/$023D, which look like x and y; probably a position in tiles turned into pixels, not checked in the emulator.",

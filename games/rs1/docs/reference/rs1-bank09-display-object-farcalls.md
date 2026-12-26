@@ -18,7 +18,7 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 
 | Bank-2 stub | Caller handler | Bank-9 thunk | Bank-9 body | Role |
 | --- | --- | --- | --- | --- |
-| `$02:AB02` | `DisplayObjectOp_WaitCounterDelta` | `$09:D3E5` | `$09:D3E9-$09:D409` (`WaitCounterDelta`) | WaitOnAB02 helper: returns `A = $7F:81CC - $7F:81CE + 8`. |
+| `$02:AB02` | `DisplayObjectOp_WaitTransfers` | `$09:D3E5` | `$09:D3E9-$09:D409` (`TransferPendingCount`) | WaitOnAB02 helper: returns `A = $7F:81CC - $7F:81CE + 8`. |
 | `$02:C3C1` | `DisplayObjectOp_OpenSpriteWindow` | `$09:D650` | `$09:D654-$09:D6F6` (`SpriteWindowOpen`) | OpenSpriteWindow setup: allocates the screen record, copies `$800` bytes, fills the window/sprite fields and calls the `$D495`, `$D542` and `$D5B0` helpers. |
 | `$02:C3C6` | `DisplayObjectOp_CloseSpriteWindow` | `$09:D6F7` | `$09:D6FB-$09:D732` (`SpriteWindowClose`) | CloseSpriteWindow teardown: frees the child chain through `$D510`, releases the screen record through `$02:DD82`/`$02:C785`. |
 | `$02:C3CB` | `DisplayObjectOp_SpriteWindowPlace` | `$09:D828` | `$09:D82C-$09:D8A0` (`SpriteWindowPlace`) | WindowLayoutParams: maps X/Y through `$D810`, writes `X+$04/$06`, refreshes children, and calls `$F4CB`/`$F2E3`. |
@@ -30,14 +30,14 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C3FD` | `SpriteChainPlace` | `$09:DBED` | `$09:DBF1-$09:DC14` (`SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$02:C402` | `SpriteChainCommit` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
 | `$02:C411` | `SpriteChainAlloc` | `$09:DB2C` | `$09:DB30-$09:DB53` (`AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
-| `$02:C4FC` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `MapLayerPaletteRestore`, `ObjectPaletteRestore` | `$09:E046` | `$09:E04A-$09:E070` (`PaletteRestore`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
-| `$02:C51F` | `DisplayObjectOp_Wait`, `MapLayerPaletteUploadMono` | `$09:DF63` | `$09:DF67-$09:DFB4` (`PaletteUploadMono`) | Wait timing object: allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
-| `$02:C524` | `DisplayObjectOp_QueueAnimation`, `MapLayerPaletteRotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
-| `$02:C52E` | `DisplayObjectOp_QueueAnimation`, `PaletteFadeStep`, `MapLayerPaletteSave`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
-| `$02:C53D` | `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB`, `DisplayObjectOp_PaletteCopy`, `DisplayObjectOp_UnitRefresh` | `$09:E373` | `$09:E377-$09:E3DC` (`ObjectPaletteCopy`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
-| `$02:C565` | `DisplayObjectOp_Reload` | `$09:E47C` | `$09:E480-$09:E53F` (`DisplayObjectReload`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`DisplayFramePairBuild`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildSpritePalette`), `$CFC5` (`TileIndexToOffset`) and `$E6CE` (`SetChildSpriteTiles`). |
-| `$02:C56F` | `DisplayObjectOp_PaletteB` | `$09:E976` | `$09:E97A-$09:E9BD` (`PaletteB`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
-| `$02:C574` | `DisplayObjectOp_PaletteA`, `DisplayObjectOp_TwoPhasePaletteOp`, `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`ObjectSpriteRebuild`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
+| `$02:C4FC` | `DisplayObjectOp_PaletteCycle`, `PaletteFadeStep`, `MapLayerPaletteRestore`, `ObjectPaletteRestore` | `$09:E046` | `$09:E04A-$09:E070` (`PaletteRestore`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
+| `$02:C51F` | `DisplayObjectOp_PaletteFlash`, `MapLayerPaletteUploadMono` | `$09:DF63` | `$09:DF67-$09:DFB4` (`PaletteUploadMono`) | Uploads the all-black palette with a white color 1 to the palette slot (the flash of op $09): allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
+| `$02:C524` | `DisplayObjectOp_PaletteCycle`, `MapLayerPaletteRotate`, `ObjectPaletteRotate` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`PaletteRotate`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
+| `$02:C52E` | `DisplayObjectOp_PaletteCycle`, `PaletteFadeStep`, `MapLayerPaletteSave`, `ObjectPaletteSave` | `$09:E01C` | `$09:E020-$09:E045` (`PaletteSave`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
+| `$02:C53D` | `DisplayObjectOp_ChangeLook`, `DisplayObjectOp_RestoreLook`, `DisplayObjectOp_PaletteCopy`, `DisplayObjectOp_UnitRefresh` | `$09:E373` | `$09:E377-$09:E3DC` (`ObjectPaletteCopy`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
+| `$02:C565` | `DisplayObjectOp_Reload` | `$09:E47C` | `$09:E480-$09:E53F` (`DisplayObjectReload`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`ObjectPaletteLoad`), `$E323` (`DisplayFramePairBuild`), `$E9C2` (`ObjectSpriteRebuild`), `$DB30` (`AllocSpriteRecord`), `$DFF6` (`PaletteIndexOf`), `$E6A8` (`SetChildSpritePalette`), `$CFC5` (`VramAddrToTile`) and `$E6CE` (`SetChildSpriteTiles`). |
+| `$02:C56F` | `DisplayObjectOp_RebuildShownFrame` | `$09:E976` | `$09:E97A-$09:E9BD` (`DisplayFrameShownRebuild`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
+| `$02:C574` | `DisplayObjectOp_RebuildFrame`, `DisplayObjectOp_ChangeLook`, `DisplayObjectOp_RestoreLook` | `$09:E9BE` | `$09:E9C2-$09:E9FE` (`ObjectSpriteRebuild`) | Palette A body: selects offset `$40`/`$30` from `X+$01` bit 4, calls `$CE92` and `$E253`. |
 | `$02:C579` | `DisplayObjectOp_SetPose11`, `DisplayObjectOp_SetPose12`, `DisplayObjectOp_SetPose00` | `$09:E9FF` | `$09:EA03-$09:EA3B` (`DisplayObjectPoseSet`) | Class-2 C579 body: calls `$F540` and `$02:C6C3`, increments the result unless `$FF`, stores it at `X+$17`. |
 | `$02:C57E` | `DisplayObjectOp_UnitRefresh` | `$09:EA62` | `$09:EA66-$09:EAB2` (`DisplayObjectPoseShow`) | LinkSprite first-pass: calls `$EA03`, looks up `$09:EA3C[(X+$17)*2]`, calls `$E9C2` and `$E377`. |
 | `$02:C583` | `DisplayObjectOp_UnitRefresh`, `DisplayObjectOp_Reload` | `$09:EAB3` | `$09:EAB7-$09:EAF0` (`DisplayObjectPoseShowB`) | LinkSprite/ToggleClass2Flag second pass: calls `$E7AD` with `A=$1E`, looks up `$09:EA3C[(X+$17)*2+1]` and calls `$E9C2`. |
@@ -45,11 +45,11 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C597` | `DisplayObjectOp_MoveDown`, `DisplayObjectOp_Hop4` | `$09:EB6B` | `$09:EB6F-$09:EB94` (`Class2MoveDown`) | Class-2 MoveDown: adds the masked argument to `X+$06` (Y), then calls `$E571`/`$E653`. |
 | `$02:C59C` | `DisplayObjectOp_MoveLeft` | `$09:EB95` | `$09:EB99-$09:EBBE` (`Class2MoveLeft`) | Class-2 MoveLeft: subtracts the masked argument from `X+$04` (X), then calls `$E571`/`$E653`. |
 | `$02:C5A1` | `DisplayObjectOp_MoveRight` | `$09:EBBF` | `$09:EBC3-$09:EBE8` (`Class2MoveRight`) | Class-2 MoveRight: adds the masked argument to `X+$04` (X), then calls `$E571`/`$E653`. |
-| `$02:C5BA` | `DisplayObjectOp_AnimationTick` | `$09:ECD1` | `$09:ECD5-$09:EE61` (`AnimationTick`) | AnimationTick: PPU multiply update, calls `$02:C63B`, adjusts `X+$04/$06/$1A/$1C`, then calls `$E571`/`$E653`. |
-| `$02:C5BF` | `DisplayObjectOp_TwoPhasePaletteOp` | `$09:EE62` | `$09:EE66-$09:EE9B` (`TwoPhasePaletteOpFirstPass`) | TwoPhasePaletteOp first pass: copies `X+$14/$15` to `X+$1E/$1F` when `X+$1E` is `$FF`, then swaps via `XBA`. |
-| `$02:C5C4` | `DisplayObjectOp_TwoPhasePaletteOpB` | `$09:EE9C` | `$09:EEA0-$09:EED3` (`TwoPhasePaletteOpBFirstPass`) | TwoPhasePaletteOpB first pass: copies `X+$1E/$1F` back to `X+$14/$15` when `X+$1E` is not `$FF`, writes `$FF` to `X+$1E/$1F`. |
-| `$02:FFC0` | `DisplayObjectOp_Spawn32Children`, `DisplayObjectOp_Spawn16Children`, `DisplayObjectOp_FlushSpawnRequests` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
-| `$02:FFCA` | `DisplayObjectOp_OpenSpriteWindow` | `$09:F55D` | `$09:F561-$09:F57A` (`BattleUnit0GetField0A`) | Reads and returns the byte at `$7F:600A` in A. |
+| `$02:C5BA` | `DisplayObjectOp_MoveToward` | `$09:ECD1` | `$09:ECD5-$09:EE61` (`DisplayObjectStepToward`) | DisplayObjectStepToward: PPU multiply update, calls `$02:C63B`, adjusts `X+$04/$06/$1A/$1C`, then calls `$E571`/`$E653`. |
+| `$02:C5BF` | `DisplayObjectOp_ChangeLook` | `$09:EE62` | `$09:EE66-$09:EE9B` (`DisplayObjectLookSet`) | TwoPhasePaletteOp first pass: copies `X+$14/$15` to `X+$1E/$1F` when `X+$1E` is `$FF`, then swaps via `XBA`. |
+| `$02:C5C4` | `DisplayObjectOp_RestoreLook` | `$09:EE9C` | `$09:EEA0-$09:EED3` (`DisplayObjectLookRestore`) | TwoPhasePaletteOpB first pass: copies `X+$1E/$1F` back to `X+$14/$15` when `X+$1E` is not `$FF`, writes `$FF` to `X+$1E/$1F`. |
+| `$02:FFC0` | `DisplayObjectOp_SpawnOnListedUnits`, `DisplayObjectOp_SpawnOnFallenMonsters`, `DisplayObjectOp_SpawnAtListedUnits` | `$09:F513` | `$09:F517-$09:F53B` (`SpawnTableLookup`) | Spawn helper: indexes the `$7F:6F00` word table with a `$6000`-based X argument and returns the word in X. |
+| `$02:FFCA` | `DisplayObjectOp_OpenSpriteWindow` | `$09:F55D` | `$09:F561-$09:F57A` (`BattleUnit0GetMonster`) | Reads and returns the byte at `$7F:600A` in A. |
 
 ## Endpoint range map (73 entries)
 
@@ -57,8 +57,8 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 
 | Range | Bytes | Kind | Symbol | Role |
 | --- | ---: | --- | --- | --- |
-| `$09:D3E5-$09:D3E8` | 4 | Thunk | `WaitCounterDelta_Entry` | `JSR $09:D3E9; RTL` -> `WaitCounterDelta` |
-| `$09:D3E9-$09:D409` | 33 | Body | `WaitCounterDelta` | WaitOnAB02 helper; returns `A = $7F:81CC - $7F:81CE + 8`. |
+| `$09:D3E5-$09:D3E8` | 4 | Thunk | `TransferPendingCount_Entry` | `JSR $09:D3E9; RTL` -> `TransferPendingCount` |
+| `$09:D3E9-$09:D409` | 33 | Body | `TransferPendingCount` | WaitOnAB02 helper; returns `A = $7F:81CC - $7F:81CE + 8`. |
 | `$09:D495-$09:D4B4` | 32 | Helper | `AllocSpriteWindowRecord` | Allocates the 32-byte sprite-window record from `$7F:81E8` through `$02:C4C0` with `A=$0120`; writes type 7. |
 | `$09:D4B5-$09:D50F` | 91 | Helper | `SpriteWindowChainAlloc` | Allocates a node chain from the `$7F:81EC` free list, attaches sprite records through `$DB30`, and frees the chain through `$D510` on failure. |
 | `$09:D510-$09:D541` | 50 | Helper | `SpriteWindowChainFree` | Frees a node chain, releases sprite records through `$DB94`, and pushes nodes onto the `$7F:81EC` free list. |
@@ -91,7 +91,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:DBED-$09:DBF0` | 4 | Thunk | `SetSpriteAttr_Entry` | `JSR $09:DBF1; RTL` -> `SetSpriteAttr` |
 | `$09:DBF1-$09:DC14` | 36 | Body | `SetSpriteAttr` | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
 | `$09:DF63-$09:DF66` | 4 | Thunk | `PaletteUploadMono_Entry` | `JSR $09:DF67; RTL` -> `PaletteUploadMono` |
-| `$09:DF67-$09:DFB4` | 78 | Body | `PaletteUploadMono` | Wait timing object allocator; fills a 4-byte record and calls `$D0BC` (`CommitTransferEntry`). |
+| `$09:DF67-$09:DFB4` | 78 | Body | `PaletteUploadMono` | Mono palette upload; fills a 4-byte record and calls `$D0BC` (`CommitTransferEntry`). |
 | `$09:DFB5-$09:DFB8` | 4 | Thunk | `PaletteRotate_Entry` | `JSR $09:DFB9; RTL` -> `PaletteRotate` |
 | `$09:DFB9-$09:DFF1` | 57 | Body | `PaletteRotate` | Existing tile-row shift helper; 30-byte shift via `$02:C7E8`. |
 | `$09:E01C-$09:E01F` | 4 | Thunk | `PaletteSave_Entry` | `JSR $09:E020; RTL` -> `PaletteSave` |
@@ -102,10 +102,10 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:E377-$09:E3DC` | 102 | Body | `ObjectPaletteCopy` | Uploads a 32-byte descriptor to VRAM `$AC40 + index*$20` through `$EED4` (`MemCopyChunked`) and enqueues a wait record through `$DEAF` (`PaletteQueueUpload`). |
 | `$09:E47C-$09:E47F` | 4 | Thunk | `DisplayObjectReload_Entry` | `JSR $09:E480; RTL` -> `DisplayObjectReload` |
 | `$09:E480-$09:E53F` | 192 | Body | `DisplayObjectReload` | Class-2 toggle/enter body. |
-| `$09:E976-$09:E979` | 4 | Thunk | `PaletteB_Entry` | `JSR $09:E97A; RTL` -> `PaletteB` |
-| `$09:E97A-$09:E9BD` | 68 | Body | `PaletteB` | Palette B body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`DisplayFrameBuild`), `$E7AD` (`UpdateDisplayObject`). |
+| `$09:E976-$09:E979` | 4 | Thunk | `DisplayFrameShownRebuild_Entry` | `JSR $09:E97A; RTL` -> `DisplayFrameShownRebuild` |
+| `$09:E97A-$09:E9BD` | 68 | Body | `DisplayFrameShownRebuild` | Palette B body; calls `$CE92` (`VramTilesFree`), `$E253` (`DisplayFrameBuild`), `$E7AD` (`UpdateDisplayObject`). |
 | `$09:E9BE-$09:E9C1` | 4 | Thunk | `ObjectSpriteRebuild_Entry` | `JSR $09:E9C2; RTL` -> `ObjectSpriteRebuild` |
-| `$09:E9C2-$09:E9FE` | 61 | Body | `ObjectSpriteRebuild` | Palette A body; calls `$CE92` (`FreeTilemapBlock`), `$E253` (`DisplayFrameBuild`). |
+| `$09:E9C2-$09:E9FE` | 61 | Body | `ObjectSpriteRebuild` | Palette A body; calls `$CE92` (`VramTilesFree`), `$E253` (`DisplayFrameBuild`). |
 | `$09:E9FF-$09:EA02` | 4 | Thunk | `DisplayObjectPoseSet_Entry` | `JSR $09:EA03; RTL` -> `DisplayObjectPoseSet` |
 | `$09:EA03-$09:EA3B` | 57 | Body | `DisplayObjectPoseSet` | Class-2 C579 body; calls `$F540` (`BattleUnitGetStatus`) and `$02:C6C3`. |
 | `$09:EA62-$09:EA65` | 4 | Thunk | `DisplayObjectPoseShow_Entry` | `JSR $09:EA66; RTL` -> `DisplayObjectPoseShow` |
@@ -120,16 +120,16 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:EB99-$09:EBBE` | 38 | Body | `Class2MoveLeft` | Class-2 MoveLeft; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
 | `$09:EBBF-$09:EBC2` | 4 | Thunk | `Class2MoveRight_Entry` | `JSR $09:EBC3; RTL` -> `Class2MoveRight` |
 | `$09:EBC3-$09:EBE8` | 38 | Body | `Class2MoveRight` | Class-2 MoveRight; calls `$E571` (`RenderChildSprites`)/`$E653` (`CommitChildSprites`). |
-| `$09:ECD1-$09:ECD4` | 4 | Thunk | `AnimationTick_Entry` | `JSR $09:ECD5; RTL` -> `AnimationTick` |
-| `$09:ECD5-$09:EE61` | 397 | Body | `AnimationTick` | AnimationTick; PPU multiply update and child sync. |
-| `$09:EE62-$09:EE65` | 4 | Thunk | `TwoPhasePaletteOpFirstPass_Entry` | `JSR $09:EE66; RTL` -> `TwoPhasePaletteOpFirstPass` |
-| `$09:EE66-$09:EE9B` | 54 | Body | `TwoPhasePaletteOpFirstPass` | TwoPhasePaletteOp first pass. |
-| `$09:EE9C-$09:EE9F` | 4 | Thunk | `TwoPhasePaletteOpBFirstPass_Entry` | `JSR $09:EEA0; RTL` -> `TwoPhasePaletteOpBFirstPass` |
-| `$09:EEA0-$09:EED3` | 52 | Body | `TwoPhasePaletteOpBFirstPass` | TwoPhasePaletteOpB first pass. |
+| `$09:ECD1-$09:ECD4` | 4 | Thunk | `DisplayObjectStepToward_Entry` | `JSR $09:ECD5; RTL` -> `DisplayObjectStepToward` |
+| `$09:ECD5-$09:EE61` | 397 | Body | `DisplayObjectStepToward` | DisplayObjectStepToward; PPU multiply update and child sync. |
+| `$09:EE62-$09:EE65` | 4 | Thunk | `DisplayObjectLookSet_Entry` | `JSR $09:EE66; RTL` -> `DisplayObjectLookSet` |
+| `$09:EE66-$09:EE9B` | 54 | Body | `DisplayObjectLookSet` | TwoPhasePaletteOp first pass. |
+| `$09:EE9C-$09:EE9F` | 4 | Thunk | `DisplayObjectLookRestore_Entry` | `JSR $09:EEA0; RTL` -> `DisplayObjectLookRestore` |
+| `$09:EEA0-$09:EED3` | 52 | Body | `DisplayObjectLookRestore` | TwoPhasePaletteOpB first pass. |
 | `$09:F513-$09:F516` | 4 | Thunk | `SpawnTableLookup_Entry` | `JSR $09:F517; RTL` -> `SpawnTableLookup` |
 | `$09:F517-$09:F53B` | 37 | Body | `SpawnTableLookup` | Spawn helper; `$7F:6F00` word-table lookup. |
-| `$09:F55D-$09:F560` | 4 | Thunk | `BattleUnit0GetField0A_Entry` | `JSR $09:F561; RTL` -> `BattleUnit0GetField0A` |
-| `$09:F561-$09:F57A` | 26 | Body | `BattleUnit0GetField0A` | Returns byte `$7F:600A` in A. |
+| `$09:F55D-$09:F560` | 4 | Thunk | `BattleUnit0GetMonster_Entry` | `JSR $09:F561; RTL` -> `BattleUnit0GetMonster` |
+| `$09:F561-$09:F57A` | 26 | Body | `BattleUnit0GetMonster` | Returns byte `$7F:600A` in A. |
 
 ## Nested helpers (9)
 
@@ -159,7 +159,7 @@ All 7 outgoing bank-9 to bank-2 edges resolve to 4-byte `JSR body; RTL` bank-2 t
 | `$09:D6AE` | `$02:E2CA` | `SpriteWindowOpen` | `20 CE E2 6B` | `$02:E2CE` | `Bank02_Routine_E2CE` |
 | `$09:D71C` | `$02:DD82` | `SpriteWindowClose` | `20 86 DD 6B` | `$02:DD86` | `Bank02_Routine_DD86` |
 | `$09:EA23` | `$02:C6C3` | `DisplayObjectPoseSet` | `20 C7 C6 6B` | `$02:C6C7` | `HighestBit16` |
-| `$09:ED55` | `$02:C63B` | `AnimationTick` | `20 3F C6 6B` | `$02:C63F` | `SquareRoot16` |
+| `$09:ED55` | `$02:C63B` | `DisplayObjectStepToward` | `20 3F C6 6B` | `$02:C63F` | `SquareRoot16` |
 
 ## Verification notes
 
@@ -167,7 +167,7 @@ All 7 outgoing bank-9 to bank-2 edges resolve to 4-byte `JSR body; RTL` bank-2 t
 - All 32 bank-9 thunks begin with `20 lo hi 6B`, where the target is `thunk + 4`; all four MF/XF modes decode the same two instructions. The 7 reverse bank-2 thunks use the same `20 lo hi 6B` shape and the same target-next-byte layout.
 - All 32 bank-9 endpoint bodies and the 9 nested helpers decode at MF=0 XF=0 with no BRK/COP and end in RTS. The 7 pre-indexed bank-9 bodies retain their earlier extents and now carry behavioral names. The new bank-2 sqrt body (`$02:C63F`) agrees in all four modes; the high-bit-index body (`$02:C6C7`) requires XF=0, while XF=1 hits `BRK $0A` at `$C6D4` after 12 instructions.
 - Four-mode trace notes: six newly traced bank-9 bodies differ under MF=0 XF=1 (`$D4B5`, `$D654`, `$D6FB`, `$E480`, `$E97A`, `$E9C2`); each difference is recorded in the entry evidence. The remaining 19 newly traced bank-9 bodies and all 9 nested helpers agree across modes or differ only in instruction count with the same extent.
-- Live Mesen2 verification (2026-12-18, JP field state frame 26456): the call stack `Bank02_Routine_AD8B+$5B` -> `CreateDisplayObject_Far` -> `CreateDisplayObject_Entry` -> `CreateDisplayObject` -> `DisplayFramePairBuild` -> `DisplayFrameBuild` -> `UpdateTilemapRegion` -> `AllocTransferEntry` -> `ProcessTransferQueue` -> `FlushTransferQueueB` -> `MemCopyChunked` confirms the call edges at `$E468`, `$E350`, `$E30A`, `$CF89`, `$D085`, `$D203`, and `$D2F5`. A 120-frame exec count census over the 88 newly named bank-9 entries hit 51 of them; the live caller showed the `$CB18-$D355` block is a generic tilemap-buffer/transfer-queue API, so nine names were narrowed to tilemap terms (`$CB18` `InitTilemapBuffer`, `$CB70` `AllocTileSlot`, `$CBAB` `FreeTileSlot`, `$CD05` `AllocTilemapBlock`, `$CDA2` `ResolveTilemapAddress`, `$CE24` `ComputeTilemapPointer`, `$CE92` `FreeTilemapBlock`, `$CEC5` `UpdateTilemapRegion`, `$CFC5` `TileIndexToOffset`). Pre-test snapshot: `artifacts/ghidra/bank9-name-verify-before.mss`.
+- Live Mesen2 verification (2026-12-18, JP field state frame 26456): the call stack `Bank02_Routine_AD8B+$5B` -> `CreateDisplayObject_Far` -> `CreateDisplayObject_Entry` -> `CreateDisplayObject` -> `DisplayFramePairBuild` -> `DisplayFrameBuild` -> `VramTilesUpload` -> `AllocTransferEntry` -> `ProcessTransferQueue` -> `FlushTransferQueueB` -> `MemCopyChunked` confirms the call edges at `$E468`, `$E350`, `$E30A`, `$CF89`, `$D085`, `$D203`, and `$D2F5`. A 120-frame exec count census over the 88 newly named bank-9 entries hit 51 of them; the live caller showed the `$CB18-$D355` block is a generic tilemap-buffer/transfer-queue API, so nine names were narrowed to tilemap terms (`$CB18` `VramTileOwnersInit`, `$CB70` `VramOwnerIdAlloc`, `$CBAB` `VramOwnerIdFree`, `$CD05` `VramTilesAllocRun`, `$CDA2` `VramTilesAlloc`, `$CE24` `VramTileOwnerAddr`, `$CE92` `VramTilesFree`, `$CEC5` `VramTilesUpload`, `$CFC5` `VramAddrToTile`). Pre-test snapshot: `artifacts/ghidra/bank9-name-verify-before.mss`.
 - Entry windows do not overlap. Current JP index after phases 1-3A: bank 2 is 490 routines (386 confirmed, 104 observed), bank 9 is 291 routines (291 confirmed, 0 stubs); the JP total is 1,608 routines (1,493 confirmed, 115 observed), 2,959 call sites, 289 cross-bank edges and 0 unresolved.
 
 ## Controlled live probes for the six still-unhit bank-9 routines (2026-12-20)

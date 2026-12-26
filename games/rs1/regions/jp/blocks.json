@@ -615,20 +615,20 @@
         "display_object_stack": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_PushByte": { "start": 67932, "end": 68209, "type": "Code" },
+                "DisplayRecordPushByte": { "start": 67932, "end": 68209, "type": "Code" },
                 "DisplayRecordPosToObject": { "start": 68209, "end": 68615, "type": "Code" }
             }
         },
         "display_object_flow": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CallSelector": { "start": 68615, "end": 69202, "type": "Code" }
+                "DisplayObjectOp_Call": { "start": 68615, "end": 69202, "type": "Code" }
             }
         },
         "display_object_spawn": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ScaledBusyCounter": { "start": 69202, "end": 70674, "type": "Code" }
+                "DisplayObjectOp_WaitRandom": { "start": 69202, "end": 70674, "type": "Code" }
             }
         },
         "display_object_colour": {
@@ -642,7 +642,7 @@
         "display_object_motion": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_SetFrame": { "start": 71626, "end": 72504, "type": "Code" }
+                "DisplayObjectOp_FlagsUpdate": { "start": 71626, "end": 72504, "type": "Code" }
             }
         },
         "display_object_windows": {
@@ -656,8 +656,8 @@
         "display_object_actors": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_ActorDraw": { "start": 73124, "end": 74406, "type": "Code" },
-                "DisplayObjectOp_ActorAnimA": { "start": 74406, "end": 74585, "type": "Code" }
+                "DisplayObjectOp_MonsterToFront": { "start": 73124, "end": 74406, "type": "Code" },
+                "DisplayObjectOp_StripPaletteCycle": { "start": 74406, "end": 74585, "type": "Code" }
             }
         },
         "display_object_scroll": {
@@ -675,9 +675,9 @@
         "display_object_far_calls": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CommitDisplayShadows": { "start": 76284, "end": 76457, "type": "Code" },
-                "FreeTilemapBuffer_Far": { "start": 76457, "end": 76462, "type": "Code" },
-                "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
+                "DisplayShadowsWrite": { "start": 76284, "end": 76457, "type": "Code" },
+                "VramTileOwnersFree_Far": { "start": 76457, "end": 76462, "type": "Code" },
+                "VramTilesAlloc_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
                 "FreeTransferEntry_Far": { "start": 76526, "end": 76531, "type": "Code" },
@@ -781,7 +781,7 @@
                 "RenderDisplayObject_Far": { "start": 83281, "end": 83291, "type": "Code" },
                 "FreeDisplayObject_Far": { "start": 83291, "end": 83366, "type": "Code" },
                 "AddSignedPositionPair_Far": { "start": 83366, "end": 83386, "type": "Code" },
-                "AnimationTick_Far": { "start": 83386, "end": 83401, "type": "Code" },
+                "DisplayObjectStepToward_Far": { "start": 83386, "end": 83401, "type": "Code" },
                 "BitReverse16_Far": { "start": 83401, "end": 83405, "type": "Code" }
             }
         },
@@ -1037,8 +1037,8 @@
         "tilemap_buffers": {
             "scene": "display_objects",
             "parts": {
-                "InitTilemapBuffer_Entry": { "start": 314132, "end": 314224, "type": "Code" },
-                "AllocTileSlot": { "start": 314224, "end": 315367, "type": "Code" }
+                "VramTileOwnersInit_Entry": { "start": 314132, "end": 314224, "type": "Code" },
+                "VramOwnerIdAlloc": { "start": 314224, "end": 315367, "type": "Code" }
             }
         },
         "vram_transfer_queue": {
@@ -1083,7 +1083,7 @@
         "display_object_palettes": {
             "scene": "display_objects",
             "parts": {
-                "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
+                "DisplayFrameShownRebuild_Entry": { "start": 321910, "end": 322108, "type": "Code" },
                 "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "kind-sprite-layouts" },
                 "DisplayObjectPoseShow_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }

@@ -1,6 +1,6 @@
 {
     "binary_1C7FF8": "8 bytes of $00: unused space.",
-    "binary_1C8000": "97 near pointers (the first is the end of the table, the last list ends with the part), then lists of records that start with a byte and a near pointer into the same lists (01 F3 80 81 1D 01 ...). Same shape as binary_208000. Reader not found.",
     "binary_1CCFFD": "3 bytes of $AB.",
-    "binary_1CFFFE": "2 bytes of $AB."
+    "binary_1CFFFE": "2 bytes of $AB.",
+    "PaletteAnimSets": "Palette animations, read by code_0D9331 (Cop8A, also called straight from scripts) after a script has put $9C in $7F0104 and $8000 in $7F0106 of the actor (34 scripts do so). A table of 97 near pointers, one per animation (the operand of Cop8A or $0006 of the actor), each to a list of 6-byte steps (pal_anim_step): a non-zero byte (0 ends the list and restarts it), the source colours in this bank, the slot in the palette buffer ($0600 + 2 * slot), the byte count minus 1 (copied by the MVN at $0402 through code_0D93B2), and the frames the step lasts. The colours sit between the lists (word_ parts)."
 }

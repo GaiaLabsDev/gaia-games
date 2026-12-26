@@ -1940,39 +1940,9 @@
     "discriminator": 0,
     "types": [ "Byte" ]
   },
-  "do_palette_a": {
-    "parent": "do_script",
-    "discriminator": 0,
-    "types": [ "Byte" ]
-  },
-  "do_palette_b": {
-    "parent": "do_script",
-    "discriminator": 1,
-    "types": [ "Byte" ]
-  },
-  "do_animation_tick": {
-    "parent": "do_script",
-    "discriminator": 2,
-    "types": [ "Byte" ]
-  },
-  "do_multiply_counter": {
-    "parent": "do_script",
-    "discriminator": 3,
-    "types": [ "Byte" ]
-  },
   "do_move_up": {
     "parent": "do_script",
     "discriminator": 4,
-    "types": [ "Byte" ]
-  },
-  "do_move_down": {
-    "parent": "do_script",
-    "discriminator": 5,
-    "types": [ "Byte" ]
-  },
-  "do_move_right": {
-    "parent": "do_script",
-    "discriminator": 6,
     "types": [ "Byte" ]
   },
   "do_move_left": {
@@ -1980,164 +1950,14 @@
     "discriminator": 7,
     "types": [ "Byte" ]
   },
-  "do_set_frame": {
-    "parent": "do_script",
-    "discriminator": 8,
-    "types": [ "Byte" ]
-  },
-  "do_wait": {
-    "parent": "do_script",
-    "discriminator": 9,
-    "types": [ "Byte" ]
-  },
-  "do_draw_sprite": {
-    "parent": "do_script",
-    "discriminator": 10,
-    "types": [ "Byte" ]
-  },
-  "do_queue_animation": {
-    "parent": "do_script",
-    "discriminator": 11,
-    "types": [ "Byte" ]
-  },
-  "do_blit_sprite": {
-    "parent": "do_script",
-    "discriminator": 12,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_detach_children": {
-    "parent": "do_script",
-    "discriminator": 13,
-    "types": []
-  },
-  "do_link_sprite": {
-    "parent": "do_script",
-    "discriminator": 14,
-    "types": []
-  },
   "do_nop_1_0f": {
     "parent": "do_script",
     "discriminator": 15,
     "types": []
   },
-  "do_descriptor_clear_and_load": {
-    "parent": "do_script",
-    "discriminator": 16,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_descriptor_load_a": {
-    "parent": "do_script",
-    "discriminator": 17,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_descriptor_load_b": {
-    "parent": "do_script",
-    "discriminator": 18,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_descriptor_copy": {
-    "parent": "do_script",
-    "discriminator": 19,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_blit_a": {
-    "parent": "do_script",
-    "discriminator": 20,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_b": {
-    "parent": "do_script",
-    "discriminator": 21,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_c": {
-    "parent": "do_script",
-    "discriminator": 22,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_d": {
-    "parent": "do_script",
-    "discriminator": 23,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_a_centered": {
-    "parent": "do_script",
-    "discriminator": 24,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_b_centered": {
-    "parent": "do_script",
-    "discriminator": 25,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_a_mirrored": {
-    "parent": "do_script",
-    "discriminator": 26,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_blit_b_mirrored": {
-    "parent": "do_script",
-    "discriminator": 27,
-    "types": [ "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_descriptor_hide": {
-    "parent": "do_script",
-    "discriminator": 28,
-    "types": []
-  },
-  "do_descriptor_release": {
-    "parent": "do_script",
-    "discriminator": 29,
-    "types": []
-  },
-  "do_descriptor_refresh": {
-    "parent": "do_script",
-    "discriminator": 30,
-    "types": [ "Byte" ]
-  },
-  "do_vram_tilemap_upload": {
-    "parent": "do_script",
-    "discriminator": 31,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_actor_palette_a": {
-    "parent": "do_script",
-    "discriminator": 32,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_21": {
     "parent": "do_script",
     "discriminator": 33,
-    "types": []
-  },
-  "do_bank_4_command": {
-    "parent": "do_script",
-    "discriminator": 34,
-    "types": [ "Byte" ]
-  },
-  "do_actor_palette_clear": {
-    "parent": "do_script",
-    "discriminator": 35,
-    "types": []
-  },
-  "do_actor_anim_a": {
-    "parent": "do_script",
-    "discriminator": 36,
-    "types": [ "Byte" ]
-  },
-  "do_actor_anim_b": {
-    "parent": "do_script",
-    "discriminator": 37,
-    "types": [ "Byte" ]
-  },
-  "do_actor_anim_c": {
-    "parent": "do_script",
-    "discriminator": 38,
-    "types": [ "Byte" ]
-  },
-  "do_actor_palette_loop": {
-    "parent": "do_script",
-    "discriminator": 39,
     "types": []
   },
   "do_nop_1_28": {
@@ -2149,16 +1969,6 @@
     "parent": "do_script",
     "discriminator": 41,
     "types": [ "Byte" ]
-  },
-  "do_actor_draw": {
-    "parent": "do_script",
-    "discriminator": 42,
-    "types": []
-  },
-  "do_actor_hide": {
-    "parent": "do_script",
-    "discriminator": 43,
-    "types": []
   },
   "do_nop_1_2c": {
     "parent": "do_script",
@@ -2240,51 +2050,6 @@
     "discriminator": 59,
     "types": [ "&do_script", "Byte", "Byte" ]
   },
-  "do_show_all_nodes": {
-    "parent": "do_script",
-    "discriminator": 60,
-    "types": []
-  },
-  "do_scroll_compare": {
-    "parent": "do_script",
-    "discriminator": 61,
-    "types": [ "Byte" ]
-  },
-  "do_hide_unless_sole_node": {
-    "parent": "do_script",
-    "discriminator": 62,
-    "types": []
-  },
-  "do_flush_spawn_requests": {
-    "parent": "do_script",
-    "discriminator": 63,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_child_alias_fe_40": {
-    "parent": "do_script",
-    "discriminator": 64,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_centered_child": {
-    "parent": "do_script",
-    "discriminator": 65,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_fixed_offset_child": {
-    "parent": "do_script",
-    "discriminator": 66,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_rectangle_children": {
-    "parent": "do_script",
-    "discriminator": 67,
-    "types": [ "&do_script", "Byte", "Byte", "Byte", "Byte" ]
-  },
-  "do_class_gate": {
-    "parent": "do_script",
-    "discriminator": 68,
-    "types": [ "&do_script" ]
-  },
   "do_nop_1_45": {
     "parent": "do_script",
     "discriminator": 69,
@@ -2338,11 +2103,6 @@
   "do_nop_1_4f": {
     "parent": "do_script",
     "discriminator": 79,
-    "types": []
-  },
-  "do_call_sub_script_9c7d": {
-    "parent": "do_script",
-    "discriminator": 80,
     "types": []
   },
   "do_nop_1_51": {
@@ -2413,11 +2173,6 @@
   "do_nop_1_5e": {
     "parent": "do_script",
     "discriminator": 94,
-    "types": []
-  },
-  "do_call_sub_script_9cb3": {
-    "parent": "do_script",
-    "discriminator": 95,
     "types": []
   },
   "do_nop_1_60": {
@@ -2500,36 +2255,6 @@
     "discriminator": 111,
     "types": []
   },
-  "do_scaled_busy_counter": {
-    "parent": "do_script",
-    "discriminator": 112,
-    "types": [ "Byte" ]
-  },
-  "do_class_2_call_c579_a_11": {
-    "parent": "do_script",
-    "discriminator": 113,
-    "types": []
-  },
-  "do_class_2_call_c579_a_12": {
-    "parent": "do_script",
-    "discriminator": 114,
-    "types": []
-  },
-  "do_class_2_call_c579_a_00": {
-    "parent": "do_script",
-    "discriminator": 115,
-    "types": []
-  },
-  "do_two_phase_palette_op": {
-    "parent": "do_script",
-    "discriminator": 116,
-    "types": [ "Byte", "Byte" ]
-  },
-  "do_two_phase_palette_op_b": {
-    "parent": "do_script",
-    "discriminator": 117,
-    "types": [ "Byte" ]
-  },
   "do_set_fixed_color": {
     "parent": "do_script",
     "discriminator": 118,
@@ -2550,16 +2275,6 @@
     "discriminator": 121,
     "types": [ "Byte" ]
   },
-  "do_timed_effect_a_6": {
-    "parent": "do_script",
-    "discriminator": 122,
-    "types": [ "Byte" ]
-  },
-  "do_timed_effect_a_7": {
-    "parent": "do_script",
-    "discriminator": 123,
-    "types": [ "Byte" ]
-  },
   "do_timed_spawn_loop": {
     "parent": "do_script",
     "discriminator": 124,
@@ -2578,26 +2293,6 @@
   "do_busy_2": {
     "parent": "do_script",
     "discriminator": 127,
-    "types": []
-  },
-  "do_display_data_call": {
-    "parent": "do_script",
-    "discriminator": 128,
-    "types": []
-  },
-  "do_class_2_call_c55b": {
-    "parent": "do_script",
-    "discriminator": 129,
-    "types": []
-  },
-  "do_class_2_call_c560": {
-    "parent": "do_script",
-    "discriminator": 130,
-    "types": []
-  },
-  "do_toggle_class_2_flag": {
-    "parent": "do_script",
-    "discriminator": 131,
     "types": []
   },
   "do_nop_1_84": {
@@ -2655,11 +2350,6 @@
     "discriminator": 142,
     "types": []
   },
-  "do_timed_toggle_a_4": {
-    "parent": "do_script",
-    "discriminator": 143,
-    "types": []
-  },
   "do_open_sprite_window": {
     "parent": "do_script",
     "discriminator": 144,
@@ -2669,11 +2359,6 @@
     "parent": "do_script",
     "discriminator": 145,
     "types": []
-  },
-  "do_window_layout_params": {
-    "parent": "do_script",
-    "discriminator": 146,
-    "types": [ "Byte", "Byte" ]
   },
   "do_nop_1_93": {
     "parent": "do_script",
@@ -2739,11 +2424,6 @@
     "parent": "do_script",
     "discriminator": 159,
     "types": []
-  },
-  "do_actor_call_f510": {
-    "parent": "do_script",
-    "discriminator": 160,
-    "types": [ "Byte" ]
   },
   "do_nop_1_a1": {
     "parent": "do_script",
@@ -2860,26 +2540,6 @@
     "discriminator": 183,
     "types": []
   },
-  "do_actor_call_d7af": {
-    "parent": "do_script",
-    "discriminator": 184,
-    "types": []
-  },
-  "do_timed_actor_call_d832": {
-    "parent": "do_script",
-    "discriminator": 185,
-    "types": [ "Byte" ]
-  },
-  "do_actor_call_d8f2": {
-    "parent": "do_script",
-    "discriminator": 186,
-    "types": []
-  },
-  "do_actor_call_dc04": {
-    "parent": "do_script",
-    "discriminator": 187,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_bc": {
     "parent": "do_script",
     "discriminator": 188,
@@ -2919,26 +2579,6 @@
     "parent": "do_script",
     "discriminator": 195,
     "types": []
-  },
-  "do_bank_9_y_scroll_plus_arg": {
-    "parent": "do_script",
-    "discriminator": 196,
-    "types": [ "Byte" ]
-  },
-  "do_bank_9_x_scroll_minus_arg": {
-    "parent": "do_script",
-    "discriminator": 197,
-    "types": [ "Byte" ]
-  },
-  "do_bank_9_y_scroll_minus_arg": {
-    "parent": "do_script",
-    "discriminator": 198,
-    "types": [ "Byte" ]
-  },
-  "do_bank_9_x_scroll_plus_arg": {
-    "parent": "do_script",
-    "discriminator": 199,
-    "types": [ "Byte" ]
   },
   "do_nop_1_c8": {
     "parent": "do_script",
@@ -2980,51 +2620,6 @@
     "discriminator": 207,
     "types": []
   },
-  "do_spawn_6_children": {
-    "parent": "do_script",
-    "discriminator": 208,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_32_children": {
-    "parent": "do_script",
-    "discriminator": 209,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_6_or_1_child": {
-    "parent": "do_script",
-    "discriminator": 210,
-    "types": [ "&do_script" ]
-  },
-  "do_spawn_16_children": {
-    "parent": "do_script",
-    "discriminator": 211,
-    "types": [ "&do_script" ]
-  },
-  "do_gated_y_scroll_plus_arg": {
-    "parent": "do_script",
-    "discriminator": 212,
-    "types": [ "Byte" ]
-  },
-  "do_gated_x_scroll_minus_arg": {
-    "parent": "do_script",
-    "discriminator": 213,
-    "types": [ "Byte" ]
-  },
-  "do_gated_y_scroll_minus_arg": {
-    "parent": "do_script",
-    "discriminator": 214,
-    "types": [ "Byte" ]
-  },
-  "do_gated_x_scroll_plus_arg": {
-    "parent": "do_script",
-    "discriminator": 215,
-    "types": [ "Byte" ]
-  },
-  "do_tile_record_dispatch_plus_upload": {
-    "parent": "do_script",
-    "discriminator": 216,
-    "types": [ "Byte", "Byte", "Byte" ]
-  },
   "do_fade_out": {
     "parent": "do_script",
     "discriminator": 217,
@@ -3035,90 +2630,15 @@
     "discriminator": 218,
     "types": []
   },
-  "do_tile_row_upload_on_819a": {
-    "parent": "do_script",
-    "discriminator": 219,
-    "types": [ "Byte" ]
-  },
-  "do_tile_row_upload_on_819c": {
-    "parent": "do_script",
-    "discriminator": 220,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_dd": {
     "parent": "do_script",
     "discriminator": 221,
     "types": []
   },
-  "do_timed_alternation_aa63_aa68": {
-    "parent": "do_script",
-    "discriminator": 222,
-    "types": []
-  },
-  "do_timed_alternation_aa4f_aa54": {
-    "parent": "do_script",
-    "discriminator": 223,
-    "types": []
-  },
-  "do_class_4_timed_actor_sequence": {
-    "parent": "do_script",
-    "discriminator": 224,
-    "types": [ "Byte" ]
-  },
   "do_nop_1_e1": {
     "parent": "do_script",
     "discriminator": 225,
     "types": []
-  },
-  "do_commit_buffer": {
-    "parent": "do_script",
-    "discriminator": 226,
-    "types": []
-  },
-  "do_commit_buffer_plus_helper": {
-    "parent": "do_script",
-    "discriminator": 227,
-    "types": []
-  },
-  "do_buffer_call_e44e": {
-    "parent": "do_script",
-    "discriminator": 228,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e4b1": {
-    "parent": "do_script",
-    "discriminator": 229,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e46f": {
-    "parent": "do_script",
-    "discriminator": 230,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e490": {
-    "parent": "do_script",
-    "discriminator": 231,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e4d2": {
-    "parent": "do_script",
-    "discriminator": 232,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e506": {
-    "parent": "do_script",
-    "discriminator": 233,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e53a": {
-    "parent": "do_script",
-    "discriminator": 234,
-    "types": [ "Byte" ]
-  },
-  "do_buffer_call_e56e": {
-    "parent": "do_script",
-    "discriminator": 235,
-    "types": [ "Byte" ]
   },
   "do_nop_1_ec": {
     "parent": "do_script",
@@ -3128,36 +2648,6 @@
   "do_nop_1_ed": {
     "parent": "do_script",
     "discriminator": 237,
-    "types": []
-  },
-  "do_finalize_buffer": {
-    "parent": "do_script",
-    "discriminator": 238,
-    "types": []
-  },
-  "do_timed_plus_4_adjustment": {
-    "parent": "do_script",
-    "discriminator": 239,
-    "types": []
-  },
-  "do_call_selector": {
-    "parent": "do_script",
-    "discriminator": 240,
-    "types": [ "&do_script" ]
-  },
-  "do_return_from_selector": {
-    "parent": "do_script",
-    "discriminator": 241,
-    "types": []
-  },
-  "do_push_node_position": {
-    "parent": "do_script",
-    "discriminator": 242,
-    "types": []
-  },
-  "do_pop_node_position": {
-    "parent": "do_script",
-    "discriminator": 243,
     "types": []
   },
   "do_repeat_start": {
@@ -3170,54 +2660,14 @@
     "discriminator": 245,
     "types": []
   },
-  "do_push_return_and_continue": {
-    "parent": "do_script",
-    "discriminator": 246,
-    "types": []
-  },
-  "do_loop_to_frame_plus_1c": {
-    "parent": "do_script",
-    "discriminator": 247,
-    "types": []
-  },
   "do_wait_for_children": {
     "parent": "do_script",
     "discriminator": 248,
     "types": []
   },
-  "do_tail_jump": {
-    "parent": "do_script",
-    "discriminator": 249,
-    "types": [ "&do_script" ]
-  },
-  "do_call_sub_script": {
-    "parent": "do_script",
-    "discriminator": 250,
-    "types": [ "&do_script", "Byte" ]
-  },
-  "do_pop_call_frame": {
-    "parent": "do_script",
-    "discriminator": 251,
-    "types": [ "Byte" ]
-  },
-  "do_wait_on_ab02": {
-    "parent": "do_script",
-    "discriminator": 252,
-    "types": []
-  },
   "do_nop_1_fd": {
     "parent": "do_script",
     "discriminator": 253,
-    "types": []
-  },
-  "do_spawn_child_alias_fe_fe": {
-    "parent": "do_script",
-    "discriminator": 254,
-    "types": [ "&do_script" ]
-  },
-  "do_end_free_node": {
-    "parent": "do_script",
-    "discriminator": 255,
     "types": []
   },
   "balloon-style": {
@@ -3278,5 +2728,115 @@
       "Byte"
     ]
   },
-  "monster-record": {"types":["Word","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","&Byte","Byte","Byte"]}
+  "monster-record": {"types":["Word","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","Byte","&Byte","Byte","Byte"]},
+  "do_move_down": {"parent":"do_script","discriminator":6,"types":["Byte"]},
+  "do_move_right": {"parent":"do_script","discriminator":5,"types":["Byte"]},
+  "do_rebuild_shown_frame": {"parent":"do_script","discriminator":1,"types":["Byte"]},
+  "do_move_toward": {"parent":"do_script","discriminator":2,"types":["Byte"]},
+  "do_palette_copy": {"parent":"do_script","discriminator":10,"types":["Byte"]},
+  "do_unit_refresh": {"parent":"do_script","discriminator":14,"types":[]},
+  "do_sheets_reset_add": {"parent":"do_script","discriminator":16,"types":["Byte","Byte"]},
+  "do_sheet_add": {"parent":"do_script","discriminator":17,"types":["Byte","Byte"]},
+  "do_sheet_add_b": {"parent":"do_script","discriminator":18,"types":["Byte","Byte"]},
+  "do_move_step": {"parent":"do_script","discriminator":19,"types":["Byte","Byte"]},
+  "do_sprite_free": {"parent":"do_script","discriminator":28,"types":[]},
+  "do_center_on_linked": {"parent":"do_script","discriminator":29,"types":[]},
+  "do_sprite_refresh": {"parent":"do_script","discriminator":30,"types":["Byte"]},
+  "do_palette_load_preset": {"parent":"do_script","discriminator":31,"types":["Byte","Byte"]},
+  "do_play_song": {"parent":"do_script","discriminator":34,"types":["Byte"]},
+  "do_wake_all": {"parent":"do_script","discriminator":60,"types":[]},
+  "do_slot_move_toward": {"parent":"do_script","discriminator":61,"types":["Byte"]},
+  "do_wait_unless_alone": {"parent":"do_script","discriminator":62,"types":[]},
+  "do_call_window_open_script": {"parent":"do_script","discriminator":80,"types":[]},
+  "do_call_window_close_script": {"parent":"do_script","discriminator":95,"types":[]},
+  "do_set_pose_11": {"parent":"do_script","discriminator":113,"types":[]},
+  "do_set_pose_12": {"parent":"do_script","discriminator":114,"types":[]},
+  "do_set_pose_00": {"parent":"do_script","discriminator":115,"types":[]},
+  "do_change_look": {"parent":"do_script","discriminator":116,"types":["Byte","Byte"]},
+  "do_restore_look": {"parent":"do_script","discriminator":117,"types":["Byte"]},
+  "do_actors_setup": {"parent":"do_script","discriminator":128,"types":[]},
+  "do_free_display_object": {"parent":"do_script","discriminator":129,"types":[]},
+  "do_unload": {"parent":"do_script","discriminator":130,"types":[]},
+  "do_reload": {"parent":"do_script","discriminator":131,"types":[]},
+  "do_hop_4": {"parent":"do_script","discriminator":143,"types":[]},
+  "do_sprite_window_place": {"parent":"do_script","discriminator":146,"types":["Byte","Byte"]},
+  "do_object_set_frame": {"parent":"do_script","discriminator":160,"types":["Byte"]},
+  "do_window_alloc_and_draw": {"parent":"do_script","discriminator":184,"types":[]},
+  "do_window_dissolve": {"parent":"do_script","discriminator":185,"types":["Byte"]},
+  "do_window_free_image": {"parent":"do_script","discriminator":186,"types":[]},
+  "do_object_palette_fade": {"parent":"do_script","discriminator":187,"types":["Byte"]},
+  "do_bg1_scroll_y_add": {"parent":"do_script","discriminator":196,"types":["Byte"]},
+  "do_bg1_scroll_x_sub": {"parent":"do_script","discriminator":197,"types":["Byte"]},
+  "do_bg1_scroll_y_sub": {"parent":"do_script","discriminator":198,"types":["Byte"]},
+  "do_bg1_scroll_x_add": {"parent":"do_script","discriminator":199,"types":["Byte"]},
+  "do_bg1_scroll_y_add_gated": {"parent":"do_script","discriminator":212,"types":["Byte"]},
+  "do_bg1_scroll_x_sub_gated": {"parent":"do_script","discriminator":213,"types":["Byte"]},
+  "do_bg1_scroll_y_sub_gated": {"parent":"do_script","discriminator":214,"types":["Byte"]},
+  "do_bg1_scroll_x_add_gated": {"parent":"do_script","discriminator":215,"types":["Byte"]},
+  "do_backdrop_load": {"parent":"do_script","discriminator":216,"types":["Byte","Byte","Byte"]},
+  "do_strip_palette_load": {"parent":"do_script","discriminator":219,"types":["Byte"]},
+  "do_backdrop_palette_load": {"parent":"do_script","discriminator":220,"types":["Byte"]},
+  "do_bg1_scroll_y_countdown_gated": {"parent":"do_script","discriminator":222,"types":[]},
+  "do_shake_bg1_y": {"parent":"do_script","discriminator":223,"types":[]},
+  "do_bg2_scroll_add_y": {"parent":"do_script","discriminator":228,"types":["Byte"]},
+  "do_bg2_scroll_sub_x": {"parent":"do_script","discriminator":229,"types":["Byte"]},
+  "do_bg2_scroll_sub_y": {"parent":"do_script","discriminator":230,"types":["Byte"]},
+  "do_bg2_scroll_add_x": {"parent":"do_script","discriminator":231,"types":["Byte"]},
+  "do_map_buffer_shift_up": {"parent":"do_script","discriminator":232,"types":["Byte"]},
+  "do_map_buffer_shift_right": {"parent":"do_script","discriminator":233,"types":["Byte"]},
+  "do_map_buffer_shift_down": {"parent":"do_script","discriminator":234,"types":["Byte"]},
+  "do_map_buffer_shift_left": {"parent":"do_script","discriminator":235,"types":["Byte"]},
+  "do_shake_bg2_y": {"parent":"do_script","discriminator":239,"types":[]},
+  "do_wait_transfers": {"parent":"do_script","discriminator":252,"types":[]},
+  "do_rebuild_frame": {"parent":"do_script","discriminator":0,"types":["Byte"]},
+  "do_spawn_child_here_b": {"parent":"do_script","discriminator":64,"types":["&do_script"]},
+  "do_spawn_child_here": {"parent":"do_script","discriminator":254,"types":["&do_script"]},
+  "do_jump_unless_kind_2": {"parent":"do_script","discriminator":68,"types":["&do_script"]},
+  "do_call": {"parent":"do_script","discriminator":240,"types":["&do_script"]},
+  "do_return": {"parent":"do_script","discriminator":241,"types":[]},
+  "do_push_pos": {"parent":"do_script","discriminator":242,"types":[]},
+  "do_pop_pos": {"parent":"do_script","discriminator":243,"types":[]},
+  "do_loop_mark": {"parent":"do_script","discriminator":246,"types":[]},
+  "do_loop_back": {"parent":"do_script","discriminator":247,"types":[]},
+  "do_jump": {"parent":"do_script","discriminator":249,"types":["&do_script"]},
+  "do_call_far": {"parent":"do_script","discriminator":250,"types":["&do_script","Byte"]},
+  "do_return_far": {"parent":"do_script","discriminator":251,"types":["Byte"]},
+  "do_end": {"parent":"do_script","discriminator":255,"types":[]},
+  "do_busy_arg_kind_2": {"parent":"do_script","discriminator":3,"types":["Byte"]},
+  "do_palette_flash": {"parent":"do_script","discriminator":9,"types":["Byte"]},
+  "do_palette_cycle": {"parent":"do_script","discriminator":11,"types":["Byte"]},
+  "do_sync_object_pos": {"parent":"do_script","discriminator":13,"types":[]},
+  "do_spawn_at_listed_units": {"parent":"do_script","discriminator":63,"types":["&do_script"]},
+  "do_spawn_child_in_rect": {"parent":"do_script","discriminator":65,"types":["&do_script"]},
+  "do_spawn_child_random_x": {"parent":"do_script","discriminator":66,"types":["&do_script"]},
+  "do_spawn_child_in_area": {"parent":"do_script","discriminator":67,"types":["&do_script","Byte","Byte","Byte","Byte"]},
+  "do_wait_random": {"parent":"do_script","discriminator":112,"types":["Byte"]},
+  "do_spawn_on_party": {"parent":"do_script","discriminator":208,"types":["&do_script"]},
+  "do_spawn_on_party_or_unit_0": {"parent":"do_script","discriminator":210,"types":["&do_script"]},
+  "do_spawn_on_listed_units": {"parent":"do_script","discriminator":209,"types":["&do_script"]},
+  "do_spawn_on_fallen_monsters": {"parent":"do_script","discriminator":211,"types":["&do_script"]},
+  "do_flags_update": {"parent":"do_script","discriminator":8,"types":["Byte"]},
+  "do_frame_move_by_kind2": {"parent":"do_script","discriminator":12,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_move_by": {"parent":"do_script","discriminator":20,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_at": {"parent":"do_script","discriminator":21,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_move_x_set_y": {"parent":"do_script","discriminator":22,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_set_x_move_y": {"parent":"do_script","discriminator":23,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_move_by_down_half": {"parent":"do_script","discriminator":24,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_set_x_move_y_down_half": {"parent":"do_script","discriminator":25,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_move_by_up_half": {"parent":"do_script","discriminator":26,"types":["Byte","Byte","Byte","Byte"]},
+  "do_frame_set_x_move_y_up_half": {"parent":"do_script","discriminator":27,"types":["Byte","Byte","Byte","Byte"]},
+  "do_palette6_cycle": {"parent":"do_script","discriminator":122,"types":["Byte"]},
+  "do_palette7_cycle": {"parent":"do_script","discriminator":123,"types":["Byte"]},
+  "do_monster_palette_set": {"parent":"do_script","discriminator":32,"types":["Byte"]},
+  "do_monster_palette_restore": {"parent":"do_script","discriminator":35,"types":[]},
+  "do_strip_palette_cycle": {"parent":"do_script","discriminator":36,"types":["Byte"]},
+  "do_backdrop_palette_cycle": {"parent":"do_script","discriminator":37,"types":["Byte"]},
+  "do_map_layer_palette_cycle": {"parent":"do_script","discriminator":38,"types":["Byte"]},
+  "do_monster_flash": {"parent":"do_script","discriminator":39,"types":[]},
+  "do_monster_to_front": {"parent":"do_script","discriminator":42,"types":[]},
+  "do_monster_palette_restore_b": {"parent":"do_script","discriminator":43,"types":[]},
+  "do_monster_sink": {"parent":"do_script","discriminator":224,"types":["Byte"]},
+  "do_map_upload": {"parent":"do_script","discriminator":226,"types":[]},
+  "do_map_upload_scroll_reset": {"parent":"do_script","discriminator":227,"types":[]},
+  "do_map_all_to_front": {"parent":"do_script","discriminator":238,"types":[]}
 }
