@@ -2896,20 +2896,6 @@
         "discriminator": 221,
         "types": []
     },
-    "Obj5E": {
-        "parent": "ObjectScript",
-        "discriminator": 94,
-        "types": [
-            "Byte[18]"
-        ]
-    },
-    "Obj5ELast": {
-        "parent": "ObjectScript",
-        "discriminator": 222,
-        "types": [
-            "Byte[18]"
-        ]
-    },
     "Obj5F": {
         "parent": "ObjectScript",
         "discriminator": 95,
@@ -2924,90 +2910,6 @@
         "types": [
             "Byte",
             "Word"
-        ]
-    },
-    "Obj60": {
-        "parent": "ObjectScript",
-        "discriminator": 96,
-        "types": [
-            "Byte[30]"
-        ]
-    },
-    "Obj60Last": {
-        "parent": "ObjectScript",
-        "discriminator": 224,
-        "types": [
-            "Byte[30]"
-        ]
-    },
-    "Obj61": {
-        "parent": "ObjectScript",
-        "discriminator": 97,
-        "types": [
-            "Byte",
-            "Word",
-            "Byte",
-            "Word",
-            "Byte",
-            "Word",
-            "Byte",
-            "Word"
-        ]
-    },
-    "Obj61Last": {
-        "parent": "ObjectScript",
-        "discriminator": 225,
-        "types": [
-            "Byte",
-            "Word",
-            "Byte",
-            "Word",
-            "Byte",
-            "Word",
-            "Byte",
-            "Word"
-        ]
-    },
-    "Obj62": {
-        "parent": "ObjectScript",
-        "discriminator": 98,
-        "types": [
-            "Byte[1B]"
-        ]
-    },
-    "Obj62Last": {
-        "parent": "ObjectScript",
-        "discriminator": 226,
-        "types": [
-            "Byte[1B]"
-        ]
-    },
-    "Obj63": {
-        "parent": "ObjectScript",
-        "discriminator": 99,
-        "types": [
-            "Byte[C]"
-        ]
-    },
-    "Obj63Last": {
-        "parent": "ObjectScript",
-        "discriminator": 227,
-        "types": [
-            "Byte[C]"
-        ]
-    },
-    "Obj64": {
-        "parent": "ObjectScript",
-        "discriminator": 100,
-        "types": [
-            "Byte[33]"
-        ]
-    },
-    "Obj64Last": {
-        "parent": "ObjectScript",
-        "discriminator": 228,
-        "types": [
-            "Byte[33]"
         ]
     },
     "Obj00Nop": {
@@ -3972,6 +3874,90 @@
     "FrameRef": {
         "types": [
             "FrameLongPointer"
+        ]
+    },
+    "Obj5EFrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 94,
+        "types": [
+            "FrameRef[8]"
+        ]
+    },
+    "Obj5EFrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 222,
+        "types": [
+            "FrameRef[8]"
+        ]
+    },
+    "Obj60FrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 96,
+        "types": [
+            "FrameRef[10]"
+        ]
+    },
+    "Obj60FrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 224,
+        "types": [
+            "FrameRef[10]"
+        ]
+    },
+    "Obj61FrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 97,
+        "types": [
+            "FrameRef[4]"
+        ]
+    },
+    "Obj61FrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 225,
+        "types": [
+            "FrameRef[4]"
+        ]
+    },
+    "Obj62FrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 98,
+        "types": [
+            "FrameRef[9]"
+        ]
+    },
+    "Obj62FrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 226,
+        "types": [
+            "FrameRef[9]"
+        ]
+    },
+    "Obj63FrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 99,
+        "types": [
+            "FrameRef[4]"
+        ]
+    },
+    "Obj63FrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 227,
+        "types": [
+            "FrameRef[4]"
+        ]
+    },
+    "Obj64FrameList": {
+        "parent": "ObjectScript",
+        "discriminator": 100,
+        "types": [
+            "FrameRef[11]"
+        ]
+    },
+    "Obj64FrameListLast": {
+        "parent": "ObjectScript",
+        "discriminator": 228,
+        "types": [
+            "FrameRef[11]"
         ]
     }
 }
