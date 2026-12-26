@@ -16,6 +16,7 @@
     "ArenaArmoredGiantAnim": "Starts the animation for the direction in +$60 (0-3) from the table at arg_ptr1 (armored giant frames).",
     "ArenaArmoredGiantAStart": "Object spawned by SpawnArenaArmoredGiantA, SpawnArenaArmoredGiantB.",
     "ArenaArmoredGiantAttack": "The attack: on animation step 1 uses the weapon box by direction (arena_armored_giant_weapon_boxes), tests the hits (ArenaFighterHits) and goes on with its move.",
+    "ArenaArmoredGiantAttackStart": "Reached from ArenaArmoredGiantStep (JML) after ArenaMoveStep: starts arena_armored_giant_attack_anims for its direction.",
     "ArenaArmoredGiantGuard": "Set by ArenaFightersHitChecks when a blow reaches its front box: faces the attacker and blocks for $40 frames (+$4C), then turns back (+$4D) to ArenaArmoredGiantStep.",
     "ArenaArmoredGiantStep": "Main step of the arena armored giant: its arena move with the body box by direction; a move of kind $0101 (+$62) starts the attack (ArenaArmoredGiantAttack).",
     "ArenaFighterHits": "Tests the fighter against the shield and the player, then against its opponent's boxes and the weapon.",
