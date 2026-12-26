@@ -66,7 +66,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 
 ## Who points at a text
 
-- **People:** `text_table_050010`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `Event06Person`) tests that flag first and can leave the person out, so the same line says when a person is there.
+- **People:** `text_table_050010`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `PersonEvent`) tests that flag first and can leave the person out, so the same line says when a person is there.
 - **Signs, books and plaques:** trigger `02` (125 records).
 - **Texts on entering a room:** events `1D` and `29`, and `0E` and `18` where the pointer is not zero.
 - **Fixed messages:** `text_table_000F86`, 35 texts.

@@ -8,8 +8,8 @@ One bit array at `$7E:8158`. `FlagSet`, `FlagClear` and `FlagTest` (result in ca
 |---|---|---|
 | 0 | the answer to "Yes / No": set for Yes | [code/text.md](code/text.md) |
 | 1, 2 | constants: 2 is set and 1 is cleared before a shop list is built, so 2 means always | `BaseFlagsSet` |
-| 200 + n | container n is empty; `chest_contents` holds its item word (treasure chests, going by the behaviour; not checked in play) | `Event01Chest` tests, `ChestOpen` sets |
-| 500 + n | list n of changed cells is done (trigger and event `05`) | `ItemUseKey`, `Event05ShowOpenDoor` |
+| 200 + n | container n is empty; `chest_contents` holds its item word (treasure chests, going by the behaviour; not checked in play) | `ChestSpawn` tests, `ChestOpen` sets |
+| 500 + n | list n of changed cells is done (trigger and event `05`) | `ItemUseKey`, `ShowOpenDoor` |
 | 600 + n | jade n is owned; rebuilt from the item list when a shop needs it | `JadeFlagsSet`, `ShopListBuildJades` |
 | 620 + n | magic n is owned; rebuilt from `$0910` | `MagicFlagsSet`, `ShopListBuildMagic` |
 | 640 + n | return point n was visited, so the Warp Gate offers it; 640 is always set | `SaveGame` sets, `ItemWarpGateList` tests |

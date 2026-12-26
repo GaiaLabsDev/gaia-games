@@ -62,7 +62,7 @@
     "350866": "patrol_bumper_move_scripts",
     "351158": "ridden_path_platform_move_scripts",
     "351440": "cell_collapse_tiles",
-    "351521": "event19_flag_steps",
+    "351521": "flag_tile_steps",
     "351537": "tile_step_sequences",
     "351616": "random_cell_pairs",
     "351632": "block_cell_burst_sequence",

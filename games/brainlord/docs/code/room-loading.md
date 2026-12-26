@@ -74,15 +74,15 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `33` | trigger | Byte, `@map_entry` | `Trigger33`: as `25`, only if flag argument is set |
 | `21` | trigger | Byte, `@map_entry` | the shared empty handler: 5 records, no effect |
 | `02` | trigger | Byte, `@Binary` | 125 records, all pointing into the `$D7` text bank (`Trigger02Text`, not read yet) |
-| `05` | event | Byte, `@map_entry` | `Event05ShowOpenDoor`: only if flag 500 + argument is set; reads the list `$C5:5759`[argument] |
+| `05` | event | Byte, `@map_entry` | `ShowOpenDoor`: only if flag 500 + argument is set; reads the list `$C5:5759`[argument] |
 | `0B` `19` `23` | event | Byte, `@map_entry` | spawn an object that keeps the record pointer in +`$60` |
 | `33` | event | Byte, `@map_entry` | `Event33`: spawns an object if flag argument is set |
-| `2E` `event_set_flag` | event | Byte, Word flag, Byte | `Event2ESetFlag`: `FlagSet` |
-| `2F` `event_music_unless_flag`, `30` `event_music_if_flag` | event | Byte flag, Word music, Byte | `Event2FMusicUnlessFlag`, `Event30MusicIfFlag`: if the flag is clear / set, changes the music (`$038F`, `$038C`, `MusicPlay`), the same word as map entry +21 |
-| `38` `event_spawn_list_if_flag` | event | Byte flag, `@spawn_list` | `Event38SpawnListIfFlag`: if the flag is set, replaces the room's spawn list (`$018E`). 2 records |
-| `3E` | event | five raw bytes | `Event3EWait`: waits argument × 64 frames of the counter `$033C` |
+| `2E` `event_set_flag` | event | Byte, Word flag, Byte | `RoomFlagSet`: `FlagSet` |
+| `2F` `event_music_unless_flag`, `30` `event_music_if_flag` | event | Byte flag, Word music, Byte | `MusicUnlessFlag`, `MusicIfFlag`: if the flag is clear / set, changes the music (`$038F`, `$038C`, `MusicPlay`), the same word as map entry +21 |
+| `38` `event_spawn_list_if_flag` | event | Byte flag, `@spawn_list` | `SpawnListIfFlag`: if the flag is set, replaces the room's spawn list (`$018E`). 2 records |
+| `3E` | event | five raw bytes | `RoomLoadWait`: waits argument × 64 frames of the counter `$033C` |
 | `0F` `1A` | event | Byte, Word flag, Byte | `FloorItem`, `FloorAccessory`: spawn an object unless the flag is set |
-| `06` `event_person` | event | Byte direction, Byte person number, Word | `Event06Person`: spawns a person; the number selects text and look ([text.md](text.md)). 200 records |
+| `06` `event_person` | event | Byte direction, Byte person number, Word | `PersonEvent`: spawns a person; the number selects text and look ([text.md](text.md)). 200 records |
 | `1D` `29` `0E` `18` | event | Byte, `@Text` | a text; zero in most `0E` and `18` records |
 | `02` | trigger | Byte, `@Text` | a text (signs, books). 125 records |
 
@@ -109,7 +109,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 | `tile_steps_table_0556F2` | 17 pointers | trigger `04` |
 | `tile_steps_table_055759` | 64 pointers | trigger and event `05`; the event shows the last step at once |
 | `tile_steps_table_055889`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
-| `event19_flag_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
+| `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
 | `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
 
 `tile_blocks_055DA7` (4 records: address, video memory address) is for moving tiles: `Event2B` and `Event34` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.

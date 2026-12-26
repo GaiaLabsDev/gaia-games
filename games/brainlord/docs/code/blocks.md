@@ -178,7 +178,7 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:9042` | 192 | `flag_block` | yes |  | load event 26 |
 | `$C2:917A` | 232 | `entry_text` | yes |  | load event 29 |
 | `$C2:93F9` | 619 | `events_2b_34` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
-| `$C2:9742` | 237 | `events_24_to_3e` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
+| `$C2:9742` | 237 | `short_load_events` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
 | `$D4:37EA` | 1295 | `push_objects_and_save_points` | yes |  | load events 07, 31 |
 | `$D4:3CF9` | 859 | `boulder` | yes |  | load event 08 |
 | `$D4:4054` | 825 | `chasing_boulder` | yes |  | load event 10 |

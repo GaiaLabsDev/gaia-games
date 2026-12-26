@@ -78,7 +78,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0187` | `key_cancel` | 1 | starts as A | `KeysDefault` |
 | `$0188` | `sound_queue_write` | 2 | ring `$7E:5540`, 64 bytes | `SoundQueuePush` |
 | `$018A` | `sound_queue_read` | 2 | | `SoundQueueRun` |
-| `$018E` | `room_spawn_list` | 3 | pointer to the spawn list | `RoomLoad`, `Event38SpawnListIfFlag` |
+| `$018E` | `room_spawn_list` | 3 | pointer to the spawn list | `RoomLoad`, `SpawnListIfFlag` |
 | `$0191` | `room_door_list` | 3 | pointer to the door list | `DoorCheck` |
 | `$0194` | `player_no_damage` | 2 | while set, `HitPlayer` does nothing; cleared when the button lock ends | `HitPlayer`, `JoypadUpdate` |
 | `$0196` | `equipment_changed` | 1 | not 0: the weapon graphics and the values of the equipment are loaded again | `MenuItemEquip`, `PlayerAnimDraw` |
@@ -142,7 +142,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0386` | `object_free_write` | 2 | | `ObjectUnlink` |
 | `$0388` | `object2_free_read` | 2 | the same for the second list | `ObjectSpawnList2` |
 | `$038A` | `object2_free_write` | 2 | | `ObjectDeleteList2` |
-| `$038C` | `music_current` | 2 | music word that plays, `$FFFF` = none | `Event30MusicIfFlag`, `RoomLoad` |
+| `$038C` | `music_current` | 2 | music word that plays, `$FFFF` = none | `MusicIfFlag`, `RoomLoad` |
 | `$038F` | `music_next` | 2 | music word that was asked for | `MusicStopIfChanged`, `RoomLoad` |
 | `$0392` | `demo_number` | 1 | which of the three title demos comes next | `TitleSeqAttractDemo` |
 | `$0393` | `title_start_allowed` | 1 | set once the Push Start screen has run its time; then Start also works during the demo | `TitleSeqPushStartTest`, `TitleStartPressed` |
@@ -169,7 +169,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03AB` | `return_point_here` | 1 | return point of this place; saving and staying at an inn use it | `SaveGame`, `TextFn08InnArcs` |
 | `$03AC` | `scene_reload` | 1 | not 0: load the room of `map_entry_next` | `GameSceneReload` |
 | `$03AE` | `text_box_low` | 1 | not 0: the dialogue box stands 32 lines lower | `TextFn44BoxPlaceLower`, `MenuFieldWatch` |
-| `$03AF` | `scroll_effect_on` | 1 | set by `Event36Object` and load event `$24`; no reader found | `Event36Object` |
+| `$03AF` | `scroll_effect_on` | 1 | set by `BandScrollEffectObject` and load event `$24`; no reader found | `BandScrollEffectObject` |
 | `$03B0` | `room_no_cell_timers2` | 1 | room header +51 bit 0: `CellTimersStart2` is not run | `RoomLoad`, `SpellPhaserCellChange` |
 | `$03B2` | `room_no_cell_timers1` | 1 | room header +51 bit 2: `CellTimersStart1` is not run | `RoomLoad`, `SpellIceCellChange` |
 | `$03B3` | `room_no_warp_gate` | 1 | room header +20 bit 1: the Warp Gate cannot be used, and the main menu has 4 entries, not 5 | `ItemUse`, `MenuMainOpen` |
@@ -208,7 +208,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$03E0` | `text_highlight` | 1 | switched by character `$82` | `TextHighlight` |
 | `$03E1` | `text_routine_state` | 1 | 1 = the routine called with `$F6` runs, 2 = the text ends with it | `TextCallRoutine` |
 | `$03E2` | `typing_sound_on` | 1 | not 0 while the typing sound plays | `TypingSoundStart`, `TypingSoundStop` |
-| `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `Event37`, `PlayerAndCompanionsRun` |
+| `$0460` | `status_display_off` | 1 | not 0: HP, gold and jades are not drawn | `StatusDisplayOff`, `PlayerAndCompanionsRun` |
 | `$046A` | `camera_lock` | 2 | not 0: the camera does not follow the player | `PlayerCameraFollow` |
 | `$0470` | `attract_mode` | 2 | title sequence object (slot 0) +`$70`: `$FFFF` on the title screen and during the attract demo; then the buttons are not read, `Random` gives 0 and the inns do nothing | `TitleSeqToDemo`, `TitleSeqAttractDemo` |
 | `$0474` | `player_step_x` | 2 | added once to the position of the player | `PlayerStart` |

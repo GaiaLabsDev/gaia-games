@@ -1315,7 +1315,7 @@
                 "move_script_055BE6": { "start": 351206, "end": 351440, "type": "move_script" },
                 "cell_collapse_tiles": { "start": 351440, "end": 351500, "type": "Word" },
                 "bytes_055D0C": { "start": 351500, "end": 351521, "type": "Byte" },
-                "event19_flag_steps": { "start": 351521, "end": 351537, "type": "tile_flag" },
+                "flag_tile_steps": { "start": 351521, "end": 351537, "type": "tile_flag" },
                 "tile_step_sequences": { "start": 351537, "end": 351567, "type": "data_pointer" },
                 "tile_steps_055D4F": { "start": 351567, "end": 351571, "type": "Word" },
                 "tile_steps_055D53": { "start": 351571, "end": 351575, "type": "Word" },
@@ -1762,11 +1762,11 @@
                 "rotate_rows_two_deep": { "start": 169400, "end": 169432, "type": "Word" }
             }
         },
-        "events_24_to_3e": {
+        "short_load_events": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event24": { "start": 169654, "end": 169891, "type": "Code" }
+                "ScrollEffectOn": { "start": 169654, "end": 169891, "type": "Code" }
             }
         },
         "push_objects_and_save_points": {
@@ -1855,7 +1855,7 @@
                 "frame_def_145E22": { "start": 1334818, "end": 1334860, "type": "frame_def" },
                 "chest_closed_anim": { "start": 1334860, "end": 1334865, "type": "anim_def" },
                 "chest_opened_anim": { "start": 1334865, "end": 1334870, "type": "anim_def" },
-                "Event01Chest": { "start": 1334870, "end": 1335732, "type": "Code" }
+                "ChestSpawn": { "start": 1334870, "end": 1335732, "type": "Code" }
             }
         },
         "heal_spot": {
@@ -2172,12 +2172,12 @@
                 "dragon_raise_head_anim": { "start": 1365900, "end": 1365925, "type": "anim_def" },
                 "dragon_lower_head_anim": { "start": 1365925, "end": 1365950, "type": "anim_def" },
                 "dragon_head_raised_anim": { "start": 1365950, "end": 1365955, "type": "anim_def" },
-                "event39_dragon_anim": { "start": 1365955, "end": 1366172, "type": "anim_def" },
-                "event39_dragon_end_anim": { "start": 1366172, "end": 1366177, "type": "anim_def" },
-                "Event39": { "start": 1366177, "end": 1367705, "type": "Code" },
-                "event39_tile_frames": { "start": 1367705, "end": 1367784, "type": "tile_frames" },
+                "dragon_scene_anim": { "start": 1365955, "end": 1366172, "type": "anim_def" },
+                "dragon_scene_end_anim": { "start": 1366172, "end": 1366177, "type": "anim_def" },
+                "DragonScene": { "start": 1366177, "end": 1367705, "type": "Code" },
+                "dragon_scene_tile_frames": { "start": 1367705, "end": 1367784, "type": "tile_frames" },
                 "tile_pieces_14DEE8": { "start": 1367784, "end": 1368106, "type": "tile_pieces" },
-                "Event39TilesObject": { "start": 1368106, "end": 1368344, "type": "Code" }
+                "DragonSceneTilesObject": { "start": 1368106, "end": 1368344, "type": "Code" }
             }
         }
     },
