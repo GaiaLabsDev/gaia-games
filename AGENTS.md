@@ -121,9 +121,10 @@ Say what you tried, what you found, and the one decision you need.
 ## Rules for the map
 
 - **Game folders hold data only.** No ROM content, extracted text, screenshots, audio, plans, reports or scripts. All of that goes to `local/<game>/`.
+- **One region at a time: the base first.** Map the region that the others extend in `game.json` (usually us) to the end before you start another; then port it: `npm run port -- --game=<game> --region=<region> --out=<blocks spec> --names=<names spec>` finds what matches for certain and writes the specs, and lists the rest for you to read ([guide 04, Second region](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#second-region)).
 - **Edit the region where the fact belongs.** A fact that holds for every region goes in the region that the others extend. One that belongs to a single ROM goes in that region.
 - **Notes on blocks and routines are shared between regions**, comments are not. Write both in the main region; another region needs its own only where it differs.
-- **A name from another region needs the same behavior, not the same position.** A script may list candidates with how sure each one is. Exact matches (the same instructions and constants, only addresses differ) may go in together, through a `names` spec. Read all others one by one.
+- **A name from another region needs the same behavior, not the same position.** `port` and scripts of your own may list candidates with how sure each one is. Exact matches (the same instructions and constants, only addresses differ) may go in together, through a `names` spec. Read all others one by one.
 - **Never invent game facts** (places, people, items, songs). Use the ROM's own text or a cited source, otherwise a neutral name and an open question.
 - **A name says what a thing does or holds**, not where it stands in a sequence. How to name and how much to write: [guide 14](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/14-naming-notes-docs.md).
 - **`pinnedLayout`** may be `true` in the `config.json` of a region until its pointer tables are mapped, so that it boots. Never set it to make the test pass: the test sets it by itself.

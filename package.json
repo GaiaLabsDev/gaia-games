@@ -34,7 +34,8 @@
     "census": "node node_modules/@gaialabs/analysis/dist/cli.mjs census",
     "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json",
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
-    "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace"
+    "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
+    "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port"
   },
   "devDependencies": {
     "@gaialabs/analysis": "0.2.1",
