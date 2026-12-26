@@ -15,7 +15,7 @@ function local(run) {
         const dir = join(root, 'local', 'one'), git = (...args) => execFileSync('git', args, { cwd: dir, stdio: 'pipe', encoding: 'utf-8' });
         git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid');
         const change = (kind, action, args, options = {}) => applyChange(dir, kind, planChange(kind, action, args, options, '2026-12-27'));
-        return run({ dir, git, change, read: kind => readFileSync(join(dir, `plans/${kind}s.md`), 'utf-8') });
+        return run({ dir, git, change, read: kind => readFileSync(join(dir, `plans/${kind === 'feedback' ? kind : `${kind}s`}.md`), 'utf-8') });
     } finally { rmSync(root, { recursive: true, force: true }); }
 }
 
@@ -78,3 +78,15 @@ test('a local folder without history gets the change, and nothing to check', () 
         assert.deepEqual(planProblems(dir), []);
     } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('feedback is written by the mapping agent and answered by the tools agent', () => local(({ git, change, read }) => {
+    assert.equal(change('feedback', 'new', ['pitfall', 'the dry run hid the lost label', 'I read 40 changed labels and missed the one lost.', 'Cost: a take-back.'], { region: 'jp', topic: 'blocks --dry-run' }), 'F1');
+    assert.equal(change('feedback', 'new', ['works', 'npm run metrics lists', 'Saved an hour.']), 'F2');
+    assert.throws(() => change('feedback', 'new', ['bug', 'x', 'y']), /no kind of feedback/);
+    assert.throws(() => change('feedback', 'done', ['F1']), /closes feedback with its answer/);
+    change('feedback', 'kit', ['F1', 'planned', 'lost labels first, in phase 4.']);
+    change('feedback', 'kit', ['F2', 'noted', 'quoted in guide 04.']);
+    assert.throws(() => change('feedback', 'kit', ['F2', 'done', 'again']), /closed already/);
+    assert.match(read('feedback'), /- \[ \] F1 \(2026-12-27, jp, pitfall\) `blocks --dry-run`: the dry run hid the lost label\n {2}I read 40 changed labels and missed the one lost\.\n {2}Cost: a take-back\.\n {2}Kit \(2026-12-27, planned\): lost labels first, in phase 4\.\n- \[x\] F2 \(2026-12-27, all, works\) npm run metrics lists\n {2}Saved an hour\.\n {2}Kit \(2026-12-27, noted\): quoted in guide 04\.\n$/);
+    assert.equal(git('log', '-1', '--format=%s').trim(), 'feedback: F2 noted');
+}));
