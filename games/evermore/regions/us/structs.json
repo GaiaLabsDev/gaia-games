@@ -1733,31 +1733,15 @@
     "Script1B": {"parent":"Script","discriminator":27,"types":["Word","Word","Byte","Byte"]},
     "Script1E": {"parent":"Script","discriminator":30,"types":["Byte","Expr[1]"]},
     "Script26": {"parent":"Script","discriminator":38,"types":[]},
-    "Script29": {"parent":"Script","discriminator":41,"types":["ScriptPointer"]},
     "Script2C": {"parent":"Script","discriminator":44,"types":["Byte"]},
     "Script2D": {"parent":"Script","discriminator":45,"types":["Byte"]},
     "Script3C": {"parent":"Script","discriminator":60,"types":["Word","Word","Byte","Byte"]},
-    "Script3F": {"parent":"Script","discriminator":63,"types":["Expr[1]","Word","Word"]},
-    "Script42": {"parent":"Script","discriminator":66,"types":["Expr[1]","Word"]},
-    "Script44": {"parent":"Script","discriminator":68,"types":["Byte","Byte","Byte","Byte","Byte"]},
-    "Script45": {"parent":"Script","discriminator":69,"types":["Byte","Byte","Byte","Byte","Byte"]},
-    "Script46": {"parent":"Script","discriminator":70,"types":["Byte","Byte","Byte","Byte","Byte"]},
-    "Script47": {"parent":"Script","discriminator":71,"types":["Byte","Byte","Byte","Byte","Byte"]},
-    "Script48": {"parent":"Script","discriminator":72,"types":[]},
-    "Script49": {"parent":"Script","discriminator":73,"types":[]},
-    "Script4A": {"parent":"Script","discriminator":74,"types":[]},
-    "Script4B": {"parent":"Script","discriminator":75,"types":[]},
     "Script5A": {"parent":"Script","discriminator":90,"types":[]},
     "Script5B": {"parent":"Script","discriminator":91,"types":[]},
-    "Script5C": {"parent":"Script","discriminator":92,"types":["Expr[1]","Expr[1]"]},
     "Script5D": {"parent":"Script","discriminator":93,"types":["Expr[1]","Word"]},
     "Script62": {"parent":"Script","discriminator":98,"types":["Byte","Word","Word"]},
     "Script6C": {"parent":"Script","discriminator":108,"types":["Expr[1]","Byte","Byte"]},
     "Script6D": {"parent":"Script","discriminator":109,"types":["Expr[1]","Expr[1]","Expr[1]"]},
-    "Script6F": {"parent":"Script","discriminator":111,"types":["Expr[1]","Expr[1]","Expr[1]"]},
-    "Script70": {"parent":"Script","discriminator":112,"types":["Expr[1]","Expr[1]"]},
-    "Script71": {"parent":"Script","discriminator":113,"types":["Expr[1]","Expr[1]"]},
-    "Script73": {"parent":"Script","discriminator":115,"types":["Expr[1]","Expr[1]","Expr[1]"]},
     "Script74": {"parent":"Script","discriminator":116,"types":["Expr[1]"]},
     "Script75": {"parent":"Script","discriminator":117,"types":["Expr[1]"]},
     "Script76": {"parent":"Script","discriminator":118,"types":["Expr[1]"]},
@@ -1775,17 +1759,8 @@
     "Script95": {"parent":"Script","discriminator":149,"types":["Expr[1]","Expr[1]"]},
     "Script96": {"parent":"Script","discriminator":150,"types":["Expr[1]","Expr[1]"]},
     "Script97": {"parent":"Script","discriminator":151,"types":["Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]"]},
-    "Script99": {"parent":"Script","discriminator":153,"types":["Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]"]},
-    "Script9A": {"parent":"Script","discriminator":154,"types":["Expr[1]"]},
     "Script9C": {"parent":"Script","discriminator":156,"types":["Expr[1]"]},
-    "Script9D": {"parent":"Script","discriminator":157,"types":["Expr[1]","Expr[1]","Expr[1]"]},
-    "Script9E": {"parent":"Script","discriminator":158,"types":["Expr[1]","Expr[1]","Expr[1]","ScriptTargets[1]"]},
-    "ScriptA3": {"parent":"Script","discriminator":163,"types":["Byte"]},
-    "ScriptA4": {"parent":"Script","discriminator":164,"types":["Word"]},
-    "ScriptA5": {"parent":"Script","discriminator":165,"types":["Byte"]},
-    "ScriptA6": {"parent":"Script","discriminator":166,"types":["Word"]},
     "ScriptA9": {"parent":"Script","discriminator":169,"types":["Expr[1]","Expr[1]"]},
-    "ScriptAC": {"parent":"Script","discriminator":172,"types":["Expr[1]","Expr[1]","Expr[1]","ScriptTargets[1]"]},
     "ScriptAD": {"parent":"Script","discriminator":173,"types":["Word","Word","Byte","Byte"]},
     "ScriptAE": {"parent":"Script","discriminator":174,"types":["Byte","Byte","Byte","Byte"]},
     "ScriptAF": {"parent":"Script","discriminator":175,"types":["Byte","Expr[@0]","ScriptPointer"]},
@@ -1794,9 +1769,7 @@
     "ScriptB2": {"parent":"Script","discriminator":178,"types":["Byte","Expr[@0]","Byte"]},
     "ScriptB3": {"parent":"Script","discriminator":179,"types":["Byte","Expr[@0]","Word"]},
     "ScriptB4": {"parent":"Script","discriminator":180,"types":["Byte","Expr[@0]","ScriptPointer"]},
-    "ScriptB5": {"parent":"Script","discriminator":181,"types":["Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]","Expr[1]"]},
     "ScriptBA": {"parent":"Script","discriminator":186,"types":["Byte","Byte","Byte"]},
-    "ScriptBB": {"parent":"Script","discriminator":187,"types":["Expr[1]","Expr[1]"]},
     "ScriptBF": {"parent":"Script","discriminator":191,"types":[]},
     "ScriptC0": {"parent":"Script","discriminator":192,"types":[]},
     "ScriptC1": {"parent":"Script","discriminator":193,"types":[]},
@@ -3688,6 +3661,234 @@
         "types": [
             "Byte",
             "MapSlotEntry[@0]"
+        ]
+    },
+    "Script29CallLong2": {
+        "parent": "Script",
+        "discriminator": 41,
+        "types": [
+            "ScriptPointer"
+        ]
+    },
+    "Script3FSetNpcScript": {
+        "parent": "Script",
+        "discriminator": 63,
+        "types": [
+            "Expr[1]",
+            "Word",
+            "Word"
+        ]
+    },
+    "Script42TeleportEntity": {
+        "parent": "Script",
+        "discriminator": 66,
+        "types": [
+            "Expr[1]",
+            "Word"
+        ]
+    },
+    "Script44OpenTextBox": {
+        "parent": "Script",
+        "discriminator": 68,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Script45OpenTextBox": {
+        "parent": "Script",
+        "discriminator": 69,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Script46OpenTextBox": {
+        "parent": "Script",
+        "discriminator": 70,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Script47OpenTextBox": {
+        "parent": "Script",
+        "discriminator": 71,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "Script48OpenDefaultTextBox": {
+        "parent": "Script",
+        "discriminator": 72,
+        "types": []
+    },
+    "Script49OpenDefaultTextBox": {
+        "parent": "Script",
+        "discriminator": 73,
+        "types": []
+    },
+    "Script4AOpenDefaultTextBox": {
+        "parent": "Script",
+        "discriminator": 74,
+        "types": []
+    },
+    "Script4BOpenDefaultTextBox": {
+        "parent": "Script",
+        "discriminator": 75,
+        "types": []
+    },
+    "Script5CSetGourdState": {
+        "parent": "Script",
+        "discriminator": 92,
+        "types": [
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script6FMoveEntityBy": {
+        "parent": "Script",
+        "discriminator": 111,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script70FaceEntity": {
+        "parent": "Script",
+        "discriminator": 112,
+        "types": [
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script71FaceEachOther": {
+        "parent": "Script",
+        "discriminator": 113,
+        "types": [
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script73MoveEntityTo": {
+        "parent": "Script",
+        "discriminator": 115,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script99WindwalkerMap": {
+        "parent": "Script",
+        "discriminator": 153,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script9ASetFont": {
+        "parent": "Script",
+        "discriminator": 154,
+        "types": [
+            "Expr[1]"
+        ]
+    },
+    "Script9DMoveEntityToBlocked": {
+        "parent": "Script",
+        "discriminator": 157,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "Script9EAlchemyAttack": {
+        "parent": "Script",
+        "discriminator": 158,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "ScriptTargets[1]"
+        ]
+    },
+    "ScriptA3CallGlobal": {
+        "parent": "Script",
+        "discriminator": 163,
+        "types": [
+            "Byte"
+        ]
+    },
+    "ScriptA4CallMapScript": {
+        "parent": "Script",
+        "discriminator": 164,
+        "types": [
+            "Word"
+        ]
+    },
+    "ScriptA5CallBack": {
+        "parent": "Script",
+        "discriminator": 165,
+        "types": [
+            "Byte"
+        ]
+    },
+    "ScriptA6CallRelative": {
+        "parent": "Script",
+        "discriminator": 166,
+        "types": [
+            "Word"
+        ]
+    },
+    "ScriptACAlchemyAttackIfAlive": {
+        "parent": "Script",
+        "discriminator": 172,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "ScriptTargets[1]"
+        ]
+    },
+    "ScriptB5RevealLightning": {
+        "parent": "Script",
+        "discriminator": 181,
+        "types": [
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]",
+            "Expr[1]"
+        ]
+    },
+    "ScriptBBShowDamage": {
+        "parent": "Script",
+        "discriminator": 187,
+        "types": [
+            "Expr[1]",
+            "Expr[1]"
         ]
     }
 }
