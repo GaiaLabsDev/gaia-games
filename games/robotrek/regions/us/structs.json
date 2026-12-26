@@ -436,5 +436,15 @@
             "&Code",
             "&Code"
         ]
+    },
+    "treasure": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word",
+            "Word"
+        ]
     }
 }

@@ -47,7 +47,7 @@
                 "tile_patches": { "start": 110459, "end": 111229, "type": "tile-patch" },
                 "tile_marks": { "start": 111229, "end": 111363, "type": "tile-mark" },
                 "word_01B303": { "start": 111363, "end": 112363, "type": "Word" },
-                "unk28_list_01B6EB": { "start": 112363, "end": 114407, "type": "&unk28" },
+                "map_treasures": { "start": 112363, "end": 114407, "type": "&treasure" },
                 "addr_01C16C": { "start": 115052, "end": 115054, "type": "Offset" },
                 "unk41_01C16E": { "start": 115054, "end": 115611, "type": "unk41" },
                 "byte_01C39B": { "start": 115611, "end": 115641, "type": "Byte" },
