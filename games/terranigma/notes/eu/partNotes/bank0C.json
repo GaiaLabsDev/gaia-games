@@ -1,0 +1,3 @@
+{
+    "binary_0CFE46": "Two copies of an idle loop (COP [Cop84] (#00, #00, #00), COP [Cop8E], BRA back), with a stray $D3 between them, reached by nothing; then the bank-end noise (filler_0CFE59). Probably left over from an earlier build. Kept as hex: typed as Code it would add two labels for a loop nobody runs."
+}
