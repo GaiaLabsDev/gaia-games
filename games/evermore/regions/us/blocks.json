@@ -129,7 +129,8 @@
                 "formula_power": { "start": 286315, "end": 286385, "type": "FormulaPower" },
                 "binary_045EB1": { "start": 286385, "end": 286661, "type": "Binary" },
                 "attack_and_ingredient_names": { "start": 286661, "end": 286751, "type": "&Text$C4" },
-                "binary_04601F": { "start": 286751, "end": 286894, "type": "Binary" },
+                "formula_recipes": { "start": 286751, "end": 286891, "type": "FormulaRecipe" },
+                "binary_0460AB": { "start": 286891, "end": 286894, "type": "Byte" },
                 "names_0460AE": { "start": 286894, "end": 292892, "type": "Text" },
                 "binary_04781C": { "start": 292892, "end": 294912, "type": "Binary" }
             }

@@ -3983,5 +3983,13 @@
         "types": [
             "&MenuEntry$CE"
         ]
+    },
+    "FormulaRecipe": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
     }
 }
