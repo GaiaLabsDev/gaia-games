@@ -1,11 +1,18 @@
 {
     "Bitmap": {
         "extension": "bin",
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "view": {
+            "codec": "snes-planar",
+            "bpp": 4
+        }
     },
     "Palette": {
         "extension": "pal",
-        "type": "Palette"
+        "type": "Palette",
+        "view": {
+            "codec": "bgr555"
+        }
     },
     "Tilemap": {
         "extension": "map",

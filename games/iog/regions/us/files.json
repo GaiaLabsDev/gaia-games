@@ -1237,7 +1237,7 @@
             "gfx_000000": {"start":0,"end":7168,"type":"BitmapRaw"},
             "radar_icons_001C00": {"start":7168,"end":7680,"type":"BitmapRaw"},
             "radar_layout_001E00": {"start":7680,"end":9088,"type":"Unknown"},
-            "gfx_fonts": {"start":1132200,"end":1136382,"type":"Bitmap"},
+            "gfx_fonts": {"start":1132200,"end":1136382,"type":"Bitmap","view":{"codec":"snes-planar","bpp":2}},
             "will_sprites_1A8000": {"start":1736704,"end":1753088,"type":"BitmapRaw","upper":true},
             "free_sprites_1AC000": {"start":1753088,"end":1769472,"type":"BitmapRaw","upper":true}
         },

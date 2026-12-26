@@ -2,11 +2,19 @@
     "Bitmap": {
         "extension": "bin",
         "type": "Bitmap",
-        "compressed": true
+        "compressed": true,
+        "view": {
+            "codec": "snes-planar",
+            "bpp": 4
+        }
     },
     "BitmapRaw": {
         "extension": "raw.bin",
-        "type": "Bitmap"
+        "type": "Bitmap",
+        "view": {
+            "codec": "snes-planar",
+            "bpp": 4
+        }
     },
     "Tilemap": {
         "extension": "map",
@@ -55,7 +63,10 @@
     },
     "Palette": {
         "extension": "pal",
-        "type": "Palette"
+        "type": "Palette",
+        "view": {
+            "codec": "bgr555"
+        }
     },
     "Meta17": {
         "extension": "dmp",
@@ -87,7 +98,11 @@
     },
     "Mode7Map": {
         "extension": "m7map",
-        "type": "Binary"
+        "type": "Binary",
+        "view": {
+            "codec": "mode7-map",
+            "width": 64
+        }
     },
     "Metatiles": {
         "extension": "mtl",
@@ -95,7 +110,11 @@
     },
     "CellTiles": {
         "extension": "ctl",
-        "type": "Binary"
+        "type": "Binary",
+        "view": {
+            "codec": "snes-tilemap",
+            "width": 32
+        }
     },
     "CellProps": {
         "extension": "cpr",

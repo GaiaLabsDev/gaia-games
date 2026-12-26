@@ -4,15 +4,15 @@
     "Unknown": { "extension": "unk", "type": "Binary" },
     "Packed": { "extension": "lzb", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" },
     "Filler": {"extension":"fill","type":"Binary","pinnedOnly":true},
-    "PackedMap": {"extension":"lzm","type":"Binary","header":2,"compressed":true,"compression":"TerranigmaLZ"},
-    "Palette": {"extension":"pal","type":"Palette"},
-    "Graphics": {"extension":"chr","type":"Bitmap"},
-    "PackedGraphics": {"extension":"lzg","type":"Bitmap","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedMap": {"extension":"lzm","type":"Binary","header":2,"compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"room-map"}},
+    "Palette": {"extension":"pal","type":"Palette", "view": {"codec":"bgr555"}},
+    "Graphics": {"extension":"chr","type":"Bitmap", "view": {"codec":"snes-planar","bpp":4}},
+    "PackedGraphics": {"extension":"lzg","type":"Bitmap","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"snes-planar","bpp":4}},
     "Music": {"extension":"bgm","type":"Music"},
-    "PackedBlocks": {"extension":"lzk","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
+    "PackedBlocks": {"extension":"lzk","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"snes-tilemap","width":32,"block":[2,2]}},
     "PackedActor": {"extension":"lza","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
     "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedMode7Map": {"extension":"lz7m","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
-    "PackedMode7Tiles": {"extension":"lz7t","type":"Binary","compressed":true,"compression":"TerranigmaLZ"}
+    "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"snes-tilemap","width":32}},
+    "PackedMode7Map": {"extension":"lz7m","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"mode7-map"}},
+    "PackedMode7Tiles": {"extension":"lz7t","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"mode7-tiles"}}
 }

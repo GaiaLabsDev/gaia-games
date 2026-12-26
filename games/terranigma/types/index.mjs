@@ -1,6 +1,6 @@
 /**
- * Code of the Terranigma map: its compression codec (game.json `code`). A plain ES module without imports, so that it
- * also runs in a browser.
+ * Code of the Terranigma map: its compression codec and its view codecs (game.json `code`). Plain ES modules without
+ * packages, so that they also run in a browser.
  *
  * TerranigmaLZ is the format of the decompressor at $C6:84B9 / $C6:84E1:
  *
@@ -19,6 +19,7 @@
  * output reads what an earlier load left there. `expand` reads it as zeros; `compact` never copies from there, so that
  * its streams do not depend on it. `compact` writes one chunk and the size of the data.
  */
+import { roomMap } from './room-map.mjs';
 
 const WINDOW = 0x2000;
 const LIMIT = 0x40000;
@@ -134,3 +135,6 @@ export const compression = {
     // the game has no uncompressed form of these streams
     TerranigmaLZ: () => ({ alwaysPacked: true, expand, compact }),
 };
+
+/** View codecs by name, for `view` in files.json and fileTypes.json */
+export const codecs = { 'room-map': roomMap };
