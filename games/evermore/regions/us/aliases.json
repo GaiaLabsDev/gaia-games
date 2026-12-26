@@ -1,10 +1,17 @@
 {
   "unreleased": {
+    "binary_008523": "SetIrqTimer",
+    "binary_0085ED": "ScreenBrightnessFull",
     "binary_0088A3": "sine_table",
+    "binary_008BA0": "code_008BA0",
     "binary_008BB5": "code_008BB5",
+    "binary_008C11": "code_008C11",
+    "binary_008CAD": "the_dog_text",
+    "binary_00AD54": "Sub32",
     "binary_00B15A": "code_00B15A",
     "binary_00B173": "NameWordFilter",
     "binary_00B2D9": "code_00B2D9",
+    "binary_00B51A": "WaitFrames",
     "binary_0152BE": "goat_taunt_lines",
     "binary_019903": "music_table",
     "binary_043874": "weapon_table",

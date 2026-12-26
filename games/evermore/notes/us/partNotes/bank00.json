@@ -1,6 +1,7 @@
 {
     "binary_000000": "Display texts, most of them dictionary-packed, reached through text_pointer_table ($91:D000; bit 23 of a pointer marks a packed text). Kept Binary on purpose until request R2 is answered: the packing cannot be expressed byte-exact with the current string types. Format in local/evermore/plans/requests.md R2; decoder local/evermore/scripts/analysis/text-decode.mjs.",
     "CgramUpload": "Copies X bytes from the long address at $26 to CGRAM at the colour in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $1292 (7 bytes each, index $128E) for the NMI.",
+    "code_008C11": "Opens the name entry screen (code_0D82CB) with the name buffer at $7E:2210.",
     "DiagonalFromSigns": "Returns a diagonal direction (2, 6, 10 or 14) from the signs of the words $02 and $04.",
     "FrameWait": "Waits until frameCounter changes (the next NMI), then runs code_008F85.",
     "hex_digits": "The 16 characters 0-9 and A-F, read by the number-to-hex-text routine before it (LDA hex_digits,X).",
@@ -10,7 +11,12 @@
     "PadPressedClear": "Clears the bits in A from boyPadPressed, so that a press is used once.",
     "RandomNext": "Steps the random number generator: four words at $0133-$0139, each the sum of two others with the carry of a ROL. Returns the new $0133 in A.",
     "ScreenBlank": "Waits a frame, sets the NMI callback (code_00857F), turns on forced blank ($0106 = $8F) and waits another frame; clears $72.",
+    "ScreenBrightnessFull": "Sets $screenDisplay to $0F (full brightness, display on), keeping A.",
+    "SetIrqTimer": "A = $012D, X = $012B, Y = the IRQ position (low byte to VTIMEL and $010A, high byte to HTIMEL and $0108); waits one frame, then enables NMI, the V and H IRQ and the joypad ($B1 to NMITIMEN, kept in $0E6B). No caller by label: reached through a pointer or unused.",
     "sine_table": "Sine of 256 angles as signed words, 256 = 1.0 (0 at angle 0, 256 at 64, -255 at 192). Readers index it by angle × 2 AND $1FF, and add $80 bytes (64 angles) for the cosine.",
     "SpriteTileUnpack": "Copies sprite tile $DD into the tile buffer at $7E:72D1 + the slot in $D1 (which moves on by 128), through sprite_tile_directory: a stored tile word by word, a packed one by its mask bytes (format in the note of sprite_tile_directory).",
-    "VramUpload": "Copies X bytes from the long address at $26 to VRAM at the word address in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $013F (8 bytes each, index $013D) for the NMI."
+    "Sub32": "32-bit subtract: $0A:$0C = $02:$04 - $06:$08.",
+    "the_dog_text": "Copied to $7E:2234 by the code before it (JSL code_00B149, after a copy to $7E:2210). What reads $7E:2234 is open.",
+    "VramUpload": "Copies X bytes from the long address at $26 to VRAM at the word address in $2E. During forced blank ($0106 bit 7) by DMA at once; otherwise the copy is queued at $013F (8 bytes each, index $013D) for the NMI.",
+    "WaitFrames": "Waits $12 frames (FrameWait until $12 reaches 0)."
 }
