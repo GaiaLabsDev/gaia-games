@@ -148,7 +148,7 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
 - `temp` + address (113): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, and the sprite build bytes of field_npc_sprites. Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $18FA.
-- `field` + address (51): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1805-$1806, $181B, $1835-$1836, $1845, $1847, $187C, $187E, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D8-$18DA, $18DD, $18E2, $18E6-$18E7, $18EA, $18EC-$18ED, $18FD, $18FF.
+- `field` + address (46): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1805-$1806, $181B, $1835-$1836, $1845, $1847, $187E, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D9, $18DD, $18E6-$18E7, $18EA, $18ED, $18FD, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -256,6 +256,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$185D` | `$5D` | `tileQueueVramAlt1` | Second address of slot 1 (overlaps tileQueueVramAlt0: both are words one byte apart) |
 | `$185E` | `$5E` | `tileQueueVramAlt2` | Second address of slot 2 |
 | `$1860` | `$60` | `tileQueueVramAlt3` | Second address of slot 3 |
+| `$187C` | `$7C` | `npcCount` | Number of NPC slots in use on the map: FieldCmd_Map starts it at 6, MapNpcsFinish counts the record's NPCs on; NpcFindAtTile, NpcFindNearTile and NpcsPlaceOnMap loop up to it |
 | `$1881` | `$81` | `mapRowSource` | Map buffer a row is built from ($7E:6000 or $7E:2000) |
 | `$1889` | `$89` | `mapPlotMode` | Index into map_plot_modes |
 | `$1890` | `$90` | `fromTileX` | Tile X a check or a map op starts at |
@@ -273,10 +274,14 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18BA` | `$BA` | `tileAttrs` | Attribute words of the four tiles read by PartyStepCheck/MapStepCheck |
 | `$18CE` | `$CE` | `npcIndex` | NPC slot being handled |
 | `$18D6` | `$D6` | `leaderOamIndex` | OAM offset of the leader's sprites |
+| `$18D8` | `$D8` | `mapTileset` | Tileset of the map (record byte 4); FieldCmd_Map sets mapAtlasStart and tileAtlasOffset to it x $100 |
+| `$18DA` | `$DA` | `mapPaletteSet` | Palette set of the map (record byte 6); x $100 gives paletteSource for FieldBgPaletteLoad and the tile animation palettes |
 | `$18DB` | `$DB` | `paletteSource` | Palette pointer of the map (FieldPaletteUpload) |
 | `$18DE` | `$DE` | `mapFlags` | Flags byte of the map record |
+| `$18E2` | `$E2` | `mapAtlasStart` | mapTileset x $100: where FieldTileAtlasBuild starts in field_tile_atlas_descriptors |
 | `$18E4` | `$E4` | `tileAtlasOffset` | Offset of the map's tiles in field_tile_atlas_descriptors |
 | `$18E8` | `$E8` | `mapRecordPointer` | Offset of the map record in bank $18 |
+| `$18EC` | `$EC` | `mapObjectSet` | Object set of the map (record section _object_set, MapRecordLoad); FieldTilesetLoad takes it x $30 as tilesetOffset |
 | `$18F0` | `$F0` | `pendingFieldCommand` | Field command run after the delay (to $15F0) |
 | `$18F6` | `$F6` | `fieldCommandRun` | Not 0 while a field command runs (FieldEventRun loops) |
 | `$18F7` | `$F7` | `fieldCommandDelay` | Frames before pendingFieldCommand |
