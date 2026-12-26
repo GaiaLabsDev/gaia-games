@@ -10,7 +10,10 @@
     "34384": "VramUpload",
     "34872": "PadAutoRepeat",
     "34979": "sine_table",
+    "35765": "code_008BB5",
     "38654": "SpriteTileUnpack",
     "44636": "DiagonalFromSigns",
-    "45599": "NumberToText"
+    "45402": "code_00B15A",
+    "45599": "NumberToText",
+    "45785": "code_00B2D9"
 }
