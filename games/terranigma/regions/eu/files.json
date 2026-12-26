@@ -1433,7 +1433,12 @@
             "binary_3D03A4": {"start":3998628,"end":4000610,"type":"Palette"},
             "binary_3D0E85": {"start":4001413,"end":4002181,"type":"Palette"},
             "binary_3D3F7F": {"start":4013951,"end":4014079,"type":"Palette"},
-            "binary_3D42D8": {"start":4014808,"end":4015000,"type":"Palette"}
+            "binary_3D42D8": {"start":4014808,"end":4015000,"type":"Palette"},
+            "binary_2F8000": {"start":3112960,"end":3129344,"type":"Tilemap"},
+            "binary_2B8000": {"start":2850816,"end":2854912,"type":"Tilemap"},
+            "binary_2AE7E1": {"start":2811873,"end":2815969,"type":"Tilemap"},
+            "binary_29198F": {"start":2693519,"end":2695567,"type":"Tilemap"},
+            "binary_206DBF": {"start":2125247,"end":2129343,"type":"Tilemap"}
         }
     }
 }

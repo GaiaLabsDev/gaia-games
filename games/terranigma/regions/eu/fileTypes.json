@@ -14,5 +14,6 @@
     "PackedActorTable": {"extension":"lzt","type":"Binary","compressed":true,"compression":"TerranigmaLZ"},
     "PackedTilemap": {"extension":"lzs","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"snes-tilemap","width":32}},
     "PackedMode7Map": {"extension":"lz7m","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"mode7-map"}},
-    "PackedMode7Tiles": {"extension":"lz7t","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"mode7-tiles"}}
+    "PackedMode7Tiles": {"extension":"lz7t","type":"Binary","compressed":true,"compression":"TerranigmaLZ", "view": {"codec":"mode7-tiles"}},
+    "Tilemap": {"extension":"tmap","type":"Tilemap","view":{"codec":"snes-tilemap","width":32}}
 }
