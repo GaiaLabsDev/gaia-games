@@ -199,6 +199,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$12F5` | `$F5` | `clockMinuteFrames` | Counts 3600 frames down; then the play clock ($119E) ticks |
 | `$12F7` | `$F7` | `loadResult` | Result of TextSys_Load ($40 12), tested by TextSys_OnLoad |
 | `$12FA` | `$FA` | `unknown12FA` | MenuScrollToRow returns at once when it is set; the battle target code sets it |
+| `$16D5` | `$D5` | `topWindowShift` | Edge shift of the top text window with an odd style: $10 after text command $74, 0 after $76 and at each stream start; read by WindowShapeDraw |
 | `$1700` | `$00` | `soundCommand` | Sound command and its three arguments, sent by SoundCommandRun |
 | `$1705` | `$05` | `soundSongPlaying` | Song now playing ($FF none) |
 | `$1706` | `$06` | `soundSongArgs` | Its arguments |

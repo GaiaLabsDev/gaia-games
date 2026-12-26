@@ -774,8 +774,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A6AA | `Bank00_Routine_A6AA` |  | `TextCmd_IncFlag` | derived |
 | $A6C4 | `Bank00_Routine_A6C4` |  | `TextCmd_DecFlag` | derived |
 | $A6DC | `Bank00_Routine_A6DC` |  | `TextCmd_PartyName` | derived |
-| $A6FD | `Bank00_Routine_A6FD` |  | `TextSys_Clear16d5` | derived |
-| $A704 | `Bank00_Routine_A704` |  | `TextSys_Set16d5` | derived |
+| $A6FD | `Bank00_Routine_A6FD` |  | `TextSys_TopWindowShiftClear` | derived |
+| $A704 | `Bank00_Routine_A704` |  | `TextSys_TopWindowShiftSet` | derived |
 | $A70D | `Bank00_Routine_A70D` |  | `TextSys_PushRam` | derived |
 | $A725 | `Bank00_Routine_A725` |  | `TextSys_PopRam` | derived |
 | $A749 | `Bank00_Routine_A749` |  | `FindBagSlot` | read |
