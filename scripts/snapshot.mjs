@@ -130,6 +130,8 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         log(`\nReady after ${Math.round((Date.now() - started) / 1000)} s: ${branch}. Nothing was pushed. To send it to main:\n  git push origin ${branch}\n  then open a pull request from it to main`);
         return { branch, commit: git(dir, ['rev-parse', 'HEAD']), measured: games };
     } finally {
+        // On Windows, `git worktree remove` follows a link to a package and deletes what it points to. rmSync only takes the link
+        rmSync(join(dir, 'node_modules'), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
         if (added && git(root, ['worktree', 'remove', '--force', dir], { may: true }) === null) log(`Could not remove the worktree ${dir}: close what uses it, then git worktree remove --force "${dir}"`);
         else rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
         if (added && !done) git(root, ['branch', '--quiet', '-D', branch], { may: true });

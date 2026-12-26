@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { folderId } from '../scripts/results.mjs';
@@ -46,6 +46,15 @@ test('a dry run says what is outdated and makes nothing', async t => {
     assert.equal(await run({ dryRun: true }), null);
     assert.match(logged.join('\n'), /one us +its traces changed\n +two us +its map changed after 2026-12-26/);
     assert.deepEqual(left(), [1, '']);
+});
+
+test('packages that are linked into the worktree survive its removal', async t => {
+    const { write, save, run, root, left } = repository(t), kit = join(root, 'local/kit');
+    write('.gitignore', '/local/\nnode_modules/\n'); write('games/one/a.json', '2'); save('one: work');
+    write('local/kit/dist/index.mjs', 'x');
+    await run({ steps: { install(dir) { mkdirSync(join(dir, 'node_modules/@gaialabs'), { recursive: true }); symlinkSync(kit, join(dir, 'node_modules/@gaialabs/core'), 'junction'); } } });
+    assert.equal(left()[0], 1);
+    assert.equal(readFileSync(join(kit, 'dist/index.mjs'), 'utf-8'), 'x');
 });
 
 test('a report of another gaia-core is outdated, also when the map is the same', t => {
