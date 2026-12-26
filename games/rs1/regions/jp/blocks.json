@@ -1084,7 +1084,7 @@
             "scene": "display_objects",
             "parts": {
                 "PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
-                "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "palette-a-args" },
+                "kind_sprite_layouts": { "start": 322108, "end": 322146, "type": "kind-sprite-layouts" },
                 "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 322369, "type": "Code" }
             }
         },

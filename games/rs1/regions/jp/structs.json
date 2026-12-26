@@ -3252,12 +3252,6 @@
       "Byte"
     ]
   },
-  "palette-a-args": {
-    "types": [
-      "Byte",
-      "Byte"
-    ]
-  },
   "text-xy": {
     "types": [
       "Byte",
@@ -3274,6 +3268,12 @@
       "Byte",
       "Byte",
       "Byte",
+      "Byte",
+      "Byte"
+    ]
+  },
+  "kind-sprite-layouts": {
+    "types": [
       "Byte",
       "Byte"
     ]
