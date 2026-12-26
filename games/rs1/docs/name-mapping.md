@@ -1491,7 +1491,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $FF98 | `Bank02_FarCall_F3E9` | `BattleUnitHpClear_Far` | `BattleUnitHpClear_Far` | read |
 | $FF9D | `Bank02_FarCall_F40C` | `BattleUnitGetField0A_Far` | `BattleUnitGetField0A_Far` | read |
 | $FFA2 | `Bank02_FarCall_F42A` | `BattleUnitGetHp_Far` | `BattleUnitGetHp_Far` | read |
-| $FFA7 | `Bank02_FarCall_F449` | `ReadBank10Table_Far` | `ReadBank10Table_Far` | read |
+| $FFA7 | `Bank02_FarCall_F449` | `PartyFormationRead_Far` | `PartyFormationRead_Far` | read |
 | $FFB1 | `Bank02_FarCall_F492` | `BattleUnitGetGridRect_Far` | `BattleUnitGetGridRect_Far` | read |
 | $FFB6 | `Bank02_FarCall_F4C7` | `BattleUnitAddress_Far` | `BattleUnitAddress_Far` | read |
 | $FFBB | `Bank02_FarCall_F4ED` | `BattleUnitPlaceAdd_Far` | `BattleUnitPlaceAdd_Far` | read |
@@ -1843,8 +1843,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $F410 | `Bank09_GetObjectField0A` | `BattleUnitGetField0A` | `BattleUnitGetField0A` | probable |
 | $F42A | `Bank09_Thunk_F42A` | `BattleUnitGetHp_Entry` | `BattleUnitGetHp_Entry` | probable |
 | $F42E | `Bank09_GetObjectField0E` | `BattleUnitGetHp` | `BattleUnitGetHp` | probable |
-| $F449 | `Bank09_Thunk_F449` | `ReadBank10Table_Entry` | `ReadBank10Table_Entry` | kept |
-| $F44D | `Bank09_ReadBank10Table` | `ReadBank10Table` | `ReadBank10Table` | kept |
+| $F449 | `Bank09_Thunk_F449` | `PartyFormationRead_Entry` | `PartyFormationRead_Entry` | kept |
+| $F44D | `Bank09_ReadBank10Table` | `PartyFormationRead` | `PartyFormationRead` | kept |
 | $F470 | `Bank09_Thunk_F470` | `BattleUnitGetGridPlace_Entry` | `BattleUnitGetGridPlace_Entry` | kept |
 | $F474 | `Bank09_ReadNodeWord6C` | `BattleUnitGetGridPlace` | `BattleUnitGetGridPlace` | kept |
 | $F492 | `Bank09_Thunk_F492` | `BattleUnitGetGridRect_Entry` | `BattleUnitGetGridRect_Entry` | kept |

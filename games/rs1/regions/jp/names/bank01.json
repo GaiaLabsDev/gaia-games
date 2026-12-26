@@ -614,7 +614,7 @@
     "98200": "BattleUnitHpClear_Far",
     "98205": "BattleUnitGetField0A_Far",
     "98210": "BattleUnitGetHp_Far",
-    "98215": "ReadBank10Table_Far",
+    "98215": "PartyFormationRead_Far",
     "98220": "BattleUnitGetGridPlace_Far",
     "98225": "BattleUnitGetGridRect_Far",
     "98230": "BattleUnitAddress_Far",
