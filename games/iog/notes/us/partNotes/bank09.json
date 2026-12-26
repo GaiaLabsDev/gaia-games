@@ -1,3 +1,5 @@
 {
+    "byte_09B26C": "8-byte table read by code_09AF02 with orbitAngle >> 5 as index (LDA byte_09B26C,X). Ends at 09B274, where code starts.",
+    "byte_09B57A": "5-byte table read by code_09B500 and code_09B541 with the spawn counter $26 as index, stored to moveYAlt. Ends at 09B57F, where code starts.",
     "FadePalette15In1F": "Thinker body: PaletteStart bundle $1F then PaletteStep fades 16 grey colors into CGRAM palette 15 at $F0, then KillThinker and RTL."
 }

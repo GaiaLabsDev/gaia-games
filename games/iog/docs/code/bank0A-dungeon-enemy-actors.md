@@ -79,7 +79,7 @@
 | `$0A99D7` | `$0A9B03` | 300 | `ir29_castoth` / `btF2_neo_castoth` | actor-def | Incan Ruins |
 | `$0A9B03` | `$0A9BC2` | 191 | `ir29_castoth` / `ir29_castoth` | actor-def | Incan Ruins |
 | `$0A9BC2` | `$0A9C0F` | 77 | `ir29_castoth` / `func_0A9BC2` | Code | Incan Ruins |
-| `$0A9C0F` | `$0A9C17` | 8 | `ir29_castoth` / `binary_0A9C0F` | Binary | Incan Ruins |
+| `$0A9C0F` | `$0A9C17` | 8 | `ir29_castoth` / `castoth_revive_warp` | warp-record | Incan Ruins |
 | `$0A9C17` | `$0A9C1E` | 7 | `ir29_castoth` / `func_0A9C17` | Code | Incan Ruins |
 | `$0A9C1E` | `$0A9CB2` | 148 | `ir29_castoth` / `func_0A9C1E` | Code | Incan Ruins |
 | `$0A9CB2` | `$0A9CFE` | 76 | `ir29_castoth` / `func_0A9CB2` | Code | Incan Ruins |
@@ -156,7 +156,7 @@
 | `$0AFA38` | `$0AFA40` | 8 | `mu67_vampires` / `word_0AFA38` | Word | Mu |
 | `$0AFA40` | `$0AFA48` | 8 | `mu67_vampires` / `word_0AFA40` | Word | Mu |
 | `$0AFA48` | `$0AFA51` | 9 | `mu67_vampires` / `func_0AFA48` | Code | Mu |
-| `$0AFA51` | `$0AFA59` | 8 | `mu67_vampires` / `binary_0AFA51` | Binary | Mu |
+| `$0AFA51` | `$0AFA59` | 8 | `mu67_vampires` / `vampires_revive_warp` | warp-record | Mu |
 | `$0AFA59` | `$0AFB28` | 207 | `mu67_vampires` / `func_0AFA59` | Code | Mu |
 | `$0AFB28` | `$0AFB45` | 29 | `mu67_vampires` / `sub_0AFB28` | Code | Mu |
 | `$0AFB45` | `$0AFD26` | 481 | `mu67_vampires` / `dialogstring_0AFB45` | DialogString | Mu |
@@ -463,7 +463,7 @@ This is the second-largest block in the bank, with 24 individual parts.
 | `func_0AF872_noref` | 239 | Code | Unreferenced code — possibly cut attack pattern or earlier revision. |
 | `sub_0AF961`–`sub_0AFA17` | 215 | Code | Damage handling and HP check routines. |
 | `word_0AFA38`–`word_0AFA40` | 16 | Word | Grid position lookup tables (8 bytes each). |
-| `func_0AFA48`–`binary_0AFA51` | 17 | Code+Binary | Remaining combat support code and data. |
+| `func_0AFA48`–`vampires_revive_warp` | 17 | Code + warp record | Remaining combat support code and data. |
 | `func_0AFA59`–`sub_0AFB28` | 236 | Code | Male death callback (`func_0AFA59`), female death callback (`code_0AFAA0`). First kill: defeat dialogue. Second kill: spawns `SetPlayerIgnoreContactFlag` (player hit skip) + defeat effect → `StandardEnemyDefeatHandler`. |
 | `dialogstring_0AFB45` | 481 | DialogString | Vampire encounter dialogue — intro argument about Mystic Statue, female taunt on male death, male rage on female death. |
 

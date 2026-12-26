@@ -396,8 +396,10 @@
                 "actor_09AA6E": { "start": 633454, "end": 635484, "type": "actor-def" },
                 "byte_09B25C": { "start": 635484, "end": 635492, "type": "Byte" },
                 "byte_09B264": { "start": 635492, "end": 635500, "type": "Byte" },
-                "byte_09B26C": { "start": 635500, "end": 636282, "type": "Byte" },
-                "byte_09B57A": { "start": 636282, "end": 637568, "type": "Byte" }
+                "byte_09B26C": { "start": 635500, "end": 635508, "type": "Byte" },
+                "code_09B274": { "start": 635508, "end": 636282, "type": "Code" },
+                "byte_09B57A": { "start": 636282, "end": 636287, "type": "Byte" },
+                "code_09B57F": { "start": 636287, "end": 637568, "type": "Code" }
             }
         },
         "unused_debug_mode": { "start": 637568, "end": 637667, "type": "actor-def", "movable": true },
@@ -892,7 +894,7 @@
                 "btF2_neo_castoth": { "start": 694743, "end": 695043, "type": "actor-def" },
                 "ir29_castoth": { "start": 695043, "end": 695234, "type": "actor-def" },
                 "func_0A9BC2": { "start": 695234, "end": 695311, "type": "Code" },
-                "binary_0A9C0F": { "start": 695311, "end": 695319, "type": "Binary" },
+                "castoth_revive_warp": { "start": 695311, "end": 695319, "type": "warp-record" },
                 "func_0A9C17": { "start": 695319, "end": 695326, "type": "Code" },
                 "func_0A9C1E": { "start": 695326, "end": 695474, "type": "Code" },
                 "func_0A9CB2": { "start": 695474, "end": 695550, "type": "Code" },
@@ -958,7 +960,7 @@
                 "word_0AFA38": { "start": 719416, "end": 719424, "type": "Word" },
                 "word_0AFA40": { "start": 719424, "end": 719432, "type": "Word" },
                 "func_0AFA48": { "start": 719432, "end": 719441, "type": "Code" },
-                "binary_0AFA51": { "start": 719441, "end": 719449, "type": "Binary" },
+                "vampires_revive_warp": { "start": 719441, "end": 719449, "type": "warp-record" },
                 "func_0AFA59": { "start": 719449, "end": 719656, "type": "Code" },
                 "sub_0AFB28": { "start": 719656, "end": 719685, "type": "Code" },
                 "dialogstring_0AFB45": { "start": 719685, "end": 720166, "type": "DialogString" }

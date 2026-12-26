@@ -110,7 +110,9 @@
         },
         "chunk_098000": {
             "parts": {
-                "dialogstring_09AE41": { "start": 634433, "end": 638037, "type": "DialogString" }
+                "dialogstring_09AE41": { "start": 634433, "end": 634933, "type": "DialogString" },
+                "code_09B035": { "start": 634933, "end": 636038, "type": "Code" },
+                "dialogstring_09B486": { "start": 636038, "end": 638037, "type": "DialogString" }
             }
         },
         "chunk_0A8000": {
@@ -576,13 +578,29 @@
                 "DiaryMainMenuEntry": { "start": 776893, "end": 777772, "type": "Code" },
                 "DiarySndBtnTab": { "start": 777772, "end": 778159, "type": "Code" },
                 "ReadSramSettings": { "start": 778159, "end": 778483, "type": "Code" },
-                "diary_button_legend_table": { "start": 778483, "end": 779442, "type": "&DialogString" },
-                "diary_erase_stat_line_table": { "start": 779442, "end": 780614, "type": "&DialogString" },
+                "diary_button_legend_table": { "start": 778483, "end": 778487, "type": "&DialogString" },
+                "dialogstring_0BE0F7": { "start": 778487, "end": 778523, "type": "DialogString" },
+                "diary_sound_value_table": { "start": 778523, "end": 778527, "type": "&DialogString" },
+                "dialogstring_0BE11F": { "start": 778527, "end": 778620, "type": "DialogString" },
+                "DiaryCopyTab": { "start": 778620, "end": 779035, "type": "Code" },
+                "dialogstring_0BE31B": { "start": 779035, "end": 779159, "type": "DialogString" },
+                "DiaryEraseTab": { "start": 779159, "end": 779433, "type": "Code" },
+                "dialogstring_0BE4A9": { "start": 779433, "end": 779442, "type": "DialogString" },
+                "diary_erase_stat_line_table": { "start": 779442, "end": 779448, "type": "&DialogString" },
+                "dialogstring_0BE4B8": { "start": 779448, "end": 779485, "type": "DialogString" },
+                "diary_erase_slot_name_table": { "start": 779485, "end": 779491, "type": "&DialogString" },
+                "dialogstring_0BE4E3": { "start": 779491, "end": 779606, "type": "DialogString" },
+                "DiaryRenderSlotStats": { "start": 779606, "end": 779716, "type": "Code" },
+                "dialogstring_list_0BE5C4": { "start": 779716, "end": 780228, "type": "&DialogString" },
+                "dialogstring_0BE7C4": { "start": 780228, "end": 780476, "type": "DialogString" },
+                "code_0BE8BC": { "start": 780476, "end": 780614, "type": "Code" },
                 "DiaryCursorApplyMove": { "start": 780614, "end": 780729, "type": "Code" },
                 "DiaryDrawCursorHighlight": { "start": 780729, "end": 780769, "type": "Code" },
                 "DiaryClearCursor": { "start": 780769, "end": 780803, "type": "Code" },
                 "DiaryClearAllCursors": { "start": 780803, "end": 780868, "type": "Code" },
-                "diary_cursor_menu_table": { "start": 780868, "end": 781610, "type": "&Word" },
+                "diary_cursor_menu_table": { "start": 780868, "end": 780908, "type": "&Word" },
+                "DiaryScanSramSlots": { "start": 780908, "end": 781096, "type": "Code" },
+                "actor_def_0BEB28": { "start": 781096, "end": 781610, "type": "actor-def" },
                 "DiaryJoypadFilter_noref": { "start": 781610, "end": 781709, "type": "Code" },
                 "FormatBcdNumber": { "start": 781709, "end": 781912, "type": "Code" },
                 "DiaryMenuVBlankHandler": { "start": 781912, "end": 782246, "type": "Code" }

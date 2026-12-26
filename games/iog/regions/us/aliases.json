@@ -3,6 +3,8 @@
     "DeinterleavePlanarTiles": "LoadMode7Pixels",
     "InterleaveTilesPriority": "ConvertTilesToMode7Pixels",
     "Load4bppPage": "DmaToVramHighBytes",
-    "RenderPaletteTiles": "BuildMode7Tilemap"
+    "RenderPaletteTiles": "BuildMode7Tilemap",
+    "binary_0A9C0F": "castoth_revive_warp",
+    "binary_0AFA51": "vampires_revive_warp"
   }
 }
