@@ -880,9 +880,9 @@
                 "ghost_spell_anims": { "start": 257476, "end": 257484, "type": "&anim_def$C3" },
                 "spell_move_table": { "start": 257484, "end": 257564, "type": "Word" },
                 "spell_ghost_attack_box": { "start": 257564, "end": 257572, "type": "box" },
-                "box_03EE24": { "start": 257572, "end": 257580, "type": "box" },
-                "box_03EE2C": { "start": 257580, "end": 257588, "type": "box" },
-                "box_03EE34": { "start": 257588, "end": 257596, "type": "box" }
+                "spell_target_row_box": { "start": 257572, "end": 257580, "type": "box" },
+                "spell_target_column_box": { "start": 257580, "end": 257588, "type": "box" },
+                "spell_target_near_box": { "start": 257588, "end": 257596, "type": "box" }
             }
         },
         "jade_frames": {
@@ -2308,8 +2308,8 @@
                 "frame_def_036A30": { "start": 223792, "end": 224873, "type": "frame_def" },
                 "woodnor_down_anim": { "start": 224873, "end": 225061, "type": "anim_def" },
                 "SpawnWoodnor2": { "start": 225061, "end": 225260, "type": "Code" },
-                "box_036FEC": { "start": 225260, "end": 225268, "type": "box" },
-                "box_036FF4": { "start": 225268, "end": 225276, "type": "box" },
+                "woodnor_column_box": { "start": 225260, "end": 225268, "type": "box" },
+                "woodnor_row_box": { "start": 225268, "end": 225276, "type": "box" },
                 "SpawnWoodnor": { "start": 225276, "end": 226032, "type": "Code" },
                 "tile_box_0372F0": { "start": 226032, "end": 226048, "type": "tile_box" },
                 "tile_box_037300": { "start": 226048, "end": 226064, "type": "tile_box" },
@@ -2317,8 +2317,8 @@
                 "woodnor_anims": { "start": 226072, "end": 226080, "type": "&anim_def$C3" },
                 "woodnor_shoot_anims": { "start": 226080, "end": 226088, "type": "&anim_def$C3" },
                 "woodnor_arrow_anims": { "start": 226088, "end": 226096, "type": "&anim_def$C2" },
-                "box_037330": { "start": 226096, "end": 226104, "type": "box" },
-                "box_037338": { "start": 226104, "end": 226112, "type": "box" },
+                "woodnor_start_column_box": { "start": 226096, "end": 226104, "type": "box" },
+                "woodnor_start_row_box": { "start": 226104, "end": 226112, "type": "box" },
                 "woodnor_shot_start_offsets": { "start": 226112, "end": 226128, "type": "vector" },
                 "box_037350": { "start": 226128, "end": 226160, "type": "box" }
             }
@@ -2374,8 +2374,8 @@
                 "frame_def_0390E3": { "start": 233699, "end": 234343, "type": "frame_def" },
                 "hunchback_down_anim": { "start": 234343, "end": 234483, "type": "anim_def" },
                 "SpawnHunchback2": { "start": 234483, "end": 234682, "type": "Code" },
-                "box_0394BA": { "start": 234682, "end": 234690, "type": "box" },
-                "box_0394C2": { "start": 234690, "end": 234698, "type": "box" },
+                "hunchback_column_box": { "start": 234682, "end": 234690, "type": "box" },
+                "hunchback_row_box": { "start": 234690, "end": 234698, "type": "box" },
                 "SpawnHunchback": { "start": 234698, "end": 235215, "type": "Code" },
                 "tile_box_0396CF": { "start": 235215, "end": 235231, "type": "tile_box" },
                 "hunchback_body_box": { "start": 235231, "end": 235239, "type": "box" },
@@ -2423,8 +2423,8 @@
                 "frame_def_03A68E": { "start": 239246, "end": 240715, "type": "frame_def" },
                 "mace_swinger_up_anim": { "start": 240715, "end": 240983, "type": "anim_def" },
                 "SpawnMaceSwinger2": { "start": 240983, "end": 241182, "type": "Code" },
-                "box_03AE1E": { "start": 241182, "end": 241190, "type": "box" },
-                "box_03AE26": { "start": 241190, "end": 241198, "type": "box" },
+                "mace_swinger_column_box": { "start": 241182, "end": 241190, "type": "box" },
+                "mace_swinger_row_box": { "start": 241190, "end": 241198, "type": "box" },
                 "SpawnMaceSwinger": { "start": 241198, "end": 241758, "type": "Code" },
                 "tile_box_03B05E": { "start": 241758, "end": 241774, "type": "tile_box" },
                 "mace_swinger_body_box": { "start": 241774, "end": 241782, "type": "box" },
@@ -2603,8 +2603,8 @@
                 "tetsujin_anims": { "start": 231537, "end": 231545, "type": "&anim_def$C3" },
                 "tetsujin_shoot_anims": { "start": 231545, "end": 231553, "type": "&anim_def$C3" },
                 "tetsujin_shot_anims": { "start": 231553, "end": 231561, "type": "&anim_def$C3" },
-                "box_038889": { "start": 231561, "end": 231569, "type": "box" },
-                "box_038891": { "start": 231569, "end": 231577, "type": "box" },
+                "tetsujin_start_column_box": { "start": 231561, "end": 231569, "type": "box" },
+                "tetsujin_start_row_box": { "start": 231569, "end": 231577, "type": "box" },
                 "tetsujin_shot_start_offsets": { "start": 231577, "end": 231593, "type": "Word" },
                 "tetsujin_shot_boxes": { "start": 231593, "end": 231625, "type": "box" },
                 "tetsujin_shot_speeds": { "start": 231625, "end": 231641, "type": "Word" }
@@ -2621,8 +2621,8 @@
                 "mimic_chest_land_anim": { "start": 231755, "end": 231764, "type": "anim_def" },
                 "mimic_chest_hop_anim": { "start": 231764, "end": 231769, "type": "anim_def" },
                 "SpawnMimicChest": { "start": 231769, "end": 232595, "type": "Code" },
-                "box_038C93": { "start": 232595, "end": 232603, "type": "box" },
-                "box_038C9B": { "start": 232603, "end": 232611, "type": "box" },
+                "mimic_chest_row_box": { "start": 232595, "end": 232603, "type": "box" },
+                "mimic_chest_column_box": { "start": 232603, "end": 232611, "type": "box" },
                 "tile_box_038CA3": { "start": 232611, "end": 232627, "type": "tile_box" },
                 "mimic_chest_body_box": { "start": 232627, "end": 232635, "type": "box" },
                 "words_038CBB": { "start": 232635, "end": 232691, "type": "Word" }
@@ -2638,8 +2638,8 @@
                 "SpawnRoundSpinner": { "start": 241980, "end": 242644, "type": "Code" },
                 "tile_box_03B3D4": { "start": 242644, "end": 242660, "type": "tile_box" },
                 "round_spinner_body_box": { "start": 242660, "end": 242676, "type": "box" },
-                "box_03B3F4": { "start": 242676, "end": 242684, "type": "box" },
-                "box_03B3FC": { "start": 242684, "end": 242692, "type": "box" }
+                "round_spinner_row_box": { "start": 242676, "end": 242684, "type": "box" },
+                "round_spinner_column_box": { "start": 242684, "end": 242692, "type": "box" }
             }
         },
         "event_1e": {
