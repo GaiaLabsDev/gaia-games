@@ -7,7 +7,7 @@ Each block is one file in `extracted/<group>/[<scene>/]<block>.asm`. The list is
 - The borders are places that no private reference crosses (`local/brainlord/scripts/module-borders.mjs --fan=2 --reach=1500`), with a few set by hand between two handlers.
 - Blocks are contiguous and stay at their original address, so the split does not change the ROM. Three blocks run over the end of a 32 KB page (`player_helpers`, `triggers`, `harpy`): they are marked `crossPage` and keep their place when the rest moves.
 - A block is in an area's group when only rooms of that area use it, and has a scene when only one room does. "Type" is the object type of [object-types.md](object-types.md), "event" and "trigger" are the numbers of [room-loading.md](room-loading.md).
-- Names say what the code was read to do. Numbered names (`event_0c`, `knife_fighter`) are not identified further.
+- Names say what the code was read to do. Numbered names (`proximity_block`, `knife_fighter`) are not identified further.
 
 133 of 174 blocks are marked `movable` ("yes" in the tables): a rebuild may place them in another bank, in the same half. The others keep their bank (`?BANK`). The reason for each pinned block, read from the listing:
 
@@ -172,11 +172,11 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:61D3` | 5568 | `text_events` | yes |  | text routines 4D to 79 |
 | `$C2:7793` | 2160 | `triggers` |  |  | doors, tile changes, scene change, tile triggers 02 to 05 and 19 |
 | `$C2:8490` | 1214 | `events_0a_0b_22_23` | yes |  | load events 0A, 0B, 22, 23 and triggers 0B, 23 |
-| `$C2:894E` | 447 | `event_0c` | yes |  | load event 0C |
+| `$C2:894E` | 447 | `proximity_block` | yes |  | load event 0C |
 | `$C2:8B0D` | 557 | `events_0d_0f_1a` | yes |  | load events 0D, 0F, 1A |
 | `$C2:8D3A` | 776 | `events_18_33` | yes |  | load events 18, 33 and triggers 25, 33 |
-| `$C2:9042` | 192 | `event_26` | yes |  | load event 26 |
-| `$C2:917A` | 232 | `event_29` | yes |  | load event 29 |
+| `$C2:9042` | 192 | `flag_block` | yes |  | load event 26 |
+| `$C2:917A` | 232 | `entry_text` | yes |  | load event 29 |
 | `$C2:93F9` | 619 | `events_2b_34` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
 | `$C2:9742` | 237 | `events_24_to_3e` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
 | `$D4:37EA` | 1295 | `push_objects_and_save_points` | yes |  | load events 07, 31 |
@@ -186,8 +186,8 @@ Load events, tile triggers and text routines used in several areas
 | `$D4:4749` | 651 | `events_09_20` | yes |  | load events 09, 20 |
 | `$D4:4C16` | 947 | `steered_platform` | yes |  | load event 1F |
 | `$D4:5E31` | 914 | `chests` | yes |  | load event 01 |
-| `$D4:61C3` | 599 | `event_0e` | yes |  | load event 0E |
-| `$D4:66FA` | 231 | `event_1d` | yes |  | load event 1D |
+| `$D4:61C3` | 599 | `heal_spot` | yes |  | load event 0E |
+| `$D4:66FA` | 231 | `read_spot` | yes |  | load event 1D |
 
 ## toronto
 
@@ -223,11 +223,11 @@ Used only in this area
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C2:9102` | 120 | `event_28` | yes |  | load event 28 |
-| `$C2:9262` | 407 | `event_2a` | yes |  | load event 2A |
+| `$C2:9102` | 120 | `random_cell_changes` | yes |  | load event 28 |
+| `$C2:9262` | 407 | `block_cell_burst` | yes |  | load event 2A |
 | `$C3:B828` | 886 | `stone_head` | yes |  | type 27 |
 | `$C3:BB9E` | 1448 | `bomb_skull` | yes |  | type 28 |
-| `$D4:5B2B` | 774 | `event_27` | yes |  | load event 27 |
+| `$D4:5B2B` | 774 | `cell_burst` | yes |  | load event 27 |
 | `$D4:CE43` | 4935 | `dragon` | yes | dragon | load events 35, 39 |
 
 ## actors

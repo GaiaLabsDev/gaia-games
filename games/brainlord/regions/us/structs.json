@@ -527,7 +527,7 @@
             "@Text"
         ]
     },
-    "event_29": {
+    "entry_text": {
         "parent": "event_body",
         "discriminator": 41,
         "types": [

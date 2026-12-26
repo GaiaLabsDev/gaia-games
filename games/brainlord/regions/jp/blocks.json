@@ -1717,11 +1717,11 @@
                 "Event0A": { "start": 164868, "end": 166082, "type": "Code" }
             }
         },
-        "event_0c": {
+        "proximity_block": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event0C": { "start": 166082, "end": 166529, "type": "Code" }
+                "ProximityBlock": { "start": 166082, "end": 166529, "type": "Code" }
             }
         },
         "events_0d_0f_1a": {
@@ -1738,18 +1738,18 @@
                 "Event18": { "start": 167086, "end": 167862, "type": "Code" }
             }
         },
-        "event_26": {
+        "flag_block": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event26": { "start": 167862, "end": 168054, "type": "Code" }
+                "FlagBlock": { "start": 167862, "end": 168054, "type": "Code" }
             }
         },
-        "event_29": {
+        "entry_text": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event29": { "start": 168174, "end": 168406, "type": "Code" }
+                "EntryText": { "start": 168174, "end": 168406, "type": "Code" }
             }
         },
         "events_2b_34": {
@@ -1858,23 +1858,23 @@
                 "Event01Chest": { "start": 1334870, "end": 1335732, "type": "Code" }
             }
         },
-        "event_0e": {
+        "heal_spot": {
             "movable": true,
             "index": 3840,
             "parts": {
                 "frame_def_1461B4": { "start": 1335732, "end": 1335825, "type": "frame_def" },
                 "anim_def_146211": { "start": 1335825, "end": 1335838, "type": "anim_def" },
                 "anim_def_14621E": { "start": 1335838, "end": 1335843, "type": "anim_def" },
-                "Event0E": { "start": 1335843, "end": 1336331, "type": "Code" }
+                "HealSpot": { "start": 1335843, "end": 1336331, "type": "Code" }
             }
         },
-        "event_1d": {
+        "read_spot": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event1D": { "start": 1337067, "end": 1337182, "type": "Code" },
-                "event1d_read_side_masks": { "start": 1337182, "end": 1337186, "type": "Byte" },
-                "Event1DReadWait": { "start": 1337186, "end": 1337298, "type": "Code" }
+                "ReadSpot": { "start": 1337067, "end": 1337182, "type": "Code" },
+                "read_spot_read_side_masks": { "start": 1337182, "end": 1337186, "type": "Byte" },
+                "ReadSpotReadWait": { "start": 1337186, "end": 1337298, "type": "Code" }
             }
         }
     },
@@ -2101,18 +2101,18 @@
         }
     },
     "droog": {
-        "event_28": {
+        "random_cell_changes": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event28": { "start": 168054, "end": 168174, "type": "Code" }
+                "RandomCellChanges": { "start": 168054, "end": 168174, "type": "Code" }
             }
         },
-        "event_2a": {
+        "block_cell_burst": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event2A": { "start": 168406, "end": 168745, "type": "Code" },
+                "BlockCellBurst": { "start": 168406, "end": 168745, "type": "Code" },
                 "event2a_cell_offsets": { "start": 168745, "end": 168813, "type": "Word" }
             }
         },
@@ -2148,16 +2148,16 @@
                 "bomb_skull_anims": { "start": 246078, "end": 246086, "type": "&anim_def$C3" }
             }
         },
-        "event_27": {
+        "cell_burst": {
             "movable": true,
             "index": 3840,
             "parts": {
                 "frame_def_145B1C": { "start": 1334044, "end": 1334050, "type": "frame_def" },
                 "event27_debris_anim": { "start": 1334050, "end": 1334055, "type": "anim_def" },
-                "Event27": { "start": 1334055, "end": 1334377, "type": "Code" },
+                "CellBurst": { "start": 1334055, "end": 1334377, "type": "Code" },
                 "frame_def_145C69": { "start": 1334377, "end": 1334446, "type": "frame_def" },
                 "anim_def_145CAE": { "start": 1334446, "end": 1334463, "type": "anim_def" },
-                "Event27GfxShare": { "start": 1334463, "end": 1334774, "type": "Code" },
+                "CellBurstGfxShare": { "start": 1334463, "end": 1334774, "type": "Code" },
                 "event27_debris_box": { "start": 1334774, "end": 1334782, "type": "box" },
                 "event27_cell_offsets": { "start": 1334782, "end": 1334818, "type": "Word" }
             }

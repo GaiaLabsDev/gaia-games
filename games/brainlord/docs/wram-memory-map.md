@@ -159,7 +159,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$039F` | `hp_shown` | 1 | HP the meter was last drawn for | `PlayerAndCompanionsRun`, `HpDraw` |
 | `$03A0` | `vblank_queue_wait` | 1 | set to 1 by the menus, shops and `ArenaMatchStart` after a window was sent; `VBlankQueueRunOne` lowers it when it finds the display queue empty | `VBlankQueueRunOne`, menu and shop windows, `ArenaMatchStart` |
 | `$03A1` | `dark_room` | 1 | not 0: layer 2 darkens the room and is moved so that its bright spot follows the Jade of Light | `RoomDarkStart`, `JadeLightBg2Follow` |
-| `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `Event28`, `MapRandomCellAt` |
+| `$03A2` | `map_random_cells` | 1 | set by load event `$28`: cells of two kinds are changed at random while the map is drawn | `RandomCellChanges`, `MapRandomCellAt` |
 | `$03A3` | `fall_cells_on` | 1 | not 0: the player falls on cells with the property `$4B` | `PlayerControl`, `PlayerFall` |
 | `$03A4` | `floor_trap_on` | 1 | 1 = cells of kind 8 hurt; switched by the commands 4 and 5 of a tile animation, so that the damage follows the picture | `TileAnimRun`, `PlayerCellUnderTestSub` |
 | `$03A5` | `map_entry_fall` | 3 | map entry +5: where the player goes after falling through the floor | `RoomLoad`, `PlayerFallingStep`, `FallSceneChangeStart` |
