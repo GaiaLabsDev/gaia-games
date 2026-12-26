@@ -138,7 +138,7 @@
     "FloorItemObject": "Object spawned by FloorItem.",
     "FloorItemPickupWait": "An item on the floor (load event $0F): waits for the player in range, adds the item (category 0) to a free slot with sound $3A and its flag, then deletes itself.",
     "gold_50_anim": "Shows the digits 5 and 0 (tiles $05, $00) spreading apart, holding $42 frames and closing.",
-    "gold_drop_amounts": "Gold of a drop and the animation that shows its amount (digit tiles spreading out, holding, then closing). The animations are named after the first amount that uses them: amounts from $0578 to $1F40 also use gold_1000_anim, and $0000, $3A98-$C350 use gold_10000_anim, whose digits are the same.",
+    "gold_drop_amounts": "Gold of a drop and the animation that shows its amount (digit tiles spreading out, holding, then closing). EnemyDropsGold searches the list for the enemy's gold and stops at the first match or at the $0000 entry (0B), so an amount not in entries 00-0A shows gold_10000_anim, and entries 0C-18 are never reached. The animations are named after the amount of their entry. Each frame draws one tile per digit and the tile number is the digit (gold_500_anim draws 5,0,0, gold_20000_anim 2,0,0,0,0); gold_800_anim draws 7,0,0, so 800 gold seems to show as 700. Seeing a drop of 800 in Mesen2 would confirm it.",
     "GoldAdd": "Adds $72 to the 24-bit gold, capped at 9,999,999.",
     "GoldAddAndShow": "Adds gold and draws the new amount.",
     "GoldDrawStatus": "Draws the gold with other digits in the status display.",
