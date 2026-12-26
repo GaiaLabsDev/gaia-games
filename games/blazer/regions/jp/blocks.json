@@ -147,8 +147,6 @@
                 "code_00528D": { "start": 21133, "end": 21136, "type": "Code" },
                 "code_005290": { "start": 21136, "end": 21192, "type": "Code" },
                 "code_0052C8": { "start": 21192, "end": 21713, "type": "Code" },
-                "we_fx_ending_tm_curtain_0054D1": { "start": 21713, "end": 21760, "type": "Code" },
-                "we_data_ending_tm_curtain_hdma_005500": { "start": 21760, "end": 21767, "type": "Binary" },
                 "native_mode_cop_005529": { "start": 21801, "end": 21949, "type": "Code" },
                 "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
                 "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" },
@@ -163,7 +161,6 @@
                 "code_005933": { "start": 22835, "end": 22977, "type": "Code" },
                 "code_0059C1": { "start": 22977, "end": 23009, "type": "Code" },
                 "Cop1F_StepRandom": { "start": 23009, "end": 23048, "type": "Code" },
-                "Cop20_JumpIfPlayerOffGrid": { "start": 23048, "end": 23072, "type": "Code" },
                 "Cop21_JumpIfTileAbove": { "start": 23072, "end": 23152, "type": "Code" },
                 "code_005A70": { "start": 23152, "end": 23172, "type": "Code" },
                 "code_005ABC": { "start": 23228, "end": 23286, "type": "Code" },
@@ -174,7 +171,6 @@
                 "code_005C3B": { "start": 23611, "end": 23646, "type": "Code" },
                 "code_005C5E": { "start": 23646, "end": 23711, "type": "Code" },
                 "code_005CC9": { "start": 23753, "end": 23766, "type": "Code" },
-                "Cop39_DamagePlayer": { "start": 23766, "end": 24170, "type": "Code" },
                 "code_005E6A": { "start": 24170, "end": 24199, "type": "Code" },
                 "code_005E87": { "start": 24199, "end": 24208, "type": "Code" },
                 "code_005E90": { "start": 24208, "end": 24237, "type": "Code" },
@@ -206,8 +202,6 @@
                 "BitMaskTable": { "start": 25633, "end": 25641, "type": "Binary" },
                 "LookupInventoryEntry": { "start": 25641, "end": 26567, "type": "Code" },
                 "code_0067C7": { "start": 26567, "end": 26637, "type": "Code" },
-                "gv_hdma_title_bgmode_00680D": { "start": 26637, "end": 26642, "type": "Binary" },
-                "gv_hdma_title_tm_006812": { "start": 26642, "end": 26647, "type": "Binary" },
                 "code_0068E8": { "start": 26856, "end": 27101, "type": "Code" },
                 "code_0069DD": { "start": 27101, "end": 27181, "type": "Code" },
                 "code_006A2D": { "start": 27181, "end": 27559, "type": "Code" },
@@ -346,7 +340,6 @@
                 "code_011355": { "start": 70485, "end": 70499, "type": "Code" },
                 "loc_011363": { "start": 70499, "end": 70549, "type": "Code" },
                 "code_011662": { "start": 71266, "end": 71341, "type": "Code" },
-                "Bg3ScrollHdmaTable": { "start": 71341, "end": 71354, "type": "Binary" },
                 "code_0116BA": { "start": 71354, "end": 71508, "type": "Code" },
                 "code_011754": { "start": 71508, "end": 71859, "type": "Code" },
                 "code_0118F3": { "start": 71923, "end": 72492, "type": "Code" },
@@ -358,7 +351,6 @@
                 "BlinkSelectionMarker": { "start": 73387, "end": 73826, "type": "Code" },
                 "code_012062": { "start": 73826, "end": 73845, "type": "Code" },
                 "loc_012075": { "start": 73845, "end": 74323, "type": "Code" },
-                "RunChoiceMenu": { "start": 74333, "end": 75448, "type": "Code" },
                 "code_0126B8": { "start": 75448, "end": 75576, "type": "Code" },
                 "code_012738": { "start": 75576, "end": 78003, "type": "Code" },
                 "DecompressQuintetLz": { "start": 78119, "end": 78571, "type": "Code" },
@@ -396,13 +388,10 @@
         },
         "chunk_014C62": {
             "parts": {
-                "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" },
                 "binary_015305": { "start": 86789, "end": 91824, "type": "ASCIIString" },
                 "binary_016762": { "start": 92002, "end": 92214, "type": "ASCIIString" },
-                "StaffRollText": { "start": 92214, "end": 93715, "type": "StaffString" },
                 "table_016E13": { "start": 93715, "end": 95135, "type": "&Binary" },
-                "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" },
-                "FlagMapPatchTable": { "start": 96255, "end": 96904, "type": "FlagMapPatch" }
+                "table_01739F": { "start": 95135, "end": 96255, "type": "Binary(20)" }
             }
         },
         "chunk_018000": {
@@ -542,13 +531,11 @@
                 "code_01E58C": { "start": 124300, "end": 124347, "type": "Code" },
                 "code_01E5BB": { "start": 124347, "end": 124373, "type": "Code" },
                 "code_01E5D5": { "start": 124373, "end": 124815, "type": "Code" },
-                "we_obj_phoenix_call_scene_01E78F": { "start": 124815, "end": 124903, "type": "Code" },
                 "asciistring_01E7E7": { "start": 124903, "end": 124908, "type": "ASCIIString" },
                 "code_01E7EC": { "start": 124908, "end": 124927, "type": "Code" },
                 "code_01E7FF": { "start": 124927, "end": 124929, "type": "Code" },
                 "we_obj_dazzling_space_hazard_damage_01E801": { "start": 124929, "end": 125061, "type": "Code" },
                 "binary_01E885": { "start": 125061, "end": 125317, "type": "Word" },
-                "we_fx_bg2_vofs_wobble_01E985": { "start": 125317, "end": 125425, "type": "Code" },
                 "binary_01E9F1": { "start": 125425, "end": 125553, "type": "Word" },
                 "code_01EB1C": { "start": 125724, "end": 125983, "type": "Code" },
                 "code_01EC1F": { "start": 125983, "end": 126236, "type": "Code" },
@@ -898,7 +885,6 @@
                 "code_0FA70F": { "start": 1025807, "end": 1025870, "type": "Code" },
                 "code_0FA74E": { "start": 1025870, "end": 1025885, "type": "Code" },
                 "code_0FA75D": { "start": 1025885, "end": 1025964, "type": "Code" },
-                "w2_effect_player_overlay_0FA7AC": { "start": 1025964, "end": 1026283, "type": "Code" },
                 "code_0FA8EB": { "start": 1026283, "end": 1026347, "type": "Code" },
                 "code_0FA9BC": { "start": 1026492, "end": 1026556, "type": "Code" },
                 "code_0FA9FC": { "start": 1026556, "end": 1026570, "type": "Code" },
@@ -1174,6 +1160,8 @@
         },
         "gv_front_end": {
             "parts": {
+                "gv_hdma_title_bgmode_00680D": { "start": 26637, "end": 26642, "type": "Binary" },
+                "gv_hdma_title_tm_006812": { "start": 26642, "end": 26647, "type": "Binary" },
                 "gv_obj_title_sprite_motion_006817": { "start": 26647, "end": 26856, "type": "Code" },
                 "gv_obj_ending_scroll_007200": { "start": 29184, "end": 29593, "type": "Code" }
             }
@@ -1196,7 +1184,8 @@
         },
         "gv_epilogue_texts": {
             "parts": {
-                "asciistring_0147D4": { "start": 83924, "end": 84013, "type": "ASCIIString" }
+                "asciistring_0147D4": { "start": 83924, "end": 84013, "type": "ASCIIString" },
+                "StaffRollText": { "start": 92214, "end": 93715, "type": "StaffString" }
             }
         },
         "gv_title_texts": {
@@ -1296,6 +1285,11 @@
                 "se_effect_seabed_wave_hdma_0FA92B": { "start": 1026347, "end": 1026492, "type": "Code" }
             }
         },
+        "w2_effect_player_overlay": {
+            "parts": {
+                "w2_effect_player_overlay_0FA7AC": { "start": 1025964, "end": 1026283, "type": "Code" }
+            }
+        },
         "se_unused_enemy_drifting": {
             "parts": {
                 "se_unused_enemy_drifting_0FBC32": { "start": 1031218, "end": 1031261, "type": "Code" }
@@ -1324,7 +1318,13 @@
                 "code_0056C8": { "start": 22216, "end": 22272, "type": "Code" },
                 "Cop26_PayGemsOrJump": { "start": 23172, "end": 23228, "type": "Code" },
                 "Cop36_AddExp": { "start": 23711, "end": 23739, "type": "Code" },
-                "Cop37_HealPlayerToFull": { "start": 23739, "end": 23753, "type": "Code" }
+                "Cop37_HealPlayerToFull": { "start": 23739, "end": 23753, "type": "Code" },
+                "Cop39_DamagePlayer": { "start": 23766, "end": 24170, "type": "Code" }
+            }
+        },
+        "cop_conditions": {
+            "parts": {
+                "Cop20_JumpIfPlayerOffGrid": { "start": 23048, "end": 23072, "type": "Code" }
             }
         }
     },
@@ -1340,6 +1340,7 @@
                 "SetMetatileBg1": { "start": 67313, "end": 67500, "type": "Code" },
                 "ApplyMapPatchRect": { "start": 67771, "end": 68054, "type": "Code" },
                 "SetHeldLairTileType": { "start": 70549, "end": 71266, "type": "Code" },
+                "FlagMapPatchTable": { "start": 96255, "end": 96904, "type": "FlagMapPatch" },
                 "MapPatchRectsAndMapSizes": { "start": 96904, "end": 97200, "type": "MapPatchRect" }
             }
         },
@@ -1349,6 +1350,11 @@
                 "table_017BB0": { "start": 97200, "end": 97460, "type": "Word" }
             }
         },
+        "lib_hdma_window_effects": {
+            "parts": {
+                "Bg3ScrollHdmaTable": { "start": 71341, "end": 71354, "type": "Binary" }
+            }
+        },
         "lib_system_helpers": {
             "parts": {
                 "HdmaDmapByRegister": { "start": 71859, "end": 71923, "type": "Binary" }
@@ -1356,7 +1362,8 @@
         },
         "lib_choice_menus": {
             "parts": {
-                "binary_012253": { "start": 74323, "end": 74333, "type": "Word" }
+                "binary_012253": { "start": 74323, "end": 74333, "type": "Word" },
+                "RunChoiceMenu": { "start": 74333, "end": 75448, "type": "Code" }
             }
         },
         "lib_arithmetic": {
@@ -1393,6 +1400,11 @@
                 "SubtractGems": { "start": 81857, "end": 81894, "type": "Code" }
             }
         },
+        "lib_banner_texts": {
+            "parts": {
+                "LocationNameList": { "start": 85301, "end": 86789, "type": "&ASCIIString" }
+            }
+        },
         "lib_menus": {
             "parts": {
                 "word_0166B0": { "start": 91824, "end": 91952, "type": "Word" },
@@ -1402,6 +1414,18 @@
         }
     },
     "world_of_evil": {
+        "we_deathtolls_shrine_actors": {
+            "parts": {
+                "we_fx_ending_tm_curtain_0054D1": { "start": 21713, "end": 21760, "type": "Code" },
+                "we_data_ending_tm_curtain_hdma_005500": { "start": 21760, "end": 21767, "type": "Binary" }
+            }
+        },
+        "we_evil_world_actors": {
+            "parts": {
+                "we_obj_phoenix_call_scene_01E78F": { "start": 124815, "end": 124903, "type": "Code" },
+                "we_fx_bg2_vofs_wobble_01E985": { "start": 125317, "end": 125425, "type": "Code" }
+            }
+        },
         "we_fx_battle_bg2_hofs_bands": {
             "parts": {
                 "we_fx_battle_bg2_hofs_bands_01EA71": { "start": 125553, "end": 125724, "type": "Code" }
