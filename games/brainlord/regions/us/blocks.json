@@ -102,11 +102,11 @@
             "index": 3840,
             "parts": {
                 "frame_def_01B9E5": { "start": 113125, "end": 113567, "type": "frame_def" },
-                "anim_def_01BB9F": { "start": 113567, "end": 113572, "type": "anim_def" },
-                "anim_def_01BBA4": { "start": 113572, "end": 113577, "type": "anim_def" },
+                "staff_roll_wing_shadow_left_anim": { "start": 113567, "end": 113572, "type": "anim_def" },
+                "staff_roll_wing_shadow_right_anim": { "start": 113572, "end": 113577, "type": "anim_def" },
                 "StaffRollObject4": { "start": 113577, "end": 114132, "type": "Code" },
                 "frame_def_01BDD4": { "start": 114132, "end": 114213, "type": "frame_def" },
-                "anim_def_01BE25": { "start": 114213, "end": 114218, "type": "anim_def" },
+                "staff_roll_square_anim": { "start": 114213, "end": 114218, "type": "anim_def" },
                 "StaffRollObjectsGfxShare": { "start": 114218, "end": 114326, "type": "Code" }
             }
         },
