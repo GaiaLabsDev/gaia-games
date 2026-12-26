@@ -176,7 +176,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `object_movement` | $02:F399-$02:FEE9 | 2897 | 5 (5 code) | Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point. |
 | `object_palettes` | $02:FEEA-$02:FF83 | 154 | 2 (2 code) | Object palette effects. |
 | `display_far_entries` | $02:FF84-$02:FFCE | 75 | 3 (3 code) | Far stubs at the end of bank $02. |
-| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then data_09B000: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
+| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
 | `tile_rows` | $09:C000-$09:C7E1 | 2018 | 4 (4 code) | Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. |
 | `bg1_scroll` | $09:C7E2-$09:C9F7 | 534 | 1 (1 code) | BG1 scroll steps. |
 | `palette_buffers` | $09:C9F8-$09:CB13 | 284 | 2 (1 code) | Palettes at $7F:819A and $819C. |

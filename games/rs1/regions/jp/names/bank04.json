@@ -2,6 +2,7 @@
     "262144": "audio_samples_12_cont",
     "294912": "audio_samples_1a_cont",
     "305269": "data_09A875",
+    "307200": "sprite_frame_pointers",
     "311296": "InitTileRowBuffer_Entry",
     "311300": "InitTileRowBuffer",
     "311351": "TileRowUpload_819C",

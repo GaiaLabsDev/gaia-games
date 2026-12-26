@@ -28,6 +28,7 @@
     "data_038D5D": "LoadGameZeroThenEnding",
     "data_039BB6": "ending_sprite_row_tiles",
     "data_0482AC": "SoundSampleSlotsUpdateAll",
+    "data_09B000": "sprite_frame_pointers",
     "data_09C6BE": "tile_pattern_handlers",
     "data_09EA3C": "palette_a_args",
     "data_09EF25": "TransferToVram_AfterMove",

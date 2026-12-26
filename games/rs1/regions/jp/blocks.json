@@ -1006,7 +1006,10 @@
             "scene": "display_objects",
             "parts": {
                 "data_09A875": { "start": 305269, "end": 307200, "type": "Byte" },
-                "data_09B000": { "start": 307200, "end": 311296, "type": "Word" }
+                "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&Byte" },
+                "sprite_frames": { "start": 307410, "end": 309936, "type": "Byte" },
+                "sprite_frames_fill": { "start": 309936, "end": 310272, "type": "Byte" },
+                "unread_bc00": { "start": 310272, "end": 311296, "type": "Byte" }
             }
         },
         "tile_rows": {

@@ -7,7 +7,7 @@
     "oam_sprites": "The sprite records of the display engine (spriteRecords): allocate, change and free them, and rebuild and upload the OAM shadow (oamShadow) when one changed.",
     "palette_buffers": "Rotate, save and restore of the two palettes whose addresses are in palette819A and palette819C, and the queue of their rows for upload.",
     "palette_slots": "The palette shadow of the display engine (paletteShadow): claim and free a 32-byte palette, queue it for CGRAM, rotate it, save and restore it from its backup.",
-    "sprite_frame_table": "data_09A875 ($09:A875, 1931 bytes, no reader found), then data_09B000: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read.",
+    "sprite_frame_table": "data_09A875 ($09:A875, 1931 bytes, no reader found), then sprite_frame_pointers and sprite_frames, the frames that ObjectLoadFrame and SpriteCanvasBuild read, and 1 KB with no reader (unread_bc00).",
     "sprite_windows": "Sprite windows: the window pool, node chains, tile records, open and close, layouts and the class 7 moves.",
     "tile_objects": "Tile objects of the display engine: their tile buffer, bounds and VRAM addresses, uploads of their tiles, palettes and descriptors, and readers of object fields and tables; also the face sprite tables.",
     "tile_rows": "Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. Each routine has a 4-byte _Entry in front of it.",
