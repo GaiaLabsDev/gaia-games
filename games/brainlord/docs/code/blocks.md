@@ -180,9 +180,9 @@ Load events, tile triggers and text routines used in several areas
 | `$C2:93F9` | 619 | `events_2b_34` | yes |  | load events 2B (desert) and 34 (droog, platinum) |
 | `$C2:9742` | 237 | `events_24_to_3e` | yes |  | short load events 24, 2E, 2F, 30, 32, 36 to 38, 3E |
 | `$D4:37EA` | 1295 | `events_07_31` | yes |  | load events 07, 31 |
-| `$D4:3CF9` | 859 | `event_08` | yes |  | load event 08 |
-| `$D4:4054` | 825 | `event_10` | yes |  | load event 10 |
-| `$D4:438D` | 956 | `event_11` | yes |  | load event 11 |
+| `$D4:3CF9` | 859 | `boulder` | yes |  | load event 08 |
+| `$D4:4054` | 825 | `chasing_boulder` | yes |  | load event 10 |
+| `$D4:438D` | 956 | `fixed_slide_boulder` | yes |  | load event 11 |
 | `$D4:4749` | 651 | `events_09_20` | yes |  | load events 09, 20 |
 | `$D4:4C16` | 947 | `steered_platform` | yes |  | load event 1F |
 | `$D4:5E31` | 914 | `chests` | yes |  | load event 01 |
@@ -204,13 +204,13 @@ Used only in this area
 
 | Start | Bytes | Block | Movable | Scene | What it holds |
 |---|---|---|---|---|---|
-| `$C2:80DC` | 892 | `event_13` | yes |  | load event 13 |
+| `$C2:80DC` | 892 | `block_drop` | yes |  | load event 13 |
 | `$C2:9664` | 222 | `trigger_2d` | yes | castle_2 | tile trigger 2D |
 | `$C3:537F` | 2067 | `giant_skeleton` | yes |  | type 15 |
 | `$C3:9C83` | 612 | `pig_drummer_2` |  |  | type 22 |
-| `$D4:4FC9` | 719 | `event_14` | yes |  | load event 14 |
-| `$D4:5298` | 1131 | `event_15` | yes | castle_2 | load event 15 |
-| `$D4:5703` | 629 | `event_12` | yes | castle_1 | load event 12 |
+| `$D4:4FC9` | 719 | `ice_block` | yes |  | load event 14 |
+| `$D4:5298` | 1131 | `breakable_ice_block` | yes | castle_2 | load event 15 |
+| `$D4:5703` | 629 | `wandering_ice_block` | yes | castle_1 | load event 12 |
 | `$D4:5978` | 435 | `events_1b_1c` | yes |  | load events 1B, 1C |
 | `$D4:871E` | 420 | `boss_child_2c` | yes | castle_boss | type 2C |
 | `$D4:88C2` | 562 | `pig_drummer_3` |  |  | type 2E |

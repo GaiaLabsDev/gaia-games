@@ -1793,7 +1793,7 @@
                 "frame_def_143CDA": { "start": 1326298, "end": 1326329, "type": "frame_def" }
             }
         },
-        "event_08": {
+        "boulder": {
             "movable": true,
             "index": 3840,
             "parts": {
@@ -1801,28 +1801,28 @@
                 "push_block_shake_vertical_anim": { "start": 1326391, "end": 1326408, "type": "anim_def" },
                 "push_block_shake_horizontal_anim": { "start": 1326408, "end": 1326425, "type": "anim_def" },
                 "push_block_anim": { "start": 1326425, "end": 1326430, "type": "anim_def" },
-                "Event08": { "start": 1326430, "end": 1327156, "type": "Code" },
-                "event08_push_speeds": { "start": 1327156, "end": 1327172, "type": "Word" },
-                "event08_push_steps": { "start": 1327172, "end": 1327188, "type": "Word" }
+                "Boulder": { "start": 1326430, "end": 1327156, "type": "Code" },
+                "boulder_push_speeds": { "start": 1327156, "end": 1327172, "type": "Word" },
+                "boulder_push_steps": { "start": 1327172, "end": 1327188, "type": "Word" }
             }
         },
-        "event_10": {
+        "chasing_boulder": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event10": { "start": 1327188, "end": 1327981, "type": "Code" },
-                "event10_push_speeds": { "start": 1327981, "end": 1327997, "type": "Word" },
-                "event10_push_steps": { "start": 1327997, "end": 1328013, "type": "Word" }
+                "ChasingBoulder": { "start": 1327188, "end": 1327981, "type": "Code" },
+                "chasing_boulder_push_speeds": { "start": 1327981, "end": 1327997, "type": "Word" },
+                "chasing_boulder_push_steps": { "start": 1327997, "end": 1328013, "type": "Word" }
             }
         },
-        "event_11": {
+        "fixed_slide_boulder": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event11": { "start": 1328013, "end": 1328921, "type": "Code" },
-                "event11_slide_steps": { "start": 1328921, "end": 1328937, "type": "Word" },
-                "event11_push_speeds": { "start": 1328937, "end": 1328953, "type": "Word" },
-                "event11_push_steps": { "start": 1328953, "end": 1328969, "type": "Word" }
+                "FixedSlideBoulder": { "start": 1328013, "end": 1328921, "type": "Code" },
+                "fixed_slide_boulder_frames": { "start": 1328921, "end": 1328937, "type": "Word" },
+                "fixed_slide_boulder_push_speeds": { "start": 1328937, "end": 1328953, "type": "Word" },
+                "fixed_slide_boulder_push_steps": { "start": 1328953, "end": 1328969, "type": "Word" }
             }
         },
         "events_09_20": {
@@ -1944,11 +1944,11 @@
         }
     },
     "castle": {
-        "event_13": {
+        "block_drop": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event13": { "start": 164060, "end": 164952, "type": "Code" }
+                "BlockDrop": { "start": 164060, "end": 164952, "type": "Code" }
             }
         },
         "trigger_2d": {
@@ -1988,35 +1988,35 @@
                 "pig_drummer_2_near_box": { "start": 237279, "end": 237287, "type": "box" }
             }
         },
-        "event_14": {
+        "ice_block": {
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event14": { "start": 1331145, "end": 1331832, "type": "Code" },
-                "event14_push_speeds": { "start": 1331832, "end": 1331848, "type": "Word" },
-                "event14_push_steps": { "start": 1331848, "end": 1331864, "type": "Word" }
+                "IceBlock": { "start": 1331145, "end": 1331832, "type": "Code" },
+                "ice_block_push_speeds": { "start": 1331832, "end": 1331848, "type": "Word" },
+                "ice_block_push_steps": { "start": 1331848, "end": 1331864, "type": "Word" }
             }
         },
-        "event_15": {
+        "breakable_ice_block": {
             "scene": "castle_2",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event15": { "start": 1331864, "end": 1332899, "type": "Code" },
+                "BreakableIceBlock": { "start": 1331864, "end": 1332899, "type": "Code" },
                 "words_1456A3": { "start": 1332899, "end": 1332907, "type": "Word" },
                 "event15_block_slide_speeds": { "start": 1332907, "end": 1332923, "type": "Word" },
                 "event15_block_cell_offsets": { "start": 1332923, "end": 1332939, "type": "Word" },
                 "frame_def_1456CB": { "start": 1332939, "end": 1332981, "type": "frame_def" },
-                "castle_push_block_anim": { "start": 1332981, "end": 1332986, "type": "anim_def" },
-                "event15_hit_anim": { "start": 1332986, "end": 1332995, "type": "anim_def" }
+                "ice_block_anim": { "start": 1332981, "end": 1332986, "type": "anim_def" },
+                "breakable_ice_block_hit_anim": { "start": 1332986, "end": 1332995, "type": "anim_def" }
             }
         },
-        "event_12": {
+        "wandering_ice_block": {
             "scene": "castle_1",
             "movable": true,
             "index": 3840,
             "parts": {
-                "Event12": { "start": 1332995, "end": 1333588, "type": "Code" },
+                "WanderingIceBlock": { "start": 1332995, "end": 1333588, "type": "Code" },
                 "event12_block_speeds": { "start": 1333588, "end": 1333604, "type": "vector" },
                 "event12_block_probe_offsets": { "start": 1333604, "end": 1333620, "type": "vector" },
                 "event12_direction_bits": { "start": 1333620, "end": 1333624, "type": "Byte" }

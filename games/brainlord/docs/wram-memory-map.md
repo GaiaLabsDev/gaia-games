@@ -127,7 +127,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$036C` | `bg3_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036E` | `bg3_window_offset_y` | 2 | added to it; moves the windows in and out | `MenuFieldWatch`, `MenuFieldTalkStart` |
 | `$0370` | `shake_x` | 2 | added to the BG1 scroll | `WriteScrollRegisters`, `ItemWarpGateShake` |
-| `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `Event13LandShake` |
+| `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `BlockDropLandShake` |
 | `$0374` | `gold` | 3 | at most 9,999,999 | `GoldAdd`, `GoldPay` |
 | `$0376` | `gold_high` | 1 | third byte of `gold` | `GoldAdd`, `GoldPay` |
 | `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `native_nmi_00F74A` |
@@ -237,7 +237,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$08D1` | `magic_count` | 1 | field +`$51`: magics owned | `MagicAdd` |
 | `$08DC` | `player_condition` | 2 | field +`$5C`: bit 15 poisoned, 14 numbed (cured by the two herbs), 13 defense doubled, 12 attack doubled | `PlayerAttackPower`, `PlayerDefensePower` |
 | `$08E2` | `player_direction` | 1 | field +`$62`: bits 0–1 = up, right, down, left | `PlayerReachesObject` |
-| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `Event08BlockPushWait` |
+| `$08E4` | `player_push_block` | 1 | field +`$64`: not 0 = the player pushes a block; the blocks of the events `$08`, `$11`, `$12`, `$14` move then | `BoulderPushWait` |
 | `$08E7` | `player_push_flags` | 1 | field +`$67`: bit 0 = keep `player_push_x` and `player_push_y` for the next frame | `PlayerAndCompanionsRun` |
 | `$08E8` | `player_carrier` | 2 | field +`$68`: slot of the object the player stands on | `PlayerAndCompanionsRun` |
 | `$08EA` | `player_push_x` | 2 | field +`$6A`: speed given to the player by that object or a push | `PlayerAndCompanionsRun` |
