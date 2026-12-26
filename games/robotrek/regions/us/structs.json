@@ -572,5 +572,12 @@
             "Word",
             "Word"
         ]
+    },
+    "range-routine": {
+        "delimiter": 255,
+        "types": [
+            "Byte",
+            "&Code"
+        ]
     }
 }

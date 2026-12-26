@@ -110,7 +110,7 @@
                 "battle_spawn_lists": { "start": 229376, "end": 236651, "type": "&unk4" },
                 "code_list_039C6B": { "start": 236651, "end": 237904, "type": "&Code" },
                 "code_03A150": { "start": 237904, "end": 238457, "type": "Code" },
-                "unk15_03A379": { "start": 238457, "end": 240800, "type": "unk15" },
+                "unk15_03A379": { "start": 238457, "end": 240800, "type": "range-routine" },
                 "combo_step_routines": { "start": 240800, "end": 242288, "type": "combo-steps" },
                 "code_list_03B270": { "start": 242288, "end": 242640, "type": "&Code" },
                 "byte_03B3D0": { "start": 242640, "end": 242644, "type": "Byte" },
