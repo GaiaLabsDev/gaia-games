@@ -8060,9 +8060,16 @@
                 "anim_32CD0E": { "start": 3329294, "end": 3330016, "type": "anim_seq" }
             }
         },
+        "sprite_set_32D564": {
+            "origin": "sprite_set_32D564",
+            "parts": {
+                "binary_32D564": { "start": 3331428, "end": 3331444, "type": "&anim_seq" },
+                "frames_32D574": { "start": 3331444, "end": 3331446, "type": "&sprite_frame" },
+                "anim_32D576": { "start": 3331446, "end": 3332121, "type": "anim_seq" }
+            }
+        },
         "chunk_328000": {
             "parts": {
-                "binary_32D564": { "start": 3331428, "end": 3332121, "type": "Binary" },
                 "binary_32DFE0": { "start": 3334112, "end": 3335412, "type": "Binary" },
                 "binary_32EC53": { "start": 3337299, "end": 3337923, "type": "Binary" },
                 "binary_32FFF5": { "start": 3342325, "end": 3342336, "type": "Binary" }
