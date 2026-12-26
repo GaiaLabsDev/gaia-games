@@ -148,7 +148,7 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
 - `temp` + address (113): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, and the sprite build bytes of field_npc_sprites. Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $18FA.
-- `field` + address (40): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1806, $1836, $1845, $1847, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D9, $18DD, $18E6-$18E7, $18ED, $18FF.
+- `field` + address (39): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1806, $1836, $1845, $1847, $1880, $1883, $1885, $1887, $188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D9, $18DD, $18E6-$18E7, $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -263,6 +263,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$187E` | `$7E` | `npcTurn` | NPC slot a loop over the NPCs is at: NpcsPlaceOnMap counts it from 0, NpcPathStep moves one NPC per call and steps it on (0 to $1E, then 0), and the NPC step routines read it |
 | `$1881` | `$81` | `mapRowSource` | Map buffer a row is built from ($7E:6000 or $7E:2000) |
 | `$1889` | `$89` | `mapPlotMode` | Index into map_plot_modes |
+| `$188B` | `$8B` | `recordedTileBytes` | Bytes in use in the list of recorded event tiles at $153A: FieldCmd_Map clears it, MapPlotRecord and MapPlotPatternRecord add 4 per tile, MapRecordedTileFind searches up to it |
 | `$1890` | `$90` | `fromTileX` | Tile X a check or a map op starts at |
 | `$1892` | `$92` | `fromTileY` | Tile Y |
 | `$1894` | `$94` | `plotTile` | Tile value MapPlotSet writes |
