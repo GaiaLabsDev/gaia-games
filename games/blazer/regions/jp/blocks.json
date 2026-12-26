@@ -152,7 +152,7 @@
                 "native_mode_cop_005529": { "start": 21801, "end": 21949, "type": "Code" },
                 "CopFillerTable_3D_7F": { "start": 21949, "end": 22083, "type": "Word" },
                 "CopHandlerTable_80_B2": { "start": 22083, "end": 22185, "type": "&Code" },
-                "chunk_0056A9": { "start": 22185, "end": 22189, "type": "Binary" },
+                "Cop00_Yield": { "start": 22185, "end": 22189, "type": "Code" },
                 "code_0056AD": { "start": 22189, "end": 22216, "type": "Code" },
                 "Cop03_LoopStart": { "start": 22272, "end": 22399, "type": "Code" },
                 "code_00577F": { "start": 22399, "end": 22419, "type": "Code" },
@@ -206,8 +206,8 @@
                 "BitMaskTable": { "start": 25633, "end": 25641, "type": "Binary" },
                 "LookupInventoryEntry": { "start": 25641, "end": 26567, "type": "Code" },
                 "code_0067C7": { "start": 26567, "end": 26637, "type": "Code" },
-                "binary_00680D": { "start": 26637, "end": 26642, "type": "Binary" },
-                "binary_006812": { "start": 26642, "end": 26647, "type": "Binary" },
+                "gv_hdma_title_bgmode_00680D": { "start": 26637, "end": 26642, "type": "Binary" },
+                "gv_hdma_title_tm_006812": { "start": 26642, "end": 26647, "type": "Binary" },
                 "code_0068E8": { "start": 26856, "end": 27101, "type": "Code" },
                 "code_0069DD": { "start": 27101, "end": 27181, "type": "Code" },
                 "code_006A2D": { "start": 27181, "end": 27559, "type": "Code" },
@@ -314,26 +314,26 @@
         },
         "data_engine_tables": {
             "parts": {
-                "table_00F9F7": { "start": 63991, "end": 64007, "type": "Word" },
-                "table_00FA07": { "start": 64007, "end": 64023, "type": "Word" },
-                "table_00FA17": { "start": 64023, "end": 64039, "type": "Word" },
-                "table_00FA27": { "start": 64039, "end": 64119, "type": "Word" },
-                "table_00FA77": { "start": 64119, "end": 64127, "type": "Binary" },
-                "table_00FA7F": { "start": 64127, "end": 64171, "type": "Binary" },
-                "table_00FAAB": { "start": 64171, "end": 64215, "type": "Binary" },
-                "table_00FAD7": { "start": 64215, "end": 64303, "type": "Word" },
-                "table_00FB2F": { "start": 64303, "end": 64329, "type": "Word" },
-                "table_00FB88": { "start": 64392, "end": 64416, "type": "Address" },
-                "table_00FBA0": { "start": 64416, "end": 64440, "type": "Address" },
-                "table_00FBB8": { "start": 64440, "end": 64644, "type": "Word" },
-                "table_00FC84": { "start": 64644, "end": 64708, "type": "Binary" },
-                "table_00FCC4": { "start": 64708, "end": 64964, "type": "Binary" },
-                "table_00FDC4": { "start": 64964, "end": 65092, "type": "Binary" }
+                "WeaponIconPositions": { "start": 63991, "end": 64007, "type": "Word" },
+                "ArmorIconPositions": { "start": 64007, "end": 64023, "type": "Word" },
+                "MagicIconPositions": { "start": 64023, "end": 64039, "type": "Word" },
+                "ItemIconPositions": { "start": 64039, "end": 64119, "type": "Word" },
+                "SwitchBitMasks": { "start": 64119, "end": 64127, "type": "Binary" },
+                "PlayerFacingByAnim": { "start": 64127, "end": 64171, "type": "Binary" },
+                "PlayerMoveDirByAnim": { "start": 64171, "end": 64215, "type": "Binary" },
+                "WeaponYOffsetByAnim": { "start": 64215, "end": 64303, "type": "Word" },
+                "GaugeColorLadder": { "start": 64303, "end": 64329, "type": "Word" },
+                "MagicGraphicsPointers": { "start": 64392, "end": 64416, "type": "Address" },
+                "MagicPalettePointers": { "start": 64416, "end": 64440, "type": "Address" },
+                "LevelExpThresholds": { "start": 64440, "end": 64644, "type": "Word" },
+                "SineTable": { "start": 64644, "end": 64708, "type": "Binary" },
+                "SineTableTail": { "start": 64708, "end": 64964, "type": "Binary" },
+                "CircleHalfWidths": { "start": 64964, "end": 65092, "type": "Binary" }
             }
         },
         "unmapped_00BA0D": {
             "parts": {
-                "table_00FB49": { "start": 64329, "end": 64392, "type": "Address" },
+                "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" },
                 "binary_00FE44": { "start": 65092, "end": 65536, "type": "Binary" }
             }
         },
@@ -465,12 +465,6 @@
                 "code_01AD68": { "start": 109928, "end": 110092, "type": "Code" },
                 "code_01AE0C": { "start": 110092, "end": 110282, "type": "Code" },
                 "code_01AF6B": { "start": 110443, "end": 110512, "type": "Code" },
-                "binary_01AFD1": { "start": 110545, "end": 110610, "type": "Binary" },
-                "binary_01B012": { "start": 110610, "end": 110627, "type": "Binary" },
-                "binary_01B023": { "start": 110627, "end": 110708, "type": "Binary" },
-                "binary_01B074": { "start": 110708, "end": 110765, "type": "Binary" },
-                "binary_01B0AD": { "start": 110765, "end": 110774, "type": "Binary" },
-                "binary_01B0B6": { "start": 110774, "end": 110791, "type": "Binary" },
                 "code_01B19B": { "start": 111003, "end": 111020, "type": "Code" },
                 "code_01B1D1": { "start": 111057, "end": 111074, "type": "Code" },
                 "code_01B209": { "start": 111113, "end": 111261, "type": "Code" },
@@ -1359,7 +1353,13 @@
         },
         "gv_multi_area_actors": {
             "parts": {
-                "binary_01AFB0": { "start": 110512, "end": 110545, "type": "Binary" },
+                "gv_push_zones_underground_west_01AFB0": { "start": 110512, "end": 110545, "type": "unk16" },
+                "gv_push_zones_underground_east_01AFD1": { "start": 110545, "end": 110610, "type": "unk16" },
+                "gv_push_zones_paintings_1_01B012": { "start": 110610, "end": 110627, "type": "unk16" },
+                "gv_push_zones_paintings_2_01B023": { "start": 110627, "end": 110708, "type": "unk16" },
+                "gv_push_zones_paintings_3_01B074": { "start": 110708, "end": 110765, "type": "unk16" },
+                "gv_push_zones_paintings_4_01B0AD": { "start": 110765, "end": 110774, "type": "unk16" },
+                "gv_push_zones_metal_mantis_01B0B6": { "start": 110774, "end": 110791, "type": "unk16" },
                 "gv_obj_bg2_scroll_drift_01B155": { "start": 110933, "end": 110968, "type": "Code" }
             }
         },
@@ -1563,7 +1563,7 @@
                 "ms_effect_hdma_bg2_shear_022295": { "start": 139925, "end": 140130, "type": "Code" },
                 "word_022362": { "start": 140130, "end": 140194, "type": "Word" },
                 "ms_effect_hdma_coldata_gradient_0223E2": { "start": 140258, "end": 140284, "type": "Code" },
-                "data_0223FC": { "start": 140284, "end": 140325, "type": "Binary" }
+                "ms_hdma_coldata_table_0223FC": { "start": 140284, "end": 140325, "type": "Binary" }
             }
         },
         "ms_multi_area_enemies": {
