@@ -87,7 +87,7 @@ LDA $2C : STA $02,S : RTI
 
 When `$0B12` is negative (special mode), DA uses a different calculation:
 - Computes grid position similar to the main path
-- Calls `code_04812A` to get collision/facing data
+- Calls `NextRandom` to get collision/facing data
 - May flip `$0A` bit `#$4000` (facing direction) based on position comparison
 - Used in cinematic or battle-mode positioning
 

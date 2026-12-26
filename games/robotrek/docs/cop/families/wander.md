@@ -12,7 +12,7 @@ Random walk inside a cell rectangle, optional custom walk/bounce anim bases, and
 
 - Absolute `$0004`/`$0006` — anim bias scratch (**not** DP `$04`/`$06`)
 - `$7F101A,X` — move / step profile (`[2A]`)
-- PRNG via `code_04812A` (`$0529`–`$0538`)
+- PRNG via `NextRandom` (`$0529`–`$0538`)
 
 ## Family notes
 
@@ -53,7 +53,7 @@ CopWanderRect {
 
   loc_00A7D7:                 ; ← [29] joins here
     ; cellX = (spriteX - 8) >> 4 ; cellY = (spriteY - 16) >> 4
-    JSL $@code_04812A         ; PRNG (LFSR over $0529..)
+    JSL $@NextRandom         ; PRNG (LFSR over $0529..)
     BIT #$0004
     BNE bounce                ; ~25%: skip move, play bounce anim
 
@@ -118,7 +118,7 @@ Wide rects (`#00,#3E,#00,#3E`) = nearly free roam; tight rects pin NPCs to a hal
 | Item | Value |
 |------|-------|
 | Suggested alias | `wander_rect #xmin,#xmax,#ymin,#ymax` |
-| PRNG | `code_04812A` — bit2 ≈ idle tick; bits0–1 = facing |
+| PRNG | `NextRandom` — bit2 ≈ idle tick; bits0–1 = facing |
 | Anim (default) | walk = `facing+4`; bounce via `word_01C78D` |
 
 - **WRAM:** `$00`/`$02`/`$0C`/`$1C`/`$1E`/`$10`/`$28`, temps `$30`–`$36`, abs `$0004`/`$0006`

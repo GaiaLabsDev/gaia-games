@@ -680,7 +680,7 @@ CopBranchIfRelYFacing {
 
 #### COP [16] — `branch_if_actor_at_xy` (exact position of actor slot N)
 
-- **Confidence:** high (handler + `code_00E524` / `code_0480FA`; **0** call sites)
+- **Confidence:** high (handler + `code_00E524` / `Multiply8x8`; **0** call sites)
 - **Preferred name:** `branch_if_actor_at_xy`
 - **Aliases:** `branch_if_slot_at_xy_facing`, `branch_if_actor_at_xy_facing`
 - **Handler:** `CopBranchIfActorAtXy` @ `extracted/system/chunk_008000.asm:4958-4997`
@@ -786,5 +786,5 @@ COP [16] ( #02, #07, #1C, #01, &code_talk )
 | vs `[10]` | Player snapshot vs arbitrary actor slot |
 | vs `[17]` | Read test vs write teleport (same XY/facing packing) |
 
-- **JSR:** `ReadOperandByteSx16`, `code_00E524` → `code_0480FA` (WRMPY × `$38`)
+- **JSR:** `ReadOperandByteSx16`, `code_00E524` → `Multiply8x8` (WRMPY × `$38`)
 - **Source examples:** none in extracted corpus

@@ -1,4 +1,13 @@
 {
     "AllocateActorSlot": "Pops a free actor slot from the stack of free slots at ($56) (D = 0): Y = slot, carry clear. Carry set and Y = $1FC0 when none is left.",
-    "FreeActorSlot": "Pushes slot X back onto the free-slot stack at ($56)."
+    "DisableNmi": "NMITIMEN = $01: NMI off, automatic pad reading on.",
+    "Divide16By8": "Divides Y by the low byte of A with the hardware divider: Y = quotient, A = remainder.",
+    "EnableNmi": "NMITIMEN = $81: NMI on, automatic pad reading on.",
+    "ForceBlankOff": "INIDISP = $00: display on, brightness 0.",
+    "ForceBlankOn": "INIDISP = $80: forced blank.",
+    "FreeActorSlot": "Pushes slot X back onto the free-slot stack at ($56).",
+    "Multiply8x8": "A = low byte of A times high byte of A, with the PPU multiplier.",
+    "NextRandom": "Steps the additive generator in $0529-$0539 (16 bytes, each added to the next, then the whole number incremented) and returns the new byte $052A in A. COP $31 (CopRngTick) calls it; scripts read $052A afterwards.",
+    "WaitFrameReadPad": "Waits for the next NMI (RDNMI bit 7), then turns the raw pad word padRaw into the game's buttons: the face and shoulder bits go through the button configuration at $067A-$0684 into padMapped. padPressed is padMapped without the buttons still held from before ($056A); held buttons come back after 30 frames and then every 7 (auto-repeat, counter $0570).",
+    "WaitFrames": "Calls WaitFrameReadPad A times."
 }

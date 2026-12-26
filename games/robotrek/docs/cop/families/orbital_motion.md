@@ -97,7 +97,7 @@ Converts the byte-level accumulators in `$34`/`$35` to world X/Y coordinates usi
 | `$37` | `$7F0032,X` hi byte | Multiply operand (radius) |
 | `Y` | `$7F0036,X` | Target entity pointer |
 
-Tables: `byte_01CA81` (sine), `byte_01CAC1` (cosine). Uses `code_0480FA` for 8×8 signed multiply. Result written to `$0000,Y` (X position) and `$0002,Y` (Y position) of the target entity.
+Tables: `byte_01CA81` (sine), `byte_01CAC1` (cosine). Uses `Multiply8x8` for 8×8 signed multiply. Result written to `$0000,Y` (X position) and `$0002,Y` (Y position) of the target entity.
 
 ### Operands
 
@@ -174,7 +174,7 @@ loop:
 
 2. **Accumulator model**: The four bytes at `$7F0032`–`$7F0035` form a 4-component accumulator. Each F9 call adds per-byte deltas, allowing independent control of angle and radius components.
 
-3. **Sine/cosine conversion**: `code_03CE6D` converts accumulators to Cartesian X/Y via ROM lookup tables (`byte_01CA81`/`byte_01CAC1`) and hardware multiply (`code_0480FA`). This produces smooth curved trajectories.
+3. **Sine/cosine conversion**: `code_03CE6D` converts accumulators to Cartesian X/Y via ROM lookup tables (`byte_01CA81`/`byte_01CAC1`) and hardware multiply (`Multiply8x8`). This produces smooth curved trajectories.
 
 4. **Self-re-executing**: F9 saves its own instruction address minus 2 as the resume point, causing it to re-execute on the next tick until `$30` reaches zero.
 

@@ -1,4 +1,13 @@
 {
+    "294912": "WaitFrameReadPad",
+    "295098": "EnableNmi",
+    "295115": "DisableNmi",
+    "295128": "ForceBlankOff",
+    "295141": "ForceBlankOn",
+    "295154": "WaitFrames",
+    "295162": "Multiply8x8",
+    "295185": "Divide16By8",
+    "295210": "NextRandom",
     "295406": "AllocateActorSlot",
     "295435": "FreeActorSlot",
     "314875": "code_04CDFB"

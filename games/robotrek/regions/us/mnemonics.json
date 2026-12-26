@@ -5,6 +5,9 @@
     "205": "currentTask",
     "208": "deferredTask",
     "209": "taskEntry",
+    "1376": "padMapped",
+    "1378": "padPressed",
+    "1382": "padRaw",
     "3828": "actorListFirst",
     "3830": "actorListLast"
 }

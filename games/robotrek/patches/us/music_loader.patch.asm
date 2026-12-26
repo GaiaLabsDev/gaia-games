@@ -101,7 +101,7 @@ code_049104! {
 
   bgm_halt:
     LDA #$01
-    JSL $@code_0480F2
+    JSL $@WaitFrames
     
   loc_048CB6!:
     LDA #$F0
@@ -111,11 +111,11 @@ code_049104! {
     ;LDA $APUIO0
     ;BNE loc_048CBB
     LDA #$02
-    JSL $@code_0480F2
+    JSL $@WaitFrames
     LDA #$FF
     STA $APUIO0
     LDA #$02
-    JSL $@code_0480F2
+    JSL $@WaitFrames
     
   bgm_init:
     LDA $0874
@@ -131,7 +131,7 @@ code_049104! {
     ;LDA #$01
     ;STA $0874
     LDA #$03
-    JSL $@code_0480F2
+    JSL $@WaitFrames
     LDA $086E
     STA $APUIO0
     CLC 
