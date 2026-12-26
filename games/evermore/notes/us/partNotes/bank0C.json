@@ -1,7 +1,6 @@
 {
+    "aligned_line_code_handlers": "Control code handlers (code AND $7F, times 2) of code_0CA17F, which prints a line from the buffer at $05B1 after centring it (box flag $10) or aligning it right (flag $20). Same 42-entry layout as word_print_code_handlers.",
     "binary_0C84D8": "177 bytes falling from $FF to $01 (a curve, steep at first). Read by code_0C8589 as LDA music_ids+$92,X with X the square root of a squared distance (Isqrt16); the high byte of that word is a curve byte, so the curve gives a value that falls with distance, likely the volume of a sound by how far away it is (not checked by ear).",
-    "binary_0C9EFA": "Jump table of the reader before code_0C9EA3 (byte AND $7F, times 2; 42 entries, $1A-$20 zero); same layout as binary_0C9F8F, for another pass over the text.",
-    "binary_0C9F8F": "Jump table of the text reader at loc_0C9F82 (the code byte AND $7F, times 2; 42 entries, $1A-$20 are zero, so unused). Entries 1-4 push the current text pointer and continue from another source: 1 the RAM buffer $7E:2210, 2 the buffer $7E:2234, 3 player_3_text, 4 player_4_text. What the two buffers hold is not checked yet (the entered names would fit).",
     "binary_0CAC11": "An RTL that nothing reaches: the routine before it ends with a JML.",
     "binary_0CAC5E": "11 pointers into bank $C4 (graphics), indexed by $0B17: code_0CAC16 sends 160 bytes from the chosen one to VRAM word address $0B80, then uploads again from 96 bytes further on (that second upload not read). The 11 pointers after it (binary_0CAC74) are the matching palettes of 4 colours.",
     "binary_0CAC74": "11 pointers into bank $C4 (some repeat): the 4-colour palettes that code_0CAC16 sends to CGRAM, by the same index $0B17 as binary_0CAC5E.",
@@ -9,7 +8,10 @@
     "binary_0CD029": "Entry 0 of the jump table at $0C:D02B: its value $E8BC lands inside ScriptOpResetGame, not on a routine, so index 0 seems unused (the index comes from byte 3 of a record, not read yet).",
     "binary_0CD880": "16 zero bytes between two routines. No reader found.",
     "binary_0CE37B": "Five pointers into bank $8E (0 = none), indexed by $0E6C in the script op before ScriptOpScreenShake and in a second reader at $0C:EFB0; the chosen one goes to $97 with bank $8E. What the bank $8E data is was not read.",
+    "bit_field_shift_entries": "8 entry points, picked by 8 minus the field width at $14 (set from $0FC4 by code before code_0C9BCA): each shifts the value right so that a field of that many bits is left.",
     "bit_masks_16_high_first": "The 16 word bit masks from $8000 down to $0001, read by code_0C98FD with LDA long,X.",
+    "bit_offset_shift_entries": "8 entry points, picked by the bit offset at $0A (0-7): each shifts the word read from [$36] left by that many bits before the stream reader takes its next bits.",
+    "bitstream_command_handlers": "32 handlers picked by the top 5 bits of the next bits of a stream at [$36] (code_0C9BCA: XBA, AND $F8, LSR, LSR). The decoder writes to bank $7F with mapRowStride as its row length; what the stream holds is not settled.",
     "boy_attack_curve": "Boy attack at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_defense_curve": "Boy defense at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
     "boy_evade_curve": "Boy evade at each level: 111 words, index = level × 2 (level 0 to 110; the last ten are reached only with the 5-level flag). Read by BoyStatsUpdate.",
@@ -36,7 +38,7 @@
     "MapTileDraw": "Draws map tile A to VRAM at $2E through map_tile_table. The first byte of a tile picks its form: bit 7 set goes to $8C:C9C0; otherwise bit 6 and the low 6 bits choose between a DMA fill and copied data (not fully traced).",
     "music_ids": "75 words: the music track for a number, read by ScriptOpPlayMusic and passed to code_0C828F, which keeps it in $0E4D and loads it (MusicLoad); $FFFF means none.",
     "MusicLoad": "Sends music number A (1-70) to the sound CPU from music_table, unless it is the one already loaded ($0E4B); 0 does nothing.",
-    "name_buffer_pointers": "Two long pointers to RAM, $7E:2210 and $7E:2234. ScriptOpNameInput takes a word operand (0 or 3) and uses the pointer there as the buffer the entered text goes to. The text reader's control codes 1 and 2 (binary_0C9F8F) print from the same two buffers.",
+    "name_buffer_pointers": "Two long pointers to RAM, $7E:2210 and $7E:2234. ScriptOpNameInput takes a word operand (0 or 3) and uses the pointer there as the buffer the entered text goes to. The text reader's control codes 1 and 2 (word_print_code_handlers) print from the same two buffers.",
     "name_entry_letters": "73 character codes, one per cell of a letter grid: A-Z, 1-9, 0, a-z, then , . ! ' - & # and a space, $7F and $7E (two special cells, purpose not read), and 0 at the end. code_0CB81A and code_0CBAAB read it with LDA long,X while a cursor moves with pad repeat; that the grid is the one for entering names is likely but not checked in the game.",
     "null_life_ptr_error_text": "A debug message left in the game, printed by code_0CD9C4 (through code_0CC521) for a script command that finds no object.",
     "pad_0CB3B6": "A $00 byte between code_0CB29E and the first IRQ handler.",
@@ -68,6 +70,7 @@
     "ScriptOpUnused": "STP: an opcode without a handler stops the CPU.",
     "ScriptOpYield": "Opcodes $38 and $3A: stop the loop for this frame; the script goes on from the next opcode later.",
     "ScriptRun": "Runs a script from the record at Y: takes the 3-byte script address from Y+0..2 into scriptPtr and sets Y+3 to 2. Each step reads one opcode byte at scriptPtr, advances the pointer and calls the handler from script_opcode_table. A handler returns with carry set to go on with the next opcode, carry clear to stop. On stop the pointer is written back to the record at $7E, unless its bank and high byte are 0. Seen in the emulator running scripts in bank $92.",
+    "single_code_handlers": "Control code handlers of code_0CA3AF, which prints one code given in A (0 returns; codes below $84 go to code_0CA4FE). Called from many menus in bank $0D. Same 42-entry layout.",
     "sound_effect_ids": "112 words: the sound effect that a sound number of the scripts plays. Readers in banks $0C, $0F, $10 and $11 index it (byte or byte times 2) and pass the value to code_0C82DC, which keeps it in $0E4F and starts it with SoundCommand 4; $FFFF means no sound. Bank $0F also reads entries 96 and 98 directly (+$C0, +$C4).",
     "SoundCommand": "Sends the command in A to the sound driver through $2140 and $2142 (from the Casual Run notes; not traced in detail).",
     "SoundUploadDriver": "Sends spc_driver to the sound CPU, then more data through SpcUploadFromTable and SoundCommand.",
@@ -79,5 +82,7 @@
     "tilemap_command_table": "The 16 handlers of the command nibbles in a packed map tile piece (see MapTileDraw); the reader masks the nibble times 2 with $1E, so all 16 are used.",
     "tilemap_zero_word": "The zero word that MapTileDraw sends to VRAM with a fixed-source DMA (mode $09) to fill a run of the tilemap with $0000.",
     "trade_goods_title_text": "Title text, loaded with LDA # by the routine before it.",
-    "VramStoreRun": "32 STX $18 in a row: with the direct page at $2100 each writes a word to VRAM. code_0CCC62 pushes $CCF1 minus twice the count and returns into the run, so the jump lands n stores before its end at $CCF2."
+    "VramStoreRun": "32 STX $18 in a row: with the direct page at $2100 each writes a word to VRAM. code_0CCC62 pushes $CCF1 minus twice the count and returns into the run, so the jump lands n stores before its end at $CCF2.",
+    "word_measure_code_handlers": "Jump table of the reader before code_0C9EA3 (byte AND $7F, times 2; 42 entries, $1A-$20 zero); same layout as word_print_code_handlers, for another pass over the text.",
+    "word_print_code_handlers": "Jump table of the text reader at loc_0C9F82 (the code byte AND $7F, times 2; 42 entries, $1A-$20 are zero, so unused). Entries 1-4 push the current text pointer and continue from another source: 1 the RAM buffer $7E:2210, 2 the buffer $7E:2234, 3 player_3_text, 4 player_4_text. What the two buffers hold is not checked yet (the entered names would fit)."
 }
