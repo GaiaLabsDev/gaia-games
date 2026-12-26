@@ -3666,12 +3666,7 @@
             "SoundBlock[@0]"
         ]
     },
-    "MapWordList": {
-        "types": [
-            "Byte",
-            "Word[@0]"
-        ]
-    },
+    "MapWordList": {"types":["Byte","Word[@0]"]},
     "MapAnimStep": {
         "types": [
             "Byte",
@@ -3957,6 +3952,14 @@
         "parent": "ObjectScript",
         "discriminator": 205,
         "types": [
+            "Word"
+        ]
+    },
+    "MapWordPair": {
+        "types": [
+            "Byte",
+            "Word",
+            "Word",
             "Word"
         ]
     }
