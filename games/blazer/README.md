@@ -10,7 +10,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | LoROM SlowROM, 1 MiB | LoROM SlowROM, 1 MiB |
 | SHA-1 | `f2832eb02547c39cae3bdaab5c2a53e4f8b31810` | `9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e` |
 
-**State:** `us` passes the byte-exact test and is mapped, named and documented in full. `jp` is unfinished: it extracts but does not rebuild yet.
+**State:** `us` passes the byte-exact test and is mapped, named and documented in full. `jp` passes the test too; its mapping is still in progress.
 
 - [docs/README.md](docs/README.md): the documentation: code, COP commands, worlds, sound engine, RAM
 - [NOTICE.md](NOTICE.md): licenses, and what belongs to the rights holders
