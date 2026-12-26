@@ -1310,7 +1310,7 @@
                 "formation_fixed": { "start": 983816, "end": 984072, "type": "Word" }
             }
         },
-        "display_unread_data": {
+        "monster_data": {
             "scene": "display_objects",
             "parts": {
                 "formation_cell_tables": { "start": 984072, "end": 985096, "type": "Byte" },

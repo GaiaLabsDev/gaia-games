@@ -106,6 +106,7 @@
     "display_object_lookup_buckets": "formation_value_thresholds",
     "display_object_lookup_tables": "formation_tables",
     "display_object_lookup_words": "formation_fixed",
+    "display_unread_data": "monster_data",
     "do_script_011CA0": "sprite_window_close_script",
     "face_sprite_mask": "sprite_layouts",
     "field1800": "temp1800",
