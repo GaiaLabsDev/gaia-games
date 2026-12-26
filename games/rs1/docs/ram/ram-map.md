@@ -148,7 +148,7 @@ The code runs with D = $1200 in banks $00 and $03, $1800 in the bank $01 field c
 Neutral names, by rule 2 of the plan (no evidence, no name):
 
 - `temp` + address (113): scratch bytes that unrelated routines share, mostly $121C-$1267 (text, menus, battle, title, opening and ending all use them for their own counters and pointers), the multiply and divide bytes of the event code, and the sprite build bytes of field_npc_sprites. Addresses: $121C-$1232, $1234-$1236, $1238-$123A, $123C-$1249, $124B-$1259, $125B, $125D-$1265, $1267, $1269-$126E, $1272, $1274-$1276, $1278-$127A, $127C-$1282, $1284-$1286, $1288, $128A, $1291, $1293-$1295, $12FD-$12FE, $1862, $1864, $1866, $1868, $186A, $186C, $186E, $1870, $1872, $1874, $1876, $1878, $18FA.
-- `field` + address (43): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1805-$1806, $181B, $1836, $1845, $1847, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D9, $18DD, $18E6-$18E7, $18ED, $18FD, $18FF.
+- `field` + address (40): field variables (D = $1800) whose role is not read yet. Addresses: $1800, $1802, $1806, $1836, $1845, $1847, $1880, $1883, $1885, $1887, $188B-$188C, $1896, $1899, $189B, $189D, $189F, $18A2, $18A4, $18A6, $18A8, $18B4-$18B8, $18C2, $18C4, $18C6, $18C8, $18CA, $18CC, $18D0, $18D2, $18D9, $18DD, $18E6-$18E7, $18ED, $18FF.
 - `unknown` + address and `sound` + address: one writer or one reader only, or a role not read yet.
 
 | Address | D offset | Name | What it is |
@@ -218,6 +218,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$17C0` | `$C0` | `sampleDirList` | Samples for the directory |
 | `$17E0` | `$E0` | `samplesNeeded` | Samples the song needs |
 | `$1804` | `$04` | `fieldFlags` | Field state bits: bit 7 input on, bit 6 layer mode |
+| `$1805` | `$05` | `stepScrollLeft` | Pixels of scroll left in the current step: the leader step routines set it to $10, the scroll handlers do nothing at 0 and take stepSpeed off it |
 | `$1807` | `$07` | `stepSpeed` | Pixels per frame of a step (1 or 2) |
 | `$1808` | `$08` | `fieldHandlerIndex` | Index into field_scroll_handlers and field_input_handlers |
 | `$180A` | `$0A` | `fieldFrameMode` | Index into field_frame_modes |
@@ -229,6 +230,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$1814` | `$14` | `layerRedrawRow` | Row count of FieldLayerRowRedraw |
 | `$1818` | `$18` | `vramQueueFlags` | Tile queue slots waiting for FieldVramQueueStep |
 | `$181A` | `$1A` | `leaderTileBits` | Bits of the tile under the leader (LeaderTileBitsUpdate) |
+| `$181B` | `$1B` | `framesSinceStep` | Frames since the last finished step: FieldFrameCountersStep counts it up, PartyStepCheck clears it; LeaderSpriteAttrSet and FieldVramQueueStep compare it with 7 and $F |
 | `$181C` | `$1C` | `walkAnimCounter` | Frame counter 0 to 16 of the walk animation |
 | `$181D` | `$1D` | `tileAnimTimer` | Timer of MapTileAnimStep |
 | `$181F` | `$1F` | `leaderTileKind` | Tile kind under the leader; bits 2-3 set the step speed |
@@ -288,6 +290,7 @@ Neutral names, by rule 2 of the plan (no evidence, no name):
 | `$18F0` | `$F0` | `pendingFieldCommand` | Field command run after the delay (to $15F0) |
 | `$18F6` | `$F6` | `fieldCommandRun` | Not 0 while a field command runs (FieldEventRun loops) |
 | `$18F7` | `$F7` | `fieldCommandDelay` | Frames before pendingFieldCommand |
+| `$18FD` | `$FD` | `npcFacingSaved` | Facing (bits 0-1) of the NPC $15F9 before an event turned it: bit 7 set when saved (FieldNpcEventStart, Field_FaceParty), bit 6 asks FieldCmd_Kind0to3 to turn it back after the text; Field_FaceRestore and EventFacingReset read it |
 | `$18FE` | `$FE` | `mapExitCommand` | Field command of the map's exit (FieldButtonX) |
 
 ## Display engine RAM at $7F:8020 (2026-12-25)
