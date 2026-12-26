@@ -1,4 +1,6 @@
 {
+    "binary_108E68": "6 handlers picked by $7E:241F times 2, called from code_1094CD and code_109876.",
+    "binary_108E74": "6 handlers picked by $7E:241F times 2, called from code_108E90; the same index as binary_108E68.",
     "binary_109649": "460 bytes of small values that rise and fall in runs (14 11 10 10 ... 10 11 14, then 13 10 0F ... 01 00): shapes of widths or offsets per line, probably window or mask outlines. No reader found by its address; settled by the routine that reads it.",
     "binary_10A7EB": "8,640 bytes that look like 15-bit colours: of 4,320 words only 16 have bit 15 set, and 8,640 = 270 x 32 bytes, so probably 270 palettes of 16 colours. No reader found by its address (no $A7EB operand in the ROM): something reaches it through a pointer or a computed base. Settled by finding that reader, or by a CGRAM write from it in the emulator.",
     "binary_10D441": "16 entries of 4 bytes: a long pointer into WRAM bank $7E ($7E:6187-$7E:66D1) and a 0 byte; read two words at a time by the code after it (LDA binary_10D441,X / +2,X). What the WRAM blocks hold is open.",
