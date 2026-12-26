@@ -1750,12 +1750,12 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E0C4 | `Bank09_AllocDisplayObject` | `AllocDisplayObject` | `AllocDisplayObject` | kept |
 | $E128 | `Bank09_GetChildSpriteRecord` | `GetChildSpriteRecord` | `GetChildSpriteRecord` | kept |
 | $E144 | `Bank09_ComputePaletteAddress` | `SpriteLayoutAddress` | `SpriteLayoutAddress` | kept |
-| $E1BF | `Bank09_QueuePaletteUpload` | `QueuePaletteUpload` | `QueuePaletteUpload` | kept |
+| $E1BF | `Bank09_QueuePaletteUpload` | `SheetTileCopy` | `SheetTileCopy` | kept |
 | $E204 | `Bank09_ComputePaletteSlot` | `FieldSpriteSheetPointer` | `FieldSpriteSheetPointer` | read (was ComputePaletteSlot until 2026-12-26) |
 | $E253 | `Bank09_BuildDisplayObject` | `BuildDisplayObject` | `BuildDisplayObject` | kept |
 | $E323 | `Bank09_BuildDisplayObjectPair` | `BuildDisplayObjectPair` | `BuildDisplayObjectPair` | kept |
 | $E373 | `Bank09_Thunk_E373` | `UploadDescriptorToVram_Entry` | `UploadDescriptorToVram_Entry` | kept |
-| $E377 | `Bank09_UploadDescriptorToVram` | `UploadDescriptorToVram` | `UploadDescriptorToVram` | kept |
+| $E377 | `Bank09_UploadDescriptorToVram` | `ObjectPaletteCopy` | `ObjectPaletteCopy` | kept |
 | $E3DD | `Bank09_QueueDescriptorUpload` | `QueueDescriptorUpload` | `QueueDescriptorUpload` | kept |
 | $E406 | `Bank09_Thunk_E406` | `CreateDisplayObject_Entry` | `CreateDisplayObject_Entry` | kept |
 | $E40A | `Bank09_CreateDisplayObject` | `CreateDisplayObject` | `CreateDisplayObject` | kept |
@@ -1818,7 +1818,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $EE66 | `Bank09_TwoPhasePaletteOpFirstPass` | `TwoPhasePaletteOpFirstPass` | `TwoPhasePaletteOpFirstPass` | kept |
 | $EE9C | `Bank09_Thunk_EE9C` | `TwoPhasePaletteOpBFirstPass_Entry` | `TwoPhasePaletteOpBFirstPass_Entry` | kept |
 | $EEA0 | `Bank09_TwoPhasePaletteOpBFirstPass` | `TwoPhasePaletteOpBFirstPass` | `TwoPhasePaletteOpBFirstPass` | kept |
-| $EED4 | `Bank09_TransferToVram` | `TransferToVram` | `TransferToVram` | kept |
+| $EED4 | `Bank09_TransferToVram` | `MemCopyChunked` | `MemCopyChunked` | kept |
 | $EF4E | `Bank09_Thunk_EF4E` | `InitTileBuffer_Entry` | `InitTileBuffer_Entry` | kept |
 | $EF52 | `Bank09_InitTileBuffer` | `InitTileBuffer` | `InitTileBuffer` | kept |
 | $EFA2 | `Bank09_AllocTileBufferSlot` | `AllocTileBufferSlot` | `AllocTileBufferSlot` | kept |

@@ -4,6 +4,7 @@
     "display_object_movement": "Bodies of the display script ops that move an object (up, down, left, right, by signed pairs), the animation tick, and the two-phase palette op.",
     "display_object_palettes": "Bodies of the display script palette op PaletteB, ObjectSpriteRebuild (the sprite of a display object rebuilt from a layout), linked sprites and object counters.",
     "display_object_pool": "The display object table (displayObjectTable): allocate an object, build its sprite pair and palette, and queue its descriptor for upload to VRAM.",
+    "mem_copy_chunked": "MemCopyChunked: the block copy of the display engine (MVN between any two banks), used to fill and copy the $7F buffers (tiles, palettes, the sprite buffer to the OAM shadow at $1A00). The block was called vram_transfers: it writes no VRAM.",
     "oam_sprites": "The sprite records of the display engine (spriteRecords): allocate, change and free them, and rebuild and upload the OAM shadow (oamShadow) when one changed.",
     "palette_buffers": "Rotate, save and restore of the two palettes whose addresses are in palette819A and palette819C, and the queue of their rows for upload.",
     "palette_slots": "The palette shadow of the display engine (paletteShadow): claim and free a 32-byte palette, queue it for CGRAM, rotate it, save and restore it from its backup.",
@@ -12,6 +13,5 @@
     "tile_objects": "Tile objects of the display engine: their tile buffer, bounds and VRAM addresses, uploads of their tiles, palettes and descriptors, and readers of object fields and tables; also the face sprite tables.",
     "tile_rows": "Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. Each routine has a 4-byte _Entry in front of it.",
     "tilemap_buffers": "Tilemap buffers: tile slots, tilemap blocks, tilemap addresses and regions.",
-    "vram_transfer_queue": "The VRAM transfer queue of the display engine: up to 8 entries are committed (CommitTransferEntry), sent to VRAM by the IRQ (ProcessTransferQueue) and released afterwards.",
-    "vram_transfers": "TransferToVram: the DMA that sends a buffer of bank $7F to VRAM, for the transfer queue."
+    "vram_transfer_queue": "The VRAM transfer queue of the display engine: up to 8 entries are committed (CommitTransferEntry), sent to VRAM by the IRQ (ProcessTransferQueue) and released afterwards."
 }

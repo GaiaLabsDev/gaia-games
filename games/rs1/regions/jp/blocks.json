@@ -1094,12 +1094,12 @@
                 "Class2MoveUp_Entry": { "start": 322369, "end": 323284, "type": "Code" }
             }
         },
-        "vram_transfers": {
+        "mem_copy_chunked": {
             "scene": "display_objects",
             "parts": {
-                "TransferToVram": { "start": 323284, "end": 323365, "type": "Code" },
-                "TransferToVram_AfterMove": { "start": 323365, "end": 323394, "type": "Code" },
-                "TransferToVram_Exit": { "start": 323394, "end": 323406, "type": "Code" }
+                "MemCopyChunked": { "start": 323284, "end": 323365, "type": "Code" },
+                "MemCopyChunked_AfterMove": { "start": 323365, "end": 323394, "type": "Code" },
+                "MemCopyChunked_Exit": { "start": 323394, "end": 323406, "type": "Code" }
             }
         },
         "tile_objects": {

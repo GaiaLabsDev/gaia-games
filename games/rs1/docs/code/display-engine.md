@@ -2,7 +2,7 @@
 
 [RS1 code](README.md). The sprite and window engine of banks $02 and $09: display scripts move objects, draw sprites and windows, change palettes and scroll BG1 and BG2. It draws the formation grid and the actor slots; which scenes of the game use it is open.
 
-Blocks: the `system/display_objects` code blocks (display_engine_start, display_object_runtime, display_irq, the `display_object_*` op blocks, actor_slots, formation_grid, sprite_canvas, oam_sprites, palette_slots, palette_buffers, palette_presets, object_palettes, window_objects, window_tiles, map_buffer, tilemap_rows, bg1_scroll, bg2_scroll, vram_transfer_queue, vram_transfers, tile_objects, sprite_descriptors, the far call and entry blocks) and runtime_library.
+Blocks: the `system/display_objects` code blocks (display_engine_start, display_object_runtime, display_irq, the `display_object_*` op blocks, actor_slots, formation_grid, sprite_canvas, oam_sprites, palette_slots, palette_buffers, palette_presets, object_palettes, window_objects, window_tiles, map_buffer, tilemap_rows, bg1_scroll, bg2_scroll, vram_transfer_queue, mem_copy_chunked, tile_objects, sprite_descriptors, the far call and entry blocks) and runtime_library.
 
 ## Overview
 

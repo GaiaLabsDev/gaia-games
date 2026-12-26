@@ -6,7 +6,7 @@ reachable code and none matches a file format, so each is typed as a plain `Byte
 kept in the block where it sits. The reason column says why nothing better fits; a later reader or a live probe
 can retype any of them with `npm run blocks`.
 
-70 parts, 26884 bytes. Four 29-byte parts of this list (data_02C837, data_02C8C2, data_02C93D, data_09EF25) turned out to be code that a block move returns to: the emulator code/data log of 2026-12-25 ran two of them, and the other two have the same bytes and are reached the same way; they are now MemCopy_AfterMove, MemCopyBackward_AfterMove, MemCopyFar_AfterMove and TransferToVram_AfterMove.
+70 parts, 26884 bytes. Four 29-byte parts of this list (data_02C837, data_02C8C2, data_02C93D, data_09EF25) turned out to be code that a block move returns to: the emulator code/data log of 2026-12-25 ran two of them, and the other two have the same bytes and are reached the same way; they are now MemCopy_AfterMove, MemCopyBackward_AfterMove, MemCopyFar_AfterMove and MemCopyChunked_AfterMove.
 
 Since 2026-12-26 (plan item M1.2) many rows below are settled: their parts are now typed and named, and the table keeps them as they were found. Code and scripts that nothing reaches are listed on [unreached.md](unreached.md). Tables now named from their readers: zero_fill_byte, wobble_offsets, grid_cells_by_column, entry_party_path, data_02CBDE (two fill words and map_layer_palette_init), data_1EBD0F (25 zeros before tile_masks_8x8). Fill and noise with a note of its own: data_04C74F, data_1DC509, data_1DD8F9, data_09CB12, data_1EFBB9, data_1EFBC5, data_0294ED, data_1DC64E (open).
 

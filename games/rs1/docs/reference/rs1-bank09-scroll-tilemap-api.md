@@ -131,7 +131,7 @@ The two upload wrappers load the selected handle into `X` and call the indexed t
 | `$09:CADA` | `$7F:819A` | `$09:C086` | `TileRowUpload_819A` - row upload on channel `$819A`. |
 | `$09:CAF8` | `$7F:819C` | `$09:C037` | `TileRowUpload_819C` - row upload on channel `$819C`. |
 
-Both `$C037` and `$C086` are already indexed. They compute a 32-byte source row at `$7F:A000 + row*$20`, mark the previous handle's slot used through `$DE8C` (`PaletteFree`), allocate a type-1 slot through `$DE0D` (`PaletteAlloc`), transfer the row through `$EED4` (`TransferToVram`), queue the slot upload through `$DEAF` (`PaletteQueueUpload`), and keep the new handle at `$7F:819C` or `$7F:819A` respectively.
+Both `$C037` and `$C086` are already indexed. They compute a 32-byte source row at `$7F:A000 + row*$20`, mark the previous handle's slot used through `$DE8C` (`PaletteFree`), allocate a type-1 slot through `$DE0D` (`PaletteAlloc`), transfer the row through `$EED4` (`MemCopyChunked`), queue the slot upload through `$DEAF` (`PaletteQueueUpload`), and keep the new handle at `$7F:819C` or `$7F:819A` respectively.
 
 ## Memory and PPU interface
 

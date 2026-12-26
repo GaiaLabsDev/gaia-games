@@ -6,6 +6,10 @@
     "FieldCmd_Tint": "FieldCmd_EventReload",
     "PaletteA": "ObjectSpriteRebuild",
     "PaletteA_Entry": "ObjectSpriteRebuild_Entry",
+    "QueuePaletteUpload": "SheetTileCopy",
+    "TransferToVram": "MemCopyChunked",
+    "TransferToVram_Exit": "MemCopyChunked_Exit",
+    "UploadDescriptorToVram": "ObjectPaletteCopy",
     "code_001A40": "WindowShapeShow",
     "code_006124": "EventSubopSkipOne",
     "code_00613E": "EventSkip1",
@@ -34,7 +38,7 @@
     "data_09B000": "sprite_frame_pointers",
     "data_09C6BE": "tile_pattern_handlers",
     "data_09EA3C": "kind_sprite_layouts",
-    "data_09EF25": "TransferToVram_AfterMove",
+    "data_09EF25": "MemCopyChunked_AfterMove",
     "data_1EB13B": "tile_palettes_2bit",
     "display_object_lookup": "formation_roll_thresholds",
     "display_object_lookup_blocks": "formation_groups",
@@ -87,6 +91,7 @@
     "field18EC": "mapObjectSet",
     "field18FD": "npcFacingSaved",
     "unknown1206": "frameWaitFlag",
-    "view_palette_index": "view_layout_index"
+    "view_palette_index": "view_layout_index",
+    "vram_transfers": "mem_copy_chunked"
   }
 }

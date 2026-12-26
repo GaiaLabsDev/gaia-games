@@ -189,7 +189,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `display_object_create` | $09:E406-$09:E975 | 1392 | 1 (1 code) | Create, draw, free objects. |
 | `display_object_palettes` | $09:E976-$09:EB40 | 459 | 3 (2 code) | Palette effects, links. |
 | `display_object_movement` | $09:EB41-$09:EED3 | 915 | 1 (1 code) | Moves, positions, animation tick. |
-| `vram_transfers` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Direct transfers. |
+| `mem_copy_chunked` | $09:EED4-$09:EF4D | 122 | 3 (2 code) | Block copy (MVN) of the display engine, was vram_transfers. |
 | `tile_objects` | $09:EF4E-$09:FFFF | 4274 | 5 (1 code) | Objects built from tiles, face sprites. |
 | `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
 | `display_unread_data` | $1E:8408-$1E:A207 | 7680 | 2 | bank1e_8408_data and bank1e_20a3_zero: no reader found yet. |
