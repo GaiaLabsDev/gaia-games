@@ -4,6 +4,7 @@
     "276710": "weapon_data",
     "277050": "object_script_table",
     "277250": "armor_data",
+    "277650": "script_animation_ids",
     "284834": "formula_scripts",
     "285092": "weapon_flag_addresses",
     "285120": "weapon_flag_masks",

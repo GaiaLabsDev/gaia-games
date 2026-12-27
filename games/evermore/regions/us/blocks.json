@@ -104,7 +104,7 @@
                 "armor_table": { "start": 276628, "end": 276710, "type": "ArmorRef" },
                 "weapon_data": { "start": 276710, "end": 277250, "type": "Weapon" },
                 "armor_data": { "start": 277250, "end": 277650, "type": "Armor" },
-                "binary_043C92": { "start": 277650, "end": 278074, "type": "Binary" },
+                "script_animation_ids": { "start": 277650, "end": 278074, "type": "Word" },
                 "object_script_table": { "start": 278074, "end": 284834, "type": "ObjectScriptRef" },
                 "formula_scripts": { "start": 284834, "end": 284974, "type": "FormulaScript" },
                 "binary_04592E": { "start": 284974, "end": 285082, "type": "ObjectScriptEntry" },
