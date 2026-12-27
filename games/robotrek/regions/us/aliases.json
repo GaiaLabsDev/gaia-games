@@ -37,6 +37,7 @@
     "code_008928": "UpdateActorWindow",
     "code_009C6F": "TakeMapExit",
     "code_009CD0": "PickExitChoice",
+    "code_009CFA": "LoadMapFlags",
     "code_009F00": "CopReturnSkip2",
     "code_009F07": "CopReturnSkip4",
     "code_00A106": "CopGosub",
@@ -480,6 +481,7 @@
     "unk39_04BA1B": "color_math_04BA1B",
     "unk40_08F091": "item_ranges_08F091",
     "unk42_list_03ACA0": "combo_step_routines",
+    "word_01B303": "map_flags",
     "word_08D7CA": "enemy_rare_drops",
     "word_08EA78": "item_icon_offsets"
   }

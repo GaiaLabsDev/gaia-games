@@ -35,6 +35,7 @@
     "38397": "code_0095FD",
     "40047": "TakeMapExit",
     "40144": "PickExitChoice",
+    "40186": "LoadMapFlags",
     "40704": "CopReturnSkip2",
     "40711": "CopReturnSkip4",
     "41222": "CopGosub",

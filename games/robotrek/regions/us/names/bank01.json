@@ -3,6 +3,7 @@
     "99304": "map_exit_lists",
     "110459": "tile_patches",
     "111229": "tile_marks",
+    "111363": "map_flags",
     "112363": "map_treasures",
     "114406": "no_treasures",
     "114407": "item_defs",
