@@ -1,3 +1,7 @@
 {
-    "status_display_tiles": "Tiles of the status display.\n$D5:0000-$D5:00FF: 1 data part.\n\nSee docs/code/room-loading.md."
+    "dragon_cellprops": "Cell properties next to the layer-2 set of the dragon, but the dragon room header takes droog_cellprops. No read in the traces of 2026-12-26 (attract demo, a warp to every map entry). Probably unused.",
+    "platinum_boss_cellprops": "Cell properties next to the layer-2 set of the Platinum Shrine boss, but the boss room header takes platinum_cellprops. No read in the traces of 2026-12-26 (attract demo, a warp to every map entry). Probably unused.",
+    "ruins_boss_cellprops": "Cell properties next to the layer-2 set of the Abell Ruins boss, but the boss room header takes ruins_cellprops, so nothing reads this as cell properties.\nMesen2 2026-12-26: the only read is 8 bytes at +10, by MapUnpackLayer2 as metatile 112 of ruins_boss_map_layer2: the map has one cell with 112 and one with 192, past the 48 metatiles of ruins_boss_metatiles. Probably unused.",
+    "status_display_tiles": "Tiles of the status display.\n$D5:0000-$D5:00FF: 1 data part.\n\nSee docs/code/room-loading.md.",
+    "tower_boss_cellprops": "Cell properties next to the layer-2 set of the tower boss, but the boss room header takes tower_cellprops. No read in the traces of 2026-12-26 (attract demo, a warp to every map entry). Probably unused."
 }

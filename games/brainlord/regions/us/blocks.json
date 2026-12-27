@@ -2791,13 +2791,13 @@
             "movable": true,
             "parts": {
                 "text_170000": { "start": 1507328, "end": 1520665, "type": "Text" },
-                "text_173419": { "start": 1520665, "end": 1540096, "type": "Text" }
+                "text_173419": { "start": 1520665, "end": 1540264, "type": "Text" }
             }
         },
         "dialogue_b": {
             "movable": true,
             "parts": {
-                "text_178000": { "start": 1540096, "end": 1571530, "type": "Text" },
+                "text_1780A8": { "start": 1540264, "end": 1571530, "type": "Text" },
                 "binary_17FACA": { "start": 1571530, "end": 1572864, "type": "Binary" }
             }
         }

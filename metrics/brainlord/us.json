@@ -3,16 +3,16 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "15ce9f150c51a536f483dcedaeeb6a231a091f12",
+  "folder": "c94e5808b27a83a650b3440cfed871b9bf6715cb",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1527873,"of":1572864,"binary":8387},
-  "verified": {"bytes":1511176,"byTrace":73834,"byReference":1424990,"byCheck":64,"byReview":12288,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1512728,"byTrace":73834,"byReference":1426542,"byCheck":64,"byReview":12288,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":4865,"of":10497},
+    "named": {"labels":4865,"of":10496},
     "described": {"blocks":174,"ofBlocks":174,"routines":2532,"ofRoutines":2536},
     "reviewed": {"bytes":12288,"people":0,"agents":12288}
   },
@@ -31,7 +31,7 @@
     "ruins": {"bytes":42853,"mapped":42853,"verified":42432,"named":167,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":109},
     "system": {"bytes":886338,"mapped":884722,"verified":879360,"named":591,"of":740,"noted":543,"routines":545,"reviewed":2,"parts":396,"unnamedRefs":235},
     "tables": {"bytes":78877,"mapped":78871,"verified":78647,"named":646,"of":2732,"noted":6,"routines":6,"reviewed":0,"parts":362,"unnamedRefs":4402},
-    "texts": {"bytes":79478,"mapped":78144,"verified":74700,"named":538,"of":1751,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":1136},
+    "texts": {"bytes":79478,"mapped":78144,"verified":76252,"named":538,"of":1750,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":1136},
     "toronto": {"bytes":46801,"mapped":46801,"verified":46786,"named":136,"of":138,"noted":97,"routines":97,"reviewed":0,"parts":62,"unnamedRefs":7},
     "tower": {"bytes":36323,"mapped":36323,"verified":35934,"named":63,"of":105,"noted":39,"routines":39,"reviewed":0,"parts":57,"unnamedRefs":76},
     "unknown": {"bytes":5120,"mapped":0,"verified":0,"named":0,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":3,"unnamedRefs":0},
@@ -98,7 +98,6 @@
       {"name":"tower_boss_cellprops","at":1428372,"bytes":208},
       {"name":"text_172D2D","at":1518893,"bytes":177},
       {"name":"platinum_boss_cellprops","at":1414789,"bytes":174},
-      {"name":"text_178000","at":1540096,"bytes":168},
       {"name":"dragon_cellprops","at":1436836,"bytes":157},
       {"name":"text_17B8BC","at":1554620,"bytes":140},
       {"name":"text_176FCA","at":1535946,"bytes":136},
@@ -108,7 +107,7 @@
     ],
     "mixedFillers": []
   },
-  "unreferenced": {"places":200,"bytes":2897},
+  "unreferenced": {"places":199,"bytes":2729},
   "traces": [
     "us-attract.json",
     "us-warp-sweep.json"
@@ -137,6 +136,6 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..."
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..."
   ]
 }
