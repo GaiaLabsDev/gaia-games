@@ -3,13 +3,13 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "24fc7ee154ec08d9e4d529306d33aabd61d81f60",
+  "folder": "032fb424dae208cf84db8210cf6e920225d12ce2",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1999569,"of":3145728,"binary":1146159},
-  "verified": {"bytes":837683,"byTrace":0,"byReference":837603,"byCheck":80,"byReview":0,"byTwin":0,"disputed":11},
+  "mapped": {"bytes":1999838,"of":3145728,"binary":1145890},
+  "verified": {"bytes":837952,"byTrace":0,"byReference":837872,"byCheck":80,"byReview":0,"byTwin":0,"disputed":11},
   "twin": null,
   "documented": {
     "named": {"labels":281,"of":40247},
@@ -18,7 +18,7 @@
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":1999489,"verified":837603,"named":281,"of":40247,"noted":78,"routines":1541,"reviewed":0,"parts":13805,"unnamedRefs":43665}
+    "system": {"bytes":3145648,"mapped":1999758,"verified":837872,"named":281,"of":40247,"noted":78,"routines":1541,"reviewed":0,"parts":13805,"unnamedRefs":43665}
   },
   "lists": {
     "disputed": [
