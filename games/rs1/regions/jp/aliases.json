@@ -956,6 +956,8 @@
     "event_script_0EA4C3": "event_party_merge_spell_next",
     "event_script_0EA52E": "event_party_merge_spell_set",
     "event_script_0EA587": "event_effect_quick",
+    "event_script_0EA594": "event_side_stat_raise_loop",
+    "event_script_0EA5EA": "event_side_stat_raise_next",
     "event_script_0EA5FF": "event_effect_status_strike",
     "event_script_0EA605": "event_status_strike_loop",
     "event_script_0EA641": "event_status_strike_apply",

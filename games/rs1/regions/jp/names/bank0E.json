@@ -405,6 +405,8 @@
     "959683": "event_party_merge_spell_next",
     "959790": "event_party_merge_spell_set",
     "959879": "event_effect_quick",
+    "959892": "event_side_stat_raise_loop",
+    "959978": "event_side_stat_raise_next",
     "959999": "event_effect_status_strike",
     "960005": "event_status_strike_loop",
     "960065": "event_status_strike_apply",
