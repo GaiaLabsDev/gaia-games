@@ -261,7 +261,7 @@
     "MenuDrawCursorSub": "Draws the cursor column of a menu: takes the size and place of its window record, sends the column one tile in from the window buffer to VRAM from $5C00 in the vertical blank (MenuDrawCursorSubVram), and copies the same tiles into the tile map copy at $7E:A000, one row of $20 tiles at a time.",
     "MenuDrawCursorSubVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by MenuDrawCursorSub.",
     "MenuDrawEntryName": "Draws the name being typed under the letters: copies up to 8 letters from +$74 of the menu object to +$50; from the end mark $F7 on it fills with tile $16, the first with $1F while bit 4 of the blink counter +$37 is set, then ends with $F7 and draws it with TextDrawTiles.",
-    "MenuDrawEntryNameSub": "Called only by MenuDrawEntryName.",
+    "MenuDrawEntryNameSub": "Queues the upload of one row of a menu window for MenuDrawEntryName: from the window record its size (word 0), its VRAM address (word 1 halved plus $5C00), its buffer (word 2) and the row (word 3), sent with WindowUploadWords+$10.",
     "MenuDrawItems": "Draws the lines of the menu of object X into its window (+$3A list: count, tilemap place, then a text per line): each character becomes a tile word with palette bits; $F2 and $F3 flip the next ones, $F7 ends a line.",
     "MenuDrawList": "Draws the lines of a list that scrolls.",
     "MenuDrawListMarked": "As MenuDrawList, marks the lines +$50 and +$51.",

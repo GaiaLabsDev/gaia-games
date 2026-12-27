@@ -177,7 +177,7 @@
     "EnemyTurnRandom4": "Turns one step left or right at random, four directions.",
     "EnemyWander4": "Wanders in four directions with EnemyWander4Step; when that turns it and EnemyNearby returns carry clear, it pauses for $40 frames (+$3D), during which its animation is held at time 2 and +$79 is 2.",
     "EnemyWander4Start": "Start of EnemyWander4: turns the enemy towards the player in one of four directions (DirectionTo4) into +$60, and clears +$61 and the step counter +$62.",
-    "EnemyWander4Step": "Walks until a wall or $4000 of way, waits 32 frames, turns.",
+    "EnemyWander4Step": "Wander step of an enemy that walks in four directions: it walks its direction +$60 with a wall test until a wall or $4000 of way, then waits $20 frames (+$61 = 1, +$62 counting) and walks on turned one step.",
     "EnemyWander8": "Walking step of many enemies: walks with EnemyWander8Sub; when the direction changes and no other enemy is near (EnemyNearby), it stands still for 64 frames (+$3D), its animations held.",
     "EnemyWander8Sub": "Step of EnemyWander8 toward the hero, not while hit: with bit 2 of +$61 it follows a wall; else it tries the x or the y direction to the hero (bit 1 of +$61 picks which first), and when blocked turns to the other one, or after both restarts the wall following (WallFollowRestart).",
     "eye_column_box": "Box of the eye column, in pixels from its position: left -1, right +1, top 0 and bottom +256, 2 wide and 256 high. Code in eye loads it.",
