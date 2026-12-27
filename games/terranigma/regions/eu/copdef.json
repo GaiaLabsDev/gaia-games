@@ -83,8 +83,6 @@
   "Cop76": {"id":118,"parts":["Word"]},
   "Cop77": {"id":119,"parts":[]},
   "Cop78": {"id":120,"parts":["Byte"]},
-  "Cop86": {"id":134,"parts":["Byte","Byte"]},
-  "Cop87": {"id":135,"parts":["Byte","Byte","Byte"]},
   "Cop88": {"id":136,"parts":["Byte","Byte","Byte"]},
   "Cop89": {"id":137,"parts":["Byte","Byte","Byte","Byte"]},
   "Cop8A": {"id":138,"parts":["Byte"]},
@@ -130,7 +128,6 @@
   "CopB5": {"id":181,"parts":[]},
   "CopB8": {"id":184,"parts":[]},
   "CopB9": {"id":185,"parts":[]},
-  "CopBA": {"id":186,"parts":["Byte"]},
   "CopBB": {"id":187,"parts":["Byte"]},
   "CopBE": {"id":190,"parts":["@Code","Word"],"halt":true},
   "CopC2": {"id":194,"parts":["&Code"]},
@@ -245,5 +242,8 @@
   "SetSpriteSet": {"id":216,"parts":["Word","Byte"]},
   "YieldAt": {"id":191,"parts":["@Code"]},
   "StepRandom": {"id":37,"parts":[]},
-  "UnlinkUnlessFlag": {"id":72,"parts":["Word"]}
+  "UnlinkUnlessFlag": {"id":72,"parts":["Word"]},
+  "SetAnimationMotionRepeat": {"id":134,"parts":["Byte","Byte"]},
+  "SetAnimationAndMotionRepeat": {"id":135,"parts":["Byte","Byte","Byte"]},
+  "SetSpritePriority": {"id":186,"parts":["Byte"]}
 }
