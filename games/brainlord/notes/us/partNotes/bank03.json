@@ -355,7 +355,7 @@
     "JadeFoundation": "Start of jade 3 (jade_object_handlers): sets the jade number, puts the jade by the hero (JadeResetPosition), makes the code after this start its handler, and moves, follows its path and draws it once in this frame.",
     "JadeLife": "Jade 1, Life: puts it by the hero, then each frame counts down +$52, set from jade_life_level_values by byte 10 of its record; when it runs out, JadeLifeSpawn makes its effect. It follows the hero on its path.",
     "JadeLifeClear52": "+$52 = 0.",
-    "JadeLifeSpawn": "When the player's HP is below the most, spawns JadeLifeSpawnObject.",
+    "JadeLifeSpawn": "Life jade: while the hero has less than the most HP, spawns JadeLifeSpawnObject in list $20 with the jade in +$62 and +$64 and +$60 = $40; at full HP, or with no slot free, JadeLifeClear52.",
     "JadeLifeSpawnObject": "Object spawned by JadeLifeSpawn.",
     "JadeLight": "Jade 9, Light: starts beside the hero, then moves along a path of its own with the speeds of speeds_031B1B (JadeLightSub2) or stays beside the hero while +$32 is set; the lit area of BG2 follows it each frame.",
     "JadeLightning": "Start of jade 5, Lightning: sets the jade number, puts it by the hero (JadeResetPosition), sets +$50 to $C0 and goes on in JadeLightningFollow, which follows the hero.",

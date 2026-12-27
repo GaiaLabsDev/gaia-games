@@ -122,7 +122,7 @@
     "BossChild2CDrawThenDelete": "Last step after BossChild2CDrawThenRecolor: draws the object without an upload, counts +$50 down from $80, and deletes the object (ObjectDelete) when it reaches 0.",
     "BossChild2CDrawThenRecolor": "Drawn $80 pixels right of and $20 above the camera for $100 frames, then sets 7 colours of its palette and goes on with BossChild2CDrawThenDelete.",
     "BossIceCastleDefeat": "At 0 HP: the explosions (BossIceCastleEndSpawn); when the owner's count +$6A is 1 (the last one), also the gold and the boss end music. Then BossIceCastleDefeatFlash.",
-    "BossIceCastleDefeatFlash": "Flashes for $60 frames, then lowers the owner's count +$6A and deletes itself.",
+    "BossIceCastleDefeatFlash": "End object of the ice castle boss (from BossIceCastleEndSpawn): drawn with the flash for $60 frames, then lowers the count of its owner in +$6A by one and deletes itself.",
     "BossIceCastleDrawFlash": "Draws the object with the hit palette on every other frame of the hit timer.",
     "BossIceCastleEndSpawn": "Plays the boss end sounds and spawns BossIceCastleEndSpawnObject at the object with arg_ptr1.",
     "BossIceCastleEndSpawnObject": "Object spawned by BossIceCastleEndSpawn.",
