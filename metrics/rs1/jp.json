@@ -3,33 +3,33 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "8367e1cf8db704b7c86544131834326eab9dcc31",
+  "folder": "0583b4e184b2d63dd8afb24f9a22be8deca2559a",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1044699,"of":1048576,"binary":0,"opaque":0,"arrays":3861},
+  "mapped": {"bytes":1047323,"of":1048576,"binary":0,"opaque":0,"arrays":1237},
   "rawBlocks": {
     "min": 64,
-    "count": 8,
-    "bytes": 3861,
-    "inner": {"count":6,"bytes":3713,"refs":12}
+    "count": 7,
+    "bytes": 1237,
+    "inner": {"count":5,"bytes":1089,"refs":8}
   },
   "verified": {"bytes":1006597,"byTrace":122083,"byReference":812066,"byCheck":564,"byReview":71884,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1027489,
-    "of": 1044635,
-    "units": 5451,
-    "ofUnits": 6114,
+    "bytes": 1030113,
+    "of": 1047259,
+    "units": 5455,
+    "ofUnits": 6118,
     "code": {"bytes":105664,"of":110445},
-    "data": {"bytes":921825,"of":934190},
+    "data": {"bytes":924449,"of":936814},
     "missing": {"name":28,"note":394,"thinNote":268,"comments":0},
     "thin": 265,
     "onlyName": 1,
     "through": {"pieces":9,"leaves":633,"records":1580,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":5282,"of":5311},
+    "named": {"labels":5285,"of":5314},
     "described": {"blocks":377,"ofBlocks":381,"routines":1669,"ofRoutines":1987},
     "reviewed": {"bytes":107458,"people":0,"agents":107458}
   },
@@ -90,7 +90,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":922122,"verified":886164,"named":5000,"of":5029,"noted":1656,"routines":1973,"reviewed":51,"parts":1362,"unnamedRefs":1436,"documented":906883},
+    "system": {"bytes":925903,"mapped":924746,"verified":886164,"named":5003,"of":5032,"noted":1656,"routines":1973,"reviewed":51,"parts":1365,"unnamedRefs":1436,"documented":909507},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -114,7 +114,8 @@
     "unfit": [
       {"name":"poolstring_007111","at":28945,"bytes":13,"why":"the text has a byte without a character, [01]"},
       {"name":"staff_roll_text","at":127169,"bytes":1272,"why":"the text has a byte without a character, [86]"},
-      {"name":"text_369","at":917484,"bytes":20,"why":"the text has a byte without a character, [3F]"}
+      {"name":"text_369","at":917484,"bytes":20,"why":"the text has a byte without a character, [3F]"},
+      {"name":"shop_descriptions","at":947968,"bytes":2048,"why":"the text has a byte without a character, [10] (read by a trace)"}
     ],
     "conflicts": [],
     "unreferencedData": [
@@ -131,6 +132,7 @@
       {"name":"ending_unread_b5ea","at":112106,"bytes":534},
       {"name":"window_shape_unwritten_tail","at":105971,"bytes":525},
       {"name":"bank15_tiles_cdc0","at":708032,"bytes":448},
+      {"name":"bank1c_tail_7540","at":947520,"bytes":448},
       {"name":"bank11_tiles_e760","at":583520,"bytes":416},
       {"name":"bank15_tiles_ca40","at":707136,"bytes":416},
       {"name":"monster_records_e0","at":989192,"bytes":416},
@@ -172,6 +174,7 @@
       {"name":"poolstring_00795D","at":31069,"bytes":9},
       {"name":"poolstring_007B94","at":31636,"bytes":9},
       {"name":"display_object_pool_overhang","at":1015543,"bytes":9},
+      {"name":"bank1c_tail_unused_f","at":950136,"bytes":8},
       {"name":"poolstring_007D6E","at":32110,"bytes":7},
       {"name":"data_1DD8F9","at":973049,"bytes":7},
       {"name":"window_shape_rows_unused","at":107644,"bytes":4},
@@ -185,7 +188,6 @@
       {"name":"poolstring_007748","at":30536,"bytes":1}
     ],
     "rawBlocks": [
-      {"name":"bank1c_tail_7540","at":947520,"bytes":2624,"type":"Byte","kind":"array"},
       {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array"},
       {"name":"hit_display_by_item_use","at":982572,"bytes":257,"type":"Byte","kind":"array"},
       {"name":"audio_sample_loop_offsets","at":151936,"bytes":128,"type":"Word","kind":"array"},
@@ -195,7 +197,6 @@
       {"name":"sine_table","at":95061,"bytes":68,"type":"Byte","kind":"array"}
     ],
     "rawInner": [
-      {"name":"bank1c_tail_7540","at":947520,"bytes":2624,"type":"Byte","kind":"array","refs":4,"offsets":2,"fields":[448,2496],"stride":null},
       {"name":"status_icon_sprites","at":112928,"bytes":96,"type":"Byte","kind":"array","refs":4,"offsets":1,"fields":[32],"stride":null},
       {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[224],"stride":null},
       {"name":"hit_display_by_item_use","at":982572,"bytes":257,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[1],"stride":null},
@@ -207,6 +208,7 @@
       "audio_end_unwritten_tail",
       "bank18_lookup_table",
       "bank1c_name_table_2",
+      "bank1c_tail_7540",
       "bank1c_tail_padding",
       "bank1e_20a3_zero",
       "bank1f_tail",
@@ -229,6 +231,7 @@
       "formation_chance_tables",
       "formation_fixed",
       "frame_wait_unwritten_tail",
+      "growth_message_names",
       "hero_class_by_choices",
       "hero_item_list_data",
       "hit_display_by_action",
@@ -477,7 +480,7 @@
       {"name":"poolstring_007111","at":28945,"bytes":13,"why":"no name of its own","refs":1}
     ]
   },
-  "unreferenced": {"places":65,"bytes":24225},
+  "unreferenced": {"places":67,"bytes":24681},
   "traces": [
     "jp-albert-castle.json",
     "jp-albert-menus-battle.json",
@@ -517,7 +520,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvtt.....vvvvvvttvvvtvvvvvvvvvvvvvvvvvvvvtvtvvtvvvvvvvvvvvvvvvvvvvvttvvv.",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvtttttttvvvvvvttvvvtvvvvvvvvvvvvvvvvvvvvtvtvvtvvvvvvvvvvvvvvvvvvvvttvvv.",
     "vvvvvvvvvvvvtvvvtvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
   ]
 }

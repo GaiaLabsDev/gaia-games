@@ -44,7 +44,7 @@ Streams nest: TextCmd_Call ($1B) runs another stream one level deeper, and the e
 
 ## Characters
 
-A byte from $4C up is a character. $3F does not print: it marks the next byte as a kanji index, and the kanji is drawn from 2x2 tiles at $100 + 4 x index. Kana with a voicing mark take a second tile in the row above (TextGlyphWrite). The two string types of the map, PoolString for the pools and NameString for names, differ above $80 on purpose: names use the other font.
+A byte from $4C up is a character. $3F does not print: it marks the next byte as a kanji index, and the kanji is drawn from 2x2 tiles at $100 + 4 x index. Kana with a voicing mark take a second tile in the row above (TextGlyphWrite). The two string types of the map, PoolString for the pools and NameString for names, differ above $80 on purpose: names use the other font. Both read the font bank15_tiles_efc0 from $F0 on (ュ ョ Ｈ Ｐ ゛ 。 ー ‥ ！ ？ ／ ： （ ） and a blank at $FE).
 
 ## Commands
 
