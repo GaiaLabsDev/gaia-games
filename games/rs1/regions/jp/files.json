@@ -11,10 +11,10 @@
             "bank1f_tiles_f900": {"start":1046784,"end":1047680,"type":"Bitmap"},
             "bank1f_tiles_fc80": {"start":1047680,"end":1048512,"type":"Bitmap"},
             "field_bg_palettes": {"start":702528,"end":706624,"type":"Palette"},
-            "bank15_palette_b160": {"start":700768,"end":700800,"type":"Palette"},
+            "bank15_palette_b160": {"start":700768,"end":700800,"type":"Palette","chain":"object_palettes"},
             "bank15_palette_c940": {"start":706880,"end":707136,"type":"Palette"},
             "backdrop_tiles": {"start":393216,"end":409600,"type":"Bitmap"},
-            "bank15_palette_b180": {"start":700800,"end":702528,"type":"Palette"},
+            "bank15_palette_b180": {"start":700800,"end":702528,"type":"Palette","chain":"object_palettes"},
             "bank15_tiles_ca40": {"start":707136,"end":707552,"type":"Bitmap"},
             "bank15_tiles_cdc0": {"start":708032,"end":708544,"type":"Bitmap"},
             "bank15_tiles_f7c0": {"start":718784,"end":720896,"type":"Bitmap"},
@@ -349,7 +349,7 @@
         },
         "palettes": {
             "battle_palettes_8000": {"start":688128,"end":696320,"type":"Palette"},
-            "object_palettes_a000": {"start":696320,"end":700768,"type":"Palette"}
+            "object_palettes_a000": {"start":696320,"end":700768,"type":"Palette","chain":"object_palettes"}
         },
         "audio": {
             "spc_driver": {"start":132610,"end":149327,"type":"SpcProgram","sameBank":"audio_tables"},

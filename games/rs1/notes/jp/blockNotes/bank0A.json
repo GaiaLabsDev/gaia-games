@@ -1,6 +1,7 @@
 {
     "bank14_gap_c500": "64 bytes between battle_obj_tiles_c000 and sprite_sheet_tiles ($14:C500-$14:C53F). No sheet address and no read in the Mesen2 logs reach them; the sheet tiles start at $C540 (tile 56 counted from $C000).",
     "bank15_palette_b160": "Bank $15 32-byte palette block at $15:B160-$15:B17F, read directly by $03:BC6B (0x20 bytes to CGRAM). Span pinned by the fixed copy.",
+    "bank15_palette_b180": "54 more palettes of 32 bytes ($15:B180-$15:B83F) after the fixed palette bank15_palette_b160, up to field_bg_palettes. The battle readers index object_palettes_a000+$1040 ($15:B040) + n * $20 with an 8-bit n, and the Mesen2 log of a battle read $15:B1C0 (n = 12) from here; so object_palettes_a000, bank15_palette_b160 and this file are one chain (object_palettes) and keep their order. Which n values the game uses is open.",
     "bank15_palette_c940": "Bank $15 256-byte palette at $15:C940-$15:CA3F, loaded twice by $00:E655 ($E700 and $E715, CPX #$0100) to CGRAM $00 and $80 with tiles $0C:C000; fixed 0x100-byte loop pins the span.",
     "bank15_tiles_cfc0": "Bank $15 0x800-byte tile block at $15:CFC0-$15:D7BF, copied by $00:C9E9 to VRAM $0000 ($C9FC, LDY #$0400 words). Loop bound pins the span.",
     "bank15_tiles_d7c0": "Bank $15 0x1800-byte tile block at $15:D7C0-$15:EFBF, read by $00:CA8C ($CAAF, CPX #$1800) and by $00:CAF7 ($CB29 first 0x800 bytes); loop bounds pin the full 0x1800 range.",
