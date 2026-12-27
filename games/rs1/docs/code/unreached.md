@@ -35,7 +35,7 @@ Nothing here proves that the game never runs them: a pointer that the code build
 
 | Part | Where | What it does |
 |---|---|---|
-| `data_1DBEB4` | $1D:BEB4 | Four times: sets value $F7 to $0ED4-$0ED7, reloads the field and shows a text ($0375, $0375, $021A, $0238); then ends |
+| `event_servants_f8_battles` | $1D:BEB4 | Four times: sets value $F7 to $0ED4-$0ED7, reloads the field and shows a text ($0375, $0375, $021A, $0238); then ends |
 
 ## Not code
 
