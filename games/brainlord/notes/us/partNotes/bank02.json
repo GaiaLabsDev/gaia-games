@@ -261,7 +261,7 @@
     "MenuGridCursorDraw": "Cursor of a menu with columns.",
     "MenuGridCursorErase": "Takes the cursor of a menu with columns off the screen.",
     "MenuGridCursorEraseVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by MenuGridCursorErase.",
-    "MenuIconsDraw16": "Writes the icon palettes (MenuIconsPaletteSet16), then copies the graphics of the 16 entries at arg_ptr1 (uigfx_081000, or interface_gfx for an empty one).",
+    "MenuIconsDraw16": "Writes the icon palettes (MenuIconsPaletteSet16), then copies the graphics of the 16 entries at arg_ptr1 (menu_small_icons_gfx, or interface_gfx for an empty one).",
     "MenuIconsGfxCopy": "For each of the 5 entries at arg_ptr1, copies the icon graphics (icon_gfx_table) to its place.",
     "MenuIconsPaletteSet": "For each of the 5 entries at arg_ptr1, writes its icon palette (icon_palette_table) into the window copies of icon_window_copies.",
     "MenuIconsPaletteSet16": "For each of the 16 entries at arg_ptr1, writes its palette (icon_palettes_082100) into the window copies of icon_window_copies16.",
