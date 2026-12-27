@@ -330,7 +330,7 @@
     "ObjectFindByHandler": "Finds the first object of the list that starts at $0F00 whose handler is $74:$72 (bank, then address). Returns its offset in Y with carry clear, or carry set when no object has it.",
     "ObjectFindNextByFlags": "Goes on with the search of ObjectFindByFlags after object Y: the next object of the list whose flags match. Callers loop over all objects of a kind with it.",
     "ObjectFindNextByHandler": "Goes on with the search of ObjectFindByHandler from the object after the one in Y, so that a caller can step through every object with the same handler.",
-    "ObjectInitEffect": "Sets the handler and clears the slot (effects).",
+    "ObjectInitEffect": "Fills a new effect slot Y: sets its handler from $72-$74, clears every field from the animation to the speed table, takes the position (+$20 to +$24) of the spawning object pulled from the stack, sets OAM attributes $20, counts it in effect_count and returns with the carry clear.",
     "ObjectList2HeadHandler": "RTL: the handler of the head entry of the second object list ($7E:2A00, before FadeStep at $2A80).",
     "ObjectListsReset": "Empties the object lists: fills the ring of free slots at $7E:8000 with the 26 slots $1000-$1C80, links the head ($0F00) and tail ($0F80) of the list, clears the counts, and fills the second ring at $7E:8038 with 14 slots from $2B00.",
     "ObjectListsResetIdle": "Does nothing (RTL): the handler that ObjectListsReset puts in the end slot $0F80 of the list.",
