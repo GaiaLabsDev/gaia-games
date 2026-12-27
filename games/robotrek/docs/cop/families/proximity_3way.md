@@ -170,9 +170,9 @@ The breezeway bat stays idle when the player is far away on either side, and act
 `actor_0C8000` chains `[7B]` → `[7A]` to create a full 2D proximity quadrant system:
 
 ```asm
-  code_0C8140:
+  FaceHeroLoop:
     COP [CC]                          ; yield
-    COP [63] ( &code_0C8140 )        ; wait-facing
+    COP [63] ( &FaceHeroLoop )        ; wait-facing
     COP [7B] ( #$0010, &above, &near_y, &below )
 
   near_y:

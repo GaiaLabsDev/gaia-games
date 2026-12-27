@@ -442,6 +442,7 @@
     "code_0BF1E2": "FindTreasureAt",
     "code_0BF2C1": "InitEnemyStats",
     "code_0BF46C": "GetGrowthValue",
+    "code_0C8140": "FaceHeroLoop",
     "code_list_0492D4": "dialog_text_commands",
     "code_list_049F58": "console_string_commands",
     "code_list_0B9D95": "invention_machine_commands",
