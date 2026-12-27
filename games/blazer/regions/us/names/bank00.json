@@ -1257,6 +1257,7 @@
     "30612": "cm_npc_master_poll_again",
     "30616": "cm_fx_master_hero_puff",
     "30640": "cm_npc_master_greeting_text",
+    "30657": "cm_npc_master_help_ask_text",
     "30676": "cm_npc_master_record_ask_text",
     "30714": "cm_npc_master_record_done_text",
     "30757": "cm_npc_master_record_rest_text",

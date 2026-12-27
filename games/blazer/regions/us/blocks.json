@@ -391,7 +391,7 @@
         },
         "gv_watching_over_world_texts": {
             "parts": {
-                "asciistring_01ABB9": { "start": 109497, "end": 109574, "type": "ASCIIString" }
+                "gv_fairy_exp_gift_text": { "start": 109497, "end": 109574, "type": "ASCIIString" }
             }
         },
         "gv_multi_area_actors": {
@@ -464,7 +464,7 @@
             "parts": {
                 "gw_npc_squirrel_billy": { "start": 118853, "end": 119539, "type": "Code" },
                 "gw_npc_dog_woodstin_trio": { "start": 119539, "end": 119965, "type": "Code" },
-                "asciistring_01D49D": { "start": 119965, "end": 120057, "type": "ASCIIString" },
+                "gw_npc_billy_check_text": { "start": 119965, "end": 120057, "type": "ASCIIString" },
                 "gw_npc_guardian_of_the_woods": { "start": 120057, "end": 120340, "type": "Code" },
                 "gw_actor_empty": { "start": 120340, "end": 120341, "type": "Code" },
                 "gw_npc_bird_phoenix_hint": { "start": 120341, "end": 120491, "type": "Code" },
@@ -519,7 +519,7 @@
         },
         "gw_watching_over_world_return_prompt_texts": {
             "parts": {
-                "asciistring_01EBC2": { "start": 125890, "end": 126027, "type": "ASCIIString" }
+                "gw_fairy_exp_gift_text": { "start": 125890, "end": 126027, "type": "ASCIIString" }
             }
         },
         "gw_lostside_marsh_enemies": {
@@ -585,7 +585,7 @@
                 "se_npc_mermaid_servas_friend": { "start": 1018319, "end": 1018382, "type": "Code" },
                 "se_npc_dolphin_four_statues": { "start": 1018382, "end": 1018494, "type": "Code" },
                 "se_npc_statue_rockbird_path": { "start": 1018494, "end": 1018663, "type": "Code" },
-                "asciistring_0F8B27": { "start": 1018663, "end": 1018730, "type": "ASCIIString" },
+                "se_npc_mermaid_passage_voice_text": { "start": 1018663, "end": 1018730, "type": "ASCIIString" },
                 "se_npc_mermaid_bubble_armor": { "start": 1018730, "end": 1019083, "type": "Code" },
                 "se_npc_mermaid_guard_east": { "start": 1019083, "end": 1019224, "type": "Code" }
             }
@@ -856,7 +856,7 @@
         },
         "ll_watching_over_world_return_prompt_texts": {
             "parts": {
-                "asciistring_023F33": { "start": 147251, "end": 147368, "type": "ASCIIString" }
+                "ll_fairy_exp_gift_text": { "start": 147251, "end": 147368, "type": "ASCIIString" }
             }
         },
         "ll_laboratory_dungeon_enemies": {
@@ -1449,7 +1449,7 @@
         "shared_actor_helpers_bank4": {
             "parts": {
                 "cm_npc_fairy_gem_idle_bank4": { "start": 139913, "end": 140042, "type": "Code" },
-                "asciistring_02249A": { "start": 140442, "end": 140579, "type": "ASCIIString" }
+                "ms_fairy_exp_gift_text": { "start": 140442, "end": 140579, "type": "ASCIIString" }
             }
         }
     }
