@@ -180,7 +180,7 @@
     "114092": "drawn",
     "114102": "at screen y $40: the owner +$6A = $FFFF",
     "114109": "else one pixel up every 8 frames",
-    "114220": "the sprite sheet spritegfx_0CF800 shared; no room: deleted",
+    "114220": "its sprite sheet shared; no room: deleted",
     "114243": "sprite palette $1F, attributes $20",
     "114255": "hit timer and palette id cleared",
     "114261": "staff_roll_square_anim",

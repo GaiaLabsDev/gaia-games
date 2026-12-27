@@ -3,5 +3,5 @@
     "giant_beetle_gfx": "Sprite tiles of the enemy giant beetle, 4 bpp, 7 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $0C, which SpawnGiantBeetle passes to it. Other readers: +$1800 BossPlatinumShrineShotGfxAlloc (boss_platinum_shrine.asm).",
     "people_sprite_gfx": "Sprite tiles of people, 480 tiles of 4bpp: heads and bodies of standing and walking figures, rendered 2026-12-27. The character looks of character_looks_050B79 point into it 55 times (from +$0C00, +$1800 and +$2C00 on); which characters each part shows stays open.",
     "platinum_boss_gfx": "Room tiles of the Platinum Shrine boss room, 4 bpp, 16 KB: its third and fourth 8 KB sets (+$0000, +$2000), next to the area tiles of platinum_gfx. Only platinum_boss_room names it.",
-    "spritegfx_0CF800": "Graphics tiles, 2048 bytes, named by 2 readers: StaffRollObjectsGfxShare (staff_roll_objects.asm) at +$0000; character_looks_050B79 (character_looks.asm) at +$0400. What the tiles show is not yet looked at in a rendering."
+    "staff_roll_objects_gfx": "Sprite tiles shared by StaffRollObjectsGfxShare for the staff roll objects, 64 tiles of 4bpp: tile 0 is colour 1 in every pixel (the black square of staff_roll_square_anim), then small figures. Character look 0B uses it from +$400 (standing)."
 }
