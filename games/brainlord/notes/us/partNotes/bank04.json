@@ -43,7 +43,7 @@
     "SoundSendInstrumentsNext": "Gives the instrument's sample a place in the set the first time it is used.",
     "SoundSendSamples": "Sends the sample directory to the sound chip from a full page, 4 bytes for each sample that the $80 entries of sound_sample_list use, with command $0802 and its address; then each of those samples once, from $0A/$0C on.",
     "SoundSendSamplesNext": "Loop over the sample list at $7E:FF80 (sound_sample_list, $FF for none): sends a start and a loop address for each sample, then the data of each listed sample as a block (SoundSendBlock), $80 entries.",
-    "SoundSendSongs": "Sends the songs of the set, a pointer table first.",
+    "SoundSendSongs": "Sends the songs of a sound set to the sound processor, a pointer table first (SoundSendSongsSub), and keeps the place of each song in the set by its number in sound_set_song_places ($7E:FD80).",
     "SoundSendSongsSub": "Exit of SoundSendSongs once all songs are sent: PLP and RTS, taking back the flags it kept; SoundSendSongs reaches it with a JML to its bank $00 copy.",
     "SoundSendWait": "Waits until the sound CPU has taken the last command (port 0 echoes $76), then sends the command in A on port 0 with the top bit flipped, and keeps it in $76.",
     "SoundSendWord": "Sends the word in A on port 2 as data and waits for the echo on port 0.",

@@ -96,7 +96,7 @@
     "SoundParamsSet": "Keeps the word in A at $1FA7 and the low byte of X at $1FA6, parameters for the sound driver; reached through the jump table entry SoundDriverParamsSet.",
     "SoundPortsRead": "Reads the sound chip's answers: keeps the word of port 2 in $1FB9 and the byte of port 1 in $1FBC, and clears the word $1FBE; returns with RTS.",
     "SoundQueueRunSub2": "Entry $04 of the sound driver jump table at $C8:B80C, a three-byte JMP: runs the next byte of the command ring (SoundRingRun); SoundQueueRun calls it each frame.",
-    "SoundRingClear": "Empties the command ring at $1F84-$1F93 ($1F80 write, $1F82 read) and clears $1FA5-$1FA8.",
+    "SoundRingClear": "Empties the sound command ring: its write ($1F80) and read ($1F82) pointers both back to its start at $1F84, and the four bytes $1FA5-$1FA8 cleared.",
     "SoundRingInit": "Entry $01 of the sound driver jump table at $C8:B803, a three-byte JMP: empties the command ring (SoundRingClear); the sound queue init calls it.",
     "SoundRingPush": "Puts X with bit 7 set into the command ring; dropped when the ring is full.",
     "SoundRingPushNew": "SoundRingPush, unless X is the last one pushed ($1FA9); bit 7 of X forces it.",
@@ -115,7 +115,7 @@
     "TileSwapAt": "Looks up the cell at arg_ptr1 - $8000 (the cell timer that ran out) in tile_swaps and swaps it.",
     "TileSwapAtObject": "Object of TileSwapAt and TileSwapSpawn that changes one map cell step by step: every +$68 frames it writes the next tile word of the list at +$62 into the map buffer at +$60 and draws it on screen; a word 0 ends the list and deletes the object.",
     "TileSwapAtY": "As TileSwapAt for the cell offset in Y: moves Y into A and runs on in TileSwapAt; used when a cell timer runs out and its cell is swapped.",
-    "TileSwapSpawn": "Spawns TileSwapAtObject for the cell in A with tile_swap_spawn_words, 12 frames apart.",
+    "TileSwapSpawn": "Spawns TileSwapAtObject with spawn flag $80 for the cell in A: the cell in +$60, the words of tile_swap_spawn_words in +$62 and +$64, and $0C frames in +$66 and +$68, so that the swap runs 12 frames apart.",
     "TileSwapSpawnNow": "Starts a tile swap object (TileSwapSpawn) for the cell in Y and sets both its timers +$66 and +$68 to 1, so its first step comes after one frame; CellTimersStart2Object uses it.",
     "TileWordsReorder": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. Moves $44 words of [arg_ptr3] from one offset of tile_word_move_pairs to the next (pairs read forwards).",
     "TileWordsReorderBack": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. As TileWordsReorder, with the pairs read backwards from tile_word_move_pairs+10E.",
@@ -125,6 +125,6 @@
     "UploadRoomGraphics": "Uploads the four graphics files of a room header, each by its long pointer in the header, to VRAM $0000, $1000, $2000 and $3000.",
     "UploadRoomGraphicsFile": "Uploads $2000 bytes of room graphics from arg_ptr1 to the video memory address in $72 by DMA channel 4, in word steps; UploadRoomGraphics calls it four times, once for each graphics file of the room.",
     "VBlankDrawTileList": "Draws a list of blocks at D_arg_ptr2 in the vertical blank: each entry is a long pointer to a block, then an X and a Y cell offset added to $74 and $75 into $76 and $77, drawn with MapDrawBlock2; a 0 word ends the list.",
-    "VramWriteFF": "Not called. Writes $FF to video memory 16 times (VMDATAL/VMDATAH).",
+    "VramWriteFF": "Not called. Writes $FF into both bytes of eight words of video memory (VMDATAL and VMDATAH) at the address already set, with no DMA.",
     "weapon_icon_palette_numbers": "Icons of category 1, the weapons (items.md): the palette number (0-7) of each 8x8 tile of their icons, one byte a tile, at ((n-1)&$78)*4 + ((n-1)&7)*2 for icon n. icon_palette_table entry 1; IconsDraw and MenuIconsPaletteSet read it."
 }
