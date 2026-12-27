@@ -597,11 +597,12 @@ const number24 = {
 /**
  * SizeOfNext: a 2-byte size word, the length of the file that directly follows it.
  * Map records ($90:8F63) and resource lists read the word, then load the resource
- * right after it with ResourceLoad. Written as `!file`; the rebuild writes the file's size.
+ * right after it with ResourceLoad. Written as `!file`; the rebuild writes the file's size. Also the byte lengths
+ * of the two trigger lists of a map record (a part each, R13); a length of 0 (no list) reads as the number 0.
  */
 const sizeOfNext = {
     size: 2,
-    read: (_rom, position) => ({ target: position + 2 }),
+    read: (rom, position) => (rom[position] | rom[position + 1] << 8) === 0 ? 0 : { target: position + 2 },
     write(target, position) {
         if (target.location !== position + 2) throw new Error(`size word at ${position.toString(16)}: its file must follow it`);
         if (target.size === undefined || target.size > 0xFFFF) throw new Error(`size word at ${position.toString(16)}: not a file of at most 65,535 bytes`);

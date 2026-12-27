@@ -570,7 +570,7 @@
     "Obj40SoundCommandLast": { "parent": "ObjectScript", "discriminator": 192, "types": [ "Word" ] },
     "Obj54JumpIfFlag": { "parent": "ObjectScript", "discriminator": 84, "types": [ "Word" ] },
     "Obj54JumpIfFlagLast": { "parent": "ObjectScript", "discriminator": 212, "types": [ "Word" ] },
-    "MapHeader": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Word", "Word", "Word" ] },
+    "MapHeader": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Word", "Word", "SizeOfNext" ] },
     "MapTrigger": { "types": [ "Byte", "Byte", "Byte", "Byte", "Word" ] },
     "MapPaletteList": { "types": [ "Byte", "Word[@0]" ] },
     "MapSlotEntry": { "types": [ "Byte", "Byte", "Byte" ] },
