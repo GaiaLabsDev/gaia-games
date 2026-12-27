@@ -962,7 +962,7 @@
     "59791": "NpcOamWriteLeftAltB",
     "60000": "NpcOamWriteRightAltA",
     "60225": "NpcOamWriteRightAltB",
-    "60446": "PartyNpcsSetup",
+    "60446": "VehicleNpcsSetup",
     "60757": "MapTileAnimGfxSet",
     "60788": "MapTileAnimPaletteSet",
     "60971": "MapTileAnimPaletteSetB",

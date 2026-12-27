@@ -641,7 +641,7 @@
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "PartyNpcsSetup": { "start": 60446, "end": 60757, "type": "Code" }
+                "VehicleNpcsSetup": { "start": 60446, "end": 60757, "type": "Code" }
             }
         },
         "field_tile_animation": {

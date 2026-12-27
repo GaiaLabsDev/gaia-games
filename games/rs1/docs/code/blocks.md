@@ -127,7 +127,7 @@ The field map engine, the map record index and the field tables.
 | `field_tile_sheets` | $01:D169-$01:D2DB | 371 | 2 (2 code) | Tile sheet uploads, OAM buffer. |
 | `field_leader_sprite` | $01:D2DC-$01:D835 | 1370 | 5 (4 code) | Leader sprite. |
 | `field_npc_sprites` | $01:D836-$01:EC1D | 5096 | 1 (1 code) | NPC sprites. |
-| `field_party_npcs` | $01:EC1E-$01:ED54 | 311 | 1 (1 code) | PartyNpcsSetup. |
+| `field_party_npcs` | $01:EC1E-$01:ED54 | 311 | 1 (1 code) | VehicleNpcsSetup. |
 | `field_tile_animation` | $01:ED55-$01:FFFF | 4779 | 15 (9 code) | Water and other moving tiles. |
 | `map_record_index` | $18:8000-$18:8227 | 552 | 1 | Map record index, $18:8000-$18:8227: 276 words, one per record index (the low 12 bits of $15E0, from the map-id table at $19:E800: map id $0500 + n -> word flags << 12 \| index, word start position). |
 | `map_lookup_table` | $18:FE00-$18:FFFF | 512 | 1 | bank18_lookup_table at $18:FE00 (512 bytes). |

@@ -296,6 +296,7 @@
     "PaletteB": "DisplayFrameShownRebuild",
     "PaletteB_Entry": "DisplayFrameShownRebuild_Entry",
     "PaletteB_Far": "DisplayFrameShownRebuild_Far",
+    "PartyNpcsSetup": "VehicleNpcsSetup",
     "QueueBank03TileTransfer": "BackdropFarTilesQueue",
     "QueueDescriptorUpload": "ObjectPaletteLoad",
     "QueuePaletteUpload": "SheetTileCopy",
