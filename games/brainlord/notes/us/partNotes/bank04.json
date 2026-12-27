@@ -51,7 +51,7 @@
     "SoundSetListsRead": "Reads the lengths and addresses of the instrument, effect and song lists of a sound set.",
     "SoundSetRead": "Pointers and counts of the three lists of set $1A.",
     "SoundSetReadNext": "Reads the lists of the set when it is the one asked for, otherwise jumps over it.",
-    "SoundSetSend": "Sends set $1A: instruments, samples, effects, songs and their number tables.",
+    "SoundSetSend": "Sends sound set $1A to the sound chip from $2200 of its memory: reads the set's lists, empties the number tables, stops the driver, sends instruments, samples, effects and songs, then the number tables, and waits for the driver.",
     "SoundSetTablesClear": "Fills the five tables of 128 numbers from sound_set_song_places with $FF (not in this set).",
     "SoundSetTablesSend": "Sends the number tables of songs, effects and others from sound_set_song_places to the sound chip.",
     "SoundSongSetFind": "Song A: carry clear = the loaded set has it or none has; carry set = set $1A has it and must be sent.",
