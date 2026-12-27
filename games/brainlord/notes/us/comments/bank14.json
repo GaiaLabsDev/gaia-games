@@ -26,6 +26,8 @@
     "1312509": "none: SaveMenuStartSub",
     "1312517": "both: code_14079C, two entries and another window",
     "1312521": "one of them: four entries of file_menu_all; both branches set the same",
+    "1312527": "$35 = 4 entries",
+    "1312533": "windows, entries and their handlers",
     "1312570": "the rest is shared",
     "1315127": "Two lines",
     "1315133": "Window and menu record for MenuInit",
