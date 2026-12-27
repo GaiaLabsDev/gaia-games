@@ -200,7 +200,7 @@
     "DisplayObjectOp_WindowAllocAndDraw": "Op $B8 (1 byte): kind 4: takes the window tile buffer and draws the monster image into it (WindowAllocAndDraw). Advances 1.",
     "DisplayObjectOp_WindowDissolve": "Op $B9 (2 bytes): kind 4: dissolves the monster image: WindowDissolveStep clears pixels in a scattered order, its position kept on the record stack, busy byte 1 frames between steps, until it returns 0. Advances 2.",
     "DisplayObjectOp_WindowFreeImage": "Op $BA (1 byte): kind 4: gives the window tile buffer back (WindowFreeImage). Advances 1.",
-    "DisplayObjectPosFromRecord": "Places the object of record X (+$10) by the record: its x (+$04) = record x - half the record width - 1, its y (+$06) = record y - half its height - 1 (the -1 comes from the EOR $FFFF). Was DisplayObjectOp_SetAuxXYFromNode.",
+    "DisplayObjectPosFromRecord": "Places the object of record X (+$10) by the record: its x (+$04) = record x - half the record width (+$08), its y (+$06) = record y - half its height (+$09) - 1. Both negate (half - position) with EOR #$FFFF, but only x adds the 1 back (INC), so y ends one pixel higher. Was DisplayObjectOp_SetAuxXYFromNode.",
     "DisplayObjectScriptStart": "Starts the script of display object A low from display_object_pointers (bank $1E) as a record (DisplayScriptStart), with A high kept for it.",
     "DisplayObjectSoundCommand": "Runs the sound command in soundCommand (SoundCommandFar).",
     "DisplayObjectStepToward_Far": "Calls DisplayObjectStepToward through its long entry (JSL DisplayObjectStepToward_Entry) and returns with RTS.",
