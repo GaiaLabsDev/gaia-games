@@ -440,6 +440,7 @@
     "MouseStep1": "MouseRun",
     "NameEntryStep1": "NameEntryTextWait",
     "NameEntryStep2": "NameEntryGridInput",
+    "ObjectField62Is257": "ArenaMoveIsFace",
     "ObjectListsResetStep2": "ObjectListsResetIdle",
     "ObjectListsStep1": "FadeOutThenDelete",
     "PersonsStep1": "PersonAppearBlink",

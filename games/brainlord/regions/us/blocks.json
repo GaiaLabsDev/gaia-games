@@ -1016,7 +1016,7 @@
                 "sine_table": { "start": 208307, "end": 208819, "type": "Word" },
                 "SineTimes": { "start": 208819, "end": 209976, "type": "Code" },
                 "arena_move_routines": { "start": 209976, "end": 210080, "type": "code_slot" },
-                "ObjectField62Is257": { "start": 210080, "end": 210596, "type": "Code" }
+                "ArenaMoveIsFace": { "start": 210080, "end": 210596, "type": "Code" }
             }
         },
         "enemy_common": {

@@ -212,7 +212,7 @@
     "209926": "ArenaOpponentInReach",
     "209947": "ArenaMoveRun",
     "209976": "arena_move_routines",
-    "210080": "ObjectField62Is257",
+    "210080": "ArenaMoveIsFace",
     "210097": "ObjectRandomTimer64",
     "210112": "ArenaHoldRandomStart",
     "210117": "ArenaMoveHoldRandom",

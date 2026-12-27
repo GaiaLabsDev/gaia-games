@@ -282,7 +282,7 @@
     "MenuMainOpen": "Opens the main menu (field_menu) and goes on with MenuMainInput.",
     "MenuMessageSpeed": "Config line for the message speed: opens the list of speeds.",
     "MenuMessageSpeedCloseBack": "Closes the window and goes on with MenuBack.",
-    "MenuMessageSpeedSet": "Stores the chosen message speed.",
+    "MenuMessageSpeedSet": "Option of the field menu: stores the chosen message speed (+$39 of the menu object) in text_speed and makes MenuLeave2 the menu handler, which closes the menu.",
     "MenuMessageSpeedStep": "Next step of MenuMessageSpeed.",
     "MenuParentAnswer3": "Not called. Gives the parent menu the answer 3 and +$37 = $10, and goes idle.",
     "MenuParentAnswer5": "Handler (set from menu_items): gives the parent menu (X - $80) the answer 5 and goes idle (MenuIdle).",
