@@ -213,7 +213,7 @@
     "FieldVramDma1": "As FieldVramDma0 for buffer $7E:A104, address tileQueueVram1 and length tileQueueCount1. A slip in the game: it writes DMAP2/BBAD2 where its siblings write DMAP4/BBAD4. Channel 4 keeps the mode it had (the others and the column queue all use DMAP 1, BBAD $18), so it works as long as one of the others ran before.",
     "FieldVramDma2": "As FieldVramDma0 for buffer $7E:A108, address tileQueueVram2 and length tileQueueCount2.",
     "FieldVramDma3": "As FieldVramDma0 for buffer $7E:A10C, address tileQueueVram3 and length tileQueueCount3.",
-    "FieldVramQueueStep": "Sends at most one pending map transfer per frame, picked from the flags in $18 (bits 4-7, then bits 0-3; buffers 2 and 3 only when $1B is 5 or more). Returns carry set when it queued one.",
+    "FieldVramQueueStep": "Sends at most one pending map transfer per frame, picked from the flags in $18 (bits 4-7, then bits 0-3; buffers 2 and 3 only when $1B is 5 or more). Returns carry set when it queued one. Bit 3 is never sent: when bit 2 is clear the test branches straight to the end, and the bit 3 test is reached only with $1B below 5, where it gives up too. So FieldVramSend3Alt is not reached from here, and the transfer that MapTileQueue3PairB queues with bit 3 stays pending (revisit.md).",
     "FieldVramSend0": "Sends tile queue slot 0 (FieldVramDma0) and clears its flag, bit 4 of vramQueueFlags. FieldVramSend1 to 3 do the same for slots 1-3 (bits 5-7).",
     "FieldVramSend0Alt": "Sends tile queue slot 0 to its second address: tileQueueVram0 = tileQueueVramAlt0, then FieldVramDma0, and clears bit 0 of vramQueueFlags. The Alt versions for slots 1-3 clear bits 1-3.",
     "FieldVramSend1": "As FieldVramSend0 for slot 1 (bit 5).",
