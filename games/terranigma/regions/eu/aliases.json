@@ -1573,7 +1573,7 @@
     "code_00921F": "CopMoveToX",
     "code_00929C": "CopMoveToY",
     "code_009301": "Cop3BHandler",
-    "code_009314": "Cop3CHandler",
+    "code_009314": "CopUnmarkActorTiles",
     "code_009327": "Cop3DHandler",
     "code_009393": "CopSetTileAttrAt",
     "code_0093D4": "CopClearTileAttrAt",

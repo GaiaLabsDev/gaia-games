@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "6ac40d07f0fef88be0801b5b6aa9b6d0862b489c",
+  "folder": "c254627d9cdfb666cde2cc9df715c5fe0ce7c59d",
   "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -12,14 +12,14 @@
   "verified": {"bytes":3909054,"byTrace":107107,"byReference":3598533,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 121561,
+    "bytes": 121699,
     "of": 4181240,
-    "units": 943,
+    "units": 950,
     "ofUnits": 26186,
-    "code": {"bytes":1671,"of":369984},
+    "code": {"bytes":1809,"of":369984},
     "data": {"bytes":119890,"of":3811256},
-    "missing": {"name":24904,"note":25015,"thinNote":69,"comments":2013},
-    "thin": 7,
+    "missing": {"name":24904,"note":25015,"thinNote":62,"comments":2013},
+    "thin": 0,
     "onlyName": 95,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":1212,"of":24935},
@@ -29,7 +29,7 @@
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974766,"mapped":961782,"verified":820059,"named":1212,"of":24935,"noted":154,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":37564,"documented":40526},
+    "system": {"bytes":974766,"mapped":961782,"verified":820059,"named":1212,"of":24935,"noted":154,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":37564,"documented":40664},
     "unsorted": {"bytes":3117770,"mapped":3117770,"verified":2987227,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":78036}
   },
   "lists": {
@@ -271,15 +271,7 @@
       {"name":"code_0FD343","at":1037123,"bytes":40,"why":"no name of its own; no part note","refs":24},
       {"name":"code_0FCCF1","at":1035505,"bytes":32,"why":"no name of its own; no part note","refs":24}
     ],
-    "thinNotes": [
-      {"name":"CopSetAnimationAndMotion","at":41438,"bytes":34,"why":"the note has 12 word(s), the floor is 15","refs":1},
-      {"name":"CopSetMenuTextFar","at":40517,"bytes":26,"why":"the note has 11 word(s), the floor is 15","refs":1},
-      {"name":"Cop3CHandler","at":37652,"bytes":19,"why":"the note has 12 word(s), the floor is 15","refs":1},
-      {"name":"CopMoveY","at":43479,"bytes":19,"why":"the note has 11 word(s), the floor is 15","refs":1},
-      {"name":"CopClearVFlip","at":43556,"bytes":15,"why":"the note has 9 word(s), the floor is 15","refs":1},
-      {"name":"CopClearHFlip","at":43571,"bytes":15,"why":"the note has 12 word(s), the floor is 15","refs":1},
-      {"name":"CopStepRandom","at":36403,"bytes":10,"why":"the note has 12 word(s), the floor is 15","refs":1}
-    ],
+    "thinNotes": [],
     "onlyName": [
       {"name":"palette_0E2A0C","at":928268,"bytes":14080,"why":"no name of its own","refs":245},
       {"name":"tilemap_0D2CF5","at":863477,"bytes":704,"why":"no name of its own","refs":22},

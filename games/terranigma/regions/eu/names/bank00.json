@@ -69,7 +69,7 @@
     "37407": "CopMoveToX",
     "37532": "CopMoveToY",
     "37633": "Cop3BHandler",
-    "37652": "Cop3CHandler",
+    "37652": "CopUnmarkActorTiles",
     "37671": "Cop3DHandler",
     "37725": "CopUnmarkTilesAt",
     "37779": "CopSetTileAttrAt",
