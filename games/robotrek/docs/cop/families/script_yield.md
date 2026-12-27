@@ -61,7 +61,7 @@ Also used before branching logic to ensure the resume point is set before the sc
 
 | File | Line | Context |
 |------|------|---------|
-| `actor_04B763.asm:45` | `COP [CB]` | Render loop: mark resume before render tick |
+| `map_effect.asm:45` | `COP [CB]` | Render loop: mark resume before render tick |
 | `actor_098000.asm:28` | `COP [CB]` | NPC loop: mark resume in animation loop |
 | `actor_05F686.asm:19` | `COP [CB]` | Event actor: mark resume before processing |
 

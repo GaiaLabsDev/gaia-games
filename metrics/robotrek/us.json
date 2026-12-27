@@ -3,7 +3,7 @@
   "game": "robotrek",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "4f00fbfe4597e4bf210edd67797fe8271b71717b",
+  "folder": "398d57771b449e13ca5d60f894513a2864b669da",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
@@ -12,7 +12,7 @@
   "verified": {"bytes":1506902,"byTrace":59169,"byReference":1387519,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":921,"of":12298},
+    "named": {"labels":922,"of":12298},
     "described": {"blocks":71,"ofBlocks":896,"routines":93,"ofRoutines":4678},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
@@ -44,7 +44,7 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90},
-    "system": {"bytes":1002096,"mapped":998531,"verified":952973,"named":916,"of":7763,"noted":91,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":13094},
+    "system": {"bytes":1002096,"mapped":998531,"verified":952973,"named":917,"of":7763,"noted":91,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":12807},
     "unorganized": {"bytes":129122,"mapped":129122,"verified":128295,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":136,"unnamedRefs":643},
     "volcano_base": {"bytes":45081,"mapped":45081,"verified":44099,"named":0,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":677},
     "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":0,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":35}

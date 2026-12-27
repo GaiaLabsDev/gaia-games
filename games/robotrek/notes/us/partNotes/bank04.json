@@ -13,6 +13,7 @@
     "ForceBlankOn": "INIDISP = $80: forced blank.",
     "FreeActorSlot": "Pushes slot X back onto the free-slot stack at ($56).",
     "LoadAnimFrameBox": "Reads the four bytes at $7F0004 (the frame's sprite set + 4, from NextAnimFrame): signed x and y offsets to $7F000E and $7F0010 (sign extended), width and height to $7F0012/$7F0014 and times 16 to $7F0016/$7F0018. The box the actor collides with in this frame.",
+    "map_effect": "Map actor that shows an effect animation over and over: $22 & $7F picks the effect, from effect_anims, or from effect_anims_10D000 when bit 7 of $22 is set. It starts a render child (code_04FDDD), loads the first frame (LoadEffectFrame), and waits for the child to end before it starts again. Spawned from map_spawn_lists (287 records).",
     "map_meta_lists": "The two lists of map meta records searched by FindMapMeta, in map_meta.",
     "MapMetaCall": "Map meta command $FC: reads a map number into $0872 and reads that map's record, then comes back to the byte after the command.",
     "MapMetaGoto": "Map meta command $FF: reads a map number and goes on in that map's record (SeekMapMeta), so maps can share their meta.",

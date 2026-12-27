@@ -310,7 +310,7 @@ The wait companion to the child sprite family (`[8D]`–`[90]`). Calls `code_00E
 
 If carry set (child alive), saves script pointer and RTI (re-tick next frame). If carry clear (child gone), PLA PLA RTL (yield → script advances).
 
-Almost always follows `COP [8F]` (spawn_child) or appears in the child rendering loop (`actor_04B763`). The parent blocks until the child sprite's animation or lifecycle completes.
+Almost always follows `COP [8F]` (spawn_child) or appears in the child rendering loop (`map_effect`). The parent blocks until the child sprite's animation or lifecycle completes.
 
 <details><summary>Handler</summary>
 
@@ -380,7 +380,7 @@ So: child alive → yield (keep waiting). Child dead → continue script. This m
 - **`[99]` is tightly coupled to `[8B]`**: all 33 call sites have `COP [8B]` immediately before. The pair implements "load spritemap frame → advance one frame → clear overlay flag." This is a battle-system-specific idiom.
 - **`[9A]` is a death animation op**: the combination of animation loop + interaction check + self-destruct means this is used exclusively for actor removal during battle defeat animations. The actor animates its death, but if the player triggers interaction (e.g., battle ends), it immediately destroys itself.
 - **`[9B]` is extremely rare** (2 sites). It implements multi-step walk animations counted by `$0E24`, which is set by `COP [88]` (also rare: 2 sites). The pair `[88]` + `[9B]` is always used together.
-- **`[9C]` blocks on child death**, not animation. It's the wait companion for `[8F]`/`[90]` (spawn_child / spawn_child_w) and also appears in the `actor_04B763` rendering loop.
+- **`[9C]` blocks on child death**, not animation. It's the wait companion for `[8F]`/`[90]` (spawn_child / spawn_child_w) and also appears in the `map_effect` rendering loop.
 - **All ops are parameterless** — state comes from previously-set actor fields (`$12`, `$0E24`, `$7F0020,X`, etc.).
 - **Yield convention**: `[97]`–`[9B]` yield via PLA PLA RTL when animation ends (carry clear from `NextAnimFrame`). `[9C]` yields when child is dead (carry set from `code_00E616`). Both patterns re-enter via RTI (re-tick) while the blocking condition holds.
 

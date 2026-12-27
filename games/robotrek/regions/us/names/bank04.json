@@ -31,6 +31,7 @@
     "303839": "ClearTextBuffer",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
+    "309091": "map_effect",
     "309723": "ApplyColorMath",
     "309766": "ColorMathHideBg2",
     "309787": "color_math_04BA1B",

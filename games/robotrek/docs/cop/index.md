@@ -321,7 +321,7 @@ Addresses below are those most frequently touched by COP handlers and actor scri
 | `$7F0006,X` | **Entity state / sprite ID** — party member formation state. `[E6]` compares against Byte; `[F5]` copies from parent (or sets directly) during registration |
 | `$7F0032,X`–`$7F0035,X` | **Orbital motion accumulators** — 4-byte angle/radius state for sine/cosine position interpolation | `[F8]` initializes; `[F9]` adds deltas per frame |
 | `$7F0036,X` | **Orbital target entity pointer** — entity whose position is updated by `code_03CE6D` | Scripts set from `$7F0022,X` before `[F8]`/`[F9]` |
-| `$7F0DF0,X` / `$7F0E08,X` | Spritemap table pointer (lo/bank) — used by child sprite spawn `[8D]`–`[90]` and player controller `actor_04B763` |
+| `$7F0DF0,X` / `$7F0E08,X` | Spritemap table pointer (lo/bank) — used by child sprite spawn `[8D]`–`[90]` and player controller `map_effect` |
 
 #### `$7F` offsets referenced by COP handlers (by # of opcodes)
 
@@ -780,7 +780,7 @@ Parsed headers: **866**.
 | Cutscene director | Class `#68`, spawns children, `request_map` `[18]` | `actor_04EE8B` |
 | Enemy | Class `#42`, combat COP `$E*` range | `chunk_02E9AA` actors |
 | Door/warp | Class `#4A`, `COP [73]` | mansion foyer actors |
-| System helper | Shared via many script_meta scenes | `actor_04B763`, `actor_04B3D8` |
+| System helper | Shared via many script_meta scenes | `map_effect`, `actor_04B3D8` |
 
 ### Top header combinations
 
