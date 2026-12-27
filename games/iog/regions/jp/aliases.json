@@ -717,6 +717,7 @@
     "binary_03C54D": "OamHiTableMasks",
     "binary_03E5E0": "FacingDirectionLookup",
     "binary_08E4BF": "AbilitySceneTable",
+    "binary_0A9BE2": "castoth_revive_warp",
     "binary_0BAC97": "mummy_queen_angle_table",
     "binary_list_03A21A": "companion_formation_tables",
     "boss_reward_range_00C45A": "boss_reward_range_table",

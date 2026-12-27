@@ -1207,7 +1207,16 @@
                 "ir21_whirligig": { "start": 694480, "end": 694743, "type": "actor-def" },
                 "ir21_frozen_whirligig": { "start": 694743, "end": 694763, "type": "actor-def" },
                 "btF2_neo_castoth": { "start": 694763, "end": 695057, "type": "actor-def" },
-                "ir29_castoth": { "start": 695057, "end": 697009, "type": "actor-def" }
+                "ir29_castoth": { "start": 695057, "end": 695245, "type": "actor-def" },
+                "code_0A9BCD": { "start": 695245, "end": 695266, "type": "Code" },
+                "castoth_revive_warp": { "start": 695266, "end": 695274, "type": "warp-record" },
+                "code_0A9BEA": { "start": 695274, "end": 695490, "type": "Code" },
+                "code_0A9CC2": { "start": 695490, "end": 695529, "type": "Code" },
+                "code_0A9CE9": { "start": 695529, "end": 695912, "type": "Code" },
+                "screen_pos_0A9E68": { "start": 695912, "end": 695936, "type": "screen-pos" },
+                "screen_pos_0A9E80": { "start": 695936, "end": 695960, "type": "screen-pos" },
+                "screen_pos_0A9E98": { "start": 695960, "end": 695984, "type": "screen-pos" },
+                "code_0A9EB0": { "start": 695984, "end": 697009, "type": "Code" }
             }
         }
     },
@@ -1678,7 +1687,9 @@
                 "btF4_neo_male_vampire": { "start": 716767, "end": 716836, "type": "actor-def" },
                 "btF4_neo_female_vampire": { "start": 716836, "end": 716927, "type": "actor-def" },
                 "mu67_male_vampire": { "start": 716927, "end": 718482, "type": "actor-def" },
-                "mu67_female_vampire": { "start": 718482, "end": 720637, "type": "actor-def" },
+                "mu67_female_vampire": { "start": 718482, "end": 720023, "type": "actor-def" },
+                "code_0AFC97": { "start": 720023, "end": 720052, "type": "Code" },
+                "code_0AFCB4": { "start": 720052, "end": 720637, "type": "Code" },
                 "code_0AFEFD": { "start": 720637, "end": 720689, "type": "Code" }
             }
         }
