@@ -105,6 +105,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
+| `npm run test:check` | The tests of the scripts, as GitHub runs them. Also the metrics guard: a report of the installed tools must pass `schema/v1` (below) |
 
 `names`, `merge`, `blocks`, `census`, `audit`, `review`, `trace` and what `metrics` measures belong to `@gaialabs/analysis`. Its `AGENTS.md` is the guide, for people and for AI agents.
 
@@ -121,6 +122,8 @@ The byte-exact test says that nothing was lost, not that the map is right: a ROM
 `npm run commit` writes them to `metrics/<game>/<region>.json`, and to `<region>.history.json` when a number changed. Nobody writes these by hand, and nobody marks a region as finished: it is "set up" until its map says more than the header, and "started" from then on. It must pass the byte-exact test from the first time it did.
 
 GitHub has no ROM. It computes Mapped again from the map, which has to match, and finds reports that are older than their map: a warning on `dev`, an error in a pull request to `main`. There, fewer verified bytes, more disputed or more `Binary` bytes are an error too, unless `games/<game>/CHANGELOG.md` says why, in a line `- Metrics <region>: <why>` under `## Unreleased`. [metrics/settings.json](metrics/settings.json) says what fails where, and from which day.
+
+The pre-commit hook validates the reports against [schema/v1](schema/v1/metrics.schema.json), so a build of gaia-analysis that writes a field the schema lacks makes every `npm run commit` fail after its gate passed. `npm run test:check` guards against that ([test/metrics-schema.test.mjs](test/metrics-schema.test.mjs)): it measures a made-up game, which needs no ROM and also runs on GitHub, and, where `BLAZER_US_ROM` is set, blazer us, whose full lists show a new field inside an entry too. Both write to the temp folder only, and validate the report and its history as `npm run commit` would write them. Run it with a linked gaia-kit build before that build is merged; when it fails, extend the schema in the same merge.
 
 A report belongs to one state of its game folder, so a merge, or a commit made without `npm run commit`, leaves it outdated. When a merge stops at files in `metrics/<game>/`, keep either side (`git checkout --ours -- metrics/<game>`), finish the merge, and then run `npm run metrics <game> -- --write`.
 

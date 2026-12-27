@@ -109,14 +109,17 @@ export function writeReport(root, report) {
 
 const analysis = root => join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 
-/** Measures the extract that `npm test` just made. { report, out } or { report: null, why, out } */
-export function measure(root, id, region, { test, top } = {}) {
+/**
+ * Measures the extract that `npm test` just made. { report, out } or { report: null, why, out }. `tools`: the repository
+ * whose node_modules has the tools, when `root` is another one (a made-up game of a test)
+ */
+export function measure(root, id, region, { test, top, tools = root } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), json = join(dir, 'report.json');
     try {
-        const run = spawnSync(process.execPath, [analysis(root), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : [])], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+        const run = spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : [])], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
         const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
         if (run.status !== 0 || !existsSync(json)) return { report: null, out, why: /Unknown command|Cannot find module/i.test(out) ? 'these tools do not have it yet' : /is missing|is incomplete|no \.asm files/.test(out) ? 'no complete extract' : null };
-        const { core } = toolState(root);
+        const { core } = toolState(tools);
         return { out, report: { ...readJson(json), folder: folderId(root, id), core: { version: core?.version ?? null, build: core?.build ?? null } } };
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }

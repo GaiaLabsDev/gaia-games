@@ -98,7 +98,7 @@ const compile = root => {
     return name => ajv.getSchema(`gaia-games:v1/${name}`);
 };
 
-function schemaOf(path) {
+export function schemaOf(path) {
     if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
@@ -108,6 +108,21 @@ function schemaOf(path) {
     if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
     if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
     return file.split('/').at(-1);
+}
+
+/**
+ * The schema check of the pre-commit hook for one file, as a function: (path, value) => problems, [] when it passes or
+ * has no schema. The metrics guard (test/metrics-schema.test.mjs) runs it on a report the linked tools just wrote.
+ */
+export function schemaChecker(root) {
+    const schema = compile(root);
+    return (path, value) => {
+        const name = schemaOf(path);
+        if (name === null) return [];
+        const validate = schema(name);
+        if (!validate) return [`${path}: is not a file of the format`];
+        return validate(value) ? [] : validate.errors.slice(0, 5).map(e => `${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
+    };
 }
 
 /** Rules between the files of one game */
@@ -190,7 +205,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
     for (const game of games) {
         try { for (const r of Object.values(JSON.parse(text(`${game}/game.json`)).regions)) hashes.add(r.sha1); } catch { /* reported below */ }
     }
-    const schema = compile(root);
+    const schemaProblems = schemaChecker(root);
     for (const path of [...paths].sort()) {
         if (!staged && lstatSync(join(root, path)).isSymbolicLink()) { problems.push(`${path}: is a link`); continue; }
         const data = bytes(path);
@@ -200,11 +215,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         if (!path.endsWith('.json')) continue;
         let value;
         try { value = JSON.parse(text(path)); } catch (error) { problems.push(`${path}: is not valid JSON (${error.message})`); continue; }
-        const name = schemaOf(path);
-        if (name === null) continue;
-        const validate = schema(name);
-        if (!validate) { problems.push(`${path}: is not a file of the format`); continue; }
-        if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
+        problems.push(...schemaProblems(path, value));
     }
     for (const game of games) problems.push(...gameProblems(game, text, paths));
     for (const path of paths) {   // a report of a region that is not there would show up on the site
