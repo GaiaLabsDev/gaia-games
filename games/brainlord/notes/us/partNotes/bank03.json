@@ -659,7 +659,7 @@
     "SpellMagicMissileSpawn": "Spawns SpellMagicMissileSpawnObject in the move direction and turns its own direction 6 on.",
     "SpellMagicMissileSpawnObject": "Object spawned by SpellMagicMissileSpawn.",
     "SpellMagicShield": "Magic 3.",
-    "SpellMagicShieldObject": "Object spawned by SpellMagicShield.",
+    "SpellMagicShieldObject": "Magic shield, spawned by SpellMagicShield: magic attack 3, $C0 frames of life and sound $24; it stays on the hero, starts its animation from magic_shield_anims when the hero turns, and takes an attack box for the hero's facing, drawn in front, until the time is over.",
     "SpellMagicShot": "Magic 2.",
     "SpellMagicShotObject": "Shot of magic 2, spawned by SpellMagicShot: takes its magic attack, its animation, speeds and start offsets by the hero's facing from magic_shot_anims and the magic_shot tables, and sound $21; then flies with its attack box and ends at a wall, a hit or the screen edge with spell_second_anim.",
     "SpellMoveBounce": "Moves in the direction +$60 (of 8); at a screen edge or wall plays sound $25 and flips bit 0 (wall, $7C = 0) or bits 0-1 (edge) of the direction.",

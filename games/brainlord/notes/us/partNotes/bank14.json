@@ -416,7 +416,7 @@
     "push_rock_anim": "Look 0: a round rock, 32x32 (4 pieces of spritegfx_09EC00+400), drawn from the ROM sheet 2026-12-26.",
     "push_tree_tub_anim": "Look 3: a small tree with a round crown standing in a box, 32x64 (8 pieces of steered_platform_gfx+400, listed bottom first), drawn from the ROM sheet 2026-12-26. Spawned in field_3 (field_3_from_arcs) and field_5.",
     "push_wall_block_anim": "Look 2: a block 32x64 whose upper half is one flat colour and whose lower half is a brick face (8 pieces of path_platform_gfx+800), drawn from the ROM sheet 2026-12-26.",
-    "PushObject": "Object spawned by PushObjectSpawn.",
+    "PushObject": "A push object, spawned by PushObjectSpawn: takes its look by its kind (0-7) from push_object_looks, 7 bytes each (sprite sheet, palette, animation), shares the sheet or deletes itself when there is no room, then stands still with cell stop $D0 and waits in PushObjectPushWait.",
     "PushObjectMoveEnd": "End of a push object's move: counts down +$64 and stops it at 0, puts back the position from before the test move, then moves it by its X and Y speed with ObjectAddX and ObjectAddY.",
     "PushObjectPushWait": "A block the player can push, as BreakableIceBlockPushWait: drawn while on screen, shaking when pushed; slides when the spot beyond is free.",
     "PushObjectSpawn": "Load event type $07: spawns PushObject, an object the player pushes, with a look from push_object_looks.",
