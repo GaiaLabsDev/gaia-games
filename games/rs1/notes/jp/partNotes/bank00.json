@@ -331,7 +331,7 @@
     "MapOpLine": "Op 2: reads the end point (x, y) after the optional start and tile, and plots a line between them.",
     "MapOpLineTo": "Op 7 plots a line, horizontal line, vertical line or point from ($90,$92) to ($AA,$AC), then makes the end point the new start, so a chain of op 7 draws a connected path.",
     "MapOpPoint": "Op 1: plots one tile at the start point (MapPlotAt with the plot mode), then moves the start 2 tiles right. Bit 3 of the command: a new start (x, y) follows; bit 2: a new tile follows.",
-    "MapOpRect": "Plots the outline of the rectangle with corners ($90,$92) and ($AA,$AC).",
+    "MapOpRect": "Map-build op: the outline of a rectangle. With command bit 3 it reads a new start corner (fromTileX, fromTileY) from the stream, then always the end corner (toTileX, toTileY), and with bit 2 a new tile (plotTile). Corners in one column give a column or a point, in one row a row; else MapPlotRectOutline draws the four sides in the map of bank $7E.",
     "MapOpRectFill": "Op 4: reads the corners (start and end) and plots every tile of the rectangle between them, row by row; when the corners share a column or a row it draws that line instead.",
     "MapPaletteCycle": "Palette animation: counts $FF01 from 0 to $1F and back as a ping-pong over 16 steps, then DMAs 16 colours from $FF40 + step * 32 to CGRAM row (slot $FF00 & $0F) * 16 on channel 4. $96: 2 * the animation slot (set by MapTileAnimStep), the offset into the slot tables at $7E:FF00 (kind byte, frame counter at $FF01), $FF40 (the graphics or colours in RAM) and $FF80 (the VRAM address or CGRAM row).",
     "MapPlotAt": "Plots at the start point: pointX = fromTileX, Y = fromTileY, then the plot mode in mapPlotMode (map_plot_modes).",
