@@ -52,9 +52,10 @@ const share = (part, of) => of ? 100 * part / of : 0;
 export function trendLine(entries, last = 10) {
     const list = entries.filter(e => e.stage !== 'setup').slice(-last);
     if (list.length < 2) return null;
-    const [a, b] = [list[0], list.at(-1)], pts = e => [share(e.mapped, e.of), share(e.verified, e.mapped), share(e.named, e.labels)];
+    const [a, b] = [list[0], list.at(-1)], both = a.documentedOf !== undefined && b.documentedOf !== undefined;
+    const pts = e => [share(e.mapped, e.of), share(e.verified, e.mapped), share(e.named, e.labels), ...(both ? [share(e.documented, e.documentedOf)] : [])];
     const [x, y] = [pts(a), pts(b)], flat = x.every((v, i) => Math.abs(v - y[i]) < 0.05);
-    return `Trend over ${list.length - 1} change(s) since ${a.date}: ${['Mapped', 'accuracy', 'named'].map((n, i) => `${n} ${x[i].toFixed(1)} -> ${y[i].toFixed(1)}`).join(', ')}${flat ? '. Flat: try another kind of work (guide 04, "Mapped, accuracy, named")' : ''}`;
+    return `Trend over ${list.length - 1} change(s) since ${a.date}: ${['Mapped', 'accuracy', 'named', 'documented'].slice(0, x.length).map((n, i) => `${n} ${x[i].toFixed(1)} -> ${y[i].toFixed(1)}`).join(', ')}${flat ? '. Flat: try another kind of work (guide 04, "Mapped, accuracy, named")' : ''}`;
 }
 
 /** The thresholds of metrics/settings.json for a region that others may be ported from */

@@ -7,7 +7,7 @@
 // the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
 // (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
-// `metrics` then says how much is mapped, supported and named, with the change since the last report, and names the largest
+// `metrics` then says how much is mapped, supported, named and documented, with the change since the last report, and names the largest
 // data that nothing refers to. What main refuses without a reason in the changelog is a warning here.
 // A region that never passed its test may fail it: the line says "fail ... (it never passed so far: allowed)".
 // `npm run commit` runs it with --json=<file> and gets there which step passed in which region.

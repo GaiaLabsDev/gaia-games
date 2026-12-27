@@ -29,6 +29,8 @@ export const numbersOf = r => ({
     stage: r.stage, test: r.test, mapped: r.mapped.bytes, of: r.mapped.of, binary: r.mapped.binary, verified: r.verified.bytes, disputed: r.verified.disputed,
     named: r.documented.named.labels, labels: r.documented.named.of, noted: r.documented.described.routines, routines: r.documented.described.ofRoutines,
     reviewedByPeople: r.documented.reviewed.people, reviewedByAgents: r.documented.reviewed.agents,
+    // format 2: bytes in documented units, of the mapped bytes without the header
+    documented: r.documented.bytes, documentedOf: r.documented.of,
 });
 
 /** A share in percent. Never 100.0 or 0.0 for what is only close to it */
@@ -38,14 +40,16 @@ export function percent(part, of) {
     return part > 0 && p < 0.05 ? '<0.1 %' : part < of && p >= 99.95 ? '99.9 %' : `${p.toFixed(1)} %`;
 }
 
-const shares = r => ({ Mapped: [r.mapped.bytes, r.mapped.of], accuracy: [r.verified.bytes, r.mapped.bytes], named: [r.documented.named.labels, r.documented.named.of] });
+/** The numbers of the line. Documented is in reports of format 2 only */
+const shares = r => ({ Mapped: [r.mapped.bytes, r.mapped.of], accuracy: [r.verified.bytes, r.mapped.bytes], named: [r.documented.named.labels, r.documented.named.of],
+    ...(typeof r.documented.of === 'number' ? { documented: [r.documented.bytes, r.documented.of] } : {}) });
 
 /** One line: the three numbers, each with its change since the report `before` */
 export function metricsLine(now, before = null) {
     if (now.stage === 'setup') return 'Set up, mapping not started';
     const old = before && before.stage !== 'setup' ? shares(before) : null, points = ([part, of]) => of ? 100 * part / of : 0;
     const change = name => {
-        const by = old ? points(shares(now)[name]) - points(old[name]) : 0;
+        const by = old?.[name] ? points(shares(now)[name]) - points(old[name]) : 0;
         return Math.abs(by) >= 0.05 ? ` (${by > 0 ? '+' : ''}${by.toFixed(1)})` : '';
     };
     const disputed = now.verified.disputed, was = before?.verified.disputed ?? disputed;
@@ -62,6 +66,13 @@ export function setbacks(before, now) {
     if (now.verified.disputed > before.verified.disputed) add(`${now.verified.disputed - before.verified.disputed} more bytes are disputed`, fresh('disputed'));
     if (now.mapped.binary > before.mapped.binary) add(`${now.mapped.binary - before.mapped.binary} more bytes are Binary`, groups('mapped'));
     return found;
+}
+
+/** A drop of Documented, which only warns in this first release of it, or null */
+export function documentedDrop(before, now) {
+    if (typeof before?.documented?.of !== 'number' || typeof now.documented?.of !== 'number') return null;
+    const was = before.documented.of ? 100 * before.documented.bytes / before.documented.of : 0, is = now.documented.of ? 100 * now.documented.bytes / now.documented.of : 0;
+    return is < was - 0.05 ? `Documented went down from ${was.toFixed(1)} % to ${is.toFixed(1)} %: a name, a note or comments were lost (npm run metrics lists what is undocumented)` : null;
 }
 
 /** Lines "- Metrics <region>: <why>" of a changelog that the older one does not have. They say why a number went down */
@@ -152,7 +163,7 @@ export function checkMetrics(root, { mappedOf, show = null, branch = 'dev', toda
                 rows.push([name, 'not measured', notes]);
                 continue;
             }
-            if (report.format !== 1 || report.game !== id || report.region !== region) { say(errors, `${reportPath(id, region)} is not its report`); rows.push([name, '', notes]); continue; }
+            if (![1, 2].includes(report.format) || report.game !== id || report.region !== region) { say(errors, `${reportPath(id, region)} is not its report`); rows.push([name, '', notes]); continue; }
             if (report.rom.sha1 !== sha1) say(errors, 'was measured with another ROM than the one of game.json');
             const { date: _d, folder: _f, ...last } = readHistory(root, id, region).at(-1) ?? {};
             if (JSON.stringify(last) !== JSON.stringify(numbersOf(report))) say(errors, 'the last entry of its history has other numbers than its report');
@@ -166,7 +177,8 @@ export function checkMetrics(root, { mappedOf, show = null, branch = 'dev', toda
             }
             // Not a number that may go down with a reason
             if (old?.test === 'pass' && report.test !== 'pass' && old.rom.sha1 === sha1) say(errors, 'does not pass the byte-exact test any more');
-            const worse = old && old.rom.sha1 === sha1 ? setbacks(old, report) : [];
+            const worse = old && old.rom.sha1 === sha1 ? setbacks(old, report) : [], drop = old && old.rom.sha1 === sha1 ? documentedDrop(old, report) : null;
+            if (drop) say(warnings, drop);
             if (worse.length) {
                 const file = `games/${id}/CHANGELOG.md`, text = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '';
                 if (explained(text, show(file), region)) notes.push(`${worse.join('; ')} (explained in the changelog)`);
