@@ -634,7 +634,7 @@ COP [97]
 COP [07]                     ; immediately next spawn this tick
 ```
 
-**Pattern D — Timed work inside loop** (`actor_04B881.asm`): `[05]` + `[D0]` delays + native `JSR` + `[06]`.
+**Pattern D — Timed work inside loop** (`map_weather_effect.asm`): `[05]` + `[D0]` delays + native `JSR` + `[06]`.
 
 ##### Common N values
 
