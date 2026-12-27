@@ -188,7 +188,25 @@
         "spriteset_darkgaia_projectile": { "start": 1560576, "end": 1561584, "type": "&sprite-set" },
         "chunk_00BF07": {
             "parts": {
-                "code_00BF07": { "start": 48903, "end": 50399, "type": "Code" }
+                "thinker_def_00BF07": { "start": 48903, "end": 48931, "type": "thinker-def" },
+                "ending_comet_sine_hdma": { "start": 48931, "end": 48975, "type": "thinker-def" },
+                "ending_comet_dma_setup": { "start": 48975, "end": 48997, "type": "thinker-def" },
+                "comet_lair_hdma_a": { "start": 48997, "end": 49041, "type": "thinker-def" },
+                "comet_lair_hdma_b": { "start": 49041, "end": 49074, "type": "thinker-def" },
+                "comet_lair_hdma_c_timed": { "start": 49074, "end": 49158, "type": "thinker-def" },
+                "larai_cliff_scroll_wave": { "start": 49158, "end": 49210, "type": "thinker-def" },
+                "empty_stub_unused": { "start": 49210, "end": 49213, "type": "thinker-def" },
+                "mu_tint_and_wave": { "start": 49213, "end": 49288, "type": "thinker-def" },
+                "sine_hdma_slow_wave": { "start": 49288, "end": 49321, "type": "thinker-def" },
+                "palace_coffin_hdma_table": { "start": 49321, "end": 49395, "type": "thinker-def" },
+                "sine_hdma_dual_channel": { "start": 49395, "end": 49434, "type": "thinker-def" },
+                "thinker_def_00C11A": { "start": 49434, "end": 49473, "type": "thinker-def" },
+                "dao_sine_hdma_slow": { "start": 49473, "end": 49506, "type": "thinker-def" },
+                "native_village_sine_hdma": { "start": 49506, "end": 49545, "type": "thinker-def" },
+                "sine_hdma_ending_wave": { "start": 49545, "end": 49602, "type": "thinker-def" },
+                "gen_hdma_sine_oneshot_unused": { "start": 49602, "end": 49640, "type": "thinker-def" },
+                "global_ambient_dispatcher": { "start": 49640, "end": 50179, "type": "thinker-def" },
+                "boss_clear_reward_handler": { "start": 50179, "end": 50399, "type": "actor-def" }
             }
         },
         "spriteset_freedan": { "start": 950272, "end": 969435, "type": "&sprite-set" },
@@ -416,13 +434,15 @@
             "parts": {
                 "UnlinkActor": { "start": 45041, "end": 45120, "type": "Code" },
                 "AnimFrameLookup": { "start": 45576, "end": 45901, "type": "Code" },
-                "ActorPoolAllocator": { "start": 46511, "end": 46547, "type": "Code" }
+                "ActorPoolAllocator": { "start": 46511, "end": 46539, "type": "Code" },
+                "ambient_palette_cycler": { "start": 46539, "end": 46547, "type": "thinker-def" }
             }
         },
         "flag_helpers": {
             "scene": "engine",
             "parts": {
-                "TestWramFlag_Offset100": { "start": 45327, "end": 45576, "type": "Code" },
+                "TestWramFlag_Offset100": { "start": 45327, "end": 45526, "type": "Code" },
+                "ResolveActorIndex": { "start": 45526, "end": 45576, "type": "Code" },
                 "SetEventFlag_0200": { "start": 46383, "end": 46511, "type": "Code" }
             }
         },
@@ -474,7 +494,8 @@
         "system_init": {
             "scene": "engine",
             "parts": {
-                "UploadCgramPalette": { "start": 171632, "end": 172425, "type": "Code" }
+                "UploadCgramPalette": { "start": 171632, "end": 172206, "type": "Code" },
+                "MusicJingleActor": { "start": 172206, "end": 172425, "type": "Code" }
             }
         },
         "DisplaySceneTitle": { "start": 172425, "end": 172569, "type": "Code", "scene": "engine" },
@@ -523,7 +544,8 @@
         "actor_execution": {
             "scene": "engine",
             "parts": {
-                "RunActors_Normal": { "start": 247809, "end": 249598, "type": "Code" }
+                "RunActors_Normal": { "start": 247809, "end": 249398, "type": "Code" },
+                "RunThinkers_General": { "start": 249398, "end": 249598, "type": "Code" }
             }
         },
         "tile_collision_physics": {
@@ -564,7 +586,13 @@
                 "GiveItemToPlayer": { "start": 255064, "end": 255371, "type": "Code" }
             }
         },
-        "GetPlayerFacingDirection": { "start": 255371, "end": 255682, "type": "Code", "scene": "engine" },
+        "GetPlayerFacingDirection": {
+            "scene": "engine",
+            "parts": {
+                "GetPlayerFacingDirection": { "start": 255371, "end": 255633, "type": "Code" },
+                "DmaAdhocVramBlock": { "start": 255633, "end": 255682, "type": "Code" }
+            }
+        },
         "WorldMapController": { "start": 237574, "end": 238594, "type": "actor-def", "scene": "world_map" },
         "spriteset_transform_poses": { "start": 1032192, "end": 1043845, "type": "&sprite-set" },
         "spriteset_freedan_fx": { "start": 1548288, "end": 1549554, "type": "&sprite-set" },
@@ -576,7 +604,8 @@
                 "sFA_diary_menu": { "start": 776767, "end": 776893, "type": "actor-def" },
                 "DiaryMainMenuEntry": { "start": 776893, "end": 777772, "type": "Code" },
                 "DiarySndBtnTab": { "start": 777772, "end": 778159, "type": "Code" },
-                "ReadSramSettings": { "start": 778159, "end": 778483, "type": "Code" },
+                "ReadSramSettings": { "start": 778159, "end": 778203, "type": "Code" },
+                "WriteSramSettings": { "start": 778203, "end": 778483, "type": "Code" },
                 "diary_button_legend_table": { "start": 778483, "end": 778487, "type": "&DialogString" },
                 "dialogstring_0BE0F7": { "start": 778487, "end": 778523, "type": "DialogString" },
                 "diary_sound_value_table": { "start": 778523, "end": 778527, "type": "&DialogString" },
@@ -609,9 +638,11 @@
             "scene": "dark_space",
             "parts": {
                 "sE6_gaia": { "start": 578220, "end": 578286, "type": "actor-def" },
-                "DarkSpaceExit": { "start": 578286, "end": 582457, "type": "Code" },
+                "DarkSpaceExit": { "start": 578286, "end": 579915, "type": "Code" },
+                "GaiaHintSceneTable": { "start": 579915, "end": 582457, "type": "Binary" },
                 "AbilityOrbActor": { "start": 582457, "end": 582804, "type": "Code" },
-                "LookupAbilityForm": { "start": 582804, "end": 583729, "type": "Code" },
+                "LookupAbilityForm": { "start": 582804, "end": 582847, "type": "Code" },
+                "AbilitySceneTable": { "start": 582847, "end": 583729, "type": "Binary" },
                 "AuraItemInteraction": { "start": 583729, "end": 584489, "type": "Code" },
                 "Transform_WillToFreedan": { "start": 584489, "end": 584546, "type": "Code" },
                 "Transform_WillToFreedanAlt": { "start": 584546, "end": 584599, "type": "Code" },
@@ -1352,29 +1383,83 @@
                 "Mode7PerspectiveAlt": { "start": 239824, "end": 240319, "type": "Code" }
             }
         },
-        "unused_random_position_noref": { "start": 720689, "end": 720734, "type": "Code" },
+        "unused_random_position_noref": {
+            "parts": {
+                "unused_random_position_noref": { "start": 720689, "end": 720704, "type": "Code" },
+                "RandomPlayerOffset": { "start": 720704, "end": 720734, "type": "Code" }
+            }
+        },
         "unused_debug_mode": { "start": 776331, "end": 776430, "type": "actor-def" },
-        "unused_debug_input_test": { "start": 776430, "end": 776767, "type": "actor-def" }
+        "unused_debug_input_test": {
+            "parts": {
+                "unused_debug_input_test": { "start": 776430, "end": 776482, "type": "actor-def" },
+                "CollisionLayerRenderer": { "start": 776482, "end": 776767, "type": "actor-def" }
+            }
+        }
     },
     "functions": {
-        "DeathPaletteFadeThinker": { "start": 46686, "end": 47867, "type": "Code" },
+        "DeathPaletteFadeThinker": {
+            "parts": {
+                "DeathPaletteFadeThinker": { "start": 46686, "end": 46699, "type": "Code" },
+                "flag_gated_palette_warm": { "start": 46699, "end": 46730, "type": "thinker-def" },
+                "thinker_def_00B68A": { "start": 46730, "end": 46761, "type": "thinker-def" },
+                "palette_parent_child": { "start": 46761, "end": 46812, "type": "thinker-def" },
+                "edward_castle_alarm_palette": { "start": 46812, "end": 46857, "type": "thinker-def" },
+                "oneshot_coldata_warm_flash": { "start": 46857, "end": 46876, "type": "thinker-def" },
+                "gold_ship_wreck_palette": { "start": 46876, "end": 46973, "type": "thinker-def" },
+                "dream_palette_loop": { "start": 46973, "end": 46992, "type": "thinker-def" },
+                "oneshot_coldata_r11g4b2": { "start": 46992, "end": 47016, "type": "thinker-def" },
+                "palette_buffer_clear_unused": { "start": 47016, "end": 47049, "type": "thinker-def" },
+                "palace_fountain_palette": { "start": 47049, "end": 47103, "type": "thinker-def" },
+                "watermia_festival_palette": { "start": 47103, "end": 47148, "type": "thinker-def" },
+                "babel_palette_65_unused": { "start": 47148, "end": 47162, "type": "thinker-def" },
+                "babel_elevator_color_add": { "start": 47162, "end": 47176, "type": "thinker-def" },
+                "palace_scroll_brightness": { "start": 47176, "end": 47209, "type": "thinker-def" },
+                "dao_window_mask": { "start": 47209, "end": 47223, "type": "thinker-def" },
+                "oneshot_palette_flash_18": { "start": 47223, "end": 47233, "type": "thinker-def" },
+                "oneshot_palette_flash_19": { "start": 47233, "end": 47243, "type": "thinker-def" },
+                "oneshot_backdrop_fade_in_1B": { "start": 47243, "end": 47253, "type": "thinker-def" },
+                "oneshot_backdrop_fade_out_1C": { "start": 47253, "end": 47263, "type": "thinker-def" },
+                "oneshot_backdrop_fade_out_fast_40": { "start": 47263, "end": 47273, "type": "thinker-def" },
+                "oneshot_palette15_grey_fade_in_1F": { "start": 47273, "end": 47283, "type": "thinker-def" },
+                "palette_loop_flash_unused": { "start": 47283, "end": 47299, "type": "thinker-def" },
+                "thinker_def_00B8C3": { "start": 47299, "end": 47338, "type": "thinker-def" },
+                "boot_logo_enix_palette_obj0": { "start": 47338, "end": 47358, "type": "thinker-def" },
+                "boot_logo_enix_palette_obj1": { "start": 47358, "end": 47378, "type": "thinker-def" },
+                "boot_logo_enix_palette_obj2": { "start": 47378, "end": 47398, "type": "thinker-def" },
+                "angel_tunnel_window_dma": { "start": 47398, "end": 47414, "type": "thinker-def" },
+                "thinker_def_00B936": { "start": 47414, "end": 47867, "type": "thinker-def" }
+            }
+        },
         "ApplyPlayerHitstun": { "start": 50399, "end": 50528, "type": "Code" },
         "FlickerParentActor": { "start": 51519, "end": 51531, "type": "Code" },
         "EscortFollowPathTracker": { "start": 51531, "end": 51968, "type": "Code" },
         "SpawnDebrisBurst": { "start": 51968, "end": 53480, "type": "Code" },
         "camera_drift": {
             "parts": {
-                "CameraDriftLoopSimple": { "start": 53480, "end": 54992, "type": "Code" }
+                "CameraDriftLoopSimple": { "start": 53480, "end": 53710, "type": "Code" },
+                "LockPlayerForGlide": { "start": 53710, "end": 54992, "type": "Code" }
             }
         },
         "StopPlayerOnDeath": { "start": 62631, "end": 62653, "type": "Code" },
-        "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62851, "type": "Code" },
+        "ApplyOrbitalOffsetFromRef": {
+            "parts": {
+                "ApplyOrbitalOffsetFromRef": { "start": 62653, "end": 62748, "type": "Code" },
+                "CopyRefActorPos_unused": { "start": 62748, "end": 62758, "type": "Code" },
+                "ApplyOrbitalOffsetXY": { "start": 62758, "end": 62851, "type": "Code" }
+            }
+        },
         "ActorDisplayModeSwap": { "start": 440235, "end": 440258, "type": "Code" },
         "SetPlayerIgnoreContactFlag": { "start": 697009, "end": 697066, "type": "Code" },
         "EnemyPositionSnap": { "start": 697066, "end": 697152, "type": "Code" },
         "EnemyInitBasic": { "start": 697152, "end": 697183, "type": "Code" },
         "ActorMidpointCalc": { "start": 697183, "end": 697218, "type": "Code" },
-        "EnemyDefeatDispatch": { "start": 697218, "end": 697577, "type": "Code" }
+        "EnemyDefeatDispatch": {
+            "parts": {
+                "EnemyDefeatDispatch": { "start": 697218, "end": 697381, "type": "Code" },
+                "dm41_minecart": { "start": 697381, "end": 697577, "type": "actor-def" }
+            }
+        }
     },
     "actors": {
         "player_transition_handlers": {
@@ -1389,8 +1474,23 @@
         },
         "field_reveal_object": {
             "parts": {
-                "field_reveal_object": { "start": 56215, "end": 56954, "type": "Code" },
-                "EnemyGemDropRouter": { "start": 56954, "end": 60959, "type": "Code" }
+                "field_reveal_object": { "start": 56215, "end": 56489, "type": "Code" },
+                "StandardEnemyDefeatHandler": { "start": 56489, "end": 56726, "type": "Code" },
+                "NpcDespawnStub": { "start": 56726, "end": 56728, "type": "Code" },
+                "DamageNumberShort_unused": { "start": 56728, "end": 56787, "type": "Code" },
+                "SpawnDamageNumberEffect": { "start": 56787, "end": 56866, "type": "Code" },
+                "SpawnItemSparkleEffect": { "start": 56866, "end": 56954, "type": "Code" },
+                "EnemyGemDropRouter": { "start": 56954, "end": 57105, "type": "Code" },
+                "SpawnFieldRevealEffect": { "start": 57105, "end": 57396, "type": "Code" },
+                "EnemyDeathFlash": { "start": 57396, "end": 57932, "type": "Code" },
+                "collect_handler_gem": { "start": 57932, "end": 58834, "type": "Code" },
+                "smooth_follow_child": { "start": 58834, "end": 59212, "type": "Code" },
+                "InitSmoothFollowChase_unused": { "start": 59212, "end": 59854, "type": "Code" },
+                "Layer1DriftUnbounded": { "start": 59854, "end": 60034, "type": "actor-def" },
+                "Layer1ParallaxRatio": { "start": 60034, "end": 60131, "type": "Code" },
+                "Layer1DriftWrapped": { "start": 60131, "end": 60562, "type": "actor-def" },
+                "ForcedWalkSouth": { "start": 60562, "end": 60898, "type": "Code" },
+                "TileAlignCoord": { "start": 60898, "end": 60959, "type": "Code" }
             }
         },
         "camera_delta_oscillator": { "start": 569856, "end": 569883, "type": "actor-def" },

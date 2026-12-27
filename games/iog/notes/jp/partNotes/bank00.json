@@ -1,5 +1,9 @@
 {
     "ActorPoolAllocator": "JP: there is no activeActorCount to increment.",
+    "CameraDriftLoopSimple": "Jitter for 120 frames: each frame adds -1 to +2 pixels (bias +0.5) to cameraTargetY and cameraDeltaY, then Die. JP differs from US: none of the four sums is clamped at 0 (US follows each STA to cameraTargetY, cameraDeltaY, cameraTargetX and cameraDeltaX with BPL and STZ), so a negative target or delta stays negative here.",
+    "CameraDriftXAxis": "X axis: the next table entry (the incremented $28 and 7) is added to cameraTargetX; in JP without the clamp at 0 that US has.",
+    "CameraDriftXDeltaStep": "X delta step: the same $24 test as for Y; the sum goes to cameraDeltaX without a clamp in JP.",
+    "CameraDriftYDeltaStep": "Y delta step: skipped when $24 = $FFFF, otherwise adds the same offset to cameraDeltaY; JP does not clamp it at 0.",
     "DialogueOptions": "JP: does not set or clear bit $2000 (dialogue mode) of displayModeFlags.",
     "FadeThenStartMusic": "JP: does not clear bit $1000 in the thinker's $10.",
     "GlobalAmbientOnInteractPress": "JP: stores the facing in $09FC (US $09EE) and does not set $8000 in joypadHeld on the path that ends in RTL.",

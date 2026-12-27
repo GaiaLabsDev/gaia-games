@@ -581,5 +581,6 @@
     "195685": "RestorePaletteBuffer",
     "195704": "ShowDialogueFrame",
     "195738": "ClearBg3TilemapBuffer_PreserveHud",
-    "195750": "ClearBg3TilemapBuffer_Full"
+    "195750": "ClearBg3TilemapBuffer_Full",
+    "195758": "ClearVramBufferLoop"
 }
