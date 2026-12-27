@@ -286,7 +286,7 @@
                 "TitleCopyrightText": { "start": 80694, "end": 80773, "type": "ASCIIString" },
                 "TileBlockText": { "start": 82294, "end": 82322, "type": "ASCIIString" },
                 "SaveSlotMenuText": { "start": 82864, "end": 82957, "type": "ASCIIString" },
-                "SaveSlotLineTemplates": { "start": 82957, "end": 83037, "type": "Binary" }
+                "SaveSlotLineTemplates": { "start": 82957, "end": 83037, "type": "ASCIIString" }
             }
         },
         "gv_prologue_texts": {
