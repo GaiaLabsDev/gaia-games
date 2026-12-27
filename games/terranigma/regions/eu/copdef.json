@@ -22,7 +22,6 @@
   "Cop37": {"id":55,"parts":["Byte"]},
   "Cop38": {"id":56,"parts":["Word"]},
   "Cop41": {"id":65,"parts":["Word","&Code"]},
-  "Cop42": {"id":66,"parts":["Byte","Byte","Byte","Byte","&Code"]},
   "Cop45": {"id":69,"parts":[]},
   "Cop46": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
   "Cop47": {"id":71,"parts":[{"repeat":["Word"],"until":[{"mask":32768,"value":32768},{"mask":61440,"value":0}]}]},
@@ -38,7 +37,6 @@
   "Cop52": {"id":82,"parts":["Byte"]},
   "Cop53": {"id":83,"parts":["Byte","Byte"]},
   "Cop56": {"id":86,"parts":["Byte","&Code"]},
-  "Cop57": {"id":87,"parts":["Byte","&Code"]},
   "Cop58": {"id":88,"parts":["Byte","&Code"]},
   "Cop59": {"id":89,"parts":["Byte"]},
   "Cop5C": {"id":92,"parts":["Word","Byte"]},
@@ -245,5 +243,7 @@
   "UnlinkFamily": {"id":235,"parts":[]},
   "SwitchOnActor26": {"id":34,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0+1"}],"conditions":[
     {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
-  ]}
+  ]},
+  "BranchOnMapTileAt": {"id":66,"parts":["Byte","Byte","Word","&Code"]},
+  "BranchIfHasItem": {"id":87,"parts":["Byte","&Code"]}
 }
