@@ -23,6 +23,7 @@ export const LOCAL_GITIGNORE = `# Written again by the gaia-games commands, or a
 /rebuilt/
 /unpacked/
 /truth/
+/timings/
 # ROM images and saves never go anywhere
 *.sfc
 *.smc

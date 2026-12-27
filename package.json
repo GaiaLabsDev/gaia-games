@@ -19,6 +19,7 @@
     "metrics": "node scripts/metrics.mjs run",
     "metrics:check": "node scripts/metrics.mjs check",
     "snapshot": "node scripts/snapshot.mjs",
+    "timings": "node scripts/timings.mjs",
     "gate": "node scripts/gate.mjs",
     "commit": "node scripts/commit.mjs",
     "request": "node scripts/plans.mjs request",
