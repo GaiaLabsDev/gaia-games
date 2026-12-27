@@ -1,3 +1,4 @@
 {
-    "chunk_3F8000": "The last 8 bytes of bank $3F, after packed_3FF9FA (PackedBlocks). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_3FF9FA, and look for references to $FFFFF8."
+    "chunk_3F8000": "The last 8 bytes of bank $3F, after packed_3FF9FA (PackedBlocks). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_3FF9FA, and look for references to $FFFFF8.",
+    "filler_3F0000": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it."
 }

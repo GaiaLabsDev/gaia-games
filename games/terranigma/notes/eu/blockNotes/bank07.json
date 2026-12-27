@@ -1,4 +1,5 @@
 {
     "actor_scripts_07": "Actor scripts of bank $07: 24 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 512 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 22469 bytes of code, 0 of text; 9757 bytes are still Binary, mostly scripts that nothing typed points at yet.",
-    "chunk_070000": "The last 1 bytes of bank $07, after packed_077F4F (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_077F4F, and look for references to $C77FFF."
+    "chunk_070000": "The last 1 bytes of bank $07, after packed_077F4F (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_077F4F, and look for references to $C77FFF.",
+    "filler_07F7E3": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it."
 }
