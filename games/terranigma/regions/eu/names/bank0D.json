@@ -10,6 +10,7 @@
     "899370": "LevelStats",
     "900291": "EnemyDataPointers",
     "900489": "EnemyData",
+    "902962": "ItemUseEnd",
     "903073": "item_use_handlers",
     "907472": "text_0DD8D0",
     "907965": "item_effect_rts_targets",

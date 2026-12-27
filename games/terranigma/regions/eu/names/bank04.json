@@ -1,5 +1,7 @@
 {
     "303401": "start_actor_header",
     "303406": "StartActorInit",
-    "319107": "text_04DE83"
+    "319107": "text_04DE83",
+    "320584": "PlayerAnimLoopsByFacing",
+    "326726": "player_anim_loop_by_facing"
 }

@@ -1302,7 +1302,6 @@
             "graphics_26C278": {"start":2540152,"end":2548344,"type":"Graphics"},
             "graphics_278000": {"start":2588672,"end":2596864,"type":"Graphics"},
             "graphics_2AA7E1": {"start":2795489,"end":2811873,"type":"Graphics"},
-            "palette_2D45E6": {"start":2967014,"end":2972006,"type":"Palette"},
             "graphics_30AB8E": {"start":3189646,"end":3200398,"type":"Graphics"},
             "graphics_31E571": {"start":3270001,"end":3274097,"type":"Graphics"},
             "palette_32FF15": {"start":3342101,"end":3342325,"type":"Palette"},
@@ -1514,10 +1513,11 @@
             "tiles_1EE3A2": {"start":2024354,"end":2028578,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "tiles_1EF42B": {"start":2028587,"end":2029227,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "palette_0F8DD5": {"start":1019349,"end":1019381,"type":"Palette"},
-            "palette_11815C": {"start":1147228,"end":1147324,"type":"Palette"},
             "palette_11F198": {"start":1175960,"end":1175992,"type":"Palette"},
             "palette_138CDE": {"start":1281246,"end":1281278,"type":"Palette"},
-            "apu_upload": {"start":437314,"end":440534,"type":"SoundDriver"}
+            "apu_upload": {"start":437314,"end":440534,"type":"SoundDriver"},
+            "map_palettes": {"start":2967014,"end":2972006,"type":"Palette"},
+            "black_palette": {"start":1147228,"end":1147324,"type":"Palette"}
         }
     },
     "sound": {

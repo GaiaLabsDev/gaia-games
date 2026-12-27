@@ -3308,7 +3308,7 @@
                 "EnemyData": { "start": 900489, "end": 902909, "type": "enemy_data" },
                 "code_0DC6FD": { "start": 902909, "end": 902940, "type": "Code" },
                 "word_0DC71C": { "start": 902940, "end": 902962, "type": "Word" },
-                "code_0DC732": { "start": 902962, "end": 902992, "type": "Code" },
+                "ItemUseEnd": { "start": 902962, "end": 902992, "type": "Code" },
                 "code_0DC750": { "start": 902992, "end": 903073, "type": "Code" },
                 "item_use_handlers": { "start": 903073, "end": 903329, "type": "&Code" },
                 "code_0DC8A1": { "start": 903329, "end": 903438, "type": "Code" },

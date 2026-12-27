@@ -1,7 +1,7 @@
 {
     "actor_scripts_11": "Actor scripts of bank $11: 103 actor headers, each followed by the script that the COP engine runs for that actor (65816 code mixed with COP commands), with the dialog it opens.\nThe spawn lists of ActorSpawnLists02 and ActorSpawnLists03 place actors with these scripts in 69 scenes (local/terranigma/reports/scene-banks.txt lists them).\nTyped so far: 8671 bytes of code, 2011 of text; 21914 bytes are still Binary, mostly scripts that nothing typed points at yet.",
+    "black_palette": "48 colours of black ($0000). Fades to and from black read it: COP [CopEC] in banks 09, 0F, 10, 11, 13 and 17 (30 calls) uses it as the start or end palette, and COP [CopyColors] copies it into the colour buffer (14 calls). An older note called it unused space.",
     "chunk_110000": "The last 30 bytes of bank $11, after packed_1176E4 (PackedMap). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_1176E4, and look for references to $D17FE2.",
     "filler_11FE4F": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it.",
-    "palette_11815C": "48 colours of black ($0000): a start or end palette of COP [CopEC] fades (to and from black) in banks 09, 0F, 10, 11, 13 and 17. The old note called it unused space.",
     "palette_11F198": "16 colours of $FFFF (white with the unused top bit set): the end palette of a COP [CopEC] fade to white in bank 11. The old note called it unused space."
 }
