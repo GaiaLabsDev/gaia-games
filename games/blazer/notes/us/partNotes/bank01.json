@@ -410,7 +410,7 @@
     "gw_npc_bird_shy_red_hot_mirror_tree": "The tree next to the shy bird (spawned at pixel ($30,$110)): an invisible speaker (animation $23) with its talk handler.",
     "gw_npc_bird_shy_red_hot_mirror_tree_talk": "The tree: 'For shy birds, you better approach quietly from behind.'",
     "gw_npc_bird_stump_hint": "A bird who sends the hero to the stump next to him.\n\nWhen: meta type $15, switch $38 (name $16 'a bird'; lair record $38 in the Lostside exterior, Mud Men). Placed at tile ($2B,$16) of A04S01.\nSees: 'Talk with the stump. Please listen carefully.' The stump (gw_npc_bird_stump_hint_speaker, pixel ($2A0,$160)) says 'This is GreenWood. This land was developed by a dog named Turbo. He created this town so animals could come here and feel safe.' (walkthrough: 'you can speak with the bird, then tree stump nearby ... a dog named Turbo').\nIn: actor script, X = own slot.\nOut: waits in animation $18 for ever.\nClobbers: A.",
-    "gw_npc_bird_stump_hint_released": "Appears, spawns the hint speaker and stands (animation $18).",
+    "gw_npc_bird_stump_hint_released": "Appears in a puff, spawns the hint speaker at ($2A0,$160), sets its talk, blocks its tiles and stands with animation $18.",
     "gw_npc_bird_stump_hint_released_talk": "'Talk with the stump. Please listen carefully.'",
     "gw_npc_bird_stump_hint_speaker": "A speaker near the bird (spawned at pixel ($2A0,$160)): invisible (animation $23).",
     "gw_npc_bird_stump_hint_speaker_talk": "'This is GreenWood. This land was developed by a dog named Turbo...'",
