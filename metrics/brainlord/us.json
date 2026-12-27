@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "543e84c755e4dfa1226dc707c5a8d94bce29fa38",
+  "folder": "79769cb54e5d1446a292f0e1ea29801071c16550",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -24,8 +24,8 @@
     "ofUnits": 10833,
     "code": {"bytes":79490,"of":199027},
     "data": {"bytes":1185235,"of":1329336},
-    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":674},
-    "thin": 517,
+    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":673},
+    "thin": 518,
     "onlyName": 40,
     "through": {"pieces":21,"leaves":1750,"records":1572,"texts":104},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -426,6 +426,7 @@
       {"name":"SpellBoundSpawnObject","at":252604,"bytes":187,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"TornadoObjectChild","at":1343831,"bytes":186,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"PlayerWeaponsStep1","at":28901,"bytes":179,"why":"the note has 5 word(s), the floor is 15","refs":2},
+      {"name":"SpellSpawnD1B1Object","at":250289,"bytes":178,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"AttackBoomerangObject","at":133002,"bytes":176,"why":"the note has 8 word(s), the floor is 15","refs":2},
       {"name":"AttackAxeStep","at":29755,"bytes":169,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"Enemy54SpawnChildObject","at":1373795,"bytes":166,"why":"the note has 4 word(s), the floor is 15","refs":2},
@@ -506,8 +507,7 @@
       {"name":"LaserTurretSpawn","at":1344747,"bytes":88,"why":"the note has 7 word(s), the floor is 15","refs":2},
       {"name":"SaveMenuCopySlotOpen","at":1313573,"bytes":87,"why":"the note has 14 word(s), the floor is 15","refs":1},
       {"name":"SavePointGfxShare","at":1325144,"bytes":87,"why":"the note has 12 word(s), the floor is 15","refs":2},
-      {"name":"CellCollapse","at":167516,"bytes":86,"why":"the note has 12 word(s), the floor is 15","refs":2},
-      {"name":"SoundSendSamples","at":296473,"bytes":85,"why":"the note has 11 word(s), the floor is 15","refs":1}
+      {"name":"CellCollapse","at":167516,"bytes":86,"why":"the note has 12 word(s), the floor is 15","refs":2}
     ],
     "onlyName": [
       {"name":"spritegfx_0FE000","at":1040384,"bytes":8192,"why":"no name of its own","refs":29},
