@@ -1450,6 +1450,7 @@
     "binary_08B9E9": "sound_ids",
     "binary_08BA6C": "filler_08BA6C",
     "binary_08CC59": "MapRandomCellChange",
+    "binary_0BD800": "spritegfx_0BD800",
     "binary_17FACA": "filler_17FACA",
     "boss_end_03C781": "boss_tower_of_light_end",
     "boss_end_149EB0": "boss_ice_castle_end",

@@ -1042,11 +1042,6 @@
             "parts": {
                 "binary_014400": { "start": 82944, "end": 86016, "type": "Binary" }
             }
-        },
-        "raw_0BD800": {
-            "parts": {
-                "binary_0BD800": { "start": 776192, "end": 777216, "type": "Binary" }
-            }
         }
     },
     "tables": {

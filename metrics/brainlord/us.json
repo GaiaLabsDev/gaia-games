@@ -3,34 +3,34 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "228b117a8f8f59e0da38f062acee4d68abd95fe6",
+  "folder": "fc45bc5ee38c651a9fcef7a15d1c5e6530051c42",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1521803,"of":1572864,"binary":5273,"opaque":7680,"arrays":1504},
+  "mapped": {"bytes":1522827,"of":1572864,"binary":4249,"opaque":7680,"arrays":1504},
   "rawBlocks": {
     "min": 64,
-    "count": 15,
-    "bytes": 14304,
+    "count": 14,
+    "bytes": 13280,
     "inner": {"count":0,"bytes":0,"refs":0}
   },
   "verified": {"bytes":1506947,"byTrace":73834,"byReference":1417863,"byCheck":2962,"byReview":12288,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 1181902,
-    "of": 1521739,
+    "of": 1522763,
     "units": 5333,
-    "ofUnits": 10820,
+    "ofUnits": 10821,
     "code": {"bytes":55880,"of":199027},
-    "data": {"bytes":1126022,"of":1322712},
-    "missing": {"name":2709,"note":3814,"thinNote":1093,"comments":1207},
+    "data": {"bytes":1126022,"of":1323736},
+    "missing": {"name":2710,"note":3814,"thinNote":1093,"comments":1207},
     "thin": 389,
-    "onlyName": 59,
+    "onlyName": 60,
     "through": {"pieces":14,"leaves":1750,"records":1397,"texts":24},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":6950,"of":10501},
-    "described": {"blocks":173,"ofBlocks":173,"routines":2535,"ofRoutines":2538},
+    "named": {"labels":6950,"of":10500},
+    "described": {"blocks":172,"ofBlocks":172,"routines":2535,"ofRoutines":2538},
     "reviewed": {"bytes":12322,"people":0,"agents":12322}
   },
   "agreement": null,
@@ -46,12 +46,12 @@
     "platinum": {"bytes":70356,"mapped":70356,"verified":70174,"named":151,"of":224,"noted":109,"routines":109,"reviewed":0,"parts":78,"unnamedRefs":116,"documented":61469},
     "player": {"bytes":57683,"mapped":57651,"verified":54285,"named":822,"of":1821,"noted":360,"routines":361,"reviewed":2,"parts":378,"unnamedRefs":1592,"documented":18384},
     "ruins": {"bytes":42853,"mapped":42853,"verified":42432,"named":167,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":109,"documented":35671},
-    "system": {"bytes":887928,"mapped":880196,"verified":874958,"named":601,"of":738,"noted":545,"routines":546,"reviewed":2,"parts":399,"unnamedRefs":199,"documented":750443},
+    "system": {"bytes":888952,"mapped":881220,"verified":874958,"named":601,"of":738,"noted":545,"routines":546,"reviewed":2,"parts":400,"unnamedRefs":199,"documented":750443},
     "tables": {"bytes":78621,"mapped":77111,"verified":76887,"named":2068,"of":2731,"noted":6,"routines":6,"reviewed":0,"parts":361,"unnamedRefs":3662,"documented":60243},
     "texts": {"bytes":78144,"mapped":78144,"verified":76402,"named":1120,"of":1749,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":1028,"documented":35802},
     "toronto": {"bytes":46801,"mapped":46801,"verified":46786,"named":136,"of":138,"noted":97,"routines":97,"reviewed":0,"parts":62,"unnamedRefs":7,"documented":40257},
     "tower": {"bytes":36323,"mapped":36323,"verified":35934,"named":63,"of":105,"noted":39,"routines":39,"reviewed":0,"parts":57,"unnamedRefs":76,"documented":32935},
-    "unknown": {"bytes":5120,"mapped":0,"verified":0,"named":0,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":3,"unnamedRefs":0,"documented":0},
+    "unknown": {"bytes":4096,"mapped":0,"verified":0,"named":0,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":2,"unnamedRefs":0,"documented":0},
     "worm": {"bytes":4126,"mapped":4126,"verified":4126,"named":18,"of":18,"noted":13,"routines":13,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":3702}
   },
   "lists": {
@@ -59,6 +59,7 @@
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [
+      {"name":"spritegfx_0BD800","at":776192,"bytes":1024},
       {"name":"ruins_boss_cellprops","at":1430818,"bytes":248},
       {"name":"tower_boss_cellprops","at":1428372,"bytes":208},
       {"name":"barness_i_plan_to_go","at":1518893,"bytes":177},
@@ -157,8 +158,7 @@
       {"name":"text_08DF0F","at":581391,"bytes":1},
       {"name":"text_08DF50","at":581456,"bytes":1},
       {"name":"text_08DF81","at":581505,"bytes":1},
-      {"name":"text_08E17B","at":582011,"bytes":1},
-      {"name":"text_08E9DE","at":584158,"bytes":1}
+      {"name":"text_08E17B","at":582011,"bytes":1}
     ],
     "rawBlocks": [
       {"name":"binary_014400","at":82944,"bytes":3072,"type":"Binary","kind":"binary"},
@@ -166,7 +166,6 @@
       {"name":"demoinput_015A00","at":88576,"bytes":2560,"type":"DemoInput","kind":"opaque"},
       {"name":"demoinput_016400","at":91136,"bytes":2560,"type":"DemoInput","kind":"opaque"},
       {"name":"binary_012000","at":73728,"bytes":1024,"type":"Binary","kind":"binary"},
-      {"name":"binary_0BD800","at":776192,"bytes":1024,"type":"Binary","kind":"binary"},
       {"name":"icon_palette_numbers_082000","at":532480,"bytes":256,"type":"Byte","kind":"array"},
       {"name":"icon_palette_numbers_082100","at":532736,"bytes":256,"type":"Byte","kind":"array"},
       {"name":"icon_palette_numbers_082400","at":533504,"bytes":256,"type":"Byte","kind":"array"},
@@ -450,6 +449,7 @@
       {"name":"unused_text_08DEB8","at":581304,"bytes":1,"why":"no name of its own","refs":1},
       {"name":"filler_08BA6C","at":572012,"bytes":1428,"why":"no name of its own","refs":0},
       {"name":"filler_17FACA","at":1571530,"bytes":1334,"why":"no name of its own","refs":0},
+      {"name":"spritegfx_0BD800","at":776192,"bytes":1024,"why":"no name of its own","refs":0},
       {"name":"text_17B8BC","at":1554620,"bytes":140,"why":"no name of its own","refs":0},
       {"name":"filler_00FF28","at":65320,"bytes":136,"why":"no name of its own","refs":0},
       {"name":"text_17A9D3","at":1550803,"bytes":59,"why":"no name of its own","refs":0},
@@ -470,7 +470,7 @@
       {"name":"enemy_stats_01727C","at":94844,"bytes":10,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":198,"bytes":2599},
+  "unreferenced": {"places":199,"bytes":3623},
   "traces": [
     "us-attract.json",
     "us-warp-sweep.json"
@@ -487,7 +487,7 @@
     "vvvvvvvvvvvvvvvv...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......vvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvv...",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",

@@ -2,6 +2,6 @@
     "animated_tiles_gfx": "Frames of animated background tiles, 4 bpp, 6 KB. The tile_upload records of tile_anim_0661D7 copy rows from it (+$0000, +$0080, +$0100, +$0800, +$0880 and on) into video memory one after another, for the field rooms whose headers name that list (house_field_room, field_5_room and the cutscene house).",
     "fields_gfx": "Room tiles of the open fields, 4 bpp, 32 KB: the four 8 KB sets of house_field_room, field_3_room, desert_room, field_5_room and the room of room_header_065758; cutscene_house_room takes the sets at +$0000, +$4000 and +$6000. A tile_block record of tile_rotation_blocks reads +$6980.",
     "harpy_gfx": "Sprite tiles of the enemy harpy, 4 bpp, 9 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $1B, which SpawnHarpy passes to it. Other readers: +$C00 character_looks_050B79 (character_looks.asm); +$1800 character_looks_050B79 (character_looks.asm).",
-    "raw_0BD800": "Raw bytes, no reader known.\n$CB:D800-$CB:DBFF: 1 data part.",
+    "spritegfx_0BD800": "1 KB of 4bpp tiles (32 tiles) between tower_boss_gfx and harpy_gfx that render as pieces of a sprite figure. No pointer, offset or code reaches them, so nothing shows them; whether they belong to the tower boss sheet before them stays open.",
     "tower_boss_gfx": "Room tiles of the tower boss room, 4 bpp, 16 KB: its third and fourth 8 KB sets (+$0000, +$2000); the first two come from tower_toronto_rooms_gfx. BossPlatinumShrineRightGfxAlloc also takes +$2800 as a sprite sheet."
 }
