@@ -3,8 +3,8 @@
   "game": "terranigma",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "ea1da119f8146ab1486afdd6ae14ffc128e282ba",
-  "core": {"version":"1.0.23","build":"879a1208"},
+  "folder": "dcb23a5fb93057333a1575c1f6f1bd4f44da368d",
+  "core": {"version":"1.0.24","build":"73dff4fe"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",
   "test": "pass",
@@ -20,6 +20,7 @@
     "data": {"bytes":0,"of":0},
     "missing": {"name":0,"note":0,"thinNote":0,"comments":0},
     "thin": 0,
+    "onlyName": 0,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":0,"of":133},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":0},
@@ -36,7 +37,8 @@
     "unreferencedData": [],
     "mixedFillers": [],
     "undocumented": [],
-    "thinNotes": []
+    "thinNotes": [],
+    "onlyName": []
   },
   "unreferenced": {"places":0,"bytes":0},
   "traces": [],
