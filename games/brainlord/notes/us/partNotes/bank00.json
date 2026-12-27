@@ -104,7 +104,7 @@
     "ItemEatWaitStep": "Next step of ItemEatWait while the hero eats: every fourth frame one more HP (HpAddOne); the object deletes itself when HP is full or the count of points in +$62 runs out.",
     "ItemEffectAnimThenDelete": "Draws the animation (Source of Power, Cape Herb) until it ends, then deletes the object.",
     "ItemEffectsBitsWrite": "Sets or clears the two bits for the cell at ($74, $76) in the buffer at arg_ptr3, from $78.",
-    "ItemEffectsCellBits": "Picks bits 3, 2 or 1 for the kind of cell at Y and writes them with ItemEffectsBitsWrite.",
+    "ItemEffectsCellBits": "Picks the value 3, 2 or 1 in $78 for the cell property at Y (3 for $10, $11, $17 and $1F; 2 for $4C, $4D and $50; 1 for any other) and writes it with ItemEffectsBitsWrite, for ItemEffectsMapBitsBuild.",
     "ItemEffectsCloseBack": "Closes the window and goes on with MenuBack.",
     "ItemEffectsCloseLeave2_1": "Closes the window and goes on with MenuLeave2.",
     "ItemEffectsCloseLeave2_2": "Closes the window and goes on with MenuLeave2.",
