@@ -106,7 +106,6 @@
   "Cop9E": {"id":158,"parts":["@Code","Word","Word"]},
   "Cop9F": {"id":159,"parts":["@Code","Word","Word","Word"]},
   "CopA0": {"id":160,"parts":["@Code","Word"]},
-  "CopA2": {"id":162,"parts":["@Code","Word"]},
   "CopA3": {"id":163,"parts":["@Code","Word","Word"]},
   "CopA5": {"id":165,"parts":["@Code","Word","Word"]},
   "CopA6": {"id":166,"parts":["@Code","Word","Word","Word"]},
@@ -158,7 +157,6 @@
   "CopD3": {"id":211,"parts":["Word","&Code","&Code","&Code"],"halt":true},
   "CopD4": {"id":212,"parts":["Word","&Code","&Code","&Code"],"halt":true},
   "CopD5": {"id":213,"parts":["Byte","Byte"]},
-  "CopD6": {"id":214,"parts":["Byte","&Code"]},
   "CopD7": {"id":215,"parts":["&Code","&Code"],"halt":true},
   "CopD9": {"id":217,"parts":["Byte"]},
   "CopDA": {"id":218,"parts":["Word"]},
@@ -245,5 +243,7 @@
   "UnlinkUnlessFlag": {"id":72,"parts":["Word"]},
   "SetAnimationMotionRepeat": {"id":134,"parts":["Byte","Byte"]},
   "SetAnimationAndMotionRepeat": {"id":135,"parts":["Byte","Byte","Byte"]},
-  "SetSpritePriority": {"id":186,"parts":["Byte"]}
+  "SetSpritePriority": {"id":186,"parts":["Byte"]},
+  "BranchIfPlayerNear": {"id":214,"parts":["Byte","&Code"]},
+  "SpawnChildWithFlags": {"id":162,"parts":["@Code","Word"]}
 }
