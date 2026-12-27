@@ -719,73 +719,6 @@
             "tilemap_171DA0": {"start":1514912,"end":1514977,"type":"Tilemap"},
             "palette_171E21": {"start":1515041,"end":1515073,"type":"Palette"},
             "palette_171E61": {"start":1515105,"end":1515169,"type":"Palette"}
-        },
-        "map_139": {
-            "palette_0338CE": {"start":211150,"end":211278,"type":"Palette"}
-        },
-        "map_147": {
-            "tilemap_02356A": {"start":144746,"end":145405,"type":"Tilemap"}
-        },
-        "map_148": {
-            "tilemap_01514A": {"start":86346,"end":87288,"type":"Tilemap"}
-        },
-        "map_149": {
-            "tilemap_014221": {"start":82465,"end":83456,"type":"Tilemap"}
-        },
-        "map_14A": {
-            "tilemap_012E5E": {"start":77406,"end":78428,"type":"Tilemap"}
-        },
-        "map_14B": {
-            "tilemap_026A67": {"start":158311,"end":158696,"type":"Tilemap"}
-        },
-        "map_14C": {
-            "tilemap_0310FF": {"start":200959,"end":201214,"type":"Tilemap"}
-        },
-        "map_14D": {
-            "tilemap_017830": {"start":96304,"end":97130,"type":"Tilemap"}
-        },
-        "map_14E": {
-            "tilemap_0174F1": {"start":95473,"end":96304,"type":"Tilemap"}
-        },
-        "map_151": {
-            "tilemap_10CDB0": {"start":1101232,"end":1101811,"type":"Tilemap"}
-        },
-        "map_152": {
-            "tilemap_033E34": {"start":212532,"end":212631,"type":"Tilemap"}
-        },
-        "map_153": {
-            "tilemap_0268AD": {"start":157869,"end":158311,"type":"Tilemap"}
-        },
-        "map_159": {
-            "tileset_01671B": {"start":91931,"end":92824,"type":"Tileset"},
-            "tilemap_032357": {"start":205655,"end":205860,"type":"Tilemap"},
-            "tilemap_032B6E": {"start":207726,"end":207887,"type":"Tilemap"},
-            "palette_12FFDD": {"start":1245149,"end":1245184,"type":"Palette"},
-            "bitmap_13F28B": {"start":1307275,"end":1310645,"type":"Bitmap"}
-        },
-        "map_D1": {
-            "tilemap_156FF3": {"start":1404915,"end":1405636,"type":"Tilemap"}
-        },
-        "map_D5": {
-            "tilemap_027035": {"start":159797,"end":160138,"type":"Tilemap"}
-        },
-        "map_E4": {
-            "tilemap_167ED9": {"start":1474265,"end":1474452,"type":"Tilemap"}
-        },
-        "map_E5": {
-            "tilemap_047F46": {"start":294726,"end":294912,"type":"Tilemap"}
-        },
-        "map_EC": {
-            "tilemap_160CF7": {"start":1445111,"end":1445753,"type":"Tilemap"}
-        },
-        "map_ED": {
-            "tilemap_1664CD": {"start":1467597,"end":1467902,"type":"Tilemap"}
-        },
-        "map_F5": {
-            "tilemap_167F94": {"start":1474452,"end":1474560,"type":"Tilemap"}
-        },
-        "map_F6": {
-            "tilemap_1652CF": {"start":1462991,"end":1463337,"type":"Tilemap"}
         }
     },
     "hacker_fortress": {
@@ -981,6 +914,87 @@
         },
         "battle_colors_1EE": {
             "palette_17186E": {"start":1513582,"end":1513710,"type":"Palette"}
+        }
+    },
+    "past_rococo": {
+        "past_rococo": {
+            "palette_0338CE": {"start":211150,"end":211278,"type":"Palette"}
+        }
+    },
+    "past_south_continent": {
+        "counts_house_2": {
+            "tilemap_02356A": {"start":144746,"end":145405,"type":"Tilemap"}
+        },
+        "counts_house_3": {
+            "tilemap_01514A": {"start":86346,"end":87288,"type":"Tilemap"}
+        },
+        "counts_house_4": {
+            "tilemap_014221": {"start":82465,"end":83456,"type":"Tilemap"}
+        }
+    },
+    "past_central_continent": {
+        "past_river": {
+            "tilemap_012E5E": {"start":77406,"end":78428,"type":"Tilemap"}
+        },
+        "past_cave_mouth": {
+            "tilemap_026A67": {"start":158311,"end":158696,"type":"Tilemap"}
+        },
+        "past_cave_entrance": {
+            "tilemap_0310FF": {"start":200959,"end":201214,"type":"Tilemap"}
+        },
+        "past_cave_main": {
+            "tilemap_017830": {"start":96304,"end":97130,"type":"Tilemap"}
+        },
+        "past_cave_inner": {
+            "tilemap_0174F1": {"start":95473,"end":96304,"type":"Tilemap"}
+        },
+        "past_cave_dark_south": {
+            "tilemap_10CDB0": {"start":1101232,"end":1101811,"type":"Tilemap"}
+        },
+        "past_cave_dark_connector": {
+            "tilemap_033E34": {"start":212532,"end":212631,"type":"Tilemap"}
+        },
+        "past_cave_dark_north": {
+            "tilemap_0268AD": {"start":157869,"end":158311,"type":"Tilemap"}
+        },
+        "past_illusion_south_clearing": {
+            "tileset_01671B": {"start":91931,"end":92824,"type":"Tileset"},
+            "tilemap_032357": {"start":205655,"end":205860,"type":"Tilemap"},
+            "tilemap_032B6E": {"start":207726,"end":207887,"type":"Tilemap"},
+            "palette_12FFDD": {"start":1245149,"end":1245184,"type":"Palette"},
+            "bitmap_13F28B": {"start":1307275,"end":1310645,"type":"Bitmap"}
+        }
+    },
+    "sewers": {
+        "sewer_tightrope": {
+            "tilemap_156FF3": {"start":1404915,"end":1405636,"type":"Tilemap"}
+        },
+        "sewer_mouse_shop": {
+            "tilemap_027035": {"start":159797,"end":160138,"type":"Tilemap"}
+        }
+    },
+    "mayors_house": {
+        "mayors_mouse_passage": {
+            "tilemap_167ED9": {"start":1474265,"end":1474452,"type":"Tilemap"}
+        },
+        "mayors_mouse_north": {
+            "tilemap_047F46": {"start":294726,"end":294912,"type":"Tilemap"}
+        }
+    },
+    "airbase": {
+        "airbase_outside": {
+            "tilemap_160CF7": {"start":1445111,"end":1445753,"type":"Tilemap"}
+        },
+        "airbase_courtyard": {
+            "tilemap_1664CD": {"start":1467597,"end":1467902,"type":"Tilemap"}
+        },
+        "airbase_toilet": {
+            "tilemap_167F94": {"start":1474452,"end":1474560,"type":"Tilemap"}
+        }
+    },
+    "fortress": {
+        "fortress_entrance": {
+            "tilemap_1652CF": {"start":1462991,"end":1463337,"type":"Tilemap"}
         }
     }
 }
