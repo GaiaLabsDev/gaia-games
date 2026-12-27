@@ -447,7 +447,7 @@
             "index": 1152,
             "parts": {
                 "SaveMenuStart": { "start": 1312430, "end": 1312789, "type": "Code" },
-                "windows_140815": { "start": 1312789, "end": 1312839, "type": "window" },
+                "save_menu_windows": { "start": 1312789, "end": 1312839, "type": "window" },
                 "save_menu_handlers": { "start": 1312839, "end": 1312851, "type": "@Code" },
                 "save_menu_new_game_handlers": { "start": 1312851, "end": 1312854, "type": "@Code" },
                 "save_menu_choice_routines": { "start": 1312854, "end": 1312860, "type": "@Code" },
@@ -1348,7 +1348,7 @@
         "directories": {
             "movable": true,
             "parts": {
-                "item_directory_060000": { "start": 393216, "end": 393348, "type": "data_pointer" },
+                "data_directory": { "start": 393216, "end": 393348, "type": "data_pointer" },
                 "enemy_stat_table_060084": { "start": 393348, "end": 393591, "type": "@enemy_stats" },
                 "items_table_060177": { "start": 393591, "end": 393714, "type": "@item" },
                 "accessories_table_0601F2": { "start": 393714, "end": 393744, "type": "@equipment" },

@@ -2,7 +2,7 @@
 
 Part of [How the program works](README.md).
 
-All item data hangs off one directory of 44 long pointers, `item_directory_060000` (`$C6:0000`). `local/brainlord/scripts/item-tables.mjs` prints every record with its name, description and price as text.
+All item data hangs off one directory of 44 long pointers, `data_directory` (`$C6:0000`). `local/brainlord/scripts/item-tables.mjs` prints every record with its name, description and price as text.
 
 Where items are sold: [shops-and-arena.md](shops-and-arena.md).
 
