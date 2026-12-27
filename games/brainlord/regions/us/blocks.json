@@ -2797,7 +2797,7 @@
         "dialogue_b": {
             "movable": true,
             "parts": {
-                "text_1780A8": { "start": 1540264, "end": 1571530, "type": "Text" },
+                "barness_when_i_came_to": { "start": 1540264, "end": 1571530, "type": "Text" },
                 "binary_17FACA": { "start": 1571530, "end": 1572864, "type": "Binary" }
             }
         }

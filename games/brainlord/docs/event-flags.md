@@ -74,7 +74,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 3 (`$003`) | `text_170263`, `text_17029F`, `text_1702D7`, `text_170326` and 2 more | `text_1707B5`, `text_170C0E`, `text_170C95` | `ShopBuyTradeSellChoseTrade`, `text_trade_shop_buy_intro`, `text_equip_attack_raised`, `text_equip_attack_same` and 16 more |
 | 4 (`$004`) | `text_171462`, `text_171527` | – | `text_171434`, `text_1715F4` |
 | 5 (`$005`) | `text_171434`, `text_171462`, `text_171527` | `text_jade_shop_leaving_soon` | `text_name_ok`, `text_name_the_fairy` |
-| 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `text_1767E7`, `BossIceCastleObject`, `DragonFlag6Wait` |
+| 6 (`$006`) | `text_17DFB2`, `text_17F381`, `Type3BStart` | `RoomLoad` | `ferris_waaah_a_mouse_a`, `BossIceCastleObject`, `DragonFlag6Wait` |
 | 8 (`$008`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 9 (`$009`) | `IllnessFlagsSet` | `IllnessFlagsSet` | – |
 | 10 (`$00A`) | `text_171FC9` | – | `text_171F4C` |
@@ -87,9 +87,9 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 17 (`$011`) | `text_1746B7` | – | `text_174C1F`, `text_174C73` |
 | 18 (`$012`) | `text_17627F` | – | `text_17636C` |
 | 19 (`$013`) | – | – | `text_172EC1`, `text_1746B7`, `text_174CCC` |
-| 20 (`$014`) | `event_list_051374` | – | `text_17241B`, `text_17245B`, `text_172473`, `text_1725B8` and 2 more |
-| 21 (`$015`) | `text_177823` | – | `text_177512`, `text_1777AC`, `text_177803`, `text_177823` |
-| 22 (`$016`) | `text_inn_morning_record_ask`, `text_1710AB`, `text_171109` | – | `text_172473`, `text_172742` |
+| 20 (`$014`) | `event_list_051374` | – | `kashian_hey_dont_look`, `kashian_you_are_very_rude`, `rein_strange_isnt_it_there`, `ferris_what_you_came_here` and 2 more |
+| 21 (`$015`) | `text_177823` | – | `kashian_did_you_see_what`, `barness_maybe_this_building_was`, `text_177803`, `text_177823` |
+| 22 (`$016`) | `text_inn_morning_record_ask`, `text_1710AB`, `text_171109` | – | `rein_strange_isnt_it_there`, `barness_its_said_that_long` |
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
 | 24 (`$018`) | `BossIceCastleObject` | – | `castle_boss_events`, `text_inn_morning_record_ask`, `text_172EC1`, `text_1736E3` and 23 more |
 | 25 (`$019`) | `text_1742A4` | – | `text_17405D`, `text_177A19` |
@@ -132,9 +132,9 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 64 (`$040`) | `text_17477F`, `text_175644`, `text_1765C0` | `text_17E129` | `text_175BE0` |
 | 65 (`$041`) | `text_17847C` | `text_17E129` | – |
 | 66 (`$042`) | `text_176666` | – | `text_176666` |
-| 67 (`$043`) | `BagFullFlagSet` | `BagFullFlagSet` | `text_1757D9`, `text_175B94`, `text_176AAF` |
+| 67 (`$043`) | `BagFullFlagSet` | `BagFullFlagSet` | `text_1757D9`, `text_175B94`, `kashian_i_got_the_x` |
 | 68 (`$044`) | `text_178D85` | – | `text_174F6A` |
-| 69 (`$045`) | `text_1775D0`, `text_177803` | – | `text_177598`, `text_1775D0`, `text_1776C9` |
+| 69 (`$045`) | `text_1775D0`, `text_177803` | – | `kashian_oh_you_suprised_me`, `text_1775D0`, `kashian_it_really_smells_good` |
 | 70 (`$046`) | `text_1775D0` | `text_177803` | `text_177649`, `text_1776E8` |
 | 71 (`$047`) | `event_list_051EA3`, `text_177775` | `text_1776B0` | `text_17774B` |
 | 72 (`$048`) | `text_1776E8` | `text_177803` | `text_17770B` |
@@ -150,7 +150,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 82 (`$052`) | `text_17F0AD` | `text_178D85` | `text_178D85`, `text_178E33`, `text_178E62`, `text_178EBD` |
 | 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_shop_buy_which`, `text_shop_buy_price_ask` and 9 more |
 | 84 (`$054`) | `text_170C95` | `text_1707B5`, `text_170C0E` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
-| 85 (`$055`) | `text_17F757` | – | `text_17F757`, `text_17F972`, `text_17FA2B` |
+| 85 (`$055`) | `text_17F757` | – | `text_17F757`, `text_17F972`, `rein_i_cant_believe_i` |
 | 86 (`$056`) | `text_17DDE0` | `text_17DCD9`, `text_17EAE5` | `text_17DCD9` |
 | 87 (`$057`) | `text_17DDE0` | `text_17DD16` | `text_17DD16` |
 | 88 (`$058`) | `text_17DD16`, `text_17DDE0` | `text_17E471`, `text_17EAE5` | `text_17DD8F`, `text_17E413` |
@@ -168,7 +168,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 100 (`$064`) | `text_176D3C` | `text_176F56`, `text_177052` | `text_176D96` |
 | 101 (`$065`) | `text_176E78` | `text_176F56`, `text_177052` | `text_176ED7`, `text_176FA8` |
 | 102 (`$066`) | `toronto_events` | – | `text_170C0E`, `text_174B79` |
-| 103 (`$067`) | `text_176B35` | – | `text_176AAF` |
+| 103 (`$067`) | `text_176B35` | – | `kashian_i_got_the_x` |
 | 104 (`$068`) | `BossPlatinumShrineSpawnPair` | – | `platinum_boss_events`, `SpawnBossPlatinumShrine` |
 | 105 (`$069`) | `text_17F0AD` | – | `toronto_events` |
 | 106 (`$06A`) | `text_178D85` | – | `toronto_events` |
@@ -178,12 +178,12 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 110 (`$06E`) | `text_172A95` | – | – |
 | 111 (`$06F`) | `text_172A95` | – | `text_174A58`, `text_174B79` |
 | 112 (`$070`) | `text_1742A4` | `text_172A95` | `text_172A95`, `text_17461D` |
-| 113 (`$071`) | `text_177AFB` | – | `text_172DDE`, `text_177AFB` |
+| 113 (`$071`) | `text_177AFB` | – | `kashian_hello_its_good_to`, `text_177AFB` |
 | 114 (`$072`) | `text_17EAE5`, `text_17EBAA` | – | `text_17EBAA` |
 | 115 (`$073`) | `text_17EAE5`, `text_17EC5A` | – | `text_17EC5A` |
 | 116 (`$074`) | `text_17EAE5`, `text_17ECCA` | – | `text_17ECCA` |
 | 117 (`$075`) | `text_17037D` | `text_170465` | `text_trade_shop_goodbye` |
-| 118 (`$076`) | `text_17F82B`, `text_17F903` | – | – |
+| 118 (`$076`) | `barness_gasp_gasp_thats_ok`, `kashian_dont_worry_i_sent` | – | – |
 | 119 (`$077`) | `text_0668F1` | – | – |
 | 120 (`$078`) | `text_173474` | `text_173BF3`, `text_173C2C`, `text_173C50` | `text_173BF3` |
 | 121 (`$079`) | `text_1757D9` | – | `text_1757D9` |
@@ -192,21 +192,21 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 124 (`$07C`) | `text_17F9C5` | – | `text_17F9C5` |
 | 125 (`$07D`) | `text_06660F` | – | `text_06660F` |
 | 126 (`$07E`) | `text_176460`, `text_177052` | – | `text_176460` |
-| 127 (`$07F`) | `text_176927`, `text_177052` | – | `text_1767E7` |
-| 128 (`$080`) | `text_176C06` | – | `text_1769EB` |
+| 127 (`$07F`) | `text_176927`, `text_177052` | – | `ferris_waaah_a_mouse_a` |
+| 128 (`$080`) | `text_176C06` | – | `barness_take_a_break_the` |
 | 129 (`$081`) | `text_177932` | `text_17E4BF`, `text_17E70D` | `text_17E687` |
 | 130 (`$082`) | `text_170C0E` | `text_1707B5`, `text_170C95` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
 | 131 (`$083`) | `text_1765C0` | – | `text_1734E3`, `text_1736E3`, `text_1751CC`, `text_175291` and 4 more |
 | 132 (`$084`) | `text_1765C0` | `text_174801` | `text_1727C9`, `text_17283A`, `text_1728AC`, `text_1728ED` |
-| 133 (`$085`) | `text_1765C0` | – | `text_176612` |
-| 135 (`$087`) | `text_17F757`, `text_17F972` | – | `text_0666DE` |
+| 133 (`$085`) | `text_1765C0` | – | `rein_anyway_this_scale_doesnt` |
+| 135 (`$087`) | `text_17F757`, `text_17F972` | – | `barness_meeting_the_dragon_was` |
 | 201 (`$0C9`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
-| 223 (`$0DF`) | – | `text_177052` | `text_176ED7`, `text_176F2E`, `text_176FA8`, `text_177052` |
+| 223 (`$0DF`) | – | `text_177052` | `text_176ED7`, `rein_come_quickly_look_at`, `text_176FA8`, `text_177052` |
 | 237 (`$0ED`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
 | 238 (`$0EE`) | – | – | `text_17BBEA` |
 | 239 (`$0EF`) | – | – | `text_17B2E5`, `text_17BBEA` |
 | 248 (`$0F8`) | – | – | `shop_jades_1_list`, `shop_jades_2_list` |
-| 261 (`$105`) | – | – | `text_17788F` |
+| 261 (`$105`) | – | – | `ferris_is_this_a_weapon` |
 | 285 (`$11D`) | – | – | `text_17405D`, `text_174CCC` |
 | 311 (`$137`) | – | – | `text_17E413` |
 | 325 (`$145`) | – | – | `text_17DF36` |

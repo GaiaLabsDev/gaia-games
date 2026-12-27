@@ -60,7 +60,7 @@ Names the game stores without dictionary words (characters, fairies, places, are
 | `$D2:0527`–`$D2:08AC` | menu texts (labels `word_…`, `ask_…` by their content), then the words of the dictionary |
 | `$D2:030D` and on, and the item texts | names and descriptions ([items.md](items.md)) |
 
-The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
+The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `barness_ok_if_everyones_here` and `text_178000`.
 
 Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `text_171040`, `text_17B8BC`): unused, or reached in a way it does not look for.
 
@@ -136,7 +136,7 @@ Scenes are written as movement lists inside the texts. A list is started, filled
 
 The list of a person is built at `$7E:8058` and read in `PersonTalkStartStep`: bit 7 = move, bit 5 = the other length, bits 0–1 = direction. The list of the player is built at `$7E:8078` as pairs of buttons and frames, and is fed into the button reading (`PlayerStepsRun`, `$0172`). Read from the code, not checked in play.
 
-Example, from `text_17810C`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@text_178141]` makes person `$60` run up twice, turn right, and then goes on with `text_178141`.
+Example, from `rein_what_ramus`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@rein_do_you_know_ramus]` makes person `$60` run up twice, turn right, and then goes on with `rein_do_you_know_ramus`.
 
 ## See also
 
