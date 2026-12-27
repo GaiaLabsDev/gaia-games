@@ -236,6 +236,30 @@
     "verified": "ObjectImageHeader reaches these records with no pointer: X = battle_sprite_records_a + $2C0 + 35 * (id AND $3F) when bit 6 of the battler sprite byte is set ($2C0 = the 64 records of 11 bytes of list a). 20 records of 35 bytes: a long pointer and 16 rows of 2-byte masks; the bit count of each mask equals the tile count of the file it points to.",
     "hash": "2b476136ea42"
   },
+  "command_pool_1c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "The text of streams $36A on, reached only through command_pool_index_1c, which TextStreamPointerSet reads past the end of command_pool_index_1a1b: each offset there is the start of one string here and the next offset its end. The first $1A0 bytes are the tail of stream $369, which starts at $1B:FFEC and runs on into this bank up to its end word, $81A0 = the start of text_36A.",
+    "hash": "c16c8ba6608b"
+  },
+  "command_pool_index_1c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "TextStreamPointerSet ($00:A01A) reads entry n of command_pool_index_1a1b with no other pointer; for n from the word at command_pool_boundary ($036A) on it reads past that table into this one (index_1a1b + $6D4 is its first byte) and takes bank $1C; each word, with bit 15 set, is the start of stream n and the next word its end. Its 150 offsets lead to the labels of command_pool_1c, the last to $1C:A614.",
+    "hash": "61ef0201b5db"
+  },
   "field_sprite_sheet_00": {
     "by": "mapping-agent",
     "kind": "agent",
