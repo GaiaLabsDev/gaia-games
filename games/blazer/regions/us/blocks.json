@@ -253,17 +253,17 @@
             "parts": {
                 "gv_obj_up_above_map_walker": { "start": 28200, "end": 28851, "type": "Code" },
                 "gv_obj_up_above_scenery_gated": { "start": 28851, "end": 28885, "type": "Code" },
-                "code_0070D5": { "start": 28885, "end": 28891, "type": "Code" },
-                "code_0070DB": { "start": 28891, "end": 28897, "type": "Code" },
-                "code_0070E1": { "start": 28897, "end": 28898, "type": "Code" },
-                "code_0070E2": { "start": 28898, "end": 28899, "type": "Code" },
+                "gv_obj_up_above_scenery_48_anim_05": { "start": 28885, "end": 28891, "type": "Code" },
+                "gv_obj_up_above_scenery_49_anim_30": { "start": 28891, "end": 28897, "type": "Code" },
+                "gv_obj_up_above_scenery_4a_still": { "start": 28897, "end": 28898, "type": "Code" },
+                "gv_obj_up_above_scenery_4b_still": { "start": 28898, "end": 28899, "type": "Code" },
                 "gv_obj_up_above_boss_marker_switch_b6": { "start": 28899, "end": 28916, "type": "Code" },
                 "gv_obj_up_above_boss_marker_metal_mantis": { "start": 28916, "end": 28931, "type": "Code" },
-                "code_007103": { "start": 28931, "end": 28932, "type": "Code" },
+                "gv_obj_up_above_scenery_4e_still": { "start": 28931, "end": 28932, "type": "Code" },
                 "gv_obj_up_above_boss_marker_switch_12f": { "start": 28932, "end": 28949, "type": "Code" },
-                "code_007115": { "start": 28949, "end": 28955, "type": "Code" },
-                "code_00711B": { "start": 28955, "end": 28961, "type": "Code" },
-                "code_007121": { "start": 28961, "end": 28967, "type": "Code" },
+                "gv_obj_up_above_scenery_50_anim_31": { "start": 28949, "end": 28955, "type": "Code" },
+                "gv_obj_up_above_scenery_51_anim_32": { "start": 28955, "end": 28961, "type": "Code" },
+                "gv_obj_up_above_scenery_52_anim_33": { "start": 28961, "end": 28967, "type": "Code" },
                 "gv_obj_up_above_backdrop": { "start": 28967, "end": 28993, "type": "Code" },
                 "gv_obj_up_above_path_markers": { "start": 28993, "end": 29341, "type": "Code" },
                 "gv_obj_name_entry_voice": { "start": 31099, "end": 31314, "type": "Code" }
@@ -552,7 +552,7 @@
             "scene": "ghost_ship",
             "movable": true,
             "parts": {
-                "se_boss_floating_skull_003E43": { "start": 15939, "end": 16635, "type": "Code" },
+                "se_boss_floating_skull_wait_for_hero": { "start": 15939, "end": 16635, "type": "Code" },
                 "se_boss_skull_halt": { "start": 16635, "end": 16642, "type": "Code" }
             }
         },
@@ -563,7 +563,7 @@
                 "se_enemy_purple_worm": { "start": 16642, "end": 16800, "type": "Code" },
                 "se_enemy_ghost_ship_torch": { "start": 16800, "end": 16968, "type": "Code" },
                 "se_obj_worm_burst": { "start": 16968, "end": 17025, "type": "Code" },
-                "se_enemy_worm_fragment_004281": { "start": 17025, "end": 17049, "type": "Code" }
+                "se_enemy_worm_fragment_anim_1b": { "start": 17025, "end": 17049, "type": "Code" }
             }
         },
         "se_seabed_sanctuary_mermaids_actors": {
@@ -625,7 +625,7 @@
                 "se_push_zones_water_current": { "start": 1025454, "end": 1025471, "type": "PushZone" },
                 "se_effect_underwater_breath": { "start": 1025611, "end": 1025781, "type": "Code" },
                 "se_effect_seabed_wave_hdma": { "start": 1026164, "end": 1026309, "type": "Code" },
-                "word_0FA905": { "start": 1026309, "end": 1026373, "type": "Word" }
+                "se_seabed_wave_offsets": { "start": 1026309, "end": 1026373, "type": "Word" }
             }
         },
         "se_ghost_ship_actors": {
@@ -1010,8 +1010,8 @@
             "scene": "up_above",
             "movable": true,
             "parts": {
-                "we_obj_master_shrine_event_01EC4B": { "start": 126027, "end": 126573, "type": "Code" },
-                "text_wait_and_close_01EEC5": { "start": 126661, "end": 126666, "type": "ASCIIString" }
+                "we_obj_master_shrine_event_wait_on_tile": { "start": 126027, "end": 126573, "type": "Code" },
+                "we_text_wait_and_close": { "start": 126661, "end": 126666, "type": "ASCIIString" }
             }
         },
         "we_evil_world_actors": {
@@ -1426,7 +1426,7 @@
                 "cm_npc_master_shrine_menu": { "start": 30316, "end": 30419, "type": "Code" },
                 "cm_data_master_move_hub_positions": { "start": 30419, "end": 30447, "type": "HubPosition" },
                 "cm_npc_master_record": { "start": 30447, "end": 31099, "type": "Code" },
-                "text_wait_and_close_007A52": { "start": 31314, "end": 31319, "type": "ASCIIString" }
+                "master_text_wait_and_close": { "start": 31314, "end": 31319, "type": "ASCIIString" }
             }
         },
         "shared_choice_prompt_texts": {
@@ -1442,8 +1442,8 @@
             "parts": {
                 "cm_npc_fairy_gem_setup": { "start": 110945, "end": 110972, "type": "Code" },
                 "cm_npc_fairy_gem_idle_bank3": { "start": 110972, "end": 110993, "type": "Code" },
-                "cm_npc_captive_plea_01B191": { "start": 110993, "end": 111095, "type": "Code" },
-                "text_wait_and_close_01B988": { "start": 113032, "end": 113037, "type": "ASCIIString" }
+                "cm_npc_captive_plea_for_help": { "start": 110993, "end": 111095, "type": "Code" },
+                "gv_text_wait_and_close": { "start": 113032, "end": 113037, "type": "ASCIIString" }
             }
         },
         "shared_actor_helpers_bank4": {

@@ -129,7 +129,7 @@ Stats: walkthrough chapter 5 tables and enemy-bestiary.md. ROM HP/EXP from `Meta
 |---|---|---|
 | **Master's Emblem E** | Soul of Mountain House — Boss Preparation | `ms_npc_snail_master_emblem_e` after lair `$E8` (hidden path by Master's Shrine lump) |
 | **Master's Emblem F** | Boss Preparation (mushroom dream + Lune island) | `ms_obj_master_emblem_f` at `0B/05`, flag `$1A05` |
-| **Phoenix** (late game) | Conclusion + sidequests / ch. 8 | King `ms_npc_king_phoenix` orders call (`ms_npc_king_phoenix_released_02065C`); grandmas `$18`/`$19`; consumes Red-Hot Mirror/Ball/Stick (`$32`–`$34`) |
+| **Phoenix** (late game) | Conclusion + sidequests / ch. 8 | King `ms_npc_king_phoenix` orders call (`ms_npc_king_phoenix_released_call_talk`); grandmas `$18`/`$19`; consumes Red-Hot Mirror/Ball/Stick (`$32`–`$34`) |
 | **Silver Stone** | Conclusion → Leo's Lab | `ms_npc_snail_nome_silver_stone` |
 | Master's Shrine travel | All areas | Portal actors use shared `cm_npc_master_shrine_menu`; house exit to `00/04` |
 | Metal Monsters (foreshadow) | Boy in prison | `ms_npc_boy_leo_lab_hint` |

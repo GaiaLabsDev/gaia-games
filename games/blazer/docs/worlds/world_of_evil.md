@@ -10,7 +10,7 @@
 
 ## Overview
 
-Chapter 8 is the endgame. The player arrives at the World of Evil Master’s Shrine ([`we_obj_master_shrine_event_01EC4B`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm)) with six Colored Stones; the stones are consumed and the hub opens the barrier into area `evil_world`. The first two outdoor scenes (`world_of_evil_1`, `world_of_evil_2`) are lair mazes of Purple Bulls, Fireflies, and Wall Tiles; the walkthrough only names **Dazzling Space** (`dazzling_space`) explicitly. There the player needs **Soul Armor** and **Soul Blade** from chests, then crosses to **Deathtoll’s Shrine** for the final boss.
+Chapter 8 is the endgame. The player arrives at the World of Evil Master’s Shrine ([`we_obj_master_shrine_event_wait_on_tile`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm)) with six Colored Stones; the stones are consumed and the hub opens the barrier into area `evil_world`. The first two outdoor scenes (`world_of_evil_1`, `world_of_evil_2`) are lair mazes of Purple Bulls, Fireflies, and Wall Tiles; the walkthrough only names **Dazzling Space** (`dazzling_space`) explicitly. There the player needs **Soul Armor** and **Soul Blade** from chests, then crosses to **Deathtoll’s Shrine** for the final boss.
 
 Summoning the **Phoenix** (see walkthrough and magic.md) happens in the Soul of Mountain House, but the ROM plays a cutscene in Dazzling Space (`we_obj_phoenix_call_scene`) and arms flag `$0A01`, which also enables Phoenix use once Soul Blade and Soul Armor are equipped. After Deathtoll falls, `RunEnding` in [`we_deathtolls_shrine_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_deathtolls_shrine_actors.asm) leads into the staff roll ([`lib_name_entry_and_staff_roll`](../../../../local/blazer/extracted/us/library/lib_name_entry_and_staff_roll.asm) via [`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm)); see [text-and-dialogue.md](../code/text-and-dialogue.md) and [actor-system.md](../code/actor-system.md) rather than duplicating that pipeline here.
 
@@ -59,7 +59,7 @@ There are no freed-soul NPCs in the outdoor World of Evil; progression is lairs,
 | Walkthrough name | Label | Where | Role / grant | Walkthrough |
 |------------------|-------|-------|--------------|-------------|
 | Master (menu) | `cm_npc_master_shrine_menu` | A00/07 | Save / HP refill | Shrine start |
-| Master (stones) | `we_obj_master_shrine_event_01EC4B` | A00/07 | Consumes six stones; gate text mentions Phoenix and three symbols | Barrier opening |
+| Master (stones) | `we_obj_master_shrine_event_wait_on_tile` | A00/07 | Consumes six stones; gate text mentions Phoenix and three symbols | Barrier opening |
 | Phoenix call scene | `we_obj_phoenix_call_scene` | A14/03 | Runs when flag `$0A01` set after King’s call elsewhere | Summoning the Phoenix |
 | Dazzling hazard | `we_obj_dazzling_space_hazard` | A14/03 | 1 HP / 8 frames unless Soul Armor (`$10`) or Phoenix called | Dazzling Space |
 

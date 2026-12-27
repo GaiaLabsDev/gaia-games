@@ -137,7 +137,7 @@ Stats below follow chapter 4 area bestiary tables and `enemy-bestiary.md`. ROM c
 
 ## Boss and set pieces
 
-**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_003E43` in [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm)). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen`** and ship worms/torches watch the same **`$B6`** switch.
+**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_wait_for_hero` in [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm)). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen`** and ship worms/torches watch the same **`$B6`** switch.
 
 **Dream / cutscene rooms**
 

@@ -120,7 +120,7 @@ So `$0100` means "inert": the actor is neither a source nor a contact hazard. `$
 | `$1180` | the hero (`WorldMetaPointers`, type `$00` of every list) | tile collision; inert as a source; the blade layer clears `$0100` |
 | `$03A0` → `$02A0` | `RunFlameBall`, `RunLightArrow`, `RunMagicFlair` while forming → armed | `$0100` keeps the forming shot harmless; `$02A0` = projectile source that cannot be hit |
 | `$02B0` | `RunRotatorBurst` (spawned by `RotatorFireBurst`) | as `$02A0`, also runs in sub-frames |
-| `$0200` | enemy shots, shards and bursts (`ms_enemy_ice_crystal_shard_0FD0C4`, the landing of `se_obj_lava_bomb`) | hurts on contact, cannot be hit |
+| `$0200` | enemy shots, shards and bursts (`ms_enemy_ice_crystal_shard_anim_1f`, the landing of `se_obj_lava_bomb`) | hurts on contact, cannot be hit |
 | `$0301` | `se_obj_lava_bomb` while it flies and falls | inert; no gauge; the Soul of Shield looks for exactly this value |
 | `$0300` / `$0700` | a dying enemy (`RunEnemyDeath`, `RunHazardPuff`) / a dying boss (`RunBossDeath`) | inert; `$0400` adds "dying" for the boss |
 
@@ -219,7 +219,7 @@ The order in `ApplyProjectileHit` is the rule: a target with `$0002` deflects (`
 3. `player_hp` drops (floor 0), HUD bit `$0004`.
 4. Stun: `$26` = `$FFE0`, or `$FFC0` with the **Mystic Armor** (`$0D`), `$16` bit `$0800`, sound `$04`. The hero flashes and cannot be hurt for 32 or 64 steps of the counter.
 
-Because `$38` is copied when an actor spawns another (`InitSpawnedActor` copies the first `$3C` bytes of the spawner), an enemy's fireball, spear or burst hurts with the *spawner's* attack: the lava bomb of `se_obj_lava_bomb` uses the Durean vent's 7, and the shards of `ms_enemy_ice_crystal_shard_0FD0C4` use the crystal's 13. Only `InitActorFromPlacement` and `SpawnLairActor` write `$38`.
+Because `$38` is copied when an actor spawns another (`InitSpawnedActor` copies the first `$3C` bytes of the spawner), an enemy's fireball, spear or burst hurts with the *spawner's* attack: the lava bomb of `se_obj_lava_bomb` uses the Durean vent's 7, and the shards of `ms_enemy_ice_crystal_shard_anim_1f` use the crystal's 13. Only `InitActorFromPlacement` and `SpawnLairActor` write `$38`.
 
 ### Armor and bracelets
 
