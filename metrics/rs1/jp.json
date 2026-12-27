@@ -3,31 +3,31 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "24c17b481930a72c0f7c53dc43e2493a007bd4c4",
+  "folder": "195b7b1fedcd36981694f0d1a345d29e4495c4c5",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1036112,"of":1048576,"binary":552,"opaque":0,"arrays":11896},
+  "mapped": {"bytes":1038059,"of":1048576,"binary":552,"opaque":0,"arrays":9949},
   "rawBlocks": {
     "min": 64,
-    "count": 19,
-    "bytes": 12448,
-    "inner": {"count":16,"bytes":11748,"refs":300}
+    "count": 17,
+    "bytes": 10501,
+    "inner": {"count":14,"bytes":9801,"refs":70}
   },
-  "verified": {"bytes":999737,"byTrace":121224,"byReference":806065,"byCheck":564,"byReview":71884,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1001547,"byTrace":121247,"byReference":807852,"byCheck":564,"byReview":71884,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1019149,
-    "of": 1036048,
-    "units": 5181,
-    "ofUnits": 5834,
+    "bytes": 1021086,
+    "of": 1037995,
+    "units": 5408,
+    "ofUnits": 6062,
     "code": {"bytes":105664,"of":110445},
-    "data": {"bytes":913485,"of":925603},
-    "missing": {"name":28,"note":399,"thinNote":253,"comments":0},
+    "data": {"bytes":915422,"of":927550},
+    "missing": {"name":28,"note":400,"thinNote":253,"comments":0},
     "thin": 250,
     "onlyName": 1,
-    "through": {"pieces":9,"leaves":639,"records":1349,"texts":0},
+    "through": {"pieces":9,"leaves":639,"records":1574,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":5254,"of":5283},
     "described": {"blocks":377,"ofBlocks":381,"routines":1669,"ofRoutines":1987},
@@ -90,7 +90,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":913535,"verified":879304,"named":4972,"of":5001,"noted":1656,"routines":1973,"reviewed":51,"parts":1093,"unnamedRefs":1685,"documented":898890},
+    "system": {"bytes":925903,"mapped":915482,"verified":881114,"named":4972,"of":5001,"noted":1656,"routines":1973,"reviewed":51,"parts":1319,"unnamedRefs":1455,"documented":900827},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -184,7 +184,6 @@
     "rawBlocks": [
       {"name":"bank1c_tail_7540","at":947520,"bytes":2624,"type":"Byte","kind":"array"},
       {"name":"backdrop_blocks","at":999032,"bytes":2048,"type":"Byte","kind":"array"},
-      {"name":"monster_gear_lists","at":989704,"bytes":1691,"type":"Byte","kind":"array"},
       {"name":"event_tail_records_fac0","at":981696,"bytes":1136,"type":"Byte","kind":"array"},
       {"name":"event_tail_arrays_f740","at":980800,"bytes":896,"type":"Byte","kind":"array"},
       {"name":"window_shape_rows","at":107060,"bytes":588,"type":"Word","kind":"array"},
@@ -193,7 +192,6 @@
       {"name":"random_table","at":84364,"bytes":512,"type":"Byte","kind":"array"},
       {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array"},
       {"name":"event_tail_flags_f340","at":979776,"bytes":272,"type":"Byte","kind":"array"},
-      {"name":"monster_gear_lists_a","at":988936,"bytes":256,"type":"Byte","kind":"array"},
       {"name":"event_tail_runs_f680","at":980608,"bytes":192,"type":"Byte","kind":"array"},
       {"name":"event_tail_status_text","at":982832,"bytes":189,"type":"Byte","kind":"array"},
       {"name":"audio_sample_loop_offsets","at":151936,"bytes":128,"type":"Word","kind":"array"},
@@ -203,8 +201,6 @@
       {"name":"sine_table","at":95061,"bytes":68,"type":"Byte","kind":"array"}
     ],
     "rawInner": [
-      {"name":"monster_gear_lists","at":989704,"bytes":1691,"type":"Byte","kind":"array","refs":208,"offsets":204,"fields":[],"stride":null},
-      {"name":"monster_gear_lists_a","at":988936,"bytes":256,"type":"Byte","kind":"array","refs":22,"offsets":22,"fields":[],"stride":null},
       {"name":"event_tail_records_fac0","at":981696,"bytes":1136,"type":"Byte","kind":"array","refs":19,"offsets":17,"fields":[256,280,304,368,376,404,502,509,597,613,621,653,669,797,876,877],"stride":null},
       {"name":"window_shape_rows","at":107060,"bytes":588,"type":"Word","kind":"array","refs":15,"offsets":15,"fields":[],"stride":null},
       {"name":"event_tail_runs_f680","at":980608,"bytes":192,"type":"Byte","kind":"array","refs":10,"offsets":10,"fields":[24,48,112,176,177,178,180,181,182,183],"stride":null},
@@ -498,10 +494,10 @@
     {"trace":"jp-attract.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
     {"trace":"jp-claudia-battle-0e01.json","counted":true,"bytes":1449,"why":"every byte it ran is code of the map"},
     {"trace":"jp-claudia-mazewood.json","counted":true,"bytes":1146,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-event-sweep.json","counted":true,"bytes":29921,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-event-sweep.json","counted":true,"bytes":29940,"why":"every byte it ran is code of the map"},
     {"trace":"jp-shops.json","counted":true,"bytes":328,"why":"every byte it ran is code of the map"},
     {"trace":"jp-start.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-town-sweep.json","counted":true,"bytes":2599,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-town-sweep.json","counted":true,"bytes":2603,"why":"every byte it ran is code of the map"},
     {"trace":"jp-warp-sweep.json","counted":true,"bytes":4,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
@@ -520,6 +516,6 @@
     ".vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvtt.....vvvvvvttvvvtvvvvvvvvvvvvvvvvvvvvtvtvvtvvvvvvvvvvvvvvvvvvvvt.....",
-    "vvvvvvvvvvvvt...tvvvvvvvv.vvvvv....vvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    "vvvvvvvvvvvvtvvvtvvvvvvvv.vvvvv....vvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
   ]
 }
