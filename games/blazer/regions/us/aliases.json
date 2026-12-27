@@ -3544,6 +3544,8 @@
     "mc_obj_wall_spear_anim_01_0FDE5B": "mc_obj_wall_spear_anim_01",
     "mc_towers_bg2_scroll_x_026F44": "mc_towers_bg2_scroll_x",
     "ms_boss_poseidon_004299": "ms_boss_poseidon",
+    "ms_boss_poseidon_dive_splash_0044D3": "ms_boss_poseidon_dive_splash_linked",
+    "ms_boss_poseidon_dive_splash_0044FF": "ms_boss_poseidon_dive_splash_on_boss",
     "ms_boss_poseidon_fireball_homing_004532": "ms_boss_poseidon_fireball_homing_plain",
     "ms_boss_poseidon_fireball_homing_004546": "ms_boss_poseidon_fireball_homing_mirrored",
     "ms_boss_poseidon_fireball_side_0044C1": "ms_boss_poseidon_fireball_side",
