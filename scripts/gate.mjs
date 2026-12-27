@@ -5,7 +5,7 @@
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
 // the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
-// (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
+// (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning, and `npm run commit` refuses a wrong one. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
 // `metrics` then says how much is mapped, supported, named and documented, with the change since the last report, and names the largest
 // data that nothing refers to. What main refuses without a reason in the changelog is a warning here.
@@ -87,7 +87,7 @@ function countSanity(region) {
         const now = sanity[region] = sanityOf(JSON.parse(readFileSync(json, 'utf-8'))), grew = sanityGrowth(lastCommit(root, id)?.sanity?.[region], now);
         console.log(`      ${sanityLine(now)}`);
         if (Object.entries(now.counts).some(([check, n]) => n && now.levels[check] === 'wrong')) console.log(`      Reasons, places and what to do: npm run audit -- --sanity --game=${id} --region=${region}`);
-        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step, or say in the plan why not`); }
+        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step: npm run commit refuses it, unless -- --accept-wrong="<why>" says why they stay`); }
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
