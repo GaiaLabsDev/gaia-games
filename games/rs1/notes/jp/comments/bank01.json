@@ -1383,5 +1383,22 @@
     "105337": "colours 0-2",
     "105348": "colours $80-$BF",
     "105361": "colour $A1 = $730F, $A2 = 0",
-    "105390": "screen on, brightness 0"
+    "105390": "screen on, brightness 0",
+    "113080": "data bank 0",
+    "113085": "direct page $1200",
+    "113089": "the popup palettes",
+    "113099": "16 entries",
+    "113107": "$55: the unit records at $7F:6000",
+    "113112": "Y: unit 0's +$6E, its place",
+    "113122": "each listed number; 0 none",
+    "113130": "bit 15: palette $3E",
+    "113137": "else $3C",
+    "113146": "X: the number",
+    "113150": "A: the unit's place",
+    "113152": "the number's sprites",
+    "113160": "the next unit, $100 bytes on",
+    "113173": "units $10-$1F",
+    "113226": "60 frames of bounce",
+    "113237": "the list cleared",
+    "113255": "the palettes back"
 }
