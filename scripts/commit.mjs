@@ -2,12 +2,15 @@
 //
 //   npm run commit <game> -- "<message>" ["<paragraph>" ...]    each further text is a paragraph, such as Co-Authored-By
 //   npm run commit <game> -- --file=<message.txt>
+//   npm run commit <game> -- "<message>" --accept-wrong="<why>"   commit although a wrong count of audit --sanity went up
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
 //    Every step must pass. In a region that never passed its byte-exact test, a step may fail only if it also failed at
 //    the last commit made with this command: what once worked must keep working. A metrics number that went down
 //    (fewer bytes verified, more disputed, more Binary) is refused too, unless a new line "- Metrics <region>: <why>" of
-//    games/<game>/CHANGELOG.md says why; when the tools changed since the last commit here, it only warns.
+//    games/<game>/CHANGELOG.md says why; when the tools changed since the last commit here, it only warns. So is a count of
+//    level `wrong` of `audit --sanity` that went up since the last commit (terranigma-F4), unless --accept-wrong="<why>"
+//    gives the reason, which then goes into the commit message as "Accepted wrong: <why>".
 // 2. Writes what the gate measured to metrics/<game>/, and commits games/<game>/ and metrics/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
 //    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
 //    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
@@ -28,6 +31,7 @@ import { localDir } from './local.mjs';
 import { explained, readReport, setbacks, writeReport } from './metrics.mjs';
 import { planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
+import { sanityLine, wrongGrowth } from './sanity.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 
 const STATE = 'last-commit.json';
@@ -57,8 +61,10 @@ export function gateProblems(gate, before) {
     if (!Object.keys(gate.regions).length) problems.push('no region was tested');
     for (const [region, steps] of Object.entries(gate.regions)) for (const [step, passed] of Object.entries(steps)) {
         if (passed) continue;
-        if (gate.must?.[region] !== false) problems.push(`${region}: ${step} fails`);
-        else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit`);
+        // the checks read the extract: when the gate could not make one of this map, that is the first thing to repair
+        const stale = step !== 'test' && gate.extracts?.[region] ? ` (${gate.extracts[region]})` : '';
+        if (gate.must?.[region] !== false) problems.push(`${region}: ${step} fails${stale}`);
+        else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit${stale}`);
     }
     return problems;
 }
@@ -67,6 +73,27 @@ export function gateProblems(gate, before) {
  * What became worse in a region's metrics since its last report, and is not explained by a new "- Metrics <region>: <why>"
  * line of the game's changelog: ["jp: 120 fewer bytes are verified ..."]. `changelog` is the file now, `older` at HEAD
  */
+/**
+ * The regions whose wrong counts of audit --sanity went up since the last commit, each with its counts before and after:
+ * ["eu: runs-on 0 -> 2 (wrong at the last commit: none; now: 2 runs-on)"]
+ */
+export function wrongSetbacks(gate, before) {
+    const found = [];
+    for (const [region, now] of Object.entries(gate.sanity ?? {})) {
+        const old = before?.sanity?.[region], grew = wrongGrowth(old, now);
+        const wrong = counts => sanityLine(counts).split(';')[0].slice('wrong: '.length);
+        if (grew.length) found.push(`${region}: ${grew.map(g => `${g.id} ${g.before} -> ${g.after}`).join(', ')} (wrong at the last commit: ${wrong(old)}; now: ${wrong(now)})`);
+    }
+    return found;
+}
+
+/** A paragraph added to a commit message, before its closing trailers (Co-Authored-By: ...) so that Git still sees them */
+export function withParagraph(message, text) {
+    const parts = message.split(/\n\n/), last = parts.at(-1);
+    const trailers = parts.length > 1 && last.split('\n').every(l => /^[A-Za-z][\w-]*: \S/.test(l));
+    return trailers ? [...parts.slice(0, -1), text, last].join('\n\n') : `${message}\n\n${text}`;
+}
+
 export function metricsSetbacks(root, id, reports, changelog, older) {
     const found = [];
     for (const report of reports) {
@@ -117,7 +144,7 @@ function runGate(root, id) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-export function commit(root, id, message, { gate = runGate, log = console.log } = {}) {
+export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null } = {}) {
     const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id)]).trim();
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
@@ -137,6 +164,11 @@ export function commit(root, id, message, { gate = runGate, log = console.log } 
         const toolsChanged = !!last?.tools && (last.tools.core !== tools.core || last.tools.analysis !== tools.analysis);
         if (worse.length && toolsChanged) log(`The metrics went down, and the tools changed since the last commit here: if your step did it, add a line to ${file}:\n  ${worse.join('\n  ')}`);
         else if (worse.length) problems.push(...worse.map(w => `${w}. Repair it; or, if the map was wrong before, say why in ${file} under "## Unreleased": "- Metrics ${w.split(':')[0]}: <why>"`));
+        // a contradiction that the step added is refused like a setback; after a change of the tools it only warns
+        const wrong = wrongSetbacks(result, last);
+        if (wrong.length && toolsChanged) log(`A wrong count of audit --sanity went up, and the tools changed since the last commit here: if your step did it, settle it:\n  ${wrong.join('\n  ')}`);
+        else if (wrong.length && acceptWrong) { log(`A wrong count went up, accepted with --accept-wrong: ${acceptWrong}\n  ${wrong.join('\n  ')}`); message = withParagraph(message, `Accepted wrong: ${wrong.join('; ')}. Why: ${acceptWrong}`); }
+        else if (wrong.length) problems.push(...wrong.map(w => `${w}. Your step added contradictions to the map (npm run audit -- --sanity --game=${id} --region=${w.split(':')[0]} lists them): settle them in this step. Only if they must stay, commit with --accept-wrong="<why>"`));
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
         for (const report of Object.values(result.metrics ?? {})) writeReport(root, report);
@@ -163,11 +195,13 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..');
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file='));
+        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong='));
+        const acceptWrong = args.find(a => a.startsWith('--accept-wrong='))?.slice('--accept-wrong='.length).trim();
+        if (acceptWrong === '') throw new Error('--accept-wrong needs the reason: --accept-wrong="<why the contradictions stay>"');
         const [id, ...texts] = args.filter(a => !a.startsWith('--'));
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        commit(root, id, message);
+        commit(root, id, message, { acceptWrong: acceptWrong ?? null });
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }

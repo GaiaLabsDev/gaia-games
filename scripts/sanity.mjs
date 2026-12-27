@@ -13,6 +13,11 @@ export const sanityOf = report => ({
     binary: report.sanity.bytes ? report.sanity.binaryBytes / report.sanity.bytes : 0,
 });
 
+/** The checks of level "wrong" whose count went up: [{ id, before, after }]. A check not counted before counts as 0 */
+export const wrongGrowth = (before, now) => !before || !now ? [] : Object.entries(now.counts)
+    .filter(([id, n]) => now.levels?.[id] === 'wrong' && n > (before.counts?.[id] ?? 0))
+    .map(([id, n]) => ({ id, before: before.counts[id] ?? 0, after: n }));
+
 /** The contradictions that a step added: ["hidden-code 150 -> 162"]. Checks of level "read" may grow while a map is made */
 export const sanityGrowth = (before, now) => !before ? [] : Object.entries(now.counts)
     .filter(([id, n]) => now.levels[id] === 'wrong' && before.counts[id] !== undefined && n > before.counts[id])

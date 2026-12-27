@@ -81,7 +81,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | Command | What it does |
 |---|---|
 | `npm start terranigma` | The first command of a session: checks the setup, says whether the tools changed, shows the state of the game and what to read |
-| `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary |
+| `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary, its database files in their layout. The line in the table of games here is added by whoever merges |
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
@@ -94,7 +94,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
 | `npm run snapshot` | Measure the newest commit of `dev` while others work, bring the reports into `dev`, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
-| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder |
+| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder. Refuses a step that raises a `wrong` count of `audit --sanity`, unless `--accept-wrong="<why>"` |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
