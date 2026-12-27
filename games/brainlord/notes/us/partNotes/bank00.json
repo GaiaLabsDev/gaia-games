@@ -18,7 +18,7 @@
     "AttackFireSword": "Weapon $12.",
     "AttackFireSwordCellAhead": "Reads the cell ahead of the player (cell_ahead_offsets).",
     "AttackMorningStar": "Weapons $0C, $0D.",
-    "AttackMorningStarAnim": "PlayerAnimShieldByDirection with morning_star_anims and morning_star_shield_anims.",
+    "AttackMorningStarAnim": "Morning star swing: points D_arg_ptr2 at morning_star_anims and D_arg_ptr3 at morning_star_shield_anims and runs on into PlayerAnimShieldByDirection, which picks by direction and shield.",
     "AttackMorningStarBackAnim": "Morning star pulled back: picks the animation for the hero's direction from morning_star_back_anims, or morning_star_back_shield_anims when a shield is held (PlayerAnimShieldByDirection).",
     "AttackMorningStarBackStart": "Clears +$63, starts AttackMorningStarBackAnim and sets AttackMorningStarBackStep.",
     "AttackMorningStarBackStep": "Pulls the ball back without a swing (about 17 frames), then back to standing.",
