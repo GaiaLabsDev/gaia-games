@@ -3,24 +3,24 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "5896b60086c352b5cdef30d872cec7f83f76aa58",
+  "folder": "939f20a1be49d35845f2c7b0227d7fe51a9ab716",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":3961831,"of":4194304,"binary":232473},
-  "verified": {"bytes":2381833,"byTrace":107107,"byReference":2274645,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
+  "mapped": {"bytes":3965035,"of":4194304,"binary":229269},
+  "verified": {"bytes":2385049,"byTrace":107107,"byReference":2277861,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":350,"of":24887},
+    "named": {"labels":349,"of":24880},
     "described": {"blocks":102,"ofBlocks":143,"routines":42,"ofRoutines":9271},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":977986,"mapped":948846,"verified":809526,"named":350,"of":24887,"noted":42,"routines":9271,"reviewed":0,"parts":7769,"unnamedRefs":40742},
-    "unsorted": {"bytes":3114550,"mapped":2911217,"verified":1470539,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1511,"unnamedRefs":0}
+    "system": {"bytes":974766,"mapped":948830,"verified":809522,"named":349,"of":24880,"noted":42,"routines":9271,"reviewed":0,"parts":7768,"unnamedRefs":40742},
+    "unsorted": {"bytes":3117770,"mapped":2914437,"verified":1473759,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0}
   },
   "lists": {
     "disputed": [],
@@ -160,7 +160,7 @@
       "filler_3F0000"
     ]
   },
-  "unreferenced": {"places":3038,"bytes":1292522},
+  "unreferenced": {"places":3035,"bytes":1292510},
   "traces": [
     "eu-boot-newgame.json",
     "eu-warp-play.json"
@@ -172,7 +172,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....vtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvv...",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvtttttttttttttttttt..tttvvvvtvvvvvvvvvvvvvvvvvv.",
-    "ttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvv......vvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvv.",
+    "ttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvv.",
     "vvvvvvvvvvvvvvvvvvvvvvttttttttttttvvvvvvttttttttttttttttttvvvvvvvvvvvvvvvvvvv..vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvv....",
     "vvvvvvttttttttttttttttvvvvvvtttttvvvvvvvvvvvtttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvtttvvvvvvvvvvvvvvttvv..............",
     "vvvvvtttttvvvvvtttttttttttttttvvvvttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvt.......",

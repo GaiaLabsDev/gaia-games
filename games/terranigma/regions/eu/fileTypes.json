@@ -18,5 +18,6 @@
     "Tilemap": {"extension":"tmap","type":"Tilemap","view":{"codec":"snes-tilemap","width":32}},
     "Mode7Map": {"extension":"m7m","type":"Binary","view":{"codec":"mode7-map","width":256}},
     "Mode7Map64": {"extension":"m7s","type":"Binary","view":{"codec":"mode7-map","width":64}},
-    "Sample": {"extension":"brr","type":"Sound","header":-2}
+    "Sample": {"extension":"brr","type":"Sound","header":-2},
+    "SoundDriver": {"extension":"spc.bin","type":"Binary"}
 }

@@ -1516,7 +1516,8 @@
             "palette_0F8DD5": {"start":1019349,"end":1019381,"type":"Palette"},
             "palette_11815C": {"start":1147228,"end":1147324,"type":"Palette"},
             "palette_11F198": {"start":1175960,"end":1175992,"type":"Palette"},
-            "palette_138CDE": {"start":1281246,"end":1281278,"type":"Palette"}
+            "palette_138CDE": {"start":1281246,"end":1281278,"type":"Palette"},
+            "apu_upload": {"start":437314,"end":440534,"type":"SoundDriver"}
         }
     },
     "sound": {
