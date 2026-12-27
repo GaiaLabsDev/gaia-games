@@ -47,6 +47,10 @@ The op table is event_command_handlers in event_interpreter. The script names ar
 
 After ops 0, 1 and $0A the interpreter runs sub-ops through event_op_handlers (EventExecute_Dispatch) until sub-op $1F. A sub-op takes an operand: a constant, a variable, or a random number below a bound (EventOperandRandom). The operations are compare, add and subtract, multiply (EventMultiply, with the hardware multiplier) and divide (EventDivide16). When a condition is false, EventSubopSkip skips the rest of the condition list without running it.
 
+### Tables read through a variable
+
+Scripts read ROM tables the same way they read variables. An expression computes an address into a variable of page $13 (`ev_set_1 < #96, [ index, ex_mul_imm < #0C >, ex_add_imm16 < table > ]`), and a later sub-op of kind 3 or 4 (`ex_var0c_p3 < #96 >`, one or two bytes) reads through it, in the bank that `ev_bank` set ($1648, $1D when a script starts). So the 16-bit words of these expressions are table addresses in that bank. The labels in `regions/jp/labels.json` turn 95 of them into `&part+N`: event_record_table, spell_entry_table, event_block_table, event_word_table and event_tail_tables in bank $1D, monster_records in $1E, map_entrances in $19, and two tables in bank $09 (data_09A875 from +$38B, event_tables_09bc00). Words read through `ex_var7f_p3` or `ev_copy` are work RAM in bank $7F. Masks and marks such as $FFFF stay numbers.
+
 ## Routines
 
 | Routine | Block | What it does |
