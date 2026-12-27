@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "002e673f75e2b4ace89ba2407fe282bd5e38ffe3",
+  "folder": "e54904be18f2d2f625a6f0d1d3cb593794fe264b",
   "core": {"version":"1.0.24","build":"73dff4fe"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
@@ -12,13 +12,13 @@
   "verified": {"bytes":1016778,"byTrace":0,"byReference":1010165,"byCheck":319,"byReview":0,"byTwin":6294,"disputed":0},
   "twin": {"with":"us","bytes":6294},
   "documented": {
-    "bytes": 467565,
+    "bytes": 468214,
     "of": 1025531,
-    "units": 1734,
+    "units": 1735,
     "ofUnits": 6272,
     "code": {"bytes":4635,"of":91337},
-    "data": {"bytes":462930,"of":934194},
-    "missing": {"name":4247,"note":4294,"thinNote":2,"comments":408},
+    "data": {"bytes":463579,"of":934194},
+    "missing": {"name":4247,"note":4293,"thinNote":2,"comments":408},
     "thin": 1,
     "onlyName": 12,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -44,7 +44,7 @@
     "leos_lab": {"bytes":7918,"mapped":7918,"verified":7918,"named":0,"of":315,"noted":0,"routines":255,"reviewed":0,"parts":59,"unnamedRefs":437,"documented":0},
     "leos_laboratory": {"bytes":12828,"mapped":12828,"verified":12828,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":8192},
     "leos_paintings": {"bytes":31167,"mapped":31167,"verified":31167,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":19045},
-    "library": {"bytes":8730,"mapped":8601,"verified":8404,"named":188,"of":197,"noted":53,"routines":56,"reviewed":0,"parts":31,"unnamedRefs":232,"documented":2270},
+    "library": {"bytes":8730,"mapped":8601,"verified":8404,"named":188,"of":197,"noted":53,"routines":56,"reviewed":0,"parts":31,"unnamedRefs":232,"documented":2919},
     "lostside_marsh": {"bytes":60291,"mapped":60291,"verified":60291,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":32,"unnamedRefs":0,"documented":34434},
     "magridds_castle": {"bytes":14257,"mapped":10384,"verified":10376,"named":13,"of":329,"noted":0,"routines":239,"reviewed":0,"parts":64,"unnamedRefs":475,"documented":0},
     "mountain_of_souls": {"bytes":7687,"mapped":7646,"verified":7640,"named":0,"of":285,"noted":0,"routines":231,"reviewed":0,"parts":56,"unnamedRefs":465,"documented":0},
@@ -210,7 +210,6 @@
       {"name":"gv_boss_metal_mantis_00315C","at":12636,"bytes":50,"why":"no name of its own; no part note","refs":10},
       {"name":"code_002752","at":10066,"bytes":47,"why":"no name of its own; no part note; 0 of 19 instructions have a comment, the floor is 3","refs":10},
       {"name":"w2_npc_caged_plea_0FAA11","at":1026577,"bytes":28,"why":"no name of its own; no part note","refs":10},
-      {"name":"FlagMapPatchTable","at":96255,"bytes":649,"why":"no part note","refs":9},
       {"name":"StartBackstepLeft","at":7796,"bytes":54,"why":"0 of 22 instructions have a comment, the floor is 3","refs":9},
       {"name":"ms_enemy_red_wizard_fireball_0FD05D","at":1036381,"bytes":51,"why":"no name of its own; no part note; 0 of 20 instructions have a comment, the floor is 3","refs":9},
       {"name":"code_0040C7","at":16583,"bytes":47,"why":"no name of its own; no part note","refs":9},
@@ -266,7 +265,8 @@
       {"name":"ll_boss_tin_doll_fireball_004B34","at":19252,"bytes":34,"why":"no name of its own; no part note","refs":7},
       {"name":"ll_enemy_mini_bulldozer_0FD3FF","at":1037311,"bytes":33,"why":"no name of its own; no part note","refs":7},
       {"name":"ll_enemy_catapult_0FDCB5","at":1039541,"bytes":27,"why":"no name of its own; no part note","refs":7},
-      {"name":"gv_enemy_yellow_knight_0FADE4","at":1027556,"bytes":24,"why":"no name of its own; no part note","refs":7}
+      {"name":"gv_enemy_yellow_knight_0FADE4","at":1027556,"bytes":24,"why":"no name of its own; no part note","refs":7},
+      {"name":"ll_enemy_toy_soldier_0FD9FE","at":1038846,"bytes":24,"why":"no name of its own; no part note","refs":7}
     ],
     "thinNotes": [
       {"name":"CopHandlerTable_80_B2","at":22083,"bytes":102,"why":"the note has 10 word(s), the floor is 15","refs":0}
