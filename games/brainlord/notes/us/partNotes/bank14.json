@@ -336,7 +336,7 @@
     "LaserTurretBeam": "Counts the pause +$64 down; while +$56 runs, raises +$58 each frame, and after it waits $40 frames. Otherwise, when the player is in line (ObjectInLine) and bit 0 of that direction differs from +$60, starts again with +$56 = $34 and +$58 = $16.",
     "LaserTurretBObject": "Start of the laser turret B (from SpawnLaserTurretB), in two entries that set +$60 to 1 or 0 and so pick its animation: sets its tile box, starts laser_turret_b_anims once its sprites are ready, takes its patrol from its speed table, and goes on with LaserTurretPatrol.",
     "LaserTurretPatrol": "Moves to and fro along a line (turns back at a wall), faster while firing. When the player is in line it fires (LaserTurretBeam): two shots towards the player, the second with a move script.",
-    "LaserTurretShieldHit": "Unless the player's handler is $6F55, tests the box for the direction against the raised shield.",
+    "LaserTurretShieldHit": "Unless the player is jumping (its handler is PlayerJumpStep), places the shot box for the direction +$60 from laser_turret_shot_boxes and tests it against the raised shield without a sound.",
     "LaserTurretShotFly": "A laser shot (sound $3F) flying until it leaves the screen or meets a wall. The raised shield deletes it; hitting the player goes on with LaserTurretShotHitHold.",
     "LaserTurretShotHitEnd": "Last shield test, then deletes itself.",
     "LaserTurretShotHitHold": "The laser turret's shot hit the player: one more frame of the shield test (LaserTurretShieldHit), then LaserTurretShotHitEnd as the shot's handler, which ends it; LaserTurretShotFly goes here.",
