@@ -125,6 +125,6 @@
     "UploadMode7Map": "64 x 64 cells.",
     "UploadRoomGraphics": "The four graphics files of a room header.",
     "UploadRoomGraphicsFile": "$2000 bytes from [$82] to address $72.",
-    "VBlankDrawTileList": "Draws the tile list at [$85] in the vertical blank.",
+    "VBlankDrawTileList": "Draws a list of blocks at D_arg_ptr2 in the vertical blank: each entry is a long pointer to a block, then an X and a Y cell offset added to $74 and $75 into $76 and $77, drawn with MapDrawBlock2; a 0 word ends the list.",
     "VramWriteFF": "Not called. Writes $FF to video memory 16 times (VMDATAL/VMDATAH)."
 }

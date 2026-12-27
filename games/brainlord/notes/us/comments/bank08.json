@@ -134,5 +134,12 @@
     "578215": "it would pass 0: the step only goes to 0",
     "578235": "below the frame",
     "578254": "it would pass the bottom: the step only goes to it",
-    "578270": "inside the frame: the camera stays"
+    "578270": "inside the frame: the camera stays",
+    "581223": "A 0 word ends the list",
+    "581228": "Long pointer to the block",
+    "581246": "Cell X: $74 + offset",
+    "581259": "Cell Y: $75 + offset",
+    "581270": "$74 and the list pointer kept over the drawing",
+    "581283": "The block drawn",
+    "581302": "Next entry"
 }
