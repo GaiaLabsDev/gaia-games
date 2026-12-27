@@ -108,12 +108,22 @@
     "577649": "length of the run",
     "577661": "lower 9 bits = metatile number",
     "577970": "only every other frame: bit 0 of the record's flags against bit 0 of $0108",
+    "578000": "camera held by a scene: nothing moves",
+    "578008": "$74 counts the edges the player was pushed back from",
     "578012": "the player stays inside the room, 8 pixels from the edge",
+    "578038": "the same for Y",
+    "578068": "highest camera X and Y: room size minus 1",
     "578080": "$0348-$034F: the frame around the middle of the screen the player may move in",
+    "578120": "player X against the frame",
     "578123": "left of the frame: the camera goes left",
     "578135": "not past the left edge",
+    "578140": "it would pass 0: the step only goes to 0",
     "578161": "right of the frame",
     "578176": "not past the right edge",
+    "578180": "it would pass the edge: the step only goes to the edge",
     "578198": "above the frame",
-    "578235": "below the frame"
+    "578215": "it would pass 0: the step only goes to 0",
+    "578235": "below the frame",
+    "578254": "it would pass the bottom: the step only goes to it",
+    "578270": "inside the frame: the camera stays"
 }
