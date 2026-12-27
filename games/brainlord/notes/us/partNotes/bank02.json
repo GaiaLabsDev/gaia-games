@@ -261,7 +261,7 @@
     "MenuDrawScrollArrows": "Arrows of a list with more than 9 lines.",
     "MenuDrawScrollArrowsVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by MenuDrawScrollArrows.",
     "MenuGridCursorDraw": "Draws the cursor of a menu with columns: sets $78 to $2218, the cursor tile with its palette bits, and goes on in the code that it shares with MenuGridCursorErase.",
-    "MenuGridCursorErase": "Takes the cursor of a menu with columns off the screen.",
+    "MenuGridCursorErase": "Erases the cursor of a menu with columns, or draws it when MenuGridCursorDraw enters with $2218: writes the tile in $78 ($221F here) just before the cursor's entry in the menu's line text (row * width + column * 8), then works out the cursor's place in the window, queues MenuGridCursorEraseVram for VBlank and copies the tile there into the tilemap copy at $7E:A000.",
     "MenuGridCursorEraseVram": "Vertical blank job that MenuGridCursorErase queues: writes one tilemap word from D_arg_ptr2 to the video memory address in $74-$75, putting back the tile under the grid cursor.",
     "MenuIconsDraw16": "Writes the icon palettes (MenuIconsPaletteSet16), then copies the graphics of the 16 entries at arg_ptr1 (menu_small_icons_gfx, or interface_gfx for an empty one).",
     "MenuIconsGfxCopy": "For each of the 5 entries at arg_ptr1, copies the icon graphics (icon_gfx_table) to its place.",
