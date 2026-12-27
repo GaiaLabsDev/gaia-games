@@ -470,7 +470,7 @@
             "music_0BCFA2": {"start":774050,"end":777821,"type":"Music"},
             "title_sprite_tiles": {"start":859173,"end":861480,"type":"Bitmap","compressed":true},
             "palette_07FF7A": {"start":524154,"end":524282,"type":"Palette"},
-            "spritemap_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true},
+            "spritemap_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true,"view":{"codec":"sprite-frames","base":61440,"step":8,"count":2}},
             "spritemap_0D6229": {"start":877097,"end":879153,"type":"Spritemap","compressed":true},
             "title_mode7_tiles": {"start":822113,"end":824768,"type":"Bitmap","compressed":true},
             "palette_0F7B85": {"start":1014661,"end":1014725,"type":"Palette"},

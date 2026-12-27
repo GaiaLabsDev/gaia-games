@@ -385,7 +385,7 @@
             "gfx_credits_actors1": {"start":2026939,"end":2031544,"type":"Bitmap","compressed":true},
             "spm_ending_credits_sprites": {"start":1265356,"end":1268094,"type":"Spritemap","compressed":true},
             "gfx_credits_font": {"start":1710124,"end":1711642,"type":"Bitmap","compressed":true},
-            "spm_credits": {"start":1786214,"end":1787452,"type":"Spritemap","compressed":true,"base":24576},
+            "spm_credits": {"start":1786214,"end":1787452,"type":"Spritemap","compressed":true,"base":24576,"view":{"codec":"sprite-frames","base":24576}},
             "palette_1F6FF5": {"start":2060277,"end":2060405,"type":"Palette"},
             "palette_1F2060": {"start":2039904,"end":2040128,"type":"Palette"},
             "palette_1F2140": {"start":2040128,"end":2040352,"type":"Palette"},
