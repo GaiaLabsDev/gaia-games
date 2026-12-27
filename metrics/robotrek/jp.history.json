@@ -6,6 +6,7 @@
     {"date":"2026-12-26","folder":"1642d0f70637e6e618ab12760b8b05073a406ef2","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":42519,"disputed":1393,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0},
     {"date":"2026-12-26","folder":"0d9e965d178a9bd1e2ec729b1ba568492ca356f1","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":42768,"disputed":314,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0},
     {"date":"2026-12-26","folder":"0d9e965d178a9bd1e2ec729b1ba568492ca356f1","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":936259,"disputed":314,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0},
-    {"date":"2026-12-27","folder":"2f9ea4ef5e35e53eab9fde1b018ba680500d5b48","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":965506,"disputed":314,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-27","folder":"2f9ea4ef5e35e53eab9fde1b018ba680500d5b48","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":965506,"disputed":314,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-27","folder":"bbe2be1ff6ac279475952d599b599d83d248610c","stage":"started","test":"fail","mapped":1561222,"of":1572864,"binary":3430,"verified":978153,"disputed":314,"named":0,"labels":11847,"noted":0,"routines":4981,"reviewedByPeople":0,"reviewedByAgents":0}
   ]
 }
