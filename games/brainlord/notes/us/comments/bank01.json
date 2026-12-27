@@ -159,5 +159,10 @@
     "121068": "sprite tiles at $7000",
     "121075": "two tile rows per sprite",
     "121084": "waits for a vertical blank per row",
-    "121155": "second row, 512 bytes further"
+    "121155": "second row, 512 bytes further",
+    "124099": "Music number, four digits at $7E:E68E",
+    "124130": "Sound number, four digits at $7E:E6AE",
+    "124161": "Digit cursor before each line",
+    "124220": "Line +$36 gets the mark $18",
+    "124249": "Window uploaded now"
 }

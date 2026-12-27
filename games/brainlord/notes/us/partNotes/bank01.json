@@ -95,7 +95,7 @@
     "DebugMenuSoundNextDraw": "DebugMenuSoundNext, then DebugMenuSoundsDraw.",
     "DebugMenuSoundPrev": "Lowers debug_music (or debug_sound, when +$36 is not 0), wrapping.",
     "DebugMenuSoundPrevDraw": "DebugMenuSoundPrev, then DebugMenuSoundsDraw.",
-    "DebugMenuSoundsDraw": "Draws the debug music and sound numbers.",
+    "DebugMenuSoundsDraw": "Draws the two lines of the debug sound menu: the numbers of debug_music and debug_sound in four digits each, a digit cursor before each, and the selection mark $18 on the line that +$36 picks; then uploads window_defs+AA at once and sets $03AD to $FF.",
     "DebugMenuSoundStep": "Next step of DebugMenuSound.",
     "DebugMenuStep": "Next step of DebugMenu.",
     "DebugMenuTask": "Page Task: switches debug_task.",

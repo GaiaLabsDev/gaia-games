@@ -258,7 +258,7 @@
     "MenuDrawListMarked": "As MenuDrawList, marks the lines +$50 and +$51.",
     "MenuDrawListMarkedRows": "Draws the rows of the list with marks.",
     "MenuDrawListRows": "Draws the rows of the list.",
-    "MenuDrawScrollArrows": "Arrows of a list with more than 9 lines.",
+    "MenuDrawScrollArrows": "Scroll arrows of a list whose +$35 is 9 or more, redrawn every 8 frames: the up arrow (tile $221C) unless the list is at its top (+$46 = 0), the down arrow ($A21C, flipped) unless +$46 + $35 reaches +$45; both blink with bit 3 of +$37. Writes the tiles to both copies and queues MenuDrawScrollArrowsVram.",
     "MenuDrawScrollArrowsVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by MenuDrawScrollArrows.",
     "MenuGridCursorDraw": "Draws the cursor of a menu with columns: sets $78 to $2218, the cursor tile with its palette bits, and goes on in the code that it shares with MenuGridCursorErase.",
     "MenuGridCursorErase": "Erases the cursor of a menu with columns, or draws it when MenuGridCursorDraw enters with $2218: writes the tile in $78 ($221F here) just before the cursor's entry in the menu's line text (row * width + column * 8), then works out the cursor's place in the window, queues MenuGridCursorEraseVram for VBlank and copies the tile there into the tilemap copy at $7E:A000.",
