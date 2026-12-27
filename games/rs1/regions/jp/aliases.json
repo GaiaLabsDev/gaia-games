@@ -391,6 +391,7 @@
     "WaitCounterDelta": "TransferPendingCount",
     "WaitCounterDelta_Entry": "TransferPendingCount_Entry",
     "WaitCounterDelta_Far": "TransferPendingCount_Far",
+    "bank0c_tiles_8000": "backdrop_tiles",
     "bank14_tiles_c500": "sprite_sheet_tiles",
     "bank15_palette_b840": "field_bg_palettes",
     "bank1e_8408_data": "formation_cell_tables",
