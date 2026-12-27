@@ -26,7 +26,7 @@
     "MapColumnDrawStep": "Object handler: draws two cells of a new column a frame, 24 cells in all, then deletes itself.",
     "MapDrawBlock": "Draws a block of 2 x 2 cells of layer 1 through the word queue: from the place $76 it works out the tilemap address at $4000, then draws its four cells (upper left, upper right, lower left, lower right) with MapDrawCell.",
     "MapDrawBlock2": "Draws a 2 x 2 block of layer 2 at once.",
-    "MapDrawCell": "Queues the tilemap word of cell type $74.",
+    "MapDrawCell": "Queues the tilemap word of cell type $74 from the room's set ([$D8]) for the video memory address in $78; it is written in the vertical blank (VramWordPush). Scrolling and block changes draw cells with it.",
     "MapDrawCellNow": "Writes it at once.",
     "MapDrawVramBg1": "Sets map_draw_vram to the BG1 map address of the cell 64 pixels up and left of the scroll.",
     "MapDrawVramBg2": "Sets map_draw_vram to the BG2 map address of the cell 64 pixels up and left of the scroll.",
