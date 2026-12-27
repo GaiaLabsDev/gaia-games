@@ -668,5 +668,7 @@
   "scene_object_template": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "&scene_frame_step", "Byte", "Byte", "Byte" ] },
   "palette_fade_step": { "types": [ "Byte", "Byte", "Byte" ] },
   "map-args": { "types": [ "Byte" ] },
-  "map-record": { "types": [ "&Binary", "&Binary", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "map-colour[1]?[@8 & 0x80]", "map-tiles[1]?[@8 & 0x40]", "Byte?[@8 & 0x20]", "map-object?[@8 & 0x20]", "map-event-pair[1]?[@8 & 0x10]", "map-triggers[1]?[@8 & 0x08]", "map-e6-pair[1]?[@8 & 0x04]", "map-args" ] }
+  "map-record": { "types": [ "&Binary", "&Binary", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "map-colour[1]?[@8 & 0x80]", "map-tiles[1]?[@8 & 0x40]", "Byte?[@8 & 0x20]", "map-object?[@8 & 0x20]", "map-event-pair[1]?[@8 & 0x10]", "map-triggers[1]?[@8 & 0x08]", "map-e6-pair[1]?[@8 & 0x04]", "map-args" ] },
+  "shop-stock": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
+  "service-texts": { "types": [ "Word", "Word", "Word" ] }
 }

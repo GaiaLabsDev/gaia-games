@@ -1056,7 +1056,9 @@
         "sprite_frame_table": {
             "scene": "display_objects",
             "parts": {
-                "data_09A875": { "start": 305269, "end": 307200, "type": "Byte" },
+                "data_09A875": { "start": 305269, "end": 306176, "type": "Byte" },
+                "service_texts": { "start": 306176, "end": 306944, "type": "service-texts" },
+                "shop_stock": { "start": 306944, "end": 307200, "type": "shop-stock" },
                 "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&sprite_frame" },
                 "sprite_frames": { "start": 307410, "end": 309936, "type": "sprite_frame" },
                 "sprite_frames_fill": { "start": 309936, "end": 310272, "type": "Byte" },
