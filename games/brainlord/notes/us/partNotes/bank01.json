@@ -30,7 +30,7 @@
     "AnimTimeStepWait": "Waits one more frame (time 1, no new frame) while two sheets are queued.",
     "arena_match_king_bull_vs_iron_bear": "Each match is named after its two fighters (+0, +1) with the names of arena_fighter_names, in the order of the record.",
     "binary_01ADA9": "End of the upload list before it: UploadListSceneUploadSteps stops when the source word of a 9-byte record is 0, and reads no further, so these three zero bytes are the start of an end record.",
-    "ClearVramDmaQueue": "Zeroes both queues and both counts.",
+    "ClearVramDmaQueue": "Empties the VRAM DMA queues: zeroes the 24 bytes of the queue at $0300 and the 24 at $0318, and both counts, the sheets queued and $D0.",
     "ColorFade": "Moves one color one step toward the new one.",
     "ColorFadeComponent": "Steps one color component toward its target.",
     "CommitVramDmaQueue": "Copies the staging queue $0300-$0317 to $0318-$032F, $CF -> $D0; skipped while pause_a or pause_b is set.",
