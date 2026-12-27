@@ -1,0 +1,3 @@
+{
+    "spritegfx_0EE400": "Second part of the sprite graphics of enemy 27, whose pointer is shared_gfx_0E3000+B000 ($CE:E000).\nIts animation frames are sent by DmaVramQueueEntry from that base plus the frame's offset, so no pointer names this file: seen in Mesen2 2026-12-26 in map entry C62DB5 (source $CE:E400)."
+}

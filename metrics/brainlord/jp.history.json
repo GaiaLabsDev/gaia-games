@@ -5,6 +5,7 @@
   "entries": [
     {"date":"2026-12-26","folder":"d5ad0d74402a0e9987fd048f7a0e73f5ce52336f","stage":"started","test":"pass","mapped":1509773,"of":1572864,"binary":7053,"verified":1468729,"disputed":0,"named":4800,"labels":10505,"noted":2523,"routines":2531,"reviewedByPeople":0,"reviewedByAgents":0},
     {"date":"2026-12-27","folder":"0e6578e16a1e96ff0acd467b2ccc43d06a1dddf3","stage":"started","test":"pass","mapped":1509773,"of":1572864,"binary":7053,"verified":1468736,"disputed":0,"named":4800,"labels":10505,"noted":2523,"routines":2531,"reviewedByPeople":0,"reviewedByAgents":0},
-    {"date":"2026-12-27","folder":"89f8cc68663d8dd0091ba46fcc613e1a2343222c","stage":"started","test":"pass","mapped":1509773,"of":1572864,"binary":7053,"verified":1485120,"disputed":0,"named":4800,"labels":10505,"noted":2523,"routines":2531,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-27","folder":"89f8cc68663d8dd0091ba46fcc613e1a2343222c","stage":"started","test":"pass","mapped":1509773,"of":1572864,"binary":7053,"verified":1485120,"disputed":0,"named":4800,"labels":10505,"noted":2523,"routines":2531,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-27","folder":"15ce9f150c51a536f483dcedaeeb6a231a091f12","stage":"started","test":"pass","mapped":1509773,"of":1572864,"binary":7053,"verified":1497408,"disputed":0,"named":4800,"labels":10505,"noted":2523,"routines":2531,"reviewedByPeople":0,"reviewedByAgents":0}
   ]
 }

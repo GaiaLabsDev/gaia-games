@@ -1,0 +1,3 @@
+{
+    "spritegfx_0F8000": "Second part of the sprite graphics of enemy 24 (also given to 2B, 32, 44, 45 in enemy_common), whose pointer is shared_gfx_0F0000+6800 ($CF:6800).\nIts animation frames are sent one $400-byte block at a time by DmaVramQueueEntry from that base plus the frame's offset, so no pointer names this file: seen in Mesen2 2026-12-26 in map entries C62207, C62332 and C62360 (sources $CF:6C00 to $CF:A000).\nIt cannot be one file with its first part: the room headers read shared_gfx_0F0000 in 8 KB windows up to $CF:7FFF."
+}
