@@ -114,6 +114,13 @@ test('the format is checked', () => {
     assert.match(find({ [`${GAME}/docs/sound.md`]: '0407:  af        MOV (X)+, A\n0408:  c8 f0     CMP X, #$f0\n'.repeat(40) }), /disassembly listing/);
     assert.match(find({ [`${GAME}/types/index.mjs`]: "import { x } from '@gaialabs/core';\n" }), /may import only files of types/);
     assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: "import { x } from './sound.mjs';\n" }), /may import only/);
+    // a string or a comment that holds 'from' or 'import' before a quote is no import (evermore-F3)
+    const wordList = "export const SHORT_WORDS = ['the', 'from', 'with'];\nexport const PAIRS = { a: 'from' + \"'\" };\nconst t = \`import 'x' \${'from'} 'y'\`; // from 'z'\nconst r = /from 'q'/;\nexport default () => ({});\n";
+    assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: wordList }), /may import only/);
+    assert.match(find({ [`${GAME}/types/index.mjs`]: wordList + "export { y } from 'node:fs';\n" }), /may import only files of types/);
+    assert.match(find({ [`${GAME}/types/index.mjs`]: "const fs = await import('node:fs');\n" }), /may import only files of types/);
+    assert.match(find({ [`${GAME}/types/index.mjs`]: "const fs = require('fs');\n" }), /may import only files of types/);
+    assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: "export * from './room-map.mjs';\nconst u = import.meta.url;\n" }), /may import only/);
     assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.2.0', files: ['regions'], dependencies: { '@gaialabs/core': '1.0.0' } } }), /version 0\.2\.0 differs[\s\S]*must not have dependencies/);
     assert.match(find({ [`${GAME}/regions/us/names/bank00.json`]: '{ "0x10": "A" }' }), /property name/);
     // routines that take the table after their call: read by gaia-analysis, not by core (robotrek-R8)
