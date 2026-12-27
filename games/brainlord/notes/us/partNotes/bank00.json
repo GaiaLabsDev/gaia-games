@@ -226,7 +226,7 @@
     "MenuItemsCloseBack": "Closes the item window and goes back (MenuBack).",
     "MenuItemsCloseLeave2": "Not called. Closes the item window and leaves (MenuLeave2).",
     "MenuItemsCloseLeave4": "Closes the item window and leaves (MenuLeave4).",
-    "MenuItemsDebugCheck": "When debug_unlocked is $56, in the first menu slot and with Select held: answers 1 and sets +$36 to 5.",
+    "MenuItemsDebugCheck": "When debug_unlocked is $56, in the first menu slot and with Select held: answers 1 and sets +$36 to 5. Otherwise the cursor input of a menu: confirm answers 1, up and down move with a repeat delay, line $72 is passed over, and the main menu wraps around.",
     "MenuItemsGridStart": "Starts the item grid input for the player ($0880): answer 0, +$35 = $30.",
     "MenuItemsPageInput": "Input on the item page; cancel closes it, a chosen item opens Use / Copy / Dis.",
     "MenuItemsPageOpen": "Opens the item page window (window_defs+64) with the title Items and the icons, then MenuItemsPageInput.",
