@@ -3778,7 +3778,6 @@
                 "code_0F8005": { "start": 1015813, "end": 1016263, "type": "Code" },
                 "code_0F81C7": { "start": 1016263, "end": 1016427, "type": "Code" },
                 "scroll_band_heights": { "start": 1016427, "end": 1016441, "type": "Word" },
-                "band_grey_colors": { "start": 1016441, "end": 1016457, "type": "Word" },
                 "code_0F8289": { "start": 1016457, "end": 1016477, "type": "Code" },
                 "actor_header_0F829D": { "start": 1016477, "end": 1016482, "type": "actor_header" },
                 "code_0F82A2": { "start": 1016482, "end": 1019298, "type": "Code" },

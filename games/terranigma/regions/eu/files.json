@@ -1,7 +1,8 @@
 {
     "system": {
         "": {
-            "packed_04416E": {"start":278894,"end":284390,"type":"PackedGraphics"}
+            "packed_04416E": {"start":278894,"end":284390,"type":"PackedGraphics"},
+            "band_grey_colors": {"start":1016441,"end":1016457,"type":"Palette"}
         }
     },
     "unsorted": {
