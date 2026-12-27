@@ -217,6 +217,8 @@
     "114816": "cleared, the background update run",
     "114834": "slots 8-15, sprites",
     "114847": "cleared, the sprite update run",
+    "115221": "16 colors, each word inverted (EOR $FFFF) from D_arg_ptr2 to D_arg_ptr1",
+    "115446": "the 16th",
     "115464": "target: the palette's place in the buffer at $7E:2800",
     "115482": "palette id x 32 bytes, from the base in $85",
     "115499": "16 colors",
