@@ -92,7 +92,7 @@ Often paired with `[45]` when leaving / recruiting / vanishing (110 files use bo
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:21,45,49`
   - `fathers_house/chicken_farm/actor_07A575.asm:10,34`
-  - `system/actor_0BD8F4.asm:39` — player host claims cell
+  - `system/player_actor.asm:39` — player host claims cell
 
 #### COP [45] — `solid_off` (clear actor footprint occupancy)
 
@@ -139,7 +139,7 @@ Credits puppets and cutscene actors spam `[45]` when sprites leave the stage.
   - `fathers_house/actor_07A684.asm:32`
   - `fathers_house/chicken_farm/actor_07A575.asm:23`
   - `credits/credits_family/actor_04D09A.asm:17,35`
-  - `system/actor_0BD8F4.asm:64` — clear when terrain says water/special
+  - `system/player_actor.asm:64` — clear when terrain says water/special
 
 #### COP [46] — `solid_on_at` (occupy cell at signed offset)
 
@@ -258,7 +258,7 @@ Does **not** treat actor solid hi-nibble as blocking (unless the low nibble is a
 Player host samples the tile underfoot to pick movement / water / special reactions:
 
 ```asm
-; system/actor_0BD8F4.asm
+; system/player_actor.asm
 COP [44]
 COP [48] ( #00, #00 )
 COP [C0] ( #FF )
@@ -270,7 +270,7 @@ CMP #$0002
 BEQ vacate_and_idle
 ```
 
-Only three sites: `actor_0BD8F4` `(#00,#00)`, and two in `chunk_0B8000` (`(#00,#00)`, `(#00,#FF)` one cell above).
+Only three sites: `player_actor` `(#00,#00)`, and two in `chunk_0B8000` (`(#00,#00)`, `(#00,#FF)` one cell above).
 
 | Item | Value |
 |------|-------|

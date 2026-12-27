@@ -130,7 +130,7 @@ This flag enables the bitmap rendering path. The render wait ops `[A0]`/`[A1]` c
 |------|------|---------|
 | `system/chunk_0B8000.asm:537` | `COP [C9] ( $7FD000 )` | Player host: bitmap overlay from WRAM buffer |
 | `system/chunk_038000.asm:8113` | `COP [C9] ( @rawbitmap_178000 )` | Static bitmap overlay from ROM |
-| `system/actor_0BD8F4.asm:12` | `COP [C9] ( $7FD000 )` | Dialog actor: WRAM bitmap buffer |
+| `system/player_actor.asm:12` | `COP [C9] ( $7FD000 )` | Dialog actor: WRAM bitmap buffer |
 
 ---
 

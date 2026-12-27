@@ -297,7 +297,7 @@ So `[02]` is **not** a pair of `[00]`. It resumes whatever address is cached in 
 | Writer | Meaning of `$7F0024` |
 |--------|----------------------|
 | `COP [05]` (`repeat_setup`) | Start of repeat body (loop head) |
-| Player code in `actor_0BD8F4` (`code_0BE278`) | Explicitly `STA $7F0024,X` with `#&code_0BE26A` together with `$7F001A` — establishes **idle/main home** |
+| Player code in `player_actor` (`code_0BE278`) | Explicitly `STA $7F0024,X` with `#&code_0BE26A` together with `$7F001A` — establishes **idle/main home** |
 
 ##### Why it exists
 

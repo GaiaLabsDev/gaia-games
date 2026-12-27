@@ -103,7 +103,7 @@ LDA $0560
 STA $0562                  ; published filtered pad
 ```
 
-Consumers of “unmasked presses” use `(~$056E) & $0560` (e.g. menu `actor_0B80B9`, `COP [37]`). Player walk (`actor_0BD8F4`) also `BIT $056E` with `#$0F00` to refuse control while those bits are locked.
+Consumers of “unmasked presses” use `(~$056E) & $0560` (e.g. menu `actor_0B80B9`, `COP [37]`). Player walk (`player_actor`) also `BIT $056E` with `#$0F00` to refuse control while those bits are locked.
 
 So:
 
@@ -272,7 +272,7 @@ unk21_0BB5C3 [
 ]
 ```
 
-Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `pad_profiles` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
+Player host (`player_actor`) installs `unk21_0BB5C3` then polls with `[37]`. Menu roots use `pad_profiles` (`$0572=#$0C00`). Overworld companion host uses `unk21_0BB5A9`.
 
 | Item | Value |
 |------|-------|
@@ -280,7 +280,7 @@ Player host (`actor_0BD8F4`) installs `unk21_0BB5C3` then polls with `[37]`. Men
 | Side effects | Rewrites all 12 `$0574` slots + `$056E` bits + `$0572` |
 
 - **Source examples:**
-  - `system/actor_0BD8F4.asm:34` — `&unk21_0BB5C3` (player)
+  - `system/player_actor.asm:34` — `&unk21_0BB5C3` (player)
   - `system/actor_0BD8A1.asm:24` — `&unk21_0BB5A9`
   - `system/chunk_0B8000.asm:39` — `&pad_profiles` (menus)
 
@@ -334,14 +334,14 @@ CopDispatchPad {
 ##### Canonical player loop
 
 ```asm
-; actor_0BD8F4.asm
+; player_actor.asm
     COP [36] ( &unk21_0BB5C3 )     ; install profile
 code_0BD91D:
     COP [CB]
     ; … blink $06 bit $2000, wait flag …
     STX $0EEE
     COP [37] ( &code_0BD91D )      ; dispatch or fall through
-    JMP $&code_0BD937              ; player locomotion
+    JMP $&PlayerCheckTile              ; player locomotion
 ```
 
 Button handlers live in the unk21 / `[35]` tables (e.g. `code_0BE278` interact). `$7F001A` holds the poll label so a handler can `COP [01]` back into the loop.
@@ -350,10 +350,10 @@ Button handlers live in the unk21 / `[35]` tables (e.g. `code_0BE278` interact).
 |------|-------|
 | Suggested alias | `dispatch_pad &idle_loop` |
 | Requires | `$0574`/`$0572` filled (`[36]` and/or `[35]`) |
-| Sites | `actor_0BD8F4` (×4 modes), `actor_0BD8A1`, `chunk_038000` |
+| Sites | `player_actor` (×4 modes), `actor_0BD8A1`, `chunk_038000` |
 
 - **Source examples:**
-  - `system/actor_0BD8F4.asm:45` — `&code_0BD91D`
+  - `system/player_actor.asm:45` — `&code_0BD91D`
   - `system/actor_0BD8A1.asm:34` — `&code_0BD8DA`
   - `system/chunk_038000.asm:3733` — `&code_03A13E`
 
@@ -562,7 +562,7 @@ All four test **`$0560`** (live pad). Pair with `[33]`/`[34]` masks and `[36]`/`
 
 - **Source examples:**
   - `boot/title_screen/actor_04E49A.asm:15` — `[38] #$D0C0`
-  - `system/actor_0BD8F4.asm:380` — `[38] #$0F00`
+  - `system/player_actor.asm:380` — `[38] #$0F00`
   - `system/chunk_0B8000.asm:4807` — `[39] #$8080`
   - `prinkys_mansion/mansion_east_library/actor_06DFA3.asm:58,76` — `[3B]` / `[3A]` pair
   - `fathers_house/fathers_house/actor_078ACB.asm:33` — `[3B] #$0400`

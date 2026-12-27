@@ -374,7 +374,7 @@ Reusable barks without duplicating strings per map bank: “It's locked…”, �
 - **Source examples:**
   - `system/chunk_088000.asm` — string definitions
   - `seaside_cave/cave_mouth/actor_068167.asm:37` — mouse bark
-  - `system/actor_0BD8F4.asm` — locked-door lines
+  - `system/player_actor.asm` — locked-door lines
   - `prinkys_mansion/mansion_north_foyer/actor_06D014.asm:22`
 
 #### COP [21] — `show_dialog_far` (explicit bank + string pointer)

@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "actor_0BD8F4": "player_actor",
     "actor_0BF754": "enemy_wanderer",
     "actor_0BF816": "enemy_hidden",
     "actor_0BF86C": "enemy_wander_then_chase",
@@ -372,6 +373,7 @@
     "code_0BCD82": "ClearMenuRowBuffer",
     "code_0BCDA6": "ClearMenuWindowLong",
     "code_0BD531": "GetItemDef",
+    "code_0BD937": "PlayerCheckTile",
     "code_0BDCE0": "CurrentZonesTask",
     "code_0BF1E2": "FindTreasureAt",
     "code_0BF2C1": "InitEnemyStats",

@@ -12,6 +12,8 @@
     "GetGrowthValue": "A low byte = growth_curves record, high byte = level: returns the base plus the first level increments of that record.",
     "GetItemDef": "A = item number: X = offset of its record in item_defs, A = word 1 of the record.",
     "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018.",
+    "player_actor": "The hero on the map. Loads its bitmap to $7FD000, starts its helpers (CurrentZonesTask and two render children, one more when $22 is set), installs pad_profile_0BB5C3, then each frame waits for flag $8321, stores its own actor in $0EEE and dispatches the pad (dispatch_pad) before PlayerCheckTile.",
+    "PlayerCheckTile": "Unless $0BC0 is set: reads the tile kind under the hero into $30 and $0BAC; kind $0B plays animation $11, kind 2 turns solid off, kinds 6 and 7 go to loc_0BD973; other kinds wait one animation frame.",
     "PrintConsoleString01": "PrintConsoleString with data bank $81 (the console strings of bank 01) and attribute $20, then sets bit 0 of $0EE2: the tile buffer is sent to VRAM.",
     "PrintConsoleString01Pal4": "PrintConsoleString01 with the attribute $30 instead of $20: priority and BG palette 4 instead of 0, the highlighted text of the menus.",
     "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82)."

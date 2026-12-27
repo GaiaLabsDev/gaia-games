@@ -17,6 +17,8 @@
     "773506": "ClearMenuRowBuffer",
     "773542": "ClearMenuWindowLong",
     "775473": "GetItemDef",
+    "776436": "player_actor",
+    "776503": "PlayerCheckTile",
     "777440": "CurrentZonesTask",
     "782818": "FindTreasureAt",
     "783041": "InitEnemyStats",

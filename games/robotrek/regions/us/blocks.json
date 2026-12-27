@@ -266,7 +266,7 @@
         },
         "pad_profiles": { "start": 767375, "end": 769533, "type": "pad-profile", "movable": true },
         "actor_0BD8A1": { "start": 776353, "end": 776436, "type": "actor", "movable": false },
-        "actor_0BD8F4": { "start": 776436, "end": 776634, "type": "actor", "movable": false },
+        "player_actor": { "start": 776436, "end": 776634, "type": "actor", "movable": false },
         "enemy_wanderer": { "start": 784212, "end": 784253, "type": "actor", "movable": true },
         "actor_0BF77D": { "start": 784253, "end": 784372, "type": "actor", "movable": false },
         "actor_0BF806": { "start": 784390, "end": 784406, "type": "actor", "movable": false },
