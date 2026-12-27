@@ -109,7 +109,7 @@
     "TileAnimInit": "Start of the tile animation object: makes TileAnimRun its handler and clears +$60 and +$62, its place in the list and its wait, before the animation steps.",
     "TileAnimInitSub": "Part of TileAnimInit: counts down +$62 when it is not 0; when it is 0 or reaches 0, +$60 moves on by 3 to the next entry.",
     "TileAnimRun": "Reads the list of animated tiles (tile_anim): one upload per frame, or a command; stands still while tile_anim_pause is set.",
-    "TileAnimStart": "Starts the animated background tiles of the room.",
+    "TileAnimStart": "Starts the animated background tiles of the room: clears fall_cells_on and spawns TileAnimInit with the room's tile animation list (arg_ptr1) in +$50/+$52.",
     "TileBitsRotateLeft": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. As TileBitsRotateRight, to the left.",
     "TileBitsRotateRight": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. Rotates $10 byte pairs of [arg_ptr3] (byte and byte + $20) right by one bit through each other.",
     "TileSwapAt": "Looks up the cell at arg_ptr1 - $8000 (the cell timer that ran out) in tile_swaps and swaps it.",
