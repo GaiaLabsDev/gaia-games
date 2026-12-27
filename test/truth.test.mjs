@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { artifactSections, compareArtifacts } from '../scripts/artifacts.mjs';
-import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from '../scripts/truth.mjs';
+import { BASE, baseOf, commitTruth, differences, filesAtCommit, hasTruth, inputHash, keepBase, lastState, putResult, writeDiff } from '../scripts/truth.mjs';
 
 const code = Array.from({ length: 30 }, (_, i) => `    LDA #${i} ; {${i}}`).join('\n') + '\n';
 
@@ -53,6 +53,44 @@ test('compare shows changed, renamed, new, removed and binary files; accept make
     assert.equal(commitTruth(dir, 'second'), true);
     assert.deepEqual(differences(dir).files, []);
     assert.equal(execFileSync('git', ['log', '--format=%s'], { cwd: dir, encoding: 'utf-8' }), 'second\nfirst\n');
+});
+
+test('the base of a step: compare shows what changed since the last commit, and the truth stays as it is (brainlord-F5)', t => {
+    const { root, write, dir, extracted } = workspace(t);
+    const asm = (name, from, to) => write(`extracted/${name}.asm`, name + ' {\n' + code.replace(from, to) + '}\n');
+    asm('main', '', ''); asm('menu', '', '');
+    write('extracted/x.packed', 'packed');
+    assert.equal(keepBase(dir, extracted, lookup({ MAIN: '008000' }), 'no truth yet'), null, 'without a truth there is nothing to keep it in');
+    putResult(dir, extracted, lookup({ MAIN: '008000', MENU: '009000' }), { input: 'accepted' });
+    commitTruth(dir, 'accepted');
+    const head = () => execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf-8' }).trim(), accepted = head();
+    assert.equal(baseOf(dir), null);
+
+    // the first step is committed: npm run commit keeps its build as the base
+    asm('main', 'LDA #3 ', 'LDX #3 ');
+    const first = lookup({ MAIN: '008000', MENU: '009002' });
+    const kept = keepBase(dir, extracted, first, 'demo us at 1234567');
+    assert.deepEqual(baseOf(dir), { commit: kept, message: 'demo us at 1234567' });
+    assert.equal(head(), accepted, 'the truth did not move');
+    assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf-8' }), '', 'nor did its working copy or index');
+    assert.equal(lastState(dir).input, 'accepted', 'nor the state that accept reads');
+    assert.deepEqual(execFileSync('git', ['ls-tree', '-r', '--name-only', BASE], { cwd: dir, encoding: 'utf-8' }).trim().split('\n'),
+        ['artifacts/build.json', 'artifacts/master-lookup.json', 'extracted/main.asm', 'extracted/menu.asm'], 'the same files as the truth: no .packed');
+
+    // the second step: the truth shows both steps, the base only this one
+    asm('menu', 'LDA #7 ', 'LDY #7 ');
+    putResult(dir, extracted, lookup({ MAIN: '008000', MENU: '009004' }), { input: 'second' });
+    assert.deepEqual(differences(dir).files.map(f => f.to), ['artifacts/master-lookup.json', 'extracted/main.asm', 'extracted/menu.asm']);
+    const step = differences(dir, BASE);
+    assert.deepEqual(step.files.map(f => f.to), ['artifacts/master-lookup.json', 'extracted/menu.asm']);
+    assert.deepEqual(step.sections, [['Labels moved: 1', ['MENU  $009002 -> $009004 (+$2)']]]);
+    writeDiff(dir, join(root, 'step.diff'), BASE);
+    assert.doesNotMatch(readFileSync(join(root, 'step.diff'), 'utf-8'), /LDX #3/);
+
+    // accept is what it was: it takes the working copy, and the base stays where the last commit put it
+    assert.equal(commitTruth(dir, 'accepted again'), true);
+    assert.equal(execFileSync('git', ['log', '--format=%s'], { cwd: dir, encoding: 'utf-8' }), 'accepted again\naccepted\n');
+    assert.equal(baseOf(dir).commit, kept);
 });
 
 test('the lists of files and labels: renames are found even when what follows moved', () => {

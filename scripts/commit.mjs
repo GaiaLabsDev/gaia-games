@@ -14,7 +14,10 @@
 // 2. Writes what the gate measured to metrics/<game>/, and commits games/<game>/ and metrics/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
 //    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
 //    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
-// 3. Commits local/<game>/ with the same message, when that is a Git repository of its own.
+// 3. Keeps the extract and the normal build that the gate made of each region as the base of the next compare, in the
+//    truth repository of the region (refs/gaia/step-base, see truth.mjs): `npm run gate` then also shows what changed
+//    since this commit, not only since User's last accept (brainlord-F5). The truth itself is not touched.
+// 4. Commits local/<game>/ with the same message, when that is a Git repository of its own.
 //
 // First it refuses a change to plans/requests.md or plans/messages.md that goes backwards since their last commit (a
 // status, a tick, a signed line): `npm run request` and `npm run message` commit each change of theirs at once, so such
@@ -27,12 +30,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { extractedDir } from './extracts.mjs';
 import { localDir } from './local.mjs';
 import { explained, readReport, setbacks, writeReport } from './metrics.mjs';
 import { planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
 import { sanityLine, wrongGrowth } from './sanity.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
+import { keepBase } from './truth.mjs';
 
 const STATE = 'last-commit.json';
 const wait = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -103,6 +108,24 @@ export function metricsSetbacks(root, id, reports, changelog, older) {
         if (worse.length && !explained(changelog, older, report.region)) found.push(`${report.region}: ${worse.join('; ')}`);
     }
     return found;
+}
+
+/**
+ * Keeps what the gate of commit `made` extracted and built as the base of the next compare, for each region with an
+ * accepted extract. A region whose extract is not of this map keeps its old base; one that did not build keeps no lists
+ */
+export function keepBases(root, id, gate, made, log = console.log) {
+    const kept = [];
+    for (const [region, steps] of Object.entries(gate.regions ?? {})) {
+        if (gate.extracts?.[region]) continue;
+        const rebuilt = join(localDir(root, id), 'rebuilt', region), names = ['layout.json', 'master-lookup.json', 'build.json'];
+        const artifacts = steps.build ? Object.fromEntries(names.filter(n => existsSync(join(rebuilt, n))).map(n => [n, readFileSync(join(rebuilt, n), 'utf-8')])) : {};
+        try {
+            if (keepBase(join(localDir(root, id), 'truth', region), extractedDir(root, id, region), artifacts, `${id} ${region} at ${made.slice(0, 10)}`)) kept.push(region);
+        } catch (error) { log(`The base of the next compare of ${region} was not kept: ${error.message.split('\n')[0]}`); }
+    }
+    if (kept.length) log(`The next gate also compares with this commit: ${kept.join(', ')}`);
+    return kept;
 }
 
 /** A hash of everything Git sees below a path as it is on disk */
@@ -180,6 +203,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
         log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
+        keepBases(root, id, result, made, log);
     } else log(`${path}: nothing to commit`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) {
         git(local, ['add', '--all'], { tries: 20 });

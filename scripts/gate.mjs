@@ -4,7 +4,8 @@
 //
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
-// the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
+// the game: `npm run check <game>`. The compare shows first what changed since the last `npm run commit` (brainlord-F5).
+// `audit --sanity` then counts where the map contradicts itself, which no other step sees
 // (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning, and `npm run commit` refuses a wrong one. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
 // `metrics` then says how much is mapped, supported, named and documented, with the change since the last report, and names the largest
@@ -138,7 +139,8 @@ try {
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
         ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
-            show: out => { const i = out.indexOf('against the accepted extract'); return i < 0 ? null : out.slice(out.lastIndexOf('\n', i) + 1).trimEnd().split(/\r?\n/).map(l => `      ${l}`).join('\n'); },
+            // from what changed since the last commit when there is a base (brainlord-F5), else from the accepted extract
+            show: out => { const i = [out.indexOf('since your last commit ('), out.indexOf('against the accepted extract')].find(n => n >= 0) ?? -1; return i < 0 ? null : out.slice(out.lastIndexOf('\n', i) + 1).trimEnd().split(/\r?\n/).map(l => `      ${l}`).join('\n'); },
         }) && ok;
     }
     console.log('');
