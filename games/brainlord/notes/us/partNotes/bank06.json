@@ -1,6 +1,6 @@
 {
     "accessories_table_0601F2": "Record by accessory id.",
-    "arena_fighter_names": "Name text of each arena fighter, 0-11 (object types $3C-$47).",
+    "arena_fighter_names": "Name text of each arena fighter, 0-11 (object types $3C-$47), long pointers into names. ArenaMatchStart and ArenaOpponentRandom show them when a match is set up.",
     "arena_match_table_0605AC": "The two fighters by arena match.",
     "armor_table_0603A5": "Record by armor id.",
     "binary_066079": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
@@ -12,7 +12,7 @@
     "items_table_060177": "Record by item id.",
     "jades_table_0602D0": "Record by jade id.",
     "keys_table_060210": "Record by key item id.",
-    "magic_records_by_id": "Record by magic id.",
+    "magic_records_by_id": "Record of each magic spell by magic id, long pointers into item_records: its attack, cost and power. MagicAttackSet, MagicCostSet, MagicPowerFind and the magic menu read it.",
     "map_entry_fall_default": "The fall entry (+5) of about 170 map entries, its own included; a room whose holes lead elsewhere names another entry or a trigger of type $21.",
     "return_point_table": "Return points: a map entry and a name each. Used after a defeat, when a file is loaded and by the Warp Gate.",
     "room_buffer_routine_sets": "Two records for room header +48 (struct room_buffer_routines): RoomBufferRoutinesStart copies $800 bytes from the source to $7E:9800, and RoomBufferRoutinesObject runs the four routines each frame on $7E:9800, 9840, 9C00 and 9C40, then uploads to the VRAM word. No room header points here (+48 is 0 in every room), so neither record is used.",
