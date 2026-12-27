@@ -108,11 +108,11 @@ Doors and the like open in steps. The argument of a record picks a list of words
 
 | Table | Entries | Read by |
 |---|---|---|
-| `tile_steps_table_0556F2` | 17 pointers | trigger `04` |
+| `open_door_steps` | 17 pointers | trigger `04` |
 | `block_step_lists` | 64 pointers | trigger and event `05`; the event shows the last step at once |
-| `tile_steps_table_055889`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
+| `proximity_block_raise_steps`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
 | `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
-| `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
+| `held_switch_tiles` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
 
 `tile_rotation_blocks` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
 
