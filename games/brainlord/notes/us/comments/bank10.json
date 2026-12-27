@@ -1,0 +1,10 @@
+{
+    "1053797": "clear the follower's state and movement words",
+    "1053830": "priority 2 in the attributes",
+    "1053837": "the follower at $0A00 gets VRAM slot 0 and $72 = $38, the other slot 1 and $3C",
+    "1053854": "starts on the player's position",
+    "1053866": "its graphics by the kind in obj_enemy_id",
+    "1053895": "$74 = 4 for the upload to sprite VRAM at $6000",
+    "1053908": "its animation list by the same kind, kept at +$3A",
+    "1053932": "first entry: start that animation"
+}

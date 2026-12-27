@@ -351,7 +351,7 @@
     "PersonTestNo": "Carry clear.",
     "PersonTestYes": "Carry set.",
     "PersonText1Empty": "Carry set when the first text of the person record is the empty text.",
-    "PersonTextEmptyAndFlagSet": "Carry set when the first text of the person record is the empty text and its flag is set.",
+    "PersonTextEmptyAndFlagSet": "Decides whether a person stays away: carry set (PersonTestYes) when the record's first text is text_empty and the flag word before it is set. The same body holds, from loc_146A10, the setup of a person: looks from character_looks_050B79, its sprite sheet and palette, and PersonWait once the graphics are uploaded.",
     "PersonUploadThenWait": "End of a person's move script (command $FF), also set by PersonTextEmptyAndFlagSet: waits for the sprite upload, then a random wait and PersonWait.",
     "PersonVanishBlink": "Command $40 of a person's move script: locks the joypad and blinks for $40 frames, then deletes the person.",
     "PersonWait": "Step of a person who stands in a room: draws and turns it; when it is asked to talk (+$4C) or the hero reaches it, it turns to the hero, holds the hero's buttons and starts the talk; otherwise it waits and walks about at random times.",

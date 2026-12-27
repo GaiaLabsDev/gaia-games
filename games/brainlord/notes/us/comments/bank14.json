@@ -46,5 +46,16 @@
     "1324985": "X on screen, plus $4000 so that the compare stays unsigned",
     "1324994": "16 pixels left of the screen to 16 pixels right of it",
     "1325004": "Y on screen against the range the caller set in $74 and $76",
-    "1325022": "carry clear: on screen"
+    "1325022": "carry clear: on screen",
+    "1337817": "skip byte 0: the flag word is at +1",
+    "1337833": "the long pointer after it: the first text",
+    "1337858": "the text is empty: the flag decides",
+    "1337874": "looks number at +$5D, x7: its entry",
+    "1337907": "graphics pointer, two words of +$74/+$76 and the palette id at +$50",
+    "1337941": "facing from the spawn direction; +$60 one turn further",
+    "1337954": "+$6A = $40; flags $0140",
+    "1337968": "a place for its sprite sheet and a palette slot",
+    "1337992": "next frames: wait for the upload",
+    "1338003": "carry set: not uploaded yet",
+    "1338014": "wait $40-$BF frames, then PersonWait"
 }
