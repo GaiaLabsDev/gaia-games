@@ -211,7 +211,7 @@
     "MenuItemDiscard": "Asks if the item shall be thrown away.",
     "MenuItemDiscardStep": "Next step of MenuItemDiscard.",
     "MenuItemEquip": "Item menu: equips or takes off the chosen thing.",
-    "MenuItemInfoText": "Writes the description of the chosen item (for a jade, its name and record; with numbers where the text has them) and runs it (MenuItemsTextWait).",
+    "MenuItemInfoText": "Runs the description of the chosen item from its record (+3), with the texts its codes show filled in first: the name at $7E:4330, a number at $7E:4340 (byte +8, gold_to_add x 10, or the jade's byte +$0A), for a jade its name at $7E:4360, and in category 4 the byte of the slot from $0980 at $7E:4350.",
     "MenuItemMove": "Asks \"Move to where?\".",
     "MenuItemMoveGridStart": "As MenuItemsGridStart, for moving an item.",
     "MenuItemMoveMenuInit": "Sets the menu up again (menu_item_swap_handlers) after a move, then MenuItemMovePageInput.",

@@ -521,7 +521,7 @@
     "SaveMenuSlotsInput": "Input on the slot list: opens the chosen line's menu, or closes the window and goes back to SaveMenuStart.",
     "SaveMenuSlotsOpenWait": "Waits until the VBlank queue is free, then starts SaveMenuSlotsWindowObject in $0500 and goes on with SaveMenuSlotsInput.",
     "SaveMenuSlotsWindowObject": "Opens the slot window (save_slot_menu), draws the slots in use and uploads it.",
-    "SaveMenuStart": "Waits for the uploads, sets the text layer and shows the menu.",
+    "SaveMenuStart": "Start of the save menu: waits for the uploads, slides the text layer into place, turns the screen on and opens a menu that depends on which of the two save files exist (SaveSlotsUsed): none, one or both.",
     "SaveMenuStartSub": "Called only by SaveMenuStart.",
     "SavePoint": "Load event type $31: a save point (SavePointWait). Spawns an object with the handler SavePointGfxShare in a slot from $80 on and sets it up from its record with ObjectSetFromRecord.",
     "SavePointGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
