@@ -437,7 +437,7 @@
     "ScreenRestore": "Undoes ScreenOffHdmaOff after a long upload: writes the kept values of HDMAEN (hdma_enable) and INIDISP (inidisp_shadow) to the hardware again, so the screen and its effects come back.",
     "ScreenShadowsInit": "Screen off, and the color math shadows set.",
     "shield_box_table": "Box of the shield by the hero's direction (0 up, 1 right, 2 down, 3 left). Every entry of shield_box_tables points here, so all shields share these four boxes.",
-    "shield_box_tables": "Box table of each shield (+$55), read by PlayerShieldBoxPick; all point to shield_box_table.",
+    "shield_box_tables": "Pointer to the hit box table of each shield, by the shield number at +$55, read by PlayerShieldBoxPick. Every entry points to shield_box_table, so all shields share one set of boxes.",
     "spell_table_006D06": "Spell routine and object priority by magic id.",
     "title_copyright_anim": "The copyright lines and \"LICENSED BY NINTENDO\" (Mesen2, US), drawn at screen (128, 168) once +$50 is below $280.",
     "title_htime": "Horizontal position of the IRQ in the title sequence, written to htime_shadow by the four routines that set the Mode 7 split up.",
