@@ -92,7 +92,13 @@
             "palette_0F72F2": {"start":1012466,"end":1012562,"type":"Palette"},
             "palette_0F7352": {"start":1012562,"end":1012658,"type":"Palette"},
             "palette_0F7412": {"start":1012754,"end":1012850,"type":"Palette"},
-            "palette_0F7472": {"start":1012850,"end":1012946,"type":"Palette"}
+            "palette_0F7472": {"start":1012850,"end":1012946,"type":"Palette"},
+            "ItemPagePalette": {"start":323584,"end":323840,"type":"Palette"},
+            "MenuBgPalette": {"start":323840,"end":324096,"type":"Palette"},
+            "MenuSpellPalettes": {"start":324352,"end":324512,"type":"Palette"},
+            "SpcEngineBlock": {"start":1044814,"end":1047709,"type":"SoundProgram"},
+            "SpcDriverBlock": {"start":196608,"end":198415,"type":"SoundProgram"},
+            "GaugeColorLadder": {"start":64303,"end":64329,"type":"Palette"}
         }
     },
     "up_above": {

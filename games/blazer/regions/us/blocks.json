@@ -154,7 +154,6 @@
                 "PlayerFacingByAnim": { "start": 64127, "end": 64171, "type": "Byte" },
                 "PlayerMoveDirByAnim": { "start": 64171, "end": 64215, "type": "Byte" },
                 "WeaponYOffsetByAnim": { "start": 64215, "end": 64303, "type": "Word" },
-                "GaugeColorLadder": { "start": 64303, "end": 64329, "type": "Word" },
                 "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" },
                 "MagicGraphicsPointers": { "start": 64392, "end": 64416, "type": "Address" },
                 "MagicPalettePointers": { "start": 64416, "end": 64440, "type": "Address" },
@@ -169,11 +168,6 @@
                 "SceneAssetLists": { "start": 163840, "end": 167938, "type": "asset_list" }
             }
         },
-        "data_spc_driver": {
-            "parts": {
-                "SpcDriverBlock": { "start": 196608, "end": 198415, "type": "Binary(10)" }
-            }
-        },
         "data_iris_and_icon_tiles": {
             "movable": true,
             "parts": {
@@ -183,10 +177,7 @@
         },
         "data_menu_palettes_and_groups": {
             "parts": {
-                "ItemPagePalette": { "start": 323584, "end": 323840, "type": "Word" },
-                "MenuBgPalette": { "start": 323840, "end": 324096, "type": "Word" },
-                "MenuTileGroupMap": { "start": 324096, "end": 324352, "type": "Byte" },
-                "MenuSpellPalettes": { "start": 324352, "end": 324512, "type": "Word" }
+                "MenuTileGroupMap": { "start": 324096, "end": 324352, "type": "Byte" }
             }
         },
         "data_anim_player_unarmed": {
@@ -233,8 +224,7 @@
         },
         "engine_spc_ipl_upload": {
             "parts": {
-                "RunSineWaveMover": { "start": 1044134, "end": 1044814, "type": "Code" },
-                "SpcEngineBlock": { "start": 1044814, "end": 1047709, "type": "Binary(10)" }
+                "RunSineWaveMover": { "start": 1044134, "end": 1044814, "type": "Code" }
             }
         }
     },
