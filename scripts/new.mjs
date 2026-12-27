@@ -6,9 +6,10 @@
 //   npm run new <game> <region> -- --facts                 only writes the facts of the ROM of a region that is here
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { crc32 } from 'node:zlib';
+import { canonicalText } from '@gaialabs/analysis';
 import { initLocal } from './local.mjs';
 import { testAndMeasure, writeReport } from './metrics.mjs';
 
@@ -77,6 +78,8 @@ export function binaryBlocks(size, header) {
 }
 
 const json = data => JSON.stringify(data, null, 2) + '\n';
+/** A database file of a region in the layout of its name, the one `json --format` writes and `npm start` checks */
+export const inLayout = (file, text) => canonicalText(file, text) ?? text;
 const checkNames = (...names) => { for (const name of names) if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) throw new Error('usage: npm run new <game> <region> [-- --extends=<region>], both in small letters, digits and -'); };
 const sha1Of = rom => createHash('sha1').update(rom).digest('hex');
 
@@ -104,7 +107,7 @@ export function newRegion(root, id, region, rom, base) {
         delete files['fileTypes.json'];
     }
     files['config.json'] = json(config);
-    for (const [file, text] of Object.entries(files)) { mkdirSync(join(folder, 'regions', region), { recursive: true }); writeFileSync(join(folder, 'regions', region, file), text); }
+    for (const [file, text] of Object.entries(files)) { mkdirSync(join(folder, 'regions', region), { recursive: true }); writeFileSync(join(folder, 'regions', region, file), inLayout(file, text)); }
     manifest.regions[region] = { title, sha1, rom: romFacts(rom), ...(base !== undefined ? { extends: base } : {}) };
     writeFileSync(path, json(manifest));
     return { folder, title, header, lost };
@@ -140,7 +143,7 @@ export function newGame(root, id, region, rom) {
         [`regions/${region}/blocks.json`]: binaryBlocks(rom.length, header),
         [`regions/${region}/fileTypes.json`]: json(FILE_TYPES),
     };
-    for (const [file, text] of Object.entries(files)) { mkdirSync(dirname(join(folder, file)), { recursive: true }); writeFileSync(join(folder, file), text); }
+    for (const [file, text] of Object.entries(files)) { mkdirSync(dirname(join(folder, file)), { recursive: true }); writeFileSync(join(folder, file), file.startsWith('regions/') ? inLayout(basename(file), text) : text); }
     copyFileSync(join(root, 'LICENSE'), join(folder, 'LICENSE'));
     return { folder, title, header, lost };
 }
@@ -163,7 +166,7 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
             console.log(`Created ${known ? `games/${id}/regions/${region}` : `games/${id}`}.${local}`);
             const [report] = testAndMeasure(root, id, region, { quiet: true });
             writeReport(root, report);
-            console.log(`Byte-exact test: ${report.test}. Metrics: set up, mapping not started. Next:\n  Replace "${title}", the title in the ROM, with the proper one in game.json${known ? '' : `, package.json, README.md and NOTICE.md\n  Add the game to the table in README.md`}\n  npm run commit ${id} -- "${id} ${region}: set up"`);
+            console.log(`Byte-exact test: ${report.test}. Metrics: set up, mapping not started. Next:\n  Replace "${title}", the title in the ROM, with the proper one in game.json${known ? '' : ', package.json, README.md and NOTICE.md'}\n  npm run commit ${id} -- "${id} ${region}: set up"${known ? '' : `\nThe table of games in the README.md at the root is not yours: leave it as it is. npm run commit takes only games/${id}/ and local/${id}/, so User, or whoever merges, adds the line there`}`);
             if (lost) console.log(`\nNote: gaia-core cannot keep the 16 bytes before the header of this ROM yet (at ${header}): it writes zeros. The test differs in them and in the checksum. It may fail until it has passed once.`);
         }
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }

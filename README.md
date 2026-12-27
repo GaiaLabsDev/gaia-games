@@ -81,7 +81,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | Command | What it does |
 |---|---|
 | `npm start terranigma` | The first command of a session: checks the setup, says whether the tools changed, shows the state of the game and what to read |
-| `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary |
+| `npm run new mygame us` | Start a game folder from the header of its ROM, with every byte mapped as binary, its database files in their layout. The line in the table of games here is added by whoever merges |
 | `npm run extract terranigma eu` | Write the ROM as text and files, with address tags |
 | `npm test terranigma eu` | Extract, rebuild with everything at its original place, compare with the ROM. Without names: every region whose ROM is set |
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
