@@ -3,31 +3,31 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "65ef0db6d86d77e46dd3010c8f3dacf7b3e1c4d1",
+  "folder": "98308c2adf0fa9b0e8c79ff364fc274db7313db1",
   "core": {"version":"1.0.23","build":"879a1208"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1999838,"of":3145728,"binary":1145890},
+  "mapped": {"bytes":2000124,"of":3145728,"binary":1145604},
   "verified": {"bytes":192578,"byTrace":0,"byReference":192498,"byCheck":80,"byReview":0,"byTwin":0,"disputed":645815},
   "twin": null,
   "documented": {
-    "bytes": 52346,
-    "of": 1999758,
-    "units": 124,
-    "ofUnits": 24939,
+    "bytes": 52632,
+    "of": 2000044,
+    "units": 125,
+    "ofUnits": 24940,
     "code": {"bytes":291,"of":121863},
-    "data": {"bytes":52055,"of":1877895},
+    "data": {"bytes":52341,"of":1878181},
     "missing": {"name":24636,"note":24709,"thinNote":42,"comments":716},
     "thin": 30,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":281,"of":40247},
+    "named": {"labels":282,"of":40247},
     "described": {"blocks":0,"ofBlocks":96,"routines":78,"ofRoutines":1541},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":1999758,"verified":192498,"named":281,"of":40247,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43665,"documented":52346}
+    "system": {"bytes":3145648,"mapped":2000044,"verified":192498,"named":282,"of":40247,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43658,"documented":52632}
   },
   "lists": {
     "disputed": [

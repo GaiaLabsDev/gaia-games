@@ -284,7 +284,6 @@
     "Script26": { "parent": "Script", "discriminator": 38, "types": [] },
     "Script2C": { "parent": "Script", "discriminator": 44, "types": [ "Byte" ] },
     "Script2D": { "parent": "Script", "discriminator": 45, "types": [ "Byte" ] },
-    "Script3C": { "parent": "Script", "discriminator": 60, "types": [ "Word", "Word", "Byte", "Byte" ] },
     "Script5A": { "parent": "Script", "discriminator": 90, "types": [] },
     "Script5B": { "parent": "Script", "discriminator": 91, "types": [] },
     "Script62": { "parent": "Script", "discriminator": 98, "types": [ "Byte", "Word", "Word" ] },
@@ -317,11 +316,9 @@
     "ScriptB2": { "parent": "Script", "discriminator": 178, "types": [ "Byte", "Expr[@0]", "Byte" ] },
     "ScriptB3": { "parent": "Script", "discriminator": 179, "types": [ "Byte", "Expr[@0]", "Word" ] },
     "ScriptB4": { "parent": "Script", "discriminator": 180, "types": [ "Byte", "Expr[@0]", "ScriptPointer" ] },
-    "ScriptBA": { "parent": "Script", "discriminator": 186, "types": [ "Byte", "Byte", "Byte" ] },
     "ScriptBF": { "parent": "Script", "discriminator": 191, "types": [] },
     "ScriptC0": { "parent": "Script", "discriminator": 192, "types": [] },
     "ScriptC1": { "parent": "Script", "discriminator": 193, "types": [] },
-    "ScriptC2": { "parent": "Script", "discriminator": 194, "types": [ "Byte", "Byte", "Byte" ] },
     "Script00End": { "parent": "Script", "discriminator": 0, "types": [] },
     "Script04Branch": { "parent": "Script", "discriminator": 4, "types": [ "ScriptBranch" ] },
     "Script05BranchBack": { "parent": "Script", "discriminator": 5, "types": [ "Byte" ] },
@@ -743,5 +740,8 @@
     "EffA4": { "parent": "EffectScript", "discriminator": 164, "types": [] },
     "Script17SetWordConst": { "parent": "Script", "discriminator": 23, "types": [ "Word", "Word" ] },
     "Script1BSetWordsTimes8": { "parent": "Script", "discriminator": 27, "types": [ "Word", "Word", "Byte", "Byte" ] },
-    "Script5DSetMapAnimFromFlag": { "parent": "Script", "discriminator": 93, "types": [ "Expr[1]", "Word" ] }
+    "Script5DSetMapAnimFromFlag": { "parent": "Script", "discriminator": 93, "types": [ "Expr[1]", "Word" ] },
+    "Script3CPlaceCharacterFlags": { "parent": "Script", "discriminator": 60, "types": [ "Word", "Word", "Byte", "Byte" ] },
+    "ScriptBAPlaceCharacter": { "parent": "Script", "discriminator": 186, "types": [ "Byte", "Byte", "Byte" ] },
+    "ScriptC2AddCharacterSpawner": { "parent": "Script", "discriminator": 194, "types": [ "Byte", "Byte", "Byte" ] }
 }
