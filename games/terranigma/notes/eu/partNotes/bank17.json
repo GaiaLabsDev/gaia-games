@@ -1,5 +1,5 @@
 {
-    "actor_header_17E03F": "Scripts and data mixed (an actor header first: 13 00 51 00 20 ...). Typed whole as Code it decodes data as BRK; not split yet.",
+    "actor_header_17E03F": "Actor header of the script at code_17E044. This range was one Binary part; it holds three actor headers (here, actor_header_17E060, actor_header_17E244), their scripts and the record table word_17E226.",
     "binary_177FF5": "The last 11 bytes before $17:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_179190": "1 bytes of $D4.",
     "binary_17B298": "1 bytes of $D4.",
