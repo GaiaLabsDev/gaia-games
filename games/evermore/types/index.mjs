@@ -199,6 +199,102 @@ function spriteBundle(d) {
     });
 }
 
+/**
+ * EvermoreText: the packed form of a display text (pointer bit 23 set in the table at $91:D000), read by TextUnpack
+ * ($8C:CD84). One code at a time: $00-$3F one byte from TEXT_SINGLES ($91:F3AE); $40-$7F n literal bytes follow;
+ * $80-$BF two bytes from TEXT_PAIRS ($91:F32E); $C1-$FF a word of TEXT_WORDS ($91:F3EC offsets into $91:F66C, entry
+ * n = code - $C0); $C0 nn a word of TEXT_LONG_WORDS ($91:F46C offsets into $91:F7D5). A 0 byte ends the text, also
+ * as the second byte of a pair or the last of a literal run. The tables are copies of the ROM's (expand checks them),
+ * so that compact works without the ROM.
+ * compact chooses as the game's packer did (checked on all 2,858 packed texts): first the words, left to right, the
+ * longest one that starts at each place, but never one that starts right where another word ended; then in each gap
+ * between words a pair where the next two bytes are one (not a pair that would end past the gap), else a single, else
+ * the byte joins a literal run (at most 63 bytes).
+ * The packed form ends with one more 0 byte, after the code that ends the text: the game's packer wrote it after every
+ * text, and TextUnpack never reads it.
+ */
+const TEXT_SINGLES = "20656f74616e726973686c75806479002e6d63678666967770627627496b212c3d540a535957874897413f438b454e524f4642444d50476a71784c934b5f0b92";
+const TEXT_PAIRS = "6520207474686f756865742020617320642072650096696e860065722e86616e72206e2080202073206f68617920796f20796f206f6e2069617476656f722077746f20686e64206275203d80803d2066206d617265616e67656e6c6c2063612065736974757273746564616c66202e806c6567202070206720646c2069736d65";
+const TEXT_WORDS = (
+    "alchemy|and|are|back|can|could|deal|don't|formula|for|from|give|going|good|have|here|ingredients|in|" +
+    "is|it|leader|like|little|more|not|of|one|other|right|should|something|some|thanks|that|there|the|" +
+    "think|this|to|trade|very|village|volcano|will|with|you're|your|you|Annihilation|Diamond|Eyes|Found|" +
+    "Hello|I'll|I'm|It's|Received|Sacred|Thanks|That's|The|You're|You").split("|");
+const TEXT_LONG_WORDS = (
+    "about|across|adventurer|adventures|adventure|adventuring|after|again|alchemist|allowed|all|already|" +
+    "animals|animal|another|anything|any|aren't|armor|around|away|beads|beast|been|before|better|big|" +
+    "brother|buddy|business|but|can't|careful|carry|castle|challenger|chessboard|chickens|city|clean|come|" +
+    "complete|course|creatures|currencies|dangerous|desert|didn't|dog|down|drawbridge|energy|enough|equip|" +
+    "every|evil|exchanged|exchange|exhibition|experiment|explosion|fight|find|fine|formulas|found|friends|" +
+    "friend|getting|get|goods|got|great|had|has|haven't|he's|heard|hear|help|his|hope|important|imposter|" +
+    "ingredient|interesting|into|invention|items|item|jewels|journey|jungle|just|kingdom|know|later|leave|" +
+    "limestone|looking|looks|look|machine|make|many|market|master|meeting|might|much|need|new|nice|north|" +
+    "now|offer|only|our|out|over|palace|parts|part|passage|people|perfume|place|powerful|power|pretty|" +
+    "probably|protection|purchase|queen|quite|ravine|really|requires|rest|return|rice|river|seen|see|show|" +
+    "side|sorry|special|spells|spice|square|statue|stay|strange|sure|take|tapestries|than|that's|them|" +
+    "these|they|things|those|thought|through|ticket|time|too|town|treasures|treasure|unequip|unknown|want|" +
+    "was|way|we're|welcome|well|were|what|when|where|world|would|you'll|you've|yourself|Amulet|And|Beads|" +
+    "Bluegarden|Bronze|Bugmuck|But|Call|Can't|Carltron|Centurian|Coins|Collar|Come|Credits|Don't|Ebon|" +
+    "Elizabeth|Evermore|Fire|Formula|Gold|Good|Have|Heart|Helmet|Hey|Horace|I've|Ivor|Jewels|Keep|Let's|" +
+    "Limestone|Madronius|Maybe|Nobilia|Now|Omnitopia|Please|Podunk|Sheath|Silver|Sorry|Stick|Stone|Strong|" +
+    "Sure|Thank|That|There's|There|They're|They|This|Tiny|Tower|Vipers|We're|We've|Welcome|Well|What's|" +
+    "What|Would|You'll|You've").split("|");
+function evermoreText() {
+    const fromHex = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
+    const singles = fromHex(TEXT_SINGLES), pairs = fromHex(TEXT_PAIRS);
+    const bytes = s => [...s].map(c => c.charCodeAt(0));
+    const words = [...TEXT_WORDS.map((w, i) => ({ code: [0xc1 + i], w: bytes(w) })), ...TEXT_LONG_WORDS.map((w, i) => ({ code: [0xc0, i], w: bytes(w) }))];
+    const single = new Map(), pair = new Map();
+    for (let i = 63; i >= 0; i--) single.set(singles[i], i);
+    for (let i = 63; i >= 0; i--) pair.set(pairs[2 * i] << 8 | pairs[2 * i + 1], i);
+    const checked = new WeakSet();
+    const check = rom => { if (checked.has(rom)) return; checked.add(rom);
+        const same = (at, b) => b.every((x, k) => rom[at + k] === x), r16 = o => rom[o] | rom[o + 1] << 8;
+        const ok = same(0x11f3ae, [...singles]) && same(0x11f32e, [...pairs])
+            && TEXT_WORDS.every((w, i) => same(0x11f66c + r16(0x11f3ee + 2 * i), [...bytes(w), 0]))
+            && TEXT_LONG_WORDS.every((w, i) => same(0x11f7d5 + r16(0x11f46c + 2 * i), [...bytes(w), 0]));
+        if (!ok) throw new Error("EvermoreText: the text tables in the ROM differ from the copies in types/index.mjs"); };
+    return () => ({
+        expand(rom, at) {
+            check(rom);
+            const out = [];
+            for (;;) {
+                const d = rom[at++];
+                if (d < 0x40) { out.push(singles[d]); if (!singles[d]) return Uint8Array.from(out); }
+                else if (d < 0x80) { const n = d & 0x3f; if (!n) throw new Error("EvermoreText: empty literal run");
+                    for (let k = 0; k < n; k++) out.push(rom[at++]); if (!out[out.length - 1]) return Uint8Array.from(out); }
+                else if (d < 0xc0) { out.push(pairs[2 * (d & 0x3f)], pairs[2 * (d & 0x3f) + 1]); if (!out[out.length - 1]) return Uint8Array.from(out); }
+                else out.push(...(d === 0xc0 ? words[63 + rom[at++]] : words[d - 0xc1]).w);
+            }
+        },
+        compact(plain) {
+            const s = [...plain], out = [], segs = [];
+            let i = 0, gap = [];
+            while (i < s.length) {
+                let best = null;
+                if (s[i] && (gap.length || !segs.length || Array.isArray(segs[segs.length - 1])))
+                    for (const w of words) if ((!best || w.w.length > best.w.length) && w.w.every((c, k) => s[i + k] === c)) best = w;
+                if (best) { if (gap.length) segs.push(gap); gap = []; segs.push(best); i += best.w.length; } else gap.push(s[i++]);
+            }
+            if (gap.length) segs.push(gap);
+            for (const g of segs) {
+                if (!Array.isArray(g)) { out.push(...g.code); continue; }
+                let j = 0, lit = [];
+                const flush = () => { while (lit.length) { const n = Math.min(lit.length, 63); out.push(0x40 | n, ...lit.splice(0, n)); } };
+                while (j < g.length) {
+                    const pk = g[j] << 8 | g[j + 1];
+                    if (j + 1 < g.length && pair.has(pk)) { flush(); out.push(0x80 | pair.get(pk)); j += 2; }
+                    else if (single.has(g[j])) { flush(); out.push(single.get(g[j])); j++; }
+                    else lit.push(g[j++]);
+                }
+                flush();
+            }
+            out.push(0);  // every packed text in the ROM is followed by one 0 byte that the reader never reaches (2,858 of 2,858)
+            return Uint8Array.from(out);
+        },
+    });
+}
+
 /** Compression codecs by name, for `compression` in config.json, files.json and fileTypes.json */
 export const compression = {
     // runs of tiles as one file each, the 16×16 tiles of $EC:0000 and the 8×8 tiles of $D8:0000
@@ -209,6 +305,8 @@ export const compression = {
     // a tile whose directory entry has bit 23 set is always read packed
     SpriteMask16: () => ({ alwaysPacked: true, expand: maskExpand(8), compact: maskCompact(8) }),
     SpriteMask8: () => ({ alwaysPacked: true, expand: maskExpand(2), compact: maskCompact(2) }),
+    // a display text whose pointer has bit 23 set (string type PackedText)
+    EvermoreText: evermoreText(),
 };
 
 /**
@@ -492,5 +590,5 @@ export default () => ({
     SmallSpriteTilePointer: spriteTilePointer(false, 0x11),
     PackedSmallSpriteTilePointer: spriteTilePointer(true, 0x11),
     PlainTextPointer: textPointer(false, 'Text'),
-    PackedTextPointer: textPointer(true, 'Binary'),
+    PackedTextPointer: textPointer(true, 'PackedText'),
 });

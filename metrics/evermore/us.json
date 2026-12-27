@@ -3,31 +3,31 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "601001fa37232ad5a69961d8a21ddfff39050c10",
+  "folder": "54b2cdb961eba5ed4db41898de53498fcfc80117",
   "core": {"version":"1.0.23","build":"879a1208"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":2000548,"of":3145728,"binary":1145180},
+  "mapped": {"bytes":2104460,"of":3145728,"binary":1041268},
   "verified": {"bytes":192578,"byTrace":0,"byReference":192498,"byCheck":80,"byReview":0,"byTwin":0,"disputed":645815},
   "twin": null,
   "documented": {
     "bytes": 53056,
-    "of": 2000468,
+    "of": 2104380,
     "units": 126,
-    "ofUnits": 24941,
+    "ofUnits": 27802,
     "code": {"bytes":291,"of":121863},
-    "data": {"bytes":52765,"of":1878605},
-    "missing": {"name":24636,"note":24683,"thinNote":68,"comments":716},
+    "data": {"bytes":52765,"of":1982517},
+    "missing": {"name":27497,"note":27539,"thinNote":68,"comments":716},
     "thin": 56,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":282,"of":40246},
+    "named": {"labels":282,"of":40249},
     "described": {"blocks":0,"ofBlocks":96,"routines":78,"ofRoutines":1541},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":2000468,"verified":192498,"named":282,"of":40246,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43657,"documented":53056}
+    "system": {"bytes":3145648,"mapped":2104380,"verified":192498,"named":282,"of":40249,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43657,"documented":53056}
   },
   "lists": {
     "disputed": [
@@ -340,13 +340,13 @@
       {"name":"ObjOpNop","at":1083274,"bytes":1,"why":"the note has 14 word(s), the floor is 15"}
     ]
   },
-  "unreferenced": {"places":4923,"bytes":616691},
+  "unreferenced": {"places":4926,"bytes":616767},
   "traces": [],
   "cells": [
-    "...........tttttttt.............................................vvvvvvvvvvvvvvvvvvvvvttvvvvv..tttttt............................",
-    ".........................................t......................vvvvvvvvvvvvv...................................................",
-    ".................................t..............................................................................................",
-    "................................................................................................................................",
+    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvttvvvvv..tttttt............................",
+    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvv...................................................",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt................................................................",
+    "ttttttttttttttttttttttt.........................................................................................................",
     "............................vvtttttttttttttttvt.v...............................................................................",
     "............ttttttttttttttttttttttttttttttt.tttttttttt..........................................................................",
     ".ttttttttttttttt................................................................................................................",
