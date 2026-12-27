@@ -311,6 +311,7 @@
     "124696": "the stats of the jade",
     "124704": "EXP per level (stats word 0) times the level (+$0A)",
     "124738": "shift and add, 16 steps: the product in $74:$72",
+    "124749": "the product shifts right",
     "124758": "into +$0B, three bytes",
     "124775": "+$0E = 0",
     "124783": "stats byte 3 times the level",
