@@ -7,5 +7,8 @@
     "platinum_gfx": "Room tiles of the Platinum Shrine, 4 bpp, 24 KB: the 8 KB sets +$0000 and +$2000 of the seven Platinum rooms, and +$4000 of six of them. The title sequence (TitleSeqIntroStart, TitleSeqReloadAfterDemo) also loads +$5800 and +$5C00, and a tile_block record reads +$01C0.",
     "ruins_boss_gfx": "Room tiles of the Abell Ruins boss room, 4 bpp, 16 KB: its third and fourth 8 KB sets (+$0000, +$2000); the first two come from ruins_rooms_gfx. Only ruins_boss_room names it.",
     "sand_worm_gfx": "Sprite tiles of the enemy sand worm, 4 bpp, 6 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $04, which SandWormSpawnPart passes to it.",
+    "spritegfx_1268AD": "Graphics tiles, 1024 bytes, named by 2 readers: enemy_graphics_03375E (enemy_common.asm) at +$0000; character_looks_050B79 (character_looks.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "spritegfx_126CAD": "Graphics tiles, 4096 bytes, named by one reader: Enemy54GfxAlloc (enemy_54.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "spritegfx_12A0AD": "Graphics tiles, 1024 bytes, named by one reader: enemy_graphics_03375E (enemy_common.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
     "tetsujin_gfx": "Sprite tiles of the enemy tetsujin, 4 bpp, 6 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $1D, which SpawnTetsujin passes to it."
 }

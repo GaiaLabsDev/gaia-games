@@ -1,6 +1,7 @@
 {
     "falling_objects_gfx": "Sprite tiles of the falling objects of the fourth Platinum floor, one sheet of 1 KB, shared by FallingObjectsGfxShare1 to FallingObjectsGfxShare3 (platinum_4/falling_objects.asm).",
     "spritegfx_116000": "Sprite graphics in bank $D1 after toronto_gfx. +2C00 to +3CFF are the jades (jade_gfx_offsets, sent by JadeResetPosition).\nNo reader of +0000 to +2BFF was seen in the traces of 2026-12-26 (attract demo, a warp to every map entry).",
+    "spritegfx_11E800": "Graphics tiles, 5120 bytes, named by one reader: StaffRollObject4 (staff_roll_objects.asm) at +$0000, +$0400, +$0800, +$0C00, +$1000. What the tiles show is not yet looked at in a rendering.",
     "toronto_gfx": "Room tiles of the Toronto area, 4 bpp, 24 KB: the first three 8 KB sets of toronto_room. +$5400 is also the sprite sheet of enemy ids $21, $42 and $43 of enemy_graphics_03375E (the ghost warrior, also in the arena), and jade_gfx_offsets starts from its address.",
     "woodnor_gfx": "Sprite tiles of the enemy woodnor, 4 bpp, 18 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $18, $29, $2F, which SpawnWoodnor, SpawnWoodnor2, SpawnWoodnor3 pass to it. Other readers: +$3C00 character_looks_050B79 (character_looks.asm)."
 }

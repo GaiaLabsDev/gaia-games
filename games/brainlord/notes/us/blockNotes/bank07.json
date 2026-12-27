@@ -1,4 +1,12 @@
 {
+    "icongfx_070000": "Graphics tiles, 2560 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_070A00": "Graphics tiles, 1536 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_071000": "Graphics tiles, 1536 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_071600": "Graphics tiles, 1024 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_071A00": "Graphics tiles, 1024 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_071E00": "Graphics tiles, 512 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_072000": "Graphics tiles, 4096 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "icongfx_073000": "Graphics tiles, 4096 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
     "song_04": "Song $04 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $0B clear), a music event (flag $18 clear).",
     "song_05": "Song $05 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $51 clear).",
     "song_06": "Song $06 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: ruins_1, ruins_1_b, ruins_2, ruins_2_b, ruins_3_b, ruins_3_c, ruins_3, ruins_4 and 1 more. Also a music event (flag $0E set).",

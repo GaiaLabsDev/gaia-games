@@ -21,5 +21,7 @@
     "sample_16": "BRR sample $10 of sound_sample_table, loop point $0000. Played by instrument $0C (zone byte 12), which the sound sets of 28 of the 32 songs send to the sound chip.",
     "skeleton_gfx": "Sprite tiles of the enemy skeleton, 4 bpp, 11 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $23, $31, which SpawnSkeleton, SpawnSkeleton2 pass to it.",
     "sound_tables": "Header, sets, instruments and sample table of the sound package.\n$C4:89A4-$C4:9BBD: 75 data parts.\n\nUsed from other blocks:\n- sound_header: sound_upload\n\nSee docs/code/sound.md.",
-    "sound_upload": "Upload to the sound CPU.\n$C4:8000-$C4:89A3: 52 routines, 2 data parts.\n\nUsed from other blocks:\n- SoundCall: sound_manager\n\nSee docs/code/sound.md, docs/code/text.md."
+    "sound_upload": "Upload to the sound CPU.\n$C4:8000-$C4:89A3: 52 routines, 2 data parts.\n\nUsed from other blocks:\n- SoundCall: sound_manager\n\nSee docs/code/sound.md, docs/code/text.md.",
+    "spritegfx_040000": "Graphics tiles, 1024 bytes, named by one reader: enemy_graphics_03375E (enemy_common.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "spritegfx_040400": "Graphics tiles, 1024 bytes, named by one reader: enemy_graphics_03375E (enemy_common.asm) at +$0000. What the tiles show is not yet looked at in a rendering."
 }
