@@ -454,6 +454,7 @@
     "do_script_0F7DD2": "hop_up_9_script",
     "do_script_0F7E87": "flash_or_pose0_script",
     "do_script_0F7E8C": "flash_wait4_script",
+    "event_script_0EA7B1": "event_damage_random_apply",
     "event_script_0EB3DD": "event_var_b2_set_2",
     "event_script_0EC54B": "event_unit_status_get",
     "event_script_0EC5A8": "event_var_8d_from_8f",
