@@ -435,7 +435,7 @@
     "mouse_stand_anims": "Mouse stand, one animation for each facing, from mouse_stand_up_anim to mouse_stand_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "MouseAnimByDirection": "Mouse: starts the animation for the direction in +$60 (0-3) from the table at arg_ptr1.",
     "MouseObject": "Object spawned by Mouse.",
-    "MouseRandomDirection": "Sets +$60 to a random direction (0-3).",
+    "MouseRandomDirection": "Picks a random direction for the mouse, 0 to 3 (the low two bits of a random number), into +$60; MouseWalk uses it when the mouse turns.",
     "MouseRandomTimer": "Sets the wait +$62 of the mouse to $10 plus a random number below $30, 16 to 63 frames; MouseObject and MouseWalk use it for how long the mouse goes on before it turns.",
     "MouseRun": "Main handler: runs about (MouseWalk); box mouse_body_box against magic, attack, shield and the player.",
     "MouseWalk": "Walks in its direction; when stopped or the run ends, waits $40 frames and picks a new direction and run.",
