@@ -2083,7 +2083,13 @@
         "pyDA_lithograph3": { "start": 574655, "end": 574810, "type": "actor-def", "scene": "heiroglyph_room" },
         "pyDA_lithograph4": { "start": 574810, "end": 574965, "type": "actor-def", "scene": "heiroglyph_room" },
         "pyDA_lithograph5": { "start": 574965, "end": 575120, "type": "actor-def", "scene": "heiroglyph_room" },
-        "pyDA_lithograph6": { "start": 575120, "end": 575281, "type": "actor-def", "scene": "heiroglyph_room" },
+        "pyDA_lithograph6": {
+            "scene": "heiroglyph_room",
+            "parts": {
+                "pyDA_lithograph6": { "start": 575120, "end": 575275, "type": "actor-def" },
+                "hieroglyphMetatiles": { "start": 575275, "end": 575281, "type": "Byte" }
+            }
+        },
         "pyCD_puzzle": { "start": 575281, "end": 575704, "type": "actor-def", "scene": "puzzle_room" },
         "pyCC_portal": { "start": 575704, "end": 575878, "type": "actor-def", "scene": "pyramid_main" },
         "pyDD_mystic_statue": { "start": 575878, "end": 576010, "type": "actor-def", "scene": "mummy_queen_lair" },

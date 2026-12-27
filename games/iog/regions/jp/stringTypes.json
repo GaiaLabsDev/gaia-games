@@ -88,7 +88,7 @@
       "PAU": { "id": 201, "types": [ "Byte" ] },
       "N": { "id": 205, "types": [] },
       "SKP": { "id": 206, "types": [ "Byte" ] },
-      "PRT": { "id": 207, "types": [] },
+      "PRT": { "id": 207, "types": ["Address"] },
       "CLR": { "id": 208, "types": [] },
       "FIN": { "id": 209, "types": [] },
       "WAI": { "id": 210, "types": [] },
