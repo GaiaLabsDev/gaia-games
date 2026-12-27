@@ -446,7 +446,7 @@
     "PlayerStart": "First handler of the player slot. The player faces arrival_direction (map entry +0: 0 up, 1 right, 2 down, 3 left).",
     "PlayerStatsUpdate": "Each frame of the hero: the low HP warning sound, the countdown timers, the defense and attack totals (+$4C, +$4E, +$48), the barrier and power capsule times, and the end of numbness.",
     "PlayerWalkAnimsSelect": "Points arg_ptr2 at the walk animations by direction (walk_anims, or walk_locked_anims while joy_lock_timer runs).",
-    "PlayerWeaponBox": "PlayerBoxByDirection with the table for the weapon id (+$52) from weapon_boxes.",
+    "PlayerWeaponBox": "Hit box of the player's weapon: takes the 3-byte pointer for the weapon id in +$52 (low 5 bits) from weapon_boxes and goes on with PlayerBoxByDirection, which picks the box for the direction. The sword attacks use it.",
     "PlayerWeaponsSlotHas06E1": "Carry clear when the object at $0B00 or $0B80 has the handler $06E1.",
     "PlayerWeaponsStep1": "Handler step; set by PlayerCellsBlockedStart.",
     "PlayerWeaponsStep2": "Handler step; set by code_0071B2.",

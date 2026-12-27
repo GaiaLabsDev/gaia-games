@@ -45,7 +45,7 @@
     "MapRowDrawStep": "Object handler: draws two cells of a new row a frame, then deletes itself.",
     "MapScrollUpdate": "Scrolls the camera and draws the map edges that came into view (scroll_new_edges).",
     "MapTileWrite": "Writes the tile for $74 (from the table at $E1) to VRAM at $78.",
-    "MapTileWritePriority": "Writes the tile for $74 with priority set to VRAM at $78.",
+    "MapTileWritePriority": "Writes one tile word to video memory at $78: the word for the tile number $74 from the table at [$E1], with the priority bit $2000 set, so it is drawn in front of sprites; MapDrawBlock2 uses it.",
     "MapUnpackLayer1": "Unpacks the map of layer 1 into 128 x 128 cells in work RAM, through the metatiles of the room.",
     "MapUnpackLayer2": "Unpacks the map of layer 2 the same way.",
     "Mode7ScreenLoad": "Loads a Mode 7 screen.",

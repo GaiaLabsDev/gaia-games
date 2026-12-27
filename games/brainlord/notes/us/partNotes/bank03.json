@@ -557,7 +557,7 @@
     "SkeletonHitCheck": "The skeleton enemy's hit check: puts skeleton_body_box around it; unless its hit timer runs, the attack, magic and shield checks, and it hits the player when none of them hit it.",
     "SkeletonHitCheckAt": "As SkeletonHitCheck with the box already in arg_ptr1.",
     "SkeletonSpriteUpload": "On a new frame lowers sheets_queued (carry clear), otherwise uploads the sprite.",
-    "SkeletonStart": "Object spawned by SpawnSkeleton, SpawnSkeleton2.",
+    "SkeletonStart": "Start of the skeleton (SpawnSkeleton, SpawnSkeleton2): sets its tile box, faces the player, starts skeleton_anims for that direction once its sprites are ready, and goes on with SkeletonFrame, its frame of every step.",
     "SkeletonTurnUpload": "After a turn of SkeletonFrame: waits for the sprite upload, starts the walk animation for the new direction and goes back to SkeletonFrame.",
     "skull_body_box": "Box of the skull body, in pixels from its position: left -6, right +6, top -8 and bottom +4, 12 wide and 12 high. Code in skull loads it.",
     "skull_rest_anim": "Animation of the skull at rest: two frames (frame_def_0344EB, 0344F6) of 5 frames each. The skull code loads it in two places.",
