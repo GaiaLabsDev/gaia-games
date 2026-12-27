@@ -59,7 +59,7 @@
     "RoomDrawBg1": "Draws the 24 by 24 cells of BG1 around the camera.",
     "RoomDrawBg2": "Draws the 32 by 32 cells of BG2.",
     "RoomFrameMapScroll": "The room routine set in $03E4 by the room loading: MapScrollUpdate.",
-    "RoomHandlerNone": "Handler of a room that needs none.",
+    "RoomHandlerNone": "Empty room routine (only RTL) for the rooms whose header needs no init or second routine; most rooms of the towers, ruins and castles name it.",
     "RoomLoad": "Loads the room of map_entry_next: resets the screen, camera and room state, reads the 23-byte map entry and the room header it names (maps, metatiles, cell tiles, graphics, cell properties, palettes and the room routines), unpacks and draws both layers, runs the load events, loads the spawn list, starts the music and sets RoomFrameMapScroll as the frame routine. Format of both records: docs/code/room-loading.md.",
     "RoomLoadSub": "Called only by RoomLoad.",
     "sound_ids": "Byte n is n, for n = 0 to $81. SoundRingPushSound reads byte X and puts it into the command ring, so a sound number is sent as it is.",

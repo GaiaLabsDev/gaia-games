@@ -17,7 +17,7 @@
     "path_platform_move_scripts": "Move scripts of the object of event $09 (PathPlatformGfxShare): one pointer per path, which the platform follows step by step through the room.",
     "patrol_bumper_move_scripts": "Move scripts of the objects of events $1B/$1C (PatrolBumperGfxShare): one pointer per patrol path of a bumper; entries 0 and 1 share one script.",
     "ridden_path_platform_move_scripts": "Move scripts of the object of event $20 (RiddenPathPlatformGfxShare): one pointer per path of a platform that the hero rides along.",
-    "RoomRecordNothing": "Empty handler of the record types that are not used.",
+    "RoomRecordNothing": "Empty handler (only RTL) of the event and trigger record types that the game does not use, so that every number of event_handlers_0511C4 and trigger_handlers has a routine.",
     "spawn_list_empty": "Spawn lists with no entry, used by the many rooms without enemies.",
     "text_table_050010": "Text by person number, 210 long pointers.",
     "tile_steps_table_0556F2": "Tile changes of trigger 04.",
