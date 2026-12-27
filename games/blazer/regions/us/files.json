@@ -44,7 +44,6 @@
             "animated_tile_strips": {"start":376832,"end":379489,"type":"Bitmap","compressed":true},
             "magic_effect_tiles": {"start":503808,"end":512000,"type":"Bitmap"},
             "palette_07D000": {"start":512000,"end":512256,"type":"Palette"},
-            "palette_07FF9A": {"start":524186,"end":524282,"type":"Palette"},
             "mountain_and_snow_sprite_tiles": {"start":563706,"end":570330,"type":"Bitmap","compressed":true},
             "mountain_snow_and_dock_corridor_bg_tiles_hi": {"start":589824,"end":596318,"type":"Bitmap","compressed":true},
             "castle_and_dreams_sprite_tiles": {"start":596318,"end":602570,"type":"Bitmap","compressed":true},
@@ -58,23 +57,14 @@
             "mountain_house_sprite_tiles": {"start":762656,"end":766948,"type":"Bitmap","compressed":true},
             "grass_valley_shared_bg_tiles_hi": {"start":778528,"end":782282,"type":"Bitmap","compressed":true},
             "laboratory_bg_tiles_hi": {"start":807045,"end":810180,"type":"Bitmap","compressed":true},
-            "spritemap_0D9C7F": {"start":892031,"end":893815,"type":"Spritemap","compressed":true},
-            "spritemap_0DA377": {"start":893815,"end":895595,"type":"Spritemap","compressed":true},
-            "tileset_0DD20E": {"start":905742,"end":907375,"type":"Tileset","compressed":true},
-            "tileset_0E7C3B": {"start":949307,"end":950254,"type":"Tileset","compressed":true},
-            "tileset_0E8000": {"start":950272,"end":951571,"type":"Tileset","compressed":true},
-            "tileset_0EDA28": {"start":973352,"end":974430,"type":"Tileset","compressed":true},
-            "palette_0F7472": {"start":1012850,"end":1012946,"type":"Palette"},
             "ItemPagePalette": {"start":323584,"end":323840,"type":"Palette"},
             "MenuBgPalette": {"start":323840,"end":324096,"type":"Palette"},
             "MenuSpellPalettes": {"start":324352,"end":324512,"type":"Palette"},
             "SpcEngineBlock": {"start":1044814,"end":1047709,"type":"SoundProgram"},
             "SpcDriverBlock": {"start":196608,"end":198415,"type":"SoundProgram"},
             "GaugeColorLadder": {"start":64303,"end":64329,"type":"Palette"},
-            "mountain_of_souls_and_snow_mountain_sprite_frames_07A462": {"start":500834,"end":503764,"type":"Spritemap","compressed":true},
             "st_elles_coast_and_ghost_ship_bg2_map": {"start":753630,"end":753664,"type":"Tilemap","compressed":true},
             "seabed_sanctuary_and_seabed_of_st_elles_sprite_frames": {"start":847112,"end":849565,"type":"Spritemap","compressed":true},
-            "mountain_of_souls_and_snow_mountain_sprite_frames_0D5F48": {"start":876360,"end":878381,"type":"Spritemap","compressed":true},
             "mountain_house_and_mountain_of_souls_sprite_frames": {"start":888399,"end":890217,"type":"Spritemap","compressed":true},
             "leos_laboratory_and_laboratory_dungeon_sprite_frames": {"start":935569,"end":937016,"type":"Spritemap","compressed":true},
             "underground_castle_and_up_above_sprite_frames": {"start":959168,"end":960408,"type":"Spritemap","compressed":true},
@@ -84,8 +74,6 @@
             "underground_castle_and_up_above_sprite_palette": {"start":1011218,"end":1011314,"type":"Palette"},
             "seabed_sanctuary_and_seabed_of_st_elles_sprite_palette": {"start":1011986,"end":1012082,"type":"Palette"},
             "mountain_house_and_mountain_of_souls_sprite_palette": {"start":1012370,"end":1012466,"type":"Palette"},
-            "mountain_of_souls_and_snow_mountain_sprite_palette_0F72F2": {"start":1012466,"end":1012562,"type":"Palette"},
-            "mountain_of_souls_and_snow_mountain_sprite_palette_0F7352": {"start":1012562,"end":1012658,"type":"Palette"},
             "leos_laboratory_and_laboratory_dungeon_sprite_palette": {"start":1012754,"end":1012850,"type":"Palette"},
             "player_sprite_tiles": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
             "song_09": {"start":683914,"end":687953,"type":"Music"},
@@ -98,7 +86,19 @@
             "song_07": {"start":874318,"end":876360,"type":"Music"},
             "song_01": {"start":880284,"end":882154,"type":"Music"},
             "song_13": {"start":897341,"end":899084,"type":"Music"},
-            "song_00": {"start":1010993,"end":1011106,"type":"Music"}
+            "song_00": {"start":1010993,"end":1011106,"type":"Music"},
+            "village_and_dream_sprite_palette": {"start":524186,"end":524282,"type":"Palette"},
+            "castle_and_dream_sprite_frames": {"start":892031,"end":893815,"type":"Spritemap","compressed":true},
+            "village_and_dream_sprite_frames": {"start":893815,"end":895595,"type":"Spritemap","compressed":true},
+            "castle_dungeon_metatiles": {"start":905742,"end":907375,"type":"Tileset","compressed":true},
+            "mountain_bg2_metatiles": {"start":949307,"end":950254,"type":"Tileset","compressed":true},
+            "grass_valley_bg2_metatiles": {"start":950272,"end":951571,"type":"Tileset","compressed":true},
+            "sea_bg2_metatiles": {"start":973352,"end":974430,"type":"Tileset","compressed":true},
+            "castle_and_dream_sprite_palette": {"start":1012850,"end":1012946,"type":"Palette"},
+            "north_slope_and_summit_sprite_frames": {"start":500834,"end":503764,"type":"Spritemap","compressed":true},
+            "lune_and_ice_field_sprite_frames": {"start":876360,"end":878381,"type":"Spritemap","compressed":true},
+            "north_slope_and_summit_sprite_palette": {"start":1012466,"end":1012562,"type":"Palette"},
+            "lune_and_ice_field_sprite_palette": {"start":1012562,"end":1012658,"type":"Palette"}
         }
     },
     "up_above": {
@@ -493,14 +493,14 @@
         "model_1": {
             "town_models_bg_tiles_lo": {"start":570330,"end":576924,"type":"Bitmap","compressed":true},
             "town_models_sprite_tiles": {"start":736887,"end":742120,"type":"Bitmap","compressed":true},
-            "tilemap_0D3E60": {"start":867936,"end":870116,"type":"Tilemap","compressed":true},
             "town_models_sprite_frames": {"start":902458,"end":904106,"type":"Spritemap","compressed":true},
             "town_models_bg_metatiles": {"start":960408,"end":961631,"type":"Tileset","compressed":true},
             "town_models_bg_palette": {"start":1005163,"end":1005387,"type":"Palette"},
-            "town_models_sprite_palette": {"start":1013138,"end":1013234,"type":"Palette"}
+            "town_models_sprite_palette": {"start":1013138,"end":1013234,"type":"Palette"},
+            "town_models_model_1_bg_map": {"start":867936,"end":870116,"type":"Tilemap","compressed":true}
         },
         "model_2": {
-            "tilemap_0CA8FB": {"start":829691,"end":832220,"type":"Tilemap","compressed":true}
+            "town_models_model_2_bg_map": {"start":829691,"end":832220,"type":"Tilemap","compressed":true}
         }
     },
     "castle_of_magridd": {
@@ -535,11 +535,11 @@
         "": {
             "castle_towers_bg_tiles_lo": {"start":410660,"end":418056,"type":"Bitmap","compressed":true},
             "castle_towers_sprite_tiles": {"start":688128,"end":693761,"type":"Bitmap","compressed":true},
-            "tileset_0E0619": {"start":919065,"end":920621,"type":"Tileset","compressed":true},
             "castle_towers_sprite_frames": {"start":800663,"end":803869,"type":"Spritemap","compressed":true},
             "castle_towers_left_tower_1_bg_palette": {"start":1006059,"end":1006283,"type":"Palette"},
             "castle_towers_right_tower_bg_palette": {"start":1006283,"end":1006507,"type":"Palette"},
-            "castle_towers_sprite_palette": {"start":1013330,"end":1013426,"type":"Palette"}
+            "castle_towers_sprite_palette": {"start":1013330,"end":1013426,"type":"Palette"},
+            "castle_towers_metatiles": {"start":919065,"end":920621,"type":"Tileset","compressed":true}
         },
         "left_tower_1": {
             "castle_towers_left_tower_1_bg1_map": {"start":993782,"end":994216,"type":"Tilemap","compressed":true}
