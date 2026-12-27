@@ -370,6 +370,10 @@
             "commentFrom"
           ],
           "additionalProperties": false
+        },
+        "onlyName": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -623,6 +627,10 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
               }
             },
             "required": [
@@ -656,12 +664,94 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
               }
             },
             "required": [
               "name",
               "at",
               "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "onlyName": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "fillerChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "counted": {
+                "type": "boolean"
+              },
+              "traces": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                }
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "name",
+              "bytes",
+              "counted",
+              "traces",
               "why"
             ],
             "additionalProperties": false
