@@ -82,7 +82,7 @@
     "GameSceneRun": "Slot $0400 in the intro and the field (Mesen states); when scene_reload is set goes to GameSceneReload.",
     "GameSceneSpawnObjects": "7 handlers from binary_000F57 into slots $0480.. step $80.",
     "HealEffectLong": "Healing lights for 128 frames: plays sound $20, then every 8th frame spawns a light on the hero (HealEffectSpawn); at the end it lowers pause_b_change and deletes itself. Apples, cheese and the heal spots start it.",
-    "HealEffectShort": "26 frames of healing lights.",
+    "HealEffectShort": "Short healing lights: plays sound $20 and runs for 26 frames ($1A in +$60), spawning one healing light around the player (object $0880) every eighth frame with HealEffectSpawn, then deletes itself.",
     "HitPlayer": "Hurts the hero ($0880) when the box D_box_left-D_box_bottom touches its body, unless it was just hit or flashes: HP lost = attack / defense, the remainder adds up in +$58 and costs one more HP when it reaches the defense.",
     "init_cpu_register_pairs": "Start values of the CPU registers: (register, value) pairs for $4200+reg, ended by $FF.",
     "init_ppu_register_pairs": "Start values of the PPU registers: (register, value) pairs for $2100+reg, ended by $FF.",

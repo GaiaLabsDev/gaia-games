@@ -51,7 +51,7 @@
     "ArmoredGiantHitChecks1": "Hit tests of the armored giant while not flashing: its body box takes magic and the shield and hurts the player on touch; attacks and magic on the back box of its direction hurt it, while an attack on the front leaves its HP and makes it guard facing the player (ArmoredGiantGuard, $40 frames).",
     "ArmoredGiantHitChecks1NoSheets": "Runs ArmoredGiantHitChecks1 with sheets_queued set to $FF, as if a sprite sheet were already queued, and puts the old value of sheets_queued back afterwards.",
     "ArmoredGiantHitChecks2": "When not flashing: tests the shield and hits the player, then tests attacks on armored_giant_body_box.",
-    "ArmoredGiantStart": "Object spawned by SpawnArmoredGiant, SpawnArmoredGiant2.",
+    "ArmoredGiantStart": "Start of the armored giant (SpawnArmoredGiant, SpawnArmoredGiant2): sets its tile box, faces the player, starts armored_giant_anims for that direction once its sprites are ready, clears +$68 and goes on with ArmoredGiantFrame.",
     "ArmoredGiantUploadTest": "Not called. With a new frame, lowers sheets_queued and clears carry; otherwise SpriteUploadFull.",
     "AttackBoxAdd": "Adds the attack box of object X (pointer in +$35), placed at its position, to the list that the enemies are tested against ($70, 10 bytes each, at most two per frame). The hero's weapons and shots use it.",
     "AttackBoxAdd2": "Adds the box at D_arg_ptr1 of object X, placed at its position, to the second list of attack boxes ($6E, 10 bytes each, at most five per frame). The jades' attacks go into this list.",

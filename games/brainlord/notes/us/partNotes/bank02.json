@@ -16,7 +16,7 @@
     "ArenaBettingFarewellEnd": "End of the talk once the farewell text of the arena betting (ArenaBettingFarewellWait) has run: makes MenuIdle the handler at $0600, which frees the menu slot, and clears text_routine_state, so that the field goes on.",
     "ArenaBettingFarewellWait": "ArenaBettingFarewellEnd follows once the text is shown in full: until then it runs TextStep each frame, and when bit 0 of text_state is set it makes ArenaBettingFarewellEnd the menu handler.",
     "ArenaFightAgainAsk": "Picks a random opponent and asks \"Do you want to fight another match? Your opponent is …\".",
-    "ArenaFightJoinText": "Runs \"I'll let you join in. Do your best.\", then ArenaFightStart.",
+    "ArenaFightJoinText": "Runs the text until its answer is in: with event flag bit 0 set it shows text_arena_join_ok and goes on with ArenaFightStart; otherwise it goes to code_025FAD. The text tells the player they may join the fight.",
     "ArenaFightResultText": "After the player's own fight: adds the prize to the gold and runs the result text, then ArenaFightAgainAsk.",
     "ArenaFightStart": "On confirm: moves and clears a block of bytes (BytesMoveAndClear), sets the equipment stats and magic costs, and starts the scene change into the arena.",
     "ArenaHpDraw": "HP of an arena fighter.",

@@ -527,7 +527,7 @@
     "SavePointText": "Starts the text \"Record your progress...\" (text_save_point_recorded) as player action 1, then waits again.",
     "SavePointWait": "A save point: drawn while on screen; when the player acts on it (PlayerReachesObject) sets the return point from record +3 and goes on with SavePointText.",
     "SaveSlotAddress": "Address of save file A in the save memory, in D_arg_ptr4, from save_file_addresses: the two files and their second copies. Loading, writing, copying and erasing a file start with it.",
-    "SaveSlotClear": "Fills the 2 KB of a save file ([$8B]) with zeros and writes the 6 marking bytes of save_game_mark in front.",
+    "SaveSlotClear": "Fills the 2 KB of a save file at arg_ptr4 with zeros and writes the 6 marking bytes of save_game_mark in front of it; carry clear. SaveWriteSlot, SaveEraseConfirmed and SaveCopyCheck (for a damaged file) use it.",
     "SaveSlotInput": "Up and down between the save slots that are used.",
     "SaveSlotInput2": "Up and down between the save slots, for copy and erase.",
     "SaveSlotsUsed": "Which save files exist: bit 0 of $72 for file 1 at $30:7000, bit 1 for file 2 at $30:7800, set when the word at +6 of the file matches the mark save_game_mark.",

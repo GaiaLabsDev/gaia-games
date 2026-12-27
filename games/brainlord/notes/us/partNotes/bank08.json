@@ -124,7 +124,7 @@
     "UploadMode7Graphics": "Copies the 8-bit graphics of a Mode 7 screen: $4000 bytes from D_arg_ptr1 into the high bytes of VRAM from word 0 on, where Mode 7 keeps its pixels.",
     "UploadMode7Map": "64 x 64 cells.",
     "UploadRoomGraphics": "The four graphics files of a room header.",
-    "UploadRoomGraphicsFile": "$2000 bytes from [$82] to address $72.",
+    "UploadRoomGraphicsFile": "Uploads $2000 bytes of room graphics from arg_ptr1 to the video memory address in $72 by DMA channel 4, in word steps; UploadRoomGraphics calls it four times, once for each graphics file of the room.",
     "VBlankDrawTileList": "Draws a list of blocks at D_arg_ptr2 in the vertical blank: each entry is a long pointer to a block, then an X and a Y cell offset added to $74 and $75 into $76 and $77, drawn with MapDrawBlock2; a 0 word ends the list.",
     "VramWriteFF": "Not called. Writes $FF to video memory 16 times (VMDATAL/VMDATAH)."
 }
