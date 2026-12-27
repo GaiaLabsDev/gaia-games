@@ -254,5 +254,15 @@
     "1044687": "V set when bytes follow",
     "1044690": "Kick",
     "1044698": "Bytes follow: the transfer loop",
-    "1044700": "Restore bank $7E for dp$2E"
+    "1044700": "Restore bank $7E for dp$2E",
+    "1044717": "Wait until the IPL ROM of the SPC is ready: $BBAA in APUIO0/1",
+    "1044727": "The first kick value, $CC",
+    "1044731": "First byte of a block: the byte to APUIO1 and the counter 0 to APUIO0",
+    "1044740": "Next byte to APUIO1, the counter + 1 to APUIO0, once the SPC has echoed the last counter",
+    "1044757": "X = bytes left in the block",
+    "1044765": "Next kick: the counter + 3, once more if that gives 0",
+    "1044772": "Record: the length word (X), then the destination word to APUIO2/3",
+    "1044786": "APUIO1 = 1 while there is data (length not 0); 0 = run the program at the destination",
+    "1044795": "$01 + $7F sets V: more data follows",
+    "1044806": "V set: send the bytes of this block; otherwise the upload is done"
 }
