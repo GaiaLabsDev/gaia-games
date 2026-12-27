@@ -14,6 +14,7 @@ import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
 import { accuracyBase, metricsLine, readHistory, readReport } from './metrics.mjs';
 import { mustPass } from './results.mjs';
+import { dueLines, gamesIn } from './release.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { sanityLine } from './sanity.mjs';
 import { readRuns, slowerGateLine } from './timings.mjs';
@@ -159,6 +160,8 @@ function games(root) {
     }
     const versions = mainVersionsLine(root);
     if (versions) console.log(`\n${versions}`);
+    const due = dueLines(root, gamesIn(root));
+    if (due.length) console.log(`\nFor User and the kit agent (gaia-kit AGENTS.md, "Prepare a release"), not for mapping agents\n${due.map(l => `  ${l}`).join('\n')}`);
     console.log('\nNext: npm start <game>. For a game that is not listed: npm run new <game> <region>');
 }
 

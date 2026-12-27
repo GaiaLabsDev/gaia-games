@@ -177,6 +177,8 @@ local/terranigma/
 
 ## Release a game
 
+A tool agent of gaia-kit can write the text and propose the version: ask it to follow "Prepare a release" in [its AGENTS.md](https://github.com/GaiaLabsDev/gaia-kit/blob/main/AGENTS.md#prepare-a-release). `npm start` lists the games that are due: a region passes the byte-exact test for the first time, 5 change notes, a note older than 14 days, or a text that is ready under `## Unreleased`.
+
 Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
 
 1. Commit your work on `dev`. Run `npm run release:notes <game>`: it shows what the changelog would say, from the notes that `npm run commit -- --change="<text>"` put into the commits since the last release. To say it differently, write the whole text under `## Unreleased` in `games/<game>/CHANGELOG.md` and commit that: it is then used in place of the notes. The `- Metrics` lines there do not count as text; the release moves them to `## Metrics` at the end of the file. The website shows the section of each version as [news](https://gaialabsdev.github.io/news/).

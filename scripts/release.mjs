@@ -4,6 +4,8 @@
 //   npm run release:notes [<game>]                     what the changelog of the next release would say, and which commits have no note
 //   npm run release:check                              what would be published, and what keeps it from it
 //
+// `release.mjs due` lists the games whose next release is due: npm start here and in gaia-kit show it.
+//
 // On GitHub: `release.mjs stage` also sends what is ready to npm's staging area, where User approves it.
 // `release.mjs tag [--wait=<minutes>]` adds the Git tag and GitHub release of versions that are on npm.
 //
@@ -21,7 +23,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { historyPath, measure, reportPath as metricsPath, writeReport } from './metrics.mjs';
+import { historyPath, measure, readReport, reportPath as metricsPath, writeReport } from './metrics.mjs';
 import { folderId, passedRelease } from './results.mjs';
 
 const CORE = '@gaialabs/core';
@@ -161,19 +163,20 @@ export function changeNotes(message, id) {
 }
 
 /** What the commits since the last release of a game say about it: { first, notes, silent }. `silent` are those that change
- * its folder and have no note, the newest first; `first` is true when it was never released from here */
+ * its folder and have no note, the newest first; `first` is true when it was never released from here; `oldest` is the date of the oldest note */
 export function notesSince(root, id) {
     const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]), notes = new Set(), silent = [];
+    let oldest = null;
     if (!last) return { first: true, notes: [], silent };
     const touching = new Set(git(root, ['log', '--format=%H', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n'));
-    for (const entry of git(root, ['log', '--format=%H%x00%B%x01', `${last}..HEAD`]).split('\x01')) {
-        const [hash, message] = entry.trim().split('\x00');
+    for (const entry of git(root, ['log', '--format=%H%x00%cI%x00%B%x01', `${last}..HEAD`]).split('\x01')) {
+        const [hash, date, message] = entry.trim().split('\x00');
         if (!message) continue;
-        for (const note of changeNotes(message, id)) notes.add(note);
+        for (const note of changeNotes(message, id)) { notes.add(note); if (!oldest || Date.parse(date) < Date.parse(oldest)) oldest = date; }
         const subject = message.split('\n')[0];
         if (touching.has(hash) && !/^Release [\w-]+ \d/.test(subject) && !changeNotes(message, id).length) silent.push(`${hash.slice(0, 7)} ${subject}`);
     }
-    return { first: false, notes: [...notes], silent };
+    return { first: false, notes: [...notes], silent, oldest };
 }
 
 const UNRELEASED = /^## Unreleased[ \t]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m;
@@ -222,6 +225,28 @@ export function notesFor(id, version, text, { first, notes, silent }, internal) 
     throw new Error(`no release: nothing says what changes in ${id} for the people who use it.${silent.length ? `\n  ${silent.length} commits, none with a note:${listed(silent, '    ')}` : ''}
   Write it under "## Unreleased" in games/${id}/CHANGELOG.md and commit that. If nothing changes for them: npm run release ${id} ... -- --internal`);
 }
+
+/** When a release is due: this many change notes, or one that has waited this many days */
+const DUE = { notes: 5, days: 14 };
+
+/** Why the next release of a game is due, or null: [reasons]. A script says when, so that no agent has to judge it. A release that
+ * was never made from here is not proposed: the first one is by hand. @param now milliseconds, for tests */
+export function releaseDue(root, id, now = Date.now()) {
+    const path = join(root, 'games', id, 'CHANGELOG.md'), { first, notes, oldest } = notesSince(root, id), reasons = [];
+    if (first) return null;
+    const { regions } = readJson(join(root, reportPath(id)));
+    for (const region of Object.keys(readJson(join(root, 'games', id, 'game.json')).regions)) if (readReport(root, id, region)?.test === 'pass' && regions?.[region]?.result !== 'pass') reasons.push(`${region} passes the byte-exact test for the first time`);
+    if (unreleased(existsSync(path) ? readFileSync(path, 'utf-8') : '').text) reasons.push('its text is ready');
+    if (notes.length >= DUE.notes) reasons.push(`${notes.length} change notes`);
+    else if (notes.length && now - Date.parse(oldest) > DUE.days * 86_400_000) reasons.push(`a change note from ${oldest.slice(0, 10)}`);
+    return reasons.length ? reasons : null;
+}
+
+/** "core 1.1.1: release due (5 change notes)" for each that is due */
+export const dueLines = (root, ids, now) => ids.flatMap(id => {
+    const reasons = releaseDue(root, id, now);
+    return reasons ? [`${id} ${readJson(join(root, reportPath(id))).version}: release due (${reasons.join('; ')})`] : [];
+});
 
 /** `npm run release:notes`: the text of the next release of each game as it stands, to read before a release */
 export function showNotes(root, ids, say = console.log) {
@@ -382,7 +407,7 @@ export async function tag(root, { wait = 0, versionsOf = npmVersions, github = g
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), [command, id, step] = process.argv.slice(2).filter(a => !a.startsWith('--'));
     try {
-        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run'), { internal: process.argv.includes('--internal') }), notes: () => { if (id && !gamesIn(root).includes(id)) throw new Error(`there is no game '${id}' (there is ${gamesIn(root).join(', ')})`); showNotes(root, id ? [id] : gamesIn(root)); return true; }, check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root, { wait: Number(process.argv.find(a => a.startsWith('--wait='))?.slice(7) ?? 0) }) }[command];
+        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run'), { internal: process.argv.includes('--internal') }), notes: () => { if (id && !gamesIn(root).includes(id)) throw new Error(`there is no game '${id}' (there is ${gamesIn(root).join(', ')})`); showNotes(root, id ? [id] : gamesIn(root)); return true; }, due: () => { for (const line of dueLines(root, gamesIn(root))) console.log(line); return true; }, check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root, { wait: Number(process.argv.find(a => a.startsWith('--wait='))?.slice(7) ?? 0) }) }[command];
         if (!run) throw new Error('usage: npm run release <game> [patch|minor|major|x.y.z], npm run release:notes, npm run release:check');
         if (!await run()) process.exitCode = 1;
     } catch (error) {
