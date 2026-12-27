@@ -32,6 +32,210 @@
     ],
     "hash": "a00ae42f66b3"
   },
+  "battle_sprite_b0": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "1b54cc75ec69"
+  },
+  "battle_sprite_b1": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "6419fb3fa464"
+  },
+  "battle_sprite_b10": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "7136e7c91964"
+  },
+  "battle_sprite_b11": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "958a6c5e5319"
+  },
+  "battle_sprite_b12": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "f562c7976dd7"
+  },
+  "battle_sprite_b13": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "812791b0e654"
+  },
+  "battle_sprite_b14": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "8988a4946e15"
+  },
+  "battle_sprite_b15": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "021e34115699"
+  },
+  "battle_sprite_b2": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "4d8787dbae7d"
+  },
+  "battle_sprite_b3": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "c70108cfab23"
+  },
+  "battle_sprite_b4": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "e12da5c280ee"
+  },
+  "battle_sprite_b5": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "4d120015f080"
+  },
+  "battle_sprite_b6": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "f990724e0bb9"
+  },
+  "battle_sprite_b7": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "9a8f63324295"
+  },
+  "battle_sprite_b8": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "97a098974a38"
+  },
+  "battle_sprite_b9": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "5164c3491f8d"
+  },
+  "battle_sprite_records_b": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "ObjectImageHeader reaches these records with no pointer: X = battle_sprite_records_a + $2C0 + 35 * (id AND $3F) when bit 6 of the battler sprite byte is set ($2C0 = the 64 records of 11 bytes of list a). 20 records of 35 bytes: a long pointer and 16 rows of 2-byte masks; the bit count of each mask equals the tile count of the file it points to.",
+    "hash": "2b476136ea42"
+  },
   "field_sprite_sheet_07": {
     "by": "mapping-agent",
     "kind": "agent",
