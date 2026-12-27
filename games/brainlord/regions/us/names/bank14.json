@@ -25,7 +25,7 @@
     "1312381": "SaveDataReloadDelaySet",
     "1312402": "SaveDataReloadDelay",
     "1312430": "SaveMenuStart",
-    "1312621": "SaveMenuStartSub",
+    "1312621": "SaveMenuNoFilesOpen",
     "1312752": "SaveMenuSlotsOpenWait",
     "1312789": "save_menu_windows",
     "1312839": "save_menu_handlers",

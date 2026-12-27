@@ -206,7 +206,7 @@
     "ItemPageCursorDraw": "Cursor of the item page (ItemPageInput), every 8 frames: first clears the cursor corners (item_cursor_blank_tiles) and marks of all 16 cells of item_grid_cell_places, then draws the cursor anew.",
     "ItemPageCursorDrawSub": "Called only by ItemPageCursorDraw.",
     "ItemPageCursorUpload": "VBlank job queued by ItemPageCursorDrawSub: writes the cursor tiles from the window buffer to the BG3 map ($5C02 + the window place).",
-    "ItemPageTitleDraw": "\"Items\" and the page number of the item window.",
+    "ItemPageTitleDraw": "Draws the title of the item window: the word \"Items\" as tiles, and next to it the page tile $2201, $2202 or $2203 by the high nibble of the cursor +$36, in both tile buffers.",
     "ItemPageWindowOpen": "Window with the items of one page.",
     "ItemRecordFind": "Record of an item word A in D_record_ptr: the category (bits 8-11) picks a table in data_directory+9, and the id (bits 0-6) a long pointer in it (docs/code/items.md). Chests, shops and menus find names and prices with it.",
     "ItemUnequipCategory": "Clears the equipped bit of all items of the category.",

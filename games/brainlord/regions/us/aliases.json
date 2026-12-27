@@ -510,6 +510,7 @@
     "SaveDataStep4": "SaveDataNameEntryInput",
     "SaveDataStep5": "SaveDataButtonWait",
     "SaveDataStep6": "SaveDataReloadDelay",
+    "SaveMenuStartSub": "SaveMenuNoFilesOpen",
     "SaveMenuStep1": "SaveMenuSlotsOpenWait",
     "SaveMenuStep10": "SaveMenuNewGameReturn",
     "SaveMenuStep11": "SaveMenuLoadFadeStart",

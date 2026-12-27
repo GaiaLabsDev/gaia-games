@@ -517,7 +517,7 @@
     "round_spinner_fast_anim": "The four frames of round_spinner_anim at one frame each: started by RoundSpinnerFrame1 when the player is in round_spinner_row_box or round_spinner_column_box, for $40 frames of RoundSpinnerFrame2.",
     "round_spinner_row_box": "Player in the row of the object (x -256 to 256, y -4 to 4 pixels from the object): RoundSpinnerFrame1.",
     "RoundSpinnerEdgeTest": "Tests the screen edge the object moves toward (by the signs of its speeds).",
-    "RoundSpinnerFrame1": "Every frame: far away, jades, drawing, hits.",
+    "RoundSpinnerFrame1": "Every frame of the slow round spinner: despawns far off, reacts to the jades, wanders, and spins fast (RoundSpinnerFrame2) once the player is in its row or column. Its body box takes hits and hurts the player only near the ground.",
     "RoundSpinnerFrame2": "Every frame: far away, jades, drawing, hits.",
     "RoundSpinnerHitCheck": "The round spinner enemy's hit check: puts round_spinner_body_box around it; unless its hit timer runs, the attack, magic and shield checks, and it hits the player when none of them hit it.",
     "RoundSpinnerObject": "Object spawned by RoundSpinner.",

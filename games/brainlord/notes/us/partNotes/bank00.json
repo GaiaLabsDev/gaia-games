@@ -209,7 +209,7 @@
     "MenuInput": "Up, down and Enter in a list that does not scroll.",
     "MenuItemChosen": "Opens Use / Copy / Dis.",
     "MenuItemDiscard": "Asks if the item shall be thrown away.",
-    "MenuItemDiscardStep": "Next step of MenuItemDiscard.",
+    "MenuItemDiscardStep": "Steps of discarding an item: runs the text and closes it on a button; at the question, a yes (bit 0 of event_flags) empties slot +$2F of the item list, and for an equipped item also its equipped byte.",
     "MenuItemEquip": "Item menu: equips or takes off the chosen thing.",
     "MenuItemInfoText": "Runs the description of the chosen item from its record (+3), with the texts its codes show filled in first: the name at $7E:4330, a number at $7E:4340 (byte +8, gold_to_add x 10, or the jade's byte +$0A), for a jade its name at $7E:4360, and in category 4 the byte of the slot from $0980 at $7E:4350.",
     "MenuItemMove": "Asks \"Move to where?\".",
