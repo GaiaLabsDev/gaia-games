@@ -129,6 +129,7 @@
     "580746": "TileAnimRun",
     "581198": "TileAnimInitSub",
     "581221": "VBlankDrawTileList",
+    "581304": "letter_empty_text",
     "581313": "about_apple",
     "581343": "about_cheese",
     "581392": "about_warp_gate",

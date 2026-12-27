@@ -117,7 +117,7 @@
     "111442": "BGMODE $29",
     "111449": "VRAM $4000-$47FF cleared by a fixed-source DMA of $800 bytes",
     "111508": "screen back",
-    "111514": "the text staff_roll_100000 in +$30/+$32",
+    "111514": "the text staff_roll_text in +$30/+$32",
     "111527": "+$34 and +$36 = $0107",
     "111537": "BG1 scroll x 0, tile animations paused",
     "111549": "then StaffRollText",

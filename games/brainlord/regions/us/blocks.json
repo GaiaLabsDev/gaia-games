@@ -294,7 +294,7 @@
             "scene": "cutscene_house",
             "movable": true,
             "parts": {
-                "staff_roll_100000": { "start": 1048576, "end": 1050715, "type": "StaffText" }
+                "staff_roll_text": { "start": 1048576, "end": 1050715, "type": "StaffText" }
             }
         },
         "save_data": {
@@ -1105,7 +1105,7 @@
         },
         "enemy_records": {
             "parts": {
-                "enemy_stats_01727C": { "start": 94844, "end": 95654, "type": "enemy_stats" }
+                "enemy_00_stats": { "start": 94844, "end": 95654, "type": "enemy_stats" }
             }
         },
         "arena_moves_a": {
@@ -2754,7 +2754,7 @@
         "item_texts": {
             "movable": true,
             "parts": {
-                "unused_text_08DEB8": { "start": 581304, "end": 588272, "type": "Text" }
+                "letter_empty_text": { "start": 581304, "end": 588272, "type": "Text" }
             }
         },
         "menu_texts_a": {

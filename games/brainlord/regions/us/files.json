@@ -225,11 +225,6 @@
             "enemy_54_gfx": {"start":1207469,"end":1211565,"type":"BitmapRaw"},
             "dialogue_box_tilemap": {"start":177381,"end":177941,"type":"TilemapRaw","view":{"codec":"snes-tilemap","width":28}},
             "status_display_tilemap": {"start":1376256,"end":1376512,"type":"TilemapRaw"},
-            "filler_08BA6C": {"start":572012,"end":573440,"type":"Filler"},
-            "filler_00FF28": {"start":65320,"end":65456,"type":"Filler"},
-            "filler_17FACA": {"start":1571530,"end":1572864,"type":"Filler"},
-            "spritegfx_0BD800": {"start":776192,"end":777216,"type":"BitmapRaw"},
-            "filler_014800": {"start":83968,"end":86016,"type":"Filler"},
             "item_icons_gfx": {"start":458752,"end":461312,"type":"BitmapRaw"},
             "weapon_icons_gfx": {"start":461312,"end":462848,"type":"BitmapRaw"},
             "armor_icons_gfx": {"start":462848,"end":464384,"type":"BitmapRaw"},
@@ -260,7 +255,12 @@
             "boss_child_2c_gfx": {"start":1206445,"end":1207469,"type":"BitmapRaw"},
             "stone_statue_gfx": {"start":1220781,"end":1221805,"type":"BitmapRaw"},
             "field_2_worm_celltiles": {"start":1411679,"end":1412207,"type":"CellTiles"},
-            "field_2_worm_cellprops": {"start":1412207,"end":1412471,"type":"CellProps"}
+            "field_2_worm_cellprops": {"start":1412207,"end":1412471,"type":"CellProps"},
+            "bank_c8_free_space": {"start":572012,"end":573440,"type":"Filler"},
+            "bank_c0_header_padding": {"start":65320,"end":65456,"type":"Filler"},
+            "bank_d7_free_space": {"start":1571530,"end":1572864,"type":"Filler"},
+            "unreached_sprite_gfx": {"start":776192,"end":777216,"type":"BitmapRaw"},
+            "bank_c1_free_space": {"start":83968,"end":86016,"type":"Filler"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
