@@ -44,7 +44,7 @@ Streams nest: TextCmd_Call ($1B) runs another stream one level deeper, and the e
 
 ## Characters
 
-A byte from $4C up is a character. $3F does not print: it marks the next byte as a kanji index, and the kanji is drawn from 2x2 tiles at $100 + 4 x index. Kana with a voicing mark take a second tile in the row above (TextGlyphWrite). The two string types of the map, PoolString for the pools and NameString for names, have the same characters from $4C up (since r615, after NameString $F2-$FD were set from the font bank15_tiles_efc0: ュ ョ Ｈ Ｐ ゛ 。 ー ‥ ！ ？ ／ ： （ ） and a blank at $FE). Their kanji dictionaries still differ (revisit.md). NameString has no commands; text that PRINT_TEXT prints from RAM, like shop_descriptions, is PoolString.
+A byte from $4C up is a character. $3F does not print: it marks the next byte as a kanji index, and the kanji is drawn from 2x2 tiles at $100 + 4 x index. Kana with a voicing mark take a second tile in the row above (TextGlyphWrite). The two string types of the map, PoolString for the pools and NameString for names, have the same characters from $4C up (since r615, after NameString $F2-$FD were set from the font bank15_tiles_efc0: ュ ョ Ｈ Ｐ ゛ 。 ー ‥ ！ ？ ／ ： （ ） and a blank at $FE). Their kanji dictionaries are one since r619: both draw a kanji from the tiles $100 + 4 x index of bank15_tiles_d7c0. NameString has no commands; text that PRINT_TEXT prints from RAM, like shop_descriptions, is PoolString.
 
 ## Commands
 
