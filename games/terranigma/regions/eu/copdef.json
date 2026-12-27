@@ -40,14 +40,11 @@
   "Cop51": {"id":81,"parts":["Byte"]},
   "Cop52": {"id":82,"parts":["Byte"]},
   "Cop53": {"id":83,"parts":["Byte","Byte"]},
-  "Cop54": {"id":84,"parts":["Byte","&Code"]},
-  "Cop55": {"id":85,"parts":["Byte"]},
   "Cop56": {"id":86,"parts":["Byte","&Code"]},
   "Cop57": {"id":87,"parts":["Byte","&Code"]},
   "Cop58": {"id":88,"parts":["Byte","&Code"]},
   "Cop59": {"id":89,"parts":["Byte"]},
   "Cop5C": {"id":92,"parts":["Word","Byte"]},
-  "Cop5D": {"id":93,"parts":["Word","Byte","&Code"]},
   "Cop5E": {"id":94,"parts":["Byte","Byte","Byte","Byte","&Code"]},
   "Cop60": {"id":96,"parts":["Byte","Word","Byte"]},
   "Cop61": {"id":97,"parts":["Byte","Byte","Byte","Byte","&Code"]},
@@ -96,7 +93,6 @@
   "CopAC": {"id":172,"parts":["Byte","@Code"]},
   "CopAD": {"id":173,"parts":["Byte","@Code","Word"]},
   "CopAE": {"id":174,"parts":[]},
-  "CopB3": {"id":179,"parts":["Word","Word"]},
   "CopB4": {"id":180,"parts":[]},
   "CopB5": {"id":181,"parts":[]},
   "CopB9": {"id":185,"parts":[]},
@@ -245,5 +241,9 @@
   "UnpackToRam": {"id":91,"parts":["Word","Byte","Word"]},
   "BranchOnPlayerFacing": {"id":95,"parts":["&Code","&Code","&Code","&Code"]},
   "ToggleHFlip": {"id":184,"parts":[]},
-  "WaitAnimationEnd": {"id":228,"parts":[]}
+  "WaitAnimationEnd": {"id":228,"parts":[]},
+  "MoveXY": {"id":179,"parts":["Word","Word"]},
+  "SpendGems": {"id":93,"parts":["Word","Byte","&Code"]},
+  "GiveItem": {"id":84,"parts":["Byte","&Code"]},
+  "TakeItem": {"id":85,"parts":["Byte"]}
 }
