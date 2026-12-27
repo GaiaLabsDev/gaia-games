@@ -7,7 +7,7 @@
     "SoundDataNextBank": "When Y has run past $FFFF while reading the sound data at [$50], Y: sets bit 15 of Y and adds 1 to the bank $52, so the reading goes on at $8000 of the next bank (sound data keeps to the upper halves).",
     "SoundDriverRestart": "Sends $3E and waits, then SoundDriverRestartWait.",
     "SoundDriverRestartWait": "Clears port 2, waits until it reads $0265, then clears port 0 and answers.",
-    "SoundDriverSend": "Sends the driver with the protocol of the sound chip's boot ROM.",
+    "SoundDriverSend": "Sends the sound driver with the protocol of the sound chip's boot ROM: waits for $BBAA on port 0, then sends the blocks starting with $CC, and goes on in SoundDriverSendSub.",
     "SoundDriverSendNextBank": "Part of SoundDriverSend: past the end of a bank, Y = $8000 and the next bank ($52).",
     "SoundDriverSendRead": "Part of SoundDriverSend: reads the next byte, with the bank change at 0.",
     "SoundDriverSendSub": "Called only by SoundDriverSend.",
