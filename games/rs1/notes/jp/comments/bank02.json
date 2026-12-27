@@ -113,5 +113,16 @@
     "132306": "the bytes of $1F20 to ARAM $1E60",
     "132327": "a word a handshake",
     "132340": "the addresses of $1F40 to ARAM $1F80",
-    "132374": "the words of $1FC0 to ARAM $1EC0"
+    "132374": "the words of $1FC0 to ARAM $1EC0",
+    "132540": "bank and high byte",
+    "132542": "below bank 5: as it is",
+    "132547": "$05:0000-$7FFF:",
+    "132552": "$05:8000 on",
+    "132562": "$05:8000-$FFFF: $06:8000 on",
+    "132572": "$06:0000-$7FFF: $07:8000 on",
+    "132582": "$06:8000-$FFFF: $08:8000 on",
+    "132588": "higher: $09:8000 on",
+    "132591": "the new bank and high byte",
+    "132597": "the low byte",
+    "132602": "five pointers"
 }
