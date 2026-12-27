@@ -584,6 +584,7 @@
     "formation_scripts": "formation_script_main",
     "loc_005EB7": "EventOp_Next",
     "loc_0060A1": "EventExpr_Next",
+    "loc_00A54F": "MapFillDown",
     "loc_00BFC7": "FieldCommand_End",
     "loc_00D3AE": "LeaderOamWrite2B",
     "loc_00D435": "LeaderOamWrite2A",

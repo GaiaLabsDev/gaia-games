@@ -452,7 +452,8 @@
                 "MapPlotRecord": { "start": 41281, "end": 41344, "type": "Code" },
                 "MapPlotPatternRecord": { "start": 41344, "end": 41486, "type": "Code" },
                 "MapTileRead": { "start": 41486, "end": 41503, "type": "Code" },
-                "MapTileTest95": { "start": 41503, "end": 43036, "type": "Code" },
+                "MapTileTest95": { "start": 41503, "end": 42319, "type": "Code" },
+                "MapFillDown": { "start": 42319, "end": 43036, "type": "Code" },
                 "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" }
             }
         },
