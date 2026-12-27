@@ -291,7 +291,7 @@
     "name_letter_kinds": "Kind of each of the 80 cells of the name entry grid, five rows of 16 (row * 16 + column), low four bits: 0 a letter, 1 a gap that left and right skip, 2 delete, 3 end, 4 no cell. NameLetterChoose and the cursor moves read it.",
     "NameEntryCursorUp": "Moves the cursor of the name entry grid, whose index is row * 16 + column in five rows: four entry points for up, down, left and right, each wrapping around. It skips cells of kind 4 in name_letter_kinds (left and right also kind 1), erases and redraws the cursor and plays sound 0.",
     "NameEntryGridInput": "The letter grid: Cancel deletes a letter, Enter acts on the letter under the cursor (NameLetterChoose); the end letter goes on to NameEntryNameConfirm.",
-    "NameEntryInput": "Buttons in the letter grid.",
+    "NameEntryInput": "Input in the letter grid of the name entry: Enter gives answer 1; a new press of Up, Down, Left or Right moves the cursor at once, and held it moves again every 6 frames after a first wait of $0C frames. +$37 counts the frames the cursor stands, and the cursor is drawn each frame.",
     "NameEntryNameConfirm": "Draws the entry name (with $74 = $F7, the name of the chosen jade record) and asks \"Is the name … OK?\" (text_name_ok), then NameEntryTextWait.",
     "NameEntryNothing": "RTL, the target of two branches.",
     "NameEntryTextStart": "Starts the text text_name_the_fairy before the name entry and goes on in NameEntryTextStartStep. The fairy's naming text, the jade shop and the end of a name entry come here.",
