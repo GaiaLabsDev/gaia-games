@@ -1097,7 +1097,11 @@
                 "shop_stock": { "start": 306944, "end": 307200, "type": "shop-stock" },
                 "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&sprite_frame" },
                 "sprite_frames": { "start": 307410, "end": 309936, "type": "sprite_frame" },
-                "event_tables_09bc00": { "start": 310272, "end": 311296, "type": "Byte" }
+                "city_warp_commands": { "start": 310272, "end": 310368, "type": "city_warp_command" },
+                "rank_10f5_thresholds": { "start": 310368, "end": 310496, "type": "Word" },
+                "map_world_browser_ids": { "start": 310496, "end": 310784, "type": "Byte" },
+                "item_record_numbers": { "start": 310784, "end": 311024, "type": "Byte" },
+                "row_record_numbers": { "start": 311024, "end": 311296, "type": "Byte" }
             }
         },
         "tile_rows": {
