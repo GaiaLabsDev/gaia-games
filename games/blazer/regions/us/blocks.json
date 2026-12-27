@@ -93,7 +93,7 @@
                 "CopB2_SpawnBeforeRelative": { "start": 25715, "end": 25804, "type": "Code" },
                 "WriteEventFlag": { "start": 25804, "end": 25848, "type": "Code" },
                 "TestEventFlag": { "start": 25848, "end": 25878, "type": "Code" },
-                "BitMaskTable": { "start": 25878, "end": 25886, "type": "Binary" },
+                "BitMaskTable": { "start": 25878, "end": 25886, "type": "Byte" },
                 "LookupInventoryEntry": { "start": 25886, "end": 25911, "type": "Code" },
                 "BlockActorFootprint": { "start": 25911, "end": 26023, "type": "Code" },
                 "ClearActorFootprint": { "start": 26023, "end": 26310, "type": "Code" }
@@ -150,18 +150,18 @@
                 "ArmorIconPositions": { "start": 64007, "end": 64023, "type": "Word" },
                 "MagicIconPositions": { "start": 64023, "end": 64039, "type": "Word" },
                 "ItemIconPositions": { "start": 64039, "end": 64119, "type": "Word" },
-                "SwitchBitMasks": { "start": 64119, "end": 64127, "type": "Binary" },
-                "PlayerFacingByAnim": { "start": 64127, "end": 64171, "type": "Binary" },
-                "PlayerMoveDirByAnim": { "start": 64171, "end": 64215, "type": "Binary" },
+                "SwitchBitMasks": { "start": 64119, "end": 64127, "type": "Byte" },
+                "PlayerFacingByAnim": { "start": 64127, "end": 64171, "type": "Byte" },
+                "PlayerMoveDirByAnim": { "start": 64171, "end": 64215, "type": "Byte" },
                 "WeaponYOffsetByAnim": { "start": 64215, "end": 64303, "type": "Word" },
                 "GaugeColorLadder": { "start": 64303, "end": 64329, "type": "Word" },
                 "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" },
                 "MagicGraphicsPointers": { "start": 64392, "end": 64416, "type": "Address" },
                 "MagicPalettePointers": { "start": 64416, "end": 64440, "type": "Address" },
                 "LevelExpThresholds": { "start": 64440, "end": 64644, "type": "Word" },
-                "SineTable": { "start": 64644, "end": 64708, "type": "Binary" },
-                "SineTableTail": { "start": 64708, "end": 64964, "type": "Binary" },
-                "CircleHalfWidths": { "start": 64964, "end": 65092, "type": "Binary" }
+                "SineTable": { "start": 64644, "end": 64708, "type": "Byte" },
+                "SineTableTail": { "start": 64708, "end": 64964, "type": "Byte" },
+                "CircleHalfWidths": { "start": 64964, "end": 65092, "type": "Byte" }
             }
         },
         "data_scene_asset_lists": {
@@ -183,10 +183,10 @@
         },
         "data_menu_palettes_and_groups": {
             "parts": {
-                "ItemPagePalette": { "start": 323584, "end": 323840, "type": "Binary(10)" },
-                "MenuBgPalette": { "start": 323840, "end": 324096, "type": "Binary(10)" },
-                "MenuTileGroupMap": { "start": 324096, "end": 324352, "type": "Binary(10)" },
-                "MenuSpellPalettes": { "start": 324352, "end": 324512, "type": "Binary(10)" }
+                "ItemPagePalette": { "start": 323584, "end": 323840, "type": "Word" },
+                "MenuBgPalette": { "start": 323840, "end": 324096, "type": "Word" },
+                "MenuTileGroupMap": { "start": 324096, "end": 324352, "type": "Byte" },
+                "MenuSpellPalettes": { "start": 324352, "end": 324512, "type": "Word" }
             }
         },
         "data_anim_player_unarmed": {
@@ -1199,7 +1199,7 @@
                 "ScaleByRatio": { "start": 66735, "end": 66941, "type": "Code" },
                 "UploadScrollStrips": { "start": 66941, "end": 67163, "type": "Code" },
                 "StepSweepRedraw": { "start": 69354, "end": 69930, "type": "Code" },
-                "SweepStepTable": { "start": 93741, "end": 94861, "type": "Binary(20)" }
+                "SweepStepTable": { "start": 93741, "end": 94861, "type": "Byte" }
             }
         },
         "lib_animation": {
@@ -1251,7 +1251,7 @@
             "parts": {
                 "ResetHdmaQueue": { "start": 71774, "end": 71790, "type": "Code" },
                 "QueueHdmaIndirect": { "start": 71790, "end": 71868, "type": "Code" },
-                "HdmaDmapByRegister": { "start": 71868, "end": 71932, "type": "Binary" },
+                "HdmaDmapByRegister": { "start": 71868, "end": 71932, "type": "Byte" },
                 "EnableDisplayAndNmi": { "start": 78198, "end": 78220, "type": "Code" },
                 "ForceBlankNmiOff": { "start": 78220, "end": 78242, "type": "Code" },
                 "EnableNmi": { "start": 78242, "end": 78263, "type": "Code" },
