@@ -464,6 +464,8 @@
     "event_script_0EBAE5": "event_shop_list_build",
     "event_script_0EBB24": "event_shop_buy",
     "event_script_0EBBE8": "event_shop_sell",
+    "event_script_0EC031": "event_shop_2c",
+    "event_script_0EC1C3": "event_spell_teacher",
     "event_script_0EC54B": "event_unit_status_get",
     "event_script_0EC5A8": "event_var_8d_from_8f",
     "event_script_0EC5AE": "event_var_bb_clear",
