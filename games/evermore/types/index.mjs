@@ -141,8 +141,69 @@ function maskCompact(groups) {
     };
 }
 
+/**
+ * SpriteBundle: a run of sprite tiles that lie back to back, stored as one file. The ROM holds each tile packed
+ * (SpriteMask) or stored, and only the tile's directory entry says which (bit 23): the bytes alone do not, since most
+ * tiles read validly both ways. So `expand` reads the directory from the ROM it is given (extraction passes the whole
+ * ROM) and unpacks every tile; the file holds the tiles unpacked, back to back, as a plain 4bpp tile strip.
+ * `compact` packs each tile exactly when that is shorter, which is how the game stores every one of its tiles
+ * (checked on all 11,118), so the rebuild gives the same bytes. Directory entries point into the file through
+ * rewrites.json (`&bundle+N`): N holds while no tile changes its packed size.
+ *
+ * @param {{ at: number, count: number, base: number, groups: number }} d the directory: file offset, entries, first
+ *   bank of the tiles (file offset >> 16), groups of 8 words per tile
+ */
+function spriteBundle(d) {
+    const size = d.groups * 16, unpack = maskExpand(d.groups), pack = maskCompact(d.groups);
+    let starts;
+    function directory(rom) {
+        if (starts) return starts;
+        if (rom.length < d.at + 3 * d.count) throw new Error('SpriteBundle: expand needs the whole ROM, to read the tile directory');
+        starts = new Map();
+        for (let i = 0; i < d.count; i++) {
+            const p = d.at + 3 * i, v = rom[p] | rom[p + 1] << 8 | rom[p + 2] << 16;
+            const a = (d.base + (v >> 16 & 0x7f)) << 16 | v & 0xffff;
+            // three entries share $D1:0000 (8×8), read once packed and twice stored: the first entry wins, as the
+            // one-file-per-tile map had it, and that reading is the one the packing rule gives
+            if (!starts.has(a)) starts.set(a, (v & 0x800000) !== 0);
+        }
+        return starts;
+    }
+    return () => ({
+        alwaysPacked: true,
+        expand(src, at = 0, length = src.length - at) {
+            const dir = directory(src), out = [];
+            let p = at;
+            while (p < at + length) {
+                if (!dir.has(p)) throw new Error(`SpriteBundle: no directory entry points to ${p.toString(16)}`);
+                if (dir.get(p)) {
+                    out.push(...unpack(src, p));
+                    p += pack(Uint8Array.from(out.slice(-size))).length;
+                } else {
+                    out.push(...src.subarray(p, p + size));
+                    p += size;
+                }
+            }
+            if (p !== at + length) throw new Error(`SpriteBundle: the last tile ends at ${p.toString(16)}, not at ${(at + length).toString(16)}`);
+            return Uint8Array.from(out);
+        },
+        compact(data, at = 0) {
+            const src = data.subarray(at), out = [];
+            if (src.length % size) throw new Error(`SpriteBundle: ${src.length} bytes are not whole tiles of ${size}`);
+            for (let t = 0; t < src.length; t += size) {
+                const tile = src.subarray(t, t + size), packed = pack(tile);
+                out.push(...(packed.length < size ? packed : tile));
+            }
+            return Uint8Array.from(out);
+        },
+    });
+}
+
 /** Compression codecs by name, for `compression` in config.json, files.json and fileTypes.json */
 export const compression = {
+    // runs of tiles as one file each, the 16×16 tiles of $EC:0000 and the 8×8 tiles of $D8:0000
+    SpriteBundle16: spriteBundle({ at: 0x2c0000, count: 4854, base: 0x19, groups: 8 }),
+    SpriteBundle8: spriteBundle({ at: 0x180000, count: 6266, base: 0x11, groups: 2 }),
     // the game reads every resource through its header, so there is no form without one
     EvermoreResource: () => ({ alwaysPacked: true, expand, compact }),
     // a tile whose directory entry has bit 23 set is always read packed
