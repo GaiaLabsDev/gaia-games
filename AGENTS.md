@@ -51,7 +51,7 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 
 **Test your premise.** Most requests so far were not needed. Look at the raw bytes, the same place in the other region, and a similar case in this ROM. Is it padding? Is it a mistake in the game itself? Does the [list of existing features](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/13-core-changes-and-regression.md#before-you-ask-for-a-feature) have it?
 
-**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
+**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), `notes/<region>/inlineTables.json` (a routine that takes the table after its call; gaia-analysis `AGENTS.md`), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
 
 **A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Write it with the command, which takes the next id and sets `{open}`:
 

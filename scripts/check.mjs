@@ -27,7 +27,7 @@ const allowed = [
     new RegExp(`^${GAME}/notes/${REGION}/(blockNotes|partNotes|comments)/bank[0-9A-F]{2}\\.json$`),
     new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*(\\.asm|\\.delta\\.json))$`),
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
-    new RegExp(`^${GAME}/notes/${REGION}/reviews\\.json$`),
+    new RegExp(`^${GAME}/notes/${REGION}/(reviews|inlineTables)\\.json$`),
     /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
@@ -104,7 +104,7 @@ function schemaOf(path) {
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
     if (isAssetDelta(path)) return 'assetDelta';
-    if (/^notes\/[^/]+\/reviews$/.test(file)) return 'reviews';
+    if (/^notes\/[^/]+\/(reviews|inlineTables)$/.test(file)) return file.split('/').at(-1);
     if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
     if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
     return file.split('/').at(-1);
