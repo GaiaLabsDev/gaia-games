@@ -17,6 +17,8 @@
     "CopGivePlayerScript": "COP [GivePlayerScript] ( long script address ): waits while bit $0810 of $097C is set, then gives the actor that $0DEA points at (the player) the script at that address ($000A, bank in $000C) and clears $000E and $0980; the actor that $0DEE points at gets code_04B7E3. Three calls (code_11FBCA, two in bank $17) name $10:E309, which is inside the text text_10E2D1, and stay numbers.",
     "CopMoveToX": "MoveToX: a byte (bit 7 a flag, the rest stored in $7F0008 of the actor), a byte, and a tile offset. While the actor's word $0000 is not the target (offset + 8), it sets the direction in $0014 (0 or 1), clears the tile mark under the actor (code_00BF0E) and returns after its operands. On the target it returns 6 bytes later (10 when bit 7 is set): past the `COP [PlayAnimation]; COP [MarkActorTiles]; BRA back` of the move loops in scripts, which is how such a loop ends.",
     "CopMoveToY": "MoveToY: as MoveToX, on the actor's word $0002 and without the + 8; shares its target path (loc_009284).",
+    "CopMoveX": "COP [MoveX] ( #dx ): adds dx to the actor's X ($00), negated while the actor is flipped (bit $4000 of $08).",
+    "CopMoveY": "COP [MoveY] ( #dy ): adds dy to the actor's Y ($02).",
     "CopPlayAnimation": "COP [PlayAnimation]: shows the next frame of the actor's animation (code_00ED75 sets the frame's time in $0E) and ends the turn without moving the resume point, so the script waits on this command; when the frame list ends (a negative word, loc_00ED51 returns carry set) the script goes on with the next command.",
     "CopPlayAnimationRepeat": "COP [PlayAnimationRepeat]: as PlayAnimation, but plays the animation $22,X times (set by SetAnimationRepeat): at each end it counts $22 down and restarts the frames from $7F0014/$7F0016.",
     "CopSetAnimation": "COP [SetAnimation] ( #anim ): stores the animation number in $7F0008,X, restarts it ($20, $7F0014, $7F0016 cleared) and makes the next command the actor's resume point ($0A).",
@@ -27,9 +29,13 @@
     "CopSetAnimationMotionRepeat": "COP [SetAnimationMotionRepeat] ( #times, #n ): stores the repeat count in $22,X (for PlayAnimationRepeat), then goes on as SetAnimationMotion with n.",
     "CopSetAnimationMotionSprites": "COP [SetAnimationMotionSprites] ( #anim, #motion, #source ): SetAnimationAndMotion and SetAnimationAndSprites in one.",
     "CopSetAnimationRepeat": "COP [SetAnimationRepeat] ( #times, #anim ): stores the repeat count in $22,X, then goes on as SetAnimation with the second byte.",
+    "CopSetEnemyData": "COP [SetEnemyData] ( #n ): gives the actor enemy n: $7F1022 gets entry n&$7F of EnemyDataPointers (the enemy_data address); when bit 7 is clear, $7F102A also gets the word at binary_0DBCC5+7 + (that address - $BCC3).",
     "CopSetHFlip": "COP [SetHFlip]: sets bit $4000 of the actor's $08 (the horizontal flip bit of a sprite's attribute byte). The motion code (code_00F280, $0D:AB81) negates the X steps of a motion while it is set, so the actor moves and faces mirrored.",
+    "CopSetMotion": "COP [SetMotion] ( #n ): selects entry n of the actor's motion table (SelectMotionEntry) without changing the animation.",
+    "CopSetMotionTable": "COP [SetMotionTable] ( #n ) or ( #$FF, @table ): sets the actor's motion table ($7F0022/$7F0026, bank $7F0024). With $FF the long address follows; otherwise the table is at $4000 + n * $1000 of bank 0 (RAM). SelectMotionEntry and the motion code read it.",
     "CopSetResumeAt": "COP [SetResumeAt] ( @script ): the actor's next turn starts at the script (long address to $0A/$0C, wait $0E cleared); this turn goes on with the next command.",
     "CopSetResumePoint": "COP [SetResumePoint]: the next command becomes the actor's resume point ($0A/$0C, bank from $38); the script goes on at once. Later turns start there.",
+    "CopSetSpritePalette": "COP [SetSpritePalette] ( #bits ): puts the byte into bits 9-11 of the actor's $08 (bits 1-3 of the sprite attribute byte: the sprite palette), keeping the other bits. Seen with #$00, #$02, #$08, #$0C, #$0E (palettes 0, 1, 4, 6, 7).",
     "CopSetSpritePriority": "COP [SetSpritePriority] ( #bits ): puts the byte into bits 12-13 of the actor's $08 (bits 4-5 of the sprite attribute byte: the priority against the backgrounds), keeping the other bits. Seen with #$00, #$10, #$20 and #$30 (priority 0 to 3).",
     "CopSetSpriteSet": "COP [SetSpriteSet] ( long address ): gives the actor a sprite set ($0010 address, $0012 bank), which code_00ED75 reads: a word offset per animation ($7F0008), then frames of four bytes. Two calls name $7E:7000, a copy in RAM.",
     "CopSetTalkScript": "COP [SetTalkScript] ( #addr ): stores a script address of the actor's own bank in $7F0020,X; 0 clears it. code_079313 runs that script (with the actor's bank) when the player stands facing the actor, which is how the game's people get what they say when talked to.",
@@ -42,5 +48,5 @@
     "CopWaitFrames": "COP [WaitFrames] ( #frames ): stores the count in $0E,X, makes the next command the resume point and ends the turn. The actor loop (loc_00C703) counts $0E down once a frame and resumes the script when it goes below 0.",
     "CopYield": "COP [Yield]: the next command becomes the resume point and the actor's turn ends; the script goes on there in the next frame.",
     "CopYieldAt": "COP [YieldAt] ( @script ): the actor's next turn starts at the script (long address to $0A/$0C, wait $0E cleared), and this turn ends here.",
-    "SelectMotionEntry": "Selects entry A of the actor's motion table ($7F0022, bank $7F0024; set by COP [CopB0]): 4 bytes an entry, two offsets that go to $7F0010/$7F0014 and $7F0012/$7F0016 (motion step pointers), counters $28/$2A cleared."
+    "SelectMotionEntry": "Selects entry A of the actor's motion table ($7F0022, bank $7F0024; set by COP [SetMotionTable]): 4 bytes an entry, two offsets that go to $7F0010/$7F0014 and $7F0012/$7F0016 (motion step pointers), counters $28/$2A cleared."
 }
