@@ -44,7 +44,7 @@
     "MapTileWritePriority": "Writes one tile word to video memory at $78: the word for the tile number $74 from the table at [$E1], with the priority bit $2000 set, so it is drawn in front of sprites; MapDrawBlock2 uses it.",
     "MapUnpackLayer1": "Unpacks the map of layer 1 into 128 x 128 cells in work RAM, through the metatiles of the room.",
     "MapUnpackLayer2": "Unpacks the map of layer 2 the same way.",
-    "Mode7ScreenLoad": "Loads a Mode 7 screen.",
+    "Mode7ScreenLoad": "Loads a Mode 7 screen from the record of the next map entry: the screen off, mode 7 with BG1 and sprites on the main screen, a map of 64 by 64 cells, then its 8-bit graphics, palettes and map uploaded, the song started when it differs from the one playing, and no room handlers (RoomHandlerNone).",
     "PlayerCameraFollow": "Keeps the player inside the room and moves the camera with it (camera_lock not 0: does nothing).",
     "PlayerFollowObject": "Puts the hero at the position of object X every other frame, by bit 0 of its spawn record's flags against bit 0 of $0108. The arena fighters and other scenes carry the hero along with it.",
     "RoomBufferRoutinesObject": "Each frame, unless tile animations are paused or a sprite upload waits, runs the routines named by the record's pointers, with targets $7E:9800, $7E:9840, $7E:9C00 and on.",
