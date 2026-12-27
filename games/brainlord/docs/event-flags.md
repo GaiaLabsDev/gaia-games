@@ -87,7 +87,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 17 (`$011`) | `text_1746B7` | – | `text_174C1F`, `text_174C73` |
 | 18 (`$012`) | `text_17627F` | – | `text_17636C` |
 | 19 (`$013`) | – | – | `text_172EC1`, `text_1746B7`, `text_174CCC` |
-| 20 (`$014`) | `event_list_051374` | – | `kashian_hey_dont_look`, `kashian_you_are_very_rude`, `rein_strange_isnt_it_there`, `ferris_what_you_came_here` and 2 more |
+| 20 (`$014`) | `tower_1_events_a` | – | `kashian_hey_dont_look`, `kashian_you_are_very_rude`, `rein_strange_isnt_it_there`, `ferris_what_you_came_here` and 2 more |
 | 21 (`$015`) | `text_177823` | – | `kashian_did_you_see_what`, `barness_maybe_this_building_was`, `text_177803`, `text_177823` |
 | 22 (`$016`) | `text_inn_morning_record_ask`, `text_1710AB`, `text_171109` | – | `rein_strange_isnt_it_there`, `barness_its_said_that_long` |
 | 23 (`$017`) | `text_17E129` | – | `text_17BF59`, `text_17DFED`, `SpawnType3B` |
@@ -115,7 +115,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 46 (`$02E`) | `text_17DC1B` | `text_17DF5F` | `text_17DB13` |
 | 47 (`$02F`) | `text_17DB81` | `text_17DF5F` | `text_17DB13`, `text_17DBAB` |
 | 48 (`$030`) | `text_170214`, `text_17029F`, `text_174E09` | – | `text_170263`, `text_173C98` |
-| 49 (`$031`) | `ruins_1_common_events`, `event_list_051F05` | – | `text_170C51`, `text_170C95`, `text_173943` |
+| 49 (`$031`) | `ruins_1_common_events`, `ruins_1_events_c` | – | `text_170C51`, `text_170C95`, `text_173943` |
 | 50 (`$032`) | `text_17B132` | – | `text_17B1CC`, `text_17B1FA`, `text_17BD01` |
 | 51 (`$033`) | `text_173D0C` | – | `text_173A66`, `text_173C98`, `text_173D94`, `text_1751CC` |
 | 52 (`$034`) | `text_173D0C` | `text_173D21` | `text_173AEA`, `text_173D21` |
@@ -136,7 +136,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 68 (`$044`) | `text_178D85` | – | `text_174F6A` |
 | 69 (`$045`) | `text_1775D0`, `text_177803` | – | `kashian_oh_you_suprised_me`, `text_1775D0`, `kashian_it_really_smells_good` |
 | 70 (`$046`) | `text_1775D0` | `text_177803` | `text_177649`, `text_1776E8` |
-| 71 (`$047`) | `event_list_051EA3`, `text_177775` | `text_1776B0` | `text_17774B` |
+| 71 (`$047`) | `ruins_1_events_b`, `text_177775` | `text_1776B0` | `text_17774B` |
 | 72 (`$048`) | `text_1776E8` | `text_177803` | `text_17770B` |
 | 73 (`$049`) | `text_17770B` | `text_177803` | `text_177729` |
 | 74 (`$04A`) | `text_177AFB` | `text_177DE1` | `text_177DBE`, `text_177DE1` |
@@ -146,7 +146,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 78 (`$04E`) | `text_17C146` | – | `text_1734E3`, `text_1750BD`, `text_175291`, `text_1753BE` and 2 more |
 | 79 (`$04F`) | `text_175A23` | – | `text_175291`, `text_1757D9`, `text_17BF59`, `text_17ED74` |
 | 80 (`$050`) | `text_17ED74` | – | `text_17ED74` |
-| 81 (`$051`) | `text_17F0AD` | – | `toronto_events`, `event_list_054D57`, `event_list_054D81`, `event_list_054E1B` and 43 more |
+| 81 (`$051`) | `text_17F0AD` | – | `toronto_events`, `toronto_interiors_events_a`, `toronto_interiors_events_b`, `toronto_interiors_events_c` and 43 more |
 | 82 (`$052`) | `text_17F0AD` | `text_178D85` | `text_178D85`, `text_178E33`, `text_178E62`, `text_178EBD` |
 | 83 (`$053`) | `text_17D389` | `text_17130D` | `text_1712A9`, `text_1712EE`, `text_shop_buy_which`, `text_shop_buy_price_ask` and 9 more |
 | 84 (`$054`) | `text_170C95` | `text_1707B5`, `text_170C0E` | `text_170806`, `text_17083B`, `text_17086A`, `text_1708A1` and 16 more |
@@ -156,7 +156,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 88 (`$058`) | `text_17DD16`, `text_17DDE0` | `text_17E471`, `text_17EAE5` | `text_17DD8F`, `text_17E413` |
 | 89 (`$059`) | `text_17DDE0`, `text_17E471` | `text_17E897` | `text_17E897` |
 | 90 (`$05A`) | `text_17EAE5` | – | `text_177BCF`, `text_177C95`, `text_177D04`, `text_179153` and 4 more |
-| 91 (`$05B`) | `text_177DE1`, `text_17E129`, `text_17F0AD` | `text_177E9D`, `text_178776`, `text_178D85` | `event_list_054D81` |
+| 91 (`$05B`) | `text_177DE1`, `text_17E129`, `text_17F0AD` | `text_177E9D`, `text_178776`, `text_178D85` | `toronto_interiors_events_b` |
 | 92 (`$05C`) | `text_17E4BF` | – | `text_17E4BF` |
 | 93 (`$05D`) | `text_177A19`, `text_17E4BF`, `text_17E543` | `text_17E687` | `text_shop_buy_sell_buy_intro`, `text_shop_buy_sell_price_ask`, `text_shop_buy_sell_no_money`, `text_shop_buy_sell_sell_intro` and 6 more |
 | 94 (`$05E`) | `text_17E770` | – | `text_17E770` |
