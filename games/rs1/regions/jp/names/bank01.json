@@ -290,7 +290,7 @@
     "80200": "formation_bg2_advance_1",
     "80377": "FormationAfterLosses",
     "80463": "FormationCellClose",
-    "80541": "formation_scripts",
+    "80541": "formation_script_main",
     "80634": "FormationStep",
     "80760": "FormationCellFind",
     "80818": "WindowRowClearPriorityOf",

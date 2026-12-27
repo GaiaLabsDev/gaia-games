@@ -775,7 +775,15 @@
                 "formation_advance_3": { "start": 80358, "end": 80369, "type": "do_script" },
                 "formation_advance_script_pointers": { "start": 80369, "end": 80377, "type": "&do_script" },
                 "FormationAfterLosses": { "start": 80377, "end": 80541, "type": "Code" },
-                "formation_scripts": { "start": 80541, "end": 80634, "type": "Byte" },
+                "formation_script_main": { "start": 80541, "end": 80549, "type": "do_script" },
+                "formation_fallen_sink": { "start": 80549, "end": 80555, "type": "do_script" },
+                "formation_monster_sink": { "start": 80555, "end": 80560, "type": "do_script" },
+                "formation_map_upload_loop": { "start": 80560, "end": 80572, "type": "do_script" },
+                "formation_script_alt": { "start": 80572, "end": 80579, "type": "do_script" },
+                "formation_party_window": { "start": 80579, "end": 80600, "type": "do_script" },
+                "formation_unit_refresh": { "start": 80600, "end": 80602, "type": "do_script" },
+                "formation_brightness_flash": { "start": 80602, "end": 80629, "type": "do_script" },
+                "formation_palette_fade": { "start": 80629, "end": 80634, "type": "do_script" },
                 "FormationStep": { "start": 80634, "end": 80818, "type": "Code" }
             }
         },

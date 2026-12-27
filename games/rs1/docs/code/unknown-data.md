@@ -40,7 +40,7 @@ Since 2026-12-26 (plan item M1.2) many rows below are settled: their parts are n
 | `bank1c_tail_padding` | system/unread_name_tables_tail | $1C:FF80 | 128 | 0.30 | Byte | fill with 6 other byte(s): 95% $FF | 128-byte bank-$1C tail at $1C:FF80-$1C:FFFF: 122 bytes $FF, 5 zero bytes and one stray $04 at file 0xE7FFF ($1C:FFFF); residual padding, no reader. |
 | `event_servants_f8_battles` | system/event_scripts | $1D:BEB4 | 120 | 4.22 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `sprite_window_open_script` | system/display_object_windows | $02:9C67 | 100 | 4.22 | Byte | the code builds a pointer to it (display_object_windows), but its layout is not known |  |
-| `formation_scripts` | system/formation_grid | $02:BA9D | 93 | 4.43 | Byte | the code builds a pointer to it (formation_grid), but its layout is not known |  |
+| `formation_script_main` | system/formation_grid | $02:BA9D | 93 | 4.43 | Byte | the code builds a pointer to it (formation_grid), but its layout is not known |  |
 | `wobble_offsets` | system/actor_slots | $02:AB59 | 88 | 5.13 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `start_script_2` | system/display_engine_start | $02:C0EF | 81 | 4.62 | Byte | the code builds a pointer to it (display_engine_start), but its layout is not known |  |
 | `command_pool_gap_1c_e5dd0` | system/item_technique_name_table | $1C:DDD0 | 80 | 0.00 | Byte | fill: all $FF | 80-byte $FF padding at $1C:E5D0-$1C:E61F between the item/technique name table (ends 0xE4A20-0xE5DCF) and the 80-slot technique-name table (starts 0xE5E20). 80/80 bytes are $FF. |
