@@ -1,6 +1,7 @@
 {
     "197651": "Position of the followed object, Y offset +$50",
     "197672": "X speed added up in +$30; its high byte moves it",
+    "197700": "Screen position",
     "197704": "Height from its move script word",
     "197722": "Screen Y = sort Y minus the height",
     "197731": "Priority $10: AnimDraw2Call, else Anim2Draw",
@@ -330,6 +331,10 @@
     "238513": "Sprites of the new direction",
     "238521": "Walk animation of the new direction",
     "238538": "its body box, set in world coordinates",
+    "238696": "Removed when far off screen; drawn",
+    "238707": "Waits until its sprites are uploaded",
+    "238715": "Hit animation",
+    "238732": "Next: SkeletonAfterHitAnim1",
     "241344": "Removed when far off screen",
     "241351": "The jades react to it; then it is drawn",
     "241359": "Hit this frame: EnemyHitStep",
