@@ -594,7 +594,7 @@
     "RandomRange": "Returns a random number from $1207 to $1208 (D = $1200). The seed at $1210 becomes seed*3 + step, and the step at $1211 counts 0 to 14.",
     "RandomRangeCore": "A random number from randomMin to randomMax: randomSeed = seed * 3 + randomStep (the step counts 0 to 14), then seed modulo (max - min + 1) + min. A range of 256 returns the seed as it is.",
     "ReadJoypads": "Waits for the auto-read to finish, then stores JOY1 at $1200 and JOY2 at $1213 (D = $1200).",
-    "RecordsClearAll": "Clears $0000-$11FF, sets +$0C = $8000 in the records at $80, $100, $180 and $200, clears $000C and sets $119D to 1. Called from TextSys_SetSex; probably new game setup.",
+    "RecordsClearAll": "Clears $0000-$11FF, then sets +$0C to $8000 (the free mark) in the five records at $80, $100, $180, $200 and $280, clears $000C and sets $119D to 1. Called from TextSys_SetSex; probably new game setup.",
     "Reset": "Power-on and reset vector. Native mode, 16-bit X, forced blank, stack at $1F1F, DB = $00, D = $1200; clears the sound command, sets up the hardware (InitHardware) and enters the title through TitleFarJump_Boot.",
     "RunFieldCommand_Far": "Long entry (JSL) to FieldCommandDispatch: the field main loop and the text script dispatch run field command $15F0 through it.",
     "RunFrameExit": "Tail of the frame routine: runs the VRAM DMA service and restores the registers it saved.",
