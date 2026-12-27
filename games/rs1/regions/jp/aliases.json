@@ -445,6 +445,7 @@
     "display_object_lookup_tables": "formation_tables",
     "display_object_lookup_words": "formation_fixed",
     "display_object_records": "backdrop_records",
+    "display_object_unread_c6b8": "backdrop_map_c6b8",
     "display_unread_data": "monster_data",
     "do_script_011CA0": "sprite_window_close_script",
     "do_script_013114": "actor_row1_script",

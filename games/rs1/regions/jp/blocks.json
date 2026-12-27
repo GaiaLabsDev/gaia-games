@@ -1404,7 +1404,13 @@
                 "backdrop_tile_sets": { "start": 999016, "end": 999032, "type": "Byte" },
                 "backdrop_blocks": { "start": 999032, "end": 1001080, "type": "Byte" },
                 "display_object_descriptor_table": { "start": 1001080, "end": 1001144, "type": "Byte" },
-                "display_object_unread_c6b8": { "start": 1001144, "end": 1003768, "type": "Byte" }
+                "backdrop_map_c6b8": { "start": 1001144, "end": 1001569, "type": "Byte" },
+                "backdrop_map_c861": { "start": 1001569, "end": 1002438, "type": "Byte" },
+                "backdrop_map_cbc6": { "start": 1002438, "end": 1002646, "type": "Byte" },
+                "backdrop_map_cc96": { "start": 1002646, "end": 1002887, "type": "Byte" },
+                "backdrop_map_cd87": { "start": 1002887, "end": 1003380, "type": "Byte" },
+                "backdrop_map_cf74": { "start": 1003380, "end": 1003764, "type": "Byte" },
+                "backdrop_maps_pad": { "start": 1003764, "end": 1003768, "type": "Byte" }
             }
         },
         "display_objects": {
