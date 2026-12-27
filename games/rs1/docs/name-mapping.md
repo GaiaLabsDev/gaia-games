@@ -365,8 +365,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank15_palette_8000` | 0x0A8000 |  | pal_battle_sprites |
 | `bank15_palette_b160` | 0x0AB160 |  | pal_battle_status_icons |
 | `bank15_palette_b180` | 0x0AB180 |  | pal_15_b180, open |
-| `field_bg_palettes` | 0x0AB840 |  | pal_tile_animation |
-| `bank15_palette_ba40` | 0x0ABA40 |  | pal_15_ba40, open |
+| `field_bg_palettes` | 0x0AB840 |  | pal_tile_animation and pal_15_ba40, joined 2026-12-27: 16 sets of $100 bytes |
 | `bank15_palette_c840` | 0x0AC840 |  | pal_ending_sprites |
 | `bank15_palette_c940` | 0x0AC940 |  | pal_15_c940, open |
 | `bank15_tiles_ca40` | 0x0ACA40 |  | gfx_15_ca40, open |
