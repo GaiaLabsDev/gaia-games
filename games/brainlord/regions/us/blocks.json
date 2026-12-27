@@ -1349,9 +1349,9 @@
                 "accessories_table_0601F2": { "start": 393714, "end": 393744, "type": "@equipment" },
                 "keys_table_060210": { "start": 393744, "end": 393936, "type": "@key_item" },
                 "jades_table_0602D0": { "start": 393936, "end": 394056, "type": "@item" },
-                "weapons_table_060348": { "start": 394056, "end": 394149, "type": "@equipment" },
-                "armor_table_0603A5": { "start": 394149, "end": 394179, "type": "@equipment" },
-                "helmets_table_0603C3": { "start": 394179, "end": 394209, "type": "@equipment" },
+                "weapon_records_by_id": { "start": 394056, "end": 394149, "type": "@equipment" },
+                "armor_records_by_id": { "start": 394149, "end": 394179, "type": "@equipment" },
+                "helmet_records_by_id": { "start": 394179, "end": 394209, "type": "@equipment" },
                 "shield_records_by_id": { "start": 394209, "end": 394239, "type": "@equipment" },
                 "magic_records_by_id": { "start": 394239, "end": 394332, "type": "@magic" },
                 "dictionary_words": { "start": 394332, "end": 394668, "type": "@Text!" },
@@ -1407,7 +1407,7 @@
                 "title_mode7_palettes": { "start": 415642, "end": 415658, "type": "palette_list" },
                 "cutscene_065_room": { "start": 415658, "end": 415713, "type": "room_header" },
                 "new_game_map_entries": { "start": 415713, "end": 416633, "type": "map_entry" },
-                "return_point_rooms_065B79": { "start": 416633, "end": 416635, "type": "Byte" },
+                "inn_return_point_rooms": { "start": 416633, "end": 416635, "type": "Byte" },
                 "return_point_table": { "start": 416635, "end": 417025, "type": "return_point" },
                 "tile_anim_065D01": { "start": 417025, "end": 417040, "type": "tile_anim" },
                 "tile_upload_065D10": { "start": 417040, "end": 417050, "type": "tile_upload" },
@@ -1441,7 +1441,7 @@
                 "tile_upload_0661AF": { "start": 418223, "end": 418238, "type": "tile_upload" },
                 "tile_anim_0661BE": { "start": 418238, "end": 418253, "type": "tile_anim" },
                 "tile_upload_0661CD": { "start": 418253, "end": 418263, "type": "tile_upload" },
-                "tile_anim_0661D7": { "start": 418263, "end": 418311, "type": "tile_anim" },
+                "fields_tile_anim": { "start": 418263, "end": 418311, "type": "tile_anim" },
                 "tile_upload_066207": { "start": 418311, "end": 418371, "type": "tile_upload" },
                 "field_tile_anim": { "start": 418371, "end": 418422, "type": "tile_anim" },
                 "tile_upload_066276": { "start": 418422, "end": 418472, "type": "tile_upload" },
@@ -1461,7 +1461,7 @@
                 "dragon_scene_entry": { "start": 419234, "end": 419257, "type": "map_entry" },
                 "restaurant_palettes": { "start": 419257, "end": 419265, "type": "palette_list" },
                 "restaurant_room": { "start": 419265, "end": 419320, "type": "room_header" },
-                "map_entry_0665F8": { "start": 419320, "end": 419343, "type": "map_entry" }
+                "restaurant_entry": { "start": 419320, "end": 419343, "type": "map_entry" }
             }
         },
         "icon_palettes": {
