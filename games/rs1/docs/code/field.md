@@ -55,6 +55,22 @@ After an event FieldReloadAfterEvent can hide the NPC that ran it and reload the
 
 Up to 31 NPCs per map. NpcsDrawAll draws each with 4 sprites by facing and walk frame; NpcPath_RunAll moves them along their paths, four per call. The first slots can hold the party members (PartyNpcsSetup). The leader is drawn by LeaderDraw. Party paths (field_party_path) are scripted walks of the party, used by events and map entries.
 
+The sprites themselves are written by small routines that each set the four OAM entries of one pose: NpcOamWriteDown/Up (the tiles chosen by the caller), NpcOamWriteLeftA/B and RightA/B (fixed tiles, right is left mirrored), their Alt versions for NPCs with $143E bit 7, and LeaderOamWrite0A-3B for the leader (by partyFacingSpeed bits 4-5 and the walk frame).
+
+An NPC comes from the `_objects` list of its map record (MapRecordLoad). Each entry is a `map-object` of nine bytes and a path:
+
+| Byte | Goes to | Meaning |
+|---|---|---|
+| 0 | | Story flag nibble n: nibble n of storyFlags (byte n / 2, the high nibble when n is even) |
+| 1 | | Range: the NPC is placed only when high nibble <= flag value <= low nibble |
+| 2, 3 | npcX, npcY | Tile position (not set when fieldRunFlags bit 7 is set) |
+| 4 | $143E | Facing in bits 0-1, movement in bits 2-3 (0: no path), bit 7 the Alt sprite routines |
+| 5 | $145D | Graphics block in bits 0-4 (below $18 from the map's tileset), bit 5 one frame only |
+| 6, 7 | $147C | Event word, started when the leader walks into the NPC or talks to it |
+| 8 | $7E:A400 + slot * 16 | Length of the path, then that many path bytes (NpcPathStep); 0 gives the path $01, $F1 |
+
+`map-object-copy` ($FE, range, x, y) places another copy of the NPC placed last, tested against the flag nibble of the entry before. $FF ends the list.
+
 ## Routines
 
 | Routine | Block | What it does |
