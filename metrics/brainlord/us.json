@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "1ec032d4ff70d5ecaad4c676333f73b55cac38e1",
+  "folder": "f1d925cead6570e34cfa9ced8a9d1545727a56df",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -24,8 +24,8 @@
     "ofUnits": 10833,
     "code": {"bytes":80067,"of":199027},
     "data": {"bytes":1185235,"of":1329336},
-    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":667},
-    "thin": 521,
+    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":666},
+    "thin": 522,
     "onlyName": 40,
     "through": {"pieces":21,"leaves":1750,"records":1572,"texts":104},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -473,6 +473,7 @@
       {"name":"EnemyWander8Sub","at":205518,"bytes":109,"why":"the note has 4 word(s), the floor is 15","refs":1},
       {"name":"DebugMenuSoundInput","at":123887,"bytes":108,"why":"the note has 7 word(s), the floor is 15","refs":1},
       {"name":"DebugMenuRecordInput","at":124445,"bytes":108,"why":"the note has 7 word(s), the floor is 15","refs":1},
+      {"name":"DebugMenuMemory","at":126338,"bytes":108,"why":"the note has 10 word(s), the floor is 15","refs":1},
       {"name":"ItemWarpGate","at":42056,"bytes":107,"why":"the note has 2 word(s), the floor is 15","refs":1},
       {"name":"ItemDebugWarpGate","at":43666,"bytes":107,"why":"the note has 2 word(s), the floor is 15","refs":1},
       {"name":"NameEntryTextStartStep","at":150639,"bytes":105,"why":"the note has 4 word(s), the floor is 15","refs":2},
@@ -506,8 +507,7 @@
       {"name":"TextDrawChar","at":183644,"bytes":90,"why":"the note has 6 word(s), the floor is 15","refs":2},
       {"name":"ShowConnectedBlank","at":209059,"bytes":90,"why":"the note has 6 word(s), the floor is 15","refs":1},
       {"name":"SaveDataNameEntryInput","at":1311153,"bytes":90,"why":"the note has 14 word(s), the floor is 15","refs":2},
-      {"name":"ItemPageWindowOpen","at":141973,"bytes":88,"why":"the note has 7 word(s), the floor is 15","refs":3},
-      {"name":"LaserTurretSpawn","at":1344747,"bytes":88,"why":"the note has 7 word(s), the floor is 15","refs":2}
+      {"name":"ItemPageWindowOpen","at":141973,"bytes":88,"why":"the note has 7 word(s), the floor is 15","refs":3}
     ],
     "onlyName": [
       {"name":"spritegfx_0FE000","at":1040384,"bytes":8192,"why":"no name of its own","refs":29},
