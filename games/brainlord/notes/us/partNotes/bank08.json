@@ -49,7 +49,7 @@
     "MapUnpackLayer2": "Unpacks the map of layer 2 the same way.",
     "Mode7ScreenLoad": "Loads a Mode 7 screen.",
     "PlayerCameraFollow": "Keeps the player inside the room and moves the camera with it (camera_lock not 0: does nothing).",
-    "PlayerFollowObject": "The player gets the position of this object.",
+    "PlayerFollowObject": "Puts the hero at the position of object X every other frame, by bit 0 of its spawn record's flags against bit 0 of $0108. The arena fighters and other scenes carry the hero along with it.",
     "RoomBufferRoutinesObject": "Each frame, unless tile animations are paused or a sprite upload waits, runs the routines named by the record's pointers, with targets $7E:9800, $7E:9840, $7E:9C00 and on.",
     "RoomBufferRoutinesStart": "Called by RoomLoad when room header +48 is not 0 (in no room of the game): copies $800 bytes from the first pointer of that record to $7E:9800 and spawns RoomBufferRoutinesObject with the rest of the record.",
     "RoomColorMathAll": "Room routine of most rooms: color math on for layer 1 and the backdrop ($93), main screen layers 1, 2, 3 and sprites ($17), no subscreen and no scroll effect.",
