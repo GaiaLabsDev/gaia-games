@@ -1,0 +1,4 @@
+{
+    "QueueAreaTileVramDma": "QueueAreaTileVramDma appends an 8-byte VRAM DMA entry at $0500 indexed by vramDmaList1Offset: VMAIN $80, VRAM $58C0, size $0680, source $7F:B980, then advances the offset. ClearAreaTileBuffer ($1E2965) clears $7FB800-$7FBFFF; ClearAreaTileBufferHigh ($1E297C) clears $7FBB00-$7FBFFF.",
+    "RandomNext": "Advances the pseudorandom state held at $009C-$009D with 16-bit shifts and additions, then returns the next random byte in A. Called by the stage loop, map hooks and many gameplay routines."
+}

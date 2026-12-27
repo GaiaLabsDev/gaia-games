@@ -1,0 +1,6 @@
+{
+    "1970251": "Advance the RNG state at $009C-$009D and return a byte in A",
+    "1976630": "Queue the fixed $0680-byte VRAM DMA from $7FB980 to VRAM $58C0",
+    "1976677": "Clear the full $7FB800 tile buffer",
+    "1976700": "Clear the upper half $7FBB00-$7FBFFF"
+}

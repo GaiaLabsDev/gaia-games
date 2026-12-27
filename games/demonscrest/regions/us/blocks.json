@@ -304,13 +304,28 @@
         },
         "chunk_028000": {
             "parts": {
-                "binary_028000": { "start": 163840, "end": 170522, "type": "Binary" },
+                "Mode7EffectInit": { "start": 163840, "end": 164416, "type": "Code" },
+                "binary_028240": { "start": 164416, "end": 170522, "type": "Binary" },
                 "code_029A1A": { "start": 170522, "end": 170558, "type": "Code" },
                 "binary_029A3E": { "start": 170558, "end": 170771, "type": "Binary" },
                 "code_029B13": { "start": 170771, "end": 170833, "type": "Code" },
                 "QueueAreaVramDma": { "start": 170833, "end": 170890, "type": "Code" },
                 "AreaInitDefault": { "start": 170890, "end": 172618, "type": "Code" },
-                "binary_02A24A": { "start": 172618, "end": 175471, "type": "Binary" },
+                "MapAreaSharedInit": { "start": 172618, "end": 172974, "type": "Code" },
+                "word_02A3AE": { "start": 172974, "end": 172986, "type": "Word" },
+                "code_02A3BA": { "start": 172986, "end": 173161, "type": "Code" },
+                "word_02A469": { "start": 173161, "end": 173185, "type": "Word" },
+                "code_02A481": { "start": 173185, "end": 173702, "type": "Code" },
+                "word_02A686": { "start": 173702, "end": 173734, "type": "Word" },
+                "code_02A6A6": { "start": 173734, "end": 174263, "type": "Code" },
+                "word_02A8B7": { "start": 174263, "end": 174277, "type": "Word" },
+                "code_02A8C5": { "start": 174277, "end": 174466, "type": "Code" },
+                "word_02A982": { "start": 174466, "end": 174472, "type": "Word" },
+                "code_02A988": { "start": 174472, "end": 174576, "type": "Code" },
+                "word_02A9F0": { "start": 174576, "end": 174594, "type": "Word" },
+                "code_02AA02": { "start": 174594, "end": 174749, "type": "Code" },
+                "word_02AA9D": { "start": 174749, "end": 174763, "type": "Word" },
+                "code_02AAAB": { "start": 174763, "end": 175471, "type": "Code" },
                 "AreaInitArea11": { "start": 175471, "end": 175747, "type": "Code" },
                 "binary_02AE83": { "start": 175747, "end": 196608, "type": "Binary" }
             }
@@ -588,8 +603,10 @@
         "chunk_1E0000": {
             "parts": {
                 "binary_1E0000": { "start": 1966080, "end": 1970251, "type": "Binary" },
-                "code_1E104B": { "start": 1970251, "end": 1970275, "type": "Code" },
-                "binary_1E1063": { "start": 1970275, "end": 1998848, "type": "Binary" }
+                "RandomNext": { "start": 1970251, "end": 1970275, "type": "Code" },
+                "binary_1E1063": { "start": 1970275, "end": 1976630, "type": "Binary" },
+                "QueueAreaTileVramDma": { "start": 1976630, "end": 1976722, "type": "Code" },
+                "binary_1E2992": { "start": 1976722, "end": 1998848, "type": "Binary" }
             }
         },
         "chunk_1E8000": {
