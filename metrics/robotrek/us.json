@@ -9,7 +9,7 @@
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1569247,"of":1572864,"binary":3617},
-  "verified": {"bytes":1486274,"byTrace":44634,"byReference":1381426,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1486274,"byTrace":50312,"byReference":1375748,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "named": {"labels":904,"of":12298},
@@ -96,6 +96,7 @@
   "unreferenced": {"places":115,"bytes":2483},
   "traces": [
     "us-boot-intro.json",
+    "us-us-menus.json",
     "us-warp-sweep.json"
   ],
   "cells": [
