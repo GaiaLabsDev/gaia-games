@@ -190,7 +190,7 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 | 17 | `ShowNextCredit` | Credits line emit |
 | 17 | `ShowNextCreditWhenReady` | Credits wait |
 | 16 | `CreditSceneIntro` | Credits setup |
-| 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `code_03F4B0` | Scene-local shared beats |
+| 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `CallReinforcements` | Scene-local shared beats |
 | 5 | `code_06C35C` | Mansion shared FX |
 | 2 | `code_06A924` | Litho find beat |
 

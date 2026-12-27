@@ -2,7 +2,10 @@
   "unreleased": {
     "actor_03CF16": "battle_enemy_keep_distance",
     "actor_03CFD2": "battle_enemy_lob_shot",
+    "actor_03D200": "battle_enemy_hit_and_back_off",
     "actor_03D451": "battle_enemy_shot_or_barrage",
+    "actor_03DECF": "battle_enemy_shoot_or_call_help",
+    "actor_03DF51": "battle_enemy_two_shots_or_call_help",
     "actor_03E148": "battle_enemy_shoot_from_afar",
     "actor_03E2ED": "battle_enemy_shoot_and_retreat",
     "actor_03E7B2": "battle_enemy_steps_2B",
@@ -331,6 +334,7 @@
     "code_03AD60": "ActorScriptReturn",
     "code_03AD9C": "AttackWithSlotItem",
     "code_03B9F8": "BattleEnemyDefeated",
+    "code_03F4B0": "CallReinforcements",
     "code_03FB43": "MapEnemyAfterBattle",
     "code_03FC2C": "OpenEnemyDrop",
     "code_03FC7B": "TouchEnemyDrop",
