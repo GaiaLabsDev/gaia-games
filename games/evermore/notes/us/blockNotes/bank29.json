@@ -1,0 +1,3 @@
+{
+    "sprite_tiles_16x16_e9": "256 16x16 sprite tiles of bank $E9, by directory index (the file holds them in ROM order; each directory entry names its tile's place), labelled with the character records whose animations reach them (character_table +$32 → object_script_table → object scripts → frames; scripts/analysis/sprite-tiles-by-character.mjs). \"an object script, no character record\": the animation is started some other way (opcode $78 and its table at $C4:3C92, or code), not traced to a character yet. \"no object script\": no object script reaches the tile; what uses it is not known.\n$1000-$10FF (256): no object script"
+}
