@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "64f5fa35881e3a6595d7f9feba983fed152aaf4e",
+  "folder": "53c848e37eb2b3a1f8302b4146bfc794d294babb",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
@@ -12,8 +12,8 @@
   "verified": {"bytes":1018819,"byTrace":30173,"byReference":985760,"byCheck":100,"byReview":2786,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":3549,"of":6093},
-    "described": {"blocks":135,"ofBlocks":136,"routines":2733,"ofRoutines":3340},
+    "named": {"labels":3587,"of":6093},
+    "described": {"blocks":135,"ofBlocks":136,"routines":2788,"ofRoutines":3340},
     "reviewed": {"bytes":2786,"people":0,"agents":2786}
   },
   "agreement": null,
@@ -44,7 +44,7 @@
     "sfx": {"bytes":54894,"mapped":54894,"verified":54894,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":33,"unnamedRefs":0},
     "snow_mountain": {"bytes":15177,"mapped":15177,"verified":15177,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0},
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0},
-    "st_elles": {"bytes":15023,"mapped":15023,"verified":15023,"named":283,"of":536,"noted":230,"routines":445,"reviewed":0,"parts":78,"unnamedRefs":501},
+    "st_elles": {"bytes":15023,"mapped":15023,"verified":15023,"named":321,"of":536,"noted":285,"routines":445,"reviewed":0,"parts":78,"unnamedRefs":461},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0},
     "system": {"bytes":275334,"mapped":252433,"verified":248391,"named":510,"of":1838,"noted":212,"routines":212,"reviewed":3,"parts":184,"unnamedRefs":1835},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0},
