@@ -1,0 +1,3 @@
+{
+    "enemy_death_smoke_gfx": "Sprite tiles of the smoke puff a dying enemy leaves (enemy_die_smoke_anim), one sheet of 1 KB, loaded by EnemyDie (enemy_drops.asm) and ObjectHelpersGfxAlloc."
+}

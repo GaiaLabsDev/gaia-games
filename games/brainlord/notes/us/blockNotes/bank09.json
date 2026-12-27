@@ -1,3 +1,5 @@
 {
-    "player_gfx": "The hero's sprite tiles, 4 bpp, 48 KB: the poses of the player character, 16x16 sprites laid out two tiles wide with their lower half 16 tiles on. The player setup (player_actions.asm) and the staff roll objects put its address into object +$1A/+$1C, the graphics pointer of a slot. Rendered 2026-12-27 (reports/render/us/spritegfx_092400_head.png)."
+    "boulder_gfx": "Sprite tiles of the rolling and sliding boulders, 2 KB: +$0000 is shared by BoulderGfxShare, ChasingBoulderGfxShare, FixedSlideBoulderGfxShare, BlockDropGfxShare2 and the Abell Ruins boss, +$0400 by CellBurstGfxShare (droog).",
+    "player_gfx": "The hero's sprite tiles, 4 bpp, 48 KB: the poses of the player character, 16x16 sprites laid out two tiles wide with their lower half 16 tiles on. The player setup (player_actions.asm) and the staff roll objects put its address into object +$1A/+$1C, the graphics pointer of a slot. Rendered 2026-12-27 (reports/render/us/spritegfx_092400_head.png).",
+    "warp_gate_gfx": "Sprite tiles of the warp gate that the text events build, one sheet of 1 KB, loaded by TextEventsGateObject and TextEventsGfxShare (text_events.asm)."
 }

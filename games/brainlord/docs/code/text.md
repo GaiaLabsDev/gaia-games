@@ -88,7 +88,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 
 One menu (`debug_main_menu`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
 
-Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). For others, such as "Option", "To whom" and "Is this OK?", the scripts find no pointer. The letters of the status display and the menus are the small font in `uigfx_080000` (`$C8:0000`).
+Some menu texts are loaded by code (HP, Power, Guard, Poison, Paralysis, Free). For others, such as "Option", "To whom" and "Is this OK?", the scripts find no pointer. The letters of the status display and the menus are the small font in `interface_gfx` (`$C8:0000`).
 
 ## Japanese ROM
 

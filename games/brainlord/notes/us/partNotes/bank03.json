@@ -176,7 +176,7 @@
     "EyePeek": "Shows itself and hurts the player on touch; at the end of the animation it hides again (EyeHiddenWait). A blow (magic, weapon or shield) does no damage here but starts EyeHitReveal.",
     "EyeRun": "One frame of the eye while EyeHop waits for its animation: despawns when far, reacts to the jades, draws both animations, and runs the hit step when hit, otherwise EyeHitCheck.",
     "EyeSpawnUnused": "Not called. Spawns EyeUnusedObject with this object in its +$60.",
-    "EyeUnusedObject": "Object spawned by EyeSpawnUnused: sprite sheet spritegfx_046C00+1000, palette $CB, eye_unused_anim; the handler goes on at loc_034425+15.",
+    "EyeUnusedObject": "Object spawned by EyeSpawnUnused: sprite sheet ice_castle_boss_gfx+1000, palette $CB, eye_unused_anim; the handler goes on at loc_034425+15.",
     "EyeUnusedStep": "Step of the unused EyeUnusedObject: draws its animation, then deletes itself.",
     "fire_ball_body_box": "Takes magic, attacks and the shield.",
     "fire_ball_bounce_hit_box": "Hurts the player while FireBallBounce runs (FireBallPlayerNearGround first).",

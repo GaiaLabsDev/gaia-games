@@ -1,0 +1,3 @@
+{
+    "text_font_gfx": "The text font, 2 bpp, 16 KB, drawn by TextDrawChar and TextDrawCharOverTile (text_engine.asm). Glyph g has its top-left tile at (g>>3)*32 + (g&7)*2: 16x16 cells with the glyph in the left 8 pixels and the lower row 16 tiles on. Every slot that the US text does not use holds one filler glyph, a vertical line; +$2200 is read by TextCallRoutineStart."
+}

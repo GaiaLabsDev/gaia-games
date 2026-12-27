@@ -1,4 +1,5 @@
 {
+    "ice_castle_boss_gfx": "Sprite tiles of the Ice Castle boss, 4 bpp, 5 KB: BossIceCastleObject loads the sheets +$0000 to +$0C00, and EyeUnusedObject (eye.asm, an object nothing spawns) names the last one, +$1000.",
     "sound_tables": "Header, sets, instruments and sample table of the sound package.\n$C4:89A4-$C4:9BBD: 75 data parts.\n\nUsed from other blocks:\n- sound_header: sound_upload\n\nSee docs/code/sound.md.",
     "sound_upload": "Upload to the sound CPU.\n$C4:8000-$C4:89A3: 52 routines, 2 data parts.\n\nUsed from other blocks:\n- SoundCall: sound_manager\n\nSee docs/code/sound.md, docs/code/text.md."
 }

@@ -1,6 +1,7 @@
 {
-    "castle_droog_rooms_gfx": "Room tiles of two places in one run, 4 bpp. +$0000-$7FFF: the four 8 KB sets of every castle room (castle_1 to castle_6 and the castle boss room). +$8000-$BFFF: the first two sets of the Droog rooms (droog_1 to droog_4) and the dragon room. tile_upload records copy rows from inside it for animated tiles (+$7000-$7980 and others), and room_buffer_routines reads +$1880.",
+    "castle_droog_rooms_gfx": "Room tiles of two places in one run, 4 bpp. +$0000-$7FFF: the four 8 KB sets of every castle room (castle_1 to castle_6 and the castle boss room). +$8000-$BFFF: the first two sets of the Droog rooms (droog_1 to droog_4) and the dragon room. tile_upload records copy rows from inside it for animated tiles (+$7000-$7980 and others), room_buffer_routines reads +$1880, a tile_block record +$B900, and the title screen objects take +$BC00 as a sprite sheet.",
     "jade_frames": "Frames of the jade objects.\n$D0:085B-$D0:13A7: 266 data parts.\n\nSee docs/code/object-types.md, docs/code/main-loop.md.",
     "jade_movement": "Movement and animation of the jade objects.\n$D0:13A8-$D0:1A33: 18 routines, 25 data parts.\n\nUsed from other blocks:\n- JadeReactBoth: 32 blocks\n- JadeMoveStep: jade_objects\n- JadePairTest: enemy_drops\n- JadePathStep: jade_objects\n- JadeResetPosition: jade_objects\n\nSee docs/code/actor-system.md, docs/code/text.md.",
-    "staff_roll_texts": "The staff roll, read by StaffRollObject2 of load event 3A.\n$D0:0000-$D0:085A: 1 data part.\n\nSee docs/code/room-loading.md."
+    "staff_roll_texts": "The staff roll, read by StaffRollObject2 of load event 3A.\n$D0:0000-$D0:085A: 1 data part.\n\nSee docs/code/room-loading.md.",
+    "title_sequence_gfx": "Sprite tiles of the title sequence, 4 bpp, 9 KB: TitleSeqStartObject (title_screen.asm) loads nine sheets of 1 KB from it, +$0000 to +$2000, into the objects of the title."
 }

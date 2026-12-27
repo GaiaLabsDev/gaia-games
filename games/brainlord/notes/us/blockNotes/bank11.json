@@ -1,3 +1,4 @@
 {
+    "falling_objects_gfx": "Sprite tiles of the falling objects of the fourth Platinum floor, one sheet of 1 KB, shared by FallingObjectsGfxShare1 to FallingObjectsGfxShare3 (platinum_4/falling_objects.asm).",
     "spritegfx_116000": "Sprite graphics in bank $D1 after toronto_gfx. +2C00 to +3CFF are the jades (jade_gfx_offsets, sent by JadeResetPosition).\nNo reader of +0000 to +2BFF was seen in the traces of 2026-12-26 (attract demo, a warp to every map entry)."
 }
