@@ -549,7 +549,7 @@
     "event_script_0EAF57": "event_effect_step_back",
     "event_script_0EAF86": "event_effect_sleep_paralysis",
     "event_script_0EAFDF": "event_effect_cling",
-    "event_script_0EB04A": "event_effect_miracle_water",
+    "event_script_0EB04A": "event_effect_miracle",
     "event_script_0EB3DD": "event_var_b2_set_2",
     "event_script_0EBA8C": "event_end",
     "event_script_0EBA8D": "event_shop_open",

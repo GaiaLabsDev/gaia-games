@@ -55,6 +55,25 @@ Scripts read ROM tables the same way they read variables. An expression computes
 
 Battle actions run an effect script chosen by their record. event_action_record_load copies the 12-byte record of action $73/$74 to $13C9-$13D4: an item below $80 from event_record_table, a spell (group $73 - $80, spell $74) from spell_entry_table, or a technique from event_block_table. Byte 9 of that record lands in $13D2, and event_action_effect_run calls entry $13D2 of event_script_jump_table (86 entries; byte 9 is at most 77 in all three tables). Seen in the emulator: in the battle state claudia_O6_11 the copy wrote $13D2 = 4 and the interpreter read entry 4. Bytes 1 and 2 of the record ($13CA, $13CB) are parameters of the effect (event_effect_hp_restore_percent heals max HP x byte 1 / 100 + byte 2), byte 3 ($13CC) the status bits an effect adds (event_status_low_add, event_status_high_add). Named effects so far: entry 0 hp_restore_percent, 1 status_cure, 3 and 4 none, 5 flee, $23 stat_raise; misses end in event_action_missed (label ミス). The copy loops are event_copy_rom_loop (from the ev_bank bank) and event_copy_7f_loop (from bank $7F).
 
+| Entry | Script | Users (record byte 9) |
+|---|---|---|
+| 0 | event_effect_hp_restore_percent | salves (きずぐすり ...) |
+| 1 | event_effect_status_cure | せきかをとく, ばんのうやく |
+| 3, 4 | event_effect_none_3, event_effect_none_4 | なにもしない; ぼうぎょ, リフレッシュドリンク (bare ev_return) |
+| 5 | event_effect_flee | にげる, マジカルシェルター |
+| 6 | event_effect_heal_spell | healing spells (いやしの…, ヒールライト, マジックヒール) |
+| 7-$0B | event_effect_weapon_attack, rapier, axe, mace, club | the weapons by kind, monster body parts |
+| $0C | event_effect_guard | shields, ぼうぎょ (bare ev_return) |
+| $0D | event_effect_element_attack | breaths, attack spells |
+| $0E, $0F | event_effect_status_high_attack, event_effect_status_low_attack | glares, scents, pollens |
+| $10, $11 | event_effect_area_attack, event_effect_wall | group spells, walls |
+| $13-$2E | burn_up, elemental, weapon_enchant, poison_cure, rain_call, earth_heal, weapon_bless, armor_bless, javelin, simulacrum, light_darkness, mist, star_dark_sword, stat_raise ($23), holy_grail, animate, slow, earthquake, life_drain, death_hand, injury, quick | spells and items with these names (see each note) |
+| $2F-$43 | neutral names | techniques whose names hold kanji |
+| $44-$4D | multi_attack, step_forward, step_back, sleep_paralysis, cling, miracle | battle commands and monster attacks |
+| $4E-$55 | neutral names, event_effect_text_0188 | reached as entry $4E + $13D2 by event_script_0EB522 (script 1 of event_script_table) |
+
+The names come from the item, spell and technique names that point at each entry (item_technique_names: items at +0, spells at +$A00, techniques at +$D20, 10 bytes each, NameString map); the notes say which scripts were read and which carry only their users' names.
+
 ## Routines
 
 | Routine | Block | What it does |
