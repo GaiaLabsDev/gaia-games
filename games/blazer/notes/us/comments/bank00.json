@@ -233,6 +233,7 @@
     "3787": "damage = attack (meta entry +0) - 1 - defense_current ($1B8E), at least 0 here",
     "3798": "Bracelet $1B64: $37 (Super) or $36 (Shield) halves the damage",
     "3813": "Minimum damage 1",
+    "3833": "The HP bar redrawn; the hero stunned",
     "3845": "Mystic Armor ($1B60 = $0D): stun counter -64 instead of -32 (longer invulnerability)",
     "3861": "Sound $04: the player is hurt",
     "3886": "Width or height with bit 3 set: one-point test (ProbeTileAtVelocity) instead of the box",
