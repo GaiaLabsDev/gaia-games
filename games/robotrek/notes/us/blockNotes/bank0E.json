@@ -1,0 +1,4 @@
+{
+    "filler_0E7FF9": "The bytes behind the packed data of spritemap_0E7DDA, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of spritemap_0E7DDA. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_0EBFF6": "The bytes behind the packed data of tilemap_0EBE65, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tilemap_0EBE65. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F)."
+}

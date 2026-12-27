@@ -1,0 +1,4 @@
+{
+    "filler_157FFD": "The bytes behind the packed data of tilemap_157DC3, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tilemap_157DC3. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_15FFFA": "The bytes behind the packed data of tileset_15FA0A, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tileset_15FA0A. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F)."
+}

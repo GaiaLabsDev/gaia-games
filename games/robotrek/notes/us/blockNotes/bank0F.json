@@ -1,3 +1,7 @@
 {
+    "filler_0F7FF7": "The bytes behind the packed data of tilemap_0F7F88, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tilemap_0F7F88. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_0F9FF5": "The bytes behind the packed data of tilemap_0F9FCB, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tilemap_0F9FCB. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_0FBFF5": "The bytes behind the packed data of spritemap_0FBFA9, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of spritemap_0FBFA9. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_0FFFF1": "The bytes behind the packed data of bitmap_0FEE0A, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of bitmap_0FEE0A. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
     "text_dictionary": "Words that dialog text calls by number to save space (\"the \", \"you \", \"have\"): word offsets from the start of the table, then the strings. PrintDictionaryWord prints one."
 }

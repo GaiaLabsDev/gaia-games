@@ -1,0 +1,6 @@
+{
+    "filler_127FFC": "The bytes behind the packed data of spritemap_127EBB, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of spritemap_127EBB. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_129FF8": "The bytes behind the packed data of spritemap_129FAE, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of spritemap_129FAE. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_12AFEE": "The bytes behind the packed data of tileset_12A96D, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tileset_12A96D. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F).",
+    "filler_12BFFC": "The bytes behind the packed data of tileset_12BD4A, up to the next 4 KB boundary. Nothing reads them: the decoder stops at the end of tileset_12BD4A. They are leftovers of the original build, not one value: the same byte runs end other banks too (23 2F CC E1 33 1E DD, 00 06 1E E1 F7 B9 7D 6E 9F)."
+}

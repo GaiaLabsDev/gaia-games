@@ -3,14 +3,14 @@
   "game": "robotrek",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "3d548b095453e1ee21b92df69e9b726d55867d88",
+  "folder": "2f9ea4ef5e35e53eab9fde1b018ba680500d5b48",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",
   "mapped": {"bytes":1561222,"of":1572864,"binary":3430},
-  "verified": {"bytes":936259,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":893491,"disputed":314},
-  "twin": {"with":"us","bytes":893491},
+  "verified": {"bytes":965506,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":922738,"disputed":314},
+  "twin": {"with":"us","bytes":922738},
   "documented": {
     "named": {"labels":0,"of":11847},
     "described": {"blocks":0,"ofBlocks":18,"routines":0,"ofRoutines":4981},
@@ -19,7 +19,7 @@
   "agreement": {"with":"us","shared":0,"conflicts":0},
   "groups": {
     "sfx": {"bytes":162626,"mapped":162626,"verified":139398,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":52,"unnamedRefs":0},
-    "system": {"bytes":1401962,"mapped":1398532,"verified":796797,"named":0,"of":11847,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21490}
+    "system": {"bytes":1401962,"mapped":1398532,"verified":826044,"named":0,"of":11847,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21490}
   },
   "lists": {
     "disputed": [
@@ -65,7 +65,7 @@
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvtvvvtttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttt.",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvtttttttttttttttttttttttvttvvttttttvvvtvttttttttttttttttttttttttt",
-    "vvvvvvvvvvvvvvvvvtvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "ttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvv..",
     "ttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttt......vvvvvvvvvttttttttvvvvttttttttttttttttttttttttttvv",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvv.",
@@ -75,17 +75,17 @@
     "tttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvttt.",
     "ttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt..",
     "ttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvtttttttttvv.",
-    "ttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttvvvvvvvvvvvvvvvvvvvvvvvttttttttt",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "ttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttvttttttttttttttttttttttvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttvvvvvvvvvvvvvtttttttttttvvvvvttttvvvttttttttt",
-    "vvvvvvvvvvvvvvvvvvvvvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvtttttttttttttttttvvvvvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttvvvvvvvvvvvvvtttttvvvtttvvvvvttttvvvttvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvtttttvvvtttttttttvvvvvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvttvvvvvvvvttvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
-    "vvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvttvvvvvvvvvvvtvvtvvvvvvvvtvvvvttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvtvdvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvvtttvvvvvvvvvvvvvvvvvvvvvvvv"
+    "vvvvvvvvvvvttvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "vvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvtvvvvttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvdvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
   ]
 }
