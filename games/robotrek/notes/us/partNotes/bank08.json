@@ -9,6 +9,7 @@
     "LoadEffectFrame": "Reads frame $7F0D48 of animation $7F0D30 of the child sprite X from its set ($7F0DF0, bank $7F0E08) into $7F0D78 (pieces), $7F0D90 (attributes + palette offset $7F0DD8), $7F0DA8 and on; a duration of 0 ends the animation.",
     "save_location_names": "Names of the place a saved game was saved at, by the location number at $0600 of that save; read by the save slot lines through their TBL code. Entry 0 and the unused entries are location_from_start.",
     "save_slot_line_1": "Line of the save screen for a slot: the hero's name, LV and the level at $0686, then the place of the save (save_location_names by $0600). save_slot_line_2 and save_slot_line_3 are the same at rows $B and $F; save_slot_line_empty prints blanks and location_from_start (TBL index word_08DA27 = 0).",
+    "SayMiceAreCute": "Shared answer of 21 talkers in the airbase rooms and the mayor's house: shows 'Mice are cute.' (string_08E52F) and returns. Each talker jumps here when branch_if_companions ( #$0002 ) holds, in place of its own text; what companion state 2 is in play is open.",
     "speaker_names": "Names shown before a line of dialog, in colour (palette 3 for some, 2 for others) and followed by a new line; picked by DialogPrintSpeaker.",
     "UpdateExpToNext": "Finds the first level_exp entry above the experience in expHigh/expLow, starting at playerLevel, and stores the BCD difference in expToNextHigh/expToNextLow; the level reached is counted in $0000."
 }

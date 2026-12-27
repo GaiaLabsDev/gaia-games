@@ -837,7 +837,7 @@ Like `[03]` `gosub_far` **without** saving `$7F001C/1E`. Control never comes bac
 
 Tail-call into shared bank `$03`/`$04` state machines (battle/enemy exits, cave transitions into `code_04BEDE`, menu jumps to `code_04B2F8`). Prefer `[09]` over `[03]` when the current script is finished.
 
-Top targets: `code_03B715` (8), `code_03B9F8` (7), `code_04BEDE` (2).
+Top targets: `code_03B715` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
 
 ```asm
 COP [86] ( #0D, #10, #05 )
@@ -854,7 +854,7 @@ COP [09] ( @code_04BEDE )   ; goto_far — no return
 - **Source examples:**
   - `seaside_cave/cave_entrance/actor_068000.asm:56` — `@code_04BEDE`
   - `system/chunk_0B8000.asm:55` — `@code_04B2F8`
-  - `system/chunk_02E9AA.asm` — enemy → `@code_03B9F8`
+  - `system/chunk_02E9AA.asm` — enemy → `@BattleEnemyDefeated`
 
 #### COP [27] — `queue_player_script` (hijack player into a script + plant cleanup)
 
