@@ -33,7 +33,7 @@ Scene ids are `(area << 8) | scene` hex (`AA/SS`); location names use id `$1C6A`
 
 | Folder / scene key | `AA/SS` | `loc` | ROM location name (printed) | Walkthrough section | Primary actor file(s) |
 | --- | --- | --- | --- | --- | --- |
-| `up_above/greenwood_shrine` | `00/02` | `14` | GreenWood Shrine | Master's Shrine of GreenWood | Shared [`cm_npc_master_shrine_menu_00766C`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (`MetaGreenwood` type `$4C`; scene scripts live outside this group) |
+| `up_above/greenwood_shrine` | `00/02` | `14` | GreenWood Shrine | Master's Shrine of GreenWood | Shared [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (`MetaGreenwood` type `$4C`; scene scripts live outside this group) |
 | `woods_of_greenwood/woods` | `04/01` | `15` | Woods of GreenWood | Woods arrivals, theater, animals | [`gw_woods_animals_actors`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm), [`gw_woods_trio_moles_and_dreams_actors`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_trio_moles_and_dreams_actors.asm) |
 | `woods_of_greenwood/moles_hole` | `04/02` | `16` | A mole s hole | Mole hole, Monmo, ribbon ghost | `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/squirrels_house` | `04/03` | `17` | A squirrel s house | Squirrel hollows | `gw_woods_trio_moles_and_dreams_actors` |
@@ -52,7 +52,7 @@ Scene ids are `(area << 8) | scene` hex (`AA/SS`); location names use id `$1C6A`
 | --- | --- | --- |
 | [`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) | Fifteen surface animals in `04/01` | Meta types `$0D`–`$1B`; lair switches `$37`–`$72`; restaurant dog, Woodstin-Trio deer, **Red-Hot Mirror** bird, **Magic Bell** deer, Dream Rod targets |
 | [`gw_woods_trio_moles_and_dreams_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_trio_moles_and_dreams_actors.asm) | Trio, moles, Guardian, dreams, exchangers | Billy shuffle (`$0003`–`$0007`), **Soul of Light** / **Leaves**, **Green Stone** Guardian (switch `$50`), **Master's Emblem C**, **Phoenix** hint bird |
-| [`gw_lostside_marsh_actors.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_actors.asm) | Fairies, rafts, **Strange Bottle**, fire-bridge heat | Four fairy gems (`$3F`–`$41`, `$4D`); raft system `$39`–`$3C`; `gw_trigger_strange_bottle_01E47B` on tile `($0F,$15)` in Water Shrine 3 |
+| [`gw_lostside_marsh_actors.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_actors.asm) | Fairies, rafts, **Strange Bottle**, fire-bridge heat | Four fairy gems (`$3F`–`$41`, `$4D`); raft system `$39`–`$3C`; `gw_trigger_strange_bottle` on tile `($0F,$15)` in Water Shrine 3 |
 | [`gw_lostside_marsh_enemies.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_enemies.asm) | All marsh/shrine combatants | Meta types `$2C`–`$38`, `$48`–`$49`; lair pools per `data_lair_records` (world 1 range in [data-tables.md](../code/data-tables.md)) |
 | [`gw_boss_light_water_fire_statues.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_boss_light_water_fire_statues.asm) | Three-statue boss (`$3D`) | Formation lair record `$50` at `05/0A`; sequential `boss_actor` hand-off; switch `$50` frees Guardian |
 | [`gw_watching_over_world_return_prompt_texts.asm`](../../../../local/blazer/extracted/us/greenwood/gw_watching_over_world_return_prompt_texts.asm) | Shared fairy EXP / return strings | Ends most animal and fairy dialogues |
@@ -67,28 +67,28 @@ Animals use **COP 14** (appear after lair switch) or **COP 3B** (captive plea) a
 
 | Walkthrough name | Label | Where | Grant / flag | Walkthrough |
 | --- | --- | --- | --- | --- |
-| Psycho Sword | `gw_npc_squirrel_exchanger_01E005` | `04/04` | Trades for equipped **Delicious Seeds** (item `$25`) | Soul of Light |
-| Soul of Light (soul) | `gw_npc_mole_soul_of_light_01D6AB` | `04/02` / hole | Joins party; souls_flags bit `$02`, flag `$0303` | Soul of Light |
+| Psycho Sword | `gw_npc_squirrel_exchanger` | `04/04` | Trades for equipped **Delicious Seeds** (item `$25`) | Soul of Light |
+| Soul of Light (soul) | `gw_npc_mole_soul_of_light` | `04/02` / hole | Joins party; souls_flags bit `$02`, flag `$0303` | Soul of Light |
 | Ice Armor | chest `15/0C` | `04/01` | [`ChestListLoc15`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Ice Armor |
-| Leaves of GreenWood | `gw_npc_mole_soul_of_light_01D6AB` (`code_01D803`) | `04/02` | Pickup at dog bones; flag `$0304` | Leaves |
-| Light Arrow | `gw_npc_fairy_gem_light_arrow_01E540` | `05/07` | Magic item `$12`; flag `$1C07` | Lostside Part 2 |
+| Leaves of GreenWood | `gw_npc_mole_soul_of_light` (`code_01D803`) | `04/02` | Pickup at dog bones; flag `$0304` | Leaves |
+| Light Arrow | `gw_npc_fairy_gem_light_arrow` | `05/07` | Magic item `$12`; flag `$1C07` | Lostside Part 2 |
 | Mole's Ribbon | chest `16/0D` | `04/02` | [`ChestListLoc16`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Boss Preparation |
-| Shield Bracelet | `gw_npc_mole_roommate_bracelet_01DBE5` | `04/02` | After ghost takes ribbon (`$0403`) | Boss Preparation |
-| Master's Emblem C | `gw_npc_squirrel_master_emblem_c_01E1C0` | `04/03` | Item `$2C`; flag `$1A02` | Boss Preparation |
-| Green Stone | `gw_npc_guardian_of_the_woods_01D4F9` | `04/01` | After boss switch `$50`; flag `$0507` | Conclusion |
-| Strange Bottle | `gw_trigger_strange_bottle_01E47B` | `05/04` | Hidden tile; flag `$0906` | Lostside Part 1 |
-| Red-Hot Mirror | `gw_npc_bird_shy_red_hot_mirror_01BDE5` | `04/01` | Item `$32` if Phoenix (`$18`) not owned | Spirit Monsters hook (bird freed Light Shrine lair `$37`) |
-| Magic Bell | `gw_npc_deer_master_emblems_01BF32` (fairy child) | `04/01` | All emblems `$2A`–`$31` → item `$40` | sidequests.md (collection starts here) |
+| Shield Bracelet | `gw_npc_mole_roommate_bracelet` | `04/02` | After ghost takes ribbon (`$0403`) | Boss Preparation |
+| Master's Emblem C | `gw_npc_squirrel_master_emblem_c` | `04/03` | Item `$2C`; flag `$1A02` | Boss Preparation |
+| Green Stone | `gw_npc_guardian_of_the_woods` | `04/01` | After boss switch `$50`; flag `$0507` | Conclusion |
+| Strange Bottle | `gw_trigger_strange_bottle` | `05/04` | Hidden tile; flag `$0906` | Lostside Part 1 |
+| Red-Hot Mirror | `gw_npc_bird_shy_red_hot_mirror` | `04/01` | Item `$32` if Phoenix (`$18`) not owned | Spirit Monsters hook (bird freed Light Shrine lair `$37`) |
+| Magic Bell | `gw_npc_deer_master_emblems` (fairy child) | `04/01` | All emblems `$2A`–`$31` → item `$40` | sidequests.md (collection starts here) |
 
 ### Notable NPCs and set pieces
 
 | Name | Label | Where | Notes |
 | --- | --- | --- | --- |
-| Woodstin-Trio (Billy) | `gw_npc_squirrel_billy_01D045`, `gw_npc_deer_woodstin_trio_01BB3F`, `gw_npc_dog_woodstin_trio_01D2F3` | `04/01` | Medical Herb prize; event flags `$0000`–`$0007` |
-| Turbo / grave bird | `gw_npc_bird_turbo_grave_01C98A`, `gw_npc_turbo_ghost_01E2FB` | `04/01`, `04/05` | Dream Rod; raft hint after ghost (`$0402`) |
-| Monmo | `gw_npc_mole_monmo_01DDB7` | `04/01` → hole `$72` | Flag `$0307` at home tile |
-| Phoenix hint | `gw_npc_bird_phoenix_hint_01D615` | `04/01` | Switch `$64` (Metal Scorpion lair, Fire Shrine) | items.md Phoenix quest |
-| Fairy EXP | `gw_npc_fairy_gem_exp_150_01E4C3`, `gw_npc_fairy_gem_exp_180_01E510` | `05/01`, `05/03` | 150 / 180 EXP; flags `$1C05`, `$1C06` |
+| Woodstin-Trio (Billy) | `gw_npc_squirrel_billy`, `gw_npc_deer_woodstin_trio`, `gw_npc_dog_woodstin_trio` | `04/01` | Medical Herb prize; event flags `$0000`–`$0007` |
+| Turbo / grave bird | `gw_npc_bird_turbo_grave`, `gw_npc_turbo_ghost` | `04/01`, `04/05` | Dream Rod; raft hint after ghost (`$0402`) |
+| Monmo | `gw_npc_mole_monmo` | `04/01` → hole `$72` | Flag `$0307` at home tile |
+| Phoenix hint | `gw_npc_bird_phoenix_hint` | `04/01` | Switch `$64` (Metal Scorpion lair, Fire Shrine) | items.md Phoenix quest |
+| Fairy EXP | `gw_npc_fairy_gem_exp_150`, `gw_npc_fairy_gem_exp_180` | `05/01`, `05/03` | 150 / 180 EXP; flags `$1C05`, `$1C06` |
 
 ### Chest treasures (walkthrough checklist)
 
@@ -111,21 +111,21 @@ Stats below are **walkthrough** HP / EXP from 03-greenwood.md and enemy-bestiary
 
 | Walkthrough name | HP, EXP (guide) | Meta type · actor label | Confidence | Note |
 | --- | --- | --- | --- | --- |
-| Water Lizard | 10, 10 | w1:`$2C` · `gw_enemy_water_lizard_0FB0F5` | A | Marsh + Water Shrine placements |
-| Mud Man | 12, 11 | w1:`$2D` · `gw_enemy_mud_man_0FB302` | A | |
-| Walking Plant | 6, 12 | w1:`$2E` · `gw_enemy_walking_plant_0FB348` | A | Vine children via COP 85 |
-| Stone Statue | 13, 12 | w1:`$2F` · `gw_enemy_stone_statue_0FB433` | A | |
-| Purple Flower | 3, 6 | w1:`$30` · `gw_enemy_purple_flower_0FB561` | A | |
+| Water Lizard | 10, 10 | w1:`$2C` · `gw_enemy_water_lizard` | A | Marsh + Water Shrine placements |
+| Mud Man | 12, 11 | w1:`$2D` · `gw_enemy_mud_man` | A | |
+| Walking Plant | 6, 12 | w1:`$2E` · `gw_enemy_walking_plant` | A | Vine children via COP 85 |
+| Stone Statue | 13, 12 | w1:`$2F` · `gw_enemy_stone_statue` | A | |
+| Purple Flower | 3, 6 | w1:`$30` · `gw_enemy_purple_flower` | A | |
 | Bee / Purple Flower's Bee | 3, 6 | w1:`$30` child `code_0FB57F` | B | Same stats in ROM; walkthrough splits names (OQ-I004-11, OQ-I004-15) |
-| Spirit Ball | 40, 1100 | w1:`$33` · `gw_enemy_spirit_ball_0FB5E3` | A | Immunity `$0800` until Spirit Sword |
-| Ghost Head | 8, 14 | w1:`$35` · `gw_enemy_ghost_head_0FB695` | A | |
-| Green Lizard Man | 8, 14 | w1:`$37`/`$38` · `gw_enemy_lizard_man_chaser_0FB898`, `gw_enemy_lizard_man_wanderer_0FB8DE` | B | ROM 12/12 and 15/15 EXP vs guide 8/14 (OQ-I035-1) |
-| Fire Man | 12, 13 | w1:`$48` · `gw_enemy_fire_man_0FB9D6` | A | |
-| Metal Scorpion | 30, 350 | w1:`$49` · `gw_enemy_metal_scorpion_0FBABC` | A | Metal bit `$0400`; Psycho Sword paralyze |
-| *(floor spears)* | — | w1:`$31` · `gw_enemy_floor_spears_0FB59C` | U | Water Shrine only; no bestiary row (OQ-I035-2) |
+| Spirit Ball | 40, 1100 | w1:`$33` · `gw_enemy_spirit_ball` | A | Immunity `$0800` until Spirit Sword |
+| Ghost Head | 8, 14 | w1:`$35` · `gw_enemy_ghost_head` | A | |
+| Green Lizard Man | 8, 14 | w1:`$37`/`$38` · `gw_enemy_lizard_man_chaser`, `gw_enemy_lizard_man_wanderer` | B | ROM 12/12 and 15/15 EXP vs guide 8/14 (OQ-I035-1) |
+| Fire Man | 12, 13 | w1:`$48` · `gw_enemy_fire_man` | A | |
+| Metal Scorpion | 30, 350 | w1:`$49` · `gw_enemy_metal_scorpion` | A | Metal bit `$0400`; Psycho Sword paralyze |
+| *(floor spears)* | — | w1:`$31` · `gw_enemy_floor_spears` | U | Water Shrine only; no bestiary row (OQ-I035-2) |
 | *(unused still/turret)* | — | w1:`$34`/`$36` in `gw_enemies_without_placement` | U | No lair/placement (OQ-I035-11) |
 
-Shared homing shots: [`cm_enemy_aimed_shot_mover_002D96`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm), [`cm_enemy_aimed_shot_body_002D67`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm).
+Shared homing shots: [`cm_enemy_aimed_shot_mover`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm), [`cm_enemy_aimed_shot_body`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm).
 
 ## Boss and set pieces
 
@@ -134,24 +134,24 @@ Shared homing shots: [`cm_enemy_aimed_shot_mover_002D96`](../../../../local/blaz
 | Topic | Detail |
 | --- | --- |
 | Arena | `05/0A`, loc `22` *Tomb of a stone statue* |
-| Actor | `gw_boss_light_water_fire_statues_0033C6` (one root; COP A5 splits by placement flip) |
+| Actor | `gw_boss_light_water_fire_statues` (one root; COP A5 splits by placement flip) |
 | Phases | Light (T-bolts) → Water (puddles, flag byte 0 counter) → Fire (flame streams); only one active `boss_actor` |
 | End | Last statue death runs `RunBossDeath`; player clears northwest lair **switch `$50`** to spawn **Guardian of the Woods** |
-| Reward | `gw_npc_guardian_of_the_woods_01D4F9` grants **Green Stone**; epilogue text at Turbo's grave uses flag `$1F02` after ending |
+| Reward | `gw_npc_guardian_of_the_woods` grants **Green Stone**; epilogue text at Turbo's grave uses flag `$1F02` after ending |
 
-**Dream rooms:** `04/05` Bird's Dream (`gw_npc_bird_birds_dream_01E241`, Turbo ghost `gw_npc_turbo_ghost_01E2FB`); `04/06` Stump's Dream (`gw_npc_bird_stumps_dream_01E3E2`). **Soul of Light** HDMA effect: meta `$2A` → `RunSoulOfLightEffect` (Light Shrine darkness).
+**Dream rooms:** `04/05` Bird's Dream (`gw_npc_bird_birds_dream`, Turbo ghost `gw_npc_turbo_ghost`); `04/06` Stump's Dream (`gw_npc_bird_stumps_dream`). **Soul of Light** HDMA effect: meta `$2A` → `RunSoulOfLightEffect` (Light Shrine darkness).
 
 ## Sidequest and progression hooks
 
 | Sidequest (sidequests.md) | Implementation in this world |
 | --- | --- |
-| **Master's Emblem C** | `gw_npc_squirrel_master_emblem_c_01E1C0` (`04/03`); fairy at `gw_npc_deer_master_emblems_01BF32` explains all eight emblems and later **Magic Bell** exchange |
-| **Spirit Monsters → Red-Hot Mirror** | `gw_npc_bird_shy_red_hot_mirror_01BDE5` (freed lair switch `$37`, Light Shrine Spirit Balls); chest at loc `20` for **Flame Pillar** per crosswalk |
-| **Phoenix** (three symbols) | Hint: `gw_npc_bird_phoenix_hint_01D615` (Metal Scorpion lair `$64`); mirror bird tests items `$18` / `$32` |
-| **Magic Bell** | Deer fairy `gw_npc_deer_master_emblems_01BF32` — not obtainable until all emblems collected (final emblem elsewhere) |
-| **Fairy gem EXP** | Standard template `cm_npc_fairy_gem_setup_01B161`; return warp to `04/01` at (`$02E0`,`$01A0`) |
+| **Master's Emblem C** | `gw_npc_squirrel_master_emblem_c` (`04/03`); fairy at `gw_npc_deer_master_emblems` explains all eight emblems and later **Magic Bell** exchange |
+| **Spirit Monsters → Red-Hot Mirror** | `gw_npc_bird_shy_red_hot_mirror` (freed lair switch `$37`, Light Shrine Spirit Balls); chest at loc `20` for **Flame Pillar** per crosswalk |
+| **Phoenix** (three symbols) | Hint: `gw_npc_bird_phoenix_hint` (Metal Scorpion lair `$64`); mirror bird tests items `$18` / `$32` |
+| **Magic Bell** | Deer fairy `gw_npc_deer_master_emblems` — not obtainable until all emblems collected (final emblem elsewhere) |
+| **Fairy gem EXP** | Standard template `cm_npc_fairy_gem_setup`; return warp to `04/01` at (`$02E0`,`$01A0`) |
 
-Progression gates: **Soul of Light** for Light Shrine B1F darkness; **Ice Armor** (`15/0C`) for fire bridges (`gw_effect_fire_bridge_heat_01E98D`); **Leaves** (item `$1E`) checked by `gw_raft_leaves_check_01E62A` for marsh rafts.
+Progression gates: **Soul of Light** for Light Shrine B1F darkness; **Ice Armor** (`15/0C`) for fire bridges (`gw_effect_fire_bridge_heat`); **Leaves** (item `$1E`) checked by `gw_raft_leaves_check` for marsh rafts.
 
 ## Walkthrough cross-check
 

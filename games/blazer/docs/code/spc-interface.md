@@ -94,7 +94,7 @@ Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$80
 | `$02:B983` | `CheckAssetCache` | Equal pointer: carry clear, nothing to load. |
 | `$02:B1C9` | `WaitVblankFrames` | Waits A frames (the loader's clock for the SPC handshake). |
 | `$04:F572` | `HandlePauseBanner` | Start pause: `APUIO0` = `$F2`, later `$01`. |
-| `$00:E6C6` | `gv_obj_boot_loader_0066C6` | The boot actor; its next step calls `UploadSpcDriver`. |
+| `$00:E6C6` | `gv_obj_boot_loader` | The boot actor; its next step calls `UploadSpcDriver`. |
 
 ### Data
 
@@ -104,8 +104,8 @@ Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$80
 | `$05:8000` | `SceneAssetLists` | Holds the 65 `music < start, variant, %file >` records. |
 | `$07:8000` | the sample table | 33 samples, `extracted/sfx/sfx00.sfx`-`sfx20.sfx` (files.json entries with `chain: "sfx"`; the walk takes the start as `#$&sfx00` / `#$^sfx00`). |
 | `*.bgm` | 21 songs | One file per `MusicPointerTable` entry (`music_0F6D31.bgm` ...); the format is in the section "The songs". |
-| `$04:C5B3` | `mc_npc_singer_theater_play_0245B3` | The only script that starts track `$12`. |
-| `$03:B98D` | `gw_npc_dog_restaurant_01B98D` | The restaurant dog (writes 0 and 1 to `APUIO0`). |
+| `$04:C5B3` | `mc_npc_singer_theater_play` | The only script that starts track `$12`. |
+| `$03:B98D` | `gw_npc_dog_restaurant` | The restaurant dog (writes 0 and 1 to `APUIO0`). |
 
 ### State
 
@@ -172,7 +172,7 @@ Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$80
 | `$F1` | `HandleFadeIn` | Starts a fade-out: fade flag `$30` = `$FF`, counter `$31` = `$7F`, current command `$04` = `$F1`. Each tick `$31` counts down and scales the volume of every voice; at 0 the SPC sets `$04` = 0 and runs `StopAllChannels`. | `MusicLoadSendFade` |
 | `$F2` | `SetEchoBit6` | Sets bit 6 of `$48` (mute by static reading, OQ-I056-3); while the port keeps `$F2` the sequence does not advance. | `HandlePauseBanner` |
 | `$FF` | `HandleBootHandshake` | Enters the SPC's own copy of the record receiver (`BootHandshake`, `BootLoadData`); returns with last song `$08` and current command `$04` both 0. | `UploadSpcStream` (once per call, between the two phases), `MusicLoadUpload`, `UploadSceneMusic`, `UploadSpcDriver` (the last three before the call) |
-| `0` | `PlaySong` with 0 | Key-off of the music voices; `$04` = 0, so the sequence stands still. | `gw_npc_dog_restaurant_01B98D` |
+| `0` | `PlaySong` with 0 | Key-off of the music voices; `$04` = 0, so the sequence stands still. | `gw_npc_dog_restaurant` |
 | `1` | `PlaySong` with 1, or resume | Different from the last song number `$08`: starts song 1 from its first phrase. Equal: nothing restarts and bit 6 of `$48` is cleared, which resumes a pause. | `MusicLoadFinish`, `UploadSceneMusic` (`bgm_start_cmd`), `HandlePauseBanner`, the dog |
 
 Only 0 and 1 are ever written as song numbers: `bgm_start_cmd` is always 1 in the shipped list (`LoadSceneMusic`), and every song is stored as song 1 at `ARAM $1000` (the phrase list pointer for track 1 is read from `ARAM $0FFE + 2`, the word at `$1000`; all 21 songs start with `$1002` there). The 21 "tracks" of `MusicPointerTable` are different files uploaded into the same slot, not 21 song numbers inside the SPC.
@@ -234,7 +234,7 @@ So a song upload is two handshakes, which is also why `$FF` is written twice per
 
 ### The driver block
 
-*When:* once, `UploadSpcDriver` (called from the code after `gv_obj_boot_loader_0066C6`, one frame into the boot scene). *Sees:* after it the SPC can play music and sound effects. *Why:* the engine alone has no instruments, no sound effects and no samples.
+*When:* once, `UploadSpcDriver` (called from the code after `gv_obj_boot_loader`, one frame into the boot scene). *Sees:* after it the SPC can play music and sound effects. *Why:* the engine alone has no instruments, no sound effects and no samples.
 
 `UploadSpcDriver` sends `SpcEngineBlock` through the boot ROM, waits two vblanks, writes `$FF`, then sends `SpcDriverBlock` with `UploadSpcStream` and `$0320` = `$3000`. Afterwards it stores `dp$02 + dp$08` (the end of the last sample) in `$0320`. The block has five records:
 
@@ -321,7 +321,7 @@ The track number is the index into `MusicPointerTable`. "Scene records" counts t
 | `$0F` | `music_02F66C` | 2421 | 1 (0) | |
 | `$10` | `music_0BD265` | 3771 | 1 (0): the title scene | |
 | `$11` | `music_0AEC48` | 5001 | 3 (1, 4) | `COP 32`: the trial room above |
-| `$12` | `music_0C94E8` | 2589 | 1 (0): area 0 scene `$0B` | `COP 31`: the singer (`mc_npc_singer_theater_play_0245B3`) |
+| `$12` | `music_0C94E8` | 2589 | 1 (0): area 0 scene `$0B` | `COP 31`: the singer (`mc_npc_singer_theater_play`) |
 | `$13` | `music_0DB13D` | 1743 | 16 (1), among them the title scene | `COP 31`: `shared_actor_helpers_bank0`, airship dock |
 | `$14` | `music_0C6897` | 2913 | 1 (0) | |
 
@@ -337,9 +337,9 @@ The title scene (area 0, scene `$0A`) lists track `$10` for variant 0 and `$13` 
 
 The routine writes `$F2` to `APUIO0` before it prints the location name, and `$01` after it has erased the text. `$F2` makes `SetEchoBit6` set bit 6 of `$48`; the port keeps `$F2`, so every tick dispatches again and the sequence stands still. The `$01` is a number below `$F0` equal to the song the SPC already plays (`$08` = 1), so `ProcessSequenceTick` does not restart anything and takes the path that clears bit 6 and continues. The echo stays 1 during the pause (`SetEchoBit6` does not touch `$04`). What bit 6 does to the sound (a mute, by static reading) is OQ-I056-3.
 
-### The restaurant dog (`gw_npc_dog_restaurant_01B98D`)
+### The restaurant dog (`gw_npc_dog_restaurant`)
 
-*When:* the player picks Yes at the dog's menu (talk handler `gw_npc_dog_restaurant_released_talk_01BA28`). *Sees:* after the dog announces its special of the day the music stops, the dog says "You!" with long pauses (`text_delay` is set to 5 for them), and after it admits the joke the music is back. *Why:* the joke needs silence.
+*When:* the player picks Yes at the dog's menu (talk handler `gw_npc_dog_restaurant_released_talk`). *Sees:* after the dog announces its special of the day the music stops, the dog says "You!" with long pauses (`text_delay` is set to 5 for them), and after it admits the joke the music is back. *Why:* the joke needs silence.
 
 The handler writes the word 0 to `APUIO0` before the pauses and the word 1 after the second text. By the table above, 0 is a song number different from the current one: `PlaySong` with 0 keys off the music voices and sets `$04` = 0, which freezes the sequence, and the later 1 differs from the stored 0, so `PlaySong` starts song 1 again from its first phrase: the tune restarts from the beginning, it is not resumed (OQ-I056-2 for the runtime check; this answers the static half of OQ-I035-3).
 
@@ -349,7 +349,7 @@ The handler writes the word 0 to `APUIO0` before the pauses and the word 1 after
 
 ### `UploadSpcDriver` in the boot scene
 
-*When:* once per start-up, from the second step of the boot actor `gv_obj_boot_loader_0066C6` (the step `code_0066DE`), before the title is entered with `COP [10]`. *Sees:* the screen shows the boot scene's text meanwhile. *Why:* every later music change and every `BRK` assumes the engine and driver are in ARAM.
+*When:* once per start-up, from the second step of the boot actor `gv_obj_boot_loader` (the step `code_0066DE`), before the title is entered with `COP [10]`. *Sees:* the screen shows the boot scene's text meanwhile. *Why:* every later music change and every `BRK` assumes the engine and driver are in ARAM.
 
 The order is: boot actor prints its text, one frame, `UploadSpcDriver` (engine through the boot ROM, two vblanks, `$FF`, driver), the scene graphics are restored, the title scene `$0A` loads and its music record (track `$10`) goes through `UploadSceneMusic`. `BootGame` and the boot scene do not touch the ports before `UploadSpcDriver`: the files that name `APUIO0`-`APUIO3` are the ones in the source list above.
 
@@ -372,8 +372,8 @@ The order is: boot actor prints its text, one frame, `UploadSpcDriver` (engine t
 | Game term in this document | Walkthrough | Result |
 |---|---|---|
 | Title music before the file selection | `01-in-the-beginning.md`: Start leads on from the title screen with its music | Consistent: the title scene has a music record (track `$10`); which tune sounds "epic" is not checkable from the ROM. |
-| The singer and the "alternate music" | `07-king-magridds-castle.md`: give the singer the Harp String to hear the alternate music | Consistent with `mc_npc_singer_theater_play_0245B3` (`COP [31] #12`: a fade and a new track after the Harp string is handed over). |
-| The dog and its joke | `03-greenwood.md`: the dog announces the special of the day and then admits that it was a joke | Consistent with `gw_npc_dog_restaurant_released_talk_01BA28` (the pauses of the joke, `APUIO0` 0 then 1). The walkthrough does not mention the music dropping out. |
+| The singer and the "alternate music" | `07-king-magridds-castle.md`: give the singer the Harp String to hear the alternate music | Consistent with `mc_npc_singer_theater_play` (`COP [31] #12`: a fade and a new track after the Harp string is handed over). |
+| The dog and its joke | `03-greenwood.md`: the dog announces the special of the day and then admits that it was a joke | Consistent with `gw_npc_dog_restaurant_released_talk` (the pauses of the joke, `APUIO0` 0 then 1). The walkthrough does not mention the music dropping out. |
 | Pause with Start | `01-in-the-beginning.md`: the lairs left are shown with Start | The pause code (`HandlePauseBanner`) is the one that sends `$F2` and `$01`; the walkthrough says nothing about the music. |
 
 No mismatch between the walkthrough and the ROM text was found (no DISCREPANCY).

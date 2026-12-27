@@ -36,7 +36,7 @@ flowchart LR
 | `seabed_sanctuary` / `sanctuary` | `06/01` | `29` | The Seabed Sanctuary | Arrival, Bubble Armor, statues, conclusion | [`se_seabed_sanctuary_mermaids_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_mermaids_actors.asm), [`se_seabed_sanctuary_queen_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_queen_actors.asm) |
 | `seabed_of_st_elles` / `seabed_1` | `07/01` | `2A` | The Seabed of St- Elles | Dungeons Parts 2–4, 6 (south) | [`se_seabed_of_st_elles_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm), [`se_seabed_of_st_elles_enemies`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_enemies.asm) |
 | `seabed_of_st_elles` / `secret_cave_1`, `secret_cave_2` | `07/02`, `07/03` | `2B`, `2C` | The Secret Cave | Part 6 (Emblem D, gems, herb) | Same actor/enemy files as seabed |
-| `seabed_of_st_elles` / `dolphins_dream` | `07/04` | `2D` | A dolphin s dream | Dream Rod + Big Pearl shortcut | [`se_npc_dolphin_big_pearl_0FA106`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) (in seabed actors file) |
+| `seabed_of_st_elles` / `dolphins_dream` | `07/04` | `2D` | A dolphin s dream | Dream Rod + Big Pearl shortcut | [`se_npc_dolphin_big_pearl`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) (in seabed actors file) |
 | `seabed_of_st_elles` / `seabed_2` | `07/05` | `34` | The Seabed of St- Elles | Parts 5–6 (north; **Power Bracelet** chest) | Same seabed actor/enemy files |
 | `st_elles_coast` / `southerta` | `08/01` | `2E` | Southerta | Part 1 | [`se_st_elles_coast_actors`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_actors.asm), [`se_st_elles_coast_enemies`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_enemies.asm) |
 | `st_elles_coast` / `rockbird_reef` | `08/02` | `2F` | Shore reef of Rockbird | Part 3 | Coast actor/enemy files |
@@ -53,7 +53,7 @@ Scene ids and names: [`docs/areas-and-scenes.md`](../areas-and-scenes.md), [`reg
 |------|------|------------------------|
 | [`se_seabed_sanctuary_mermaids_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_mermaids_actors.asm) | Sanctuary NPCs (first half): Servas dolphin, Soul of Shield angelfish, dancers, four path statues (Blester/Rockbird), Bubble Armor mermaid, healer | Lair switches `$7C`–`$A4`; freed creatures home at `loc` `$29`; COP `3B` captive / `14` already-free roots |
 | [`se_seabed_sanctuary_queen_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_queen_actors.asm) | Sanctuary (second half): arrival statue, pearl ride, Magic Flair, queen, Red-Hot Stick mermaid, west guard, HDMA waves | Queen and boss tied to lair switch **`$B6`**; flags `$0502`–`$1B02` |
-| [`se_seabed_of_st_elles_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) | Seabed dolphins (Lue, dream cave), statue gates, fairy EXP 250/300, water current, underwater breath effect | Gates set `$0406`/`$0407`/`$0500`/`$0501`; `se_effect_underwater_breath_0FA64B` enforces Bubble Armor |
+| [`se_seabed_of_st_elles_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) | Seabed dolphins (Lue, dream cave), statue gates, fairy EXP 250/300, water current, underwater breath effect | Gates set `$0406`/`$0407`/`$0500`/`$0501`; `se_effect_underwater_breath` enforces Bubble Armor |
 | [`se_seabed_of_st_elles_enemies.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_enemies.asm) | Seabed combat: Sea Urchin–Yellow Seahorse (`MetaStElles` `w2:32`–`w2:37`) | HP/EXP match walkthrough bestiary rows; Hermit Crab shell uses metal-class bit (see cross-check) |
 | [`se_st_elles_coast_actors.asm`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_actors.asm) | Coast fairies (200 EXP, return prompt, pyramid hint), Durean volcano/coals/tears spot, BG2 scroll | Fairy return warp to `06/01`; volcano flag **`$0503`** |
 | [`se_st_elles_coast_enemies.asm`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_enemies.asm) | Island enemies and hazards (`w2:38`–`w2:3F`) | Thunder Ring + pyramids (`w2:38`); Metal Ape lairs `$8E`, `$B9` (Zantetsu) |
@@ -70,31 +70,31 @@ Scene ids and names: [`docs/areas-and-scenes.md`](../areas-and-scenes.md), [`reg
 
 | Walkthrough name | Label | Where | Grant / role | Walkthrough |
 |------------------|-------|-------|--------------|-------------|
-| Arrival statue (voice) | `se_npc_statue_arrival_hint_0FA014` | `06/01` | Points to Southerta and Bubble Armor (ROM: “Bubble Clothing”) | Arrival |
-| Bubble Armor mermaid | `se_npc_mermaid_bubble_armor_0F8B6A` | `06/01` | **Bubble Armor** (`$0B`); heals afterward | Bubble Armor |
-| Mermaid's Tears hint | `se_npc_mermaid_tears_hint_0F8D58` | `06/01` | Hints volcano use | Bubble Armor / Durean |
-| Anna, Kanna, Nanna (dancers) | `se_npc_mermaid_anna_0F8577`, `se_npc_mermaid_kanna_0F85E1`, `se_npc_mermaid_nanna_0F873E` | `06/01` | Dance trio after lairs | Various dungeon legs |
-| Path statues (×4) | `se_npc_statue_rockbird_path_0F8A7E`, `se_npc_statue_durean_path_0F8E99`, `se_npc_statue_blester_path_0F87A9`, `se_npc_statue_ghost_ship_path_0F961C`; gates `se_obj_statue_gate_rockbird_0F9ED4`, `se_obj_statue_gate_durean_0F9F74`, `se_obj_statue_gate_blester_0F9F24`, `se_obj_statue_gate_ghost_ship_0F9FC4` | Sanctuary ↔ seabed | Open Rockbird, Durean, Blester, Ghost Ship routes | After each statue milestone |
-| Soul of Shield (angelfish) | `se_npc_angelfish_soul_of_shield_0F80A4` | `06/01` | Soul bit for Durean coals / hazards | Another Mermaid Statue |
-| Magic Flair mermaid | `se_npc_mermaid_magic_flair_0F905C` | `06/01` | **Magic Flair** spell (`$13`) | Thunder Ring |
-| Pearl ride dolphin | `se_npc_dolphin_pearl_ride_0F8F45` | `06/01` | Ride to **Big Pearl** chest (`29/18`) | Thunder Ring |
-| West portal guard | `se_npc_mermaid_guard_west_0F98F5` | `06/01` | Blocks until **Thunder Ring** or queen seen | Thunder Ring |
-| Lue | `se_npc_dolphin_lue_0F9B8B` | `07/01` (alcove) | **Thunder Ring** (`$24`); Blue Stone story | Thunder Ring |
-| Dream-cave dolphin | `se_npc_dolphin_dream_cave_0F9AFD` | `07/01` | **Dream Rod** → secret cave (`07/04`) | Path Opening |
-| Servas (napping) | `se_npc_dolphin_servas_dream_0F8000` | `06/01` | **Dream Rod** → `09/02` Servas dream | Boss Preparation |
-| Mermaid queen | `se_npc_queen_0F911E` | `06/01` | **Blue Stone** (`$3C`) after boss lair | Conclusion |
-| Medical Herb giver | `se_npc_mermaid_medical_herb_0F82DD` | `06/01` | **Medical Herb** if inventory empty | Path Opening / Boss Prep |
-| Red-Hot Stick mermaid | `se_npc_mermaid_red_hot_stick_0F982F` | `06/01` | **Red-Hot Stick** (`$34`) if no Stick/Phoenix | Metal Monsters sidequest (Durean leg) |
+| Arrival statue (voice) | `se_npc_statue_arrival_hint` | `06/01` | Points to Southerta and Bubble Armor (ROM: “Bubble Clothing”) | Arrival |
+| Bubble Armor mermaid | `se_npc_mermaid_bubble_armor` | `06/01` | **Bubble Armor** (`$0B`); heals afterward | Bubble Armor |
+| Mermaid's Tears hint | `se_npc_mermaid_tears_hint` | `06/01` | Hints volcano use | Bubble Armor / Durean |
+| Anna, Kanna, Nanna (dancers) | `se_npc_mermaid_anna`, `se_npc_mermaid_kanna`, `se_npc_mermaid_nanna` | `06/01` | Dance trio after lairs | Various dungeon legs |
+| Path statues (×4) | `se_npc_statue_rockbird_path`, `se_npc_statue_durean_path`, `se_npc_statue_blester_path`, `se_npc_statue_ghost_ship_path`; gates `se_obj_statue_gate_rockbird`, `se_obj_statue_gate_durean`, `se_obj_statue_gate_blester`, `se_obj_statue_gate_ghost_ship` | Sanctuary ↔ seabed | Open Rockbird, Durean, Blester, Ghost Ship routes | After each statue milestone |
+| Soul of Shield (angelfish) | `se_npc_angelfish_soul_of_shield` | `06/01` | Soul bit for Durean coals / hazards | Another Mermaid Statue |
+| Magic Flair mermaid | `se_npc_mermaid_magic_flair` | `06/01` | **Magic Flair** spell (`$13`) | Thunder Ring |
+| Pearl ride dolphin | `se_npc_dolphin_pearl_ride` | `06/01` | Ride to **Big Pearl** chest (`29/18`) | Thunder Ring |
+| West portal guard | `se_npc_mermaid_guard_west` | `06/01` | Blocks until **Thunder Ring** or queen seen | Thunder Ring |
+| Lue | `se_npc_dolphin_lue` | `07/01` (alcove) | **Thunder Ring** (`$24`); Blue Stone story | Thunder Ring |
+| Dream-cave dolphin | `se_npc_dolphin_dream_cave` | `07/01` | **Dream Rod** → secret cave (`07/04`) | Path Opening |
+| Servas (napping) | `se_npc_dolphin_servas_dream` | `06/01` | **Dream Rod** → `09/02` Servas dream | Boss Preparation |
+| Mermaid queen | `se_npc_queen` | `06/01` | **Blue Stone** (`$3C`) after boss lair | Conclusion |
+| Medical Herb giver | `se_npc_mermaid_medical_herb` | `06/01` | **Medical Herb** if inventory empty | Path Opening / Boss Prep |
+| Red-Hot Stick mermaid | `se_npc_mermaid_red_hot_stick` | `06/01` | **Red-Hot Stick** (`$34`) if no Stick/Phoenix | Metal Monsters sidequest (Durean leg) |
 
 ### Fairy gems and EXP
 
 | Reward | Label | Lair switch (block note) | Walkthrough |
 |--------|-------|--------------------------|-------------|
-| 200 EXP | `se_npc_fairy_exp_200_0FA440` | `$A6`, flag `$1D00` | Part 3 (Rockbird) |
-| 250 EXP | `se_npc_fairy_exp_250_0FA4C4` | `$7A` | Part 4 (seabed mantas) |
-| 300 EXP | `se_npc_fairy_exp_300_0FA494` | `$7F`, flag `$1D06` | Part 5 (north seabed current) |
-| Return to Sanctuary | `se_npc_fairy_return_prompt_0FA46D` | (shared tail) | All gem rewards |
-| Blester pyramid hint | `se_npc_fairy_pyramid_hint_0FA4F4` | `$B8` | Part 5 |
+| 200 EXP | `se_npc_fairy_exp_200` | `$A6`, flag `$1D00` | Part 3 (Rockbird) |
+| 250 EXP | `se_npc_fairy_exp_250` | `$7A` | Part 4 (seabed mantas) |
+| 300 EXP | `se_npc_fairy_exp_300` | `$7F`, flag `$1D06` | Part 5 (north seabed current) |
+| Return to Sanctuary | `se_npc_fairy_return_prompt` | (shared tail) | All gem rewards |
+| Blester pyramid hint | `se_npc_fairy_pyramid_hint` | `$B8` | Part 5 |
 
 ### Chests (walkthrough treasures; `data_chest_lists.asm`)
 
@@ -118,43 +118,43 @@ Stats below follow chapter 4 area bestiary tables and `enemy-bestiary.md`. ROM c
 
 | Walkthrough name | HP / EXP (guide) | Meta `w2:n` · label | Conf. | Note |
 |------------------|------------------|---------------------|-------|------|
-| Sea Urchin | 36 / 20 | `w2:32` · `se_enemy_sea_urchin_0FBB1F` | A | Placed, not lair-spawned |
-| Jellyfish | 10 / 25 | `w2:34` · `se_enemy_jellyfish_0FBBA3` | A | |
-| Hermit Crab | 15 / 22 | `w2:35` · `se_enemy_hermit_crab_0FBC22` | A | ROM shell sets metal-class bit; bestiary “Metal? No” → OQ-I036-8 |
-| Manta Ray | 10 / 30 | `w2:36` · `se_enemy_manta_ray_0FBD12` | A | |
-| Yellow Seahorse | 8 / 21 | `w2:37` · `se_enemy_yellow_seahorse_0FBE81` | A | |
-| Lightning pyramid | — | `w2:38` · `se_obj_lightning_pyramid_0FBF25` | B | Hazard object; Thunder Ring interaction per coast actors |
-| Durean vent (lava bomb) | — | `w2:39` · `se_obj_durean_vent_0FBFA1` | B | Soul of Shield bursts `$0301` hazards |
-| Walking Tree | 10 / 22 | `w2:3A` · `se_enemy_walking_tree_0FC01E` | A | |
-| Monster Rock | 20 / 24 | `w2:3B` · `se_enemy_monster_rock_0FC0E5` | A | |
-| Purple Fish | 8 / 20 | `w2:3C` · `se_enemy_purple_fish_0FC14E` | A | |
-| Ape | 12 / 23 | `w2:3D` · `se_enemy_ape_0FC296` | A | |
-| Metal Ape | 30 / 35 | `w2:3E` · `se_enemy_metal_ape_0FC3E8` | A | Metal bit; Zantetsu required (walkthrough: “Metal Ape”) |
-| Tornadic Eagle | 21 / 28 | `w2:3F` · `se_enemy_tornadic_eagle_0FC536` | A | |
-| Purple Worms | 5 / 10 | `w2:44` · `se_enemy_purple_worm_004102`; `w2:46` · `se_obj_worm_burst_004248` | B | Two meta rows, same HP/EXP; OQ-I004-11 |
-| Ghost Ship Torch | ? / 0 | `w2:45` · `se_enemy_ghost_ship_torch_0041A0` | A | ROM **1** HP; stunned, not killed |
-| (unused) | 3 / 0 | `w2:33` · `se_unused_enemy_drifting_0FBB78` | U | No scene placement |
+| Sea Urchin | 36 / 20 | `w2:32` · `se_enemy_sea_urchin` | A | Placed, not lair-spawned |
+| Jellyfish | 10 / 25 | `w2:34` · `se_enemy_jellyfish` | A | |
+| Hermit Crab | 15 / 22 | `w2:35` · `se_enemy_hermit_crab` | A | ROM shell sets metal-class bit; bestiary “Metal? No” → OQ-I036-8 |
+| Manta Ray | 10 / 30 | `w2:36` · `se_enemy_manta_ray` | A | |
+| Yellow Seahorse | 8 / 21 | `w2:37` · `se_enemy_yellow_seahorse` | A | |
+| Lightning pyramid | — | `w2:38` · `se_obj_lightning_pyramid` | B | Hazard object; Thunder Ring interaction per coast actors |
+| Durean vent (lava bomb) | — | `w2:39` · `se_obj_durean_vent` | B | Soul of Shield bursts `$0301` hazards |
+| Walking Tree | 10 / 22 | `w2:3A` · `se_enemy_walking_tree` | A | |
+| Monster Rock | 20 / 24 | `w2:3B` · `se_enemy_monster_rock` | A | |
+| Purple Fish | 8 / 20 | `w2:3C` · `se_enemy_purple_fish` | A | |
+| Ape | 12 / 23 | `w2:3D` · `se_enemy_ape` | A | |
+| Metal Ape | 30 / 35 | `w2:3E` · `se_enemy_metal_ape` | A | Metal bit; Zantetsu required (walkthrough: “Metal Ape”) |
+| Tornadic Eagle | 21 / 28 | `w2:3F` · `se_enemy_tornadic_eagle` | A | |
+| Purple Worms | 5 / 10 | `w2:44` · `se_enemy_purple_worm`; `w2:46` · `se_obj_worm_burst` | B | Two meta rows, same HP/EXP; OQ-I004-11 |
+| Ghost Ship Torch | ? / 0 | `w2:45` · `se_enemy_ghost_ship_torch` | A | ROM **1** HP; stunned, not killed |
+| (unused) | 3 / 0 | `w2:33` · `se_unused_enemy_drifting` | U | No scene placement |
 
 ## Boss and set pieces
 
-**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_003E43` in [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm)). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen_0F911E`** and ship worms/torches watch the same **`$B6`** switch.
+**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_003E43` in [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm)). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen`** and ship worms/torches watch the same **`$B6`** switch.
 
 **Dream / cutscene rooms**
 
 | Room | Scene | Actors | Walkthrough beat |
 |------|-------|--------|------------------|
-| Servas's dream | `09/02` | `se_npc_servas_father_0FA23B`, `se_npc_servas_son_0FA3A5` | Father–son dialogue; Servas mentions 1-Gem chest |
-| Dolphin's dream | `07/04` | `se_npc_dolphin_big_pearl_0FA106` | Big Pearl opens secret cave route |
-| Queen dream mermaid | `06/01` | `se_npc_mermaid_queen_dream_0F96B9` | Sunken-ship foreshadowing |
+| Servas's dream | `09/02` | `se_npc_servas_father`, `se_npc_servas_son` | Father–son dialogue; Servas mentions 1-Gem chest |
+| Dolphin's dream | `07/04` | `se_npc_dolphin_big_pearl` | Big Pearl opens secret cave route |
+| Queen dream mermaid | `06/01` | `se_npc_mermaid_queen_dream` | Sunken-ship foreshadowing |
 
 ## Sidequest and progression hooks
 
 | Sidequest | In-world hook | Labels / flags |
 |-----------|---------------|----------------|
 | Master's Emblem D | Secret Cave chest quartet | Chest `2B/19`; chapter Part 6 |
-| Defeating Metal Monsters | **Red-Hot Stick** on a captive mermaid; **Strange Bottle** chest on Durean; **Metal Ape** lairs deferred until Zantetsu | `se_npc_mermaid_red_hot_stick_0F982F` (switch `$8E`); chest `30/21`; `se_enemy_metal_ape_0FC3E8` |
+| Defeating Metal Monsters | **Red-Hot Stick** on a captive mermaid; **Strange Bottle** chest on Durean; **Metal Ape** lairs deferred until Zantetsu | `se_npc_mermaid_red_hot_stick` (switch `$8E`); chest `30/21`; `se_enemy_metal_ape` |
 | Summoning the Phoenix | Stick mermaid withholds Stick if **Phoenix** (`$18`) already owned; full ritual is Mountain of Souls (`w3`) | Dialogue in `se_seabed_sanctuary_queen_actors` roster |
-| Fairy gem travel | Return prompt warps to Sanctuary hub | `w2_obj_fairy_idle_loop` / `se_npc_fairy_return_prompt_0FA46D`; flag bits `$1D00`, `$1D06`, `$1D07` |
+| Fairy gem travel | Return prompt warps to Sanctuary hub | `w2_obj_fairy_idle_loop` / `se_npc_fairy_return_prompt`; flag bits `$1D00`, `$1D06`, `$1D07` |
 
 Progression flags cited in block notes include passage flags `$0406`–`$0501`, volcano quench **`$0503`**, queen **`$1B02`** (Blue Stone), and dream completion **`$0704`**.
 
@@ -186,7 +186,7 @@ Progression flags cited in block notes include passage flags `$0406`–`$0501`, 
 | OQ-I036-3 | Bubble Clothing vs Bubble Armor |
 | OQ-I036-8 | Hermit Crab metal-class bit vs bestiary |
 | OQ-I036-9 | Unused `w2:33` drifting enemy purpose |
-| OQ-I036-11 | Worm burst trigger height (`se_obj_worm_burst_004248`) |
+| OQ-I036-11 | Worm burst trigger height (`se_obj_worm_burst`) |
 | OQ-I036-12 | Floating Skull link-actor partner slot |
 
 No new **`OQ-I058-?`** candidates beyond the rows above (already tracked).

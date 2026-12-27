@@ -380,7 +380,7 @@
     "111438": "hero at tile ($2F,$29) = second pass of the scene (after the reload below)",
     "111486": "reloads this scene (area 0, scene $0D): arrival animation 2, hero at ($02F0,$0290)",
     "111647": "index 0 = Yes: 'No, I can't believe this' plus the long text; index 1 = No: the long text only",
-    "111792": "event flag $0000: Turbo starts to run (gv_npc_turbo_01B967)",
+    "111792": "event flag $0000: Turbo starts to run (gv_npc_turbo)",
     "113216": "APUIO0 = 0: not the playing song 1, so the SPC keys off the music and freezes it; the later 1 restarts the tune (OQ-I035-3)",
     "114235": "item $18 is the Phoenix magic: once it is owned the Red-Hot Mirror (item $32) is not given again",
     "114599": "$2E is the loop counter of COP 03 (8 down to 1), added to the BG1 scroll: the screen shakes with the head-butt",

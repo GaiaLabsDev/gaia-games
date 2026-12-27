@@ -450,7 +450,7 @@ See [actor-system.md](actor-system.md), [flags-switches-and-inventory-bytes.md](
 ### Saving and loading
 
 ```
-Master's Record: cm_npc_master_record_0076EF (shared_actor_helpers_bank0) -> SaveGameToSlot (lib_save_system)
+Master's Record: cm_npc_master_record (shared_actor_helpers_bank0) -> SaveGameToSlot (lib_save_system)
 Title Start: file_select_request = 1 -> EnterFileSelect -> DrawSaveSlotMenu
   -> HandleFileSelectChoice (engine_title_file_select) -> LoadGameFromSlot -> scene_next = saved_scene
 ```

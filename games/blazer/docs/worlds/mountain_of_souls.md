@@ -29,7 +29,7 @@ flowchart LR
 
 | Extracted folder (scene key) | Area/scene | `loc` | ROM name (extractor) | Walkthrough section | Primary actor file(s) |
 |---|---|---|---|---|---|
-| `up_above/soul_sanctuary` | `00/04` | `$3C` | The Soul s Sanctuary | Master's Shrine (Mountain) | shared [`cm_npc_master_shrine_menu_00766C`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$3D` on all worlds; not in this group) |
+| `up_above/soul_sanctuary` | `00/04` | `$3C` | The Soul s Sanctuary | Master's Shrine (Mountain) | shared [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$3D` on all worlds; not in this group) |
 | `soul_of_mountain_house/house` | `0A/01` | `$3D` | `  Soul of Mountain House` (two leading spaces) | Soul of Mountain House | [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm), [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) |
 | `mountain_of_souls_dungeon/north_slope` | `0B/01` | `$3E` | Mountain, North+slope | North Slope | [`ms_multi_area_enemies.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_enemies.asm), [`ms_multi_area_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_actors.asm) (push zones) |
 | `mountain_of_souls_dungeon/aurora_ridge` | `0B/02` | `$3F` | Aurora s Ridge | Aurora's Ridge | same + [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) (HDMA) |
@@ -46,9 +46,9 @@ flowchart LR
 
 | File | Role (verified block notes) |
 |---|---|
-| [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm) | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix_020563`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
-| [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e_021A4B`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
-| [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) | Old man and mushroom dreams, **Emblem F** pickup (`ms_obj_master_emblem_f_021E8F`), HDMA cold/snow effects. |
+| [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm) | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
+| [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
+| [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) | Old man and mushroom dreams, **Emblem F** pickup (`ms_obj_master_emblem_f`), HDMA cold/snow effects. |
 | [`ms_boss_poseidon.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm) | Boss type `$38`, lair record `$103`, attack cycle matching walkthrough boss section. |
 | [`ms_enemy_ice_maker.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_enemy_ice_maker.asm) | Placed Ice Makers (type `$34`) and spike actors for Passage/Lune. |
 | [`ms_multi_area_enemies.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_enemies.asm) | Eight named dungeon enemies (types `$2D`–`$33`, `$36`–`$37`) plus snowball `$31`; lair↔spawn notes (OQ-I037-2). |
@@ -64,28 +64,28 @@ Each freed lair with home location `$3D` spawns one house NPC (see `ms_mountain_
 
 | Name | Label | Where | Grant / dialogue | Walkthrough |
 |---|---|---|---|---|
-| King | `ms_npc_king_phoenix_020563` | House, lair `$103` | Thanks, Phoenix lecture, grants Phoenix magic (`$18`); freed when Poseidon dies | Conclusion; Phoenix sidequest |
-| Nome (snail) | `ms_npc_snail_nome_silver_stone_02108F` | Prison, lair `$D6` | **Silver Stone** (`$3D`, flag `$1B03`) | Conclusion |
-| Boy (Leo lab hint) | `ms_npc_boy_leo_lab_hint_02100B` | Prison, lair `$D7` | Metal-monster warning | Conclusion |
-| Mushroom Shoes boy | `ms_npc_boy_mushroom_shoes_020CC6` | House pond, lair `$E9` | **Mushroom Shoes** (`$22`) | Mushroom Shoes |
-| Dream Rod mushroom | `ms_npc_mushroom_dream_rod_020F9B` | House, lair `$DD` | Enters dream `0B/06` with Dream Rod | Boss Preparation |
-| Phoenix grandmas (×2) | `ms_npc_grandma_phoenix_east_02032B`, `ms_npc_grandma_phoenix_west_020452` | House corners | Phoenix call choreography when King free | Conclusion; sidequests ch. 8 |
-| Snail (Emblem E) | `ms_npc_snail_master_emblem_e_021A4B` | Hidden room, lair `$E8` | **Master's Emblem E** (`$2E`, flag `$1A04`) | Boss Preparation |
-| Grandpa (Lucky Blade) | `ms_npc_grandpa_lucky_blade_021263` | House, lair `$FF` | Lucky Blade directions; post-King Nome hint | Part 2 / Conclusion |
-| Grandpa (Lune gate) | `ms_npc_grandpa_lune_gate_0217D9` | House, lair `$FE` | Blocks Lune route until **Lucky Blade** (`$04`) equipped | Part 2 |
-| Old man (Dream Rod) | `ms_npc_grandpa_dream_rod_0218BF` | House, lair `$FC` | Dream Rod → old man's dream `0B/03` | To Laynole / Boss Prep |
-| Snail race cast | `ms_npc_snail_jockey_*`, `ms_npc_girl_race_starter_021ACA` | House track | Optional snail race when five lairs clear | — |
-| Other freed souls | `ms_npc_grandpa_*`, `ms_npc_girl_*`, `ms_npc_snail_vehicle_020EE9`, mushrooms | House | Flavour / release map per lair table | Parts 1–3 |
+| King | `ms_npc_king_phoenix` | House, lair `$103` | Thanks, Phoenix lecture, grants Phoenix magic (`$18`); freed when Poseidon dies | Conclusion; Phoenix sidequest |
+| Nome (snail) | `ms_npc_snail_nome_silver_stone` | Prison, lair `$D6` | **Silver Stone** (`$3D`, flag `$1B03`) | Conclusion |
+| Boy (Leo lab hint) | `ms_npc_boy_leo_lab_hint` | Prison, lair `$D7` | Metal-monster warning | Conclusion |
+| Mushroom Shoes boy | `ms_npc_boy_mushroom_shoes` | House pond, lair `$E9` | **Mushroom Shoes** (`$22`) | Mushroom Shoes |
+| Dream Rod mushroom | `ms_npc_mushroom_dream_rod` | House, lair `$DD` | Enters dream `0B/06` with Dream Rod | Boss Preparation |
+| Phoenix grandmas (×2) | `ms_npc_grandma_phoenix_east`, `ms_npc_grandma_phoenix_west` | House corners | Phoenix call choreography when King free | Conclusion; sidequests ch. 8 |
+| Snail (Emblem E) | `ms_npc_snail_master_emblem_e` | Hidden room, lair `$E8` | **Master's Emblem E** (`$2E`, flag `$1A04`) | Boss Preparation |
+| Grandpa (Lucky Blade) | `ms_npc_grandpa_lucky_blade` | House, lair `$FF` | Lucky Blade directions; post-King Nome hint | Part 2 / Conclusion |
+| Grandpa (Lune gate) | `ms_npc_grandpa_lune_gate` | House, lair `$FE` | Blocks Lune route until **Lucky Blade** (`$04`) equipped | Part 2 |
+| Old man (Dream Rod) | `ms_npc_grandpa_dream_rod` | House, lair `$FC` | Dream Rod → old man's dream `0B/03` | To Laynole / Boss Prep |
+| Snail race cast | `ms_npc_snail_jockey_*`, `ms_npc_girl_race_starter` | House track | Optional snail race when five lairs clear | — |
+| Other freed souls | `ms_npc_grandpa_*`, `ms_npc_girl_*`, `ms_npc_snail_vehicle`, mushrooms | House | Flavour / release map per lair table | Parts 1–3 |
 
 ### Dungeon actors
 
 | Name | Label | Scene | Notes | Walkthrough |
 |---|---|---|---|---|
-| Old man (dream) | `ms_npc_old_man_dream_021D14` | `0B/03` | Buries Magic Armor, 50 Gems, Medical Herb in Aurora's Ridge (flag `$0707`) | Boss Preparation |
-| Mushroom (dream) | `ms_npc_mushroom_dream_021DF9` | `0B/06` | Dream exit tile; prison mushroom uses Dream Rod | Boss Preparation |
-| Emblem F (trigger) | `ms_obj_master_emblem_f_021E8F` | `0B/05` | Stand tile `($20,$2E)` on Lune island once | Boss Preparation |
-| Fairy (300 EXP) | `ms_npc_fairy_exp_300_021ECE` | `0C/01`, switch `$EC` | Return warp to house | Part 1 |
-| Fairy (400 EXP) | `ms_npc_fairy_exp_400_021F22` | `0B/05`, switch `$D9` | Return warp to house | Part 3 |
+| Old man (dream) | `ms_npc_old_man_dream` | `0B/03` | Buries Magic Armor, 50 Gems, Medical Herb in Aurora's Ridge (flag `$0707`) | Boss Preparation |
+| Mushroom (dream) | `ms_npc_mushroom_dream` | `0B/06` | Dream exit tile; prison mushroom uses Dream Rod | Boss Preparation |
+| Emblem F (trigger) | `ms_obj_master_emblem_f` | `0B/05` | Stand tile `($20,$2E)` on Lune island once | Boss Preparation |
+| Fairy (300 EXP) | `ms_npc_fairy_exp_300` | `0C/01`, switch `$EC` | Return warp to house | Part 1 |
+| Fairy (400 EXP) | `ms_npc_fairy_exp_400` | `0B/05`, switch `$D9` | Return warp to house | Part 3 |
 
 ### Treasures (walkthrough checklist)
 
@@ -104,49 +104,49 @@ Stats: walkthrough chapter 5 tables and enemy-bestiary.md. ROM HP/EXP from `Meta
 
 | Walkthrough name | HP, EXP (guide) | Meta row; actor label | Conf. | Note |
 |---|---|---|---|---|
-| Green Lizard | 8, 65 | w3:`$2D` `ms_enemy_green_lizard_0FC72F` | A | Burrowing patrol |
-| Undead Caribou | 25, 70 | w3:`$2E` `ms_enemy_undead_caribou_0FC845` | A | Head throw |
-| Yeti | 20, 80 | w3:`$2F` `ms_enemy_yeti_0FC8FE` | A | Club chase |
-| Fire Bat | 14, 85 | w3:`$30` `ms_enemy_fire_bat_0FC9BC` | A | Also spawned where walkthrough says Cave Bat (OQ-I037-2) |
-| Snowball | — | w3:`$31` `ms_enemy_snowball_0FCA35` | U | 40 HP, EXP 2000; no bestiary name (OQ-I004-8, OQ-I033-3) |
-| Purple Wizard | 17, 85 | w3:`$32` `ms_enemy_purple_wizard_0FCBDF` | A | Teleport bolts |
-| Red Wizard | 20, 100 | w3:`$33` `ms_enemy_red_wizard_0FCDBA` | A | Triple fireball |
-| Ice Maker | 24, 70 | w3:`$34` `ms_enemy_ice_maker_0FCFD6` | A | Ground spikes; placed, not lair-spawned |
-| Ice Crystal | ?, 0 | w3:`$35` `ms_enemy_ice_crystal_0FD058` | D | ROM HP 24, EXP word `$4000` (OQ-I033-3) |
-| Cave Bat | 14, 75 | w3:`$36` `ms_enemy_cave_bat_0FD11B` | A | |
-| Green Blob | 12, 80 | w3:`$37` `ms_enemy_green_blob_0FD1E5` | A | |
-| **Poseidon** (boss) | 70, 400 | w3:`$38` `ms_boss_poseidon_004299` | D | ROM HP 79 (OQ-I004-1); EXP matches |
+| Green Lizard | 8, 65 | w3:`$2D` `ms_enemy_green_lizard` | A | Burrowing patrol |
+| Undead Caribou | 25, 70 | w3:`$2E` `ms_enemy_undead_caribou` | A | Head throw |
+| Yeti | 20, 80 | w3:`$2F` `ms_enemy_yeti` | A | Club chase |
+| Fire Bat | 14, 85 | w3:`$30` `ms_enemy_fire_bat` | A | Also spawned where walkthrough says Cave Bat (OQ-I037-2) |
+| Snowball | — | w3:`$31` `ms_enemy_snowball` | U | 40 HP, EXP 2000; no bestiary name (OQ-I004-8, OQ-I033-3) |
+| Purple Wizard | 17, 85 | w3:`$32` `ms_enemy_purple_wizard` | A | Teleport bolts |
+| Red Wizard | 20, 100 | w3:`$33` `ms_enemy_red_wizard` | A | Triple fireball |
+| Ice Maker | 24, 70 | w3:`$34` `ms_enemy_ice_maker` | A | Ground spikes; placed, not lair-spawned |
+| Ice Crystal | ?, 0 | w3:`$35` `ms_enemy_ice_crystal` | D | ROM HP 24, EXP word `$4000` (OQ-I033-3) |
+| Cave Bat | 14, 75 | w3:`$36` `ms_enemy_cave_bat` | A | |
+| Green Blob | 12, 80 | w3:`$37` `ms_enemy_green_blob` | A | |
+| **Poseidon** (boss) | 70, 400 | w3:`$38` `ms_boss_poseidon` | D | ROM HP 79 (OQ-I004-1); EXP matches |
 
 ## Boss and set pieces
 
-**Poseidon** — walkthrough Mountain of Souls - Boss: 70 HP, 400 EXP, magic-immune, triple fireball → spear (×2) → homing fireballs, fight from south alcove. ROM [`ms_boss_poseidon_004299`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm): meta HP **79**, EXP `$0400`, spawn via lair record **`$103`** (home `$3D`, lair loc `$44`, type `$38` per [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm)). Script runs two-round cycles: submerge/rise, random left/right triple fireball and spear, second-side spear, homing pair, dive — matching the guide attack order. Defeat releases the **King** (same lair record); no victory code in the boss file.
+**Poseidon** — walkthrough Mountain of Souls - Boss: 70 HP, 400 EXP, magic-immune, triple fireball → spear (×2) → homing fireballs, fight from south alcove. ROM [`ms_boss_poseidon`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm): meta HP **79**, EXP `$0400`, spawn via lair record **`$103`** (home `$3D`, lair loc `$44`, type `$38` per [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm)). Script runs two-round cycles: submerge/rise, random left/right triple fireball and spear, second-side spear, homing pair, dive — matching the guide attack order. Defeat releases the **King** (same lair record); no victory code in the boss file.
 
-**Dream rooms:** Old man's dream (`0B/03`) reveals Aurora chest contents; mushroom's dream (`0B/06`) ties to prison mushroom and Emblem F path. **Ice sliding** on summit and Laynole (`ms_obj_ice_marker_scan_021F52`, `ms_obj_ice_slide_022007`) respects **Mushroom Shoes** on flat ice only; push zones (`ms_obj_push_zone_setup_02220D`) still force slides on slopes.
+**Dream rooms:** Old man's dream (`0B/03`) reveals Aurora chest contents; mushroom's dream (`0B/06`) ties to prison mushroom and Emblem F path. **Ice sliding** on summit and Laynole (`ms_obj_ice_marker_scan`, `ms_obj_ice_slide`) respects **Mushroom Shoes** on flat ice only; push zones (`ms_obj_push_zone_setup`) still force slides on slopes.
 
 ## Sidequest and progression hooks
 
 | Sidequest | In this world | Implementation |
 |---|---|---|
-| **Master's Emblem E** | Soul of Mountain House — Boss Preparation | `ms_npc_snail_master_emblem_e_021A4B` after lair `$E8` (hidden path by Master's Shrine lump) |
-| **Master's Emblem F** | Boss Preparation (mushroom dream + Lune island) | `ms_obj_master_emblem_f_021E8F` at `0B/05`, flag `$1A05` |
-| **Phoenix** (late game) | Conclusion + sidequests / ch. 8 | King `ms_npc_king_phoenix_020563` orders call (`code_02065C`); grandmas `$18`/`$19`; consumes Red-Hot Mirror/Ball/Stick (`$32`–`$34`) |
-| **Silver Stone** | Conclusion → Leo's Lab | `ms_npc_snail_nome_silver_stone_02108F` |
-| Master's Shrine travel | All areas | Portal actors use shared `cm_npc_master_shrine_menu_00766C`; house exit to `00/04` |
-| Metal Monsters (foreshadow) | Boy in prison | `ms_npc_boy_leo_lab_hint_02100B` |
+| **Master's Emblem E** | Soul of Mountain House — Boss Preparation | `ms_npc_snail_master_emblem_e` after lair `$E8` (hidden path by Master's Shrine lump) |
+| **Master's Emblem F** | Boss Preparation (mushroom dream + Lune island) | `ms_obj_master_emblem_f` at `0B/05`, flag `$1A05` |
+| **Phoenix** (late game) | Conclusion + sidequests / ch. 8 | King `ms_npc_king_phoenix` orders call (`code_02065C`); grandmas `$18`/`$19`; consumes Red-Hot Mirror/Ball/Stick (`$32`–`$34`) |
+| **Silver Stone** | Conclusion → Leo's Lab | `ms_npc_snail_nome_silver_stone` |
+| Master's Shrine travel | All areas | Portal actors use shared `cm_npc_master_shrine_menu`; house exit to `00/04` |
+| Metal Monsters (foreshadow) | Boy in prison | `ms_npc_boy_leo_lab_hint` |
 
 ## Walkthrough cross-check
 
 | Term / fact | Walkthrough | ROM / code | Result |
 |---|---|---|---|
-| Poseidon HP | 70 HP | Meta w3:`$38` HP 79; `ms_boss_poseidon_004299` | mismatch, see **OQ-I004-1** |
+| Poseidon HP | 70 HP | Meta w3:`$38` HP 79; `ms_boss_poseidon` | mismatch, see **OQ-I004-1** |
 | Poseidon EXP | 400 | EXP `$0400` | consistent |
 | Soul of Mountain House name | Soul of Mountain House | Location string with two leading spaces (`$3D`) | consistent (ROM spacing) |
-| Ice Crystal stats | ? HP, 0 EXP | Type `$35` HP 24, EXP `$4000`; `ms_enemy_ice_crystal_0FD058` | mismatch, see **OQ-I033-3** |
-| Snowball enemy | dodge snowballs (prose) | Type `$31` 40 HP, 2000 EXP; `ms_enemy_snowball_0FCA35` | unmatched name, see **OQ-I004-8** |
+| Ice Crystal stats | ? HP, 0 EXP | Type `$35` HP 24, EXP `$4000`; `ms_enemy_ice_crystal` | mismatch, see **OQ-I033-3** |
+| Snowball enemy | dodge snowballs (prose) | Type `$31` 40 HP, 2000 EXP; `ms_enemy_snowball` | unmatched name, see **OQ-I004-8** |
 | Cave Bat lairs (early) | Cave Bat | Lairs `$CB`/`$CC` spawn type `$30` Fire Bat | mismatch, see **OQ-I037-2** |
 | Phoenix summoner | Ch. 5 elderly women; ch. 8 King | King script + both grandmas (`$0004`/`$0005`) | mismatch, see **OQ-I037-1** |
 | Boss spawn lair | Poseidon lair before fight | Lair record `$103` → type `$38` | consistent (closes **OQ-I004-13** for this boss) |
-| Emblem E / F labels | sidequests.md sections | `ms_npc_snail_master_emblem_e_021A4B`, `ms_obj_master_emblem_f_021E8F` | consistent (current labels) |
+| Emblem E / F labels | sidequests.md sections | `ms_npc_snail_master_emblem_e`, `ms_obj_master_emblem_f` | consistent (current labels) |
 
 ## Open questions
 
@@ -163,7 +163,7 @@ Stats: walkthrough chapter 5 tables and enemy-bestiary.md. ROM HP/EXP from `Meta
 | OQ-I037-2 | Fire Bat vs Cave Bat at lairs `$CB`/`$CC`; Nome lair `$D6` |
 | OQ-I037-8 | Ice marker entry/exit pairing on summit and Laynole |
 | OQ-I037-11 | HDMA dream effects and push-zone extents (runtime) |
-| OQ-I037-12 | Silent `ms_npc_old_man_dream_girl_021DF8` figure in old man's dream |
+| OQ-I037-12 | Silent `ms_npc_old_man_dream_girl` figure in old man's dream |
 | OQ-I037-13 | Poseidon right-side triple fireball `$16` flags |
 
 ---

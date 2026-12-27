@@ -301,11 +301,11 @@ Most of the 489 `COP` sites of the engine files are engine actors written as scr
 
 *When:* in Grass Valley, in the house at the top of the hill. *Sees:* a painting that shows a strange face; with Leo's Brush equipped the hero is pulled into it. *Why it makes a good example:* its script uses a switch, a spawn, a flag, an item test, a text box and a scene change.
 
-The script is `gv_obj_leos_painting_019475` (meta type `$17`) and its labels in [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm):
+The script is `gv_obj_leos_painting` (meta type `$17`) and its labels in [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm):
 
 | Label | Script line | What happens |
 |-------|-------------|--------------|
-| `gv_obj_leos_painting_019475` | `COP [14] ( #$001A, &gv_obj_leos_painting_released_01947C )` then `RTL` | `Cop14_JumpIfSwitchSet`: registers the actor as owner of switch `$1A`, jumps when it is set, otherwise skips and the `RTL` yields; the resume pointer is unchanged, so the test repeats every frame |
+| `gv_obj_leos_painting` | `COP [14] ( #$001A, &gv_obj_leos_painting_released_01947C )` then `RTL` | `Cop14_JumpIfSwitchSet`: registers the actor as owner of switch `$1A`, jumps when it is set, otherwise skips and the `RTL` yields; the resume pointer is unchanged, so the test repeats every frame |
 | `gv_obj_leos_painting_released_01947C` | `COP [30] ( #$001A, &code_019505, #03 )`, `COP [AC] ( @code_0194BE, ... #$2000 )` | `Cop30_SpawnIfEnteredViaRecord` spawns `code_019505` (shows the screaming text, then `Cop86_KillSelf`) only when the visit began at lair record `$1A`; `CopAC_SpawnBeforeAbsolute` spawns the hidden helper `code_0194BE` with flags `$2000` |
 | `gv_obj_leos_painting_released_01947C` | `COP [14] ( #$0009, &gv_obj_leos_painting_released_0194B5 )`, `COP [17] ( &gv_obj_leos_painting_released_talk_0194FB )` | switch `$09` (the Chief's switch: the file's roster ties it to the Metal Mantis lair) set: jump to the "after" state; otherwise `Cop17_SetOwnParam` stores the talk text handler in `$30` |
 | `loc_019498` | `COP [80] ( #03 )`, `COP [82]`, `COP [87]`, `COP [81] ( #05, #02 )`, `COP [83]`, then the same with animation 4, `BRL loc_019498` | the animation loop: animation 3 and its wait pair, a flip, animation 5 twice (`Cop81` with `Cop83`), and round again; `BRL` is plain machine code inside a script |
