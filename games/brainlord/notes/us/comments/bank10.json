@@ -70,5 +70,7 @@
     "1054774": "only while the jade has no target (bit 2 of +$35)",
     "1054784": "this object in jade_near_player_box around the player?",
     "1054810": "yes: bits 3 and 2 of +$35",
-    "1054828": "and this object as its target (+$30)"
+    "1054828": "and this object as its target (+$30)",
+    "1054832": "this object in jade_near_player_box around the player?",
+    "1054858": "yes: bit 3 of +$35"
 }
