@@ -1,4 +1,10 @@
 {
+    "197651": "Position of the followed object, Y offset +$50",
+    "197672": "X speed added up in +$30; its high byte moves it",
+    "197704": "Height from its move script word",
+    "197722": "Screen Y = sort Y minus the height",
+    "197731": "Priority $10: AnimDraw2Call, else Anim2Draw",
+    "197749": "Life time; at 0 deleted",
     "201436": "Follows the player along its path",
     "201444": "Drawn",
     "201454": "Bit 3 of +$35 ends the wait",

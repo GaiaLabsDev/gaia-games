@@ -270,7 +270,7 @@
     "HarpyBTargetInBoxes": "Tests the object in +$64 against harpy_b_near_box and harpy_b_far_box.",
     "HarpyObject": "Object spawned by Harpy.",
     "HealEffectSpawn": "Spawns the sparks shown when hit points come back.",
-    "HealEffectSpawnObject": "Object spawned by HealEffectSpawn, HealSparkSpawnUp, HealSparkSpawnDown.",
+    "HealEffectSpawnObject": "Spark of the heal effect, spawned by HealEffectSpawn, HealSparkSpawnUp and HealSparkSpawnDown: it follows the object in +$62 at Y offset +$50, drifts sideways by its X speed added up in +$30, rises with ObjectAccelerate, is drawn by its priority and is deleted when +$60 runs out.",
     "HealSparkSpawnDown": "Spawns HealEffectSpawnObject moving down (step $1800, $10) with heal_spark_anim.",
     "HealSparkSpawnUp": "Spawns HealEffectSpawnObject moving up (step $2000, -$10) with heal_spark_anim.",
     "hunchback_anims": "Walk animation of the hunchback for each facing, up, right, down and left; its code picks the entry by the direction it faces.",
