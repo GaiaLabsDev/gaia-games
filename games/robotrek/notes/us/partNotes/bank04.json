@@ -1,6 +1,7 @@
 {
     "AllocateActorSlot": "Pops a free actor slot from the stack of free slots at ($56) (D = 0): Y = slot, carry clear. Carry set and Y = $1FC0 when none is left.",
     "ApplyColorMath": "Loads the colour math setup number $30 of the actor from color_math_04BA1B into the shadows $05A4 (CGWSEL), $05A2 (CGADSUB) and $05A0 (TM), and the fixed colour level, ORed with $E0, into $7F0C2E.",
+    "BinToBcd": "Converts A (0-9999) to four BCD digits in $0046/$0047 by repeated subtraction of 1000, 100 and 10, and returns them in A.",
     "color_math_04BA1B": "Colour math setups for ApplyColorMath: CGWSEL, CGADSUB, TM, and the fixed colour level (0-31). Read from the register values: CGADSUB $A3 subtracts at half from BG1, BG2 and sprites; TM $15/$17 shows BG1, BG3 and sprites, with or without BG2.",
     "ColorMathHideBg2": "Writes the TM value of setup $30 without BG2 into $05A0.",
     "DisableNmi": "NMITIMEN = $01: NMI off, automatic pad reading on.",
@@ -25,6 +26,7 @@
     "reg_write_04A4A1": "Register and value pairs for ResetPpuRegisters. Write-twice registers (scroll, Mode 7) appear twice.",
     "ResetPpuRegisters": "Writes the value of each entry of reg_write_04A4A1 to its register, up to the $FFFF end mark: DMA and HDMA off, forced blank, BG mode 1, PPU scroll, window and colour math registers cleared, NMITIMEN $00, MEMSEL $01 (FastROM).",
     "RestartAnim": "End of an animation's frame list: frame $10 back to 0, carry set.",
+    "RunDialogText": "Runs the dialog text at DB:Y in the current window ($0ED6 picks it; its $0ECA word moves on by $1000). DialogTextLoop draws each byte below $C0 as a character (code_0499CD), waiting a frame (code_049EE0) between characters unless $0610 is clear and fewer than 4 characters ($0E40) were drawn; a byte of $C0 or more runs a command of dialog_text_commands (its low 6 bits), which returns to the loop.",
     "SeekMapMeta": "A = map number: points [$3C],Y at that map's record in map_meta_lists.",
     "SetMapScrollArea": "Reads the current map's entry of map_scroll_areas (by currentMapX2): the area the camera may show, in units of 256 pixels. Byte 0 = left (low nibble) and width (high nibble), byte 1 = top and height. $FF means the whole map ($0822/$0826). Also works out the products in $0868-$086D used by the BG loader.",
     "ShowNextCredit": "Shows the next credit_table entry ($0BA2 = offset of the entry): sets the string through PrintConsoleString02, copies the three bytes to $0B86, $0B88 and $0B8A for the credits text string_04F58B, advances $0BA2 by 5 and queues task $1A at code_0092E4.",

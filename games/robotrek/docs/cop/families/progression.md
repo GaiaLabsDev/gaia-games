@@ -30,7 +30,7 @@ _Deep-audited ops: `[60]`, `[61]`_
 |---------|---------|
 | `code_08EE51` | BCD add to EXP (`$06DE`/`$06E0`) |
 | `UpdateExpToNext` | Recompute level from EXP; updates `$0686`, `$06E2`/`$06E4`, `$0688` |
-| `code_049288` | Text display engine |
+| `RunDialogText` | Text display engine |
 | `code_list_0BE679` | Mode dispatch table; entry `#$0014/2 = 0xA` = level-up handler |
 
 ### Level threshold table
@@ -78,7 +78,7 @@ CopAwardExp {
     LDA #$8800
     TRB $06                ; clear interaction bits
     LDY #$&string_01DA4C   ; "[NAM:0] received [DEC:1,4,5EA] Megs of data!"
-    JSL $@code_049288      ; display text
+    JSL $@RunDialogText      ; display text
     PLA  STA $06           ; restore flags
     LDA $05EA
     JSL $@code_08EE51      ; BCD add to EXP

@@ -3,7 +3,7 @@
   "game": "robotrek",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "facab7638e14b4484327ed541953e1dd5da8f524",
+  "folder": "2cdf7c6cc7c8122ac8d36038324b4f20eae9d282",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
@@ -12,8 +12,8 @@
   "verified": {"bytes":1486274,"byTrace":44634,"byReference":1381426,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":894,"of":12298},
-    "described": {"blocks":71,"ofBlocks":896,"routines":78,"ofRoutines":4678},
+    "named": {"labels":902,"of":12298},
+    "described": {"blocks":71,"ofBlocks":896,"routines":83,"ofRoutines":4678},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
@@ -44,7 +44,7 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90},
-    "system": {"bytes":1002096,"mapped":998531,"verified":932345,"named":889,"of":7763,"noted":76,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":14593},
+    "system": {"bytes":1002096,"mapped":998531,"verified":932345,"named":897,"of":7763,"noted":81,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":14458},
     "unorganized": {"bytes":143781,"mapped":143781,"verified":142954,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":161,"unnamedRefs":643},
     "volcano_base": {"bytes":45081,"mapped":45081,"verified":44099,"named":0,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":677},
     "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":0,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":35}

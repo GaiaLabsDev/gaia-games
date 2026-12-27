@@ -48,7 +48,7 @@ Tests whether the tile(s) to the **right** of the actor are passable.
 ### Helper: `code_00DF84`
 
 **Single-tile path** (actor width + height < 3):
-1. `code_0AF4B6`: convert probe `$34`/`$36` → tile map index X into `$7FA000`
+1. `MapCellOffset`: convert probe `$34`/`$36` → tile map index X into `$7FA000`
 2. Read `$7FA000,X AND #$0F` — if `== #$03`, blocked (right-facing wall)
 3. `code_08F4FE`: step tile index **up** one row — if boundary hit, blocked
 4. Read tile again — check upper nibble (`BIT #$F0`), check `== #$0C` or `#$0F`
@@ -158,7 +158,7 @@ Tests whether the tile(s) **below** the actor are passable.
 
 ## Helper functions
 
-### `code_0AF4B6` — Pixel position to tile index
+### `MapCellOffset` — Pixel position to tile index
 
 Converts pixel coordinates `$34` (X) / `$36` (Y) to a tile map index in `$7FA000`:
 - Y is aligned to 16px grid (`AND #$FFF0`), multiplied by the map stride (`$0823`)

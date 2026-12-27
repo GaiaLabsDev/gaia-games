@@ -1,6 +1,9 @@
 {
     "229376": "battle_spawn_lists",
+    "238407": "RunWeaponRoutine",
+    "238457": "weapon_routines",
     "240800": "combo_step_routines",
+    "241052": "AttackWithSlotItem",
     "248827": "spritemap_ptrs_03CBFB",
     "259473": "enemy_stats"
 }

@@ -141,7 +141,7 @@ code_list_options [
 
 ##### What it does
 
-Shows a text box via `JSL code_049288`. **Yields** if the dialog engine is already busy:
+Shows a text box via `JSL RunDialogText`. **Yields** if the dialog engine is already busy:
 
 | Check | Meaning |
 |-------|---------|
@@ -179,7 +179,7 @@ CopShowDialog {
     INC $2C
     INC $2C
     TAY
-    JSL $&code_049288
+    JSL $&RunDialogText
     PLB
     PLA
     STA $06
@@ -202,7 +202,7 @@ CopShowDialog {
 
 Default NPC/cutscene line — nearly every `#49`/`#68` actor. Often chains of `[1D]` for multi-page text; pairs with `[1C]` for choices, `[0A]`/`[0D]` after lines.
 
-- **JSL:** `code_049288`
+- **JSL:** `RunDialogText`
 - **Source examples:**
   - Ubiquitous — e.g. `prinkys_mansion/actor_06D47A.asm:25+`, boot prologues, `tunnel_entrance/actor_05F686.asm`
 
@@ -264,7 +264,7 @@ CopChoiceMenuNoBank {
 
 ##### What it does
 
-Always invokes `code_049288` **immediately** — **no** `$0ECE` / `$05AE` / `$0872` busy checks, **no** `$28` yield rewind.
+Always invokes `RunDialogText` **immediately** — **no** `$0ECE` / `$05AE` / `$0872` busy checks, **no** `$28` yield rewind.
 
 - `TRB #$8800` on `$06`
 - String from **current bank** (no `PLB ← $2A`)
@@ -284,7 +284,7 @@ CopShowDialogNow {
     INC $2C
     INC $2C
     TAY
-    JSL $&code_049288
+    JSL $&RunDialogText
     PLA
     STA $06
     LDA $2C
@@ -349,7 +349,7 @@ CopShowDialogBank8 {
     INC $2C
     INC $2C
     TAY
-    JSL $&code_049288
+    JSL $&RunDialogText
     PLB
     PLA
     STA $06
@@ -395,7 +395,7 @@ Far-string dialog: switch data bank to the **operand bank**, then run the same t
 3. Read **bank byte** → `PLB`
 4. `TRB #$8800` on `$06` (suppress player control)
 5. Read **16-bit string pointer** → `Y`
-6. `JSL code_049288` — parse/display
+6. `JSL RunDialogText` — parse/display
 7. Restore bank / `$06`; continue
 
 **No busy wait** (unlike `[1D]`/`[20]`) — same immediacy as `[1F]`, but bank comes from the operand instead of “current bank.”
@@ -421,7 +421,7 @@ CopShowDialogFar {
     INC $2C
     INC $2C
     TAY                     ; &String
-    JSL $&code_049288
+    JSL $&RunDialogText
     PLB
     PLA
     STA $06
@@ -469,9 +469,9 @@ COP [21] ( ^string_01D75E, &string_01D75E )
 | Item | Value |
 |------|-------|
 | Suggested alias | `show_dialog_far ^bank_of_str, &str` |
-| Engine | `code_049288` (same as other dialog COPs) |
+| Engine | `RunDialogText` (same as other dialog COPs) |
 
-- **JSL:** `code_049288`
+- **JSL:** `RunDialogText`
 - **Source examples:**
   - `world/actor_0BEFFE.asm:37,161,165` — map-name HUD strings in `$88`
   - `system/actor_0B80B9.asm:416` — `string_01D75E` file menu

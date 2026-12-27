@@ -15,7 +15,7 @@ Branch on or rewrite per-cell metatile ids in `$7EA000`, with graphics from `$7E
 - `$095E` — BG update queue cursor; `≥$80` → writers yield
 - `$30` — row cursor (pixels) for `[50]` scan; scripts usually `STZ $30` first
 - `code_0AF5A4` flag `$0000`: `0`=write id; `1`=draw/refresh only
-- `code_0AF4B6` / `code_0AF514` — cell index / advance along a row
+- `MapCellOffset` / `code_0AF514` — cell index / advance along a row
 
 ## Family notes
 
@@ -63,7 +63,7 @@ CopBranchIfTile {
     SEC
     SBC #$0010
     STA $36                   ; cell origin Y
-    JSL $@code_0AF4B6         ; → X = index; leaves A 8-bit
+    JSL $@MapCellOffset         ; → X = index; leaves A 8-bit
     LDA $7EA000, X            ; tile / metatile id at cell
     CMP [$2C]                 ; vs operand Byte (8-bit)
     BEQ match
@@ -85,7 +85,7 @@ CopBranchIfTile {
 }
 ```
 
-`$7EA000` is the **raw tile-id map**, filled alongside collision attrs by `code_0AF5A4` (writes id to `$7EA000`, table-derived attr to `$7FA000`). Same `code_0AF4B6` indexing as `[44]`–`[49]`.
+`$7EA000` is the **raw tile-id map**, filled alongside collision attrs by `code_0AF5A4` (writes id to `$7EA000`, table-derived attr to `$7FA000`). Same `MapCellOffset` indexing as `[44]`–`[49]`.
 
 ##### Why / how used
 
@@ -122,7 +122,7 @@ Top tile ids (11 sites): `#F9` (4), `#FD` (2), `#FB`/`#FC`/`#03`/`#E9`/`#EA` (1 
 | Match | Exact 8-bit equality |
 | Miss | Fall through (skip 3 operand bytes) |
 
-- **JSL:** `code_0AF4B6`
+- **JSL:** `MapCellOffset`
 - **Source examples:**
   - `prinkys_mansion/mansion_exterior/actor_06CFF1.asm:12` — `#F9`
   - `seaside_cave/actor_0689AB.asm:21` — `#FB`
@@ -157,7 +157,7 @@ CopBranchIfTileAt {
     SEC
     SBC #$0010
     STA $36
-    JSL $@code_0AF4B6
+    JSL $@MapCellOffset
     LDA $7EA000, X
     CMP [$2C]                 ; third Byte = tile id
     BEQ match
@@ -200,7 +200,7 @@ Top patterns: `(#00,#FF,#F4/#FA/#F8/#FD/#FC)` player-facing checks; `(#00,#00,#F
 | Units | dx/dy = signed **cells** |
 | vs `[4A]` | Offset form; same `$7EA000` compare |
 
-- **JSR/JSL:** `ReadOperandByteSx16`, `code_0AF4B6`
+- **JSR/JSL:** `ReadOperandByteSx16`, `MapCellOffset`
 - **Source examples:**
   - `system/chunk_0B8000.asm:10613-10618` — player tile cues
   - `prinkys_mansion/mansion_underground_switch/actor_06C5C5.asm:84` — `#00,#FE,#EA`
@@ -490,7 +490,7 @@ CopRefreshTileAt {
     STA $34
     JSR $&ReadOperandByteSx16         ; dy → $18 / $36
     …
-    JSL $@code_0AF4B6
+    JSL $@MapCellOffset
     LDA $7EA000, X            ; ★ current id at that cell
     REP #$20
     AND #$00FF
@@ -542,7 +542,7 @@ Multi-frame scan that re-blits existing `$7EA000` ids through `code_0AF5A4` / `c
 3. Else read `width_m1` → `$000C`, then four signed cell offsets:
    - `E510` → `$34` (strip origin X)
    - `E510 + $30` → `$36` (origin Y = offset + row cursor)
-   - `JSL code_0AF4B6` → tile index in X / `$0002`
+   - `JSL MapCellOffset` → tile index in X / `$0002`
    - `E510` → `$0014`, `E510 + $30` → `$0018` (row extent temps for the blit helpers)
 4. Loop `width_m1 + 1` times: `LDA $7EA000,X` → `JSL code_0AF5A4` (refresh gfx/collision), `JSL code_0AF514` (next cell), `$14 += #$10`.
 5. `$30 += #$10` (advance one metatile row); rewind `$28` by **8** (2-byte `COP` + 6 operands) and yield so the next tick continues the scan.
@@ -605,7 +605,7 @@ Force a region of the map to re-draw from `$7EA000` after flags / switches chang
 | vs `[4E]` / `[4F]` | whole strip over frames; `[4E]`/`[4F]` are one-shot cells |
 
 - **WRAM:** `$30`, `$095E`, `$34`, `$36`, `$000C`, `$0014`, `$0018`, `$28`, `$7EA000`
-- **JSR / JSL:** `ReadOperandByteSx16`, `code_0AF4B6`, `code_0AF514`, `code_0AF5A4`
+- **JSR / JSL:** `ReadOperandByteSx16`, `MapCellOffset`, `code_0AF514`, `code_0AF5A4`
 - **Source examples:**
   - `fathers_house/fathers_yard/actor_0787B0.asm:18` — `#00,#00,#03,#1F,#17,#16`
   - `prinkys_mansion/actor_06C370.asm:10` — `#00,#02,#0D,#32,#02,#26`
