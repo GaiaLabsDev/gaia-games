@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import * as analysis from '@gaialabs/analysis';
-import { checkMetrics, documentedDrop, explained, gamesIn, metricsLine, percent, readHistory, readReport, setbacks, setbackWarning, writeReport } from '../scripts/metrics.mjs';
+import { checkMetrics, documentedDrop, explained, gamesIn, jsonFor, metricsLine, percent, readHistory, readReport, setbacks, setbackWarning, writeReport } from '../scripts/metrics.mjs';
 import { folderId } from '../scripts/results.mjs';
 
 const ROM = 'a'.repeat(40), GUARDS = { format: 1, guards: { main: 'fail', dev: 'warn' }, stale: { main: 'fail', dev: 'warn' }, failFrom: '2027-01-03' };
@@ -28,6 +28,13 @@ function repository(t) {
     const check = (options = {}) => checkMetrics(root, { mappedOf: () => ({ bytes: 500, binary: 500, of: 1000 }), today: '2027-02-01', ...options });
     return { root, write, put, check };
 }
+
+test('--json=<file> of npm run metrics: the file itself for one region, the region before .json for several', () => {
+    assert.equal(jsonFor('local/blazer/reports/x.json', 'us', false), 'local/blazer/reports/x.json');
+    assert.deepEqual(['us', 'jp'].map(r => jsonFor('local/blazer/reports/x.json', r, true)), ['local/blazer/reports/x.us.json', 'local/blazer/reports/x.jp.json']);
+    assert.equal(jsonFor('C:/out/x.JSON', 'jp', true), 'C:/out/x.jp.JSON');
+    assert.equal(jsonFor('out/x', 'jp', true), 'out/x.jp.json', 'a name without .json gets it');
+});
 
 test('percentages and the line of the gate', () => {
     assert.deepEqual([percent(0, 5), percent(1, 9999), percent(9999, 10000), percent(5, 5), percent(0, 0)], ['0.0 %', '<0.1 %', '99.9 %', '100.0 %', '-']);

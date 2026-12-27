@@ -82,7 +82,8 @@ test('metrics guard, blazer us: what `npm run commit` would write passes schema/
     t.after(() => rmSync(temp, { recursive: true, force: true }));
     // the extract of the byte-exact test goes to the temporary folder, never to local/blazer/ of the mapping agent
     await withEnv({ GAIA_LOCAL: join(temp, 'local') }, () => {
-        const [report] = testAndMeasure(root, 'blazer', 'us', { quiet: true });
+        const json = join(temp, 'asked', 'x.json'), [report] = testAndMeasure(root, 'blazer', 'us', { quiet: true, json });
+        assert.deepEqual(JSON.parse(readFileSync(json, 'utf-8')), report, 'npm run metrics -- --json=<file> writes the report there');
         assert.equal(report.test, 'pass', 'blazer us passes its byte-exact test on dev: a failure here is a change of the tools to look at');
         const problems = hookProblems(report, join(temp, 'out'));
         assert.deepEqual(problems, [], explain(problems, 'blazer us'));

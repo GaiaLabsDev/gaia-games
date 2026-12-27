@@ -3,6 +3,9 @@
 //
 //   npm run metrics <game> [<region>] [-- --top=N]   test and measure, show the places to work on. Writes nothing
 //   npm run metrics <game> [<region>] -- --write     also writes the reports. `npm run commit` does that by itself
+//   npm run metrics <game> [<region>] -- --json=<file>  also writes the report of each region to <file>, as --write
+//        would keep it (gaia-analysis keeps the first 100 entries of each list there); for more than
+//        one region, <file> gets the region before .json (x.us.json, x.jp.json)
 //   npm run metrics:check [-- --base=<commit>] [-- --branch=main|dev]
 //        what GitHub runs: recomputes Mapped from the map, finds reports that are older than their map, and says what
 //        became worse since <commit>. metrics/settings.json says what fails and what only warns.
@@ -124,18 +127,38 @@ export function measure(root, id, region, { test, top, tools = root } = {}) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-/** Runs the byte-exact test, which extracts, and measures. Regions in the order of game.json: the main one comes first */
-export function testAndMeasure(root, id, only, { top, quiet = false } = {}) {
+/** Where --json=<file> puts the report of a region: <file> itself for one region, else <file> with the region before .json */
+export function jsonFor(file, region, many) {
+    if (!many) return file;
+    const dot = /\.json$/i.test(file) ? file.length - 5 : file.length;
+    return `${file.slice(0, dot)}.${region}${file.slice(dot) || '.json'}`;
+}
+
+/** The regions that testAndMeasure measures: `only`, or each one whose ROM is set */
+const regionsToMeasure = (root, id, only) => Object.keys(readJson(join(root, 'games', id, 'game.json')).regions)
+    .filter(region => only ? only === region : process.env[`${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase()]);
+
+/**
+ * Runs the byte-exact test, which extracts, and measures. Regions in the order of game.json: the main one comes first.
+ * `json`: a file (absolute, or relative to `root`) to write each report to as well, see jsonFor
+ */
+export function testAndMeasure(root, id, only, { top, quiet = false, json = null } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), reports = [];
     try {
-        for (const [region] of Object.entries(readJson(join(root, 'games', id, 'game.json')).regions)) {
-            if (only ? only !== region : !process.env[`${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase()]) continue;
+        const regions = regionsToMeasure(root, id, only);
+        for (const region of regions) {
             const file = join(dir, `${region}.json`), run = spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, region, `--results=${file}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
             const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top });
             if (!report) throw new Error(`${id} ${region}: ${out.trim()}${state === 'PASS' ? '' : `\nThe byte-exact test before it: ${`${run.stdout}${run.stderr}`.trim().split('\n').at(-1)}`}`);
             if (!quiet) console.log(`${out.trimEnd()}\n  Byte-exact test: ${state}`);
+            if (json) {
+                const target = resolve(root, jsonFor(json, region, regions.length > 1));
+                mkdirSync(dirname(target), { recursive: true });
+                writeFileSync(target, jsonLines(report));
+                if (!quiet) console.log(`  Report: ${target}`);
+            }
             reports.push(report);
         }
     } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -224,9 +247,11 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     try {
         if (command === 'check') { if (!await check(root, args)) process.exitCode = 1; }
         else if (command === 'run' && id && existsSync(join(root, 'games', id, 'game.json'))) {
-            const reports = testAndMeasure(root, id, region, { top: args.find(a => a.startsWith('--top='))?.slice(6) });
+            // npm runs this in the repository: a relative --json is taken from where the command was typed
+            const json = args.find(a => a.startsWith('--json='))?.slice(7) || null;
+            const reports = testAndMeasure(root, id, region, { top: args.find(a => a.startsWith('--top='))?.slice(6), json: json && resolve(process.env.INIT_CWD ?? process.cwd(), json) });
             if (args.includes('--write')) for (const { region: lost } of reports.filter(r => r.test !== 'pass' && mustPass(root, id, r.region))) throw new Error(`nothing written: ${id} ${lost} does not pass the byte-exact test, and did before. Repair the map, then measure again`);
             if (args.includes('--write')) for (const report of reports) { writeReport(root, report); console.log(`Wrote ${reportPath(id, report.region)}`); }
-        } else throw new Error('usage: npm run metrics <game> [<region>] [-- --write --top=N], npm run metrics:check');
+        } else throw new Error('usage: npm run metrics <game> [<region>] [-- --write --top=N --json=<file>], npm run metrics:check');
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }
 }

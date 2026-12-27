@@ -90,7 +90,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `metrics`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
-| `npm run metrics terranigma eu` | How much is mapped, supported, named and documented, and the places to work on. `-- --write` also writes the reports |
+| `npm run metrics terranigma eu` | How much is mapped, supported, named and documented, and the places to work on. `-- --write` also writes the reports; `-- --json=<file>` also writes each report there (`<file>` with the region before `.json` for several regions) |
 | `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
 | `npm run snapshot` | Measure the newest commit of `dev` while others work, bring the reports into `dev`, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
