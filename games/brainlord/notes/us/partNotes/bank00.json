@@ -133,7 +133,7 @@
     "ItemMeat": "Item $23.",
     "ItemMushroom": "Item $22.",
     "ItemPageCursorMove": "Moves the cursor of an item page 8 wide, as ItemGridCursorMove: four entry points for up, down, left and right, sound 0 on a move, +$34 set to $0C. Up and down may cross into another page of 16; then it draws no cursor and leaves that to the page redraw.",
-    "ItemPageInput": "Buttons in the item grid, 8 columns; stops when the page of 16 changes.",
+    "ItemPageInput": "Buttons on an item page: the enter button answers 1; up, down, right and left move the cursor, the first press at once, then repeated while held, after $0C frames and every 6 after that (+$34). +$37 counts frames for the blink; ItemPageCursorDraw draws the cursor.",
     "ItemPowerCapsule": "Item 9.",
     "ItemRecordTextShow": "Shows the text of an item: finds the item's record, takes the long text pointer at +10 of it, starts the text and sets the object's handler to ItemEffectsTextWaitButton, which waits for a button.",
     "ItemRemoveUsed": "Takes the used item out of the hero's list: clears the word at $0880 + $A0 + 2 x the list place, which the item object keeps in D_obj_move_dir. Every item that is used up calls it.",
