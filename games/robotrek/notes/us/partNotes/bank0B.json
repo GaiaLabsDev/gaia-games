@@ -1,8 +1,10 @@
 {
+    "BlimbArrives": "The blimp that comes for the hero: sets flag $32A, flies in (animations $19-$1E of spritemap_128000, sound $1B) and sets flag $321.",
     "ClearMenuRowBuffer": "Clears $7ED000 + $0B74 up to the end of its 256-byte page, 8 bytes at a time.",
     "ClearMenuWindow": "Used by the menus before they draw a page (50 calls): clears $0B76 and $0B78, queues task $10 with $080C = 0 and $0810 = $0405, sets bit 0 of $0B72, clears the BG3 text buffer (ClearTextBuffer) and goes on into ClearMenuRowBuffer. What task $10 and $0B76/$0B78 do is open.",
     "ClearMenuWindowLong": "ClearMenuWindow for callers in other banks (JSL).",
     "DispatchPadButton": "Yields one frame, then takes the buttons pressed and not masked ($padMapped without $padMask). For the first in the order of the bits $0080, $8000, $0040, $4000, $0800, $0400, $0200, $0100, $2000, $0020, $0010, $1000 (A, B, X, Y, the four directions, Select, L, R, Start, if padMapped keeps the joypad's bit order) it ORs them into $056A, keeps the pressed buttons of the profile in $056C, clears $padMapped and runs the handler of padHandlers (installed by InstallPadProfile) for that button, if there is one. The menus jump back here after each handler.",
+    "DrillTileAhead": "Plays sound $17 and animation $0C, and sets the tile ahead to $FB.",
     "EndItemUse": "Clears $05D8 and goes back to the hero's tile check (PlayerCheckTile).",
     "enemy_ambusher": "Map enemy that waits until the player comes within 2 tiles, plays animation 8, then chases as enemy_chaser.",
     "enemy_chaser": "Map enemy that walks after the player (chase_step) while fewer than 8 enemies chase ($09E2 counts them; its number * 2 goes to $20); the others wander as enemy_wanderer.",
@@ -20,5 +22,16 @@
     "PrintConsoleString01": "PrintConsoleString with data bank $81 (the console strings of bank 01) and attribute $20, then sets bit 0 of $0EE2: the tile buffer is sent to VRAM.",
     "PrintConsoleString01Pal4": "PrintConsoleString01 with the attribute $30 instead of $20: priority and BG palette 4 instead of 0, the highlighted text of the menus.",
     "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82).",
-    "UseItemButton": "Hero's pad handler for the Use Item button (pad_profile_0BB5C3 entry 1; the button is set on the options page). Does nothing during a text ($0ECE), while $05AE or $0872 is set, or when the item set for the button ($0676) is not one of $49-$79. Else counts $05D8 up, looks at what is in front of the hero (code_0BF239, $0BAA) and runs the item's routine of map_item_uses by $0676 - $49."
+    "SpaceshipArrives": "The spaceship that comes for the hero: sets flag $32B, lands (animations $1D-$1F), sets flag $321.",
+    "UnlockTileAhead": "Sets the tile ahead to $F9, plays sound $10, takes the Key off the button ($0676 = 0) and shows used_key_text.",
+    "UseBlimb": "Use Item routine of the Blimb ($53): only on maps whose $05B0 has bit 2; unless flag $339 is set already, spawns BlimbArrives above the hero, locks the pad ($padMask = $FFF0) and faces the hero down.",
+    "UseDrill": "Use Item routine of the Drill ($4B): when the hero faces up ($0C = 1) and the tile ahead is of kind $FA, DrillTileAhead; else ItemCantBeUsedHere.",
+    "UseHorn": "Use Item routine of the Horn ($4A): plays sound $13 and waits 5 frames.",
+    "UseItemButton": "Hero's pad handler for the Use Item button (pad_profile_0BB5C3 entry 1; the button is set on the options page). Does nothing during a text ($0ECE), while $05AE or $0872 is set, or when the item set for the button ($0676) is not one of $49-$79. Else counts $05D8 up, looks at what is in front of the hero (code_0BF239, $0BAA) and runs the item's routine of map_item_uses by $0676 - $49.",
+    "UseKey": "Use Item routine of the Key ($4F): when the hero faces up and the tile ahead is of kind $F8, UnlockTileAhead; else ItemCantBeUsedHere.",
+    "UseSmoke": "Use Item routine of Smoke ($74): sets the timer $097A to $258 (600 frames), runs code_04BF4D and takes the item off the button.",
+    "UseSpaceship": "Use Item routine of the S/ship ($54), as UseBlimb with SpaceshipArrives (flag $32B).",
+    "UseTransiver": "Use Item routine of the Transiver ($49): runs code_0C82CA of actor_0C8000, then EndItemUse.",
+    "UseWarpSystem": "Use Item routine of the Warp System ($55): only on maps whose $05B0 has bit 5 and when a warp target is stored ($0608 map, $060A/$060C entry); moves the hero there (transition 8, sound $26) and takes the item off the button. Target map 3 also sets flags $321 and $32B.",
+    "UseWeather": "Use Item routine of Weather ($79): on a tile that is not of kind 2, 6, 7 or $0B, plays animations $24/$25; on maps whose $05B0 has bit 6 it toggles flag $0F, else ItemCantBeUsedHere."
 }

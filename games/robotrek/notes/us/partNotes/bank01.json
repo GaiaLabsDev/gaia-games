@@ -18,5 +18,6 @@
     "string_list_01F624": "150 pointers ($00-$95), every one to consolestring_01F87C, the test text ABCDEFGH / IJKLMNOP. Nothing refers to the list: no TBL code of a console string and no pointer in the ROM ($F624 with bank 01/81/C1). A placeholder table, unused in the US ROM.",
     "tile_marks": "Map, x, y and a 2-bit kind per record, one bit of tileMarkFlags each; read by ApplyTileMarks. What the kinds show is open.",
     "tile_patches": "Tile changes that stay once a story bit is set (perhaps opened chests or doors; not checked in the emulator): map (bits 0-13), x and y in tiles, 4 tile bytes. One bit of tilePatchFlags per record.",
-    "treasure_messages": "Messages of treasure boxes by index $0B82: \"Found ...\" for items and \"... Megs Bonus.\" for the boxes with negative contents. Megs are not the money (that is GP, $06E6)."
+    "treasure_messages": "Messages of treasure boxes by index $0B82: \"Found ...\" for items and \"... Megs Bonus.\" for the boxes with negative contents. Megs are not the money (that is GP, $06E6).",
+    "used_key_text": "Message of UnlockTileAhead: '<hero> used Key.'"
 }
