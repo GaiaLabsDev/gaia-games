@@ -1,5 +1,5 @@
 {
-    "actor_sprite_sources": "Ten pairs of long pointers, read by Cop84Handler with the third operand of COP 84 times 6: a sprite set (table of animation sequences and frames, struct anim_seq / sprite_frame) and the graphics its frames use. Pair 8 is $00:0000 with $7F:E000 (graphics already in work RAM).",
+    "actor_sprite_sources": "Ten pairs of long pointers, read by CopSetAnimationMotionSprites with the third operand of COP 84 times 6: a sprite set (table of animation sequences and frames, struct anim_seq / sprite_frame) and the graphics its frames use. Pair 8 is $00:0000 with $7F:E000 (graphics already in work RAM).",
     "ActorSpawnListTail": "Called at the $FF that ends a spawn list: stores the address of the bytes after it in $7F0806 and starts an actor running $05:8008, which shows them as the scene title (Text, ended by [End]).",
     "ActorSpawnRecord": "Reads one record of a spawn list at [$6E]: $FE, $FD, $FB, $FA and $F0 are special records (spawn_mode7 for $F0: map size, M7SEL and a long pointer to the Mode 7 map, stored to $0826/$082A/$0882/$0884); any other first byte starts an actor.",
     "binary_007FFF": "1 bytes of $2F.",
@@ -20,6 +20,10 @@
     "CopPlayAnimation": "COP [PlayAnimation]: shows the next frame of the actor's animation (code_00ED75 sets the frame's time in $0E) and ends the turn without moving the resume point, so the script waits on this command; when the frame list ends (a negative word, loc_00ED51 returns carry set) the script goes on with the next command.",
     "CopPlayAnimationRepeat": "COP [PlayAnimationRepeat]: as PlayAnimation, but plays the animation $22,X times (set by SetAnimationRepeat): at each end it counts $22 down and restarts the frames from $7F0014/$7F0016.",
     "CopSetAnimation": "COP [SetAnimation] ( #anim ): stores the animation number in $7F0008,X, restarts it ($20, $7F0014, $7F0016 cleared) and makes the next command the actor's resume point ($0A).",
+    "CopSetAnimationAndMotion": "COP [SetAnimationAndMotion] ( #anim, #motion ): as SetAnimation, and selects motion entry #motion (SelectMotionEntry).",
+    "CopSetAnimationAndSprites": "COP [SetAnimationAndSprites] ( #anim, #source ): as SetAnimation, and takes the actor's sprite data ($10/$12) from entry #source of actor_sprite_sources (6 bytes an entry; the number also goes to $7F2016).",
+    "CopSetAnimationMotion": "COP [SetAnimationMotion] ( #n ): as SetAnimation with animation n, and selects entry n of the motion table (SelectMotionEntry).",
+    "CopSetAnimationMotionSprites": "COP [SetAnimationMotionSprites] ( #anim, #motion, #source ): SetAnimationAndMotion and SetAnimationAndSprites in one.",
     "CopSetAnimationRepeat": "COP [SetAnimationRepeat] ( #times, #anim ): stores the repeat count in $22,X, then goes on as SetAnimation with the second byte.",
     "CopSetHFlip": "COP [SetHFlip]: sets bit $4000 of the actor's $08 (the horizontal flip bit of a sprite's attribute byte). The motion code (code_00F280, $0D:AB81) negates the X steps of a motion while it is set, so the actor moves and faces mirrored.",
     "CopSetResumeAt": "COP [SetResumeAt] ( @script ): the actor's next turn starts at the script (long address to $0A/$0C, wait $0E cleared); this turn goes on with the next command.",
@@ -29,5 +33,6 @@
     "CopSpawnChildAt": "COP [SpawnChildAt] ( @script, #dx, #dy, #flags ): as SpawnChild, then moves the new actor by dx (negated when this actor is flipped, bit $4000 of $08) and dy, and sets its $04 to flags.",
     "CopUnlinkActor": "COP [UnlinkActor]: takes the actor out of the list of running actors (ActorUnlink: links $2C/$2E, head $0DFA, tail $0DFC) and goes on with the next command.",
     "CopWaitFrames": "COP [WaitFrames] ( #frames ): stores the count in $0E,X, makes the next command the resume point and ends the turn. The actor loop (loc_00C703) counts $0E down once a frame and resumes the script when it goes below 0.",
-    "CopYield": "COP [Yield]: the next command becomes the resume point and the actor's turn ends; the script goes on there in the next frame."
+    "CopYield": "COP [Yield]: the next command becomes the resume point and the actor's turn ends; the script goes on there in the next frame.",
+    "SelectMotionEntry": "Selects entry A of the actor's motion table ($7F0022, bank $7F0024; set by COP [CopB0]): 4 bytes an entry, two offsets that go to $7F0010/$7F0014 and $7F0012/$7F0016 (motion step pointers), counters $28/$2A cleared."
 }

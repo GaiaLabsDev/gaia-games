@@ -201,7 +201,7 @@
                 "code_00BB1A": { "start": 47898, "end": 48077, "type": "Code" },
                 "StoryFlagWriteLong": { "start": 48077, "end": 48083, "type": "Code" },
                 "BitMasks": { "start": 48083, "end": 48091, "type": "Byte" },
-                "code_00BBDB": { "start": 48091, "end": 48195, "type": "Code" },
+                "SelectMotionEntry": { "start": 48091, "end": 48195, "type": "Code" },
                 "ActorSlotAddress": { "start": 48195, "end": 48212, "type": "Code" },
                 "code_00BC54": { "start": 48212, "end": 48524, "type": "Code" },
                 "code_00BD8C": { "start": 48524, "end": 48630, "type": "Code" },

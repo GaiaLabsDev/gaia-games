@@ -85,10 +85,6 @@
   "Cop76": {"id":118,"parts":["Word"]},
   "Cop77": {"id":119,"parts":[]},
   "Cop78": {"id":120,"parts":["Byte"]},
-  "Cop81": {"id":129,"parts":["Byte"]},
-  "Cop82": {"id":130,"parts":["Byte","Byte"]},
-  "Cop83": {"id":131,"parts":["Byte","Byte"]},
-  "Cop84": {"id":132,"parts":["Byte","Byte","Byte"]},
   "Cop86": {"id":134,"parts":["Byte","Byte"]},
   "Cop87": {"id":135,"parts":["Byte","Byte","Byte"]},
   "Cop88": {"id":136,"parts":["Byte","Byte","Byte"]},
@@ -245,5 +241,9 @@
   "ClearHFlip": {"id":182,"parts":[]},
   "SpawnChild": {"id":161,"parts":["@Code"]},
   "SpawnChildAt": {"id":164,"parts":["@Code","Word","Word","Word"]},
-  "SetResumeAt": {"id":192,"parts":["@Code"]}
+  "SetResumeAt": {"id":192,"parts":["@Code"]},
+  "SetAnimationMotion": {"id":129,"parts":["Byte"]},
+  "SetAnimationAndMotion": {"id":130,"parts":["Byte","Byte"]},
+  "SetAnimationAndSprites": {"id":131,"parts":["Byte","Byte"]},
+  "SetAnimationMotionSprites": {"id":132,"parts":["Byte","Byte","Byte"]}
 }
