@@ -1187,7 +1187,12 @@
     "127144": "Each line: wobble offset + BG2 y",
     "127175": "register $10 = BG2VOFS, indirect table in bank $7E at $7800",
     "127318": "band heights in lines: 6, 8, 10, 6, 9, $10, $10, $10, $11, $18, $20, $10; the end byte 0 follows",
+    "127322": "The heights of the other bands",
+    "127399": "0 ends the table",
     "127407": "the set-up above runs once; later frames resume after this COP 91",
     "127410": "accumulator base = frame_counter * 8",
+    "127422": "Band value = the high byte of the running sum",
+    "127429": "Sum += base x band height (the PPU multiplier, M7A x M7B)",
+    "127466": "Queue the table to BG2HOFS",
     "127474": "register $0F = BG2HOFS, direct table in bank $7E at $7800"
 }
