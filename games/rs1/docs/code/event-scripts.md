@@ -51,6 +51,10 @@ After ops 0, 1 and $0A the interpreter runs sub-ops through event_op_handlers (E
 
 Scripts read ROM tables the same way they read variables. An expression computes an address into a variable of page $13 (`ev_set_1 < #96, [ index, ex_mul_imm < #0C >, ex_add_imm16 < table > ]`), and a later sub-op of kind 3 or 4 (`ex_var0c_p3 < #96 >`, one or two bytes) reads through it, in the bank that `ev_bank` set ($1648, $1D when a script starts). So the 16-bit words of these expressions are table addresses in that bank. The labels in `regions/jp/labels.json` turn 95 of them into `&part+N`: event_record_table, spell_entry_table, event_block_table, event_word_table and event_tail_tables in bank $1D, monster_records in $1E, map_entrances in $19, and two tables in bank $09 (audio_end_unwritten_tail from +$38B, city_warp_commands). Words read through `ex_var7f_p3` or `ev_copy` are work RAM in bank $7F. Masks and marks such as $FFFF stay numbers.
 
+### Action records and effect scripts
+
+Battle actions run an effect script chosen by their record. event_action_record_load copies the 12-byte record of action $73/$74 to $13C9-$13D4: an item below $80 from event_record_table, a spell (group $73 - $80, spell $74) from spell_entry_table, or a technique from event_block_table. Byte 9 of that record lands in $13D2, and event_script_0E8B3A calls entry $13D2 of event_script_jump_table (86 entries; byte 9 is at most 77 in all three tables). Seen in the emulator: in the battle state claudia_O6_11 the copy wrote $13D2 = 4 and the interpreter read entry 4. The copy loops are event_copy_rom_loop (from the ev_bank bank) and event_copy_7f_loop (from bank $7F).
+
 ## Routines
 
 | Routine | Block | What it does |
