@@ -9,7 +9,7 @@
     "SoundCommandFar": "Long entry (JSL) to SoundCommand: the title, menus, field and battle send the sound command at soundCommand through it.",
     "SoundCommandReturn": "Restores the registers and returns: the end of every sound command.",
     "SoundCommandRun": "Takes the sound command (soundCommand, cleared at once): 0 does nothing, $80 and up go to the driver (SoundCommandSend), 1 starts a song, $70 restarts the saved song (soundSavedSong copied into the arguments, then as 1). Other values are dropped.",
-    "SoundCommandSend": "Writes $1701-$1703 to APUIO1-3 and the command to APUIO0, waits for the echo, then clears the ports and $1700.",
+    "SoundCommandSend": "Writes $1701-$1703 to APUIO1-3 and the command to APUIO0, waits for the echo, then clears the ports and $1700. Commands $F0 and $F1 first keep the song that plays (soundSongPlaying and its arguments, unless it is $FF already) in soundSavedSong and set soundSongPlaying to $FF.",
     "SoundCommandSendRaw": "Sends a sound effect (number $80 and up in $1701) as it is: $1701-$1703 to APUIO1-3, then the command to APUIO0 with the handshake (wait for a change, write, wait for the echo); then clears the ports and soundCommand.",
     "SoundDriverUpload": "Sends spc_driver to the SPC700 with the IPL handshake ($BBAA, then blocks of address and bytes). When the driver is already there (marker $4800 at $1760 and $F0 at $1700) it only clears the sound state at $1700-$17FF and $1F20-$1FFF.",
     "SoundRomPointersMap": "Turns the five 3-byte pointers of soundRomPointers into ROM addresses in soundPointer: a pointer of $05:0000 and up counts 32 KB per bank from $05:8000 ($05:0000-$7FFF becomes $05:8000-$FFFF, the next $8000 bytes $06:8000 and so on to bank $09). Lower pointers stay.",
