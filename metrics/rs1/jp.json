@@ -3,7 +3,7 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "570ccfe8b527f25e2663347639d5fc3d0f6b023b",
+  "folder": "c230eb15537e1888955f2288eb57ba2ea26b7726",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
@@ -18,12 +18,12 @@
     "ofUnits": 6093,
     "code": {"bytes":105664,"of":110445},
     "data": {"bytes":922279,"of":937499},
-    "missing": {"name":104,"note":477,"thinNote":223,"comments":0},
-    "thin": 220,
+    "missing": {"name":102,"note":475,"thinNote":225,"comments":0},
+    "thin": 222,
     "onlyName": 1,
-    "through": {"pieces":9,"leaves":1173,"records":1356,"texts":0},
+    "through": {"pieces":9,"leaves":1170,"records":1352,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":5172,"of":5283},
+    "named": {"labels":5178,"of":5283},
     "described": {"blocks":377,"ofBlocks":381,"routines":1669,"ofRoutines":1987},
     "reviewed": {"bytes":107458,"people":0,"agents":107458}
   },
@@ -84,7 +84,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":925351,"verified":888055,"named":4890,"of":5001,"noted":1656,"routines":1973,"reviewed":51,"parts":1093,"unnamedRefs":2375,"documented":907684},
+    "system": {"bytes":925903,"mapped":925351,"verified":888055,"named":4896,"of":5001,"noted":1656,"routines":1973,"reviewed":51,"parts":1093,"unnamedRefs":2363,"documented":907684},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -254,7 +254,7 @@
       {"name":"event_fill_7f_range","at":971457,"bytes":16,"why":"no part note","refs":3},
       {"name":"VramFill4000","at":101620,"bytes":12,"why":"the note has 11 word(s), the floor is 15","refs":3},
       {"name":"melvir_11_record","at":818538,"bytes":11,"why":"no part note","refs":3},
-      {"name":"event_script_0EB44B","at":963659,"bytes":11,"why":"no name of its own; no part note","refs":3},
+      {"name":"event_field_effect_shelter","at":963659,"bytes":11,"why":"the note has 12 word(s), the floor is 15","refs":3},
       {"name":"TileWrite3","at":12936,"bytes":10,"why":"the note has 14 word(s), the floor is 15","refs":3},
       {"name":"TextRowAboveAddr8","at":9594,"bytes":8,"why":"the note has 10 word(s), the floor is 15","refs":3},
       {"name":"SpellMenuNone","at":21864,"bytes":7,"why":"the note has 9 word(s), the floor is 15","refs":3},
@@ -281,6 +281,7 @@
     ],
     "thinNotes": [
       {"name":"WindowBlitTilesWide","at":85745,"bytes":109,"why":"the note has 13 word(s), the floor is 15","refs":1},
+      {"name":"event_field_effect_refresh","at":963555,"bytes":48,"why":"the note has 12 word(s), the floor is 15","refs":2},
       {"name":"OamBufferClear","at":53913,"bytes":35,"why":"the note has 12 word(s), the floor is 15","refs":2},
       {"name":"NpcDrawLeftAlt","at":59080,"bytes":35,"why":"the note has 13 word(s), the floor is 15","refs":1},
       {"name":"DisplayEngineStop","at":81921,"bytes":35,"why":"the note has 13 word(s), the floor is 15","refs":1},
@@ -378,8 +379,7 @@
       {"name":"TextCmd_Event","at":12122,"bytes":14,"why":"the note has 13 word(s), the floor is 15","refs":2},
       {"name":"BoxTiles4","at":12789,"bytes":14,"why":"the note has 14 word(s), the floor is 15","refs":4},
       {"name":"TextCmd_PopChoice","at":14822,"bytes":14,"why":"the note has 14 word(s), the floor is 15","refs":1},
-      {"name":"TextSys_HideSprites","at":18125,"bytes":14,"why":"the note has 10 word(s), the floor is 15","refs":1},
-      {"name":"TextSys_WorldMap","at":18479,"bytes":14,"why":"the note has 12 word(s), the floor is 15","refs":1}
+      {"name":"TextSys_HideSprites","at":18125,"bytes":14,"why":"the note has 10 word(s), the floor is 15","refs":1}
     ],
     "onlyName": [
       {"name":"poolstring_007111","at":28945,"bytes":13,"why":"no name of its own","refs":1}
