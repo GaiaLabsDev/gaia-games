@@ -432,7 +432,7 @@
     "ObjectMoveWander8": "Move mode $28: moves object Y by speed A in its own direction (+$0D) turned by a random step from -8 to +8.",
     "ObjectMoveXSetY": "Moves the x of object X by Y low (negated when mirrored) and sets its y to Y high. Does not redraw.",
     "ObjectPaletteCopy_Far": "Short entry in bank $02 to ObjectPaletteCopy_Entry in bank $09 (JSL, returns with RTS), for the motion and colour ops of display objects.",
-    "ObjectPaletteFadeStep": "Fades the four palettes of the window object at X (from its slot +$04, $20 bytes apart) to step A (PaletteFadeStep). Returns A, or 0 once A is $98 or more, so that the caller can stop.",
+    "ObjectPaletteFadeStep": "Fades the four palettes of the window object at X (from its slot +$04, $20 bytes apart) to step A (PaletteFadeStep). Returns the next step, A + 1, or 0 once that reaches $98, so that the caller can stop.",
     "ObjectPaletteRestore": "Restores objectPalette (objectPaletteAlt when A is 7) from its backup (PaletteRestore) and queues its upload.",
     "ObjectPaletteRotate": "Rotates colors 1-15 of objectPalette (objectPaletteAlt when A is 7) by one place (PaletteRotate) and queues its upload.",
     "ObjectPaletteSave": "Saves objectPalette (objectPaletteAlt when A is 7) to its backup (PaletteSave).",
