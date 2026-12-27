@@ -120,7 +120,7 @@
     "EnemyRemove": "Frees the graphics and deletes an enemy; in the arena it ends the match.",
     "EntryText": "Load event type $29: queues the text of record +4 for after the fade-in.",
     "EntryTextLocked": "Called only by EntryText.",
-    "EquipmentStats": "Attack and defense from the four equipped things.",
+    "EquipmentStats": "Copies the equipment stats of object $0880: byte 8 of the item record of its weapon (+$52) to +$3F, of its helmet (+$53) to +$3D and of its armor (+$54) to +$3C. The shield is not read here.",
     "EquippedFind": "Address of the equipped item of the category of the item word in $72 (bits 8-11): $08D1 plus the category, for categories 1-5; carry set when the category cannot be equipped. Shops use it for trading in.",
     "EquippedItemRemove": "Removes the equipped copy (bit $80) of an item from the list; carry set = not in the list.",
     "FallSceneChangeStart": "When the player falls through a hole (player_actions): stops the tile animation and spawns SceneChangeFadeOut in list 2 with the map entry in map_entry_fall.",

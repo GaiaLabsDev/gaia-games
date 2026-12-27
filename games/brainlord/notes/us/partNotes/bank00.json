@@ -107,7 +107,7 @@
     "ItemEffectsNothing": "Not called. RTL.",
     "ItemEffectsTextWaitButton": "Runs the text of an item effect until it has ended and the enter or cancel button is held, then leaves the menus through MenuLeave2.",
     "ItemEffectsUploadA800": "Waits for a frame, then copies $1000 bytes from $7EA800 to VRAM $4800 with the screen off.",
-    "ItemGridCursorMove": "Wraps the cursor below 8 with a sound and redraws it.",
+    "ItemGridCursorMove": "Moves the cursor of an item grid 8 wide, with four entry points: up and down by a row of 8, left and right within the row. A move stays below the count in +$35, plays sound 0 and clears +$37; each entry sets +$34 to $0C and redraws the cursor.",
     "ItemGridInput": "Buttons in the item grid, 8 columns, one page.",
     "ItemHeart": "Item $0A.",
     "ItemHeartObject": "Object spawned by ItemHeart.",
