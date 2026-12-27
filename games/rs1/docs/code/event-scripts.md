@@ -100,7 +100,7 @@ Every action counts toward growth: event_action_growth_tally adds one to the tal
 
     (tally x 2 + $13B1 + weight - 3) x 8 - 8 x base stat x 10 / 34
 
-so a stat used often grows, and a high one grows more slowly; the base stat stops at 99. The weight of each stat comes from three bytes of the character record, +$13, +$14 and +$15, alone or as the mean of two; あい and みりょく use how far the three are from 3. HP grows by about max HP / 10 at most, up to 999. Each battle also lets one character outside the party grow, the one picked by the battle counter $1123 (event_growth_reserve_member), with every tally counted as 16. The constants are in event_tail_runs_f680.
+so a stat used often grows, and a high one grows more slowly; the base stat stops at 99. The weight of each stat comes from three bytes of the character record, +$13, +$14 and +$15, alone or as the mean of two; あい and みりょく use how far the three are from 3. HP grows by about max HP / 10 at most, up to 999. A member that escaped grows only from すばやさ on; the dead, petrified and fainted do not grow. Each battle also lets one character outside the party grow, the one picked by the battle counter $1123 (event_growth_reserve_member), with every tally counted as 16. The constants are in event_tail_runs_f680.
 
 ## Routines
 
