@@ -9,7 +9,7 @@
                 "ClearOamShadow_FarJump": { "start": 36, "end": 45, "type": "Code" },
                 "LoadGame_FarJump": { "start": 45, "end": 48, "type": "Code" },
                 "SaveSlotChecksum_FarJump": { "start": 48, "end": 51, "type": "Code" },
-                "data_008033": { "start": 51, "end": 256, "type": "Byte" }
+                "unwritten_008033": { "start": 51, "end": 256, "type": "Byte" }
             }
         },
         "engine_boot": {
@@ -63,7 +63,7 @@
             "parts": {
                 "WaitForButton": { "start": 2232, "end": 2447, "type": "Code" },
                 "IrqHandler": { "start": 2447, "end": 2451, "type": "Code" },
-                "data_008993": { "start": 2451, "end": 2816, "type": "Byte" }
+                "unwritten_008993": { "start": 2451, "end": 2816, "type": "Byte" }
             }
         },
         "window_hdma": {
@@ -113,7 +113,7 @@
             "direct": 4608,
             "parts": {
                 "FaceSlotsReset": { "start": 5334, "end": 5855, "type": "Code" },
-                "data_0096DF": { "start": 5855, "end": 6144, "type": "Byte" }
+                "unwritten_0096DF": { "start": 5855, "end": 6144, "type": "Byte" }
             }
         },
         "engine_far_jumps": {
@@ -621,7 +621,7 @@
                 "MapTileAnim6": { "start": 62501, "end": 63966, "type": "Code" },
                 "MapTileAnimDmaA": { "start": 63966, "end": 64076, "type": "Code" },
                 "MapPaletteCycle": { "start": 64076, "end": 64178, "type": "Code" },
-                "data_01FAB2": { "start": 64178, "end": 65216, "type": "Byte" },
+                "unwritten_01FAB2": { "start": 64178, "end": 65216, "type": "Byte" },
                 "event_facing_from_party": { "start": 65216, "end": 65232, "type": "Byte" },
                 "event_facing_from_15f9": { "start": 65232, "end": 65248, "type": "Byte" },
                 "tile_anim_row_steps": { "start": 65248, "end": 65256, "type": "Byte" },
@@ -1157,7 +1157,7 @@
             "scene": "display_objects",
             "parts": {
                 "BattleUnitsInit_Entry": { "start": 323406, "end": 324987, "type": "Code" },
-                "data_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
+                "unwritten_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
                 "sprite_layouts": { "start": 326912, "end": 327072, "type": "sprite-layout-3x3" },
                 "view_layout_index": { "start": 327072, "end": 327200, "type": "Byte" },
                 "view_sprite_layouts": { "start": 327200, "end": 327680, "type": "sprite-layout-3x3" }
