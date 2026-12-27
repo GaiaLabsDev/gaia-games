@@ -106,10 +106,6 @@
   "CopB8": {"id":184,"parts":[]},
   "CopB9": {"id":185,"parts":[]},
   "CopBE": {"id":190,"parts":["@Code","Word"],"halt":true},
-  "CopC2": {"id":194,"parts":["&Code"]},
-  "CopC3": {"id":195,"parts":["&Code"]},
-  "CopC4": {"id":196,"parts":["&Code"]},
-  "CopC5": {"id":197,"parts":["&Code"]},
   "CopC6": {"id":198,"parts":[]},
   "CopC7": {"id":199,"parts":["&Code"],"conditions":[
     {"offset":2,"value":32768,"logic":"&","parts":["&Code","&Code","&Code","&Code"]}
@@ -148,11 +144,6 @@
   "CopE3": {"id":227,"parts":[]},
   "CopE4": {"id":228,"parts":[]},
   "CopE5": {"id":229,"parts":[]},
-  "CopE6": {"id":230,"parts":["@Code"]},
-  "CopE7": {"id":231,"parts":["@Code","Word"]},
-  "CopE8": {"id":232,"parts":["@Code","Word","Word","Word"]},
-  "CopE9": {"id":233,"parts":["@Code","Word","Word","Word"]},
-  "CopEA": {"id":234,"parts":["@Code"]},
   "CopEB": {"id":235,"parts":[]},
   "CopEC": {"id":236,"parts":["Word","Byte","Word","Byte","Byte","Byte"]},
   "CopED": {"id":237,"parts":["Byte","Word","Word"]},
@@ -245,5 +236,14 @@
   "SpawnChildPos": {"id":165,"parts":["@Code","Word","Word"]},
   "SpawnChildPosFlags": {"id":166,"parts":["@Code","Word","Word","Word"]},
   "SpawnChildFlags": {"id":162,"parts":["@Code","Word"]},
-  "SpawnChildOffsetFlags": {"id":164,"parts":["@Code","Word","Word","Word"]}
+  "SpawnChildOffsetFlags": {"id":164,"parts":["@Code","Word","Word","Word"]},
+  "SpawnChildRooted": {"id":230,"parts":["@Code"]},
+  "SpawnChildRootedFlags": {"id":231,"parts":["@Code","Word"]},
+  "SpawnChildRootedOffsetFlags": {"id":232,"parts":["@Code","Word","Word","Word"]},
+  "SpawnChildRootedPosFlags": {"id":233,"parts":["@Code","Word","Word","Word"]},
+  "SpawnChildBeforeRooted": {"id":234,"parts":["@Code"]},
+  "BranchOnTileNorth": {"id":194,"parts":["&Code"]},
+  "BranchOnTileSouth": {"id":195,"parts":["&Code"]},
+  "BranchOnTileWest": {"id":196,"parts":["&Code"]},
+  "BranchOnTileEast": {"id":197,"parts":["&Code"]}
 }

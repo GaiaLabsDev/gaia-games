@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "3d08e17fb19b2af40fc1a3ce2e4504fe23eb1912",
+  "folder": "41e90fd08e47320d7e7b6a3fabfe52adfc8f8788",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -12,14 +12,14 @@
   "verified": {"bytes":2394767,"byTrace":107107,"byReference":2287579,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":358,"of":24880},
-    "described": {"blocks":102,"ofBlocks":143,"routines":96,"ofRoutines":9271},
+    "named": {"labels":359,"of":24880},
+    "described": {"blocks":102,"ofBlocks":143,"routines":106,"ofRoutines":9271},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":974766,"mapped":958548,"verified":819240,"named":358,"of":24880,"noted":96,"routines":9271,"reviewed":0,"parts":7768,"unnamedRefs":40705},
+    "system": {"bytes":974766,"mapped":958548,"verified":819240,"named":359,"of":24880,"noted":106,"routines":9271,"reviewed":0,"parts":7768,"unnamedRefs":40700},
     "unsorted": {"bytes":3117770,"mapped":2914437,"verified":1473759,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0}
   },
   "lists": {
