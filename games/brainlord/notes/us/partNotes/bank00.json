@@ -89,6 +89,7 @@
     "InitCpuRegisters": "Start-up: writes the register and value pairs of init_cpu_register_pairs to the CPU registers from $4200 on (register $4200 + first byte), until a first byte of $FF.",
     "InitPpuRegisters": "Start-up: writes the register and value pairs of init_ppu_register_pairs to the PPU registers from $2100 on (register $2100 + first byte), until a first byte of $FF.",
     "item_effect_anim": "36 steps of one frame each, started by the objects of ItemHeart and ItemSourceOfPower (also used by Drop of Protect and the revive item).",
+    "item_use_action_menu_handlers": "Handlers of the two item action menus, 3-byte pointers: entries 0-2 (Equip, Move, Discard) for item_equip_action_menu, entries 3-5 (Use, Move, Discard) from +9 for item_use_action_menu; MenuItemChosen picks the half.",
     "item_use_table": "Routine that runs when an item is used, by item id, long pointers: food, herbs, capsules, the Warp Gate, keys and the other items; ItemUseNothing for items that do nothing when used.",
     "ItemAntidoteHerb": "Use of item 6, Antidote Herb: cures the illness (bit 15 of player_condition), uses the item up, spawns ItemCapeHerbObject in list $10 with pause_b_change and sound $11, and leaves the menu.",
     "ItemApple": "Use of item 1, Apple: starts ItemEatWait in list $10 with 3 HP to give one at a time, uses the item up, and starts HealEffectLong in list $10 with pause_b_change.",
