@@ -30,7 +30,10 @@ export const readHistory = (root, id, region) => readJson(join(root, historyPath
 
 /** The numbers of a report that the history keeps */
 export const numbersOf = r => ({
-    stage: r.stage, test: r.test, mapped: r.mapped.bytes, of: r.mapped.of, binary: r.mapped.binary, verified: r.verified.bytes, disputed: r.verified.disputed,
+    stage: r.stage, test: r.test, mapped: r.mapped.bytes, of: r.mapped.of, binary: r.mapped.binary,
+    // since 2026-12-27: files that read as Binary, bare Byte or Word arrays, and the raw blocks the gate counts
+    opaque: r.mapped.opaque, arrays: r.mapped.arrays, rawBlocks: r.rawBlocks?.count,
+    verified: r.verified.bytes, disputed: r.verified.disputed,
     named: r.documented.named.labels, labels: r.documented.named.of, noted: r.documented.described.routines, routines: r.documented.described.ofRoutines,
     reviewedByPeople: r.documented.reviewed.people, reviewedByAgents: r.documented.reviewed.agents,
     // format 2: bytes in documented units, of the mapped bytes without the header
@@ -44,8 +47,11 @@ export function percent(part, of) {
     return part > 0 && p < 0.05 ? '<0.1 %' : part < of && p >= 99.95 ? '99.9 %' : `${p.toFixed(1)} %`;
 }
 
+/** Bytes the accuracy is a share of: the mapped ones, and those of opaque files and bare arrays, which nothing verifies (gaia-analysis accuracyBase) */
+export const accuracyBase = r => r.mapped.bytes + (r.mapped.opaque ?? 0) + (r.mapped.arrays ?? 0);
+
 /** The numbers of the line. Documented is in reports of format 2 only */
-const shares = r => ({ Mapped: [r.mapped.bytes, r.mapped.of], accuracy: [r.verified.bytes, r.mapped.bytes], named: [r.documented.named.labels, r.documented.named.of],
+const shares = r => ({ Mapped: [r.mapped.bytes, r.mapped.of], accuracy: [r.verified.bytes, accuracyBase(r)], named: [r.documented.named.labels, r.documented.named.of],
     ...(typeof r.documented.of === 'number' ? { documented: [r.documented.bytes, r.documented.of] } : {}) });
 
 /** One line: the three numbers, each with its change since the report `before` */
@@ -69,6 +75,13 @@ export function setbacks(before, now) {
     if (now.verified.bytes < before.verified.bytes) add(`${before.verified.bytes - now.verified.bytes} fewer bytes are verified`, groups('verified'));
     if (now.verified.disputed > before.verified.disputed) add(`${now.verified.disputed - before.verified.disputed} more bytes are disputed`, fresh('disputed'));
     if (now.mapped.binary > before.mapped.binary) add(`${now.mapped.binary - before.mapped.binary} more bytes are Binary`, groups('mapped'));
+    // the standard of "mapped" (2026-12-27): no new raw block, no more bytes in files that read as Binary or in bare arrays
+    const blocks = r => r.rawBlocks?.count, hidden = r => (r.mapped.opaque ?? 0) + (r.mapped.arrays ?? 0);
+    if (blocks(before) !== undefined && blocks(now) > blocks(before)) {
+        const known = new Set((before.lists.rawBlocks ?? []).map(b => b.name));
+        add(`${blocks(now) - blocks(before)} more raw blocks of ${now.rawBlocks.min} bytes or more (Binary, a file that reads as Binary, a bare Byte or Word array): type them for what they are`, (now.lists.rawBlocks ?? []).filter(b => !known.has(b.name)).map(b => `${b.name} ${b.type} ${b.bytes}`));
+    }
+    if (before.mapped.opaque !== undefined && hidden(now) > hidden(before)) add(`${hidden(now) - hidden(before)} more bytes are in files that read as Binary or in bare Byte or Word arrays`, []);
     return found;
 }
 
@@ -199,7 +212,7 @@ export function checkMetrics(root, { mappedOf, show = null, branch = 'dev', toda
             if (report.folder !== folder) say(level('stale'), `was measured on ${report.date}, and the game folder has changed since; ${again}`);
             else {
                 const mapped = mappedOf(join(root, 'games', id), region, report);
-                if (mapped.bytes !== report.mapped.bytes || mapped.binary !== report.mapped.binary) say(errors, `the report says that ${report.mapped.bytes} bytes are mapped and ${report.mapped.binary} are Binary; the map says ${mapped.bytes} and ${mapped.binary}. Nobody writes a report by hand; ${again}`);
+                if (mapped.bytes !== report.mapped.bytes || mapped.binary !== report.mapped.binary || (report.mapped.opaque !== undefined && (mapped.opaque !== report.mapped.opaque || mapped.arrays !== report.mapped.arrays))) say(errors, `the report says that ${report.mapped.bytes} bytes are mapped and ${report.mapped.binary} are Binary; the map says ${mapped.bytes} and ${mapped.binary}. Nobody writes a report by hand; ${again}`);
                 if (JSON.stringify(traces) !== JSON.stringify([...report.traces].sort())) say(level('stale'), `was measured with other traces than those in metrics/${id}/traces; ${again}`);
             }
             // Not a number that may go down with a reason

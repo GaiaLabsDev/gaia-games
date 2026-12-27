@@ -98,6 +98,16 @@
         "binary": {
           "type": "integer",
           "minimum": 0
+        },
+        "opaque": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes of files whose file type reads as Binary: not mapped, not in binary. Since 2026-12-27"
+        },
+        "arrays": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes of bare Byte or Word arrays of rawBlocks.min bytes or more: not mapped. Since 2026-12-27"
         }
       },
       "required": [
@@ -626,6 +636,47 @@
             "additionalProperties": false
           }
         },
+        "rawBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "kind": {
+                "enum": [
+                  "binary",
+                  "opaque",
+                  "array"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "type",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
         "mixedFillers": {
           "type": "array",
           "items": {
@@ -861,6 +912,30 @@
         "type": "string",
         "pattern": "^[vtd.]{1,128}$"
       }
+    },
+    "rawBlocks": {
+      "type": "object",
+      "description": "Entries of raw bytes (Binary, opaque files, bare arrays) of min bytes or more: what the gate counts. Since 2026-12-27",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "min",
+        "count",
+        "bytes"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

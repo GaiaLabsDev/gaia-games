@@ -12,7 +12,7 @@ import * as analysis from '@gaialabs/analysis';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
-import { metricsLine, readHistory, readReport } from './metrics.mjs';
+import { accuracyBase, metricsLine, readHistory, readReport } from './metrics.mjs';
 import { mustPass } from './results.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { sanityLine } from './sanity.mjs';
@@ -66,7 +66,7 @@ export const portThresholds = settings => ({ mapped: 95, accuracy: 90, disputed:
 /** What still keeps a base region from being ported: [] when it is ready */
 export function portGaps(report, sanity, limits) {
     if (!report || report.stage === 'setup') return ['not measured'];
-    const gaps = [], mapped = share(report.mapped.bytes, report.mapped.of), accuracy = share(report.verified.bytes, report.mapped.bytes);
+    const gaps = [], mapped = share(report.mapped.bytes, report.mapped.of), accuracy = share(report.verified.bytes, accuracyBase(report));
     const wrong = sanity ? Object.entries(sanity.counts).filter(([id, n]) => n && sanity.levels[id] === 'wrong').reduce((s, [, n]) => s + n, 0) : null;
     if (mapped < limits.mapped) gaps.push(`Mapped ${mapped.toFixed(1)} % of ${limits.mapped}`);
     if (accuracy < limits.accuracy) gaps.push(`accuracy ${accuracy.toFixed(1)} % of ${limits.accuracy}`);

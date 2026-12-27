@@ -57,6 +57,19 @@
             "type": "integer",
             "minimum": 0
           },
+          "opaque": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "arrays": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rawBlocks": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Count of raw blocks (rawBlocks.count of the report)"
+          },
           "verified": {
             "type": "integer",
             "minimum": 0
