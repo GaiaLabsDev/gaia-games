@@ -104,7 +104,7 @@
     "DisplayObjectOp_FrameAt": "Op $15 (5 bytes): as op $14, placing it at x, y (ObjectSetFrameAt). Was BlitB.",
     "DisplayObjectOp_FrameMoveBy": "Op $14 (5 bytes): shows a frame of the record object slot and moves it (ObjectSetFrameMoveBy): byte 1 is the frame, bytes 2 and 3 the signed x and y, byte 4 a flag change for +$01 (BitsRegroup, as ObjectField1Update reads it; kind 4 adds $11 so frame B is shown). Advances 5. Was BlitA.",
     "DisplayObjectOp_FrameMoveByDownHalf": "Op $18 (5 bytes): as op $14 with y + half the record height (+$09). Was BlitACentered.",
-    "DisplayObjectOp_FrameMoveByKind2": "Op $0C (5 bytes): kind 2 only: as op $14 (ObjectSetFrameMoveBy: byte 1 the frame, bytes 2 and 3 x and y, byte 4 the flag change). Advances 5. Was BlitSprite.",
+    "DisplayObjectOp_FrameMoveByKind2": "Op $0C (5 bytes): kind 2 only: as op $14 (ObjectSetFrameMoveBy: byte 1 the frame, bytes 2 and 3 x and y, byte 4 the flag change). Advances 5. Its kind 4 test (bits $11 added to the flag change) can never pass here, because only kind 2 gets that far: the same block stands in the descriptor ops, which take any kind. Was BlitSprite.",
     "DisplayObjectOp_FrameMoveByUpHalf": "Op $1A (5 bytes): as op $14 with y - half the record height. Was BlitAMirrored.",
     "DisplayObjectOp_FrameMoveXSetY": "Op $16 (5 bytes): as op $14, moving x and setting y (ObjectSetFrameMoveXSetY). Was BlitC.",
     "DisplayObjectOp_FrameSetXMoveY": "Op $17 (5 bytes): as op $14, setting x and moving y (ObjectSetFrameSetXMoveY). Was BlitD.",
