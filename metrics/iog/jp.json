@@ -3,7 +3,7 @@
   "game": "iog",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "e337c5b6bb3f14d2873edd389ae020700b12902b",
+  "folder": "91086ec4389478c2e56d9e6124d7f9f8a456de47",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
@@ -75,11 +75,6 @@
       {"name":"OpenInventoryScreen","why":"instruction 142 is COP [RunBg3Script], in the main region STX"}
     ],
     "unreferencedData": [
-      {"name":"kanji_font_2","at":147456,"bytes":12992},
-      {"name":"kanji_font_1","at":131072,"bytes":10688},
-      {"name":"kanji_font_3","at":196608,"bytes":9920},
-      {"name":"katakana_font","at":73728,"bytes":4992},
-      {"name":"hiragana_font","at":65536,"bytes":3456},
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512},
       {"name":"radar_icons_001C00","at":206848,"bytes":512},
       {"name":"cosine_table_16bit_tail","at":117117,"bytes":256},
@@ -172,11 +167,11 @@
       {"name":"palette_bundle_16D04A","at":1495114,"bytes":1}
     ],
     "unverified": [
-      {"name":"kanji_font_2","at":147456,"bytes":12992,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"kanji_font_1","at":131072,"bytes":10688,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"kanji_font_3","at":196608,"bytes":9920,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"katakana_font","at":73728,"bytes":4992,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"hiragana_font","at":65536,"bytes":3456,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"kanji_font_2","at":147456,"bytes":12992,"kind":"not-followed","by":"kanji_font_1","why":"kanji_font_1 refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
+      {"name":"kanji_font_1","at":131072,"bytes":10688,"kind":"not-followed","by":"code_02807E","why":"code_02807E is reached and refers to it, but by a bank byte, which alone says where, not what"},
+      {"name":"kanji_font_3","at":196608,"bytes":9920,"kind":"not-followed","by":"kanji_font_1","why":"kanji_font_1 refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
+      {"name":"katakana_font","at":73728,"bytes":4992,"kind":"not-followed","by":"hiragana_font","why":"hiragana_font refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
+      {"name":"hiragana_font","at":65536,"bytes":3456,"kind":"not-followed","by":"code_0280A5","why":"code_0280A5 is reached and refers to it, but by a bank byte, which alone says where, not what"},
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"radar_icons_001C00","at":206848,"bytes":512,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"DiaryMenuVBlankHandler","at":781912,"bytes":334,"kind":"unverified","by":"DiaryAwaitButtonRelease_noref","why":"only unverified units refer to it: DiaryAwaitButtonRelease_noref; DiaryAwaitButtonRelease_noref: nothing refers to it"},
@@ -565,7 +560,7 @@
     ],
     "onlyName": []
   },
-  "unreferenced": {"places":95,"bytes":44722},
+  "unreferenced": {"places":90,"bytes":2674},
   "unverified": {"places":329,"bytes":51347},
   "traces": [
     "jp-boot-school.json",
