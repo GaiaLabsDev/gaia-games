@@ -421,7 +421,7 @@
         },
         "sound": {
             "sound_uploads_81a": {"start":105264,"end":105436,"type":"SoundUpload"},
-            "sound_uploads_81": {"start":108380,"end":131072,"type":"SoundUpload"},
+            "sound_uploads_81": {"start":108380,"end":131072,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
             "sound_uploads_83": {"start":229376,"end":262144,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
             "sound_uploads_84": {"start":294912,"end":327680,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
             "sound_uploads_85": {"start":360448,"end":393216,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
@@ -429,7 +429,8 @@
             "sound_uploads_87": {"start":491520,"end":524288,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
             "sound_uploads_88": {"start":557056,"end":589824,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
             "sound_uploads_89": {"start":622592,"end":655360,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
-            "sound_uploads_8a": {"start":688128,"end":698302,"type":"SoundUpload","upper":true,"chain":"sound_uploads"}
+            "sound_uploads_8a": {"start":688128,"end":698302,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_82": {"start":163840,"end":196608,"type":"SoundUpload","upper":true,"chain":"sound_uploads"}
         },
         "map_tiles": {
             "binary_032DB4": {"start":208308,"end":229376,"type":"MapTilePieces"},

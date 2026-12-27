@@ -83,11 +83,6 @@
                 "binary_020000": { "start": 131072, "end": 163840, "type": "Binary" }
             }
         },
-        "chunk_028000": {
-            "parts": {
-                "binary_028000": { "start": 163840, "end": 196608, "type": "Binary" }
-            }
-        },
         "chunk_030000": {
             "parts": {
                 "binary_030000": { "start": 196608, "end": 208308, "type": "Binary" }
