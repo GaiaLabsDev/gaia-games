@@ -725,8 +725,10 @@
     "973022": "event_hit_chance_compute",
     "973043": "event_var96_add2",
     "973049": "data_1DD8F9",
+    "979776": "status_chances_mind",
     "980144": "target_flags_f4b0",
     "980304": "target_flags_f550",
     "980560": "target_flags_f650",
+    "980608": "growth_base_chances",
     "980800": "monster_money_bases"
 }

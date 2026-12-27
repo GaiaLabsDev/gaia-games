@@ -407,13 +407,13 @@ All 102 regions of the original. "=" means that the name stays.
 | `spell_entry_table` | 0x0EE180 | `item_and_spell_tables` | spell_records |
 | `event_block_table` | 0x0EE540 | `item_and_spell_tables` | = |
 | `event_word_table` | 0x0EF140 | `item_and_spell_tables` | = |
-| `event_tail_flags_f340` | 0x0EF340 | `event_tail_tables` | = |
+| `status_chances_mind` | 0x0EF340 | `event_tail_tables` | = |
 | `event_tail_ramp_f450` | 0x0EF450 | `event_tail_tables` | = |
 | `event_tail_rows_f470` | 0x0EF470 | `event_tail_tables` | = |
 | `target_flags_f4b0` | 0x0EF4B0 | `event_tail_tables` | event_tail_padding_1 |
 | `target_flags_f550` | 0x0EF550 | `event_tail_tables` | = |
 | `target_flags_f650` | 0x0EF650 | `event_tail_tables` | = |
-| `event_tail_runs_f680` | 0x0EF680 | `event_tail_tables` | = |
+| `growth_base_chances` | 0x0EF680 | `event_tail_tables` | = |
 | `monster_money_bases` | 0x0EF740 | `event_tail_tables` | = |
 | `event_tail_records_fac0` | 0x0EFAC0 | `event_tail_tables` | = |
 | `event_tail_status_text` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
