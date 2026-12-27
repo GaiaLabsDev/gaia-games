@@ -38,6 +38,8 @@
     "309787": "color_math_04BA1B",
     "314875": "code_04CDFB",
     "314935": "ShowNextCredit",
+    "324995": "credit_box",
+    "325003": "credit_names_text",
     "326764": "RestartAnim",
     "326769": "NextAnimFrame",
     "326886": "LoadAnimFrameBox"

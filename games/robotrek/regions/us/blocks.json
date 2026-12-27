@@ -1115,7 +1115,7 @@
         "credit_table": { "start": 324800, "end": 324995, "type": "credit-entry", "movable": true },
         "credit_strings": {
             "parts": {
-                "string_04F583": { "start": 324995, "end": 325026, "type": "String" },
+                "credit_box": { "start": 324995, "end": 325026, "type": "String" },
                 "credit_name_list": { "start": 325026, "end": 326041, "type": "&String" }
             }
         }

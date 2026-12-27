@@ -413,6 +413,8 @@
     "consolestring_01F476": "battle_command_menu",
     "rawbitmap_16C000": "item_icons",
     "script_meta_028000": "map_spawn_lists",
+    "string_04F583": "credit_box",
+    "string_04F58B": "credit_names_text",
     "string_08DA29": "save_slot_line_1",
     "string_08DA42": "save_slot_line_2",
     "string_08DA5B": "save_slot_line_3",
