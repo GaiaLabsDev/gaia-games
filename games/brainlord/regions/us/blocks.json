@@ -1035,12 +1035,12 @@
     "unknown": {
         "raw_012000": {
             "parts": {
-                "binary_012000": { "start": 73728, "end": 74752, "type": "Binary" }
+                "grid_cell_offsets": { "start": 73728, "end": 74752, "type": "Word" }
             }
         },
         "raw_014400": {
             "parts": {
-                "binary_014400": { "start": 82944, "end": 86016, "type": "Binary" }
+                "grid_cell_offsets_copy": { "start": 82944, "end": 83968, "type": "Word" }
             }
         }
     },

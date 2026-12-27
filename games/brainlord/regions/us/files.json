@@ -259,7 +259,8 @@
             "filler_08BA6C": {"start":572012,"end":573440,"type":"Filler"},
             "filler_00FF28": {"start":65320,"end":65456,"type":"Filler"},
             "filler_17FACA": {"start":1571530,"end":1572864,"type":"Filler"},
-            "spritegfx_0BD800": {"start":776192,"end":777216,"type":"BitmapRaw"}
+            "spritegfx_0BD800": {"start":776192,"end":777216,"type":"BitmapRaw"},
+            "filler_014800": {"start":83968,"end":86016,"type":"Filler"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
