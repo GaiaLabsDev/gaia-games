@@ -1,7 +1,7 @@
 {
     "binary_01EE8C": "Records of words after the scene_area lists: groups such as 60 01 48 00 00 06 08 02 C0 03, separated by $FFFF or $0000. No pointer to it and no reader found. Settle: a GaiaMesen read breakpoint on $01:EE8C.",
-    "binary_01FA62": "Words that fall from about $8583 to $8001 and rise again, after sine_words: a symmetric curve like the sine tables before it. No reader found (the one seen before was data disassembled as code, $04:FE31).",
     "SceneAreaLists": "1110 pointers, one per scene index ($0480), to lists of scene_area ended by $FF; 0 for a scene without areas. Read by SceneAreaFind.",
     "sine_bytes": "Signed sine, one byte per step: 320 entries for 256 steps a turn, so that the cosine is the same list 64 entries on (sine_bytes+$40). Values -127 to 127. Read with LDA $F422,Y and $F462,Y in routines of banks $07, $0F and $19 that run with the data bank $01.",
-    "sine_words": "Signed sine, one word per step: 640 entries for 512 steps a turn (32767 at step 128), with the cosine 128 entries on. Routines in banks $07 and $18 read its high byte (sine_words+1)."
+    "sine_words": "Signed sine, one word per step: 640 entries for 512 steps a turn (32767 at step 128), with the cosine 128 entries on. Routines in banks $07 and $18 read its high byte (sine_words+1).",
+    "word_01FA62": "Words that fall from about $8583 to $8001 and rise again, after sine_words: a symmetric curve like the sine tables before it. No reader found (the one seen before was data disassembled as code, $04:FE31)."
 }
