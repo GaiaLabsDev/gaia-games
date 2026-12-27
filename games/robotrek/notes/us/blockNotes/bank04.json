@@ -1,0 +1,3 @@
+{
+    "spc_04A587": "SPC700 sound driver in the upload format of the APU boot ROM: one block of $0BC8 bytes for ARAM $0400, then a 0-length block that starts it at $0400 (its first bytes set up the stack and clear the DSP). UploadSoundDriver points [$4E] at it (address and bank) and UploadToApu sends it through APUIO0-3 with the $BBAA/$CC handshake. A file of type SoundDriver (SoundProgram) since 2026-12-27; the SPC700 code itself is not decoded here."
+}

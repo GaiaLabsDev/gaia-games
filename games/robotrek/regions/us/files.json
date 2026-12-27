@@ -426,7 +426,8 @@
             "bitmap_17DA5E": {"start":1563230,"end":1567143,"type":"Bitmap"},
             "tileset_17E9A7": {"start":1567143,"end":1568852,"type":"Tileset"},
             "music_17F054": {"start":1568852,"end":1570542,"type":"Music"},
-            "bgm_reset": {"start":1570542,"end":1572169,"type":"Music"}
+            "bgm_reset": {"start":1570542,"end":1572169,"type":"Music"},
+            "spc_04A587": {"start":304519,"end":307543,"type":"SoundDriver"}
         }
     },
     "world": {

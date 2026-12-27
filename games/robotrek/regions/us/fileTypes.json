@@ -13,5 +13,6 @@
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
     "Binary": { "extension": "raw", "type": "Binary" },
-    "Filler": { "extension": "fill", "type": "Unknown", "pinnedOnly": true }
+    "Filler": { "extension": "fill", "type": "Unknown", "pinnedOnly": true },
+    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" }
 }
