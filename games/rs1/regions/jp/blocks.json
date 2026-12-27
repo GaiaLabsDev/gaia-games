@@ -1055,6 +1055,7 @@
         },
         "sprite_frame_table": {
             "scene": "display_objects",
+            "movable": true,
             "parts": {
                 "data_09A875": { "start": 305269, "end": 307200, "type": "Byte" },
                 "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&sprite_frame" },
@@ -1171,6 +1172,7 @@
         },
         "map_lookup_table": {
             "scene": "field",
+            "movable": true,
             "parts": {
                 "bank18_lookup_table": { "start": 818688, "end": 819200, "type": "Byte" }
             }
