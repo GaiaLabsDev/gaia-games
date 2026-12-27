@@ -99,7 +99,7 @@ The event interpreter and the event scripts.
 | `event_interpreter` | $00:DD7C-$00:E017 | 668 | 3 (3 code) | EventExecute_Dispatch and the EventOp_* handlers. |
 | `event_expressions` | $00:E018-$00:E5D4 | 1469 | 4 (4 code) | Event script arithmetic. |
 | `event_scripts` | $1D:8000-$1D:D8FF | 22784 | 53 | The event scripts: the entry tables at $1D:8000 and $1D:801C, the script pool and the scripts the tables point to. |
-| `unread_tables_after_items` | $1D:F340-$1D:FFEC | 3245 | 10 | The rest of bank $1D after the item and spell tables: arrays with no reader found yet. |
+| `event_tail_tables` | $1D:F340-$1D:FFEC | 3245 | 10 | The rest of bank $1D after the item and spell tables: arrays with no reader found yet. |
 
 ## system/field
 

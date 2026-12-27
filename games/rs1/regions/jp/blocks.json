@@ -1339,7 +1339,7 @@
                 "event_word_table": { "start": 979264, "end": 979776, "type": "Word" }
             }
         },
-        "unread_tables_after_items": {
+        "event_tail_tables": {
             "scene": "events",
             "parts": {
                 "event_tail_flags_f340": { "start": 979776, "end": 980048, "type": "Byte" },

@@ -526,6 +526,7 @@
     "unknown12FA": "menuScrollLock",
     "unknown81A4": "windowPriorityAllowed",
     "unread_bc00": "event_tables_09bc00",
+    "unread_tables_after_items": "event_tail_tables",
     "view_palette_index": "view_layout_index",
     "vram_transfers": "mem_copy_chunked"
   }
