@@ -1,8 +1,8 @@
 {
     "actor_header_0F8DF5": "Header of the actor script code_0F8DFA; entry 1 of the spawn list binary_029DF3 starts it.",
+    "band_grey_colors": "Eight colors in BGR15, from light gray ($5252) to dark ($20E7). code_0F8182 picks one by the highest bit set in $04A4 and stores it in $7F06FE, a palette entry.",
     "binary_0FC60D": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_0FE9BD": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_0FEAE4": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
-    "word_0F826B": "Seven heights in pixels ($F0, then $70 five times, then $120). code_0F8182 subtracts them in turn from the scroll position $0822 + $100 to find the band on screen, and the loop at loc_0F8202 walks them again.",
-    "word_0F8279": "Eight colors in BGR15, from light gray ($5252) to dark ($20E7). code_0F8182 picks one by the highest bit set in $04A4 and stores it in $7F06FE, a palette entry."
+    "scroll_band_heights": "Seven heights in pixels ($F0, then $70 five times, then $120). code_0F8182 subtracts them in turn from the scroll position $0822 + $100 to find the band on screen, and the loop at loc_0F8202 walks them again."
 }

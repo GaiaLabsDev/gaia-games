@@ -1,5 +1,5 @@
 {
     "binary_0E7FFA": "6 bytes of $00: unused space.",
     "binary_0EFE5F": "Reached by nothing: an older copy of the end of this bank, $BF bytes further on. Its last 36 bytes ($0E:FEFA-$FF1D) are byte for byte code_0EFE3B; before them stand scripts of the same shape as code_0EFE2E and its neighbours (COP [BranchOnPlayerX]/[BranchOnPlayerY] with three targets, COP [BranchOnTileNorth]-[BranchOnTileEast], JMP to $FDA4), whose addresses fit that older layout. It starts in the middle of an instruction (64 FE, the operand of a COP [BranchOnTileSouth]). Then the bank-end noise (filler_0EFF1E). Kept as hex: typed as code it would add labels for scripts nobody runs.",
-    "code_0E89F4": "Script given to the player with GivePlayerScript (two calls in this file): by the player facing (BranchOnPlayerFacing) it plays animation 0, 1 or 2 of the player for 250 frames, the third mirrored by SetHFlip or ClearHFlip. Typed as text before; the bytes are COP commands."
+    "PlayerPoseByFacingTimed": "Script given to the player with GivePlayerScript (two calls in this file): by the player facing (BranchOnPlayerFacing) it plays animation 0, 1 or 2 of the player for 250 frames, the third mirrored by SetHFlip or ClearHFlip. Typed as text before; the bytes are COP commands."
 }

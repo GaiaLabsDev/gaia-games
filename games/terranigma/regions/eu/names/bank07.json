@@ -7,5 +7,7 @@
     "497999": "hdma_indirect_07994F",
     "498009": "hdma_m7sel_079959",
     "504268": "circle_half_widths",
-    "504796": "hdma_window_07B3DC"
+    "504796": "hdma_window_07B3DC",
+    "505892": "distance_scale_steps",
+    "506048": "rising_curve_bytes"
 }

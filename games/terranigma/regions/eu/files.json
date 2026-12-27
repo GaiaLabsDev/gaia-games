@@ -1444,9 +1444,6 @@
             "tilemap_1AE665": {"start":1762917,"end":1769061,"type":"Tilemap"},
             "graphics_2EB2CA": {"start":3060426,"end":3062474,"type":"Graphics"},
             "tilemap_2EBACA": {"start":3062474,"end":3078858,"type":"Tilemap"},
-            "mode7_map_190000": {"start":1638400,"end":1671168,"type":"Mode7Map"},
-            "mode7_map_1B8000": {"start":1802240,"end":1835008,"type":"Mode7Map"},
-            "mode7_map_180000": {"start":1572864,"end":1576960,"type":"Mode7Map64"},
             "palettes_2D6811": {"start":2975761,"end":2976081,"type":"Palette"},
             "tilemap_0D2CF5": {"start":863477,"end":864181,"type":"Tilemap"},
             "palette_2D6951": {"start":2976081,"end":2976113,"type":"Palette"},
@@ -1512,12 +1509,15 @@
             "tiles_1EE261": {"start":2024033,"end":2024161,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "tiles_1EE3A2": {"start":2024354,"end":2028578,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
             "tiles_1EF42B": {"start":2028587,"end":2029227,"type":"Graphics","upper":true,"sameBank":"tile_anims_1E"},
-            "palette_0F8DD5": {"start":1019349,"end":1019381,"type":"Palette"},
-            "palette_11F198": {"start":1175960,"end":1175992,"type":"Palette"},
-            "palette_138CDE": {"start":1281246,"end":1281278,"type":"Palette"},
             "apu_upload": {"start":437314,"end":440534,"type":"SoundDriver"},
             "map_palettes": {"start":2967014,"end":2972006,"type":"Palette"},
-            "black_palette": {"start":1147228,"end":1147324,"type":"Palette"}
+            "black_palette": {"start":1147228,"end":1147324,"type":"Palette"},
+            "mode7_map_low": {"start":1638400,"end":1671168,"type":"Mode7Map"},
+            "mode7_map_high": {"start":1802240,"end":1835008,"type":"Mode7Map"},
+            "mode7_map_small": {"start":1572864,"end":1576960,"type":"Mode7Map64"},
+            "grey_palette_0F": {"start":1019349,"end":1019381,"type":"Palette"},
+            "white_palette_11": {"start":1175960,"end":1175992,"type":"Palette"},
+            "white_palette_13": {"start":1281246,"end":1281278,"type":"Palette"}
         }
     },
     "sound": {
