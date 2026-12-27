@@ -294,7 +294,7 @@
     "DragonSpawnObject": "Object spawned by DragonSpawn: the Fire Drake (its name in text_17F0AD) in dragon_events of the dragon room. It raises its head when it comes on screen and lowers it again when the talk sets flag 6 (read from the code and the texts 2026-12-27, not watched).",
     "Enemy54GfxAlloc": "Takes a sprite sheet, or deletes itself when there is no room.",
     "Enemy54PlayerOnGround": "Carry set when player_jump_y is 0.",
-    "Enemy54SpawnChild": "Spawns Enemy54SpawnChildObject 16 pixels above the object, sharing its VRAM slot.",
+    "Enemy54SpawnChild": "Spawns Enemy54SpawnChildObject 16 pixels above enemy $54, sharing its VRAM slot and its direction, with attack $0F, attributes $30 and cell stop $10; the child keeps its owner in +$62, and the owner then turns 5 of 16 directions on.",
     "Enemy54SpawnChildObject": "Child of enemy $54, spawned by Enemy54SpawnChild: plays enemy_54_child_anim and follows a move script that turns toward the hero every 8 frames; it is gone when the shield blocks it, when it hits the hero on the ground or at a wall, and then the count +$50 of its parent goes one down.",
     "Enemy54SpawnChildren": "Enemy $54 sets a random move direction (0 to $0F) with Random and then spawns three children, calling Enemy54SpawnChild three times in a row.",
     "Enemy54Step1": "Handler step; set by code_14F56A.",

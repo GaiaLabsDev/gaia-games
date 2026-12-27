@@ -243,7 +243,7 @@
     "UploadListSceneStartWait": "Waits +$60 frames, then starts the upload list upload_steps_01AC9B (UploadListSceneUploadSteps). The list pointer is kept in +$40 and hp, the delay in hp_max.",
     "UploadListSceneTilesFill": "Writes the tile word $220D to VRAM Y times from the current address, looping on itself; UploadListSceneUploadSteps uses it to fill BG3 at the end of its list.",
     "UploadListSceneUploadSteps": "Each time the delay runs out queues the next VRAM upload of the list (source, address, size, delay; 9 bytes each); at the 0 end sets up the screen (mode 1 with colour math CGADSUB $93, BG3 filled with tile $220D).",
-    "UploadSpriteRows": "Upload loop of both.",
+    "UploadSpriteRows": "Upload loop of UploadSprites6000 and UploadSprites7000: for each of $76 rows it waits for a vertical blank and sends $74 bytes from arg_ptr1 to the VRAM address in $72 by DMA 4, then the second row of tiles 512 bytes further, and steps $100 words on.",
     "UploadSpriteRowsAt7000": "Not called. As UploadSpriteRows, to video memory from $7000, with the screen blanked during each DMA.",
     "UploadSprites6000": "$74 tiles in two rows from [$82] to video memory $6000 + place $72, waits for the vertical blank.",
     "UploadSprites7000": "As UploadSprites6000, to the sprite tiles at video memory $7000: $74 rows of tiles from D_arg_ptr1 to the tile number in $72 (8 x 8 grid); nothing when $74 is 0.",
