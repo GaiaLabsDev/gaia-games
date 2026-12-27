@@ -23,7 +23,7 @@
     "AnimDrawPieces": "The drawing part of AnimDraw.",
     "AnimDrawStepNoUpload": "As AnimDrawNoUpload (without the bit $2000 test), then steps the time and the frame of the animation; no sheets are uploaded. Called by the Ice Castle boss.",
     "AnimDrawStepNoUpload2": "Not called. As AnimDrawStepNoUpload, with the bit $2000 test.",
-    "AnimReturnCarry": "SEC / RTL: the full-buffer exit of SpriteUploadFull.",
+    "AnimReturnCarry": "Exit of SpriteUploadFull when the upload buffer is full: SEC and RTL, so that the caller of SpriteUploadFull gets carry set for a full buffer.",
     "AnimStart": "Starts the animation at [$82] (+$08, +$0B-$0D) and queues its first sprite sheet; carry set = two sheets queued already, nothing done.",
     "AnimStartNoUpload": "Starts the animation at D_arg_ptr1 of object X as AnimStart does (step count, first step, its time) but without uploading a sprite sheet; for objects whose tiles are already in video memory.",
     "AnimTimeStep": "Counts down the frame time ($FE holds the frame) and clears the new frame and end flags.",
