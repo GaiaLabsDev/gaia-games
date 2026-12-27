@@ -1007,7 +1007,7 @@
                 "MoveScriptStart": { "start": 205049, "end": 205671, "type": "Code" },
                 "wall_follow_range_box": { "start": 205671, "end": 205679, "type": "box" },
                 "WallFollowStep": { "start": 205679, "end": 205961, "type": "Code" },
-                "words_032489": { "start": 205961, "end": 206001, "type": "Word" },
+                "unused_direction_speeds": { "start": 205961, "end": 206001, "type": "Word" },
                 "wall_follow_routines": { "start": 206001, "end": 206017, "type": "code_slot" },
                 "ObjectMoveTest": { "start": 206017, "end": 208018, "type": "Code" },
                 "enemy_death_sounds_032C92": { "start": 208018, "end": 208035, "type": "Byte" },
@@ -1048,7 +1048,7 @@
         "object_type_table": {
             "parts": {
                 "SpawnNothing": { "start": 93696, "end": 93697, "type": "Code" },
-                "spawn_handlers_016E01": { "start": 93697, "end": 93997, "type": "@Code" },
+                "spawn_routines_by_type": { "start": 93697, "end": 93997, "type": "@Code" },
                 "spawn_list_016F2D": { "start": 93997, "end": 94009, "type": "spawn_list" },
                 "spawn_list_end_records": { "start": 94009, "end": 94021, "type": "Byte" }
             }
@@ -1176,7 +1176,7 @@
             "parts": {
                 "inn_prices_050000": { "start": 327680, "end": 327687, "type": "inn_prices" },
                 "text_tables_050007": { "start": 327687, "end": 327696, "type": "data_pointer" },
-                "text_table_050010": { "start": 327696, "end": 328326, "type": "@Text" }
+                "person_first_texts": { "start": 327696, "end": 328326, "type": "@Text" }
             }
         },
         "character_looks": {
@@ -1274,7 +1274,7 @@
                 "block_steps_0220": { "start": 350029, "end": 350033, "type": "Word" },
                 "block_steps_0560": { "start": 350033, "end": 350037, "type": "Word" },
                 "block_steps_0040": { "start": 350037, "end": 350041, "type": "Word" },
-                "tile_steps_table_055759": { "start": 350041, "end": 350233, "type": "data_pointer" },
+                "block_step_lists": { "start": 350041, "end": 350233, "type": "data_pointer" },
                 "words_055819": { "start": 350233, "end": 350237, "type": "Word" },
                 "block_steps_0198": { "start": 350237, "end": 350241, "type": "Word" },
                 "block_steps_0168": { "start": 350241, "end": 350245, "type": "Word" },
@@ -1344,7 +1344,7 @@
             "movable": true,
             "parts": {
                 "data_directory": { "start": 393216, "end": 393348, "type": "data_pointer" },
-                "enemy_stat_table_060084": { "start": 393348, "end": 393591, "type": "@enemy_stats" },
+                "enemy_stat_ptrs": { "start": 393348, "end": 393591, "type": "@enemy_stats" },
                 "items_table_060177": { "start": 393591, "end": 393714, "type": "@item" },
                 "accessories_table_0601F2": { "start": 393714, "end": 393744, "type": "@equipment" },
                 "keys_table_060210": { "start": 393744, "end": 393936, "type": "@key_item" },
@@ -1402,7 +1402,7 @@
                 "palette_list_0656A3": { "start": 415395, "end": 415403, "type": "palette_list" },
                 "toronto_interiors_room": { "start": 415403, "end": 415568, "type": "room_header" },
                 "palette_list_065750": { "start": 415568, "end": 415576, "type": "palette_list" },
-                "room_header_065758": { "start": 415576, "end": 415631, "type": "room_header" },
+                "unused_house_field_room": { "start": 415576, "end": 415631, "type": "room_header" },
                 "title_mode7_screen": { "start": 415631, "end": 415642, "type": "mode7_screen" },
                 "title_mode7_palettes": { "start": 415642, "end": 415658, "type": "palette_list" },
                 "cutscene_065_room": { "start": 415658, "end": 415713, "type": "room_header" },
@@ -2612,7 +2612,7 @@
                 "mimic_chest_column_box": { "start": 232603, "end": 232611, "type": "box" },
                 "mimic_chest_tile_box": { "start": 232611, "end": 232627, "type": "tile_box" },
                 "mimic_chest_body_box": { "start": 232627, "end": 232635, "type": "box" },
-                "words_038CBB": { "start": 232635, "end": 232691, "type": "Word" }
+                "unused_mimic_chest_words": { "start": 232635, "end": 232691, "type": "Word" }
             }
         },
         "round_spinner": {

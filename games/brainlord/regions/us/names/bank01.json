@@ -2,6 +2,7 @@
     "73728": "grid_cell_offsets",
     "82944": "grid_cell_offsets_copy",
     "93696": "SpawnNothing",
+    "93697": "spawn_routines_by_type",
     "94009": "spawn_list_end_records",
     "94021": "character_remeer",
     "94039": "character_rein",

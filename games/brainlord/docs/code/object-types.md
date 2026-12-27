@@ -2,7 +2,7 @@
 
 Part of [How the program works](README.md).
 
-A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names an object type. The type indexes the handler table `spawn_handlers_016E01` (`$C1:6E01`, 100 long pointers). For enemies the same number is also the enemy id that selects graphics, palette and stats.
+A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names an object type. The type indexes the handler table `spawn_routines_by_type` (`$C1:6E01`, 100 long pointers). For enemies the same number is also the enemy id that selects graphics, palette and stats.
 
 Evidence marks used below:
 
@@ -15,7 +15,7 @@ Evidence marks used below:
 
 `EnemyInit` (`$C3:36A4`, A = enemy id, 56 callers together with its variant `EnemyInitShared`) stores the id in object +`$34`, takes the graphics from `enemy_sprite_gfx_table` (`$C3:375E`, 72 long pointers), the palette id from `enemy_palette_ids` (`$C3:3836`, 72 bytes; sprite palettes, `$C1:2400` + id × 32), and calls `EnemyLoadStats` (`$C3:1B5D`).
 
-Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler. Each record is named after the spawn handler of its id (`hunchback_stats` for `$20`) where that handler calls `EnemyInit` with the same id; the others are `enemy_<id>_stats`. Laser turret A (`$0E`) uses the stats of id `$1C`.
+Stat pointers: `enemy_stat_ptrs` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler. Each record is named after the spawn handler of its id (`hunchback_stats` for `$20`) where that handler calls `EnemyInit` with the same id; the others are `enemy_<id>_stats`. Laser turret A (`$0E`) uses the stats of id `$1C`.
 
 | Offset | Size | Meaning | Goes to |
 |---|---|---|---|

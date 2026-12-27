@@ -109,7 +109,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 | Table | Entries | Read by |
 |---|---|---|
 | `tile_steps_table_0556F2` | 17 pointers | trigger `04` |
-| `tile_steps_table_055759` | 64 pointers | trigger and event `05`; the event shows the last step at once |
+| `block_step_lists` | 64 pointers | trigger and event `05`; the event shows the last step at once |
 | `tile_steps_table_055889`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
 | `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
 | `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
@@ -124,7 +124,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 |---|---|---|
 | +0 | tile X | compared with `$0152` / 16 |
 | +1 | tile Y | compared with `$0158` / 16 |
-| +2 | object type | index into the handler table `$C1:6E01` (`spawn_handlers_016E01`, 100 long code pointers); the code hangs on purpose for types from `$63` |
+| +2 | object type | index into the handler table `$C1:6E01` (`spawn_routines_by_type`, 100 long code pointers); the code hangs on purpose for types from `$63` |
 | +3 | drop | passed in `$7C`; for enemies the id of the drop (table `$C2:E78D`, 9 bytes each), for types `5A`–`5D` a delay (× 64 frames) |
 | +4 | flags | passed in `$7D`; bit 7: never spawn again once the record's flag is set; bit `$40`: stays active off-screen; bit `$20`: does not come back after death; bits 0–4: how many enemies of this kind may exist at once, 0 = any number (`EnemyLimit`) |
 | +5 | id | 0 = none; otherwise the record owns flag 700 + id |
