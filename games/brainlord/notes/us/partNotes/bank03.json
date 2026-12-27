@@ -48,7 +48,7 @@
     "ArmoredGiantAttackStart": "Reached from ArmoredGiantFrame (JML) when the player is in the attack reach box: starts armored_giant_attack_anims for its direction and sets ArmoredGiantAttack as the handler.",
     "ArmoredGiantFrame": "The armored giant's frame handler: removed when far away, drawn, and on a hit it takes EnemyHitStep. While +$68 counts down it only wanders; after that it attacks when the player is in the reach box of its direction. A new direction gives it a new animation; its hit checks follow.",
     "ArmoredGiantGuard": "An attack on its armour (not the box for its direction) does no harm: it turns to face the player with the guard animation for $40 frames, then turns back and walks on (ArmoredGiantFrame).",
-    "ArmoredGiantHitChecks1": "When not flashing: tests magic and the shield on armored_giant_body_box and hits the player, then tests attacks and magic on the box for the direction in +$60.",
+    "ArmoredGiantHitChecks1": "Hit tests of the armored giant while not flashing: its body box takes magic and the shield and hurts the player on touch; attacks and magic on the back box of its direction hurt it, while an attack on the front leaves its HP and makes it guard facing the player (ArmoredGiantGuard, $40 frames).",
     "ArmoredGiantHitChecks1NoSheets": "Runs ArmoredGiantHitChecks1 with sheets_queued set to $FF, as if a sprite sheet were already queued, and puts the old value of sheets_queued back afterwards.",
     "ArmoredGiantHitChecks2": "When not flashing: tests the shield and hits the player, then tests attacks on armored_giant_body_box.",
     "ArmoredGiantStart": "Object spawned by SpawnArmoredGiant, SpawnArmoredGiant2.",

@@ -45,7 +45,7 @@
     "ArenaFighterHitTests3": "Unless its hit timer runs: the magic, attack and shield checks, and hits the player when none of them hit it (the hit box is already set).",
     "ArenaFighterHitTests4": "Unless its hit timer runs: the magic, attack and shield checks, and hits the player when none of them hit it (the hit box is already set).",
     "ArenaFighterHitTests5": "Unless its hit timer runs: the magic, attack and shield checks, and hits the player when none of them hit it (the hit box is already set).",
-    "ArenaFightersHitChecks": "Places the hit box, tests magic and the shield, and hits the player.",
+    "ArenaFightersHitChecks": "Hit tests of the arena armored giant: its body box takes magic and the shield, hurts the player on touch and is kept for the other fighter. Blows and magic on the back box hurt it; a blow on the front leaves its HP, and it guards facing its opponent (ArenaArmoredGiantGuard).",
     "ArenaFightersHitChecksNoSheets": "Runs ArenaFightersHitChecks with sheets_queued set to $FF, as if a sprite sheet were already queued, and puts the old value of sheets_queued back afterwards.",
     "ArenaFighterSpawn": "Spawns ArenaFighterSpawnObject with fighter $91 and its stats ($91 + $3C).",
     "ArenaFighterSpawnObject": "Object spawned by ArenaFighterSpawn.",

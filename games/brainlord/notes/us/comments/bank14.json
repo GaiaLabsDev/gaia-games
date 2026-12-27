@@ -212,5 +212,20 @@
     "1372444": "+$4C counts down; at 0 the front box of its direction into +$50",
     "1372482": "One arena move step; old direction kept in $72",
     "1372494": "Move kind 2, 5 or 7: ArenaArmoredGiantAttackStart",
-    "1372506": "A new direction gets a new animation"
+    "1372506": "A new direction gets a new animation",
+    "1372536": "body box, also kept in +$53 and +$56 for the other fighter's tests",
+    "1372577": "touching the other fighter",
+    "1372581": "magic, then the shield; touching it hurts the player",
+    "1372597": "still flashing from a hit: no more tests",
+    "1372604": "back box of its direction +$60, 8 bytes each",
+    "1372634": "a blow of the other fighter on the back",
+    "1372641": "an attack on the back hurts it",
+    "1372648": "magic on the back too",
+    "1372657": "a blow on the front: tested on the body box without sound",
+    "1372674": "HP kept and put back: the front takes no damage",
+    "1372697": "no flashing; its sprites go up first (carry set: not this frame)",
+    "1372708": "+$4C = $40, the guard time; the old direction kept in +$4D",
+    "1372716": "the opponent +$6A: the player ($0880) or another fighter",
+    "1372731": "faces the opponent: its direction reversed",
+    "1372739": "guard animation, then ArenaArmoredGiantGuard"
 }
