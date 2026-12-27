@@ -38,7 +38,7 @@
     "BattleUnitFromParty": "Copies party record B ($80 bytes at $7E:0000 + B * $80) into battle unit B ($7F:6000 + B * $100) and places it on the grid at Y (BattleUnitGridPlace). Returns the unit in X.",
     "BattleUnitGetField0A": "Returns byte +$0A of unit X (the monster number for a monster unit, from BattleUnitFromMonster).",
     "BattleUnitGetGridPlace": "Returns in A the grid place of unit X: +$6C (x) low, +$6D (y) high.",
-    "BattleUnitGetGridRect": "Returns the grid rectangle of unit X: X = the place (+$6C x low, +$6D y high), Y = its size minus one (+$6E - +$6C low, +$6F - +$6D high).",
+    "BattleUnitGetGridRect": "Returns the grid rectangle of unit X: X = the place (+$6C x low, +$6D y high), Y = its size in cells (+$6E - +$6C + 1 low, +$6F - +$6D + 1 high): +$6E and +$6F are the last column and row it covers.",
     "BattleUnitGetHp": "Returns in X the current HP (+$0E) of unit X.",
     "BattleUnitGetStatus": "Returns in X the status word +$0C of unit X (bit 15: the record is free).",
     "BattleUnitGridPlace": "Sets the grid rectangle of unit X at the place A (x low, y high): +$6C/+$6D = x/y, +$6E/+$6F = x + 1 / y + 2 (2 columns, 3 rows).",
