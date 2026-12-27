@@ -260,6 +260,30 @@
     "verified": "TextStreamPointerSet ($00:A01A) reads entry n of command_pool_index_1a1b with no other pointer; for n from the word at command_pool_boundary ($036A) on it reads past that table into this one (index_1a1b + $6D4 is its first byte) and takes bank $1C; each word, with bit 15 set, is the start of stream n and the next word its end. Its 150 offsets lead to the labels of command_pool_1c, the last to $1C:A614.",
     "hash": "61ef0201b5db"
   },
+  "event_script_0E98A1": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Event scripts: the effect scripts of actions and their helpers (241 labels). 85 of the 86 entries of event_script_jump_table point into these two parts (79 and 6), which event_action_effect_run ($1D:8B3A) calls by $13D2, byte 9 of the action record copied to $13C9; byte 9 is at most 77 in the item, spell and technique tables. Seen in the emulator (claudia_O6_11): the record copy wrote $13D2 = 4 and the interpreter read entry 4 ($1D:97FD), whose script $1D:AEA0 is in event_script_0E98A1. The bytes parse as event scripts from start to end (byte-exact build); many labels run on into the next one.",
+    "hash": "c990867cdc46"
+  },
+  "event_script_0EB332": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Event scripts: the effect scripts of actions and their helpers (241 labels). 85 of the 86 entries of event_script_jump_table point into these two parts (79 and 6), which event_action_effect_run ($1D:8B3A) calls by $13D2, byte 9 of the action record copied to $13C9; byte 9 is at most 77 in the item, spell and technique tables. Seen in the emulator (claudia_O6_11): the record copy wrote $13D2 = 4 and the interpreter read entry 4 ($1D:97FD), whose script $1D:AEA0 is in event_script_0E98A1. The bytes parse as event scripts from start to end (byte-exact build); many labels run on into the next one.",
+    "hash": "d11f96aeb394"
+  },
   "field_sprite_sheet_00": {
     "by": "mapping-agent",
     "kind": "agent",

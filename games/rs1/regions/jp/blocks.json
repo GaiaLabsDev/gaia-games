@@ -1355,7 +1355,7 @@
                 "event_script_cave_overlay": { "start": 964281, "end": 965097, "type": "event_script" },
                 "event_script_cape_rock_overlay": { "start": 965097, "end": 965125, "type": "event_script" },
                 "event_script_city_overlay": { "start": 965125, "end": 965837, "type": "event_script" },
-                "data_1DBCCD": { "start": 965837, "end": 965871, "type": "event_script" },
+                "event_effect_text_0188": { "start": 965837, "end": 965871, "type": "event_script" },
                 "event_song_play_keep": { "start": 965871, "end": 965893, "type": "event_script" },
                 "event_script_2nd_01": { "start": 965893, "end": 965898, "type": "event_script" },
                 "event_script_town_forwarder_a": { "start": 965898, "end": 965902, "type": "event_script" },
