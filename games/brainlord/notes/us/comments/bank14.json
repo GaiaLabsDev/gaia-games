@@ -660,7 +660,7 @@
     "1337276": "the text pointer from word 4 of its spawn record",
     "1337294": "player action 1: the text runs",
     "1337301": "then ReadSpotReadWait again",
-    "1337420": "+$5D: the look of the person, 7 bytes a look in character_looks_050B79",
+    "1337420": "+$5D: the look of the person, 7 bytes a look in person_looks",
     "1337453": "graphics (long), animation table (long into +$74/+$76), palette id (+$50)",
     "1337487": "+$62: its direction, +$60: the next one",
     "1337500": "+$6A = $40; flags $0140 set",

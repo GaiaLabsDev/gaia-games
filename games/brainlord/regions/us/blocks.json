@@ -1208,7 +1208,7 @@
                 "frame_def_050A15": { "start": 330261, "end": 330393, "type": "frame_def" },
                 "person_narrow_stand_up_anim": { "start": 330393, "end": 330545, "type": "anim_def" },
                 "character_anims_narrow": { "start": 330545, "end": 330617, "type": "character_anims" },
-                "character_looks_050B79": { "start": 330617, "end": 332227, "type": "character_look" }
+                "person_looks": { "start": 330617, "end": 332227, "type": "character_look" }
             }
         },
         "room_handlers": {
