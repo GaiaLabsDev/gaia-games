@@ -38,6 +38,7 @@
     "776436": "player_actor",
     "776503": "PlayerCheckTile",
     "777440": "CurrentZonesTask",
+    "777887": "CameraFollowTarget",
     "780394": "UseItemButton",
     "780618": "map_item_uses",
     "780716": "ItemCantBeUsedHere",

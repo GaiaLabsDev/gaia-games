@@ -419,6 +419,7 @@
     "code_0BD839": "JumpByMenuChoice",
     "code_0BD937": "PlayerCheckTile",
     "code_0BDCE0": "CurrentZonesTask",
+    "code_0BDE9F": "CameraFollowTarget",
     "code_0BE86A": "UseItemButton",
     "code_0BE9AC": "ItemCantBeUsedHere",
     "code_0BE9B3": "EndItemUse",

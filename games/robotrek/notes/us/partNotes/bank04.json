@@ -7,7 +7,7 @@
     "ColorMathHideBg2": "Writes the TM value of setup $30 without BG2 into $05A0.",
     "credit_box": "Opens the credits text window (10 x 3 at column 9, row $15).",
     "credit_names_text": "Clears the credits window and prints up to three names of credit_name_list, one per line, picked by $0B86, $0B88 and $0B8A (set from a credit_table entry by the routine of credit_functions).",
-    "CreditSceneIntro": "Start of each credits scene (16 actor scripts call it with gosub): spawns code_0BDE9F, stores the actor in $0EF2 and $089A, shakes the screen, sets $0856/$0858 and after $40 frames shows credit_box.",
+    "CreditSceneIntro": "Start of each credits scene (16 actor scripts call it with gosub): spawns CameraFollowTarget, stores the actor in $0EF2 and $089A, shakes the screen, sets $0856/$0858 and after $40 frames shows credit_box.",
     "DialogPrintSpeaker": "Dialog command $20 (byte $E0 in a text; dialog_text_commands): the next byte picks a name of speaker_names, which is run as dialog text, so the window shows who speaks.",
     "DisableNmi": "NMITIMEN = $01: NMI off, automatic pad reading on.",
     "Divide16By8": "Divides Y by the low byte of A with the hardware divider: Y = quotient, A = remainder.",
