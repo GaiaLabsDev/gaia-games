@@ -1,5 +1,7 @@
 {
   "unreleased": {
+    "addr_list_00FCCA": "sprite_palette_list",
+    "addr_list_00FD9C": "sprite_tile_list",
     "addr_list_038000": "battle_spawn_lists",
     "addr_list_048D8B": "map_meta_lists",
     "binary_008A50": "hdma_tm_008A50",
@@ -291,6 +293,12 @@
     "code_00F605": "SpawnMapActors",
     "code_00F68C": "SpawnBattleActors",
     "code_00F75E": "InitActorFromSpawn",
+    "code_00FB41": "LoadActorSprite",
+    "code_00FB55": "LoadSpriteSpritemap",
+    "code_00FC0B": "LoadSpritePalette",
+    "code_00FCE5": "LoadSpriteTiles",
+    "code_00FDF9": "ReadByteTimes64",
+    "code_00FE03": "DmaSpriteTiles",
     "code_048000": "WaitFrameReadPad",
     "code_0480BA": "EnableNmi",
     "code_0480CB": "DisableNmi",

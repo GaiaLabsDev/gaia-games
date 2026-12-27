@@ -31,10 +31,10 @@
                 "code_00DC26": { "start": 56358, "end": 61732, "type": "Code" },
                 "word_00F124": { "start": 61732, "end": 61796, "type": "Word" },
                 "code_00F164": { "start": 61796, "end": 64714, "type": "Code" },
-                "addr_list_00FCCA": { "start": 64714, "end": 64741, "type": "Address" },
-                "code_00FCE5": { "start": 64741, "end": 64924, "type": "Code" },
-                "addr_list_00FD9C": { "start": 64924, "end": 65017, "type": "@Binary" },
-                "code_00FDF9": { "start": 65017, "end": 65242, "type": "Code" }
+                "sprite_palette_list": { "start": 64714, "end": 64741, "type": "Address" },
+                "LoadSpriteTiles": { "start": 64741, "end": 64924, "type": "Code" },
+                "sprite_tile_list": { "start": 64924, "end": 65017, "type": "@Binary" },
+                "ReadByteTimes64": { "start": 65017, "end": 65242, "type": "Code" }
             }
         },
         "map_scroll_areas": { "start": 98304, "end": 99304, "type": "scroll-area", "movable": true },

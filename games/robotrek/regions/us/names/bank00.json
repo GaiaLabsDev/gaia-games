@@ -302,5 +302,13 @@
     "58759": "CopyActorState",
     "62981": "SpawnMapActors",
     "63116": "SpawnBattleActors",
-    "63326": "InitActorFromSpawn"
+    "63326": "InitActorFromSpawn",
+    "64321": "LoadActorSprite",
+    "64341": "LoadSpriteSpritemap",
+    "64523": "LoadSpritePalette",
+    "64714": "sprite_palette_list",
+    "64741": "LoadSpriteTiles",
+    "64924": "sprite_tile_list",
+    "65017": "ReadByteTimes64",
+    "65027": "DmaSpriteTiles"
 }

@@ -590,7 +590,7 @@
             "Byte",
             "Byte",
             "@actor",
-            "@unk11"
+            "@sprite-setup"
         ]
     },
     "map-spawn-fe": {
@@ -621,7 +621,7 @@
             "Byte",
             "Byte",
             "@actor",
-            "@unk11"
+            "@sprite-setup"
         ]
     },
     "battle-spawn": {
@@ -633,7 +633,7 @@
             "Byte",
             "Byte",
             "@actor",
-            "@unk11"
+            "@sprite-setup"
         ]
     },
     "battle-spawn-fe": {
@@ -641,7 +641,7 @@
         "discriminator": 254,
         "types": [
             "@actor",
-            "@unk11"
+            "@sprite-setup"
         ]
     },
     "battle-spawn-fd": {
@@ -698,6 +698,62 @@
             "Byte",
             "Byte",
             "Byte"
+        ]
+    },
+    "sprite-spritemap": {
+        "null": 65535,
+        "types": [
+            "@Binary",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "sprite-palette": {
+        "discriminator": 0,
+        "discriminatorLogic": "&",
+        "null": 65535,
+        "types": [
+            "Byte",
+            "@Binary",
+            "Byte",
+            "Word"
+        ]
+    },
+    "sprite-palette-listed": {
+        "parent": "sprite-palette",
+        "discriminator": 128,
+        "types": [
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "sprite-tiles": {
+        "discriminator": 2,
+        "discriminatorLogic": "&",
+        "null": 65535,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "@Binary"
+        ]
+    },
+    "sprite-tiles-listed": {
+        "parent": "sprite-tiles",
+        "discriminator": 128,
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte"
+        ]
+    },
+    "sprite-setup": {
+        "types": [
+            "sprite-spritemap",
+            "sprite-palette",
+            "sprite-tiles"
         ]
     }
 }
