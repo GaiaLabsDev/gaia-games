@@ -96,11 +96,11 @@ Hit chance (event_hit_chance_compute): 100 + the attacker's きようさ, halved
 
 ### Growth after a battle
 
-Every action counts toward growth: event_action_growth_tally adds one to the tally named by byte 5 of the action record and takes one from the tally named by byte 6, in 40 bytes per unit at \$7F:6700 (tallies 1-8 the stats, from 9 the spell groups, from \$14 the item slots). After the battle event_growth_run tries, for each member, HP and then the eight stats in turn (event_growth_stat_try). A stat grows by one point when a roll of 0-255 is not above
+Every action counts toward growth: event_action_growth_tally adds one to the tally named by byte 5 of the action record and takes one from the tally named by byte 6, in 40 bytes per unit at $7F:6700 (tallies 1-8 the stats, from 9 the spell groups, from $14 the item slots). After the battle event_growth_run tries, for each member, HP and then the eight stats in turn (event_growth_stat_try). A stat grows by one point when a roll of 0-255 is not above
 
-    (tally x 2 + \$13B1 + weight - 3) x 8 - 8 x base stat x 10 / 34
+    (tally x 2 + $13B1 + weight - 3) x 8 - 8 x base stat x 10 / 34
 
-so a stat used often grows, and a high one grows more slowly; the base stat stops at 99. The weight of each stat comes from three bytes of the character record, +\$13, +\$14 and +\$15, alone or as the mean of two; あい and みりょく use how far the three are from 3. HP grows by about max HP / 10 at most, up to 999. Each battle also lets one character outside the party grow, the one picked by the battle counter \$1123 (event_growth_reserve_member), with every tally counted as 16. The constants are in event_tail_runs_f680.
+so a stat used often grows, and a high one grows more slowly; the base stat stops at 99. The weight of each stat comes from three bytes of the character record, +$13, +$14 and +$15, alone or as the mean of two; あい and みりょく use how far the three are from 3. HP grows by about max HP / 10 at most, up to 999. Each battle also lets one character outside the party grow, the one picked by the battle counter $1123 (event_growth_reserve_member), with every tally counted as 16. The constants are in event_tail_runs_f680.
 
 ## Routines
 
