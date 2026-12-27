@@ -3,7 +3,6 @@
     "Bg2ParallaxHalf": "Room routine for a parallax layer 2: starts its object at 0, then each frame adds the camera step times $80 (half a pixel per pixel) to its position, so layer 2 scrolls half as fast as the camera, and copies the position to bg2_scroll_x and bg2_scroll_y.",
     "Bg2ScrollDrift": "Room routine of the same two rooms: layer 2 moves with the camera and drifts one pixel right and up every second frame.",
     "binary_08B848": "The text \" sndmnger (c)1993 Opus corp. \" (ASCII, 30 bytes): the name of the sound manager and its maker. No code reads it.",
-    "binary_08BA6C": "1,428 zero bytes between the last routine of the sound manager and RoomLoad. No code reads them: free space (docs/code/unknown-data.md).",
     "CameraScrollBg2": "Layer 2 follows the camera at the same speed: adds the camera's step in X and Y to the layer 2 scroll. It is the room routine in room headers such as tower 1 and droog 2.",
     "CameraScrollX": "Moves the background and marks new columns.",
     "CameraScrollY": "Moves the background and marks new rows.",

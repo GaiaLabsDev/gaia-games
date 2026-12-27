@@ -253,15 +253,16 @@
             "worn_armor_gfx": {"start":534016,"end":540160,"type":"BitmapRaw"},
             "effects_gfx": {"start":589824,"end":599040,"type":"BitmapRaw"},
             "drop_items_gfx": {"start":648192,"end":649216,"type":"BitmapRaw"},
-            "enemy_54_gfx": {"start":1207469,"end":1211565,"type":"BitmapRaw"}
+            "enemy_54_gfx": {"start":1207469,"end":1211565,"type":"BitmapRaw"},
+            "dialogue_box_tilemap": {"start":177381,"end":177941,"type":"TilemapRaw","view":{"codec":"snes-tilemap","width":28}},
+            "status_display_tilemap": {"start":1376256,"end":1376512,"type":"TilemapRaw"},
+            "filler_08BA6C": {"start":572012,"end":573440,"type":"Filler"},
+            "filler_00FF28": {"start":65320,"end":65456,"type":"Filler"},
+            "filler_17FACA": {"start":1571530,"end":1572864,"type":"Filler"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
             "cutscene_house_map_layer2": {"start":1427492,"end":1427604,"type":"RoomMap"}
-        },
-        "engine": {
-            "dialogue_box_tilemap": {"start":177381,"end":177941,"type":"TilemapRaw","view":{"codec":"snes-tilemap","width":28}},
-            "status_display_tilemap": {"start":1376256,"end":1376512,"type":"TilemapRaw"}
         }
     },
     "fields": {

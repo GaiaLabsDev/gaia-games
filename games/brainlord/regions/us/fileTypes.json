@@ -21,5 +21,6 @@
     "Metatiles": { "extension": "mtl", "type": "Tileset" },
     "CellTiles": { "extension": "ctl", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } },
     "CellProps": { "extension": "cpr", "type": "Tileset" },
-    "TilemapRaw": { "extension": "raw.map", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } }
+    "TilemapRaw": { "extension": "raw.map", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } },
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true }
 }
