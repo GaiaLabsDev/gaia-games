@@ -1122,7 +1122,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $CAF7 | `Bank01_Routine_CAF7` |  | `StepNpcTowardParty` | read |
 | $CECA | `Bank01_Routine_CECA` | `code_00CECA` | `InitNpcObjects` | read |
 | $CF0D | `Bank01_Routine_CF0D` |  | `LoadMapObjects` | read |
-| $D148 | `Bank01_Shared_D148` | same | `LoadMapObjects_Next` | read |
+| $D148 | `MapNpcDefaultPath` | same | `LoadMapObjects_Next` | read |
 | $D169 | `Bank01_Routine_D169` |  | `UploadSpriteTiles` | read |
 | $D18E | `Bank01_Routine_D18E` |  | `LoadNpcSpriteSheets` | read |
 | $D1EB | `Bank01_Routine_D1EB` |  | `LoadPartySpriteSheet` | read |

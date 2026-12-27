@@ -585,7 +585,8 @@
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "NpcsPlaceOnMap": { "start": 52938, "end": 53609, "type": "Code" }
+                "NpcsPlaceOnMap": { "start": 52938, "end": 53084, "type": "Code" },
+                "MapNpcEntryRead": { "start": 53084, "end": 53609, "type": "Code" }
             }
         },
         "field_tile_sheets": {
