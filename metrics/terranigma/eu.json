@@ -3,38 +3,37 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "06c8482bc3f1b3427e948f04804f99e47a57c476",
+  "folder": "d8c4b6cc55be80bfa0ae6b9042de0bcea12523b4",
   "core": {"version":"1.0.23","build":"879a1208"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":3974753,"of":4194304,"binary":219551},
-  "verified": {"bytes":3704902,"byTrace":107107,"byReference":3597714,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":3704970,"byTrace":107107,"byReference":3597782,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 23322,
     "of": 3974673,
     "units": 72,
-    "ofUnits": 26105,
-    "code": {"bytes":791,"of":368897},
-    "data": {"bytes":22531,"of":3605776},
-    "missing": {"name":25688,"note":25838,"thinNote":40,"comments":2011},
+    "ofUnits": 26108,
+    "code": {"bytes":791,"of":368965},
+    "data": {"bytes":22531,"of":3605708},
+    "missing": {"name":25691,"note":25840,"thinNote":40,"comments":2011},
     "thin": 5,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":359,"of":24881},
-    "described": {"blocks":102,"ofBlocks":143,"routines":114,"ofRoutines":9271},
+    "named": {"labels":359,"of":24884},
+    "described": {"blocks":102,"ofBlocks":143,"routines":115,"ofRoutines":9276},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974766,"mapped":958548,"verified":819240,"named":359,"of":24881,"noted":114,"routines":9271,"reviewed":0,"parts":7768,"unnamedRefs":40708,"documented":17103},
+    "system": {"bytes":974766,"mapped":958548,"verified":819308,"named":359,"of":24884,"noted":115,"routines":9276,"reviewed":0,"parts":7768,"unnamedRefs":40715,"documented":17103},
     "unsorted": {"bytes":3117770,"mapped":2914437,"verified":2783894,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":3220}
   },
   "lists": {
     "disputed": [],
     "unfit": [
-      {"name":"text_0E89F4","at":952820,"bytes":63,"why":"the text has a byte without a character, [02]"},
       {"name":"text_12A423","at":1221667,"bytes":9,"why":"the text has a byte without a character, [E0]"}
     ],
     "conflicts": [],
@@ -278,7 +277,7 @@
       {"name":"CopStepRandom","at":36403,"bytes":10,"why":"the note has 12 word(s), the floor is 15"}
     ]
   },
-  "unreferenced": {"places":2232,"bytes":117681},
+  "unreferenced": {"places":2231,"bytes":117676},
   "traces": [
     "eu-boot-newgame.json",
     "eu-warp-play.json"
