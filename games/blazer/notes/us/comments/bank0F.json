@@ -100,7 +100,7 @@
     "1033198": "$1A bit $0400 for good: only the Zantetsu Sword hurts the Metal Ape",
     "1033581": "hero inside the box widened by 4: attack with a tornado, otherwise just fly",
     "1034033": "patrol by flip state at spawn: none south, flip X west, flip Y east, both north",
-    "1034046": "hero within the box widened by 2: surface (ms_enemy_green_lizard_script_0FC7E7)",
+    "1034046": "hero within the box widened by 2: surface (ms_enemy_green_lizard_emerge)",
     "1034066": "adds -8 to Y: one step north",
     "1035237": "bit 15 of $16 = off screen: the near test is skipped",
     "1035242": "hero inside the box widened by 5: vanish and start the teleport cycle",
