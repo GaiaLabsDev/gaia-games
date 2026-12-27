@@ -677,6 +677,65 @@
             "additionalProperties": false
           }
         },
+        "rawInner": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "kind": {
+                "enum": [
+                  "binary",
+                  "opaque",
+                  "array"
+                ]
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offsets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stride": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "type",
+              "kind",
+              "refs",
+              "offsets",
+              "stride"
+            ],
+            "additionalProperties": false
+          }
+        },
         "mixedFillers": {
           "type": "array",
           "items": {
@@ -928,6 +987,30 @@
         "bytes": {
           "type": "integer",
           "minimum": 0
+        },
+        "inner": {
+          "type": "object",
+          "description": "Raw blocks that references land inside, after their start: records, not an array",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "count",
+            "bytes",
+            "refs"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
