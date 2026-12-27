@@ -270,7 +270,7 @@
     "MenuStatusWindowSub": "Called only by MenuStatusWindow.",
     "MenuWindowRowsUpload": "Copies the menu window's tiles to the tilemap copy two rows at a time (WindowSaveRow) and queues each upload.",
     "MenuWindowsBlankPairDraw": "A = $1F (blank), then the tile writes of MenuWindowsDigitPairDraw2.",
-    "MenuWindowsDigitPairDraw": "Writes the tiles of $76 and $79 (+$2200) at arg_ptr3 and arg_ptr4.",
+    "MenuWindowsDigitPairDraw": "Writes two digit tiles, from the low bytes of $76 and $79 plus $2200 for palette and priority, to both D_arg_ptr3 and D_arg_ptr4, and moves both pointers past them.",
     "MenuWindowsDigitPairDraw2": "As MenuWindowsDigitPairDraw, with tiles $D0 on and $1F kept as a blank.",
     "MenuWindowsNothing": "Not called. RTL.",
     "MusicIfFlag": "Load event type $30.",
@@ -753,7 +753,7 @@
     "WindowUploadAt": "As WindowUpload, for the window at $82.",
     "WindowUploadAtRows": "Copies and queues the window a row at a time.",
     "WindowUploadAtVram": "VBlank job (VBlankQueuePush) queued by WindowUploadAt and WindowCloseAt: writes $76 words from [$D_arg_ptr3] to VRAM at $78, then $72 words from [$D_arg_ptr2] to VRAM at $74.",
-    "WindowUploadNow": "The window of this object without the opening effect.",
+    "WindowUploadNow": "Uploads the window of menu object X at once, without the opening effect: reads its record at +$D_menu_window (a word into $72, the VRAM word address $5C00 + offset / 2 into $74, a long pointer into D_arg_ptr2) and runs on into the code after it.",
     "WindowUploadNowRows": "Copies and uploads the window a row at a time.",
     "XRayWindowOpen": "Window of the X-Ray Glasses (ItemXRayGlassesStep): saves what is behind window $0D and draws the frame of window $0F."
 }

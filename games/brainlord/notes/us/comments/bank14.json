@@ -115,5 +115,9 @@
     "1338401": "blocked: the rest of the step is kept to walk back, after $20-$3F frames",
     "1338431": "turn around and walk back 1-4 steps",
     "1338470": "free: move by the speeds",
+    "1340598": "Its box around its position",
+    "1340615": "No tests while its hit timer runs",
+    "1340619": "Hit by magic, an attack or the shield",
+    "1340634": "Not stopped by the shield: it can hurt the player",
     "1345935": "its body box, set in world coordinates"
 }

@@ -327,7 +327,7 @@
     "ObjectDeleteList2": "Deletes object X of the second object list at once: gives its slot back to the ring of free slots at $7E:8038, unlinks it from its neighbours, clears its handler and counts it in object2_deleted_count.",
     "ObjectEmpty": "Handler that does nothing (only RTL). EffectSpawn and EffectDelete put it in an effect slot that is free, so the main loop can run every slot the same way.",
     "ObjectFindByFlags": "Walks the list from $0F00 for a bit of $72 in +$6E, skips object X.",
-    "ObjectFindByHandler": "Walks the list from $0F00 for handler $72/$74, Y = object, carry set = none.",
+    "ObjectFindByHandler": "Finds the first object of the list that starts at $0F00 whose handler is $74:$72 (bank, then address). Returns its offset in Y with carry clear, or carry set when no object has it.",
     "ObjectFindNextByFlags": "Goes on with the search of ObjectFindByFlags after object Y: the next object of the list whose flags match. Callers loop over all objects of a kind with it.",
     "ObjectFindNextByHandler": "Continues ObjectFindByHandler after Y.",
     "ObjectInitEffect": "Sets the handler and clears the slot (effects).",
