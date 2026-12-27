@@ -110,7 +110,8 @@
                 "InventoryMenuDef": { "start": 192472, "end": 194884, "type": "actor-def" },
                 "OpenInventoryScreen": { "start": 194884, "end": 195704, "type": "Code" },
                 "ShowDialogueFrame": { "start": 195704, "end": 195738, "type": "Code" },
-                "ClearBg3TilemapBuffer_PreserveHud": { "start": 195738, "end": 195821, "type": "Code" }
+                "ClearBg3TilemapBuffer_PreserveHud": { "start": 195738, "end": 195772, "type": "Code" },
+                "code_02FCBC": { "start": 195772, "end": 195821, "type": "Code" }
             }
         },
         "chunk_038000": {
@@ -628,7 +629,8 @@
                 "DiaryMainMenuEntry": { "start": 776893, "end": 777772, "type": "Code" },
                 "DiarySndBtnTab": { "start": 777772, "end": 778159, "type": "Code" },
                 "ReadSramSettings": { "start": 778159, "end": 778203, "type": "Code" },
-                "WriteSramSettings": { "start": 778203, "end": 778483, "type": "Code" },
+                "WriteSramSettings": { "start": 778203, "end": 778247, "type": "Code" },
+                "dialogstring_0BE007": { "start": 778247, "end": 778483, "type": "DialogString" },
                 "diary_button_legend_table": { "start": 778483, "end": 778487, "type": "&DialogString" },
                 "dialogstring_0BE0F7": { "start": 778487, "end": 778523, "type": "DialogString" },
                 "diary_sound_value_table": { "start": 778523, "end": 778527, "type": "&DialogString" },
@@ -1472,7 +1474,7 @@
         "unused_debug_input_test": {
             "parts": {
                 "unused_debug_input_test": { "start": 776430, "end": 776482, "type": "actor-def" },
-                "CollisionLayerRenderer": { "start": 776482, "end": 776642, "type": "actor-def" },
+                "CollisionLayerRenderer": { "start": 776482, "end": 776642, "type": "Code" },
                 "unused_kara_dialog": { "start": 776642, "end": 776767, "type": "actor-def" }
             }
         }

@@ -3,7 +3,7 @@
   "game": "iog",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "424b3dd84d10099dd66ce3f300c0db0410d77f4d",
+  "folder": "0355aa72be3db19df47bf0d5f0763d19f09231d6",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
@@ -57,7 +57,7 @@
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":0},
     "sky_garden": {"bytes":70328,"mapped":70039,"verified":69747,"named":51,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":83,"unnamedRefs":968,"documented":1524},
     "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":149,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":321,"documented":10630},
-    "system": {"bytes":498478,"mapped":493144,"verified":452384,"named":6247,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":367,"unnamedRefs":6744,"documented":193604},
+    "system": {"bytes":498478,"mapped":493144,"verified":452384,"named":6247,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":369,"unnamedRefs":6744,"documented":193604},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":115},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":16,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":126},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":143,"of":302,"noted":0,"routines":154,"reviewed":0,"parts":52,"unnamedRefs":304,"documented":9808}
