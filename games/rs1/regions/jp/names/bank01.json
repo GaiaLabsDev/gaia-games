@@ -107,7 +107,7 @@
     "70765": "DisplayObjectOp_SetFixedColor",
     "70797": "DisplayObjectOp_AdjustBrightness",
     "70864": "DisplayObjectOp_ResetFixedColor",
-    "70893": "display_colour_unread_tail",
+    "70893": "display_ops_unread_tail",
     "70914": "DisplayObjectOp_TimedSpawnLoop",
     "70993": "DisplayObjectOp_RebuildShownFrame",
     "71044": "DisplayObjectOp_RebuildFrame",

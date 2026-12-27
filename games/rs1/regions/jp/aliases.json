@@ -428,7 +428,7 @@
     "data_01FEE0": "tile_anim_row_steps",
     "data_01FEF8": "tile_anim6_row_offsets",
     "data_01FF00": "bit_reverse_table",
-    "data_0294ED": "display_colour_unread_tail",
+    "data_0294ED": "display_ops_unread_tail",
     "data_029C67": "sprite_window_open_script",
     "data_02AB59": "wobble_offsets",
     "data_02C6E5": "zero_fill_byte",

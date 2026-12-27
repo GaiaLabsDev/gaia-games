@@ -687,7 +687,7 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayObjectSoundCommand": { "start": 70674, "end": 70893, "type": "Code" },
-                "display_colour_unread_tail": { "start": 70893, "end": 70914, "type": "Byte" },
+                "display_ops_unread_tail": { "start": 70893, "end": 70914, "type": "Byte" },
                 "DisplayObjectOp_TimedSpawnLoop": { "start": 70914, "end": 71626, "type": "Code" }
             }
         },
