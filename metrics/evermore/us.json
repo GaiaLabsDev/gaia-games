@@ -3,13 +3,13 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "0c5bcaf1153ded0238a7ae102220aca1a62595a8",
+  "folder": "a42b2ff2c3a1a7975513d61234bbf6b7d57b60fa",
   "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":2104451,"of":3145728,"binary":1041277},
-  "verified": {"bytes":868581,"byTrace":0,"byReference":868501,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":973732,"byTrace":0,"byReference":973652,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 86003,
@@ -22,13 +22,13 @@
     "thin": 55,
     "onlyName": 31,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":822,"of":40249},
+    "named": {"labels":823,"of":40250},
     "described": {"blocks":0,"ofBlocks":96,"routines":76,"ofRoutines":1530},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":2104371,"verified":868501,"named":822,"of":40249,"noted":76,"routines":1530,"reviewed":0,"parts":2712,"unnamedRefs":43658,"documented":86003}
+    "system": {"bytes":3145648,"mapped":2104371,"verified":973652,"named":823,"of":40250,"noted":76,"routines":1530,"reviewed":0,"parts":2713,"unnamedRefs":43658,"documented":86003}
   },
   "lists": {
     "disputed": [],
@@ -48,7 +48,6 @@
       {"name":"res_1DCF28","at":1953576,"bytes":6364},
       {"name":"binary_1D8369","at":1934185,"bytes":5892},
       {"name":"res_1FBA24","at":2079268,"bytes":5800},
-      {"name":"map_script_table","at":1213076,"bytes":5751},
       {"name":"res_1EBCE8","at":2014440,"bytes":5682},
       {"name":"binary_1E8268","at":1999464,"bytes":5240},
       {"name":"res_055761","at":350049,"bytes":5210},
@@ -139,7 +138,8 @@
       {"name":"res_268CE8","at":2526440,"bytes":1833},
       {"name":"binary_27827F","at":2589311,"bytes":1833},
       {"name":"res_29B518","at":2733336,"bytes":1829},
-      {"name":"res_2AEDD2","at":2813394,"bytes":1809}
+      {"name":"res_2AEDD2","at":2813394,"bytes":1809},
+      {"name":"res_20C4B3","at":2147507,"bytes":1800}
     ],
     "mixedFillers": [],
     "undocumented": [
@@ -335,7 +335,7 @@
       {"name":"code_0C9DFA","at":826874,"bytes":9,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":4919,"bytes":569408},
+  "unreferenced": {"places":4918,"bytes":563657},
   "traces": [],
   "cells": [
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvttvvvvv..tttttt............................",
@@ -356,16 +356,16 @@
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvv................",
     "tttttttttttttttttttttttttttttttttt..............................vvvvvvvvvvv.vvvvvtvv.................vvvtvvtv.vv................",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...................vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvtvvvvvtttttttttttttttttt......",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...................ttttttttttttttttttttttttttttttttttttttttttttttt................",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...............tttttttttttttttttttttttttttttttttttttttttttttttttttttt..........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..................ttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.................ttttttttttttttttttttttttttttttttttttttttttttttttttttt...........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.........................ttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvv............................................................ttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...........................tttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv........tttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttttttttt...............",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...................vvvvvvvvvvvvttttttttttttttttttttttttttvtttvttvt................",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...............vvtvvvvvtvtvvvvvvvvvvvttvvvvtvvvvtvtttvtttttvtvvvvvvvv..........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..................ttvvvvttttvvtvvtvtttvvvvttttttvvvttttttttttttttvtttttvv........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.................tttvtvvvttvvttvtttvvttttttvvvtvtvtvttttvtttvttttttvvv...........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.........................vvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvtttvttvttvttvtttvv........",
+    "vvvvv............................................................vtttttvvttvvttvvtttvtvttttttttttvtttttvvvvvtvvttttttttt........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...........................vvvvtttvtvtttttttttvttvtttttvvtvvvttttvvvtttvvvttttttttt........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv........tttttttvttttvvvvttvtttttttttttvvvttttttttttvtttttttttttv........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............ttttttttttttttttttvttttttttttvttttvtttttttttttttvttvvvvv........",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............vttvvtvvttvvvvttttttttttttttvttttvtttttttttttttv...............",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..............tttttttttttttttttttttttt..........vvvvvvvvvvvvvvvvvvvvvvtttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttt..tttttttttttttttttttttt.ttttttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttt..tttttttttttttttt....",
