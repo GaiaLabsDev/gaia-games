@@ -3,13 +3,13 @@
   "game": "iog",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "0355aa72be3db19df47bf0d5f0763d19f09231d6",
+  "folder": "7cf5aa1d48d6c7e8a328528129ddba4aafffe015",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":2089576,"of":2097152,"binary":7576},
-  "verified": {"bytes":2044154,"byTrace":83270,"byReference":1906219,"byCheck":54665,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2035514,"byTrace":64281,"byReference":1916566,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
   "twin": {"with":"us","bytes":0},
   "documented": {
     "bytes": 304537,
@@ -57,7 +57,7 @@
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":0},
     "sky_garden": {"bytes":70328,"mapped":70039,"verified":69747,"named":51,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":83,"unnamedRefs":968,"documented":1524},
     "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":149,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":321,"documented":10630},
-    "system": {"bytes":498478,"mapped":493144,"verified":452384,"named":6247,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":369,"unnamedRefs":6744,"documented":193604},
+    "system": {"bytes":498478,"mapped":493144,"verified":443744,"named":6247,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":369,"unnamedRefs":6744,"documented":193604},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":115},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":16,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":126},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":143,"of":302,"noted":0,"routines":154,"reviewed":0,"parts":52,"unnamedRefs":304,"documented":9808}
@@ -69,11 +69,11 @@
       {"name":"OpenInventoryScreen","why":"instruction 142 is COP [RunBg3Script], in the main region STX"}
     ],
     "unreferencedData": [
-      {"name":"kanji_font_2","at":147456,"bytes":11648},
-      {"name":"kanji_font_3","at":196608,"bytes":8896},
-      {"name":"kanji_font_1","at":131072,"bytes":7936},
-      {"name":"katakana_font","at":73728,"bytes":4736},
-      {"name":"hiragana_font","at":65536,"bytes":2880},
+      {"name":"kanji_font_2","at":147456,"bytes":14208},
+      {"name":"kanji_font_1","at":131072,"bytes":11712},
+      {"name":"kanji_font_3","at":196608,"bytes":9984},
+      {"name":"katakana_font","at":73728,"bytes":5120},
+      {"name":"hiragana_font","at":65536,"bytes":3712},
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512},
       {"name":"radar_icons_001C00","at":206848,"bytes":512},
       {"name":"cosine_table_16bit_tail","at":117117,"bytes":256},
@@ -419,7 +419,7 @@
     ],
     "onlyName": []
   },
-  "unreferenced": {"places":97,"bytes":38773},
+  "unreferenced": {"places":97,"bytes":47413},
   "traces": [
     "jp-boot-school.json",
     "jp-scene-tour-1.json",
@@ -428,17 +428,17 @@
     "jp-scene-tour-4.json"
   ],
   "reads": [
-    {"trace":"jp-boot-school.json","counted":true,"bytes":9665,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-1.json","counted":true,"bytes":2624,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-2.json","counted":true,"bytes":7555,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-3.json","counted":true,"bytes":3456,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-boot-school.json","counted":true,"bytes":9536,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-1.json","counted":true,"bytes":1216,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-2.json","counted":true,"bytes":1729,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-3.json","counted":true,"bytes":2177,"why":"every byte it ran is code of the map"},
     {"trace":"jp-scene-tour-4.json","counted":false,"bytes":0,"why":"it ran 20 bytes that the map does not have as code, the first at offset 586373"}
   ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvv",
-    "vvtvvttvvvvvvtvvtvvttttvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvtvvvvvvtvvvtvtttttvttttvvttvvvtvtttttttvtttvttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "tttttttttvttttttttttt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvtttttvvvvvvtvttttttttvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
+    "tvtvtvtttvvvttttttvttttttttttttttttvtttttttttttttttvttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "ttttttttttttttttttttt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",

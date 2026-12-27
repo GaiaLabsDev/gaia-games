@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2026-12-27",
   "rom": "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3",
-  "what": "Original US ROM: power on, title, new game, name entry, the school intro with its dialogue",
+  "what": "Original US ROM: power on, title, new game, name entry, the school intro with A pressed every 40 frames (play_input)",
   "executed": [
     [32769, 32783],
     [32788, 33212],
@@ -476,7 +476,8 @@
     [781231, 781236],
     [781267, 781272],
     [781303, 781318],
-    [781668, 781752],
+    [781668, 781724],
+    [781731, 781752],
     [781841, 781856]
   ],
   "read": [

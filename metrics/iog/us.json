@@ -3,13 +3,13 @@
   "game": "iog",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "0355aa72be3db19df47bf0d5f0763d19f09231d6",
+  "folder": "7cf5aa1d48d6c7e8a328528129ddba4aafffe015",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3","size":2097152},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":2086145,"of":2097152,"binary":11007},
-  "verified": {"bytes":2039007,"byTrace":186834,"byReference":1802940,"byCheck":49233,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2038723,"byTrace":178236,"byReference":1811253,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 374088,
@@ -34,7 +34,7 @@
     "angkor_wat": {"bytes":87559,"mapped":87559,"verified":87557,"named":52,"of":213,"noted":1,"routines":162,"reviewed":0,"parts":60,"unnamedRefs":372,"documented":3567},
     "babel_tower": {"bytes":73469,"mapped":73469,"verified":73395,"named":72,"of":192,"noted":0,"routines":122,"reviewed":0,"parts":78,"unnamedRefs":217,"documented":6492},
     "dao": {"bytes":24910,"mapped":24910,"verified":24850,"named":75,"of":137,"noted":0,"routines":62,"reviewed":0,"parts":49,"unnamedRefs":130,"documented":3718},
-    "diamond_mine": {"bytes":37421,"mapped":37421,"verified":37416,"named":64,"of":223,"noted":0,"routines":158,"reviewed":0,"parts":42,"unnamedRefs":340,"documented":3349},
+    "diamond_mine": {"bytes":37421,"mapped":37421,"verified":37132,"named":64,"of":223,"noted":0,"routines":158,"reviewed":0,"parts":42,"unnamedRefs":340,"documented":3349},
     "edward_castle": {"bytes":76265,"mapped":76265,"verified":76242,"named":131,"of":302,"noted":0,"routines":169,"reviewed":0,"parts":79,"unnamedRefs":386,"documented":8566},
     "ending": {"bytes":93508,"mapped":90506,"verified":90493,"named":38,"of":236,"noted":0,"routines":167,"reviewed":0,"parts":65,"unnamedRefs":349,"documented":5775},
     "euro": {"bytes":54982,"mapped":54982,"verified":54927,"named":164,"of":310,"noted":0,"routines":147,"reviewed":0,"parts":63,"unnamedRefs":298,"documented":8881},
@@ -446,7 +446,7 @@
   ],
   "reads": [
     {"trace":"us-boot-school.json","counted":true,"bytes":80553,"why":"every byte it ran is code of the map"},
-    {"trace":"us-scene-tour-1.json","counted":true,"bytes":47379,"why":"every byte it ran is code of the map"},
+    {"trace":"us-scene-tour-1.json","counted":true,"bytes":47378,"why":"every byte it ran is code of the map"},
     {"trace":"us-scene-tour-2.json","counted":false,"bytes":0,"why":"it ran 20 bytes that the map does not have as code, the first at offset 588274"}
   ],
   "cells": [
