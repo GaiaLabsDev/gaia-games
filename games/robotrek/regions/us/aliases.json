@@ -9,6 +9,7 @@
     "actor_0BF86C": "enemy_wander_then_chase",
     "actor_0BF904": "enemy_chaser",
     "actor_0BFA55": "enemy_ambusher",
+    "addr_01C16C": "item_range_base",
     "addr_list_00FCCA": "sprite_palette_list",
     "addr_list_00FD9C": "sprite_tile_list",
     "addr_list_038000": "battle_spawn_lists",
