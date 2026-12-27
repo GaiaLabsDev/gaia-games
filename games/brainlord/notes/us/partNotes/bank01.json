@@ -121,7 +121,7 @@
     "DebugTaskDraw": "Debug menu, page Task: draws the number and its digits and uploads the window (window_defs+10E).",
     "DebugTaskOff": "Debug menu entry that ends the debug task: clears debug_task and text_box_low and makes MenuLeave2 the menu handler, which closes the menu.",
     "DebugTaskOn": "Sets debug_task.",
-    "DebugTaskOnObject": "Object started by DebugTaskOn (in $0800).",
+    "DebugTaskOnObject": "Object started by DebugTaskOn in $0800: opens the window window_defs+$10E, fills its buffer at $7E:E968 with $40 words of the blank tile text_120769 (attribute $22), and goes on in DebugTaskDraw.",
     "DebugTimeClearUnused": "Clears debug_time (SEP #$20, STZ, RTL). No branch, jump or pointer leads here; it stands right after the item list of the debug menu, a leftover of the debug code like DebugTimeOff, which does the same and leaves the menu.",
     "DebugTimeMeter": "Not called. With debug_time: dims the screen (INIDISP $8F) for a delay from debug_time_delays, a CPU time meter.",
     "DebugTimeOff": "The Off choice of the Time page of the debug menu (debug_time_handlers): clears debug_time and leaves the menu with MenuLeave2. What the flag changes in the game is not settled.",
