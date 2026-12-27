@@ -244,7 +244,7 @@
     "MenuItemTextCloseLeave4": "Answer 4: closes both windows and leaves (MenuLeave4).",
     "MenuItemTextStart": "Before an item's description: sets the menu answer to 0, clears the text box with TextReset and makes MenuItemInfoText the menu handler, which shows the text.",
     "MenuKeys": "Config page for the button assignment. The result is stored as a key setting that ButtonsFromKeys turns into button masks.",
-    "MenuKeysInput": "Input on the key configuration page; cancel validates the setting (MenuKeysValidate).",
+    "MenuKeysInput": "Input on the key configuration page: left and right turn the setting of the chosen row through four values (setting_addresses_001B69), and the buttons are rebuilt from them at once; cancel validates the settings (MenuKeysValidate).",
     "MenuKeysRefusedText": "Runs the text that refuses a key setting (MenuKeysValidate), closes the window and goes back to MenuKeysInput.",
     "MenuKeysValidate": "Key configuration: when attack, jump and defense, or enter and cancel, are not all different, it does not accept the setting.",
     "MenuLeave2": "Ends this menu with the answer 2 in +$33, which tells the menu before it to end too, and sets MenuIdle as its handler. Used to close two levels of menus at once.",
