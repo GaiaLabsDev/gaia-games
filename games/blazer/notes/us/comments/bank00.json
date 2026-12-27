@@ -80,6 +80,7 @@
     "1422": "S points just below the queue at $1C7B so PLA pulls (VRAM address, data) pairs; a zero address ends it",
     "1466": "RTS enters RunActorList with A = actor_list_tail; its closing RTS returns into EndRunActors",
     "1502": "Screen test: 256 wide ($0100), 224 high ($00E0), using the extent box ($08 left, $0A top, $0C right, $0E bottom)",
+    "1528": "The same test in y: top edge (y - $0A), then bottom edge (y + $0E)",
     "1565": "Hidden ($16 bit $2000) or not drawn ($1A bit $0080): on screen but not put in the draw list",
     "1583": "$1A bit $4000: key 0 (drawn in front)",
     "1588": "$1A bit $2000: key $01FE (drawn behind everything)",

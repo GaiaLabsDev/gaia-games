@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "23adaaced6cf9f99f89e150376efc10572161b56",
+  "folder": "651435a69560e54482b18c7ceac18e4b4a018689",
   "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
@@ -12,13 +12,13 @@
   "verified": {"bytes":1026937,"byTrace":30173,"byReference":990462,"byCheck":100,"byReview":6202,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 957748,
+    "bytes": 958046,
     "of": 1028784,
-    "units": 4511,
+    "units": 4512,
     "ofUnits": 6107,
-    "code": {"bytes":82092,"of":89556},
+    "code": {"bytes":82390,"of":89556},
     "data": {"bytes":875656,"of":939228},
-    "missing": {"name":44,"note":1104,"thinNote":483,"comments":1},
+    "missing": {"name":44,"note":1104,"thinNote":483,"comments":0},
     "thin": 483,
     "onlyName": 8,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -56,7 +56,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":15166},
     "st_elles": {"bytes":15023,"mapped":15023,"verified":15023,"named":534,"of":543,"noted":452,"routines":452,"reviewed":0,"parts":78,"unnamedRefs":117,"documented":7405},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":36689},
-    "system": {"bytes":275334,"mapped":257135,"verified":256365,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":11,"parts":184,"unnamedRefs":1835,"documented":246574},
+    "system": {"bytes":275334,"mapped":257135,"verified":256365,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":11,"parts":184,"unnamedRefs":1835,"documented":246872},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":19727},
     "underground_castle": {"bytes":18711,"mapped":18711,"verified":18711,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":18711},
     "up_above": {"bytes":80998,"mapped":80998,"verified":80998,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":47,"unnamedRefs":0,"documented":78053},
@@ -137,7 +137,6 @@
     "undocumented": [
       {"name":"palette_07D000","at":512000,"bytes":256,"why":"no name of its own","refs":8},
       {"name":"gw_enemy_fire_man_blocked_down","at":1030680,"bytes":20,"why":"the note has 4 word(s), the floor is 15","refs":7},
-      {"name":"CullAndSortActors","at":1476,"bytes":298,"why":"16 of 135 instructions have a comment, the floor is 17","refs":6},
       {"name":"se_enemy_jellyfish_drift","at":1031123,"bytes":46,"why":"the note has 14 word(s), the floor is 15","refs":6},
       {"name":"ms_boss_poseidon_dive_splash_0044D3","at":17619,"bytes":44,"why":"no name of its own","refs":6},
       {"name":"ms_enemy_fire_bat_face_up_flipped","at":1034717,"bytes":40,"why":"the note has 9 word(s), the floor is 15","refs":6},
@@ -234,7 +233,8 @@
       {"name":"ll_enemy_mini_bulldozer_charge_down","at":1037282,"bytes":32,"why":"the note has 11 word(s), the floor is 15","refs":2},
       {"name":"ll_enemy_mini_bulldozer_charge_right","at":1037219,"bytes":31,"why":"the note has 5 word(s), the floor is 15","refs":2},
       {"name":"ll_enemy_catapult_fling_down","at":1039503,"bytes":31,"why":"the note has 9 word(s), the floor is 15","refs":2},
-      {"name":"ll_enemy_catapult_fling_right","at":1039442,"bytes":30,"why":"the note has 8 word(s), the floor is 15","refs":2}
+      {"name":"ll_enemy_catapult_fling_right","at":1039442,"bytes":30,"why":"the note has 8 word(s), the floor is 15","refs":2},
+      {"name":"se_enemy_tornadic_eagle_tornado_up_right","at":1033589,"bytes":29,"why":"the note has 7 word(s), the floor is 15","refs":2}
     ],
     "thinNotes": [
       {"name":"CopHandlerTable_80_B2","at":22328,"bytes":102,"why":"the note has 10 word(s), the floor is 15","refs":0},
