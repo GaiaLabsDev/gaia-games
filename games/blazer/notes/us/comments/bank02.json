@@ -356,6 +356,7 @@
     "161611": "high byte of a tile word & $02 = bit 9 (solid flag); four words per metatile id at $7E:2000",
     "161634": "mask = TL + 2 TR + 4 BL + 8 BR",
     "161635": "mask table in the sort bucket page ($0200-$02FF), wiped by ResetSortBuckets at the end of InitSceneState",
+    "161648": "Each map byte (a metatile id) becomes its mask, read through $29",
     "161656": "X runs from $8000: this writes tile_type_map ($7F:8000+), not the colour buffer",
     "161677": "out iris starts at frame $1E and counts down (iris_step $FF below)",
     "161697": "The next scene and area become current; scene_next cleared",
