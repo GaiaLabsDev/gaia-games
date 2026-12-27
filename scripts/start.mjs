@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import * as analysis from '@gaialabs/analysis';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
@@ -104,6 +105,12 @@ function games(root) {
     console.log('\nNext: npm start <game>. For a game that is not listed: npm run new <game> <region>');
 }
 
+/** The database files of a region that are not in the layout of their name (analysis AGENTS.md, json), or null */
+export function layoutLine(rows, id, region) {
+    if (!rows?.length) return null;
+    return `Not in their layout: ${rows.map(r => `${r.file} (${r.before} -> ${r.after} lines)`).join(', ')}. Before other changes: npm run json -- --format --game=${id} --region=${region}, then commit that alone`;
+}
+
 function state(root, id) {
     const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id), last = lastCommit(root, id);
     const show = path => relative(root, path).replaceAll('\\', '/');
@@ -114,6 +121,8 @@ function state(root, id) {
         console.log(`  ${region.padEnd(4)} ${report ? metricsLine(report) : `not measured yet: npm run metrics ${id} ${region}`}`);
         console.log(`       ${mustPass(root, id, region) ? 'It passed the byte-exact test, and must pass every step of the gate' : 'It never passed the byte-exact test: that may fail, but nothing that worked may break'}`);
         console.log(`       ${counts ? `Map sanity at the last commit: ${sanityLine(counts)}` : `Map sanity: not counted yet. npm run audit -- --sanity --game=${id} --region=${region}`}`);
+        const layout = layoutLine(analysis.layoutDifferences?.(join(root, 'games', id, 'regions', region)), id, region);
+        if (layout) console.log(`       ${layout}`);
         const trend = trendLine(readHistory(root, id, region));
         if (trend) console.log(`       ${trend}`);
         for (const line of nextByNumbers(id, region, report)) console.log(`       Next: ${line}`);

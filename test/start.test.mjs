@@ -1,7 +1,7 @@
 // What npm start <game> says to do next: the trend, the numbers, whether a region may be ported, what a request unparks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
+import { layoutLine, nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
 
 const entry = (date, mapped, verified, named) => ({ date, stage: 'started', mapped, of: 1000, verified, named, labels: 100 });
 const report = (more = {}) => ({ stage: 'started', mapped: { bytes: 960, of: 1000 }, verified: { bytes: 900, disputed: 0 }, traces: ['t.json'], lists: { unreferencedData: [] }, ...more });
@@ -32,4 +32,11 @@ test('the numbers point at the disputed bytes, a missing trace and the largest m
     assert.equal(next.length, 3);
     assert.match(next[0], /5 bytes disputed/); assert.match(next[1], /No trace/); assert.match(next[2], /table_a \(900 bytes\), b \(80 bytes\)/);
     assert.deepEqual(nextByNumbers('one', 'us', report()), []);
+});
+
+test('database files out of their layout are named with json --format; none, no line', () => {
+    assert.equal(layoutLine([], 'iog', 'us'), null);
+    assert.equal(layoutLine(undefined, 'iog', 'us'), null);   // a build of analysis without layoutDifferences
+    assert.equal(layoutLine([{ file: 'overrides.json', before: 120, after: 40 }], 'iog', 'jp'),
+        'Not in their layout: overrides.json (120 -> 40 lines). Before other changes: npm run json -- --format --game=iog --region=jp, then commit that alone');
 });
