@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "ec2c611507475f5e449c893be1a9dba3d942eb21",
+  "folder": "8feaae969392ff52315bcbe35ef1515b12f45b7e",
   "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
