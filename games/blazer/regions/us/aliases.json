@@ -2587,6 +2587,7 @@
     "graphics_048C00": "leos_laboratory_bg_tiles_lo",
     "graphics_04B000": "menu_bg2_tiles",
     "graphics_050CC8": "castle_of_magridd_bg_tiles_lo",
+    "graphics_054000": "player_sprite_tiles",
     "graphics_056199": "castle_dungeon_and_dock_bg_tiles",
     "graphics_05941C": "seabed_of_st_elles_bg_tiles_lo",
     "graphics_05B2EA": "greenwood_and_marsh_bg_tiles_hi",

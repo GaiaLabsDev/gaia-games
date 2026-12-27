@@ -90,7 +90,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$0F:8000`–`$A461` | `MagicAnims` | Spell and Phoenix shots (54 lists). |
 | `$7E:3800` | scene spritemap | The scene's enemy and NPC animations, expanded at scene load (358 of the 469 meta rows point here). |
 | `$7E:F000` | EXP popup map | 64 per-slot lists and frames for the experience number (3456 bytes). |
-| `$7F:3000` | hero tile sheet | Copy of `graphics_054000`, the source of the hero's streamed tiles. |
+| `$7F:3000` | hero tile sheet | Copy of `player_sprite_tiles`, the source of the hero's streamed tiles. |
 
 ### State
 

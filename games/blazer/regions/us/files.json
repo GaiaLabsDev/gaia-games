@@ -39,7 +39,6 @@
         "": {
             "menu_bg2_tiles": {"start":307200,"end":315392,"type":"Bitmap"},
             "graphics_04D000": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
-            "graphics_054000": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
             "castle_dungeon_and_dock_bg_tiles": {"start":352665,"end":360156,"type":"Bitmap","compressed":true},
             "greenwood_and_marsh_bg_tiles_hi": {"start":373482,"end":376773,"type":"Bitmap","compressed":true},
             "animated_tile_strips": {"start":376832,"end":379489,"type":"Bitmap","compressed":true},
@@ -98,7 +97,8 @@
             "mountain_house_and_mountain_of_souls_sprite_palette": {"start":1012370,"end":1012466,"type":"Palette"},
             "mountain_of_souls_and_snow_mountain_sprite_palette_0F72F2": {"start":1012466,"end":1012562,"type":"Palette"},
             "mountain_of_souls_and_snow_mountain_sprite_palette_0F7352": {"start":1012562,"end":1012658,"type":"Palette"},
-            "leos_laboratory_and_laboratory_dungeon_sprite_palette": {"start":1012754,"end":1012850,"type":"Palette"}
+            "leos_laboratory_and_laboratory_dungeon_sprite_palette": {"start":1012754,"end":1012850,"type":"Palette"},
+            "player_sprite_tiles": {"start":344064,"end":352665,"type":"Bitmap","compressed":true}
         }
     },
     "up_above": {

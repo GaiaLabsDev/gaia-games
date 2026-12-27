@@ -171,7 +171,7 @@
     "74801": "$2000 bytes = 256 4bpp tiles",
     "74816": "MVN with A = $FF: 256 bytes from $09:F100 to $7F:0000 (cgram_buffer)",
     "74844": "256 bytes to the CGRAM buffer (X = source, Y = 0); the bank operands are destination $7F, source bank of ItemPagePalette",
-    "74851": "VRAM word $2000 <- $2000 bytes from $7F:C000, the copy of graphics_04D000 made at scene load",
+    "74851": "VRAM word $2000 <- $2000 bytes from $7F:C000, the copy of graphics_04D000 made at boot (LoadBootGraphicsBuffers)",
     "74898": "160 bytes to cgram_buffer + $160: palettes 11-15",
     "74915": "Magic ids $11-$18 become spell 0-7; anything else (no magic, other items) returns",
     "74926": "A = 3 x spell number (the table entries are 3 bytes)",
