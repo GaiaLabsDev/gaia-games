@@ -170,6 +170,7 @@
     "969991": "event_dest_add_page",
     "970264": "event_number_popup_set",
     "970800": "event_formation_step",
+    "971072": "event_side_last_unit_get",
     "971160": "event_random_below_100",
     "971166": "event_bag_slot_address",
     "971177": "event_field_command_get",

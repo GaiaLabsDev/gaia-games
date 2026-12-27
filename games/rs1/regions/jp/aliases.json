@@ -469,6 +469,7 @@
     "event_script_0ECD07": "event_dest_add_page",
     "event_script_0ECE18": "event_number_popup_set",
     "event_script_0ED030": "event_formation_step",
+    "event_script_0ED140": "event_side_last_unit_get",
     "event_script_0ED198": "event_random_below_100",
     "event_script_0ED19E": "event_bag_slot_address",
     "event_script_0ED1A9": "event_field_command_get",
