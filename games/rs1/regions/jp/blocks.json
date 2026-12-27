@@ -785,7 +785,7 @@
                 "FormationGridAlloc": { "start": 78587, "end": 78627, "type": "Code" },
                 "FormationGridFree": { "start": 78627, "end": 78656, "type": "Code" },
                 "FormationCellRead": { "start": 78656, "end": 79669, "type": "Code" },
-                "formation_column_x": { "start": 79669, "end": 79685, "type": "Byte" },
+                "formation_cell_bottom_rows": { "start": 79669, "end": 79685, "type": "Byte" },
                 "FormationPlaceAll": { "start": 79685, "end": 80200, "type": "Code" },
                 "formation_bg2_advance_1": { "start": 80200, "end": 80218, "type": "do_script" },
                 "formation_bg2_advance_2": { "start": 80218, "end": 80236, "type": "do_script" },

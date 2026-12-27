@@ -583,6 +583,7 @@
     "field18EC": "mapObjectSet",
     "field18FD": "npcFacingSaved",
     "formation_advance_scripts": "formation_bg2_advance_1",
+    "formation_column_x": "formation_cell_bottom_rows",
     "formation_scripts": "formation_script_main",
     "loc_005EB7": "EventOp_Next",
     "loc_0060A1": "EventExpr_Next",
