@@ -590,7 +590,7 @@
     "unread_a110": "240 bytes from $03:A110 to $A200, mostly zero with scattered set bits. No reader found: the 17 balloon styles end at $A110.",
     "UnusedNoOp": "Two NOPs and a return; no caller.",
     "UpdateDisplayObjectWobble": "Updates the display object at X (UpdateDisplayObject_Far, with the A it was given) with its +$04 moved by wobble_offsets[phase], then puts +$04 back and steps the phase at +$02 (0-7). No caller found: no JSR, JSL or pointer in the ROM reaches $02:AB61, so the game may not use it; it was typed Byte until 2026-12-26.",
-    "ViewSlotFind": "Finds the window view slot for view A among the 5 slots of 16 bytes at windowViewSlots: returns a slot that already has it, else fills a free slot with the view and its byte from display_object_aux_views+$E0; 0 when all are taken.",
+    "ViewSlotFind": "Finds the window view slot for view A among the 5 slots of 16 bytes at windowViewSlots: returns a slot that already has it, else fills a free slot with the view and its byte from display_object_aux_views+$E0; 0 when all are taken. With A high $88 it never reuses a slot: it always takes a free one. Returns A = 1 for a newly filled slot, else 0.",
     "VramClearMap5000": "Fills the tilemap at VRAM $5000 ($800 words) with $2000 (tile 0, priority set).",
     "VramFill4000": "Fills VRAM $4000-$47FF with the word $15FF (falls into VramFillWords).",
     "VramFillWords": "Writes the word A to VRAM X times.",
