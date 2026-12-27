@@ -173,7 +173,7 @@
     "HpAddOne": "One more HP for the hero unless HP is 0 or already at the most: redraws the HP meter and plays sound 9. Hearts, heal spots, food and the Life jade call it once per point.",
     "HpDraw": "Draws the HP meter of the status display into its copy at $7E:A758: one heart tile per 2 HP of the most (at most 20 HP shown), full, half or empty by the current HP, and keeps the HP drawn in hp_shown.",
     "HpDrawVram": "Vertical blank job queued by HpDraw and MagicBarFill: writes ten tile words from D_arg_ptr2 to VRAM at the word address in $74, with the address stepping after each high byte.",
-    "icon_window_copies16": "16 icon places of the item window, as 2x2 tiles: for each, its places in the two tile buffers ($7E:DFxx and $7E:A0xx) and its four tile words ($2340 on). MenuIconsPaletteSet16 writes the palettes into them and IconsDraw the tiles; icon_window_copies holds the 5 places of the smaller window.",
+    "icon_window_copies16": "16 icon places of the item and shop pages, as 2x2 tiles: for each, its places in the two tile buffers ($7E:DFxx and $7E:A0xx) and its four tile words ($2340 on). MenuIconsPaletteSet16 writes the palettes into them and IconsDraw the tiles; icon_window_copies holds the 5 places of the smaller window.",
     "IconsDraw": "Draws the tiles of the icons into the window.",
     "IconsDrawAndUpload": "Draws the icons of up to 16 items of the list at D_arg_ptr1 (IconsDraw) and sends them to video memory, so a shop or item page shows the icons of its items.",
     "IconsDrawNext": "Steps to the next icon.",
