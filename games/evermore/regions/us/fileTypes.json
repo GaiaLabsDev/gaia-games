@@ -15,5 +15,7 @@
   "SoundUpload": { "extension": "spcd", "type": "SoundProgram" },
   "MapTilePieces": { "extension": "mtp", "type": "Bitmap" },
   "MapTileList": { "extension": "mtl", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
-  "MapBlockSet": { "extension": "mbs", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" }
+  "MapBlockSet": { "extension": "mbs", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
+  "PackedBitmap": { "extension": "gfx", "type": "Bitmap", "compressed": true, "compression": "EvermoreResource" },
+  "PackedTilemap": { "extension": "map", "type": "Tilemap", "compressed": true, "compression": "EvermoreResource" }
 }
