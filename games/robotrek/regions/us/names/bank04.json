@@ -28,6 +28,7 @@
     "299891": "PrintDictionaryWord",
     "302893": "PrintConsoleString",
     "302936": "console_string_commands",
+    "303839": "ClearTextBuffer",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
     "309723": "ApplyColorMath",

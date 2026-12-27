@@ -5,5 +5,6 @@
     "GetItemDef": "A = item number: X = offset of its record in item_defs, A = word 1 of the record.",
     "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018.",
     "PrintConsoleString01": "PrintConsoleString with data bank $81 (the console strings of bank 01) and attribute $20, then sets bit 0 of $0EE2: the tile buffer is sent to VRAM.",
+    "PrintConsoleString01Pal4": "PrintConsoleString01 with the attribute $30 instead of $20: priority and BG palette 4 instead of 0, the highlighted text of the menus.",
     "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82)."
 }
