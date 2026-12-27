@@ -20,6 +20,7 @@
     "text_equip_attack_lowered": "Asked by a shop before it equips a weapon that lowers the attack power: the weapon in the first text field and the new attack power in the third. ShopBuyTradeSellItemChosen and ShopBuyTradeSellItemInfo show it.",
     "text_equip_attack_raised": "Said by a shop when the chosen weapon raises the attack power: the weapon in the first text field and the new attack power in the third. ShopBuyTradeSellItemChosen and ShopBuyTradeSellItemInfo show it.",
     "text_equip_attack_same": "Said by a shop when the chosen weapon would not change the attack power: the weapon in the first text field. ShopBuyTradeSellItemChosen and ShopBuyTradeSellItemInfo show it.",
+    "text_equip_done": "Said by a shop after a weapon was bought or traded and the shop has equipped the player with it; ShopBuyTradeSellBuyConfirm and ShopBuyTradeSellTradeConfirm show it.",
     "text_only_the_cautious": "Sign text that warns only cautious and clever players to go on. text_table_000F86 also points to it from many of its entries, which gives it most of its references.",
     "text_shop_no_money": "The shop's answer when the player has no gold for the purchase or the trade; ShopBuyTradeSellBuyConfirm and ShopBuyTradeSellTradeConfirm show it.",
     "text_shop_price_offer": "The jade shop's offer: the price in the second number field, then a yes or no question; the shop texts that name a fairy jump to it with [IF:2]."

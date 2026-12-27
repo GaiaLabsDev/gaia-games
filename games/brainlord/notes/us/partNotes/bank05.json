@@ -192,6 +192,7 @@
     "start_room_triggers": "Trigger list of the start room, named by the map entries that load start_room: each trigger is a cell with a scene change to another map entry, the exits of the room.",
     "text_table_050010": "Text by person number: 210 long pointers, entry n is the first text of person n. PersonSpawn in persons reads it with the person byte of the event record; entry 0 is text_question_end.",
     "tile_rotation_blocks": "Graphics for TileGfxRotate4 and TileGfxRotate2 (load events $2B and $34): the event record's byte +3 picks an entry; its source, $800 bytes copied to $7E:3980, and at +3 the VRAM address the rotated rows go to.",
+    "tile_step_sequences": "Ten pointers to block step lists (block_steps_0540 and the others), by index, that FlagTileStepTriggerStart and FlagTileStepObject take for a flag tile step; each list sets its blocks into a cell one after another.",
     "tile_steps_table_0556F2": "Tile changes of trigger 04.",
     "tile_steps_table_055759": "Tile changes of trigger and event 05; the event shows the last step at once.",
     "tile_swaps": "Records of 7 bytes: the tile a cell ends on, the map tile that is swapped, and a list of tile words that TileSwapAtObject writes into the cell every 12 frames, from the swapped tile over the tiles 6, $0E and $16 to the end tile. TileSwapAt searches the second word from tile_swaps+2; $FFFF ends the table. SpellIceCellChange reads it too.",

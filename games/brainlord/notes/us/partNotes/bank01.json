@@ -204,7 +204,7 @@
     "StaffRollBgWait": "Waits $880 frames, then for good: counts frames in +$66, scrolls BG2 down one line every 8 frames until +$6A is set, then after $200 more frames sets palettes 0 and 8; and scrolls BG3 up one line every 4 frames down to $1EF.",
     "StaffRollCharVram": "Vertical blank job of the staff roll: writes one tile word to VRAM, tile number $76 with the attribute byte $3D, at the layer 1 map word address in $74.",
     "StaffRollEnd": "After $20 frames starts the scene change cutscene_scene_changes+E, clears push flag bit 1, $08D2-$08D6 and player_condition, and deletes itself.",
-    "StaffRollObject": "Object spawned by StaffRoll.",
+    "StaffRollObject": "Object that StaffRoll spawns for the staff roll: sets a wait of $20 frames in +$60 and goes on with StaffRollStartWait, which sets up the screen of the roll when the wait is over.",
     "StaffRollObject2": "Object spawned by StaffRoll.",
     "StaffRollObject3": "Object spawned by StaffRoll.",
     "StaffRollObject4": "Object spawned by StaffRoll.",
