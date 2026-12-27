@@ -126,7 +126,8 @@
             "direct": 4608,
             "parts": {
                 "CloseAllWindows": { "start": 6216, "end": 7754, "type": "Code" },
-                "window_layouts": { "start": 7754, "end": 7978, "type": "Byte" }
+                "window_layouts": { "start": 7754, "end": 7946, "type": "window-layout" },
+                "window_shapes": { "start": 7946, "end": 7978, "type": "window-shape" }
             }
         },
         "text_script_engine": {
