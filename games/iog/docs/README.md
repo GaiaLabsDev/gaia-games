@@ -40,6 +40,7 @@ These cross-cutting references span the entire ROM:
 | **Mesen2 D-series summary** | Runtime and static findings on the SPC path: the sound-queue drain (`$2142`/`$2143`), music ids and `$06F2`, the audible `FadeThenStartMusic` fade, `$F0`/`$F1`/`$F2`/`$FF` on the SPC side, the song stream layout and first-chunk destination; corrected notes, rules for patch authors, open questions |
 | **Mesen2 C-series summary** | Runtime findings on the NMI, adhoc VRAM DMA, `NMITIMEN` writers, boot timeline (`MEMSEL`, `$0100`, boot-logo flag) and the bits of `displayModeFlags`; corrected notes, rules for patch authors, open questions |
 | [**Structs Reference**](structs-reference.md) | Documentation of all struct types in `regions/us/structs.json` — `actor-def`, `thinker-def`, `scene-meta`, spawn tables, and more |
+| [**USA and Japan**](us-jp-differences.md) | What differs between Illusion of Gaia and Gaia Gensouki, as the mapping of the Japanese version showed it |
 | [**Bank $01 Data Tables**](bank01-data-tables.md) | All 22 engine lookup tables: warps, enemy stats, strings, trig LUTs, movement deltas |
 | [**COP Commands Reference**](cop-commands-reference.md) | ⚠ *Archived* — monolithic COP reference preserved for history. Use [`cop/`](cop) instead. |
 
