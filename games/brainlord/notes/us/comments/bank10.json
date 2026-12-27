@@ -1,4 +1,9 @@
 {
+    "1053610": "the follower's path state in +$60 and +$62",
+    "1053638": "row +$62 x8 of bytes_1018DC, plus the word for +$60",
+    "1053654": "the animation number there; 4 means keep the one now",
+    "1053665": "the same as before: nothing",
+    "1053670": "start that animation from the list at +$3A",
     "1053797": "clear the follower's state and movement words",
     "1053830": "priority 2 in the attributes",
     "1053837": "the follower at $0A00 gets VRAM slot 0 and $72 = $38, the other slot 1 and $3C",

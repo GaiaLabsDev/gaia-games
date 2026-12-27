@@ -750,7 +750,7 @@
     "WindowUpload": "Sends the window of menu object X from the tilemap copy to video memory, row by row from the middle out, so that a window seems to open from its centre.",
     "WindowUploadAt": "As WindowUpload, for the window at $82.",
     "WindowUploadAtRows": "Copies and queues the window a row at a time.",
-    "WindowUploadAtVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by WindowUploadAt, WindowCloseAt.",
+    "WindowUploadAtVram": "VBlank job (VBlankQueuePush) queued by WindowUploadAt and WindowCloseAt: writes $76 words from [$D_arg_ptr3] to VRAM at $78, then $72 words from [$D_arg_ptr2] to VRAM at $74.",
     "WindowUploadNow": "The window of this object without the opening effect.",
     "WindowUploadNowRows": "Copies and uploads the window a row at a time.",
     "XRayWindowOpen": "Window of the X-Ray Glasses (ItemXRayGlassesStep): saves what is behind window $0D and draws the frame of window $0F."
