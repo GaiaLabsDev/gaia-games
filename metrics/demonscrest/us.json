@@ -3,39 +3,39 @@
   "game": "demonscrest",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "da974c60cf4f3c1d0605e016aaead05fc5b53031",
+  "folder": "b9b90f43ab008b3b122ef91877855177d9846cb6",
   "core": {"version":"1.1.1","build":"6347c4c1"},
   "rom": {"sha1":"743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5","size":2097152},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":28721,"of":2097152,"binary":2068431,"opaque":0,"arrays":0},
+  "mapped": {"bytes":28725,"of":2097152,"binary":2068427,"opaque":0,"arrays":0},
   "rawBlocks": {
     "min": 64,
     "count": 131,
     "bytes": 2066910,
     "inner": {"count":6,"bytes":131886,"refs":30}
   },
-  "verified": {"bytes":26482,"byTrace":16350,"byReference":10052,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":26490,"byTrace":16350,"byReference":10060,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 716,
-    "of": 28641,
-    "units": 12,
-    "ofUnits": 552,
-    "code": {"bytes":716,"of":28641},
+    "bytes": 682,
+    "of": 28645,
+    "units": 15,
+    "ofUnits": 555,
+    "code": {"bytes":682,"of":28645},
     "data": {"bytes":0,"of":0},
-    "missing": {"name":540,"note":537,"thinNote":0,"comments":203},
-    "thin": 0,
-    "onlyName": 3,
+    "missing": {"name":537,"note":536,"thinNote":2,"comments":203},
+    "thin": 2,
+    "onlyName": 1,
     "through": {"pieces":1,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":11,"of":767},
-    "described": {"blocks":1,"ofBlocks":64,"routines":14,"ofRoutines":564},
+    "named": {"labels":17,"of":769},
+    "described": {"blocks":1,"ofBlocks":64,"routines":18,"ofRoutines":567},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":2097072,"mapped":28641,"verified":26402,"named":11,"of":767,"noted":14,"routines":564,"reviewed":0,"parts":334,"unnamedRefs":993,"documented":716}
+    "system": {"bytes":2097072,"mapped":28645,"verified":26410,"named":17,"of":769,"noted":18,"routines":567,"reviewed":0,"parts":337,"unnamedRefs":989,"documented":682}
   },
   "lists": {
     "disputed": [],
@@ -75,7 +75,7 @@
       {"name":"code_007B3C","at":31548,"bytes":28,"kind":"unverified","by":"code_007B13","why":"only unverified units refer to it: code_007B13; code_007B13: nothing refers to it"},
       {"name":"code_001BC7","at":7111,"bytes":27,"kind":"unverified","by":"code_001B66","why":"only unverified units refer to it: code_001B66; the chain begins at code_001B62: nothing refers to it","root":"code_001B62"},
       {"name":"code_001E7F","at":7807,"bytes":23,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"SchedulerWakeSlot","at":609,"bytes":21,"kind":"partly","why":"reached, but 21 of its bytes are not, the first at 000261: code after a jump or a return that no branch reaches, or data among its instructions"},
+      {"name":"SchedulerWakeSlot","at":609,"bytes":21,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_001C90","at":7312,"bytes":20,"kind":"unverified","by":"code_001CCD","why":"only unverified units refer to it: code_001CCD and 1 more; code_001CCD: nothing refers to it"},
       {"name":"code_010741","at":67393,"bytes":17,"kind":"unverified","by":"code_01073D","why":"only unverified units refer to it: code_01073D"},
       {"name":"SchedulerWaitSlot","at":594,"bytes":15,"kind":"unreferenced","why":"nothing refers to it"},
@@ -99,7 +99,6 @@
       {"name":"code_0172DD","at":94941,"bytes":5,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_01778D","at":96141,"bytes":5,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_0002F5","at":757,"bytes":4,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"code_0006BA","at":1722,"bytes":4,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_0007FF","at":2047,"bytes":4,"kind":"unverified","by":"code_1E848C","why":"only unverified units refer to it: code_1E848C; the chain begins at code_003B58: nothing refers to it","root":"code_003B58"},
       {"name":"code_0008D8","at":2264,"bytes":4,"kind":"unverified","by":"code_1E848C","why":"only unverified units refer to it: code_1E848C; the chain begins at code_003B58: nothing refers to it","root":"code_003B58"},
       {"name":"code_0008F4","at":2292,"bytes":4,"kind":"unverified","by":"code_1E848C","why":"only unverified units refer to it: code_1E848C; the chain begins at code_003B58: nothing refers to it","root":"code_003B58"},
@@ -256,7 +255,7 @@
       {"name":"code_00158C","at":5516,"bytes":3,"why":"no name of its own; no part note","refs":9},
       {"name":"code_00218D","at":8589,"bytes":113,"why":"no name of its own; no part note; 0 of 55 instructions have a comment, the floor is 7","refs":8},
       {"name":"code_01077B","at":67451,"bytes":41,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":8},
-      {"name":"code_00029B","at":667,"bytes":40,"why":"no name of its own","refs":8},
+      {"name":"code_000195","at":405,"bytes":75,"why":"no name of its own; no part note; 4 of 41 instructions have a comment, the floor is 6","refs":7},
       {"name":"code_0029ED","at":10733,"bytes":60,"why":"no name of its own; no part note; 0 of 26 instructions have a comment, the floor is 4","refs":7},
       {"name":"code_00158F","at":5519,"bytes":16,"why":"no name of its own; no part note","refs":7},
       {"name":"code_007915","at":30997,"bytes":16,"why":"no name of its own; no part note","refs":7},
@@ -343,15 +342,16 @@
       {"name":"code_02051C","at":132380,"bytes":12,"why":"no name of its own; no part note","refs":3},
       {"name":"code_003EB0","at":16048,"bytes":10,"why":"no name of its own; no part note","refs":3}
     ],
-    "thinNotes": [],
+    "thinNotes": [
+      {"name":"NmiVector","at":32676,"bytes":4,"why":"the note has 10 word(s), the floor is 15","refs":0},
+      {"name":"IrqVector","at":32680,"bytes":4,"why":"the note has 10 word(s), the floor is 15","refs":0}
+    ],
     "onlyName": [
-      {"name":"code_00029B","at":667,"bytes":40,"why":"no name of its own","refs":8},
-      {"name":"code_001A73","at":6771,"bytes":16,"why":"no name of its own","refs":2},
-      {"name":"code_007FA4","at":32676,"bytes":4,"why":"no name of its own","refs":0}
+      {"name":"code_001A73","at":6771,"bytes":16,"why":"no name of its own","refs":2}
     ]
   },
   "unreferenced": {"places":0,"bytes":0},
-  "unverified": {"places":86,"bytes":2239},
+  "unverified": {"places":85,"bytes":2235},
   "traces": [
     "us-boot-newgame.json"
   ],

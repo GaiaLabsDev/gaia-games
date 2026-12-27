@@ -3,15 +3,17 @@
         "chunk_000000": {
             "parts": {
                 "BootInit": { "start": 0, "end": 377, "type": "Code" },
-                "SchedulerDispatch": { "start": 377, "end": 707, "type": "Code" },
+                "SchedulerDispatch": { "start": 377, "end": 667, "type": "Code" },
+                "SchedulerSwitchTask": { "start": 667, "end": 707, "type": "Code" },
                 "binary_0002C3": { "start": 707, "end": 741, "type": "Binary" },
                 "code_0002E5": { "start": 741, "end": 765, "type": "Code" },
                 "binary_0002FD": { "start": 765, "end": 777, "type": "Binary" },
                 "code_000309": { "start": 777, "end": 785, "type": "Code" },
                 "binary_000311": { "start": 785, "end": 809, "type": "Binary" },
-                "code_000329": { "start": 809, "end": 962, "type": "Code" },
+                "NmiHandler": { "start": 809, "end": 962, "type": "Code" },
                 "binary_0003C2": { "start": 962, "end": 966, "type": "Binary" },
-                "code_0003C6": { "start": 966, "end": 1675, "type": "Code" },
+                "code_0003C6": { "start": 966, "end": 1641, "type": "Code" },
+                "IrqHandler": { "start": 1641, "end": 1675, "type": "Code" },
                 "binary_00068B": { "start": 1675, "end": 1683, "type": "Binary" },
                 "code_000693": { "start": 1683, "end": 2197, "type": "Code" },
                 "code_000895": { "start": 2197, "end": 2268, "type": "Code" },
@@ -153,8 +155,9 @@
                 "code_007BAD": { "start": 31661, "end": 31776, "type": "Code" },
                 "binary_007C20": { "start": 31776, "end": 32655, "type": "Binary" },
                 "Reset": { "start": 32655, "end": 32676, "type": "Code" },
-                "code_007FA4": { "start": 32676, "end": 32684, "type": "Code" },
-                "binary_007FAC": { "start": 32684, "end": 32688, "type": "Binary" }
+                "NmiVector": { "start": 32676, "end": 32680, "type": "Code" },
+                "IrqVector": { "start": 32680, "end": 32684, "type": "Code" },
+                "TrapVector": { "start": 32684, "end": 32688, "type": "Code" }
             }
         },
         "chunk_008000": {

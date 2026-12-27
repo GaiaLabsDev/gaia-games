@@ -8,6 +8,12 @@
     "542": "SchedulerYield",
     "594": "SchedulerWaitSlot",
     "609": "SchedulerWakeSlot",
+    "667": "SchedulerSwitchTask",
+    "809": "NmiHandler",
+    "1641": "IrqHandler",
     "6746": "ComputeWramChecksum",
-    "32655": "Reset"
+    "32655": "Reset",
+    "32676": "NmiVector",
+    "32680": "IrqVector",
+    "32684": "TrapVector"
 }

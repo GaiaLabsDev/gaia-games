@@ -4,12 +4,18 @@
     "binary_000179": "SchedulerDispatch",
     "binary_001A5A": "ComputeWramChecksum",
     "binary_007F8F": "Reset",
+    "binary_007FAC": "TrapVector",
     "code_000168": "CountHighNibbleBits",
     "code_0001E0": "SchedulerInitSlot",
     "code_0001FE": "SchedulerEndTask",
     "code_000212": "SchedulerClearSlot",
     "code_00021E": "SchedulerYield",
     "code_000252": "SchedulerWaitSlot",
-    "code_000261": "SchedulerWakeSlot"
+    "code_000261": "SchedulerWakeSlot",
+    "code_00029B": "SchedulerSwitchTask",
+    "code_000329": "NmiHandler",
+    "code_000669": "IrqHandler",
+    "code_007FA4": "NmiVector",
+    "code_007FA8": "IrqVector"
   }
 }
