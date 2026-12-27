@@ -111,6 +111,8 @@
     "575141": "Camera X step times $80: half",
     "575159": "Camera Y step times $80: half",
     "575177": "Position into the layer 2 scroll",
+    "575188": "$FF into both bytes",
+    "575209": "8 words in all",
     "575242": "dark_room on",
     "575247": "Color math with the sub screen, subtracting on layer 2",
     "575263": "Main screen: layers 2 and 3",
