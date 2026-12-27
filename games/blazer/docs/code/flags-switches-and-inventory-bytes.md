@@ -151,7 +151,7 @@ The flags in use, by byte (reads and writes are COP sites; "group" is the area f
 | Byte | Flags | Reads / writes | Group and meaning |
 |------|-------|----------------|-------------------|
 | `$00` | `$0000-$0007` | 96 / 92 | all seven areas; scene-local scratch and counters (lifetime above); 14 of the 114 flags are ever cleared, 7 of them here |
-| `$01`-`$02` | `$0101-$0107`, `$0200-$0207` (12 named) | 15 / 13 | Grass Valley village and Underground Castle; `$0200` is the boy who accepts the pass (`code_01991A`) |
+| `$01`-`$02` | `$0101-$0107`, `$0200-$0207` (12 named) | 15 / 13 | Grass Valley village and Underground Castle; `$0200` is the boy who accepts the pass (`gv_npc_boy_secret_passage_released_talk`) |
 | `$03`-`$04` | `$0301-$0307`, `$0400-$0407` (15) | 24 / 15 | Grass Valley and the Woods of GreenWood (`$0303` the Soul of Light, `$0307` Monmo at her hole); `$0405-$0407` St. Elles |
 | `$05`-`$07` | 24 flags | 35 / 24 | St. Elles, GreenWood, Leo's Laboratory, Magridd's Castle, the Mountain of Souls: NPC talks and passages |
 | `$08`-`$0A` | 19 flags | 30 / 28 | Leo's Laboratory, Magridd's Castle, St. Elles, Grass Valley, GreenWood; `$0A00` and `$0A01` are the Phoenix flags (Mountain of Souls, read also in the World of Evil) |
@@ -237,7 +237,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 ### Giving an item to someone
 
-*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`code_0245CB`), the pass (`code_01991A`), the Mole's Ribbon (`code_01D908`) and the Delicious Seeds (`code_01E024`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
+*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_string_talk`), the pass (`gv_npc_boy_secret_passage_released_talk`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk`) and the Delicious Seeds (`gw_npc_squirrel_exchanger_exchange`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
 
 *When:* `CheckPlayerDeath` runs every frame. With `player_hp` and `heal_pending` both 0 it tests the equipped Medical Herb (`$38`: `heal_pending = player_max_hp`, `Cop0B`, the player lives), then `TryStrangeBottle` (`$39`: removed, the player dies and keeps the Gems), then `TryMagicBell` (`$40`: not removed, the player dies and keeps the Gems), else `ZeroGemsAndDie`. The Bell test is OQ-I006-1.
 
@@ -248,7 +248,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | Id | ROM name | `0A` | Chest location | `0B` | `18` | `19` | Notes |
 |----|----------|------|----------------|------|------|------|-------|
 | `$19` | Goat s Food | 1 | - | 1 | 2 | 0 | goat |
-| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `code_0245CB` |
+| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `mc_npc_singer_theater_harp_string_talk` |
 | `$1B` | a pass | 1 | - | 1 | 1 | 1 | boy, flag `$0200` |
 | `$1C` | Dream Rod | 0 | `$05` | 0 | 1 | 10 | equipped to speak to sleepers |
 | `$1D` | Leo s brush | 0 | `$06` | 0 | 1 | 1 | painting |
@@ -259,7 +259,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | `$22` | Mushroom Shoes | 1 | - | 0 | 1 | 2 | equipped on ice |
 | `$23` | a mobile key | 1 | - | 0 | 0 | 1 | airship |
 | `$24` | Thunder Ring | 1 | - | 0 | 3 | 1 | |
-| `$25` | Delicious Seeds | 0 | `$1C` | 1 | 1 | 1 | squirrel, `code_01E024` |
+| `$25` | Delicious Seeds | 0 | `$1C` | 1 | 1 | 1 | squirrel, `gw_npc_squirrel_exchanger_exchange` |
 | `$26` | Leaves | 1 | - | 0 | 1 | 2 | the second "Leaves": OQ-I012-12 |
 | `$27` | a door key | 1 | - | 0 | 0 | 1 | |
 | `$28` | Platinum Card | 1 | - | 0 | 1 | 1 | |
@@ -274,8 +274,8 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 Items that are also flags:
 
-- **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f_021E8F`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `code_01C0C4` jumps to `code_01C0CE` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
-- **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`code_01D51D`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene_01EC55` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech_01ECB1`) is said once, guarded by `$1F03`.
+- **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `gw_npc_deer_master_emblems_fairy_gem_talk` jumps to `gw_npc_deer_master_emblems_fairy_gem_emblems` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
+- **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`gw_npc_guardian_of_the_woods_green_stone`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech`) is said once, guarded by `$1F03`.
 - **The Red-Hot items.** The Mountain of Souls scripts take `$32`, `$33` and `$34` with three `Cop0B` for the Phoenix call (`ms_mountain_house_elders_actors`); flag `$0A00` follows, `$0A01` is cleared in the World of Evil. Who calls the Phoenix is OQ-I037-1.
 
 ### Souls
@@ -284,11 +284,11 @@ Items that are also flags:
 
 | Bit | Soul | Writer | Event flag |
 |-----|------|--------|------------|
-| `$01` | Magician | talk handler `code_01A7DC` in `gv_up_above_trial_room_and_lisa_turbo_actors`: `STA $souls_flags` with 1 (it also gives item `$11`) | `$0504` |
+| `$01` | Magician | talk handler `gv_npc_magician_released_talk` in `gv_up_above_trial_room_and_lisa_turbo_actors`: `STA $souls_flags` with 1 (it also gives item `$11`) | `$0504` |
 | `$02` | Light | the root in `gw_woods_trio_moles_and_dreams_actors`: `ORA #$02` | `$0303` |
-| `$04` | Shield | `se_npc_angelfish_soul_of_shield_0F80A4`: `ORA #$04` | `$0701` |
-| `$08` | Detection | `ll_npc_door_soul_of_detection_022E10`: `ORA #$08` | `$0603` |
-| `$10` | Reality | `code_025203` in `mc_castle_actors`: `ORA #$10` | `$0604` |
+| `$04` | Shield | `se_npc_angelfish_soul_of_shield`: `ORA #$04` | `$0701` |
+| `$08` | Detection | `ll_npc_door_soul_of_detection`: `ORA #$08` | `$0603` |
+| `$10` | Reality | `mc_npc_soldier_soul_of_reality_released_talk` in `mc_castle_actors`: `ORA #$10` | `$0604` |
 
 *Readers:* `RunSoulOrb` stays hidden while `souls_flags` is 0; `RunSoulOfLightEffect`, `RunSoulOfRealityEffect`, `RunSoulOfDetectionEffect` and `RunSoulOfShieldEffect` poll their bit every frame and write the window effect once (the Shield effect also spawns `DestroyHazardsNearOrb`); `DrawRecruitedSouls` prints one line per set bit. `RunEnding` tests `souls_flags & $1F` for exactly 1 (only the Magician: singular text) and clears it, and `gv_front_end` clears it again before the closing scene. All five names and effects agree with `items.md` (Souls).
 
@@ -313,7 +313,7 @@ Items that are also flags:
 
 | Claim | ROM | Result |
 |-------|-----|--------|
-| Eight Master's Emblems, exchanged for the Magic Bell (`sidequests.md`, `07-king-magridds-castle.md`) | `code_01C0CE` tests `$2A-$31`, removes them, gives `$40` | agrees |
+| Eight Master's Emblems, exchanged for the Magic Bell (`sidequests.md`, `07-king-magridds-castle.md`) | `gw_npc_deer_master_emblems_fairy_gem_emblems` tests `$2A-$31`, removes them, gives `$40` | agrees |
 | Where each Emblem is (A Grass Valley, B castle dungeon, C squirrel, D St. Elles chest, E snail, F island, G Leo's chest of drawers, H castle exterior) | flags `$1A00`, `$1A02`, `$1A04-$1A07`, chests `$68` and `$2B` | agrees |
 | Four chests behind a lair: Emblem D, 80 Gems, nothing, Medical Herb (`04-st-elles.md`) | `ChestListLoc2B` | agrees |
 | Six stones open the barrier of the World of Evil (`02-grass-valley.md`, `08-world-of-evil.md`) | `$1B00-$1B05`, the stones scene takes all six and sets `$1F04` | agrees (the removal of the stones is not in the walkthrough) |

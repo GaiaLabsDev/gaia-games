@@ -10,7 +10,7 @@
 
 ## Overview
 
-Grass Valley is the first full world in the walkthrough. After the title and prologue ([`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm)), the player meets the Master in **Up Above**, names the hero ([`gv_up_above_actors_and_name_entry`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm)), completes the **Trial Room** for the Sword of Life, Flame Ball, and Soul of Magician ([`gv_up_above_trial_room_and_lisa_turbo_actors`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm)), then enters the village through the southern warp tile (ch. 01). Chapter 2 alternates **Underground Castle** lairs ([`gv_underground_castle_*`](../../../../local/blazer/extracted/us/grass_valley/underground_castle)), **Grass Valley** town scenes ([`gv_village_actors_*`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village)), Lisa's story and dream, the hill painting ([`gv_obj_leos_painting_019475`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm)), and **Leo's Paintings** ([`gv_leos_paintings_*`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings)) until Metal Mantis falls and the chief grants the **Brown Stone** (ch. 02).
+Grass Valley is the first full world in the walkthrough. After the title and prologue ([`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm)), the player meets the Master in **Up Above**, names the hero ([`gv_up_above_actors_and_name_entry`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm)), completes the **Trial Room** for the Sword of Life, Flame Ball, and Soul of Magician ([`gv_up_above_trial_room_and_lisa_turbo_actors`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm)), then enters the village through the southern warp tile (ch. 01). Chapter 2 alternates **Underground Castle** lairs ([`gv_underground_castle_*`](../../../../local/blazer/extracted/us/grass_valley/underground_castle)), **Grass Valley** town scenes ([`gv_village_actors_*`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village)), Lisa's story and dream, the hill painting ([`gv_obj_leos_painting`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm)), and **Leo's Paintings** ([`gv_leos_paintings_*`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings)) until Metal Mantis falls and the chief grants the **Brown Stone** (ch. 02).
 
 The `grass_valley` block group holds **world index 0** scripts; `MetaGrassValley` is the type list the combat system uses for this world's actors (see [combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)). Conveyor belts and BG2 drift are shared across dungeon scenes via [`gv_multi_area_actors`](../../../../local/blazer/extracted/us/grass_valley/gv_multi_area_actors.asm) (meta type `$2C` / `$07`).
 
@@ -38,18 +38,18 @@ Scene id = `area/scene` in hex (decimal ids in [`regions/us/groups.json`](../../
 | `front_end/` (title, prologue, ending) | `00/0A` | `$10` | *(no banner string; front-end)* | Title / prologue (ch. 01) | [`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm), [`gv_title_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm), [`gv_prologue_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm), [`gv_epilogue_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) |
 | `front_end/` | `00/0B` | `$11` | *(front-end)* | Ending crawl | `gv_front_end`, `gv_epilogue_texts` |
 | `front_end/` | `00/0C` | `$12` | *(boot scene)* | — | `gv_front_end` ([boot-nmi-main-loop.md](../code/boot-nmi-main-loop.md)) |
-| `up_above/grass_valley_shrine` | `00/01` | `$00` | Grass Valley Shrine | Up Above hub for this world | [`cm_npc_master_shrine_menu_00766C`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$55`), `gv_up_above_actors_and_name_entry` |
+| `up_above/grass_valley_shrine` | `00/01` | `$00` | Grass Valley Shrine | Up Above hub for this world | [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$55`), `gv_up_above_actors_and_name_entry` |
 | `up_above/trial_room` | `00/08` | `$0D` | Trial room | Trial Room | `gv_up_above_trial_room_and_lisa_turbo_actors` |
-| `up_above/unnamed_0f` | `00/09` | `$0F` | *(empty)* | Up Above hub map (walkthrough: four paths) | `gv_up_above_actors_and_name_entry` (`gv_obj_up_above_map_walker_006E28`) |
+| `up_above/unnamed_0f` | `00/09` | `$0F` | *(empty)* | Up Above hub map (walkthrough: four paths) | `gv_up_above_actors_and_name_entry` (`gv_obj_up_above_map_walker`) |
 | `up_above/unnamed_10` .. `unnamed_12` | `00/0A`–`00/0C` | `$10`–`$12` | *(empty)* | Overlap front-end scenes | `gv_front_end` (same `loc` ids as title / ending / boot) |
-| `up_above/unnamed_13` | `00/0D` | `$13` | *(empty)* | Post-credits Lisa scene (not in FAQ) | `gv_up_above_trial_room_and_lisa_turbo_actors` (`gv_npc_lisa_epilogue_01B33A`) |
+| `up_above/unnamed_13` | `00/0D` | `$13` | *(empty)* | Post-credits Lisa scene (not in FAQ) | `gv_up_above_trial_room_and_lisa_turbo_actors` (`gv_npc_lisa_epilogue`) |
 | `grass_valley_village/highlands` | `01/01` | `$01` | Grass Valley highlands | Grass Valley village | `gv_village_highlands_actors`, `gv_village_houses_actors`, `gv_multi_area_actors` |
 | `grass_valley_village/childs_secret_passage` | `01/02` | `$02` | Child s secret passage | Boss preparation cave | `gv_village_houses_actors` |
 | `grass_valley_village/treasure_room` | `01/03` | `$03` | Treasure room | Elevator section chests | `gv_village_houses_actors` |
 | `grass_valley_village/chiefs_room` | `01/04` | `$04` | The village Chief s room | Brown Stone after boss | `gv_village_houses_actors` |
 | `underground_castle/west` | `02/01` | `$05` | Underground Castle, west | Underground Castle parts 1–2 | `gv_underground_castle_actors`, `gv_underground_castle_enemies`, `gv_multi_area_actors` |
 | `underground_castle/east` | `02/02` | `$06` | Underground Castle, east | Parts 2–3; Leo's Brush chest | same |
-| `underground_castle/lisas_dream` | `02/03` | `$0E` | Lisa s dream | Grass Valley – Lisa | `gv_underground_castle_actors` (`gv_npc_lisa_dream_01A440`) |
+| `underground_castle/lisas_dream` | `02/03` | `$0E` | Lisa s dream | Grass Valley – Lisa | `gv_underground_castle_actors` (`gv_npc_lisa_dream`) |
 | `leos_paintings/paintings_1`–`3` | `03/01`–`03/03` | `$07`–`$09` | Leo s Paintings | Leo's Painting part 1 | `gv_leos_paintings_actors`, `gv_leos_paintings_enemies`, `gv_multi_area_actors` |
 | `leos_paintings/tulips_dream` | `03/04` | `$0A` | Tulip s Dream | Optional tulip dream; metal hint | `gv_leos_paintings_actors` |
 | `leos_paintings/paintings_4` | `03/05` | `$0B` | Leo s Paintings | Path to boss arena | `gv_leos_paintings_*` |
@@ -67,8 +67,8 @@ Shrines for other worlds (`00/02`–`00/07`) use the same `cm_npc_master_*` patt
 | [`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) | Title / save-slot strings |
 | [`gv_prologue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm) | Fourteen intro pages |
 | [`gv_epilogue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) | Ending pages, staff roll, "THE END" in epilogue scene |
-| [`gv_up_above_actors_and_name_entry.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm) | Master dialogue name entry (`gv_obj_name_entry_voice_00797B`); Up Above hub walker and warp markers (`00/09`) |
-| [`gv_up_above_trial_room_and_lisa_turbo_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm) | Trial Magician (`gv_npc_magician_01A7AC`); epilogue Lisa/Turbo (`00/0D`) |
+| [`gv_up_above_actors_and_name_entry.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm) | Master dialogue name entry (`gv_obj_name_entry_voice`); Up Above hub walker and warp markers (`00/09`) |
+| [`gv_up_above_trial_room_and_lisa_turbo_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm) | Trial Magician (`gv_npc_magician`); epilogue Lisa/Turbo (`00/0D`) |
 | [`gv_village_highlands_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_highlands_actors.asm) | Twelve village NPCs freed by Underground Castle lairs (types `$0B`–`16`) |
 | [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm) | Painting warp, chief, fairies, secret passage, goats, Clubhouse Pass tulip |
 | [`gv_underground_castle_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/underground_castle/gv_underground_castle_actors.asm) | Lisa dream, elevator (`$0404` water-mill flag), fairies, return-to-village prompt |
@@ -85,23 +85,23 @@ Shrines for other worlds (`00/02`–`00/07`) use the same `cm_npc_master_*` patt
 
 ## Roster
 
-NPCs and gift givers by walkthrough name. Lair record indices match [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) (cited in block notes). The Master at the shrine is not a `grass_valley` file; he is `cm_npc_master_shrine_menu_00766C` in [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (Record / Move / Quit after flag `$1B00`).
+NPCs and gift givers by walkthrough name. Lair record indices match [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) (cited in block notes). The Master at the shrine is not a `grass_valley` file; he is `cm_npc_master_shrine_menu` in [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (Record / Move / Quit after flag `$1B00`).
 
 | Name | Label | Where | Grant / role | Walkthrough |
 |---|---|---|---|---|
-| Master (voice) | `cm_npc_master_shrine_menu_00766C` | `00/01` | Heal, save, warp hub | 01 – Up Above |
-| Trial Magician | `gv_npc_magician_01A7AC` | Trial Room `00/08` | Flame Ball, Soul of Magician (`souls_flags`, item `$11`) | 01 – Trial Room |
-| Tool shop owner / son | `gv_npc_tool_shop_owner_018353`, `gv_npc_tool_shop_son_0191D2` | Village | Medical Herbs; Goat's Food (`$19`) | 02 – Lisa |
-| Water mill keeper | `gv_npc_water_mill_keeper_0186A2` | Village | Elevator flag `$0404`; Master's Emblem A (`$2A`, flag `$1A00`) on tile (`$2F`,`$32`) | 02 – Elevator; sidequests |
-| Lisa (awake) | `gv_npc_lisa_018A59` | Village | Dream Rod story; Leo's Brush quest | 02 – Lisa |
-| Lisa (dream) | `gv_npc_lisa_dream_01A440` | `02/03` | Dream Rod scene; flag `$0104` | 02 – Lisa |
-| Hill painting | `gv_obj_leos_painting_019475` | Village house | Warps with item `$1D` Leo's Brush | 02 – Leo's Painting |
-| Village chief | `gv_npc_village_chief_01A098` | Chief's room | Brown Stone (`$3A`) after switch `$09` | 02 – Rest of Grass Valley |
-| Fairy (Recover Sword) | `gv_npc_fairy_recover_sword_01AB4F` | Village highlands | Item `$07` (dialogue: "Recover Sword") | Metal Monsters sidequest (completed later) |
-| Fairy (80 EXP) | `gv_npc_fairy_exp_80_01AC06` | Treasure room | 80 EXP once (flag `$1C01`) | 02 – Elevator |
-| Fairy (30 EXP) | `gv_npc_fairy_exp_30_01AC32` | Underground west | 30 EXP | 02 – Underground part 1 |
-| Tulip (Clubhouse Pass) | `gv_npc_tulip_clubhouse_pass_0197DA` | Village | Clubhouse Pass (`$1B`, flag `$0206`) | 02 – Boss Preparation |
-| Tulip (metal hint) | `gv_npc_fairy_metal_hint_01AD42` | Tulip's dream | Zantetsu Sword hint | Metal Monsters |
+| Master (voice) | `cm_npc_master_shrine_menu` | `00/01` | Heal, save, warp hub | 01 – Up Above |
+| Trial Magician | `gv_npc_magician` | Trial Room `00/08` | Flame Ball, Soul of Magician (`souls_flags`, item `$11`) | 01 – Trial Room |
+| Tool shop owner / son | `gv_npc_tool_shop_owner`, `gv_npc_tool_shop_son` | Village | Medical Herbs; Goat's Food (`$19`) | 02 – Lisa |
+| Water mill keeper | `gv_npc_water_mill_keeper` | Village | Elevator flag `$0404`; Master's Emblem A (`$2A`, flag `$1A00`) on tile (`$2F`,`$32`) | 02 – Elevator; sidequests |
+| Lisa (awake) | `gv_npc_lisa` | Village | Dream Rod story; Leo's Brush quest | 02 – Lisa |
+| Lisa (dream) | `gv_npc_lisa_dream` | `02/03` | Dream Rod scene; flag `$0104` | 02 – Lisa |
+| Hill painting | `gv_obj_leos_painting` | Village house | Warps with item `$1D` Leo's Brush | 02 – Leo's Painting |
+| Village chief | `gv_npc_village_chief` | Chief's room | Brown Stone (`$3A`) after switch `$09` | 02 – Rest of Grass Valley |
+| Fairy (Recover Sword) | `gv_npc_fairy_recover_sword` | Village highlands | Item `$07` (dialogue: "Recover Sword") | Metal Monsters sidequest (completed later) |
+| Fairy (80 EXP) | `gv_npc_fairy_exp_80` | Treasure room | 80 EXP once (flag `$1C01`) | 02 – Elevator |
+| Fairy (30 EXP) | `gv_npc_fairy_exp_30` | Underground west | 30 EXP | 02 – Underground part 1 |
+| Tulip (Clubhouse Pass) | `gv_npc_tulip_clubhouse_pass` | Village | Clubhouse Pass (`$1B`, flag `$0206`) | 02 – Boss Preparation |
+| Tulip (metal hint) | `gv_npc_fairy_metal_hint` | Tulip's dream | Zantetsu Sword hint | Metal Monsters |
 
 **Chests and fixed pickups** (walkthrough checklist; placement in [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) per walkthrough crosswalk §4):
 
@@ -124,18 +124,18 @@ Stats: walkthrough tables in ch. 01–02 and enemy-bestiary.md; ROM HP/EXP from 
 
 | Enemy | HP / EXP (walkthrough) | Meta / label | Conf. | Note |
 |---|---|---|---|---|
-| Green Humanoid | 3 / 1 | w0:`$20` `gv_enemy_green_humanoid_0FAA49` | A | Trial Room + Underground lairs |
-| Yellow Humanoid | 4 / 2 | w0:`$21` `gv_enemy_yellow_humanoid_0FAA8F` | A | Spheres (child actors in same file) |
-| Walking Bush | 3 / 1 | w0:`$22` `gv_enemy_walking_bush_0FAB9A` | A | Lair types in block note |
-| Fly | 3 / 1 | w0:`$23` `gv_enemy_fly_0FAC31` | A | |
-| Blue Liquid | 3 / 1 | w0:`$24` `gv_enemy_blue_liquid_0FAC7A` | A | |
-| Blue Torch | 5 / 2 | w0:`$25` `gv_enemy_blue_torch_0FACF2` | A | Fireball via `cm_enemy_aimed_shot_*` |
-| Yellow Knight | 9 / 5 | w0:`$26` `gv_enemy_yellow_knight_0FAD2A` | A | Leo's Paintings |
-| Metal Crawler | 24 / 250 (metal) | w0:`$27` `gv_enemy_metal_crawler_0FAEE5` | A | Needs Zantetsu Sword (sidequests) |
-| Purple Bird | 4 / 3 | w0:`$28` `gv_enemy_purple_bird_0FAF44` | A | w0:`$2E` shares stats (see OQ-I004-11) |
-| Green Torch | 9 / 4 | w0:`$29` `gv_enemy_green_torch_0FAFAD` | A | |
-| Monster Blocks | 4 / **2** | w0:`$2E` `gv_enemy_monster_blocks_0FB04F` | D | ROM EXP **3** (OQ-I004-4) |
-| Spikes | — | w0:`$2F` `gv_enemy_spikes_0FB0D6` | C | Paintings traps; not in ch. 02 bestiary table |
+| Green Humanoid | 3 / 1 | w0:`$20` `gv_enemy_green_humanoid` | A | Trial Room + Underground lairs |
+| Yellow Humanoid | 4 / 2 | w0:`$21` `gv_enemy_yellow_humanoid` | A | Spheres (child actors in same file) |
+| Walking Bush | 3 / 1 | w0:`$22` `gv_enemy_walking_bush` | A | Lair types in block note |
+| Fly | 3 / 1 | w0:`$23` `gv_enemy_fly` | A | |
+| Blue Liquid | 3 / 1 | w0:`$24` `gv_enemy_blue_liquid` | A | |
+| Blue Torch | 5 / 2 | w0:`$25` `gv_enemy_blue_torch` | A | Fireball via `cm_enemy_aimed_shot_*` |
+| Yellow Knight | 9 / 5 | w0:`$26` `gv_enemy_yellow_knight` | A | Leo's Paintings |
+| Metal Crawler | 24 / 250 (metal) | w0:`$27` `gv_enemy_metal_crawler` | A | Needs Zantetsu Sword (sidequests) |
+| Purple Bird | 4 / 3 | w0:`$28` `gv_enemy_purple_bird` | A | w0:`$2E` shares stats (see OQ-I004-11) |
+| Green Torch | 9 / 4 | w0:`$29` `gv_enemy_green_torch` | A | |
+| Monster Blocks | 4 / **2** | w0:`$2E` `gv_enemy_monster_blocks` | D | ROM EXP **3** (OQ-I004-4) |
+| Spikes | — | w0:`$2F` `gv_enemy_spikes` | C | Paintings traps; not in ch. 02 bestiary table |
 
 ---
 
@@ -143,14 +143,14 @@ Stats: walkthrough tables in ch. 01–02 and enemy-bestiary.md; ROM HP/EXP from 
 
 | | Walkthrough | ROM (`MetaGrassValley` `$1F`) |
 |---|---|---|
-| Name | Metal Mantis | `gv_boss_metal_mantis_0031AD` |
+| Name | Metal Mantis | `gv_boss_metal_mantis` |
 | HP / EXP | 50 / 50 | 50 / 50 (`#06` / `#32` HP, `#32` EXP in meta row) |
 | Arena | Leo's Painting boss room | Scene `03/06`, `loc` `$0C`; spawned by **lair record `$09`** (not a normal placement row) |
-| Reward | Opens path; chief freed via switch `$09` | Frees `gv_npc_village_chief_01A098` |
+| Reward | Opens path; chief freed via switch `$09` | Frees `gv_npc_village_chief` |
 
 Block note: fight arms `boss_fight_active`, map patch id 0, then loops on hero Y for fireball volleys vs arm strikes (`gv_boss_mantis_*` child actors). Walkthrough: sword-only damage on the red side of the conveyor; magic ignored; silver phase when off the belt — static script does not spell out silver immunity (OQ-I034-12).
 
-**Dream / cutscene rooms:** Lisa's dream (`gv_npc_lisa_dream_01A440`, `02/03`); optional tulip dream (`gv_npc_tulip_dream_01A3B0`, `03/04`); post-game epilogue on `00/0D` (`gv_npc_lisa_epilogue_01B33A`, `gv_npc_turbo_01B967`). Prologue and ending text live in the three `front_end` text files.
+**Dream / cutscene rooms:** Lisa's dream (`gv_npc_lisa_dream`, `02/03`); optional tulip dream (`gv_npc_tulip_dream`, `03/04`); post-game epilogue on `00/0D` (`gv_npc_lisa_epilogue`, `gv_npc_turbo`). Prologue and ending text live in the three `front_end` text files.
 
 ---
 
@@ -158,10 +158,10 @@ Block note: fight arms `boss_fight_active`, map patch id 0, then loops on hero Y
 
 | Sidequest | In this world | Implementation |
 |---|---|---|
-| Master's Emblem A | Grass Valley only | `gv_npc_water_mill_keeper_0186A2`, flag `$1A00`, item `$2A` after wheel flag `$0404` |
-| Defeating Metal Monsters | Metal Crawlers in Leo's Paintings; hint fairy in tulip dream; **Recovery Sword** pickup here | `gv_enemy_metal_crawler_0FAEE5`; `gv_npc_fairy_metal_hint_01AD42`; `gv_npc_fairy_recover_sword_01AB4F` (item granted when quest far enough — see ch. 06 in walkthrough) |
+| Master's Emblem A | Grass Valley only | `gv_npc_water_mill_keeper`, flag `$1A00`, item `$2A` after wheel flag `$0404` |
+| Defeating Metal Monsters | Metal Crawlers in Leo's Paintings; hint fairy in tulip dream; **Recovery Sword** pickup here | `gv_enemy_metal_crawler`; `gv_npc_fairy_metal_hint`; `gv_npc_fairy_recover_sword` (item granted when quest far enough — see ch. 06 in walkthrough) |
 | Magic Bell (eight emblems) | Emblem A above | — |
-| Brown Stone / six stones | Chief after boss | `gv_npc_village_chief_01A098`, flag `$1B00` enables Master **Move** menu (`cm_npc_master_*`) |
+| Brown Stone / six stones | Chief after boss | `gv_npc_village_chief`, flag `$1B00` enables Master **Move** menu (`cm_npc_master_*`) |
 
 Progression flags called out in village notes include Lisa story flags `$0104`–`$0302`, painting flag `$0006`, and Underground elevator flag `$0404` (water mill ↔ `gv_obj_elevator_*`).
 
@@ -174,7 +174,7 @@ Progression flags called out in village notes include Lisa story flags `$0104`�
 | Monster Blocks EXP | 2 (enemy-bestiary) | w0:`$2E` EXP word `$0003` | mismatch, see **OQ-I004-4** |
 | Lisa name | Lisa | Dialogue "Lisa"; dictionary may say `Liesa` | mismatch, see **OQ-I004-5** |
 | Recovery Sword | items.md | Fairy text "Recover Sword"; menu name per item table | mismatch, see **OQ-I004-6** / **OQ-I034-3** |
-| Master's Emblem A | Master's Emblem A | String "the Master s Emblem A" (`gv_npc_water_mill_keeper_0186A2`) | mismatch, see **OQ-I004-6** |
+| Master's Emblem A | Master's Emblem A | String "the Master s Emblem A" (`gv_npc_water_mill_keeper`) | mismatch, see **OQ-I004-6** |
 | Up Above hub name | "Up Above" | `loc` `$0F`–`$13` have no `LocationNameList` row | unmatched, see **OQ-I001-6** |
 | Four 3 HP / 1 EXP types | Distinct names in FAQ | Four meta rows `$20`–`24` with identical HP/EXP | pool, see **OQ-I004-11** (labels resolved via lairs) |
 
@@ -184,7 +184,7 @@ Progression flags called out in village notes include Lisa story flags `$0104`�
 
 | ID | Summary |
 |---|---|
-| OQ-I001-6 | Up Above `loc` `$0F`–`$13` (scenes `00/09`–`00/0D`) lack banner strings; hub role partly in `gv_obj_up_above_map_walker_006E28` |
+| OQ-I001-6 | Up Above `loc` `$0F`–`$13` (scenes `00/09`–`00/0D`) lack banner strings; hub role partly in `gv_obj_up_above_map_walker` |
 | OQ-I004-4 | Monster Blocks walkthrough EXP 2 vs meta EXP 3 |
 | OQ-I004-5 | Dictionary `Liesa` / `Deathtole` vs walkthrough Lisa / Deathtoll |
 | OQ-I004-6 | Item and emblem display names vs walkthrough (`Recover Sword`, `Emblem A`, `Leaves`, etc.) |

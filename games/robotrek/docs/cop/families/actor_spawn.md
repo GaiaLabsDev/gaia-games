@@ -153,7 +153,7 @@ CopSpawnActorChild:
 
 Both sites are in critical system code:
 
-1. **`actor_0BD8F4`** (the player host actor, class `#44`): spawns `CurrentZonesTask` as a child. This code scans a map-dependent NPC table (`map_current_zones`) and populates NPC tracking globals (`$09F8`–`$0A00`).
+1. **`player_actor`** (the player host actor, class `#44`): spawns `CurrentZonesTask` as a child. This code scans a map-dependent NPC table (`map_current_zones`) and populates NPC tracking globals (`$09F8`–`$0A00`).
 
 2. **`chunk_038000`**: spawns `code_03BFCA` during battle initialization — a child process that manages battle-specific state.
 

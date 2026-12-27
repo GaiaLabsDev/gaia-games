@@ -1,4 +1,5 @@
 {
-    "chunk_050000": "The last 1 bytes of bank $05, after binary_057CE8 (PackedGraphics). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in binary_057CE8, and look for references to $C57FFF.",
+    "chunk_050000": "The last 1 bytes of bank $05, after packed_057CE8 (PackedGraphics). Nothing in the map points here.\nOpen: the end of that packed file, a table read by address, or padding. Settle: see where the unpacker stops in packed_057CE8, and look for references to $C57FFF.",
+    "filler_05FE12": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it.",
     "interrupts_engine": "Interrupt handlers (NmiHandler, IrqHandler, BrkHandler) and engine routines, with small data tables they read (flag_change, screen_layers, offset_xy, block_copy_cd_7f records).\nAlso scripts: about 110 COP commands. Binary parts left: code_05A218 (8.6 KB, a script with code inside, see local/terranigma/plans/revisit.md) and others not read yet."
 }

@@ -1,101 +1,18 @@
 {
-    "Bitmap": {
-        "extension": "bin",
-        "type": "Bitmap",
-        "compressed": true,
-        "view": {
-            "codec": "snes-planar",
-            "bpp": 4
-        }
-    },
-    "RawBitmap": {
-        "extension": "raw.bin",
-        "type": "Bitmap",
-        "view": {
-            "codec": "snes-planar",
-            "bpp": 4
-        }
-    },
-    "Tilemap": {
-        "extension": "map",
-        "header": 2,
-        "type": "Tilemap",
-        "compressed": true,
-        "view": {
-            "codec": "room-map"
-        }
-    },
-    "Tileset": {
-        "extension": "set",
-        "type": "Tileset",
-        "compressed": true,
-        "view": {
-            "codec": "snes-tilemap",
-            "width": 32,
-            "block": [
-                2,
-                2
-            ]
-        }
-    },
-    "Spritemap": {
-        "extension": "sprite.asm",
-        "type": "Spritemap",
-        "compressed": true,
-        "struct": "~&sprite_set",
-        "base": 0
-    },
-    "RawSpritemap": {
-        "extension": "raw.sprite.asm",
-        "type": "Spritemap",
-        "struct": "~&sprite_set",
-        "base": 0,
-        "upper": true
-    },
-    "RawSpritemap2": {
-        "extension": "raw.sprite2.asm",
-        "type": "Spritemap",
-        "struct": "~&sprite_set2",
-        "base": 0,
-        "upper": true
-    },
-    "Music": {
-        "extension": "bgm",
-        "type": "Music"
-    },
-    "Sound": {
-        "extension": "sfx",
-        "header": -2,
-        "type": "Sound"
-    },
-    "Unknown": {
-        "extension": "unk",
-        "type": "Unknown"
-    },
-    "Patch": {
-        "extension": "patch.asm",
-        "type": "Patch",
-        "isPatch": true
-    },
-    "Assembly": {
-        "extension": "asm",
-        "type": "Assembly",
-        "isBlock": true
-    },
-    "Palette": {
-        "extension": "pal",
-        "type": "Palette",
-        "view": {
-            "codec": "bgr555"
-        }
-    },
-    "Binary": {
-        "extension": "raw",
-        "type": "Binary"
-    },
-    "Filler": {
-        "extension": "fill",
-        "type": "Unknown",
-        "pinnedOnly": true
-    }
+    "Bitmap": { "extension": "bin", "type": "Bitmap", "compressed": true, "view": { "codec": "snes-planar", "bpp": 4 } },
+    "RawBitmap": { "extension": "raw.bin", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 4 } },
+    "Tilemap": { "extension": "map", "header": 2, "type": "Tilemap", "compressed": true, "view": { "codec": "room-map" } },
+    "Tileset": { "extension": "set", "type": "Tileset", "compressed": true, "view": { "codec": "snes-tilemap", "width": 32, "block": [ 2, 2 ] } },
+    "Spritemap": { "extension": "sprite.asm", "type": "Spritemap", "compressed": true, "struct": "~&sprite_set", "base": 0 },
+    "RawSpritemap": { "extension": "raw.sprite.asm", "type": "Spritemap", "struct": "~&sprite_set", "base": 0, "upper": true },
+    "RawSpritemap2": { "extension": "raw.sprite2.asm", "type": "Spritemap", "struct": "~&sprite_set2", "base": 0, "upper": true },
+    "Music": { "extension": "bgm", "type": "Music" },
+    "Sound": { "extension": "sfx", "header": -2, "type": "Sound" },
+    "Unknown": { "extension": "unk", "type": "Binary" },
+    "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
+    "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
+    "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
+    "Binary": { "extension": "raw", "type": "Binary" },
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true },
+    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" }
 }

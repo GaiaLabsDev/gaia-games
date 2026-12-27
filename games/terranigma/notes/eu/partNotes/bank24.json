@@ -1,8 +1,8 @@
 {
     "binary_247FFE": "2 bytes of $00.",
-    "binary_24FFD7": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
-    "binary_24FFF1": "$FFFF after the last track; nothing reads it.",
     "binary_24FFF3": "$FF to the end of the bank.",
     "motion_steps_24FFD9": "Steps of the motion tracks of the table before: a frame count and a signed delta (motion_step). A track offset points at the word before its first step, so each track starts right after the end of the one before. A negative count ends a track; the word after it is the offset of the step to go on from, unless bit 7 of $0006 of the actor is set, which stops the track instead (code_00F31B).",
-    "motion_table_24FFC7": "Motion table of COP [CopB0] (#$FF, @this): CopB0Handler stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (Cop8F). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set."
+    "motion_table_24FFC7": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
+    "word_24FFD7": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_24FFF1": "$FFFF after the last track; nothing reads it."
 }

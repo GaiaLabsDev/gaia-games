@@ -105,24 +105,24 @@ Class `#68` directors repeatedly gosub into `extracted/credits/credit_functions.
 
 | Target | Role | Ends with |
 |--------|------|-----------|
-| `code_04CDFB` | Spawn credit UI actor, fade/setup, first string | `COP [01]` |
+| `CreditSceneIntro` | Spawn credit UI actor, fade/setup, first string | `COP [01]` |
 | `ShowNextCredit` | Emit next credit-table line + IRQ hook; `INC $20` | `COP [01]` |
-| `code_04CE2E` | Multi-frame **wait**: `STZ $20`, poll until `$20≠0`, else `RTL` | falls into CE37 / returns via its `[01]` |
-| `code_04CE89` | Same wait pattern, then explicit `COP [01]` | `COP [01]` |
+| `ShowNextCreditWhenReady` | Multi-frame **wait**: `STZ $20`, poll until `$20≠0`, else `RTL` | falls into CE37 / returns via its `[01]` |
+| `WaitCreditReady` | Same wait pattern, then explicit `COP [01]` | `COP [01]` |
 | `code_04CE94` | Short IRQ pulse helper | `COP [01]` |
 
 Example (`credits/credits_festival/actor_04C9A3.asm`):
 
 ```asm
-COP [00] ( &code_04CDFB )    ; gosub setup
+COP [00] ( &CreditSceneIntro )    ; gosub setup
 COP [68] ( #00, #00, #F0, #11 )
 COP [00] ( &ShowNextCredit )    ; gosub show one credit line
 COP [D0] ( #$00F0 )
 COP [05] ( #$0002 )
-COP [00] ( &code_04CE2E )    ; gosub wait (may span frames via RTL)
+COP [00] ( &ShowNextCreditWhenReady )    ; gosub wait (may span frames via RTL)
 COP [D0] ( #$0168 )
 COP [07]
-COP [00] ( &code_04CE89 )    ; gosub wait-then-return
+COP [00] ( &WaitCreditReady )    ; gosub wait-then-return
 ```
 
 This is why `[00]` exists: every credits scene shares the same helpers instead of inlining ~20–60 instructions.
@@ -186,10 +186,10 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 
 | Count | Target | Purpose |
 |------:|--------|---------|
-| 17 | `code_04CE89` | Credits wait+return |
+| 17 | `WaitCreditReady` | Credits wait+return |
 | 17 | `ShowNextCredit` | Credits line emit |
-| 17 | `code_04CE2E` | Credits wait |
-| 16 | `code_04CDFB` | Credits setup |
+| 17 | `ShowNextCreditWhenReady` | Credits wait |
+| 16 | `CreditSceneIntro` | Credits setup |
 | 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `code_03F4B0` | Scene-local shared beats |
 | 5 | `code_06C35C` | Mansion shared FX |
 | 2 | `code_06A924` | Litho find beat |
@@ -297,7 +297,7 @@ So `[02]` is **not** a pair of `[00]`. It resumes whatever address is cached in 
 | Writer | Meaning of `$7F0024` |
 |--------|----------------------|
 | `COP [05]` (`repeat_setup`) | Start of repeat body (loop head) |
-| Player code in `actor_0BD8F4` (`code_0BE278`) | Explicitly `STA $7F0024,X` with `#&code_0BE26A` together with `$7F001A` — establishes **idle/main home** |
+| Player code in `player_actor` (`code_0BE278`) | Explicitly `STA $7F0024,X` with `#&code_0BE26A` together with `$7F001A` — establishes **idle/main home** |
 
 ##### Why it exists
 
@@ -417,11 +417,11 @@ After `COP [73]` (warp setup), doors (`#4A` and many `#49` triggers) far-gosub t
 
 ```asm
 COP [73] ( #$0000, #$C175, @code_0786A2, @code_078689 )
-COP [03] ( @code_03FB43 )    ; gosub_far door open FX / state
+COP [03] ( @MapEnemyAfterBattle )    ; gosub_far door open FX / state
 ; … dialog / flags after return …
 ```
 
-`code_03FB43` (`chunk_038000.asm`) plays the open animation / flag choreography and ends the success path with **`COP [04]`**.
+`MapEnemyAfterBattle` (`chunk_038000.asm`) plays the open animation / flag choreography and ends the success path with **`COP [04]`**.
 
 **Pattern B — Screen fade / transition helpers (bank `$04`)**  
 
@@ -457,7 +457,7 @@ code_0C82C2 {
 
 | Count | Target | Purpose |
 |------:|--------|---------|
-| 44 | `code_03FB43` | Shared door/warp open |
+| 44 | `MapEnemyAfterBattle` | Shared door/warp open |
 | 11 | `code_04BF4D` | Transition effect |
 | 5 | `code_0CAC14` | (inn/UI family) |
 | 2 each | `code_0CAC7A`, `0CAC46`, `0C82CA` | Inn / menu |
@@ -477,7 +477,7 @@ code_0C82C2 {
 - **WRAM:** `$02`, `$04` (stack), `$2A`, `$2C`
 - **Actor RAM:** `$7F001C`, `$7F001E`
 - **Source examples:**
-  - `fathers_house/fathers_yard/actor_07863A.asm:13` — door → `@code_03FB43`
+  - `fathers_house/fathers_yard/actor_07863A.asm:13` — door → `@MapEnemyAfterBattle`
   - `hacker_fortress/return_to_quintenix/actor_04E38A.asm:33,42` — fades
   - `native_village/native_inn/actor_07BD34.asm:35,57` — inn helpers
   - `system/actor_0C8000.asm:306` — menu far entry
@@ -516,7 +516,7 @@ Mirrors `[01]`, but restores **bank** as well. Empty `$7F001C` → end actor tic
 
 Epilogue of every far-gosub library routine that must return to a foreign-bank caller:
 
-- Door opener `code_03FB43` (success path)
+- Door opener `MapEnemyAfterBattle` (success path)
 - Fade/transition `code_04BF14` / `04BF32` / `04BF4D`
 - Menu leaves in `actor_0C8000` — many short dialog branches end with bare `COP [04]` because they were entered via `[03]` from another bank:
 
@@ -610,16 +610,16 @@ TRB $06                      ; flash off
 COP [06]                     ; repeat_yield → back to TSB or exit
 ```
 
-Seen throughout cutscenes (`crystal_dream/actor_0CECF0.asm` `code_0CED68` / `0CED8B`), doors (`code_03FB43`), world map FX, etc. Top counts: `#$0020` (37), `#$0003` (31), `#$0004` (20), `#$0008` (16), `#$0010` (14).
+Seen throughout cutscenes (`crystal_dream/actor_0CECF0.asm` `code_0CED68` / `0CED8B`), doors (`MapEnemyAfterBattle`), world map FX, etc. Top counts: `#$0020` (37), `#$0003` (31), `#$0004` (20), `#$0008` (16), `#$0010` (14).
 
 **Pattern B — Credits multi-line wait (`[07]` closer)**  
 
 ```asm
 COP [05] ( #$0002 )          ; show/wait this beat twice
-COP [00] ( &code_04CE2E )    ; gosub wait helper
+COP [00] ( &ShowNextCreditWhenReady )    ; gosub wait helper
 COP [D0] ( #$0168 )
 COP [07]                     ; repeat_continue (no extra yield between iters)
-COP [00] ( &code_04CE89 )
+COP [00] ( &WaitCreditReady )
 ```
 
 Almost all `[07]` sites are credits directors (`credits_*`). Counts are usually `1`–`3`.
@@ -634,7 +634,7 @@ COP [97]
 COP [07]                     ; immediately next spawn this tick
 ```
 
-**Pattern D — Timed work inside loop** (`actor_04B881.asm`): `[05]` + `[D0]` delays + native `JSR` + `[06]`.
+**Pattern D — Timed work inside loop** (`map_weather_effect.asm`): `[05]` + `[D0]` delays + native `JSR` + `[06]`.
 
 ##### Common N values
 
@@ -837,7 +837,7 @@ Like `[03]` `gosub_far` **without** saving `$7F001C/1E`. Control never comes bac
 
 Tail-call into shared bank `$03`/`$04` state machines (battle/enemy exits, cave transitions into `code_04BEDE`, menu jumps to `code_04B2F8`). Prefer `[09]` over `[03]` when the current script is finished.
 
-Top targets: `code_03B715` (8), `code_03B9F8` (7), `code_04BEDE` (2).
+Top targets: `code_03B715` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
 
 ```asm
 COP [86] ( #0D, #10, #05 )
@@ -854,7 +854,7 @@ COP [09] ( @code_04BEDE )   ; goto_far — no return
 - **Source examples:**
   - `seaside_cave/cave_entrance/actor_068000.asm:56` — `@code_04BEDE`
   - `system/chunk_0B8000.asm:55` — `@code_04B2F8`
-  - `system/chunk_02E9AA.asm` — enemy → `@code_03B9F8`
+  - `system/chunk_02E9AA.asm` — enemy → `@BattleEnemyDefeated`
 
 #### COP [27] — `queue_player_script` (hijack player into a script + plant cleanup)
 

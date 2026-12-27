@@ -2,5 +2,6 @@
   "format": 1,
   "guards": { "main": "fail", "dev": "warn" },
   "stale": { "main": "fail", "dev": "warn" },
-  "failFrom": "2027-01-03"
+  "failFrom": "2027-01-03",
+  "port": { "mapped": 95, "accuracy": 90, "disputed": 0, "wrong": 0 }
 }

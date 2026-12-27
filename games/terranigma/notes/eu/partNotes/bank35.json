@@ -1,5 +1,5 @@
 {
-    "binary_358000": "Map metadata scripts, as binary_1A8000.",
     "binary_358FFE": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
-    "binary_35FFFF": "1 bytes of $00."
+    "binary_35FFFF": "1 bytes of $00.",
+    "word_358000": "Map metadata scripts, as word_1A8000."
 }

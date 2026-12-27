@@ -250,7 +250,7 @@ skip_limit:
   LDA $7F0034,X : DEC             ; per-step delay counter
   BPL save_frame                   ; ≥ 0 → still waiting
 
-  JSL code_04FC71                  ; advance animation frame
+  JSL NextAnimFrame                  ; advance animation frame
   BCS loop                        ; carry set → more frames to advance
   SEP #$20 : LDA $0E              ; read anim frame's built-in delay
 
@@ -315,7 +315,7 @@ Always paired 1:1 with `COP [DB]`. Every DB call site is followed by a DC call.
 
 3. **Linear interpolation**: DB+DC implement true linear interpolation using hardware division. The movement is evenly divided into N steps, with sub-pixel precision maintained through the accumulator fields.
 
-4. **Animation during movement**: DB sets the animation ID, and DC advances animation frames (`code_04FC71`) each step. The animation runs alongside the position update, creating smooth walking/flying visuals.
+4. **Animation during movement**: DB sets the animation ID, and DC advances animation frames (`NextAnimFrame`) each step. The animation runs alongside the position update, creating smooth walking/flying visuals.
 
 5. **DA double-call pattern**: DA is sometimes called twice in sequence — first with `#02` (teleport to a party member) and then with `#00` (compute target for movement). This positions the actor at one character and moves it to another.
 
@@ -325,5 +325,5 @@ Always paired 1:1 with `COP [DB]`. Every DB call site is followed by a DC call.
 |---------------|------------|
 | [Player Idle / Interact](player_idle.md) `[D7]`–`[D9]` | Used in the same player host scripts; DA/DB provide movement between idle states |
 | [Movement](movement.md) `[51]`–`[55]` | `[51]`–`[55]` provide grid-based step movement; DA/DB provide pixel-precise smooth interpolation |
-| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | DB sets `$7F000C,X` (animation ID) like `[80]`; DC uses `code_04FC71` like `[97]` |
-| [Render Source Load](render_source_load.md) `[C8]` | DC calls `code_04FC71` for frame advance, same as `[C8]` with byte=1 |
+| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | DB sets `$7F000C,X` (animation ID) like `[80]`; DC uses `NextAnimFrame` like `[97]` |
+| [Render Source Load](render_source_load.md) `[C8]` | DC calls `NextAnimFrame` for frame advance, same as `[C8]` with byte=1 |

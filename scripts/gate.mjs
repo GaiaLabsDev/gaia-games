@@ -5,17 +5,21 @@
 // For each region (without one: every region whose ROM is set): the byte-exact test (it extracts first), the normal
 // build, `merge --check` and `names --check`, then `compare` against the accepted extract when there is one. Once for
 // the game: `npm run check <game>`. `audit --sanity` then counts where the map contradicts itself, which no other step sees
-// (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning. Prints one line per step, the output of a step when it fails, all its warnings when
+// (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning, and `npm run commit` refuses a wrong one. Prints one line per step, the output of a step when it fails, all its warnings when
 // it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
-// `metrics` then says how much is mapped, supported and named, with the change since the last report, and names the largest
+// `metrics` then says how much is mapped, supported, named and documented, with the change since the last report, and names the largest
 // data that nothing refers to. What main refuses without a reason in the changelog is a warning here.
 // A region that never passed its test may fail it: the line says "fail ... (it never passed so far: allowed)".
 // `npm run commit` runs it with --json=<file> and gets there which step passed in which region.
+// The steps after the byte-exact test read the extract it made. When that extraction failed or did not run (a region that
+// may fail its test hides why), they would read an older extract, with the file names and labels from before the change:
+// then the gate extracts the region afresh first, and names the extract when that fails too (robotrek-F3).
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { lastCommit } from './commit.mjs';
+import { extractedDir, extractProblem, extractState } from './extracts.mjs';
 import { localDir } from './local.mjs';
 import { measure, metricsLine, readReport, setbackWarning } from './metrics.mjs';
 import { mustPass } from './results.mjs';
@@ -32,6 +36,7 @@ const results = {};   // region -> step -> passed
 const sanity = {};    // region -> counts of audit --sanity
 const metrics = {};   // region -> report of gaia-analysis metrics
 const must = {};      // region -> it passed before, so it must pass
+const extracts = {};  // region -> why its extract is not the one of this map, after one more try
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
@@ -60,6 +65,17 @@ function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
     return ok;
 }
 
+/** The checks read the extract of the byte-exact test: when it is not from this run, extract once more, and say so */
+function freshExtract(region, since) {
+    const dir = extractedDir(root, id, region), why = extractProblem(extractState(dir), since);
+    if (!why) return;
+    console.log(`      The extract of ${region} is ${why}. The checks below read it, so it is extracted afresh first`);
+    const again = Date.now();
+    step('extract afresh', ['scripts/game.mjs', 'extract', id, region]);
+    const still = extractProblem(extractState(dir), again);
+    if (still) console.log(`      ${extracts[region] = `its extract ${dir} is ${still}: run npm run extract ${id} ${region} and read its error`}`);
+}
+
 /** Counts what the other steps cannot see, on the extract of the byte-exact test. Never fails the gate */
 function countSanity(region) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-sanity-')), json = join(dir, 'sanity.json');
@@ -71,7 +87,7 @@ function countSanity(region) {
         const now = sanity[region] = sanityOf(JSON.parse(readFileSync(json, 'utf-8'))), grew = sanityGrowth(lastCommit(root, id)?.sanity?.[region], now);
         console.log(`      ${sanityLine(now)}`);
         if (Object.entries(now.counts).some(([check, n]) => n && now.levels[check] === 'wrong')) console.log(`      Reasons, places and what to do: npm run audit -- --sanity --game=${id} --region=${region}`);
-        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step, or say in the plan why not`); }
+        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step: npm run commit refuses it, unless -- --accept-wrong="<why>" says why they stay`); }
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -108,8 +124,10 @@ try {
         shown.clear();
         const required = must[region] = mustPass(root, id, region);
         console.log(`\n${id} ${region}${required ? '' : ' (never passed its test so far)'}`);
+        const began = Date.now();
         const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
         const passed = results[region] = { test: tested };
+        freshExtract(region, began);
         if (!tested && required) ok = false;
         ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
@@ -126,7 +144,7 @@ try {
     console.log('');
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
-    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must }));
+    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must, extracts }));
     if (ok) console.log('\nThe gate proves the bytes, not the meaning: see the audit --sanity lines for that.');
     console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
     if (!ok) process.exitCode = 1;

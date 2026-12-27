@@ -9,7 +9,7 @@
 [`engine_title_file_select.asm`](../../../../local/blazer/extracted/us/system/engine_title_file_select.asm) (`EnterFileSelect`, `HandleFileSelectChoice`, `DrawSaveSlotMenu`; the Mode 7 half of the file is in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md)) ·
 [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (the Master: `cm_npc_master_*`) ·
 [`shared_choice_prompt_texts.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_choice_prompt_texts.asm) (`ChoiceYesNoText`, `ChoiceRecordQuitText`, `ChoiceRecordMoveQuitText`) ·
-[`gv_front_end.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) (`gv_obj_title_start_button_006B61`, the hand-over in `gv_obj_title_and_prologue_0066FC`) ·
+[`gv_front_end.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) (`gv_obj_title_start_button`, the hand-over in `gv_obj_title_and_prologue`) ·
 [`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) (`SaveSlotMenuText`, `SaveSlotLineTemplates`) ·
 [`lib_choice_menus.asm`](../../../../local/blazer/extracted/us/library/lib_choice_menus.asm) (`ChooseMenuRowAtTable`, `TitleMenuCursorOffsets`) ·
 [`lib_menu_screen_setup.asm`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) (`SetupMenuBg2Screen`) ·
@@ -25,14 +25,14 @@ The cartridge has 8 KB of battery RAM, which the CPU sees at `$70:0000-$1FFF` (`
 
 Only two places touch the SRAM, and each has a single caller:
 
-- **Writing** is the Master's **Record** command in every shrine of Up Above (`cm_npc_master_record_0076EF` calls `SaveGameToSlot`). No other routine writes a slot: not a scene change, not a death, not a level-up.
+- **Writing** is the Master's **Record** command in every shrine of Up Above (`cm_npc_master_record` calls `SaveGameToSlot`). No other routine writes a slot: not a scene change, not a death, not a level-up.
 - **Reading** is the **file select** after the title's Start (`HandleFileSelectChoice` calls `LoadGameFromSlot`). The same routine and `DrawSaveSlotMenu` also validate, repair and erase slots.
 
 No other file of `extracted/` has an absolute `$70:xxxx` operand or an `MVN` with the bank `$70` (a search of the extracted source). So the saved game is exactly what `SaveGameToSlot` copied the last time the player answered Yes to the Master, and a death or a reset loses everything since then (the hero comes back to the shrine with the live state; see [What is not saved](#what-is-not-saved)).
 
 ```mermaid
 flowchart TD
-    TS["gv_obj_title_start_button_006B61<br/>Start: file_select_request = 1"] --> EFS["EnterFileSelect"]
+    TS["gv_obj_title_start_button<br/>Start: file_select_request = 1"] --> EFS["EnterFileSelect"]
     EFS --> DSM["DrawSaveSlotMenu<br/>list, validate, repair"]
     DSM --> HFC["HandleFileSelectChoice"]
     HFC -->|"No1 to No4"| LG["LoadGameFromSlot"]
@@ -40,7 +40,7 @@ flowchart TD
     ER --> DSM
     LG -->|"carry clear"| SC["scene_next = saved_scene"]
     LG -->|"carry set"| NG["scene_next = 1<br/>new game"]
-    MA["cm_npc_master_record_0076EF"] --> SG["SaveGameToSlot"]
+    MA["cm_npc_master_record"] --> SG["SaveGameToSlot"]
     SG -->|"slot + mirror + checksum"| SRAM[("SRAM $70:0000-$1FFF")]
     ER -->|"writes"| SRAM
     SRAM -->|"checksum, repair"| DSM
@@ -61,17 +61,17 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 
 | Address | Routine | Role |
 |---------|---------|------|
-| `$00:EB61` | `gv_obj_title_start_button_006B61` | Start on the title: reload the title scene as the file select |
+| `$00:EB61` | `gv_obj_title_start_button` | Start on the title: reload the title scene as the file select |
 | `$00:ECC1` | `EnterFileSelect` | Set up the BG2 screen, draw the menu, wait one frame |
 | `$00:ECD0` | `HandleFileSelectChoice` | Cursor, erase prompt, load, warp to the shrine |
 | `$00:ED4E` | `DrawSaveSlotMenu` | Print the window, check and repair the four slots, print one line per valid slot |
 | `$04:F0E4` | `SaveGameToSlot` | Write the live state into slot `save_slot` |
 | `$04:F132` | `LoadGameFromSlot` | Validate a slot and copy it into the live state; `LoadSlotChecksumMismatch` at `$04:F169` |
 | `$04:F16E` | `ComputeSlotChecksum` | Sum and xor words of a slot; loop `SlotChecksumLoop` at `$04:F186` |
-| `$00:F66C` | `cm_npc_master_shrine_menu_00766C` | The Master of a shrine: heal, poll the hero's tile; `cm_npc_master_shrine_poll_00766E` at `$00:F66E` |
-| `$00:F67F` | `cm_npc_master_greeting_00767F` | Greeting and the Record / Quit menu; `cm_npc_master_greeting_with_move_00769C` at `$00:F69C` |
-| `$00:F6EF` | `cm_npc_master_record_0076EF` | Record: confirm, save, continue question, `Rest well` ending |
-| `$00:F754` | `cm_npc_master_farewell_007754` | Farewell; `cm_npc_master_arrival_007765` at `$00:F765` handles tile (7, 6) |
+| `$00:F66C` | `cm_npc_master_shrine_menu` | The Master of a shrine: heal, poll the hero's tile; `cm_npc_master_shrine_poll` at `$00:F66E` |
+| `$00:F67F` | `cm_npc_master_greeting` | Greeting and the Record / Quit menu; `cm_npc_master_greeting_with_move` at `$00:F69C` |
+| `$00:F6EF` | `cm_npc_master_record` | Record: confirm, save, continue question, `Rest well` ending |
+| `$00:F754` | `cm_npc_master_farewell` | Farewell; `cm_npc_master_arrival` at `$00:F765` handles tile (7, 6) |
 | `$02:A1E8` | `ChooseMenuRowAtTable` | Row cursor of the file select and the erase prompt |
 | `$02:A32B` | `SetupMenuBg2Screen` | The BG2 menu screen behind the file select |
 | `$04:F912` | `InitFixedState` | The new-game values (called once from `BootGame`) |
@@ -85,7 +85,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$02:A277` | `TitleMenuCursorOffsets` | Five BG3 cursor offsets: `$02CA`, `$038A`, `$044A`, `$050A`, `$05CA` |
 | `$02:CF02` | `ChoiceYesNoText` | `Yes / No` window of the Record questions |
 | `$02:CF23` | `ChoiceRecordMoveQuitText` | `Record / Move / Quit` (3 entries); `ChoiceRecordQuitText` at `$02:CF43` (2 entries) |
-| `$00:F7B0` | `asciistring_0077B0` | The Master's strings: greeting `$F7B0`/`$F7C1`, record question `$F7D4`, `Finished recording` `$F7FA`, `Rest well` `$F825`, farewell `$F848`, comfort `$F86A`, stone hint `$F8BB`, common tail `$FA52` |
+| `$00:F7B0` | `cm_npc_master_greeting_text` | The Master's strings: greeting `$F7B0`/`$F7C1`, record question `$F7D4`, `Finished recording` `$F7FA`, `Rest well` `$F825`, farewell `$F848`, comfort `$F86A`, stone hint `$F8BB`, common tail `$FA52` |
 
 ### State
 
@@ -163,24 +163,24 @@ The routine uses dp `$0C`, `$16` and `$18` as scratch. The main loop runs with D
 
 ## Writing: the Master's Record
 
-### `cm_npc_master_record_0076EF`
+### `cm_npc_master_record`
 
-**When:** the hero stands on tile (7, 4) of a shrine scene (`cm_npc_master_shrine_poll_00766E`, `COP 0D` on slot 0) and chooses **Record** in the greeting menu.
-**Sees:** the voice `I will record all you have accomplished- Is this okay?` (`asciistring_0077D4`) with Yes / No. No or cancel is the farewell. On Yes a sound plays (`BRK #$66`), the hero cannot move for 61 frames (`joy_block_mask |= $7FC0`, `COP 03 #3D`), then `Finished recording- Do you wish to continue?` (`asciistring_0077FA`). Yes ends in the farewell and the game goes on; No shows `Rest well, there is still much to be done-` (`asciistring_007825`), blocks the pad for good, plays the appear puff (`cm_fx_master_hero_puff_007798`), hides the hero (`COP 34`), fades the music and ends the script.
-**Why:** the save point is a conversation, not a menu key, so it can only happen in a shrine, where the hero was also healed on arrival (`COP 37` at `cm_npc_master_shrine_menu_00766C`; the walkthrough: a place to heal and save). The second question lets the player stop playing at once; nothing after `Rest well` gives the pad back, so the session ends there (OQ-I041-1, carried).
+**When:** the hero stands on tile (7, 4) of a shrine scene (`cm_npc_master_shrine_poll`, `COP 0D` on slot 0) and chooses **Record** in the greeting menu.
+**Sees:** the voice `I will record all you have accomplished- Is this okay?` (`cm_npc_master_record_ask_text`) with Yes / No. No or cancel is the farewell. On Yes a sound plays (`BRK #$66`), the hero cannot move for 61 frames (`joy_block_mask |= $7FC0`, `COP 03 #3D`), then `Finished recording- Do you wish to continue?` (`cm_npc_master_record_done_text`). Yes ends in the farewell and the game goes on; No shows `Rest well, there is still much to be done-` (`cm_npc_master_record_rest_text`), blocks the pad for good, plays the appear puff (`cm_fx_master_hero_puff`), hides the hero (`COP 34`), fades the music and ends the script.
+**Why:** the save point is a conversation, not a menu key, so it can only happen in a shrine, where the hero was also healed on arrival (`COP 37` at `cm_npc_master_shrine_menu`; the walkthrough: a place to heal and save). The second question lets the player stop playing at once; nothing after `Rest well` gives the pad back, so the session ends there (OQ-I041-1, carried).
 
 The script also saves `X` around the call (`PHX`, `JSL SaveGameToSlot`, `PLX`), because every COP command after it needs X = the actor's slot. The slot is whatever `save_slot` holds, and the only writer of `save_slot` is `HandleFileSelectChoice`: **Record always writes the file that was chosen at the title**, including the empty file of a new game. There is no way to move a game to another slot.
 
 ### `SaveGameToSlot`
 
-**When:** once per confirmed Record; the only caller is `cm_npc_master_record_0076EF`.
+**When:** once per confirmed Record; the only caller is `cm_npc_master_record`.
 **Sees:** nothing is drawn; the 61-frame wait of the script covers it.
 **Why:** one routine owns the format, the checksum and the mirror.
 The order: `saved_scene` = `world_index + 1`; `$70:1FFE` = `save_slot`; slot offset = `save_slot × $400` (`XBA`, `ASL`, `ASL`); `lair_state` to `+$000`; the image to `+$200`; `ComputeSlotChecksum`; the sum and xor words to `+$3FA` and `+$3FC`; the mirror. `X`, `DBR` and `P` are restored.
 
 ### The rest of the Master's script
 
-The same actor offers two more things that matter for a save: **Move** (added to the menu once flag `$1B00` is set, the Brown Stone handed over in Grass Valley: `cm_npc_master_greeting_with_move_00769C`) sets `scene_next` to the Up Above hub (scene 9) and positions the hero from `cm_data_master_move_hub_positions_0076D3`; and tile (7, 6), the arrival tile, shows the comfort text after a death (`player_died`, `cm_npc_master_death_comfort_007773`) or, once, the stone hint (`cm_npc_master_stone_hint_00777B`, flag `$0602`). Neither touches the SRAM. The walkthrough's description of the place to save and, later, to move on (`01-in-the-beginning.md`) and "move east" (`05-mountain-of-souls.md`) are the Record and Move commands.
+The same actor offers two more things that matter for a save: **Move** (added to the menu once flag `$1B00` is set, the Brown Stone handed over in Grass Valley: `cm_npc_master_greeting_with_move`) sets `scene_next` to the Up Above hub (scene 9) and positions the hero from `cm_data_master_move_hub_positions`; and tile (7, 6), the arrival tile, shows the comfort text after a death (`player_died`, `cm_npc_master_death_comfort`) or, once, the stone hint (`cm_npc_master_stone_hint`, flag `$0602`). Neither touches the SRAM. The walkthrough's description of the place to save and, later, to move on (`01-in-the-beginning.md`) and "move east" (`05-mountain-of-souls.md`) are the Record and Move commands.
 
 ---
 
@@ -190,7 +190,7 @@ The same actor offers two more things that matter for a save: **Move** (added to
 
 **When:** the player presses Start on the title.
 **Sees:** the title picture is replaced by the file select window.
-**Why:** there is no separate title loop; the file select is the title scene run a second time (see [boot-nmi-main-loop.md](boot-nmi-main-loop.md)). `gv_obj_title_start_button_006B61` tests `joy_pressed` for Start (`$1000`), starts a scene change to the title scene A00S0A (`COP 10`), sets `scene_variant` and `file_select_request` to 1 and ends itself. The reloaded title actor (`gv_obj_title_and_prologue_0066FC`) blocks Start and Select (`joy_block_mask |= $3000`), sees `file_select_request` and branches (`BRL`) to `EnterFileSelect` instead of playing the title.
+**Why:** there is no separate title loop; the file select is the title scene run a second time (see [boot-nmi-main-loop.md](boot-nmi-main-loop.md)). `gv_obj_title_start_button` tests `joy_pressed` for Start (`$1000`), starts a scene change to the title scene A00S0A (`COP 10`), sets `scene_variant` and `file_select_request` to 1 and ends itself. The reloaded title actor (`gv_obj_title_and_prologue`) blocks Start and Select (`joy_block_mask |= $3000`), sees `file_select_request` and branches (`BRL`) to `EnterFileSelect` instead of playing the title.
 
 `EnterFileSelect` calls `SetupMenuBg2Screen` (the BG2 menu picture), `DrawSaveSlotMenu`, and then `COP 1B` continues in `HandleFileSelectChoice` one frame later.
 
@@ -241,7 +241,7 @@ An empty slot is "no valid save", and a new game keeps whatever the boot left in
 ## What is not saved
 
 **When:** a death, a game over, a scene change, a reset.
-**Sees:** after a death the hero reappears on tile (7, 6) of the shrine of his world and the Master speaks the comfort text (`cm_npc_master_death_comfort_007773`); after a reset the title and the file select.
+**Sees:** after a death the hero reappears on tile (7, 6) of the shrine of his world and the Master speaks the comfort text (`cm_npc_master_death_comfort`); after a reset the title and the file select.
 **Why:** the record is a snapshot, not a continuous save.
 `PlayPlayerDeath` plays the death animation and sets `scene_next` = `world_index + 1`; it never calls the save or load routines, and `LoadGameFromSlot` has exactly one caller (`HandleFileSelectChoice`), so a death continues with the live state of that moment (minus the Gems that `ZeroGemsAndDie` clears, see [player.md](player.md)). To go back to the last Record the player resets and loads the slot. The walkthrough's remark that "save-spamming" saves the Gems that are lost when dying (`07-king-magridds-castle.md`) fits: `gems_low` and `gems_high` are inside the image.
 
@@ -253,12 +253,12 @@ Not in any slot: the position inside a scene (a load always starts on the shrine
 
 | Walkthrough | ROM evidence | Status |
 |-------------|--------------|--------|
-| Start leads to the file selection (`01-in-the-beginning.md`) | `gv_obj_title_start_button_006B61` (Start `$1000`, `file_select_request`), `EnterFileSelect` | agrees |
+| Start leads to the file selection (`01-in-the-beginning.md`) | `gv_obj_title_start_button` (Start `$1000`, `file_select_request`), `EnterFileSelect` | agrees |
 | an empty file starts a new game | carry set from `LoadGameFromSlot` gives `scene_next` = 1, the first shrine, with `InitFixedState` values kept | agrees (this settles the "inferred" of OQ-I024-5; runtime check in OQ-I054-1) |
 | the Master speaks first, then the player chooses a name | scene 1 is the Master's shrine of Grass Valley; `Cop3A_EnterPlayerName` stores the name at `$1B92`, which the slot copies | agrees, not repeated ([scene-area-warp-loading.md](scene-area-warp-loading.md)) |
-| arriving restores all HP; the square in the north saves the game and later lets the player move on (`01-in-the-beginning.md`) | `COP 37` heals on arrival (`cm_npc_master_shrine_menu_00766C`); Record and Move are offered on tile (7, 4), Move only once flag `$1B00` is set ("later in the game") | agrees; that tile (7, 4) is the northern square is OQ-I041-4, carried |
+| arriving restores all HP; the square in the north saves the game and later lets the player move on (`01-in-the-beginning.md`) | `COP 37` heals on arrival (`cm_npc_master_shrine_menu`); Record and Move are offered on tile (7, 4), Move only once flag `$1B00` is set ("later in the game") | agrees; that tile (7, 4) is the northern square is OQ-I041-4, carried |
 | a place to heal and save (`06-dr-leos-lab.md`) | the same heal and Record | agrees |
-| go to the southeast from the Master's Shrine (`05-mountain-of-souls.md`) | the Move entry of `ChoiceRecordMoveQuitText` and the hub positions `cm_data_master_move_hub_positions_0076D3` | agrees, not repeated |
+| go to the southeast from the Master's Shrine (`05-mountain-of-souls.md`) | the Move entry of `ChoiceRecordMoveQuitText` and the hub positions `cm_data_master_move_hub_positions` | agrees, not repeated |
 | save often, because Gems are lost at death (`07-king-magridds-castle.md`) | Gems are inside the image; death never reloads a slot | agrees |
 | Terms: the walkthrough says "save point" and "file selection menu" | the ROM says `Record`, `record` and `No1`-`No4` (`SaveSlotMenuText`, `ChoiceRecordQuitText`) | naming difference only |
 | Number of files | the walkthrough does not say; the ROM has four | not stated |

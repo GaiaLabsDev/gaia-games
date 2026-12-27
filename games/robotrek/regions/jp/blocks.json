@@ -1,6 +1,6 @@
 {
     "system": {
-        "chunk_008000": { 
+        "chunk_008000": {
             "parts": {
                 "emulation_mode_reset_008000": { "start": 32768, "end": 32781, "type": "Code" },
                 "native_mode_nmi_00800D": { "start": 32781, "end": 32785, "type": "Code" },
@@ -215,7 +215,7 @@
             }
         },
         "map_meta_0C8000": { "start": 819200, "end": 824080, "type": "mapMeta" },
-        "unk36_list_0F8000": {"start": 1015808, "end": 1035696, "type": "&unk36" },
+        "unk36_list_0F8000": { "start": 1015808, "end": 1035696, "type": "&unk36" },
         "unk36_list_0FD000": { "start": 1036288, "end": 1112900, "type": "&unk36" },
         "chunk_158000": {
             "parts": {

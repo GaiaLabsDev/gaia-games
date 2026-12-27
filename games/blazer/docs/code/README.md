@@ -284,7 +284,7 @@ Each world page has the per-file role. The files below are grouped by the area f
 | `mountain_of_souls_dungeon` | 19 | `castle_towers` | 19 | `airship_dock` | 10 |
 | `evil_world` | 13 | `deathtolls_shrine` | 11 | | |
 
-The sound effects are in [`extracted/sfx/`](../../../../local/blazer/extracted/us/sfx) (`sfx00.sfx` to `sfx20.sfx`).
+The sound effects are in [`extracted/sfx/`](../../../../local/blazer/extracted/us/sfx) (`sample_00.sfx` to `sample_20.sfx`).
 
 ---
 
@@ -450,7 +450,7 @@ See [actor-system.md](actor-system.md), [flags-switches-and-inventory-bytes.md](
 ### Saving and loading
 
 ```
-Master's Record: cm_npc_master_record_0076EF (shared_actor_helpers_bank0) -> SaveGameToSlot (lib_save_system)
+Master's Record: cm_npc_master_record (shared_actor_helpers_bank0) -> SaveGameToSlot (lib_save_system)
 Title Start: file_select_request = 1 -> EnterFileSelect -> DrawSaveSlotMenu
   -> HandleFileSelectChoice (engine_title_file_select) -> LoadGameFromSlot -> scene_next = saved_scene
 ```

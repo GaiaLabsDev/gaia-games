@@ -30,3 +30,60 @@ function audioPointer() {
 
 /** The value types of a region. */
 export default () => ({ AudioPointer: audioPointer() });
+
+const BACKDROP_MAP_SIZE = 0x800;
+
+/**
+ * BackdropLZ: the compressed battle backdrop maps of bank $1E, as BackdropMapExpand ($09:C16A) reads them. The output
+ * is always $800 bytes (a 32 x 32 map of words). A byte below $20 is a literal; any other byte copies
+ * ((bits 0-3) + 1) x 2 bytes from ((byte >> 3) - 2) AND $1E bytes back. No header, no end mark.
+ *
+ * @param {Uint8Array} src @param {number} [at] @param {number} [length] @returns {Uint8Array}
+ */
+function backdropExpand(src, at = 0, length = src.length - at) {
+    const stop = at + length, out = new Uint8Array(BACKDROP_MAP_SIZE);
+    let p = at, size = 0;
+    while (size < BACKDROP_MAP_SIZE) {
+        if (p >= stop) throw new Error(`BackdropLZ at ${at.toString(16)}: no end within ${length} bytes`);
+        const b = src[p++];
+        if ((b & 0xE0) === 0) { out[size++] = b; continue; }
+        const count = ((b & 0x0F) + 1) * 2, back = ((b >> 3) - 2) & 0x1E;
+        if (back === 0 || back > size) throw new Error(`BackdropLZ at ${at.toString(16)}: copy from before the start`);
+        for (let i = 0; i < count && size < BACKDROP_MAP_SIZE; i++, size++) out[size] = out[size - back];
+    }
+    return out;
+}
+
+/**
+ * The packer of the original data: word by word, the longest copy of whole words (up to 16) from 2 to 28 bytes back,
+ * the nearest on a tie, otherwise the two bytes as literals. It gives back the bytes of all six maps of the ROM.
+ *
+ * @param {Uint8Array} data @param {number} [at] @param {number} [length] @returns {Uint8Array}
+ */
+function backdropCompact(data, at = 0, length = data.length - at) {
+    data = data.subarray(at, at + length);
+    if (data.length !== BACKDROP_MAP_SIZE) throw new Error(`BackdropLZ holds ${BACKDROP_MAP_SIZE} bytes, not ${data.length}`);
+    const out = [];
+    for (let i = 0; i < data.length;) {
+        let best = 0, back = 0;
+        for (let d = 2; d <= 28 && d <= i; d += 2) {
+            let n = 0;
+            while (n < 32 && i + n < data.length && data[i + n - d] === data[i + n]) n++;
+            n &= ~1;
+            if (n > best) { best = n; back = d; }
+        }
+        if (best >= 2) { out.push(((back + 2) << 3) | (best / 2 - 1)); i += best; continue; }
+        for (const v of [data[i], data[i + 1]]) {
+            if (v >= 0x20) throw new Error(`BackdropLZ: byte ${v.toString(16)} at ${i.toString(16)} cannot be a literal`);
+            out.push(v);
+        }
+        i += 2;
+    }
+    return Uint8Array.from(out);
+}
+
+/** Compressions of the game by name, for `compression` in files.json and fileTypes.json */
+export const compression = {
+    // BackdropMapExpand reads nothing else
+    BackdropLZ: () => ({ alwaysPacked: true, expand: backdropExpand, compact: backdropCompact }),
+};

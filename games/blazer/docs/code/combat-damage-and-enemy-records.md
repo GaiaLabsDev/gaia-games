@@ -120,18 +120,18 @@ So `$0100` means "inert": the actor is neither a source nor a contact hazard. `$
 | `$1180` | the hero (`WorldMetaPointers`, type `$00` of every list) | tile collision; inert as a source; the blade layer clears `$0100` |
 | `$03A0` → `$02A0` | `RunFlameBall`, `RunLightArrow`, `RunMagicFlair` while forming → armed | `$0100` keeps the forming shot harmless; `$02A0` = projectile source that cannot be hit |
 | `$02B0` | `RunRotatorBurst` (spawned by `RotatorFireBurst`) | as `$02A0`, also runs in sub-frames |
-| `$0200` | enemy shots, shards and bursts (`ms_enemy_ice_crystal_shard_0FD0C4`, the landing of `se_obj_lava_bomb_0FBFC7`) | hurts on contact, cannot be hit |
-| `$0301` | `se_obj_lava_bomb_0FBFC7` while it flies and falls | inert; no gauge; the Soul of Shield looks for exactly this value |
+| `$0200` | enemy shots, shards and bursts (`ms_enemy_ice_crystal_shard_anim_1f`, the landing of `se_obj_lava_bomb`) | hurts on contact, cannot be hit |
+| `$0301` | `se_obj_lava_bomb` while it flies and falls | inert; no gauge; the Soul of Shield looks for exactly this value |
 | `$0300` / `$0700` | a dying enemy (`RunEnemyDeath`, `RunHazardPuff`) / a dying boss (`RunBossDeath`) | inert; `$0400` adds "dying" for the boss |
 
 `$1A` carries the immunity classes, set by enemy scripts with `LDA $001A,X` / `ORA` and never by meta rows. `RunEnemyDeath` clears `$1A` at its start (`STZ $001A, X`), so a dying enemy loses every class.
 
 | `$1A` bit | Class | Hurt by | Set by (examples) |
 |-----------|-------|---------|-------------------|
-| `$0400` | metal | Zantetsu Sword only (other swords deflect) | `gv_enemy_metal_crawler_0FAEE5`, `ll_enemy_mini_race_car_0FD275`, `ll_enemy_mini_bulldozer_0FD345`, `ll_enemy_mini_helicopter_0FD402`, `gw_enemy_metal_scorpion_0FBABC`, `se_enemy_metal_ape_0FC3E8`, `se_enemy_hermit_crab_0FBC22` and four more crabs, `ll_boss_tin_doll_004659` |
-| `$0800` | spirit | Spirit Sword only (others are silently ignored) | `mc_enemy_wraithe_0FE045`, `gw_enemy_spirit_ball_0FB5E3` |
-| `$0200` | special | Soul Blade (and the Phoenix) only | `we_enemy_wall_tile_0FECD9`, `ms_enemy_snowball_0FCA35`, `gw_enemy_floor_spears_0FB59C`, `mc_obj_wall_spear_0FDE48`, `we_boss_deathtoll_mage_004D8B`, `we_boss_deathtoll_demon_005043` |
-| `$0100` | survives a lethal hit with 1 HP | n/a | `ms_enemy_ice_crystal_0FD058`, `se_enemy_ghost_ship_torch_0041A0`, `we_boss_deathtoll_demon_fire_pillar_005101`, the Floating Skull parts in `se_boss_floating_skull.asm` |
+| `$0400` | metal | Zantetsu Sword only (other swords deflect) | `gv_enemy_metal_crawler`, `ll_enemy_mini_race_car`, `ll_enemy_mini_bulldozer`, `ll_enemy_mini_helicopter`, `gw_enemy_metal_scorpion`, `se_enemy_metal_ape`, `se_enemy_hermit_crab` and four more crabs, `ll_boss_tin_doll` |
+| `$0800` | spirit | Spirit Sword only (others are silently ignored) | `mc_enemy_wraithe`, `gw_enemy_spirit_ball` |
+| `$0200` | special | Soul Blade (and the Phoenix) only | `we_enemy_wall_tile`, `ms_enemy_snowball`, `gw_enemy_floor_spears`, `mc_obj_wall_spear`, `we_boss_deathtoll_mage`, `we_boss_deathtoll_demon` |
+| `$0100` | survives a lethal hit with 1 HP | n/a | `ms_enemy_ice_crystal`, `se_enemy_ghost_ship_torch`, `we_boss_deathtoll_demon_fire_pillar`, the Floating Skull parts in `se_boss_floating_skull.asm` |
 | `$0040` | frozen while stunned | set by `ApplySwordHit` itself | see "Sword" |
 | `$1000` | respawn | no code sets it | `RespawnOrKillActor`, OQ-I044-6 |
 
@@ -174,7 +174,7 @@ All sword rules sit in one routine, so a weapon differs only by its id. A target
 
 `KillOrSpareTarget`: with `$1A` bit `$0100` the monster keeps 1 HP and takes the stun path above; otherwise `KillTarget` makes the actor its own death: script `RunEnemyDeath` (bank and address in `$36` and `$18`), HP 0, wait 0, `$16` bit `$0400`. It then adds the row's EXP word (`+3`) with `AddExp`, sets HUD bit `$0002`, applies the Recovery Sword and plays sound `$43`. The player sees the monster burst, the EXP number float up and, a moment later, a Gem.
 
-A worked example from the walkthrough: at level 24 with the Soul Blade the hero's Strength is about 13 + 12 = 25 (OQ-I048-1 for the exact base). A Wall Tile (`we_enemy_wall_tile_0FECD9`) has defence 1 and 10 HP: a swing deals 24, or 48 with the Power Bracelet, and kills it in one hit for 4,000 EXP. The same swing on the final form of Deathtoll (`we_boss_deathtoll_demon_005043`, defence `$FF`) deals 1, or 2 with the bracelet.
+A worked example from the walkthrough: at level 24 with the Soul Blade the hero's Strength is about 13 + 12 = 25 (OQ-I048-1 for the exact base). A Wall Tile (`we_enemy_wall_tile`) has defence 1 and 10 HP: a swing deals 24, or 48 with the Power Bracelet, and kills it in one hit for 4,000 EXP. The same swing on the final form of Deathtoll (`we_boss_deathtoll_demon`, defence `$FF`) deals 1, or 2 with the bracelet.
 
 ---
 
@@ -193,7 +193,7 @@ A spell is a projectile actor with `$16` bit `$0020` that carries its damage wit
 | Spark Bomb | `RunSparkBomb` | 30 | `$02A0` |
 | Flame Pillar | `RunFlamePillar` | 6 | `$02A0` |
 | Tornado | `RunTornado` | 15 | `$02A0` |
-| Lightning Pyramid | `se_obj_pyramid_lightning_flash_0FBF88` | `$FF` | `$02A0` |
+| Lightning Pyramid | `se_obj_pyramid_lightning_flash` | `$FF` | `$02A0` |
 | Phoenix | the swing's shot ([player.md](player.md)) | `gear_power` + `level_power` minus defence | n/a |
 
 ### The rules
@@ -219,7 +219,7 @@ The order in `ApplyProjectileHit` is the rule: a target with `$0002` deflects (`
 3. `player_hp` drops (floor 0), HUD bit `$0004`.
 4. Stun: `$26` = `$FFE0`, or `$FFC0` with the **Mystic Armor** (`$0D`), `$16` bit `$0800`, sound `$04`. The hero flashes and cannot be hurt for 32 or 64 steps of the counter.
 
-Because `$38` is copied when an actor spawns another (`InitSpawnedActor` copies the first `$3C` bytes of the spawner), an enemy's fireball, spear or burst hurts with the *spawner's* attack: the lava bomb of `se_obj_lava_bomb_0FBFC7` uses the Durean vent's 7, and the shards of `ms_enemy_ice_crystal_shard_0FD0C4` use the crystal's 13. Only `InitActorFromPlacement` and `SpawnLairActor` write `$38`.
+Because `$38` is copied when an actor spawns another (`InitSpawnedActor` copies the first `$3C` bytes of the spawner), an enemy's fireball, spear or burst hurts with the *spawner's* attack: the lava bomb of `se_obj_lava_bomb` uses the Durean vent's 7, and the shards of `ms_enemy_ice_crystal_shard_anim_1f` use the crystal's 13. Only `InitActorFromPlacement` and `SpawnLairActor` write `$38`.
 
 ### Armor and bracelets
 
@@ -241,18 +241,18 @@ The other armors act only through `GearStatTable` and through the hazard scripts
 
 | Hazard | Script | Damage | Protected by |
 |--------|--------|--------|--------------|
-| Hot coals of Durean | `se_obj_durean_hot_coals_0FA5BF` | 4 per check | nothing (flag `$0503` removes the coals) |
-| Seabed of St. Elles, no air | `code_0FA697` (of `se_effect_underwater_breath_0FA64B`) | 1 every 64 frames | Bubble Armor |
-| Castle dungeon spikes | `mc_obj_floor_spikes_026F30` | 3 | Elemental Mail (`$0F`) |
-| Laboratory dungeon fire | `ll_obj_fire_pit_023F17` | 4 | Ice Armor (`$0A`) |
-| Fire Shrine bridges (Lostside) | `gw_effect_fire_bridge_heat_01E98D` | 1 per hit while red | Ice Armor |
-| Dazzling Space | `we_obj_dazzling_space_hazard_01EECA` | 1 every 8 frames | Soul Armor (`$10`) or flag `$0A01` (the Phoenix called) |
+| Hot coals of Durean | `se_obj_durean_hot_coals` | 4 per check | nothing (flag `$0503` removes the coals) |
+| Seabed of St. Elles, no air | `se_effect_underwater_breath_script` (of `se_effect_underwater_breath`) | 1 every 64 frames | Bubble Armor |
+| Castle dungeon spikes | `mc_obj_floor_spikes` | 3 | Elemental Mail (`$0F`) |
+| Laboratory dungeon fire | `ll_obj_fire_pit` | 4 | Ice Armor (`$0A`) |
+| Fire Shrine bridges (Lostside) | `gw_effect_fire_bridge_heat` | 1 per hit while red | Ice Armor |
+| Dazzling Space | `we_obj_dazzling_space_hazard` | 1 every 8 frames | Soul Armor (`$10`) or flag `$0A01` (the Phoenix called) |
 
 Where a script tests the metatile under the hero it uses `IsPlayerOnMetatile`, which answers "no" while the hero is stunned, so a floor hits again only after the stun.
 
 ### The Soul of Shield and the lava bombs
 
-`DestroyHazardsNearOrb` is spawned with the Soul of Shield and runs every frame: every actor whose `$16` is *exactly* `$0301` within ±`$30` pixels of `soul_orb_actor` gets the script `RunHazardPuff` and bursts. The only actors with that value are the lava bombs: `se_obj_lava_bomb_0FBFC7` flies off screen with `$0301`, reappears at a random spot near the hero, high above the screen, falls with the same value, and only at the landing sets `$0200` for the burst animation. A bomb is therefore harmless in the air (`$0100` keeps it out of the contact scan) and hurts only on the burst; the orb removes it before it lands. The walkthrough says the Soul of Shield protects against the magma bombs, and this is the mechanism.
+`DestroyHazardsNearOrb` is spawned with the Soul of Shield and runs every frame: every actor whose `$16` is *exactly* `$0301` within ±`$30` pixels of `soul_orb_actor` gets the script `RunHazardPuff` and bursts. The only actors with that value are the lava bombs: `se_obj_lava_bomb` flies off screen with `$0301`, reappears at a random spot near the hero, high above the screen, falls with the same value, and only at the landing sets `$0200` for the burst animation. A bomb is therefore harmless in the air (`$0100` keeps it out of the contact scan) and hurts only on the burst; the orb removes it before it lands. The walkthrough says the Soul of Shield protects against the magma bombs, and this is the mechanism.
 
 ---
 
@@ -287,7 +287,7 @@ Row 0 of each list is the hero (attack 1, defence 2, HP 3, flags `$1180`); the s
 
 ### Bosses
 
-The bosses are rows like the rest, with their script doing the phases. `boss_actor` is stored by the boss scripts (OQ-I005-15). The rows that matter for combat: Tin Doll (`MetaLeosLab` `$1E`: attack 22, defence 15, HP 89, EXP 800, script `ll_boss_tin_doll_004659`, which sets the metal class); Deathtoll in two rows, the mage (`MetaWorldOfEvil` `$09`: attack 26, defence 21, HP 99, EXP 0, flags `$0200`, special class) and the demon (`$11`: attack 28, defence `$FF`, HP 100, flags `$0201`: cannot be hit and no gauge). A boss clears `$0200` for its vulnerable phases and sets it for invulnerable ones (the Tin Doll's flower attack, Poseidon): the script, not the row, decides when the hero can hurt it. With defence 255 the only damage that reaches Deathtoll's final form is the floor of 1 per hit (2 with a bracelet on a sword hit), which is why the walkthrough calls the fight long.
+The bosses are rows like the rest, with their script doing the phases. `boss_actor` is stored by the boss scripts (OQ-I005-15). The rows that matter for combat: Tin Doll (`MetaLeosLab` `$1E`: attack 22, defence 15, HP 89, EXP 800, script `ll_boss_tin_doll`, which sets the metal class); Deathtoll in two rows, the mage (`MetaWorldOfEvil` `$09`: attack 26, defence 21, HP 99, EXP 0, flags `$0200`, special class) and the demon (`$11`: attack 28, defence `$FF`, HP 100, flags `$0201`: cannot be hit and no gauge). A boss clears `$0200` for its vulnerable phases and sets it for invulnerable ones (the Tin Doll's flower attack, Poseidon): the script, not the row, decides when the hero can hurt it. With defence 255 the only damage that reaches Deathtoll's final form is the floor of 1 per hit (2 with a bracelet on a sword hit), which is why the walkthrough calls the fight long.
 
 ### The enemy gauge
 
@@ -346,7 +346,7 @@ The EXP number is written into the actor's sprite map: the row's BCD word picks 
 | Chapter 8: Deathtoll has 100 HP, visible only in an emulator; each Phoenix 1 to 2 points | final form HP 100, no gauge (`$0001`); Phoenix damage is 1 against defence `$FF` | Agrees for HP and gauge; "1 ~ 2" is OQ-I049-3. |
 | `04-st-elles.md`: the Soul of Shield protects from the magma on Durean, and is enough against the lava bombs | `DestroyHazardsNearOrb` bursts the `$0301` bombs before they land | Agrees. |
 | `enemy-bestiary.md`: Monster Blocks 4 HP, 2 EXP | HP 4, EXP `$0003` (`MetaGrassValley` `$2E`) | **DISCREPANCY** (OQ-I049-1). |
-| `enemy-bestiary.md`: Tin Doll "Metal: No" | `ll_boss_tin_doll_004659` sets `$0400` | **DISCREPANCY** (OQ-I038-2). |
+| `enemy-bestiary.md`: Tin Doll "Metal: No" | `ll_boss_tin_doll` sets `$0400` | **DISCREPANCY** (OQ-I038-2). |
 | `enemy-bestiary.md`: Ice Crystal HP unknown, 0 EXP | HP 24, EXP `$4000`; the crystal `$0100` and its script ends it with `COP 86` | **DISCREPANCY**, explained (OQ-I033-3, OQ-I049-5). |
 | `enemy-bestiary.md`: Floating Skull 70 HP, Poseidon 70, Tin Doll 80, Demon Falcon 90; Purple Bull 23; Toy Calvary 29 | rows: 69, 79, 89, 99; 45; 24 | **DISCREPANCY** (OQ-I033-1, -2, -4). |
 

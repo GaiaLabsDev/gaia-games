@@ -61,7 +61,7 @@ Also used before branching logic to ensure the resume point is set before the sc
 
 | File | Line | Context |
 |------|------|---------|
-| `actor_04B763.asm:45` | `COP [CB]` | Render loop: mark resume before render tick |
+| `map_effect.asm:45` | `COP [CB]` | Render loop: mark resume before render tick |
 | `actor_098000.asm:28` | `COP [CB]` | NPC loop: mark resume in animation loop |
 | `actor_05F686.asm:19` | `COP [CB]` | Event actor: mark resume before processing |
 
@@ -106,7 +106,7 @@ Also used as a simple "wait one frame" between operations:
 | File | Line | Context |
 |------|------|---------|
 | `actor_04B422.asm:19` | `COP [CC]` | World map actor: yield after random positioning |
-| `actor_04B881.asm:96` | `COP [CC]` | Render actor: yield between render steps |
+| `map_weather_effect.asm:96` | `COP [CC]` | Render actor: yield between render steps |
 | `actor_06E3A9.asm:8` | `COP [CC]` | NPC: yield in idle loop |
 
 ---
@@ -143,7 +143,7 @@ Rare. Used when the script needs to jump to a specific routine after a timed del
 
 | File | Call | Context |
 |------|------|---------|
-| `actor_04B881.asm:103` | `COP [CD] ( @code_04B92C, #$0005 )` | Resume at render routine after 5 frames |
+| `map_weather_effect.asm:103` | `COP [CD] ( @code_04B92C, #$0005 )` | Resume at render routine after 5 frames |
 | `actor_04DB88.asm:89` | `COP [CD] ( @code_04DC05, #$0020 )` | Resume at cutscene handler after 32 frames |
 | `actor_04EB34.asm:35` | `COP [CD] ( @code_04EB65, #$0002 )` | Resume at prologue step after 2 frames |
 

@@ -17,7 +17,7 @@
 [`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) ·
 [`gv_prologue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm) ·
 [`gv_epilogue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) ·
-[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (`gw_npc_dog_restaurant_01B98D`, the worked example)
+[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (`gw_npc_dog_restaurant`, the worked example)
 
 ---
 
@@ -290,11 +290,11 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 ### Ending and resuming
 
-`EndDialogue` stores the line start in `text_resume_pos`, sets `vram_upload_flags` bit 0 and returns with the last text still on screen. Nothing erases the box there. A string that starts with neither `$10` nor `$01` picks up at `text_resume_pos`, which is how one speech is built from several `COP 01` strings. The box is removed by a string that ends with `[08:408]`: the shared tail `asciistring_01EC46` (`[12][::][08:408][END]`, in `gw_watching_over_world_return_prompt_texts`) and the tail of `ChestGemsFoundText` are two examples, and 11 files contain the code (OQ-I010-14, OQ-I052-3).
+`EndDialogue` stores the line start in `text_resume_pos`, sets `vram_upload_flags` bit 0 and returns with the last text still on screen. Nothing erases the box there. A string that starts with neither `$10` nor `$01` picks up at `text_resume_pos`, which is how one speech is built from several `COP 01` strings. The box is removed by a string that ends with `[08:408]`: the shared tail `gw_text_wait_and_close` (`[12][::][08:408][END]`, in `gw_watching_over_world_return_prompt_texts`) and the tail of `ChestGemsFoundText` are two examples, and 11 files contain the code (OQ-I010-14, OQ-I052-3).
 
 ### Speed: text_delay
 
-`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue_01B33A` and then 5, 1, 5, 2 and 5 in `code_01B38A`, `code_01B3DD` and `code_01B438`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene_025E98`, `code_025FF7`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
+`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue` and then 5, 1, 5, 2 and 5 in `gv_npc_lisa_epilogue_second_pass`, `gv_npc_lisa_epilogue_reunion` and `gv_npc_lisa_epilogue_answer_no`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene`, `mc_dock_dr_leo_key_handover_talk`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
 
 ---
 
@@ -308,18 +308,18 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 ### A worked example: the restaurant dog
 
-`gw_npc_dog_restaurant_01B98D` is the dog of the GreenWood restaurant; its talk script `code_01BA28` is a small program built from `COP 01`, `COP 1A` and `text_delay`. The walkthrough tells the same story: the dog offers to show the menu, the special turns out to be the hero, and he admits it was a joke (03-greenwood.md).
+`gw_npc_dog_restaurant` is the dog of the GreenWood restaurant; its talk script `gw_npc_dog_restaurant_released_talk` is a small program built from `COP 01`, `COP 1A` and `text_delay`. The walkthrough tells the same story: the dog offers to show the menu, the special turns out to be the hero, and he admits it was a joke (03-greenwood.md).
 
 | Step | Script | What happens |
 |------|--------|--------------|
-| 1 | `COP [01] &asciistring_01BA6B` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
-| 2 | `COP [1A] &ChoiceYesNoText, #02, &code_01BA64` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `code_01BA64` |
-| 3 | No: `COP [01] &asciistring_01BA8F` | a second invitation continues in the open box, then `[JMP:&asciistring_01BA6B+M]` repeats the question from the marker, and the script loops to step 2 |
-| 4 | Yes: `COP [01] &asciistring_01BAAA` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
+| 1 | `COP [01] &gw_npc_dog_restaurant_menu_ask_text` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
+| 2 | `COP [1A] &ChoiceYesNoText, #02, &gw_npc_dog_restaurant_menu_declined` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `gw_npc_dog_restaurant_menu_declined` |
+| 3 | No: `COP [01] &gw_npc_dog_restaurant_text` | a second invitation continues in the open box, then `[JMP:&gw_npc_dog_restaurant_menu_ask_text+M]` repeats the question from the marker, and the script loops to step 2 |
+| 4 | Yes: `COP [01] &gw_npc_dog_restaurant_special_text` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
 | 5 | `APUIO0` = 0, save `text_delay`, set it to 5 | the music handshake port is written around the punch line (OQ-I035-3) |
-| 6 | `COP [01] &asciistring_01BAD8` | `[10]` starts a new page: "You!", `[0E:78]` pause |
-| 7 | restore `text_delay`, `COP [01] &asciistring_01BAE1` | the dog admits the joke, `[FIN]` waits for a key |
-| 8 | `APUIO0` = 1, `COP [01] &asciistring_01BB03` | `[0E:8]`, `[10]` new page: a line about the food and drinks, then `[JMP:&asciistring_01EC46]`: wait for a key, erase the box |
+| 6 | `COP [01] &gw_npc_dog_restaurant_you_text` | `[10]` starts a new page: "You!", `[0E:78]` pause |
+| 7 | restore `text_delay`, `COP [01] &gw_npc_dog_restaurant_kidding_text` | the dog admits the joke, `[FIN]` waits for a key |
+| 8 | `APUIO0` = 1, `COP [01] &gw_npc_dog_restaurant_famous_text` | `[0E:8]`, `[10]` new page: a line about the food and drinks, then `[JMP:&gw_text_wait_and_close]`: wait for a key, erase the box |
 
 Three of the machinery's rules show here: a string that starts with `[10]` clears the box and begins a new page, a string that does not carries on in the line after the last one, and the box is closed by the shared tail, not by the script. The first page has three lines (a fourth line would still fit); the "Great!" string then adds a fourth and the following `[N]` is the one that scrolls (derived, OQ-I052-1).
 
@@ -327,7 +327,7 @@ Three of the machinery's rules show here: a string that starts with `[10]` clear
 
 **When** `Cop1A_ChoiceMenu`: 27 scripts (18 Yes / No, 6 Stay / Go back, one each of the other three). **What the player sees**: a small window with an arrow in front of one option; Up and Down move it, B confirms, Y cancels. **Why**: one command serves every question; the question itself is the `COP 01` speech before it.
 
-`Cop1A_ChoiceMenu` has three operands: `&string` (the option window), a byte option count and `&Code` (the target when the player cancels). It prints the window with `PrintTextString` (which returns X = the arrow cell of the first option), calls `RunChoiceMenu` with the count, erases the window at `text_last_window_origin` with `EraseWindowFrame`, sets `vram_upload_flags` bit 0, and either stores the chosen index in `choice_result` (`$03D0`) and skips the jump, or jumps. The script reads `choice_result` afterwards: in the example `LDA choice_result; BNE code_01BA64` treats 0 (Yes) as the fall-through.
+`Cop1A_ChoiceMenu` has three operands: `&string` (the option window), a byte option count and `&Code` (the target when the player cancels). It prints the window with `PrintTextString` (which returns X = the arrow cell of the first option), calls `RunChoiceMenu` with the count, erases the window at `text_last_window_origin` with `EraseWindowFrame`, sets `vram_upload_flags` bit 0, and either stores the chosen index in `choice_result` (`$03D0`) and skips the jump, or jumps. The script reads `choice_result` afterwards: in the example `LDA choice_result; BNE gw_npc_dog_restaurant_menu_declined` treats 0 (Yes) as the fall-through.
 
 `RunChoiceMenu` takes A = the count (the high byte is the start index) and X = the arrow cell. `BlinkChoiceCursor` draws the arrow (tile `$2B`, 24 frames on, 8 off) or a blank into the cell and its upper half. B returns carry clear (sound `$18`), Y returns carry set (sound `$07`); the arrow stays on the answer when the menu closes.
 
@@ -339,7 +339,7 @@ Three of the machinery's rules show here: a string that starts with `[10]` clear
 | `ChoiceRecordQuitText` | `$288`, 7 wide, 4 high | Record, Quit |
 | `ChoiceStayGoBackText` | `$288`, 8 wide, 4 high | Stay, Go back |
 
-The layout rule of the five strings: every window starts in column 4 and its bottom border lands on row 15 (origin row + *h* + 1); *w* is the widest option line including its leading blank (the arrow cell); *h* is two tile rows per option; options are separated by `[N][N]`; and the trailing `[CUR:c]` draws nothing, because *c* = origin + `$82` is the first arrow cell that `PrintTextString` hands back in X. The count in the COP operand must equal the number of lines; the string does not carry it. "Record / Move / Quit" is the Master's menu in Up Above (the walkthrough: the northern square lets you save and later move on, 01-in-the-beginning.md); "Stay / Go back" is used by six return prompts (for example `ms_npc_fairy_return_prompt_021EFB`).
+The layout rule of the five strings: every window starts in column 4 and its bottom border lands on row 15 (origin row + *h* + 1); *w* is the widest option line including its leading blank (the arrow cell); *h* is two tile rows per option; options are separated by `[N][N]`; and the trailing `[CUR:c]` draws nothing, because *c* = origin + `$82` is the first arrow cell that `PrintTextString` hands back in X. The count in the COP operand must equal the number of lines; the string does not carry it. "Record / Move / Quit" is the Master's menu in Up Above (the walkthrough: the northern square lets you save and later move on, 01-in-the-beginning.md); "Stay / Go back" is used by six return prompts (for example `ms_npc_fairy_return_prompt`).
 
 ### Talking: the B button
 
@@ -370,11 +370,11 @@ The layout rule of the five strings: every window starts in column 4 and its bot
 
 ### Title, intro and ending screens
 
-**When** the title actor `gv_obj_title_and_prologue_0066FC` and the ending actor `gv_obj_ending_sequence_00729D` of `gv_front_end`. **What the player sees**: the copyright block and PUSH START, then (if nobody presses Start) 14 story pages that fade in and out; at the end of the game seven ending pages, "THE END" and the credits. **Why**: story text is plain pages, so the menu renderer prints each one at a fixed BG3 position and the actor times the fades.
+**When** the title actor `gv_obj_title_and_prologue` and the ending actor `gv_obj_ending_sequence` of `gv_front_end`. **What the player sees**: the copyright block and PUSH START, then (if nobody presses Start) 14 story pages that fade in and out; at the end of the game seven ending pages, "THE END" and the credits. **Why**: story text is plain pages, so the menu renderer prints each one at a fixed BG3 position and the actor times the fades.
 
 All of it goes through `PrintTextString`: `TitlePushStartText` and `TitleCopyrightText` (with `[09]`), `TileBlockText` (the 4 × 5 block from list entries 4-8, printed by the boot actor), `IntroPage01Text` to `IntroPage14Text` (each starts with `[CUR:o]` at `$240`, `$280` or `$300` by its line count and breaks lines with `[N][N][N]`), `EndingPage1Text` to `EndingPage7Text` (720 frames per page for the first four, 1080 for the last three) and `TheEndText`. `SaveSlotMenuText` draws the file-select window; the four slot lines come from `SaveSlotLineTemplates`, which is four 20-byte strings (`[CUR]`, `[02:3]` the slot name, `[06:2,0450]` the level, `[06:1,0452]` the area column: one digit, the world number 1-7, see [save-and-load.md](save-and-load.md)).
 
-The credits are `StaffRollText`, drawn by `ScrollStaffRollText` (called with Y = the string by `gv_obj_staff_roll_007638`, which saves X itself): one line per `[N]` every 32 frames, scrolling BG3 and reusing the rows that have scrolled away. It runs with the NMI off because it calls `RunSubFrame`. The pages are not quoted in the walkthrough, which says only "Enjoy the credits" (08-world-of-evil.md); the credits have glyph runs the extractor prints as symbols (OQ-I010-11), and whether the line clear can overwrite visible text is OQ-I010-17.
+The credits are `StaffRollText`, drawn by `ScrollStaffRollText` (called with Y = the string by `gv_obj_staff_roll`, which saves X itself): one line per `[N]` every 32 frames, scrolling BG3 and reusing the rows that have scrolled away. It runs with the NMI off because it calls `RunSubFrame`. The pages are not quoted in the walkthrough, which says only "Enjoy the credits" (08-world-of-evil.md); the credits have glyph runs the extractor prints as symbols (OQ-I010-11), and whether the line clear can overwrite visible text is OQ-I010-17.
 
 ### Banners
 
@@ -390,7 +390,7 @@ Three banner strings live beside the location table and are only listed here: `L
 | Talk with B | `DispatchFieldButtons` → `RunTalkInteraction` | B talks to a person | agrees |
 | Lair count | `LairCounterText` on the pause banner | Start Button shows the number of Monster Lairs | agrees |
 | HP bar | `DrawGaugeBar`: fifty units, ten HP per colour, white at the top | the same (level-up.md) | agrees |
-| Restaurant dog | `gw_npc_dog_restaurant_01B98D`: menu, "special", "You!", and the line that admits the joke | a restaurant; the special is Soul Blazer himself; a joke | agrees |
+| Restaurant dog | `gw_npc_dog_restaurant`: menu, "special", "You!", and the line that admits the joke | a restaurant; the special is Soul Blazer himself; a joke | agrees |
 | Gems in text | `ChestGemsFoundText` prints "GEMs" | "GEMs" in chapters 05, 06 and 08 | agrees (this document writes "Gems" for the currency, as the rest of `docs/code/` does) |
 | Deathtoll | dictionary entry `$06` "Deathtole" (OQ-I010-2) | "Deathtoll" | DISCREPANCY, carried |
 | Lisa | dictionary entry `$0C` "Liesa" (OQ-I004-5) | "Lisa" | DISCREPANCY, carried |
@@ -424,4 +424,4 @@ Carried, still open: OQ-I010-1 (`text_delay` byte or word), OQ-I010-2 and OQ-I00
 - [cop/index.md](../cop/index.md): the command catalogue.
 - walkthrough/README.md: the game terms.
 - [menus-inventory-status-hud.md](menus-inventory-status-hud.md): the menus, the status screen and the HUD, which call `PrintTextString` for every window and number.
-- [spc-interface.md](spc-interface.md): the sound driver behind `BRK`, and the `APUIO0` writes around the restaurant dog's joke (`code_01BA28`).
+- [spc-interface.md](spc-interface.md): the sound driver behind `BRK`, and the `APUIO0` writes around the restaurant dog's joke (`gw_npc_dog_restaurant_released_talk`).

@@ -368,7 +368,7 @@ Every field width below was read from the consuming code. The structs had number
 | `IconTiles` | 128 | four words (top-left, top-right, bottom-left, bottom-right) | agrees |
 | `AnimStep` | 420 + 347 | duration, dx, dy, `&frame` (words) | six bytes and `&Binary` |
 | `PaletteAnimStep` | 686 | hold, `&source`, destination, length − 1, delay | agrees |
-| `HubPosition`, `IceMarker`, `PushZone` | 7, 15, 54 | actor-owned tables: `cm_data_master_move_hub_positions_0076D3` (`HubPosition`); `ms_ice_markers_summit_021FA9` and `ms_ice_markers_laynole_021FED` (`IceMarker`); `gv_push_zones_underground_west_01B042` and the other push-zone lists, `mc_deck_push_zone_records_02702B` (`PushZone`) | agrees |
+| `HubPosition`, `IceMarker`, `PushZone` | 7, 15, 54 | actor-owned tables: `cm_data_master_move_hub_positions` (`HubPosition`); `ms_ice_markers_summit` and `ms_ice_markers_laynole` (`IceMarker`); `gv_push_zones_underground_west` and the other push-zone lists, `mc_deck_push_zone_records` (`PushZone`) | agrees |
 
 The scene asset records (`asset<>`, `asset8`, `graphics`, `palette`, `tileset`, `tilemap`, `music`, `spritemap`, `meta4`) are in [scene-area-warp-loading.md](scene-area-warp-loading.md). Whether to retype `ExitRecord`, `LairRecord` and `AnimStep` is OQ-I033-10; a retype changes the extracted text only when it is lossless and was not tried.
 

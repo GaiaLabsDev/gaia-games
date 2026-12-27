@@ -6,6 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { DbRootUtils, loadGameFolder, testByteExact } from '@gaialabs/core';
+import { layoutDifferences } from '@gaialabs/analysis';
 import { checkRepository } from '../scripts/check.mjs';
 import { newGame, newRegion, readHeader, romFacts, writeFacts } from '../scripts/new.mjs';
 
@@ -33,6 +34,8 @@ for (const hi of [false, true]) test(`a new ${hi ? 'HiROM' : 'LoROM'} game passe
     for (const file of ['schema', 'LICENSE', '.gitignore']) cpSync(join(ROOT, file), join(root, file), { recursive: true });
     const { folder } = newGame(root, 'made-up', 'us', rom);
     assert.deepEqual(checkRepository(root).problems, []);
+    // npm start asks for json --format when a file is not in its layout: a new region must not need that
+    assert.deepEqual(layoutDifferences(join(folder, 'regions/us')), []);
     assert.throws(() => newGame(root, 'made-up', 'us', rom), /exists already/);
     mkdirSync(join(root, 'local'));
     writeFileSync(romPath, rom);
@@ -54,6 +57,7 @@ test('a second region takes over from the first, but not its vectors, and passes
     assert.throws(() => newRegion(root, 'made-up', 'us', jp), /has the region us already/);
     assert.throws(() => newRegion(root, 'made-up', 'jp', jp, 'eu'), /eu is not a region/);
     newRegion(root, 'made-up', 'jp', jp, 'us');
+    assert.deepEqual(layoutDifferences(join(folder, 'regions/jp')), []);
     const { extends: base, rom } = json('game.json').regions.jp, config = json('regions/jp/config.json');
     assert.deepEqual([base, rom], ['us', romFacts(jp)]);
     assert.deepEqual([config.nativeNmi, config.entryPoints, config.emulationReset, 'compression' in config], [0, [], 0x9000, false]);

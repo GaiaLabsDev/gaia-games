@@ -99,7 +99,7 @@ The event interpreter and the event scripts.
 | `event_interpreter` | $00:DD7C-$00:E017 | 668 | 3 (3 code) | EventExecute_Dispatch and the EventOp_* handlers. |
 | `event_expressions` | $00:E018-$00:E5D4 | 1469 | 4 (4 code) | Event script arithmetic. |
 | `event_scripts` | $1D:8000-$1D:D8FF | 22784 | 53 | The event scripts: the entry tables at $1D:8000 and $1D:801C, the script pool and the scripts the tables point to. |
-| `unread_tables_after_items` | $1D:F340-$1D:FFEC | 3245 | 10 | The rest of bank $1D after the item and spell tables: arrays with no reader found yet. |
+| `event_tail_tables` | $1D:F340-$1D:FFEC | 3245 | 10 | The rest of bank $1D after the item and spell tables: tables that event scripts read with the variable bank $1D. |
 
 ## system/field
 
@@ -177,7 +177,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `object_movement` | $02:F399-$02:FEE9 | 2897 | 5 (5 code) | Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point. |
 | `object_palettes` | $02:FEEA-$02:FF83 | 154 | 2 (2 code) | Object palette effects. |
 | `display_far_entries` | $02:FF84-$02:FFCE | 75 | 3 (3 code) | Far stubs at the end of bank $02. |
-| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
+| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, read by event scripts from +$38B on), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
 | `tile_rows` | $09:C000-$09:C7E1 | 2018 | 4 (4 code) | Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. |
 | `bg1_scroll` | $09:C7E2-$09:C9F7 | 534 | 1 (1 code) | BG1 scroll steps. |
 | `palette_buffers` | $09:C9F8-$09:CB13 | 284 | 2 (1 code) | Palettes at $7F:819A and $819C. |
@@ -195,7 +195,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `formation_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The tables of the formation choice (FormationSelect): roll and value thresholds, 16 formation groups, fixed formations. |
 | `monster_data` | $1E:8408-$1E:A207 | 7680 | 7 | Formation cell and chance tables, monster records and gear lists, zero fill; was display_unread_data. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
-| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 5 | Backdrop records, tile sets and blocks (BackdropLoad, BackdropDraw), display_object_descriptor_table (palette per type, CreateDisplayObject), display_object_unread_c6b8 (2624 bytes nothing reads). |
+| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 5 | Backdrop records, tile sets and blocks (BackdropLoad, BackdropDraw), display_object_descriptor_table (palette per type, CreateDisplayObject), backdrop_map_c6b8 (2624 bytes nothing reads). |
 | `display_objects` | $1E:D0F8-$1E:FFFF | 12040 | 274 | The display object scripts: display_object_pointers and the do_script records they point to. |
 
 ## system/opening

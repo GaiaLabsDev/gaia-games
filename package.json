@@ -21,6 +21,9 @@
     "snapshot": "node scripts/snapshot.mjs",
     "gate": "node scripts/gate.mjs",
     "commit": "node scripts/commit.mjs",
+    "request": "node scripts/plans.mjs request",
+    "message": "node scripts/plans.mjs message",
+    "feedback": "node scripts/plans.mjs feedback",
     "local": "node scripts/local.mjs",
     "release": "node scripts/release.mjs prepare",
     "release:check": "node scripts/release.mjs check",
@@ -31,11 +34,13 @@
     "census": "node node_modules/@gaialabs/analysis/dist/cli.mjs census",
     "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json",
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
-    "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace"
+    "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
+    "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
+    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.2.1",
-    "@gaialabs/core": "1.0.21",
+    "@gaialabs/analysis": "0.2.7",
+    "@gaialabs/core": "1.0.24",
     "ajv": "8.20.0"
   }
 }

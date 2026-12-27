@@ -1,4 +1,4 @@
-// A snapshot measures a commit, whatever lies in the folder, and leaves the folder as it is.
+// A snapshot measures a commit, whatever lies in the folder, brings the reports into dev, and leaves the work of others.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -18,19 +18,19 @@ function repository(t) {
     git('init', '-q', '-b', 'dev'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid'); git('config', 'core.autocrlf', 'false');
     for (const id of ['one', 'two']) { write(`games/${id}/game.json`, { regions: { us: {} } }); write(`games/${id}/a.json`, '1'); report(root, id, 'start'); }
     save('start'); git('branch', 'main');
-    const steps = { install() {}, check: () => ({ ok: true, out: 'fine' }), measure: (dir, env, id) => { report(dir, id, `measured ${readFileSync(join(dir, `games/${id}/a.json`), 'utf-8')}`); return { ok: true, out: '' }; } };
+    const steps = { install() {}, test: () => ({ ok: true, out: '' }), check: () => ({ ok: true, out: 'fine' }), measure: (dir, env, id) => { report(dir, id, `measured ${readFileSync(join(dir, `games/${id}/a.json`), 'utf-8')}`); return { ok: true, out: '' }; } };
     const run = (options = {}) => snapshot(root, { base: 'main', env: { ONE_US_ROM: 'x', TWO_US_ROM: 'x' }, log: text => logged.push(text), ...options, steps: { ...steps, ...options.steps } });
     const at = (ref, path) => git('show', `${ref}:${path}`), left = () => [git('worktree', 'list').split('\n').length, git('branch', '--list', 'snapshot/*')];
     return { git, write, save, report, run, at, left, root, logged };
 }
 
-test('a snapshot measures what is committed, and only what is outdated; the folder stays as it is', async t => {
+test('a snapshot measures what is committed, and only what is outdated; without a merge the folder stays as it is', async t => {
     const { git, write, save, run, at, root, left } = repository(t);
     write('games/one/a.json', '2'); save('one: work');
     write('games/one/a.json', '3'); write('games/two/a.json', '3'); git('add', 'games/two');   // two agents at work
     const before = [git('status', '--porcelain'), git('rev-parse', 'dev')];
     let local;
-    const { branch, measured } = await run({ texts: ['Co-Authored-By: X <x@example.invalid>'], steps: { install: dir => { local = dir; } } });
+    const { branch, measured } = await run({ merge: false, texts: ['Co-Authored-By: X <x@example.invalid>'], steps: { install: dir => { local = dir; } } });
     assert.deepEqual(measured, ['one']);
     assert.equal(JSON.parse(at(branch, 'metrics/one/us.json')).note, 'measured 2');
     assert.equal(at(branch, 'games/one/a.json'), '2');
@@ -38,6 +38,45 @@ test('a snapshot measures what is committed, and only what is outdated; the fold
     assert.deepEqual([git('status', '--porcelain'), git('rev-parse', 'dev')], before);
     assert.deepEqual([outdated(root, branch), existsSync(local), left()[0]], [[], false, 1]);
     await assert.rejects(run(), /there is a branch snapshot/);
+});
+
+test('the reports come back into dev, and what two agents are changing stays', async t => {
+    const { git, write, save, run, at, root, left } = repository(t);
+    write('games/one/a.json', '2'); save('one: work');
+    write('games/one/a.json', '3'); write('games/two/a.json', '3'); git('add', 'games/two');
+    const before = git('status', '--porcelain');
+    const { branch, merged } = await run();
+    assert.equal(merged, true);
+    assert.equal(git('rev-parse', 'dev'), git('rev-parse', branch), 'nobody committed: no merge commit');
+    assert.equal(JSON.parse(readFileSync(join(root, 'metrics/one/us.json'), 'utf-8')).note, 'measured 2');
+    assert.deepEqual([git('status', '--porcelain'), at('dev', 'games/one/a.json'), left()[0]], [before, '2', 1]);
+});
+
+test('an agent who commits while the snapshot runs keeps the newer report', async t => {
+    const { git, write, save, report, run, at, root } = repository(t);
+    write('games/one/a.json', '2'); write('games/two/a.json', '2'); save('work on both');
+    const { branch, merged } = await run({ steps: { check() { write('games/one/a.json', '3'); report(root, 'one', 'agent'); save('one: more work'); return { ok: true, out: '' }; } } });
+    assert.equal(merged, true);
+    assert.deepEqual(['one/us', 'one/us.history', 'two/us'].map(f => JSON.parse(at('dev', `metrics/${f}.json`)).note), ['agent', 'agent', 'measured 2']);
+    assert.deepEqual([at('dev', 'games/one/a.json'), at(branch, 'games/one/a.json'), git('status', '--porcelain')], ['3', '2', '']);
+    assert.deepEqual(outdated(root, 'dev'), []);
+});
+
+test('a report that somebody is writing is not overwritten: dev stays, and the branch too', async t => {
+    const { git, write, save, run, at, root, left, logged } = repository(t);
+    write('games/one/a.json', '2'); save('one: work'); write('metrics/one/us.json', 'being written');
+    const before = git('rev-parse', 'dev'), { branch, merged } = await run({ retry: { tries: 2, pause: 1 } });
+    assert.deepEqual([merged, git('rev-parse', 'dev'), readFileSync(join(root, 'metrics/one/us.json'), 'utf-8')], [false, before, 'being written']);
+    assert.equal(JSON.parse(at(branch, 'metrics/one/us.json')).note, 'measured 2');
+    assert.match(logged.join('\n'), /dev stays as it was.*metrics\/one\/us\.json/s);
+    assert.equal(left()[0], 1);
+});
+
+test('dev moves also when no folder has it checked out', async t => {
+    const { git, write, save, run } = repository(t);
+    write('games/one/a.json', '2'); save('one: work'); git('switch', '-q', 'main');
+    const { branch } = await run();
+    assert.equal(git('rev-parse', 'dev'), git('rev-parse', branch));
 });
 
 test('a dry run says what is outdated and makes nothing', async t => {
@@ -78,6 +117,7 @@ test('what main measured meanwhile never mixes with a report of dev, and main ca
 test('when something fails, no branch and no worktree stay', async t => {
     const { git, write, save, run, left } = repository(t);
     write('games/one/a.json', '2'); save('one: work');
+    await assert.rejects(run({ steps: { test: () => ({ ok: false, out: '# SyntaxError: no export named x\nok 1 - a\nnot ok 2 - b' }), measure: () => assert.fail('too early') } }), /tests of the scripts fail with the published packages.*\n +# SyntaxError: no export named x\n +not ok 2 - b\n/);
     await assert.rejects(run({ steps: { measure: () => ({ ok: false, out: 'bytes differ' }) } }), /could not measure with .*\n +one: bytes differ/);
     await assert.rejects(run({ steps: { check: () => ({ ok: false, out: '' }) } }), /main would refuse this/);
     await assert.rejects(run({ steps: { measure: (dir) => { writeFileSync(join(dir, 'games/one/a.json'), '9'); return { ok: true }; } } }), /more than the reports: games\/one\/a\.json/);

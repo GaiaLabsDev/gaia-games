@@ -11,7 +11,7 @@ Occupy or vacate cells in `$7FA000`, and probe terrain / blocked state. High nib
 ## Shared state
 
 - `$7FA000` — collision / occupancy map
-- `code_0AF4B6` — pixel XY → cell index
+- `MapCellOffset` — pixel XY → cell index
 - `ReadOperandByteSx16`→`E517` — signed cell offsets ×16
 - `$7F0012`/`$14` — footprint W/H when sum ≥ 3
 - `[48]`/`[49]` leave results in `$30`
@@ -61,7 +61,7 @@ CopSolidOn {
 }
 ```
 
-`code_00E257` converts sprite XY → collision index via `code_0AF4B6` (subtracts `#8`/`#16` to cell origin), then:
+`code_00E257` converts sprite XY → collision index via `MapCellOffset` (subtracts `#8`/`#16` to cell origin), then:
 
 | Footprint | Condition | Effect |
 |-----------|-----------|--------|
@@ -88,11 +88,11 @@ Often paired with `[45]` when leaving / recruiting / vanishing (110 files use bo
 | Buffer | `$7FA000` (hi nibble) |
 | Pairs with | `[45]` clear; `[17]` teleport |
 
-- **JSR:** `code_00E257` → `code_0AF4B6`
+- **JSR:** `code_00E257` → `MapCellOffset`
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:21,45,49`
   - `fathers_house/chicken_farm/actor_07A575.asm:10,34`
-  - `system/actor_0BD8F4.asm:39` — player host claims cell
+  - `system/player_actor.asm:39` — player host claims cell
 
 #### COP [45] — `solid_off` (clear actor footprint occupancy)
 
@@ -134,12 +134,12 @@ Credits puppets and cutscene actors spam `[45]` when sprites leave the stage.
 | Suggested alias | `solid_off` |
 | Inverse of | `[44]` |
 
-- **JSR:** `code_00E2D2` → `code_0AF4B6`
+- **JSR:** `code_00E2D2` → `MapCellOffset`
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:32`
   - `fathers_house/chicken_farm/actor_07A575.asm:23`
   - `credits/credits_family/actor_04D09A.asm:17,35`
-  - `system/actor_0BD8F4.asm:64` — clear when terrain says water/special
+  - `system/player_actor.asm:64` — clear when terrain says water/special
 
 #### COP [46] — `solid_on_at` (occupy cell at signed offset)
 
@@ -258,7 +258,7 @@ Does **not** treat actor solid hi-nibble as blocking (unless the low nibble is a
 Player host samples the tile underfoot to pick movement / water / special reactions:
 
 ```asm
-; system/actor_0BD8F4.asm
+; system/player_actor.asm
 COP [44]
 COP [48] ( #00, #00 )
 COP [C0] ( #FF )
@@ -270,7 +270,7 @@ CMP #$0002
 BEQ vacate_and_idle
 ```
 
-Only three sites: `actor_0BD8F4` `(#00,#00)`, and two in `chunk_0B8000` (`(#00,#00)`, `(#00,#FF)` one cell above).
+Only three sites: `player_actor` `(#00,#00)`, and two in `chunk_0B8000` (`(#00,#00)`, `(#00,#FF)` one cell above).
 
 | Item | Value |
 |------|-------|
@@ -361,6 +361,6 @@ All 9 sites immediately `LDA $30` (`BEQ` / `BNE` / `CMP #$000F`).
 | `[48]` | `sample_tile_at` | no (read lo nibble) | `$30` = terrain |
 | `[49]` | `probe_blocked` | no (read lo+hi) | `$30` = `$0F` if blocked |
 
-Shared: `$34`/`$36` pixel probe point; `code_0AF4B6` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `ReadOperandByteSx16`→`E517` (signed cell × 16).
+Shared: `$34`/`$36` pixel probe point; `MapCellOffset` index; footprint via `$7F0012`/`$14` (+ `$7F000E`/`$10` when large). Offset ops share `ReadOperandByteSx16`→`E517` (signed cell × 16).
 
 > **Neighbor family:** `[4A]`/`[4B]` use the **same cell index** but read `$7EA000` (tile id), not `$7FA000` (collision).

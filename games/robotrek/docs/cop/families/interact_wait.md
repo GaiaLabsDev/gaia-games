@@ -41,7 +41,7 @@ _Deep-audited ops: `[63]`, `[64]`_
 
 | Routine | Purpose |
 |---------|---------|
-| `code_04FC71` | Animation frame lookup and setup |
+| `NextAnimFrame` | Animation frame lookup and setup |
 
 ## Adjacency + facing algorithm
 

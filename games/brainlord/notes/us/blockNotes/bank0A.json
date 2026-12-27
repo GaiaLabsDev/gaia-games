@@ -1,0 +1,6 @@
+{
+    "chest_gfx": "Sprite tiles of the treasure chests, one sheet of 1 KB, loaded by ChestsGfxShare1 and ChestOpenedGfxShare (chests.asm); the random block fill of the third tower floor takes the same sheet.",
+    "heal_spot_gfx": "Sprite tiles of the heal spot, one sheet of 1 KB, loaded by HealSpotGfxShare (heal_spot.asm), the only routine that names it.",
+    "patrol_bumper_gfx": "Sprite tiles of the patrol bumpers, 4 bpp, 9 KB: PatrolBumperGfxShare (patrol_bumpers.asm) loads +$0000, and BossPlatinumShrineLeftGfxAlloc takes +$0C00 as a sprite sheet.",
+    "tower_toronto_rooms_gfx": "Room tiles of two places in one run, 4 bpp. +$0000-$7FFF: the four 8 KB sets of start_room and the tower rooms tower_1 to tower_4; the tower boss room takes the first two. +$7400-$D3FF: the four sets of the Toronto interiors, the weapon shop and the arena, so $7400-$7FFF serves both. Inside it, +$6800 is the graphics of a character_look entry (people), +$D000 the sprite sheet of SavePointGfxShare, and tile_upload records copy single rows from +$4080-$5180 and +$C480 for tile animations."
+}

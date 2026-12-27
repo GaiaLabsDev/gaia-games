@@ -152,7 +152,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); 
 | `WaitReturnDone` | `return_area`, `return_scene` | `return_x`, `return_y` | Writes `transition_type = $80`. |
 | `HandleFileSelectChoice` | the word `saved_scene` (`$1B90`, stored by `SaveGameToSlot` as `world_index + 1`), or `1` when `LoadGameFromSlot` returns carry set (no valid save: a new game, [save-and-load.md](save-and-load.md)) | anim 1, x `$70`, y `$60` | Same tile as the hero row of `PlacementA00S01` (7, 6). |
 | `PlayPlayerDeath` | `world_index + 1` read as a word | none (`warp_dest_*` are normally 0, so the placement position is used) | Like `SaveGameToSlot`, it reads the word at `world_index`, so the area is the byte after it (`$03BB`); see [Open questions](#open-questions). |
-| `cm_npc_master_move_to_hub_0076B2` | `$0009` | none | Master's Move: area 0, scene 9, the hub. |
+| `cm_npc_master_move_to_hub` | `$0009` | none | Master's Move: area 0, scene 9, the hub. |
 | `BootGame` | `$000C` | none | The first scene after reset (area 0, scene `$0C`). |
 
 `ChangeSceneIfRequested` is the only reader that clears `scene_next` (`STZ`). A request is therefore a one-slot mailbox: a second writer in the same frame overwrites the first.

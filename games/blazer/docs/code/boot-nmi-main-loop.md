@@ -296,7 +296,7 @@ The last transfer of the NMI. It reads `vram_write_queue` (`$1C7B`) as pairs of 
 
 | Game term in this document | Walkthrough | Result |
 |---|---|---|
-| Start press at the title leads to the file select | `01-in-the-beginning.md`: Start leads from the title to the file selection | Consistent with `gv_obj_title_start_button_006B61` (`file_select_request`) per `gv_front_end`; the file select itself is in [save-and-load.md](save-and-load.md). |
+| Start press at the title leads to the file select | `01-in-the-beginning.md`: Start leads from the title to the file selection | Consistent with `gv_obj_title_start_button` (`file_select_request`) per `gv_front_end`; the file select itself is in [save-and-load.md](save-and-load.md). |
 | Start shows the number of monster lairs | `01-in-the-beginning.md`: the lairs left in the area are shown with Start | Consistent with `HandlePauseBanner` (`lairs_left`, `LairCounterText`). |
 | B speaks to a person | `01-in-the-beginning.md`: B talks to a person | Consistent with `DispatchFieldButtons` (B: talk). |
 | Medical Herb is used automatically at 0 HP | `items.md`: restores all HP at 0 | Consistent with `CheckPlayerDeath`. |

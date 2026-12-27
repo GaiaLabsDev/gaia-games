@@ -1,30 +1,44 @@
 {
-  "format": 1,
+  "format": 2,
   "game": "terranigma",
   "region": "jp",
-  "date": "2026-12-26",
-  "folder": "f0b8de761eb22ad46c96422de80b191aa49fabd7",
-  "core": {"version":"1.0.21","build":"c5eb0bb2"},
+  "date": "2026-12-27",
+  "folder": "0a8447adb5e85ca15a217f634a148384942de215",
+  "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",
   "test": "pass",
   "mapped": {"bytes":80,"of":4194304,"binary":4194224},
-  "verified": {"bytes":80,"byTrace":0,"byReference":0,"byCheck":80,"byReview":0,"disputed":0},
+  "verified": {"bytes":80,"byTrace":0,"byReference":0,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "twin": {"with":"eu","bytes":0},
   "documented": {
+    "bytes": 0,
+    "of": 0,
+    "units": 0,
+    "ofUnits": 0,
+    "code": {"bytes":0,"of":0},
+    "data": {"bytes":0,"of":0},
+    "missing": {"name":0,"note":0,"thinNote":0,"comments":0},
+    "thin": 0,
+    "onlyName": 0,
+    "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":0,"of":133},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":0},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": {"with":"eu","shared":0,"conflicts":0},
   "groups": {
-    "system": {"bytes":4194224,"mapped":0,"verified":0,"named":0,"of":133,"noted":0,"routines":0,"reviewed":0,"parts":133,"unnamedRefs":0}
+    "system": {"bytes":4194224,"mapped":0,"verified":0,"named":0,"of":133,"noted":0,"routines":0,"reviewed":0,"parts":133,"unnamedRefs":0,"documented":0}
   },
   "lists": {
     "disputed": [],
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [],
-    "mixedFillers": []
+    "mixedFillers": [],
+    "undocumented": [],
+    "thinNotes": [],
+    "onlyName": []
   },
   "unreferenced": {"places":0,"bytes":0},
   "traces": [],

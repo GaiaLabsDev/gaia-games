@@ -1,0 +1,4 @@
+{
+    "filler_3E0000": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it.",
+    "filler_3EFFFF": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it."
+}

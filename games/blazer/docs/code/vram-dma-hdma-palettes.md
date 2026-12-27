@@ -105,9 +105,9 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$01:FB88`, `$01:FBA0` | `MagicGraphicsPointers`, `MagicPalettePointers` | Per-spell graphics and palette sources. |
 | `$01:FB2F` | `GaugeColorLadder` | 13 gauge colours by tens of HP. |
 | `$04:F258` | `AnimatedStripVramDests` | The four slots of the animated strip. |
-| `$00:EA86`, `$00:EA8B` | `gv_hdma_title_bgmode_006A86`, `gv_hdma_title_tm_006A8B` | Title split tables. |
-| `$03:B284`, `$03:B24E` | `gv_hdma_gradient_table_01B284`, `gv_hdma_gradient_table_01B24E` | Fixed-colour gradient tables. |
-| `$04:A471` | `ms_hdma_coldata_table_022471` | Mountain of Souls gradient table. |
+| `$00:EA86`, `$00:EA8B` | `gv_hdma_title_bgmode`, `gv_hdma_title_tm` | Title split tables. |
+| `$03:B284`, `$03:B24E` | `gv_hdma_gradient_table_painting`, `gv_hdma_gradient_table_castle` | Fixed-colour gradient tables. |
+| `$04:A471` | `ms_hdma_coldata_table` | Mountain of Souls gradient table. |
 | `$05:8000` | `SceneAssetLists` | The asset records; VRAM pages and palette destinations are operands. |
 
 ### State
@@ -233,9 +233,9 @@ The camera sets a request bit in `scroll_requests` (`$80` BG1 column, `$40` BG1 
 | `RestoreCgramBuffer` | all 512 bytes back from `$7E:6000` | the field after the menu |
 | `DrawGaugeBar` | one word of `GaugeColorLadder` (index floor(cur / 10) × 2) into colour 10, or colour 14 for the second bar | the HP and enemy gauges: dark blue below 50, lighter above, white from 100 |
 | the colour stepper (`NextFrameRecord`, `CopyFrameData`) | blocks from `data_anim_palette_cycles` to `$7F:offset`; a 3-byte block lands on `coldata_buffer` | colour cycling and backdrop fades of the actors that use that bank (inferred from the destination, OQ-I026-3) |
-| `gv_fx_coldata_ramp_up_006A25`, `gv_fx_coldata_ramp_down_006A40` | `coldata_buffer` = `$E0` or n, n stepping over 32 frames | the title and prologue fades |
+| `gv_fx_coldata_ramp_up`, `gv_fx_coldata_ramp_down` | `coldata_buffer` = `$E0` or n, n stepping over 32 frames | the title and prologue fades |
 | `HandleFileSelectChoice` | colour 3 (`$7F:0006`) = `$03FF` while the second prompt runs, `$7FFF` again afterwards | the prompt text changes colour (probably erase, OQ-I024-5) |
-| `mc_dream_soldier_dialogue_026A4E`, `ms_effect_hdma_coldata_gradient_022457` | colour 0 = `$2C81` or `$1C81` (both dark blue) | the dream scene's backdrop (the Dream Rod scene of the Magridd's Castle airship dock) and the Mountain of Souls backdrop |
+| `mc_dream_soldier_dialogue`, `ms_effect_hdma_coldata_gradient` | colour 0 = `$2C81` or `$1C81` (both dark blue) | the dream scene's backdrop (the Dream Rod scene of the Magridd's Castle airship dock) and the Mountain of Souls backdrop |
 
 ### The menu's save and restore
 
@@ -269,24 +269,24 @@ Two table shapes occur. A **direct** table is `[line count][data bytes]` groups 
 |-------|---------------------|-------|--------|
 | `QueueBg3ScrollHdma` | `$12` BG3VOFS (1) | direct, ROM | BG3 offset −4 / 0 / +4 over the top 48 lines (OQ-I042-1) |
 | `BuildSoulOrbCircleWindow` | `$26` `WH0`, `$27` `WH1` (2) | direct, `$7E:7000` / `$7E:7800` | window 1 as a circle of radius `$40` around the soul orb |
-| `gv_fx_hdma_title_split_006A5E` | `$05` `BGMODE`, `$2C` `TM` (2) | direct, ROM | title: 127 lines Mode 7, then 96 lines Mode 1 with BG3 |
-| `gv_fx_ending_hdma_scroll_0074E8` | `$0F` BG2HOFS (1) | direct, `$7E:7800` | ending: BG2 below the first 112 lines is cut into bands that drift at different speeds (OQ-I034-15) |
-| `gv_fx_ending_hdma_wipe_00758C` (builder `gv_fx_ending_queue_wipe_0075E7`) | `$2C` `TM` (1) | direct, `$7E:7000` | ending text curtain: layers `$17` above the line, `$13` below |
-| `we_fx_ending_tm_curtain_0055C6` | `$2C` `TM` (1) | direct | World of Evil ending: BG1 off in the first 143 lines |
-| `se_effect_seabed_wave_hdma_0FA874` | `$0D`, `$0E` (2) | indirect | seabed water shimmer, horizontal and vertical |
-| `se_effect_sanctuary_wave_hdma_0FA7C4` | `$0F` (1) | indirect | sanctuary water shimmer, horizontal |
-| `gw_effect_wave_hdma_01E9D3` | `$0D`, `$0E` (2) | indirect | Woods wave, 7 groups of 32 lines |
-| `gw_effect_water_ripple_hdma_01EAFB` | `$0F`, `$10` (2) | indirect | Lostside water ripple, 14 groups of 16 lines |
-| `we_fx_bg2_hofs_wave_01EEF3` | `$0F` (1) | indirect | World of Evil horizontal wave, 4 groups of 64 lines |
-| `we_fx_bg2_vofs_wobble_01F063` | `$10` (1) | indirect | World of Evil vertical wobble, 7 groups of 32 lines |
-| `we_fx_battle_bg2_hofs_bands_01F14F` | `$0F` (1) | direct, `$7E:7800` | Deathtoll's room: 12 BG2 bands moving with `frame_counter` |
-| `ms_effect_hdma_bg2_shear_02230A` | `$0F` (1) | direct, `$7E:7800` | Mountain of Souls (`A0BS01`): BG2 unmoved in the top 143 lines, sheared below by a ramp that follows the scroll |
-| `ms_effect_hdma_bg2_wave_02237E` | `$10` (1) | indirect | Mountain of Souls vertical ripple |
-| `ms_effect_hdma_coldata_gradient_022457` | `$32` `COLDATA` (1) | direct, ROM | Mountain of Souls backdrop gradient |
-| `gv_fx_hdma_gradient_01B273` | `$32` `COLDATA` (1) | direct, ROM | Leo's Paintings: fixed-colour gradient top to bottom |
-| `gv_fx_hdma_gradient_01B23D` | `$32` `COLDATA` (1) | direct, ROM | Underground Castle: fixed-colour gradient over the lower part of the screen |
+| `gv_fx_hdma_title_split` | `$05` `BGMODE`, `$2C` `TM` (2) | direct, ROM | title: 127 lines Mode 7, then 96 lines Mode 1 with BG3 |
+| `gv_fx_ending_hdma_scroll` | `$0F` BG2HOFS (1) | direct, `$7E:7800` | ending: BG2 below the first 112 lines is cut into bands that drift at different speeds (OQ-I034-15) |
+| `gv_fx_ending_hdma_wipe` (builder `gv_fx_ending_queue_wipe`) | `$2C` `TM` (1) | direct, `$7E:7000` | ending text curtain: layers `$17` above the line, `$13` below |
+| `we_fx_ending_tm_curtain` | `$2C` `TM` (1) | direct | World of Evil ending: BG1 off in the first 143 lines |
+| `se_effect_seabed_wave_hdma` | `$0D`, `$0E` (2) | indirect | seabed water shimmer, horizontal and vertical |
+| `se_effect_sanctuary_wave_hdma` | `$0F` (1) | indirect | sanctuary water shimmer, horizontal |
+| `gw_effect_wave_hdma` | `$0D`, `$0E` (2) | indirect | Woods wave, 7 groups of 32 lines |
+| `gw_effect_water_ripple_hdma` | `$0F`, `$10` (2) | indirect | Lostside water ripple, 14 groups of 16 lines |
+| `we_fx_bg2_hofs_wave` | `$0F` (1) | indirect | World of Evil horizontal wave, 4 groups of 64 lines |
+| `we_fx_bg2_vofs_wobble` | `$10` (1) | indirect | World of Evil vertical wobble, 7 groups of 32 lines |
+| `we_fx_battle_bg2_hofs_bands` | `$0F` (1) | direct, `$7E:7800` | Deathtoll's room: 12 BG2 bands moving with `frame_counter` |
+| `ms_effect_hdma_bg2_shear` | `$0F` (1) | direct, `$7E:7800` | Mountain of Souls (`A0BS01`): BG2 unmoved in the top 143 lines, sheared below by a ramp that follows the scroll |
+| `ms_effect_hdma_bg2_wave` | `$10` (1) | indirect | Mountain of Souls vertical ripple |
+| `ms_effect_hdma_coldata_gradient` | `$32` `COLDATA` (1) | direct, ROM | Mountain of Souls backdrop gradient |
+| `gv_fx_hdma_gradient_painting` | `$32` `COLDATA` (1) | direct, ROM | Leo's Paintings: fixed-colour gradient top to bottom |
+| `gv_fx_hdma_gradient_castle` | `$32` `COLDATA` (1) | direct, ROM | Underground Castle: fixed-colour gradient over the lower part of the screen |
 
-The second column lists PPU *registers* (`$0D` BG1HOFS, `$0E` BG1VOFS, `$0F` BG2HOFS, `$10` BG2VOFS), not DMA channels; the channels are the ones the queue hands out. The notes of the seabed and sanctuary actors say "channels `$0D` and `$0E`" and "channel `$0F`"; they are corrected in I051 (`plans/extracted-audit/edits/I051.json`). Which layer a wave moves depends on the scene: `bg_scroll_swap` exchanges the BG1 and BG2 scroll pairs in `WriteScrollRegisters`, and the Woods actor `gw_effect_wave_hdma_01E9D3` adds the BG2 scroll words (`scroll_bg2_x`, `scroll_bg2_y`) into tables for `$0D` and `$0E` (OQ-I051-7).
+The second column lists PPU *registers* (`$0D` BG1HOFS, `$0E` BG1VOFS, `$0F` BG2HOFS, `$10` BG2VOFS), not DMA channels; the channels are the ones the queue hands out. The notes of the seabed and sanctuary actors say "channels `$0D` and `$0E`" and "channel `$0F`"; they are corrected in I051 (`plans/extracted-audit/edits/I051.json`). Which layer a wave moves depends on the scene: `bg_scroll_swap` exchanges the BG1 and BG2 scroll pairs in `WriteScrollRegisters`, and the Woods actor `gw_effect_wave_hdma` adds the BG2 scroll words (`scroll_bg2_x`, `scroll_bg2_y`) into tables for `$0D` and `$0E` (OQ-I051-7).
 
 ### The soul circle windows
 
@@ -305,7 +305,7 @@ The bit layout is the standard SNES one: in `W12SEL` bit 0 inverts and bit 1 ena
 
 ### Why the title is two screens
 
-**When** the title actor has finished the zoom, until the player presses Start. **What the player sees**: the zooming Mode 7 picture with the title sprites on top, and below it the copyright line and PUSH START as text. **Why** HDMA: Mode 7 has no text layer; `gv_fx_hdma_title_split_006A5E` switches `BGMODE` from `$0F` (Mode 7) to `$09` (Mode 1 with BG3 priority) at line 127 and `TM` from `$11` (BG1 and sprites) to `$14` (BG3 and sprites), so BG3 text shows below the picture without a second layer.
+**When** the title actor has finished the zoom, until the player presses Start. **What the player sees**: the zooming Mode 7 picture with the title sprites on top, and below it the copyright line and PUSH START as text. **Why** HDMA: Mode 7 has no text layer; `gv_fx_hdma_title_split` switches `BGMODE` from `$0F` (Mode 7) to `$09` (Mode 1 with BG3 priority) at line 127 and `TM` from `$11` (BG1 and sprites) to `$14` (BG3 and sprites), so BG3 text shows below the picture without a second layer.
 
 This works because Mode 7 uses VRAM words `$0000`-`$3FFF` only (the 128 × 128 map in the low bytes, 256 characters of 64 bytes in the high bytes) and BG3 sits at `$4000`-`$5BFF`. `UpdateTitleMode7` runs at the end of every NMI in location `$10`: `BuildRotationMatrix` multiplies `m7_scale` by the sine and cosine tables with the PPU multiplier (`Mode7Multiply16x8`), `WriteMode7Matrix` writes the *previous* NMI's shadows to `M7A`-`M7D`, `M7X` and `M7Y` (the picture lags one frame), and then the new matrix is copied into the shadows. The angle `m7_angle` is never written, so the picture zooms and pans but does not rotate (OQ-I024-4). The page-`$30` sprite block of the same scene is written over words `$3000`-`$3FFF`, which are also the lower quarter of the Mode 7 map and the characters `$C0`-`$FF`; the picture only uses the top 127 lines (OQ-I051-10).
 

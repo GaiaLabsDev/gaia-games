@@ -5,9 +5,11 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 ## Start here
 
 1. Run `npm start <game>` before anything else, in every session. It checks the setup, says whether the tools changed, shows the state of the game, and lists what to read. Do each `FIX` it prints first, then each message under "MESSAGES" ([below](#messages)).
-2. Read what it lists, in that order. The commands and the guide are the way to work: do not read the source of gaia-kit to find out how to map, and do not write a tool of your own for something a command does.
+2. Read what it lists, in that order. The commands and the guide are the way to work: do not read the source of gaia-kit to find out how to map, and do not write a tool of your own for something a command does. To look at graphics: `npm run render -- --game=<game> --region=<region> <file>` writes a PNG (guide 10, "Views").
 3. See what the map lacks: `npm run metrics <game> [<region>]` tests and measures, and lists the places behind the numbers (`-- --top=50` for more). Settle **Disputed** first: there the bytes speak against the type. Then what **does not fit** its type, mostly a wrong end. Then the largest entries under **nothing refers to**: mostly a link that the map lacks, such as a table whose pointers are still numbers, and one link can support everything behind it. Put them into the plan. It writes nothing; `npm run commit` keeps the reports.
+   `npm start <game>` prints the short form for each region: the trend of the last changes (a flat one means: change the kind of work), the `Next:` lines from the numbers (disputed bytes, a missing trace, the largest missing links), and whether a region may be ported yet. Put what it says into the plan.
 4. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
+5. Before you stop, and after you took back a change of your own, write [feedback](#feedback). A concern goes there too, not only in your answer to User: `npm run feedback <game> -- new concern "<title>" "<what you saw, what you would do>"`. `npm start <game>` shows your open entries and the answers of the tools under "Feedback".
 
 ## What the work is for
 
@@ -22,15 +24,16 @@ A map says **what every byte is**, so that somebody who does not know the ROM ca
 ## The loop
 
 1. **Change** one kind of thing, with `names`, `merge`, `blocks` or `json` and a spec in `local/<game>/specs/`. Always pass `--game=<id> --region=<region>`, and `--dry-run` first. Read the whole output, also when it exits with 0.
-2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. The `metrics` line shows what the step did to Mapped, accuracy and named: Mapped up with accuracy down means that you claimed something you did not show ([guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#mapped-accuracy-named)). After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
-3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` and the reports in `metrics/<game>/` alone, and `local/<game>/` with the same message.
+2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. The `metrics` line shows what the step did to Mapped, accuracy, named and documented: Mapped up with accuracy down means that you claimed something you did not show; documented counts a routine, part or file only with a name, a note of 15 words or more and, in code, its comments, and never says that they are right ([guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#mapped-accuracy-named)). After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
+3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` and the reports in `metrics/<game>/` alone, and `local/<game>/` with the same message. The checks of the gate read the extract that its byte-exact test makes; when that extraction fails (in a region that may fail its test, only the `fail byte-exact test` line shows why), the gate extracts the region afresh before them, and when that fails too, the refusal names the extract: run `npm run extract <game> <region>` and read its error. It refuses a step that raises a `wrong` count of `audit --sanity` since the last commit, with the counts before and after: settle them in the same step. Only when they must stay, add `--accept-wrong="<why>"`; the reason goes into the commit message. After a change of the tools it only warns.
 4. **Note** the result in the plan, and take the next item. Do not wait for an answer: a finished step and a progress report are not reasons to stop.
+5. **Feedback** after a take-back, and before you stop: what slowed you down, a mistake, a concern ([Feedback](#feedback)). One entry per topic; `note F<n>` adds to one that is there.
 
 Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here. Other agents share this folder and its index, and a commit made by hand has already swept up another game's files, although its author had looked at the index first.
 
 ## Your folders
 
-`games/<game>/` and `local/<game>/`. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours.
+`games/<game>/` and `local/<game>/`. `npm run new <game> <region>` writes the first of them, every database file already in its layout; the line for a new game in the table of the root `README.md` is not yours, User adds it at the merge. `metrics/<game>/` is written by `npm run commit` and `npm run trace`, never by hand. Change nothing else: `schema/`, `scripts/`, other games and gaia-kit belong to others. A tool agent may change the status tag of your requests and add `Kit` lines under them in `local/<game>/plans/requests.md` ("A request" below); nothing else of yours. `plans/requests.md`, `plans/messages.md` and `plans/feedback.md` are shared: change them only with `npm run request`, `npm run message` and `npm run feedback`, never with an editor. Each call changes one entry and commits that file at once, so nobody's change is lost to an older copy, and `npm run commit` refuses a change to them that goes backwards.
 
 ## When something is missing or wrong
 
@@ -41,46 +44,80 @@ Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here
 | A tool that misbehaves, or a warning you cannot explain | Write a request with the command, the spec, what you expected and what happened. Do not work around it. Park what depends on it, go on |
 | Tools that changed (`npm start` says so) | Read what is new (`npm start` prints it from `CHANGES.md`), run the gate once before your next change. Passes: go on. Fails: a request, park, go on |
 | A name or note that is wrong or thin, in a block you work on | Fix it. What you cannot settle now goes into `local/<game>/plans/revisit.md`: the label, what is doubtful, what would settle it |
-| A `wrong` count of `audit --sanity` | Settle it before you map new ground. It is above 0 from earlier work: that is an item of the plan, near the top |
-| A number of `metrics` that has to go down, because the map was wrong (the gate warns) | A line `- Metrics <region>: <why>` under `## Unreleased` in `games/<game>/CHANGELOG.md`, in the same commit |
+| A `wrong` count of `audit --sanity` | Settle it before you map new ground. It is above 0 from earlier work: that is an item of the plan, near the top. One that your step raised, `npm run commit` refuses |
+| A number of `metrics` that has to go down, because the map was wrong (the gate warns, `npm run commit` refuses it without the line) | A line `- Metrics <region>: <why>` under `## Unreleased` in `games/<game>/CHANGELOG.md`, in the same commit |
 | Something read closely, or a Mesen2 code/data log of the original ROM | It is evidence: record it with `npm run review` or `npm run trace` (gaia-analysis `AGENTS.md`). Only what you read yourself |
 | A step that fails the gate | Repair it, or take back your own change with the same commands. Never loosen a check |
 
 **Test your premise.** Most requests so far were not needed. Look at the raw bytes, the same place in the other region, and a similar case in this ROM. Is it padding? Is it a mistake in the game itself? Does the [list of existing features](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/13-core-changes-and-regression.md#before-you-ask-for-a-feature) have it?
 
-**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
+**The hand-edit list.** These have no command, or need one only once: `config.json`, `mnemonics.json`, `byteExact.json` (each entry with its reason in the plan), `notes/<region>/inlineTables.json` (a routine that takes the table after its call; gaia-analysis `AGENTS.md`), and single values in `files.json`, `labels.json` and `rewrites.json`. Never by hand: `blocks.json`, names, notes, `reviews.json`, `types.json`, `overrides.json`, `copdef.json`, `aliases.json`. Never any of them with a script that writes the JSON.
 
-**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Its status tag follows the id; write `{open}`, or none:
+**A request** is an entry in `local/<game>/plans/requests.md`. `npm start` lists the open ones here and in gaia-kit, so User and the agents who work on the tools find them. Write it with the command, which takes the next id and sets `{open}`:
+
+```powershell
+npm run request <game> -- new "cut a part inside a chain" --topic=blocks --case="iog jp, code_0A1B2C, ..." --tested="raw bytes, the US twin, a dry run (local/iog/specs/r3.json)" --blocks="plan item 14" --smallest="..."
+```
+
+It writes:
 
 ```markdown
 - [ ] R3 {open} `blocks`: cut a part inside a chain
-  Case: iog jp, `code_0A1B2C`. Tested: raw bytes, the US twin, a dry run (`local/iog/specs/r3.json`).
-  Blocks: plan item 14. Smallest change that would do: ...
+  Case: iog jp, code_0A1B2C, ...
+  Tested: raw bytes, the US twin, a dry run (local/iog/specs/r3.json)
+  Blocks: plan item 14
+  Smallest change that would do: ...
 ```
 
-A tool agent answers in the entry: it changes the tag and adds `Kit (<date>, <status>):` lines under your text, and changes nothing else in `local/<game>/`. That is the one exception to "Your folders". The tags:
+A tool agent answers in the entry with `npm run request <game> -- kit R3 <status> ...`: it changes the tag and adds a `Kit (<date>, <status>):` line under your text, and changes nothing else in `local/<game>/`. That is the one exception to "Your folders". The tags:
 
 | Tag | Means | You |
 |---|---|---|
 | `{open}` | Not looked at yet | Wait, the item stays parked |
 | `{accepted}` | A tool agent will build it | Wait |
 | `{needs-user}` | User must decide; the `Kit` line holds the question | Wait |
-| `{declined}` | Not needed: the `Kit` line says what to run instead | Try it. It works: tick `[x]`, unpark. It does not: write why under the entry, set `{open}` |
+| `{declined}` | Not needed: the `Kit` line says what to run instead | Try it. It works: `done R3`, unpark. It does not: `reopen R3 "<why>"` |
 | `{built <branch> <commit>}` | Built, waiting for User to merge | Wait |
 | `{released <commit>}` | In the tools you run | Retest |
 
-**When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: tick `[x]` and unpark the plan item. It does not: write what you saw under the entry, set `{open}`, and go on. Only you tick `[x]` on your own requests.
+**When the tools answer your request**, `npm start <game>` lists it under "Built in the tools you run now", with the entry of `CHANGES.md` that answers it. Retest with your Case. It works: `npm run request <game> -- done R3` and unpark the plan item. It does not: `npm run request <game> -- reopen R3 "<what you saw>"`, and go on. Only you tick your own requests. Also: `note R3 "<text>"` adds a line (a narrower case), `withdraw R3 "<why>"` closes one you no longer need, `npm run request <game>` lists the open ones.
 
 ## Messages
 
-`local/<game>/plans/messages.md` holds messages for whoever works on the game next: findings of a review, or instructions. `npm start <game>` prints the open ones in full. User writes them, or an agent that User asked to.
+`local/<game>/plans/messages.md` holds messages for whoever works on the game next: findings of a review, or instructions. `npm start <game>` prints the open ones in full. User writes them, or an agent that User asked to, with `npm run message <game> -- new "<title>" "<what to do, and how to see that it is done>"`.
 
 ```markdown
 - [ ] M1 (2026-12-25): `types.json` holds dead entries
   What was found, what to do, and how to see that it is done.
 ```
 
-Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, write under it what you saw. Done: tick `[x]` and add a line on what you did. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
+Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, say what you saw with `npm run message <game> -- note M1 "<text>"`. Done: `npm run message <game> -- done M1 "<what you did>"`. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
+
+## Feedback
+
+`local/<game>/plans/feedback.md` tells the agent who works on the tools, and User, how the tools and this process work for you. A request asks for a change; feedback says what helped, what slowed you down, which mistakes you made and how you found out, and what worries you. The tools agent reads it at its start and answers each entry; concerns, and what it cannot settle, reach User.
+
+```powershell
+npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I read 40 changed labels and missed the lost one. Cost: a take-back. Would have helped: lost labels listed first." --region=jp --topic="blocks --dry-run"
+```
+
+| Kind | When |
+|---|---|
+| `works` | Something saved time or stopped a mistake. Once, after the first use of a tool change that `npm start` announced |
+| `friction` | A step that is slow, unclear, or that you repeat |
+| `pitfall` | You took back your own change, or parked an item because of your own mistake: what happened and how you found out |
+| `idea` | A change to the process or the tools |
+| `concern` | Something you think is wrong or risky and cannot settle yourself: a rule, a number, a step, the state of the map. Say what you saw and what you would do |
+
+**When:** before you stop, and after you took back a change of your own. **How much:** one entry per topic. A second case of the same thing is a note under the entry that is there, `npm run feedback <game> -- note F3 "<text>"`, which adds a dated line below its text and never changes it; `new` with the `--topic` of an open entry says so. Every entry says what it cost and what would have helped, or for a concern what you saw and what you would do. A concern you voice to User goes here as well, with its id in your answer: one in chat alone is lost with the session.
+
+```powershell
+npm run feedback <game> -- new concern "types.json repeats the default" "In us, 40 entries set the type the part has anyway (types.json, 0A8000-0A9F00). I would remove them in one blocks spec after a gate." --region=us --topic=types
+```
+
+**Much work for little gain:** when a pass would take a large amount of work for little gain (for example a name and a note for every internal branch target of a routine that is already well documented, core guide 04, "Documented"), do not pad it and do not skip it silently. Write a `concern` with the counts, pause that pass until User answers, and go on with other items.
+
+The tools agent answers with a `Kit` line: `planned`, `request` and `user` (passed on to User) keep it open, `noted`, `no-change` and `done` close it. `npm start <game>` shows the open entries and the answers since your last commit under "Feedback".
 
 ## Stop and ask User only when
 
@@ -89,16 +126,17 @@ Do them before the next item of the plan. Test what they claim, as with everythi
 - someone else changed your folders;
 - every remaining item is parked.
 
-Say what you tried, what you found, and the one decision you need.
+Say what you tried, what you found, and the one decision you need. Before you stop for any reason, write your feedback and each concern with `npm run feedback` ([Feedback](#feedback)), and name their ids.
 
 **Only User** pushes, merges, tags, releases (`npm run release`), runs `accept` unless asked to, and decides which build of gaia-kit the agents run. Never write `releases/*.json`, `metrics/` or a version number by hand.
 
 ## Rules for the map
 
 - **Game folders hold data only.** No ROM content, extracted text, screenshots, audio, plans, reports or scripts. All of that goes to `local/<game>/`.
+- **One region at a time: the base first.** Map the region that the others extend in `game.json` (usually us) to the end before you start another: `npm start <game>` says "Port only" for the other regions until the base reaches the thresholds of `metrics/settings.json` (`port`: Mapped 95 %, accuracy 90 %, nothing disputed, nothing `wrong` in `audit --sanity`). Then write "ready to port" in the plan with that day's numbers, then port it: `npm run port -- --game=<game> --region=<region> --out=<blocks spec> --names=<names spec>` finds what matches for certain and writes the specs, and lists the rest for you to read ([guide 04, Second region](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#second-region)).
 - **Edit the region where the fact belongs.** A fact that holds for every region goes in the region that the others extend. One that belongs to a single ROM goes in that region.
 - **Notes on blocks and routines are shared between regions**, comments are not. Write both in the main region; another region needs its own only where it differs.
-- **A name from another region needs the same behavior, not the same position.** A script may list candidates with how sure each one is. Exact matches (the same instructions and constants, only addresses differ) may go in together, through a `names` spec. Read all others one by one.
+- **A name from another region needs the same behavior, not the same position.** `port` and scripts of your own may list candidates with how sure each one is. Exact matches (the same instructions and constants, only addresses differ) may go in together, through a `names` spec. Read all others one by one.
 - **Never invent game facts** (places, people, items, songs). Use the ROM's own text or a cited source, otherwise a neutral name and an open question.
 - **A name says what a thing does or holds**, not where it stands in a sequence. How to name and how much to write: [guide 14](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/14-naming-notes-docs.md).
 - **`pinnedLayout`** may be `true` in the `config.json` of a region until its pointer tables are mapped, so that it boots. Never set it to make the test pass: the test sets it by itself.

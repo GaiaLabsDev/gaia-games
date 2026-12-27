@@ -6,7 +6,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, ut
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
-import { commit, commitGame, gateProblems, lastCommit } from '../scripts/commit.mjs';
+import { commit, commitGame, gateProblems, lastCommit, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
 import { folderId, mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
 import { openRequests, setupChecks } from '../scripts/start.mjs';
@@ -78,6 +78,19 @@ test('commit runs the gate first, records it, and commits local/<game> too', () 
     assert.throws(() => commit(root, 'one', 'm', { log, gate: () => passed }), /this is main/);
 }));
 
+test('commit refuses a requests.md written back from before, ahead of the gate', () => repository(({ root, git, write }) => {
+    const local = join(root, 'local/one'), lgit = (...args) => execFileSync('git', args, { cwd: local, encoding: 'utf-8' });
+    initLocal(root, 'one', {});
+    lgit('config', 'user.name', 'Test'); lgit('config', 'user.email', 'test@example.invalid');
+    write('local/one/plans/requests.md', '- [ ] R1 {released abc} a\n  Kit (2026-12-26, released): in dev.\n');
+    lgit('add', '.'); lgit('commit', '-qm', 'requests');
+    write('local/one/plans/requests.md', '- [ ] R1 {open} a\n'); write('games/one/a.json', '2');
+    let gated = false;
+    assert.throws(() => commit(root, 'one', 'm', { log: () => {}, gate: () => { gated = true; return passed; } }), /R1 went from \{released\} back to \{open\}[^]*npm run request/);
+    assert.equal(gated, false);
+    assert.equal(git('log', '--format=%s').trim(), 'start');
+}));
+
 test('a region that never passed may fail what failed before, and nothing else', () => {
     const gate = (us, jp) => ({ check: true, must: { us: true, jp: false }, regions: { us: { build: us }, jp: { build: jp } } });
     assert.deepEqual(gateProblems(gate(true, false), null), []);
@@ -85,6 +98,12 @@ test('a region that never passed may fail what failed before, and nothing else',
     assert.deepEqual(gateProblems(gate(true, false), gate(true, true)), ['jp: build fails, and passed at the last commit']);
     assert.deepEqual(gateProblems(gate(false, true), gate(false, true)), ['us: build fails']);
     assert.equal(gateProblems({ check: false, regions: {} }, null).length, 2);
+});
+
+test('a check that fails on an extract the gate could not make says so', () => {
+    const gate = { check: true, must: { jp: false }, regions: { jp: { test: false, merge: false, names: true } }, extracts: { jp: 'its extract x is incomplete: run npm run extract one jp and read its error' } };
+    const before = { regions: { jp: { test: false, merge: true, names: true } } };
+    assert.deepEqual(gateProblems(gate, before), ['jp: merge fails, and passed at the last commit (its extract x is incomplete: run npm run extract one jp and read its error)']);
 });
 
 test('a region must pass once it did, in a release or at a commit, with the same ROM', () => repository(({ root, write }) => {
@@ -128,6 +147,18 @@ test('a report that only differed by hand is measured again, and nothing is comm
     assert.deepEqual([git('status', '--porcelain'), lastCommit(root, 'one').commit], ['', made]);
 }));
 
+test('a metrics setback is refused until the changelog says why', () => repository(({ root, write, git }) => {
+    const grouped = (verified) => ({ ...report(), verified: { bytes: verified, disputed: 0 }, groups: { system: { mapped: 5, verified } }, lists: { disputed: [] } });
+    const log = () => {};
+    write('games/one/a.json', '2');
+    assert.ok(commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(4) } }) }));
+    write('games/one/a.json', '3');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(2) } }) }), /us: 2 fewer bytes are verified.*- Metrics us: <why>/s);
+    assert.equal(git('status', '--porcelain', '--', 'metrics').trim(), '', 'nothing written');
+    write('games/one/CHANGELOG.md', '## Unreleased\n\n- Metrics us: the table at 1F was typed as code by mistake\n');
+    assert.ok(commit(root, 'one', 'm', { log, gate: () => ({ ...passed, metrics: { us: grouped(2) } }) }));
+}));
+
 test('the metrics of the gate go into the same commit, and nobody else\'s', () => repository(({ root, write, files }) => {
     write('games/one/a.json', '2'); write('metrics/two/us.json', '{}');
     const made = commit(root, 'one', 'm', { log: () => {}, gate: () => ({ ...passed, metrics: { us: report() } }) });
@@ -145,3 +176,44 @@ test('start names what is missing, and finds open requests', () => repository(({
     assert.match(missing, /core: not installed/); assert.match(missing, /ONE_US_ROM is not set/); assert.match(missing, /History for local\/one/);
     assert.deepEqual(openRequests('# R\n- [ ] R1 a\n  text\n- [x] R2 b\n- [ ] R3 c'), ['R1 a', 'R3 c']);
 }));
+
+test('a step that raises a wrong count of audit --sanity is refused, unless --accept-wrong says why', () => repository(({ root, write, git }) => {
+    const levels = { 'runs-on': 'wrong', islands: 'read', 'dead-overrides': 'wrong' };
+    const gate = (runsOn, islands = 3) => () => ({ ...passed, sanity: { us: { counts: { 'runs-on': runsOn, islands, 'dead-overrides': 1 }, levels, binary: 0 } } });
+    const log = () => {};
+    write('games/one/a.json', '2');
+    assert.ok(commit(root, 'one', 'm', { log, gate: gate(0) }));
+    write('games/one/a.json', '3');
+    // a read count may grow while a map is made
+    assert.ok(commit(root, 'one', 'm', { log, gate: gate(0, 9) }));
+    write('games/one/a.json', '4');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: gate(2) }),
+        /us: runs-on 0 -> 2 \(wrong at the last commit: 1 dead-overrides; now: 2 runs-on, 1 dead-overrides\)\. .*--accept-wrong/);
+    assert.equal(git('status', '--porcelain', '--', 'games').trim(), 'M games/one/a.json', 'nothing committed');
+    const made = commit(root, 'one', 'one us: m\n\nCo-Authored-By: X <x@example.invalid>', { log, gate: gate(2), acceptWrong: 'two runs that end in the next bank on purpose' });
+    assert.ok(made);
+    assert.match(git('log', '-1', '--format=%B', made), /^one us: m\n\nAccepted wrong: us: runs-on 0 -> 2 .*Why: two runs that end in the next bank on purpose\n\nCo-Authored-By: X/);
+    // the next step is measured against the accepted counts
+    write('games/one/a.json', '5');
+    assert.ok(commit(root, 'one', 'm', { log, gate: gate(2) }));
+}));
+
+test('wrong counts: a check new since the last commit counts from 0; after a change of the tools only a warning', () => repository(({ root, write }) => {
+    const now = { counts: { 'runs-on': 2 }, levels: { 'runs-on': 'wrong' } };
+    assert.deepEqual(wrongSetbacks({ sanity: { eu: now } }, { sanity: { eu: { counts: {}, levels: {} } } }), ['eu: runs-on 0 -> 2 (wrong at the last commit: none; now: 2 runs-on)']);
+    assert.deepEqual(wrongSetbacks({ sanity: { eu: now } }, null), [], 'nothing to compare with');
+    const lines = [], log = line => lines.push(line), gate = n => () => ({ ...passed, sanity: { us: { counts: { 'runs-on': n }, levels: { 'runs-on': 'wrong' }, binary: 0 } } });
+    write('games/one/a.json', '2');
+    assert.ok(commit(root, 'one', 'm', { log, gate: gate(0) }));
+    const state = join(root, 'local/one/last-commit.json'), last = JSON.parse(readFileSync(state, 'utf-8'));
+    writeFileSync(state, JSON.stringify({ ...last, tools: { core: 'older', analysis: 'older' } }));
+    write('games/one/a.json', '3');
+    assert.ok(commit(root, 'one', 'm', { log, gate: gate(2) }));
+    assert.match(lines.join('\n'), /wrong count of audit --sanity went up, and the tools changed/);
+}));
+
+test('a paragraph goes before the trailers of a message', () => {
+    assert.equal(withParagraph('a\n\nCo-Authored-By: X <x>', 'p'), 'a\n\np\n\nCo-Authored-By: X <x>');
+    assert.equal(withParagraph('a\n\nbody text', 'p'), 'a\n\nbody text\n\np');
+    assert.equal(withParagraph('a', 'p'), 'a\n\np');
+});

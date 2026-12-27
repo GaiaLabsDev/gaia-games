@@ -104,7 +104,7 @@
                 "armor_table": { "start": 276628, "end": 276710, "type": "ArmorRef" },
                 "weapon_data": { "start": 276710, "end": 277250, "type": "Weapon" },
                 "armor_data": { "start": 277250, "end": 277650, "type": "Armor" },
-                "binary_043C92": { "start": 277650, "end": 278074, "type": "Binary" },
+                "script_animation_ids": { "start": 277650, "end": 278074, "type": "Word" },
                 "object_script_table": { "start": 278074, "end": 284834, "type": "ObjectScriptRef" },
                 "formula_scripts": { "start": 284834, "end": 284974, "type": "FormulaScript" },
                 "binary_04592E": { "start": 284974, "end": 285082, "type": "ObjectScriptEntry" },
@@ -143,7 +143,7 @@
         "chunk_050000": {
             "parts": {
                 "binary_050000": { "start": 327680, "end": 333824, "type": "Binary" },
-                "binary_0537DA": { "start": 341978, "end": 341980, "type": "Binary" },
+                "resource_list_0537DA": { "start": 341978, "end": 341980, "type": "Word" },
                 "binary_05555B": { "start": 349530, "end": 350049, "type": "Binary" },
                 "binary_056BBB": { "start": 355259, "end": 360448, "type": "Binary" }
             }
@@ -756,7 +756,7 @@
                 "code_0EB0CF": { "start": 962767, "end": 963846, "type": "Code" },
                 "binary_0EB506": { "start": 963846, "end": 963872, "type": "Word" },
                 "code_0EB520": { "start": 963872, "end": 963930, "type": "Code" },
-                "binary_0EB55A": { "start": 963930, "end": 964216, "type": "Binary" },
+                "character_pointers": { "start": 963930, "end": 964216, "type": "Word" },
                 "character_table": { "start": 964216, "end": 974724, "type": "Character" },
                 "binary_0EDF84": { "start": 974724, "end": 974725, "type": "Binary" },
                 "code_0EDF85": { "start": 974725, "end": 974987, "type": "Code" },
@@ -799,7 +799,6 @@
                 "code_0F9144": { "start": 1020228, "end": 1020781, "type": "Code" },
                 "binary_0F936D": { "start": 1020781, "end": 1021035, "type": "Binary" },
                 "code_0F946B": { "start": 1021035, "end": 1021728, "type": "Code" },
-                "white_colours": { "start": 1021728, "end": 1021758, "type": "Word" },
                 "code_0F973E": { "start": 1021758, "end": 1021873, "type": "Code" },
                 "is_now_level_text": { "start": 1021873, "end": 1021888, "type": "Text" },
                 "code_0F97C0": { "start": 1021888, "end": 1021953, "type": "Code" },
@@ -1003,7 +1002,7 @@
                 "binary_10D61D": { "start": 1103389, "end": 1103501, "type": "Word" },
                 "code_10D68D": { "start": 1103501, "end": 1104231, "type": "Code" },
                 "binary_10D967": { "start": 1104231, "end": 1104261, "type": "&Code" },
-                "code_10D985": { "start": 1104261, "end": 1104262, "type": "Code" },
+                "handler_list_halt": { "start": 1104261, "end": 1104262, "type": "Binary" },
                 "binary_10D986": { "start": 1104262, "end": 1104294, "type": "&Binary" },
                 "binary_10D9A6": { "start": 1104294, "end": 1104798, "type": "Binary" },
                 "code_10DB9E": { "start": 1104798, "end": 1105127, "type": "Code" },
@@ -2661,8 +2660,7 @@
         },
         "chunk_2E0000": {
             "parts": {
-                "map_tile_table": { "start": 3014656, "end": 3020896, "type": "MapTileRefHigh" },
-                "binary_2E1860": { "start": 3020896, "end": 3034720, "type": "MapTileRefLow" },
+                "map_tile_table": { "start": 3014656, "end": 3034720, "type": "MapTileRefHigh" },
                 "binary_2E4E60": { "start": 3034720, "end": 3047424, "type": "Binary" }
             }
         },

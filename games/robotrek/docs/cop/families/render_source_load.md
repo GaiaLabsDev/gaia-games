@@ -40,9 +40,9 @@ LDA [$2C] : INC $2C : AND #$00FF ; read Byte operand
 BEQ skip                          ; if 0 → no animation reset
   LDA #$0000 : STA $7F000C,X     ; clear animation ID
   STZ $10                         ; clear frame counter
-  JSL code_04FC71                 ; advance animation frame 0
+  JSL NextAnimFrame                 ; advance animation frame 0
   STZ $0E                         ; clear delay counter
-  JSL code_04FCE6                 ; read collision box from frame data
+  JSL LoadAnimFrameBox                 ; read collision box from frame data
 skip:
 LDA $2C : STA $02,S : RTI        ; set return PC, continue
 ```
@@ -56,8 +56,8 @@ LDA $2C : STA $02,S : RTI        ; set return PC, continue
 
 ### Helper functions
 
-- **`code_04FC71`** — Animation frame advance. Sets data bank to `$7F0002,X`, indexes into the spritemap table via `$7F000C,X` (anim id) and `$10` (frame counter). Reads per-frame velocity data into `$14`/`$16`/`$18`/`$1A` and frame data pointer into `$7F0004,X`. Increments `$10`.
-- **`code_04FCE6`** — Collision box setup from frame data. Reads from `$7F0004,X` (set by `code_04FC71`). Writes X offset → `$7F000E,X`, Y offset → `$7F0010,X`, width → `$7F0012,X`, height → `$7F0014,X`, scaled width → `$7F0016,X`.
+- **`NextAnimFrame`** — Animation frame advance. Sets data bank to `$7F0002,X`, indexes into the spritemap table via `$7F000C,X` (anim id) and `$10` (frame counter). Reads per-frame velocity data into `$14`/`$16`/`$18`/`$1A` and frame data pointer into `$7F0004,X`. Increments `$10`.
+- **`LoadAnimFrameBox`** — Collision box setup from frame data. Reads from `$7F0004,X` (set by `NextAnimFrame`). Writes X offset → `$7F000E,X`, Y offset → `$7F0010,X`, width → `$7F0012,X`, height → `$7F0014,X`, scaled width → `$7F0016,X`.
 
 ### Spritemap pointer distribution
 
@@ -130,7 +130,7 @@ This flag enables the bitmap rendering path. The render wait ops `[A0]`/`[A1]` c
 |------|------|---------|
 | `system/chunk_0B8000.asm:537` | `COP [C9] ( $7FD000 )` | Player host: bitmap overlay from WRAM buffer |
 | `system/chunk_038000.asm:8113` | `COP [C9] ( @rawbitmap_178000 )` | Static bitmap overlay from ROM |
-| `system/actor_0BD8F4.asm:12` | `COP [C9] ( $7FD000 )` | Dialog actor: WRAM bitmap buffer |
+| `system/player_actor.asm:12` | `COP [C9] ( $7FD000 )` | Dialog actor: WRAM bitmap buffer |
 
 ---
 

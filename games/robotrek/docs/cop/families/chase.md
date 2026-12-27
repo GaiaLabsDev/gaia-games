@@ -75,7 +75,7 @@ Unlike `[2D]`/`[2E]`, this does **not** use `$09C8` follower bits. It uses a sep
 Both allocate a slot then loop `[2F]` like wander:
 
 ```asm
-; system/actor_0BF904.asm  /  mansion_underground_storage/actor_06CEA3.asm
+; system/enemy_chaser.asm  /  mansion_underground_storage/actor_06CEA3.asm
 LDA $09E2
 CMP #$0008
 BCS fallback_wander          ; pool full → [28] instead
@@ -101,7 +101,7 @@ chase:
 | Max chasers | 8 |
 
 - **Source examples:**
-  - `system/actor_0BF904.asm:27`
+  - `system/enemy_chaser.asm:27`
   - `prinkys_mansion/mansion_underground_storage/actor_06CEA3.asm:86`
 
 ##### Related (`[2F]`–`[30]` chase / herd)
@@ -144,7 +144,7 @@ Identical pathfinding to `[2F]` (`$20` → `$09E4`, step toward player `$0BB2/$0
 ##### Sole call site
 
 ```asm
-; system/actor_0BF86C.asm — after claiming a chase slot
+; system/enemy_wander_then_chase.asm — after claiming a chase slot
 loc_0BF8F5:
     COP [72] ( #08 )
     COP [30] ( #08, #00 )    ; chase with anim base #08
@@ -154,7 +154,7 @@ loc_0BF8F5:
     BRA loc_0BF8F5
 ```
 
-Compare sibling `actor_0BF904` / storage bots which use plain `[2F]` (default anim) in the same loop shape.
+Compare sibling `enemy_chaser` / storage bots which use plain `[2F]` (default anim) in the same loop shape.
 
 | Item | Value |
 |------|-------|
@@ -162,4 +162,4 @@ Compare sibling `actor_0BF904` / storage bots which use plain `[2F]` (default an
 | Relation | Prefixed `[2F]`; requires `$20` / `$09E2` slot |
 
 - **Source examples:**
-  - `system/actor_0BF86C.asm:68` — `#08, #00`
+  - `system/enemy_wander_then_chase.asm:68` — `#08, #00`

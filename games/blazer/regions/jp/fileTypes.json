@@ -1,67 +1,14 @@
 {
-    "Bitmap": {
-        "extension": "bin",
-        "type": "Bitmap",
-        "view": {
-            "codec": "snes-planar",
-            "bpp": 4
-        }
-    },
-    "Tilemap": {
-        "extension": "map",
-        "header": 2,
-        "type": "Tilemap",
-        "view": {
-            "codec": "room-map"
-        }
-    },
-    "Tileset": {
-        "extension": "set",
-        "type": "Tileset",
-        "view": {"codec":"metatiles"}
-    },
-    "Spritemap": {
-        "extension": "spm",
-        "type": "Spritemap"
-    },
-    "Music": {
-        "extension": "bgm",
-        "type": "Music"
-    },
-    "Sound": {
-        "extension": "sfx",
-        "header": -2,
-        "type": "Sound"
-    },
-    "Unknown": {
-        "extension": "unk",
-        "type": "Unknown"
-    },
-    "Patch": {
-        "extension": "patch.asm",
-        "type": "Patch",
-        "isPatch": true
-    },
-    "Assembly": {
-        "extension": "asm",
-        "type": "Assembly",
-        "isBlock": true
-    },
-    "Palette": {
-        "extension": "pal",
-        "type": "Palette",
-        "view": {
-            "codec": "bgr555"
-        }
-    },
-    "Meta17": {
-        "extension": "dmp",
-        "header": 4,
-        "type": "Meta17"
-    },
-    "Filler": {
-        "extension": "fill",
-        "type": "Unknown",
-        "pinnedOnly": true
-    }
+    "Bitmap": { "extension": "bin", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 4 } },
+    "Tilemap": { "extension": "map", "header": 2, "type": "Tilemap", "view": { "codec": "room-map" } },
+    "Tileset": { "extension": "set", "type": "Tileset", "view": { "codec": "metatiles" } },
+    "Spritemap": { "extension": "spm", "type": "Spritemap" },
+    "Music": { "extension": "bgm", "type": "Music" },
+    "Sound": { "extension": "sfx", "header": -2, "type": "Sound" },
+    "Unknown": { "extension": "unk", "type": "Binary" },
+    "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
+    "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
+    "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
+    "Meta17": { "extension": "dmp", "header": 4, "type": "Meta17" },
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true }
 }

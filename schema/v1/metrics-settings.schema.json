@@ -59,6 +59,35 @@
       "type": "string",
       "pattern": "^\\d{4}-\\d\\d-\\d\\d$",
       "description": "Until this day, guards only warn"
+    },
+    "port": {
+      "type": "object",
+      "properties": {
+        "mapped": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Mapped, in percent"
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Accuracy, in percent"
+        },
+        "disputed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Disputed bytes, at most"
+        },
+        "wrong": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Places of level wrong in audit --sanity, at most"
+        }
+      },
+      "additionalProperties": false,
+      "description": "When npm start calls a region that others extend ready to port: these numbers or better. Missing ones take 95, 90, 0 and 0"
     }
   },
   "required": [

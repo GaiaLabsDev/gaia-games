@@ -3,6 +3,7 @@
     "294912": "audio_samples_1a_cont",
     "305269": "data_09A875",
     "307200": "sprite_frame_pointers",
+    "310272": "event_tables_09bc00",
     "311296": "BackdropBuffersInit_Entry",
     "311300": "BackdropBuffersInit",
     "311351": "BackdropPalette_LoadObject",
@@ -228,7 +229,7 @@
     "321986": "ObjectSpriteRebuild",
     "322047": "DisplayObjectPoseSet_Entry",
     "322051": "DisplayObjectPoseSet",
-    "322108": "kind_sprite_layouts",
+    "322108": "kind_sprite_layout_numbers",
     "322146": "DisplayObjectPoseShow_Entry",
     "322150": "DisplayObjectPoseShow",
     "322227": "DisplayObjectPoseShowB_Entry",
@@ -303,7 +304,7 @@
     "324928": "BattleUnitGetStatus",
     "324957": "BattleUnit0GetMonster_Entry",
     "324961": "BattleUnit0GetMonster",
-    "324987": "data_09F57B",
+    "324987": "unwritten_09F57B",
     "326912": "sprite_layouts",
     "327072": "view_layout_index"
 }

@@ -1,19 +1,26 @@
 {
+    "battle_slot_bits": "One bit per battle slot, read by slot index * 2: 0 for slot 0, then 1, 2, 4 for the next three and $100, $200, $400, $8000 for the last four. code_00FABA tests it against both bytes of $060E; code_00FB05 sets the slot's bit in $05C8 when an enemy slot starts.",
+    "cant_use_item_here_text": "Message of ItemCantBeUsedHere: the name of the item set for the Use Item button ($0676, item_names) and 'can't be used here.'",
+    "console_constants": "Words 0-8 and $0D that console strings point at when a command needs an address holding a fixed value: [TBL:@party_names,&console_constants] prints party name 0, '+2' name 1, [FIL:n,&console_constants+12] fills with $0D.",
     "enemy_names": "Console strings of the enemy names shown in battle, by enemy id.",
     "item_descriptions": "Description of each item, by item number ($0B82 or $0B9E); entry 0 is \"There's nothing there.\"",
     "item_level_names": "Level suffixes \"Lv1\", \"Lv2\" ... printed after an item name, by $0BA0.",
     "item_level_numerals": "One glyph per item level, blank for 0, then I to IX; printed after an item name.",
     "item_menu_names": "Console strings of the menus by item id, from 'Nothing' (id 0, eight spaces) through weapons, packs, boots, key items, scraps and inventions; menu command words follow.",
     "item_names": "Name of each item, by item number (entry 1 = \"Nothing\"); the text command TBL prints it from $05EA, $05EE, $0676, $0B82 or $0B9E.",
+    "item_range_base": "Base of the item range lists that follow (unk41_01C16E and the range-value lists after it): word 1 of an item's record in item_defs (GetItemDef) is an offset from here, 0 for none, and code_0BD25B walks the pairs from base + offset until $FF. Its own two bytes ($C16C, its own address) are never read as an entry.",
     "map_current_zones": "Maps with current zones (by map number, $FFFF ends the list) and the address of each map's current_zone list. Read by CurrentZonesTask.",
     "map_exit_lists": "For each map (by map number), a pointer to its list of exits (0 = none). Each exit: x, y, width, height of the rectangle in tiles; destination map (word); transition and mode (nibbles); entry x and y in tiles. An exit whose byte 6 is 0 points instead at a list of exit_choice records (event flag, map, transition, x, y): the destination depends on the story.",
+    "map_flags": "One word per map (by map number), loaded into mapFlags by LoadMapFlags. Bits read so far: 2 = the Blimb may be called (UseBlimb), 5 = the Warp System works (UseWarpSystem), 6 = Weather works (UseWeather); code of bank 08 and 0B also sets and clears bits while a map runs. The other bits are open.",
     "map_treasures": "Treasure boxes of each map (by map number; an empty list is just $FF): x, y in tiles; box number (event flag $500 + number marks it opened); contents (0 = empty, positive = item, negative = a bonus in Megs, see treasure_messages; the money of the status screen is GP ($06E6), so Megs are something else, likely the robots' program memory); an event flag (bits 0-9) that must be set before the box gives anything, 0 = none. Read at 0x0BE4D8.",
     "menu_cursor_rows_01CC99": "Cursor rows of the menus, 10 bytes each: first cell, last cell, step, row above, row below. A cell is row * 16 + column. MenuCursorLeft/Right move by the step and wrap inside the row; MenuCursorUp/Down follow the link to the row above or below (0 = the next record, $FFFF = no row) and keep the column. Menus in bank 0B start a cursor by storing a record address in $0B7E (second cursor: $0B80) and its cell in $0B7A ($0B7C).",
     "menu_help_texts": "Help lines at the bottom of the menus, by index $0BA2.",
     "move_patterns": "Pointers to the move patterns that COP commands such as set_anim_vx and set_anim_vy give an actor for x and y. A pattern is a ring of move_step records: a step in pixels (signed word) and the address of the next step. 1, 0, 0, 0 moves one pixel every 4 frames; a single step that points at itself moves at a constant speed.",
     "name_entry_prompts": "Prompts of the name entry screens (\"Enter name.\", \"Name the skill.\"), by number; printed by PrintPromptString.",
     "party_names": "Addresses of the four name buffers in RAM, 12 bytes apart: the hero ($0642) and the three robots ($064E, $065A, $0666), then an empty name. Console strings print a name with [TBL:@party_names,...].",
+    "string_list_01F624": "150 pointers ($00-$95), every one to consolestring_01F87C, the test text ABCDEFGH / IJKLMNOP. Nothing refers to the list: no TBL code of a console string and no pointer in the ROM ($F624 with bank 01/81/C1). A placeholder table, unused in the US ROM.",
     "tile_marks": "Map, x, y and a 2-bit kind per record, one bit of tileMarkFlags each; read by ApplyTileMarks. What the kinds show is open.",
     "tile_patches": "Tile changes that stay once a story bit is set (perhaps opened chests or doors; not checked in the emulator): map (bits 0-13), x and y in tiles, 4 tile bytes. One bit of tilePatchFlags per record.",
-    "treasure_messages": "Messages of treasure boxes by index $0B82: \"Found ...\" for items and \"... Megs Bonus.\" for the boxes with negative contents. Megs are not the money (that is GP, $06E6)."
+    "treasure_messages": "Messages of treasure boxes by index $0B82: \"Found ...\" for items and \"... Megs Bonus.\" for the boxes with negative contents. Megs are not the money (that is GP, $06E6).",
+    "used_key_text": "Message of UnlockTileAhead: '<hero> used Key.'"
 }

@@ -11,8 +11,21 @@
   "22": {"id":34,"parts":["&Code"]},
   "23": {"id":35,"parts":["&Code"]},
   "24": {"id":36,"parts":["Byte","Word","Byte"]},
-  "25": {"id":37,"parts":["Byte","Byte","&Code"],"conditions":[{"offset":0,"value":1026,"parts":["Byte","Byte","&Code","&Code"]},{"offset":0,"value":2052,"parts":["Byte","Byte","&Code","&Code","&Code"]},{"offset":0,"value":2054,"parts":["Byte","Byte","&Code","&Code"]},{"offset":0,"value":2048,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code"]},{"offset":0,"value":1536,"parts":["Byte","Byte","&Code","&Code","&Code","&Code"]},{"offset":0,"value":2562,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code"]},{"offset":1,"value":8,"parts":["Byte","Byte","&Code"]},{"offset":1,"value":10,"parts":["Byte","Byte","&Code","&Code"]},{"offset":1,"value":16,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code","&Code","&Code","&Code"]}]},
-  "26": {"id":38,"parts":["Byte","Byte","&Code"],"conditions":[{"offset":1,"value":2,"parts":["Byte","Byte","&Code","&Code"]},{"offset":1,"value":3,"parts":["Byte","Byte","&Code","&Code","&Code"]}]},
+  "25": {"id":37,"parts":["Byte","Byte","&Code"],"conditions":[
+    {"offset":0,"value":1026,"parts":["Byte","Byte","&Code","&Code"]},
+    {"offset":0,"value":2052,"parts":["Byte","Byte","&Code","&Code","&Code"]},
+    {"offset":0,"value":2054,"parts":["Byte","Byte","&Code","&Code"]},
+    {"offset":0,"value":2048,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code"]},
+    {"offset":0,"value":1536,"parts":["Byte","Byte","&Code","&Code","&Code","&Code"]},
+    {"offset":0,"value":2562,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code"]},
+    {"offset":1,"value":8,"parts":["Byte","Byte","&Code"]},
+    {"offset":1,"value":10,"parts":["Byte","Byte","&Code","&Code"]},
+    {"offset":1,"value":16,"parts":["Byte","Byte","&Code","&Code","&Code","&Code","&Code","&Code","&Code","&Code"]}
+  ]},
+  "26": {"id":38,"parts":["Byte","Byte","&Code"],"conditions":[
+    {"offset":1,"value":2,"parts":["Byte","Byte","&Code","&Code"]},
+    {"offset":1,"value":3,"parts":["Byte","Byte","&Code","&Code","&Code"]}
+  ]},
   "27": {"id":39,"parts":["Byte","&Code"]},
   "28": {"id":40,"parts":["Byte","Byte","Byte","Byte"]},
   "29": {"id":41,"parts":["Byte","Byte","Byte","Byte","Byte","Byte"]},
@@ -43,7 +56,9 @@
   "56": {"id":86,"parts":["Byte","&Code"]},
   "57": {"id":87,"parts":["Byte"]},
   "58": {"id":88,"parts":["Byte","&Code"]},
-  "59": {"id":89,"parts":["Word","Word"],"conditions":[{"offset":3,"value":128,"logic":"&","parts":["Word","&Code"]}]},
+  "59": {"id":89,"parts":["Word","Word"],"conditions":[
+    {"offset":3,"value":128,"logic":"&","parts":["Word","&Code"]}
+  ]},
   "61": {"id":97,"parts":["Byte","&Code"]},
   "62": {"id":98,"parts":["Word","&Code"]},
   "63": {"id":99,"parts":["&Code"]},
@@ -94,7 +109,13 @@
   "09": {"id":9,"parts":["@Code"]},
   "0A": {"id":10,"parts":["Word"]},
   "0B": {"id":11,"parts":["Word","&Code"]},
-  "0C": {"id":12,"parts":["Word","Word","&Code"],"conditions":[{"offset":3,"value":64,"parts":["Word","Word","Word","&Code"]},{"offset":4,"value":8610,"parts":["Word","Word","Word","Word","&Code"]},{"offset":4,"value":8569,"parts":["Word","Word","Word","Word","&Code"]},{"offset":4,"value":33187,"parts":["Word","Word","Word","&Code"]},{"offset":2,"value":8194,"parts":["Word","Word","Word","&Code"]}]},
+  "0C": {"id":12,"parts":["Word","Word","&Code"],"conditions":[
+    {"offset":3,"value":64,"parts":["Word","Word","Word","&Code"]},
+    {"offset":4,"value":8610,"parts":["Word","Word","Word","Word","&Code"]},
+    {"offset":4,"value":8569,"parts":["Word","Word","Word","Word","&Code"]},
+    {"offset":4,"value":33187,"parts":["Word","Word","Word","&Code"]},
+    {"offset":2,"value":8194,"parts":["Word","Word","Word","&Code"]}
+  ]},
   "0D": {"id":13,"parts":["Word"]},
   "0E": {"id":14,"parts":["Byte","Word","Word","&Code"]},
   "0F": {"id":15,"parts":["Byte","Byte","Byte","Byte","Byte","&Code"]},

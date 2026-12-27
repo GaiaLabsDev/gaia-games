@@ -1,0 +1,3 @@
+{
+    "map_anim_hidden_in_weather": "Map object of 18 spawn records (3 with a sprite setup, 15 without): plays animation 0 over and over, and hides itself (bit $2000 of $06) while flag $800F is set, the flag that UseWeather and map_weather_effect set when the weather comes on; it shows again when the flag is cleared. It rolls a random value 30 to 93 into $0E that nothing here reads. What it shows is open."
+}

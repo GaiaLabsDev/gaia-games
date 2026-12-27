@@ -138,3 +138,49 @@ export const compression = {
 
 /** View codecs by name, for `view` in files.json and fileTypes.json */
 export const codecs = { 'room-map': roomMap };
+
+/**
+ * The file pointers of the map metadata streams (`!label`), a struct member type, as `MapMetaReadPointer` ($C6:90DB)
+ * reads them. The 3 bytes are a count of 32 KB half banks above the stream's own bank (bits 15 and up) and an offset in
+ * a half bank (bits 0-14). A stream in the upper half of a bank is read through $80-$BF, one in the lower half through
+ * $C0-$FF (the scene table at $06:959C points at them so). Through $C0-$FF, and when the count passes $C0, the offset
+ * leads to the lower half of the bank; otherwise to the upper half.
+ *
+ * Only pinned builds write such a count; other rebuilds write the CPU address, for a loader that is patched to read it.
+ *
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function mapMetaPointer() {
+    const streamBank = position => ((position & 0x8000) ? 0x80 : 0xC0) | (position >> 16);
+    const decode = (value, position) => {
+        const from = streamBank(position);
+        const bank = from + (value >> 15);
+        const upper = from < 0xC0 && bank < 0xC0;
+        return (bank & 0x3F) << 16 | (upper ? 0x8000 : 0) | (value & 0x7FFF);
+    };
+    const encode = (location, position) => {
+        const from = streamBank(position);
+        const bank = location >> 16;
+        const upper = (location & 0x8000) !== 0;
+        const count = (upper ? 0x80 | bank : 0xC0 | bank) - from;
+        const value = count << 15 | (location & 0x7FFF);
+        if (count < 0 || value > 0xFFFFFF || decode(value, position) !== location) {
+            throw new Error(`No map metadata pointer at ${position.toString(16)} can reach ${location.toString(16)}`);
+        }
+        return value;
+    };
+    return {
+        size: 3,
+        target: 'Binary',
+        read(rom, position) {
+            return { target: decode(rom[position] | rom[position + 1] << 8 | rom[position + 2] << 16, position) };
+        },
+        write(target, position, context) {
+            const value = context.pinned ? encode(target.location, position) : context.address(target.location);
+            return [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF];
+        },
+    };
+}
+
+/** The value types of a region */
+export default () => ({ MapMetaPointer: mapMetaPointer() });

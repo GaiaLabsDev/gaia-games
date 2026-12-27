@@ -121,7 +121,7 @@ The same step loads the box. `SetActorAnimFrame` copies the width and height of 
 
 `RunActorList` runs the script only when the wait counter `$14` goes below 0; it always reaches `StepActorMotion`, so an actor with a waiting script still slides by its velocity (the order and the exceptions are in [actor-system.md](actor-system.md)). Two exceptions matter for physics: an actor frozen by the Psycho Sword (`$1A` bit `$0040` with hit stun) takes the `NextActor` branch and skips both script and motion, and while a sub-frame runs only actors with `$16` bit `$0010` move at all.
 
-`StepActorMotion` tests `$16` bit `$1000`. With the bit clear the actor only gets `ApplyActorVelocity`: it walks through walls, through block marks and off the map. 71 of the 469 meta types of `WorldMetaPointers` start with the bit set (the seven hero rows, `$1180`, included); the other 398 do not test a tile unless a script sets the bit (or spawns the actor with it). Scripts do toggle it: the lunging enemy `ll_enemy_toy_lunge_0FDAED` of `ll_town_models_enemies` sets it around its three lunge animations and clears it after them, and the pearl ride (`se_obj_pearl_ride_out_0F8FAB`) clears it on the hero for 432 frames (`$01B0`), so that the dolphin carries him without any tile test.
+`StepActorMotion` tests `$16` bit `$1000`. With the bit clear the actor only gets `ApplyActorVelocity`: it walks through walls, through block marks and off the map. 71 of the 469 meta types of `WorldMetaPointers` start with the bit set (the seven hero rows, `$1180`, included); the other 398 do not test a tile unless a script sets the bit (or spawns the actor with it). Scripts do toggle it: the lunging enemy `ll_enemy_toy_lunge` of `ll_town_models_enemies` sets it around its three lunge animations and clears it after them, and the pearl ride (`se_obj_pearl_ride_out`) clears it on the hero for 432 frames (`$01B0`), so that the dolphin carries him without any tile test.
 
 ### What `MoveActorWithTileCollision` does
 
@@ -246,9 +246,9 @@ A script that moves with these commands must also do its own wall test. The ice 
 
 ### Worked example: the ice
 
-`ms_obj_ice_marker_scan_021F52` watches the hero's exact pixel position against a marker list (`ms_ice_markers_summit_021FA9`, `ms_ice_markers_laynole_021FED`) and sets or clears scene flag `$0000` ("the hero is on the ice"). `ms_obj_ice_slide_022007` waits for that flag. Unless the Mushroom Shoes (item `$22`) are equipped it reads the direction of the hero's walking animation from `PlayerMoveDirByAnim` (0 up, 1 down, 2 right, 3 left), blocks the pad (`joy_block_mask |= $2F80`) and from then on, once per frame in `ms_obj_ice_slide_step_02209B`:
+`ms_obj_ice_marker_scan` watches the hero's exact pixel position against a marker list (`ms_ice_markers_summit`, `ms_ice_markers_laynole`) and sets or clears scene flag `$0000` ("the hero is on the ice"). `ms_obj_ice_slide` waits for that flag. Unless the Mushroom Shoes (item `$22`) are equipped it reads the direction of the hero's walking animation from `PlayerMoveDirByAnim` (0 up, 1 down, 2 right, 3 left), blocks the pad (`joy_block_mask |= $2F80`) and from then on, once per frame in `ms_obj_ice_slide_step`:
 
-1. when the hero is on a 16-pixel line along the direction of travel, looks for a wall: with the other axis on the grid too it asks `Cop21` / `Cop22` / `Cop23` / `Cop24`, otherwise it tests the two tiles ahead with `ms_obj_ice_tile_blocked_0221FA`;
+1. when the hero is on a 16-pixel line along the direction of travel, looks for a wall: with the other axis on the grid too it asks `Cop21` / `Cop22` / `Cop23` / `Cop24`, otherwise it tests the two tiles ahead with `ms_obj_ice_tile_blocked`;
 2. a wall (or the flag clearing) ends the slide and releases the pad;
 3. otherwise `Cop2F` shifts the hero 2 pixels in the direction.
 
@@ -256,7 +256,7 @@ So the slide is not an engine feature: it is a script that uses the same tile co
 
 ### Other direct writers
 
-`CheckPlayerTileTriggers` zeroes the hero's `$04` and `$06` when a switch, plate, chest or exit fires, so he does not walk on while the trigger plays. `EndAnimation` zeroes them at the end of an animation. The pearl ride writes `$02` and `$06` of the hero directly (`se_obj_pearl_ride_out_0F8FAB`, `se_obj_pearl_ride_back_0F8FF6`: the dolphin's y minus `$20` or plus `$10`, `$06` = −1 or 1) with his bit `$1000` cleared. The Game Genie code of the walkthrough (below) disables the tile test for all actors at once.
+`CheckPlayerTileTriggers` zeroes the hero's `$04` and `$06` when a switch, plate, chest or exit fires, so he does not walk on while the trigger plays. `EndAnimation` zeroes them at the end of an animation. The pearl ride writes `$02` and `$06` of the hero directly (`se_obj_pearl_ride_out`, `se_obj_pearl_ride_back`: the dolphin's y minus `$20` or plus `$10`, `$06` = −1 or 1) with his bit `$1000` cleared. The Game Genie code of the walkthrough (below) disables the tile test for all actors at once.
 
 ---
 
@@ -264,7 +264,7 @@ So the slide is not an engine feature: it is a script that uses the same tile co
 
 ### Push zones
 
-Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the wind of the airship are not map types. They are **push zones**: rectangles of tiles with a speed, listed per room and applied to the hero once per frame by `FinishPlayerMove`. A record is 8 bytes, `x0, x1, y0, y1` (tiles, half-open) and then the words `dx`, `dy` in pixels per frame; a first byte of `$FF` ends the list. A one-shot placement script in each room stores the address and bank of its list in `push_zone_list` and `push_zone_bank` and kills itself (`COP [86]`): `gv_obj_push_zone_setup_01AFFD` (Grass Valley: the Underground Castle and Leo's Paintings, 7 lists), `ms_obj_push_zone_setup_02220D` (Mountain of Souls, 4 lists), `mc_deck_push_zones_027019` (the airship deck, scene A13S02, list `mc_deck_push_zone_records_02702B`) and `se_obj_water_current_0FA59C` (the seabed current, list `se_push_zones_water_current_0FA5AE`). There are 13 lists and 54 records; 52 move 1 pixel per frame, two move 4.
+Conveyor belts, the current of the Seabed of St. Elles, the ice slopes and the wind of the airship are not map types. They are **push zones**: rectangles of tiles with a speed, listed per room and applied to the hero once per frame by `FinishPlayerMove`. A record is 8 bytes, `x0, x1, y0, y1` (tiles, half-open) and then the words `dx`, `dy` in pixels per frame; a first byte of `$FF` ends the list. A one-shot placement script in each room stores the address and bank of its list in `push_zone_list` and `push_zone_bank` and kills itself (`COP [86]`): `gv_obj_push_zone_setup` (Grass Valley: the Underground Castle and Leo's Paintings, 7 lists), `ms_obj_push_zone_setup` (Mountain of Souls, 4 lists), `mc_deck_push_zones` (the airship deck, scene A13S02, list `mc_deck_push_zone_records`) and `se_obj_water_current` (the seabed current, list `se_push_zones_water_current`). There are 13 lists and 54 records; 52 move 1 pixel per frame, two move 4.
 
 | Place | Records | Push | Walkthrough |
 |-------|---------|------|-------------|
@@ -323,11 +323,11 @@ Four commands compare positions rather than tiles; they are not collision, but s
 
 | Walkthrough | ROM reading | Result |
 |-------------|-------------|--------|
-| 02 Grass Valley: conveyor belts, "carpet-style conveyor belts", which can be crossed slowly against their direction | `gv_obj_push_zone_setup_01AFFD`, 35 records of 1 pixel per frame | Agrees. |
+| 02 Grass Valley: conveyor belts, "carpet-style conveyor belts", which can be crossed slowly against their direction | `gv_obj_push_zone_setup`, 35 records of 1 pixel per frame | Agrees. |
 | 04 St. Elles: a current pushes you west, holding Right only slows it | two records of `dx = −4` in `se_seabed_of_st_elles_actors`; walk step 2 | Agrees (the walk step is OQ-I032-15). |
-| 05 Mountain of Souls: slide until you hit something; Mushroom Shoes stop it on level ice; on the ice you go south without a key press | `ms_obj_ice_slide_022007`, `Cop19` on item `$22`, `Cop2F` 2 pixels per frame, wall test per tile | Agrees. |
+| 05 Mountain of Souls: slide until you hit something; Mushroom Shoes stop it on level ice; on the ice you go south without a key press | `ms_obj_ice_slide`, `Cop19` on item `$22`, `Cop2F` 2 pixels per frame, wall test per tile | Agrees. |
 | 05: the hero still slips on icy slopes and the shoes do not help on An Ice Hill | `ms_multi_area_actors` push records, `dy = +1`, no item test | Agrees. |
-| 07 Magridd's Castle: the wind on the ship pushes you back; and quickly down | `mc_deck_push_zones_027019`, 8 records of `dy = +1` | Agrees: "back" is south. |
+| 07 Magridd's Castle: the wind on the ship pushes you back; and quickly down | `mc_deck_push_zones`, 8 records of `dy = +1` | Agrees: "back" is south. |
 | items: Ice Armor protects from the fiery floors in Lostside; Elemental Mail prevents spike damage | `IsPlayerOnMetatile` callers and their item guards (`$0A`, `$0F`) | Agrees. |
 | 07: RAM address 0x008A24 = DD, or the Game Genie code 2264-6FD4 for walk-through-walls | `$00:8A24` is the high byte of the operand of `LDA $0016, X` at the top of `StepActorMotion`; `$DD` there makes the instruction read a word at `$DD16 + X` instead of the flags; whether that word has bit `$1000` clear (which would switch tile collision off for every actor) is not checked here. The Game Genie code, decoded in the standard SNES way, gives address `$04:8222`, value `$DD`, which is not `$00:8A24` | **DISCREPANCY** (OQ-I047-5): the address agrees with the code, the Game Genie code does not decode to it; and `$00:8A24` is a ROM address, not RAM. |
 

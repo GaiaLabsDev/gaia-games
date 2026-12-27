@@ -27,7 +27,7 @@ const allowed = [
     new RegExp(`^${GAME}/notes/${REGION}/(blockNotes|partNotes|comments)/bank[0-9A-F]{2}\\.json$`),
     new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*(\\.asm|\\.delta\\.json))$`),
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
-    new RegExp(`^${GAME}/notes/${REGION}/reviews\\.json$`),
+    new RegExp(`^${GAME}/notes/${REGION}/(reviews|inlineTables)\\.json$`),
     /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
@@ -64,6 +64,78 @@ const isAssetDelta = path => path.endsWith('.delta.json') && /\/patches\//.test(
 
 const count = (text, pattern) => (text.match(pattern) ?? []).length;
 
+/**
+ * The modules a JavaScript file loads: the specifiers of its `import` and `export ... from` statements and of `import(...)`,
+ * and `require` for each call of it. The source is read as tokens, so a string or a comment that holds the word
+ * `from` or `import` is not taken for one (evermore-F3: a word list with 'from', 'the' was).
+ */
+export function moduleSpecifiers(source) {
+    const tokens = [];
+    // after one of these a `/` starts a regular expression, after any other token it divides
+    const beforeRegex = /^(?:[-+*%=<>!&|^~?:;,([{}]|=>|return|typeof|instanceof|in|of|new|delete|void|throw|case|do|else|yield|await)$/;
+    const braces = [];   // per open `{`: whether it opened `${` of a template literal
+    let i = 0;
+    const templateRest = () => {
+        // from just after ` or }: to the closing ` (pushes the template) or to `${` (opens code)
+        while (i < source.length) {
+            const c = source[i];
+            if (c === '\\') { i += 2; continue; }
+            if (c === '`') { i++; tokens.push({ type: 'template' }); return; }
+            if (c === '$' && source[i + 1] === '{') { i += 2; braces.push(true); tokens.push({ type: 'punct', value: '${' }); return; }
+            i++;
+        }
+    };
+    while (i < source.length) {
+        const c = source[i];
+        if (/\s/.test(c)) { i++; continue; }
+        if (c === '/' && source[i + 1] === '/') { while (i < source.length && source[i] !== '\n') i++; continue; }
+        if (c === '/' && source[i + 1] === '*') { const end = source.indexOf('*/', i + 2); i = end < 0 ? source.length : end + 2; continue; }
+        if (c === '"' || c === "'") {
+            let value = '';
+            for (i++; i < source.length && source[i] !== c && source[i] !== '\n'; i++) value += source[i] === '\\' ? source[++i] : source[i];
+            i++;
+            tokens.push({ type: 'string', value });
+            continue;
+        }
+        if (c === '`') { i++; templateRest(); continue; }
+        if (c === '{') { braces.push(false); tokens.push({ type: 'punct', value: c }); i++; continue; }
+        if (c === '}') { i++; if (braces.pop()) templateRest(); else tokens.push({ type: 'punct', value: c }); continue; }
+        if (c === '/') {
+            const prev = tokens.at(-1);
+            if (!prev || (prev.type === 'punct' || prev.type === 'name') && beforeRegex.test(prev.value)) {
+                let inClass = false;
+                for (i++; i < source.length && source[i] !== '\n'; i++) {
+                    if (source[i] === '\\') { i++; continue; }
+                    if (source[i] === '[') inClass = true;
+                    else if (source[i] === ']') inClass = false;
+                    else if (source[i] === '/' && !inClass) break;
+                }
+                i++;
+                while (/[a-z]/i.test(source[i] ?? '')) i++;
+                tokens.push({ type: 'regex' });
+                continue;
+            }
+        }
+        const word = /^[A-Za-z_$][\w$]*|^\d[\w.]*/.exec(source.slice(i, i + 200));
+        if (word) { tokens.push({ type: 'name', value: word[0] }); i += word[0].length; continue; }
+        const punct = /^(?:=>|\?\.|\.\.\.|[^\w\s])/.exec(source.slice(i, i + 3));
+        tokens.push({ type: 'punct', value: punct[0] });
+        i += punct[0].length;
+    }
+
+    const found = [];
+    tokens.forEach((t, k) => {
+        if (t.type !== 'name') return;
+        const next = tokens[k + 1], after = tokens[k + 2], prev = tokens[k - 1];
+        if (prev?.type === 'punct' && (prev.value === '.' || prev.value === '?.')) return;   // a property: x.import, x.from
+        if (t.value === 'from' && next?.type === 'string') found.push(next.value);
+        else if (t.value === 'import' && next?.type === 'string') found.push(next.value);
+        else if (t.value === 'import' && next?.value === '(') found.push(after?.type === 'string' ? after.value : '(computed)');
+        else if (t.value === 'require' && next?.value === '(') found.push('require');
+    });
+    return found;
+}
+
 /** What is wrong with the content of a file, or null */
 export function contentProblem(path, data, romHashes = new Set()) {
     if (romHashes.has(createHash('sha1').update(data).digest('hex'))) return 'is a ROM named in a game.json';
@@ -98,16 +170,31 @@ const compile = root => {
     return name => ajv.getSchema(`gaia-games:v1/${name}`);
 };
 
-function schemaOf(path) {
+export function schemaOf(path) {
     if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
     if (isAssetDelta(path)) return 'assetDelta';
-    if (/^notes\/[^/]+\/reviews$/.test(file)) return 'reviews';
+    if (/^notes\/[^/]+\/(reviews|inlineTables)$/.test(file)) return file.split('/').at(-1);
     if (file.startsWith('notes/')) return file.includes('/comments/') ? 'notes-by-address' : 'notes-by-name';
     if (/^regions\/[^/]+\/names\//.test(file)) return 'names';
     return file.split('/').at(-1);
+}
+
+/**
+ * The schema check of the pre-commit hook for one file, as a function: (path, value) => problems, [] when it passes or
+ * has no schema. The metrics guard (test/metrics-schema.test.mjs) runs it on a report the linked tools just wrote.
+ */
+export function schemaChecker(root) {
+    const schema = compile(root);
+    return (path, value) => {
+        const name = schemaOf(path);
+        if (name === null) return [];
+        const validate = schema(name);
+        if (!validate) return [`${path}: is not a file of the format`];
+        return validate(value) ? [] : validate.errors.slice(0, 5).map(e => `${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
+    };
 }
 
 /** Rules between the files of one game */
@@ -126,7 +213,7 @@ function gameProblems(game, read, paths) {
     for (const path of paths) {
         const region = path.match(new RegExp(`^${game}/(?:regions|notes|patches)/([^/]+)/`))?.[1];
         if (region && !regions.includes(region)) problems.push(`${path}: '${region}' is not a region of game.json`);
-        if (path.startsWith(`${game}/types/`) && /\b(?:from|import)\s*\(?\s*['"](?!\.\.?\/)|\brequire\s*\(/.test(read(path).replace(/\/\*[\s\S]*?\*\//g, ''))) problems.push(`${path}: may import only files of types/, because the package has no dependencies and also runs in a browser`);
+        if (path.startsWith(`${game}/types/`) && moduleSpecifiers(read(path)).some(m => !/^\.\.?\//.test(m))) problems.push(`${path}: may import only files of types/, because the package has no dependencies and also runs in a browser`);
         if (path.startsWith(`${game}/types/`) && !manifest.code) problems.push(`${path}: code is only allowed when game.json declares it`);
     }
     if ([...paths].some(p => p.startsWith(`${game}/patches/`)) && !paths.has(`${game}/patches/LICENSE`)) bad('patches', 'needs its own LICENSE (MIT-0)');
@@ -190,7 +277,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
     for (const game of games) {
         try { for (const r of Object.values(JSON.parse(text(`${game}/game.json`)).regions)) hashes.add(r.sha1); } catch { /* reported below */ }
     }
-    const schema = compile(root);
+    const schemaProblems = schemaChecker(root);
     for (const path of [...paths].sort()) {
         if (!staged && lstatSync(join(root, path)).isSymbolicLink()) { problems.push(`${path}: is a link`); continue; }
         const data = bytes(path);
@@ -200,11 +287,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         if (!path.endsWith('.json')) continue;
         let value;
         try { value = JSON.parse(text(path)); } catch (error) { problems.push(`${path}: is not valid JSON (${error.message})`); continue; }
-        const name = schemaOf(path);
-        if (name === null) continue;
-        const validate = schema(name);
-        if (!validate) { problems.push(`${path}: is not a file of the format`); continue; }
-        if (!validate(value)) for (const e of validate.errors.slice(0, 5)) problems.push(`${path}: ${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? ` ('${e.params.additionalProperty}')` : ''}`);
+        problems.push(...schemaProblems(path, value));
     }
     for (const game of games) problems.push(...gameProblems(game, text, paths));
     for (const path of paths) {   // a report of a region that is not there would show up on the site

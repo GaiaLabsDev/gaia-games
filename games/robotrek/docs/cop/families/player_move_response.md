@@ -1,6 +1,6 @@
 # Player Move Response (`[BE]`–`[C0]`)
 
-Three opcodes that handle the player's collision response after a directional tile check (`[BA]`–`[BD]`). They set up walking animation, velocity, and direction state based on the tile type encountered. All three are **player-host exclusive** (only used in `actor_0BD8F4.asm` / `chunk_0B8000.asm`).
+Three opcodes that handle the player's collision response after a directional tile check (`[BA]`–`[BD]`). They set up walking animation, velocity, and direction state based on the tile type encountered. All three are **player-host exclusive** (only used in `player_actor.asm` / `chunk_0B8000.asm`).
 
 ## Overview
 
@@ -19,7 +19,7 @@ COP [BE] (#FF, &idle_handler); move response; branch to idle if blocked
 LDA $30 : STA $0BAC          ; dispatch on tile type (doors, stairs, etc.)
 ```
 
-The player host always follows `[BA]`/`[BB]` with `[BE]`, and `[BC]`/`[BD]` with `[BF]`. When the player is standing still (at `code_0BD937`), it calls `[C0]` instead.
+The player host always follows `[BA]`/`[BB]` with `[BE]`, and `[BC]`/`[BD]` with `[BF]`. When the player is standing still (at `PlayerCheckTile`), it calls `[C0]` instead.
 
 ---
 
@@ -54,8 +54,8 @@ The special tile handling applies stair/slope corrections: when moving horizonta
 
 | File | Line | Context |
 |------|------|---------|
-| `actor_0BD8F4.asm:144` | `COP [BE] ( #FF, &code_0BD937 )` | After `COP [BA]` (right check), `$0C = 1` |
-| `actor_0BD8F4.asm:207` | `COP [BE] ( #FF, &code_0BD937 )` | After `COP [BB]` (left check), `$0C = 0` |
+| `player_actor.asm:144` | `COP [BE] ( #FF, &PlayerCheckTile )` | After `COP [BA]` (right check), `$0C = 1` |
+| `player_actor.asm:207` | `COP [BE] ( #FF, &PlayerCheckTile )` | After `COP [BB]` (left check), `$0C = 0` |
 
 ---
 
@@ -77,8 +77,8 @@ Same flow as `[BE]` except:
 
 | File | Line | Context |
 |------|------|---------|
-| `actor_0BD8F4.asm:253` | `COP [BF] ( #FF, &code_0BD937 )` | After `COP [BC]` (up check), `$0C = 2` |
-| `actor_0BD8F4.asm:297` | `COP [BF] ( #FF, &code_0BD937 )` | After `COP [BD]` (down check), `$0C = 3` |
+| `player_actor.asm:253` | `COP [BF] ( #FF, &PlayerCheckTile )` | After `COP [BC]` (up check), `$0C = 2` |
+| `player_actor.asm:297` | `COP [BF] ( #FF, &PlayerCheckTile )` | After `COP [BD]` (down check), `$0C = 3` |
 
 ---
 
@@ -108,7 +108,7 @@ Unlike BE/BF, C0 always returns C=1 (from `code_00E420`) since there's no moveme
 
 | File | Line | Context |
 |------|------|---------|
-| `actor_0BD8F4.asm:43` | `COP [C0] ( #FF )` | In `code_0BD937` (idle handler), after `COP [44]` + `COP [48]` |
+| `player_actor.asm:43` | `COP [C0] ( #FF )` | In `PlayerCheckTile` (idle handler), after `COP [44]` + `COP [48]` |
 
 ---
 
@@ -184,9 +184,9 @@ Called when no movement is available:
 
 ## Family notes
 
-1. **Player-host exclusive**: All 5 call sites are in the player actor (`actor_0BD8F4.asm` / `chunk_0B8000.asm`). No NPC or other actor uses these ops.
+1. **Player-host exclusive**: All 5 call sites are in the player actor (`player_actor.asm` / `chunk_0B8000.asm`). No NPC or other actor uses these ops.
 
-2. **Tightly coupled to tile collision**: BE/BF always follow a `[BA]`-`[BD]` collision check. The `$30` result from the collision determines whether to walk, idle, or trigger a special tile response. C0 is the idle fallback used when the player stops at `code_0BD937`.
+2. **Tightly coupled to tile collision**: BE/BF always follow a `[BA]`-`[BD]` collision check. The `$30` result from the collision determines whether to walk, idle, or trigger a special tile response. C0 is the idle fallback used when the player stops at `PlayerCheckTile`.
 
 3. **Stair/slope handling**: The special tile path (type `#$02`) applies cross-axis velocity so the player moves diagonally on stairs. The data registers `$09F8`–`$0A00` are presumably written by the tile collision system when it encounters a stair tile.
 

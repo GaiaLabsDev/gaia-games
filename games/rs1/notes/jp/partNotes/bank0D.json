@@ -1,4 +1,5 @@
 {
     "command_pool_1a": "Bank $1A command-pool spans, $8000-$FFFF. 407 primary spans cover $8000-$FFFA; the last 5 bytes ($FFFB-$FFFF) are the first block of wrap span 408. The primary census decodes 1,020 spans into 4,337 blocks; 7 of the 39 dead spans are in this bank.",
-    "command_pool_1b": "Bank $1B command-pool spans, $8000-$FFFF. 464 primary spans cover $8042-$FFEB; $8000-$8041 is the continuation of wrap span 408 and $FFEC-$FFFF is the start of wrap span 873. 23 of the 39 dead spans are in this bank."
+    "command_pool_1b": "Bank $1B command-pool spans, $8000-$FFFF. 464 primary spans cover $8042-$FFEB; $8000-$8041 is the continuation of wrap span 408 and $FFEC-$FFFF is the start of wrap span 873. 23 of the 39 dead spans are in this bank.",
+    "text_369": "Its last byte, $3F at $1B:FFFF, is the kanji prefix K; the kanji index is the first byte of bank $1C (command_pool_1c), since TextStreamAdvance carries the stream pointer into the next bank at $8000. metrics lists the lone [3F] for that reason."
 }

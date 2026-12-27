@@ -1,0 +1,3 @@
+{
+    "32846": "WaitFrameRunTasks: one frame for code that runs outside the main loop (fades, map loads; 27 callers). Saves the task state, sets tasks 0 and 6 to code_0083F7 and code_008591, runs the queue and waits a frame, then puts CheckMapExits in task 0 and restores the rest. A, X, Y and the data bank are kept."
+}

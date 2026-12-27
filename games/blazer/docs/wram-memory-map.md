@@ -34,7 +34,7 @@ decimal.
 | `$032E` | `scene_active` | `ChangeSceneIfRequested` zeroes it at the start of a scene load and increments it when the scene is built; `RunAppearPuff` skips its work while it is 0. |
 | `$0437` | `random_mod_result` | `Cop35_RandomMod` stores its result here; scripts read it back (10 reads). |
 | `$03D0` | `choice_result` | `Cop1A_ChoiceMenu` stores the player's choice here (its only write); 25 reads test it. |
-| `$0445` | `file_select_request` | `gv_obj_title_start_button_006B61` sets it to 1 when Start is pressed on the title; the title actor of `gv_front_end` hands over to `EnterFileSelect` on it, and `engine_title_file_select` clears it once a slot is chosen ([code/save-and-load.md](code/save-and-load.md)). |
+| `$0445` | `file_select_request` | `gv_obj_title_start_button` sets it to 1 when Start is pressed on the title; the title actor of `gv_front_end` hands over to `EnterFileSelect` on it, and `engine_title_file_select` clears it once a slot is chosen ([code/save-and-load.md](code/save-and-load.md)). |
 | `$0482` | `front_end_step` | Step counter of the `gv_front_end` sequences (20 sites in that file, 2 in `engine_unreferenced_code`). Title: 0, set to 1 when the prologue starts, `$FFFF` while the title restarts (the sprite actors end on it). Ending: 0, 1 when the BG1 scroll has finished, then 2, 3 and 4 as the two ending sprites and the main actor advance the animation steps ([code/boot-nmi-main-loop.md](code/boot-nmi-main-loop.md)). |
 
 ## 3. Scene, area, scrolling and player

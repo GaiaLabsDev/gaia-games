@@ -98,7 +98,7 @@ Unlike `[A2]` (main chain head), `[A9]` does **not** force `$06 |= #$2000`. Howe
 ### Usage (14 sites)
 
 Primary use cases:
-- **Player host actor** (`actor_0BD8F4` / `chunk_0B8000`): spawns render-priority processes for screen transitions (enter house, exit area), interrupt handler setup, and visual effects. 8 of 14 sites.
+- **Player host actor** (`player_actor` / `chunk_0B8000`): spawns render-priority processes for screen transitions (enter house, exit area), interrupt handler setup, and visual effects. 8 of 14 sites.
 - **Battle system** (`chunk_038000` / `chunk_008000`): spawns combat helper processes with `#$2001` flags (bit `#$0001` may signal battle-mode). 4 sites.
 - **Reward system** (`chunk_0B8000`): spawns item acquisition display processes. 2 sites.
 

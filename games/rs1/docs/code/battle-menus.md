@@ -12,12 +12,15 @@ Each battle unit is a record of $100 bytes at $7F:6000 (the party units are the 
 
 | Offset | Meaning |
 |---|---|
+| +$0C-$0D | Status word, as party record +$0C (`event_unit_status_get` copies it to $137D) |
+| +$0E-$0F | Current HP (`event_unit_hp_subtract`) |
 | +$45-$62 | 15 item slots (item, count) |
+| +$6C-$6D | Screen position in tiles, column then row: StatusIconAdd takes the low 5 bits of each, times 8; `event_script_0E8183` sets the place +$70 to (column - $12) / 4 at battle start |
 | +$70 | Place in the formation (low 4 bits; BattleUnitPlace) |
 | +$71-$74 | The action being chosen: command or item, technique, target, page or slot |
 | +$7B-$7D | A saved action, copied back for commands $7B and $7C |
 
-records.json names these bytes as the record `battleUnit` (itemSlots, place, action, actionTechnique, actionTarget, actionSlot, savedAction, savedTechnique, savedTarget). Where the code sets the low byte of the pointer $1C or loads Y right after BattleUnitPointer, the operand prints as the field (`LDA #$RB_battleUnit_action`). Code that first copies the pointer to $123E or $1241 and adds the offset (`ADC #$72`) still shows the number.
+records.json names these bytes as the record `battleUnit` (itemSlots, place, action, actionTechnique, actionTarget, actionSlot, savedAction, savedTechnique, savedTarget, and since r232 status, hp, screenTile). Where the code sets the low byte of the pointer $1C or loads Y right after BattleUnitPointer, the operand prints as the field (`LDA #$RB_battleUnit_action`). Code that first copies the pointer to $123E or $1241 and adds the offset (`ADC #$72`) still shows the number.
 
 ```mermaid
 flowchart TD

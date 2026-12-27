@@ -1,3 +1,3 @@
 {
-    "binary_030000": "Display texts, most of them dictionary-packed, reached through text_pointer_table ($91:D000; bit 23 of a pointer marks a packed text). Kept Binary on purpose until request R2 is answered: the packing cannot be expressed byte-exact with the current string types. Format in local/evermore/plans/requests.md R2; decoder local/evermore/scripts/analysis/text-decode.mjs."
+    "binary_030000": "Display texts, reached through text_pointer_table ($91:D000). Those whose pointer has bit 23 set are packed and read as string type PackedText (delimiter §), whose codec EvermoreText in types/index.mjs unpacks them and packs them again as the game did; the others are plain, string type Text. Each packed text is followed by one 0 byte that the reader never reaches, kept with the text. Bytes 5B, 7B and 7D print as [5B], [7B] and [7D]: in the texts 7B and 7D enclose a name (\"[7B]real[7D]\"), and the font glyphs are not checked."
 }

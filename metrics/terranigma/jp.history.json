@@ -3,6 +3,7 @@
   "game": "terranigma",
   "region": "jp",
   "entries": [
-    {"date":"2026-12-26","folder":"2cc41eb9a73756a8ab17c507729dc279ecdcd17c","stage":"setup","test":"pass","mapped":80,"of":4194304,"binary":4194224,"verified":80,"disputed":0,"named":0,"labels":133,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-26","folder":"2cc41eb9a73756a8ab17c507729dc279ecdcd17c","stage":"setup","test":"pass","mapped":80,"of":4194304,"binary":4194224,"verified":80,"disputed":0,"named":0,"labels":133,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-27","folder":"a4715ce4fe25fd5a04b167784a8296ba528d326b","stage":"setup","test":"pass","mapped":80,"of":4194304,"binary":4194224,"verified":80,"disputed":0,"named":0,"labels":133,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0}
   ]
 }

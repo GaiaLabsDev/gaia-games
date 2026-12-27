@@ -7,7 +7,11 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1, or 2 from the analysis that measures Documented (documented.bytes and its lists)"
     },
     "game": {
       "$ref": "gaia-games:v1/common#/$defs/region"
@@ -126,6 +130,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "byTwin": {
+          "description": "Same bytes or code as in the region this one extends, with the same type, verified there. Missing in reports from before gaia-analysis 0.2.4",
+          "type": "integer",
+          "minimum": 0
+        },
         "disputed": {
           "type": "integer",
           "minimum": 0
@@ -140,6 +149,47 @@
         "disputed"
       ],
       "additionalProperties": false
+    },
+    "twin": {
+      "description": "The region whose evidence counts here (`byTwin`), or why it does not. Null: this one extends none",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with": {
+              "$ref": "gaia-games:v1/common#/$defs/region"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "with",
+            "bytes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with": {
+              "$ref": "gaia-games:v1/common#/$defs/region"
+            },
+            "skipped": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "with",
+            "skipped"
+          ],
+          "additionalProperties": false
+        }
+      ]
     },
     "documented": {
       "type": "object",
@@ -212,6 +262,118 @@
             "agents"
           ],
           "additionalProperties": false
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Format 2: mapped bytes whose narrowest unit has a name, a note above the floor and its comments"
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ofUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "code": {
+          "type": "object",
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "bytes",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "bytes",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        "missing": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "thinNote": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "comments": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name",
+            "note",
+            "thinNote",
+            "comments"
+          ],
+          "additionalProperties": false
+        },
+        "thin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rule": {
+          "type": "object",
+          "properties": {
+            "noteWords": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "commentEvery": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "commentFrom": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "noteWords",
+            "commentEvery",
+            "commentFrom"
+          ],
+          "additionalProperties": false
+        },
+        "onlyName": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -294,6 +456,11 @@
           "unnamedRefs": {
             "type": "integer",
             "minimum": 0
+          },
+          "documented": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Format 2: documented bytes of the group"
           }
         },
         "required": [
@@ -437,6 +604,158 @@
             "minLength": 1,
             "maxLength": 400
           }
+        },
+        "undocumented": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "thinNotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "onlyName": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "fillerChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "counted": {
+                "type": "boolean"
+              },
+              "traces": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                }
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "name",
+              "bytes",
+              "counted",
+              "traces",
+              "why"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -502,5 +821,29 @@
     "traces",
     "cells"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "format": {
+        "const": 2
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "documented": {
+        "required": [
+          "bytes",
+          "of",
+          "units",
+          "ofUnits",
+          "code",
+          "data",
+          "missing",
+          "thin",
+          "rule"
+        ]
+      }
+    }
+  }
 }

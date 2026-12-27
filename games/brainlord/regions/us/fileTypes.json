@@ -1,123 +1,24 @@
 {
-    "Bitmap": {
-        "extension": "bin",
-        "type": "Bitmap",
-        "compressed": true,
-        "view": {
-            "codec": "snes-planar",
-            "bpp": 4
-        }
-    },
-    "BitmapRaw": {
-        "extension": "raw.bin",
-        "type": "Bitmap",
-        "view": {
-            "codec": "snes-planar",
-            "bpp": 4
-        }
-    },
-    "Tilemap": {
-        "extension": "map",
-        "header": 2,
-        "type": "Tilemap",
-        "compressed": true
-    },
-    "Tileset": {
-        "extension": "set",
-        "type": "Tileset",
-        "compressed": true
-    },
-    "Spritemap": {
-        "extension": "sprite.asm",
-        "type": "Spritemap",
-        "compressed": true,
-        "struct": "&sprite_set",
-        "base": 16384
-    },
-    "Music": {
-        "extension": "bgm",
-        "type": "Music"
-    },
-    "Sound": {
-        "extension": "sfx",
-        "header": -2,
-        "type": "Sound"
-    },
-    "DemoInput": {
-        "extension": "input",
-        "type": "Binary"
-    },
-    "Unknown": {
-        "extension": "unk",
-        "type": "Binary"
-    },
-    "Patch": {
-        "extension": "patch.asm",
-        "type": "Patch",
-        "isPatch": true
-    },
-    "Assembly": {
-        "extension": "asm",
-        "type": "Assembly",
-        "isBlock": true
-    },
-    "Palette": {
-        "extension": "pal",
-        "type": "Palette",
-        "view": {
-            "codec": "bgr555"
-        }
-    },
-    "Meta17": {
-        "extension": "dmp",
-        "header": 4,
-        "type": "Meta17",
-        "compressed": true
-    },
-    "Sample": {
-        "extension": "brr",
-        "type": "Binary"
-    },
-    "Song": {
-        "extension": "song",
-        "type": "Binary"
-    },
-    "SoundDriver": {
-        "extension": "spc.bin",
-        "type": "Binary"
-    },
-    "SoundEffect": {
-        "extension": "effect",
-        "type": "Binary"
-    },
-    "RoomMap": {
-        "extension": "rmap",
-        "type": "Binary",
-        "compressed": true,
-        "compression": "WordRLE"
-    },
-    "Mode7Map": {
-        "extension": "m7map",
-        "type": "Binary",
-        "view": {
-            "codec": "mode7-map",
-            "width": 64
-        }
-    },
-    "Metatiles": {
-        "extension": "mtl",
-        "type": "Binary"
-    },
-    "CellTiles": {
-        "extension": "ctl",
-        "type": "Binary",
-        "view": {
-            "codec": "snes-tilemap",
-            "width": 32
-        }
-    },
-    "CellProps": {
-        "extension": "cpr",
-        "type": "Binary"
-    }
+    "Bitmap": { "extension": "bin", "type": "Bitmap", "compressed": true, "view": { "codec": "snes-planar", "bpp": 4 } },
+    "BitmapRaw": { "extension": "raw.bin", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 4 } },
+    "Tilemap": { "extension": "map", "header": 2, "type": "Tilemap", "compressed": true },
+    "Tileset": { "extension": "set", "type": "Tileset", "compressed": true },
+    "Spritemap": { "extension": "sprite.asm", "type": "Spritemap", "compressed": true, "struct": "&sprite_set", "base": 16384 },
+    "Music": { "extension": "bgm", "type": "Music" },
+    "Sound": { "extension": "sfx", "header": -2, "type": "Sound" },
+    "DemoInput": { "extension": "input", "type": "Binary" },
+    "Unknown": { "extension": "unk", "type": "Binary" },
+    "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
+    "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
+    "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
+    "Meta17": { "extension": "dmp", "header": 4, "type": "Meta17", "compressed": true },
+    "Sample": { "extension": "brr", "type": "Sound" },
+    "Song": { "extension": "song", "type": "Music" },
+    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" },
+    "SoundEffect": { "extension": "effect", "type": "Sound" },
+    "RoomMap": { "extension": "rmap", "type": "Tilemap", "compressed": true, "compression": "WordRLE" },
+    "Mode7Map": { "extension": "m7map", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 64 } },
+    "Metatiles": { "extension": "mtl", "type": "Tileset" },
+    "CellTiles": { "extension": "ctl", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } },
+    "CellProps": { "extension": "cpr", "type": "Binary" }
 }

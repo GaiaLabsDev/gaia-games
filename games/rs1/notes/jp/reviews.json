@@ -1,0 +1,68 @@
+{
+  "actor_row_script_no_actor": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "48150e183be4"
+  },
+  "actor_row_script_pointers": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "c3e97b24e669"
+  },
+  "actor_row_scripts": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "a00ae42f66b3"
+  },
+  "start_script_3_01": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "49008bd9f1e3"
+  },
+  "start_script_3_02": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "1f6673201448"
+  },
+  "start_scripts_3": {
+    "by": "claude-mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "8d5ce92a3921"
+  }
+}

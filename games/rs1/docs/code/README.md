@@ -16,6 +16,7 @@ Romancing SaGa (Japan, revision 1) is a 1 MB LoROM game. This folder explains ho
 | Sound | [sound.md](sound.md) | audio_service |
 | Saving | [saving.md](saving.md) | save_slots |
 | Opening, title and ending | [opening-ending.md](opening-ending.md) | opening_scenes, title_screen, ending_scenes, ending_screen |
+| Compression: what is packed and how | [compression.md](compression.md) | world_map_decoder, BackdropMapExpand |
 
 ## Banks
 

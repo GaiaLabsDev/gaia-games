@@ -447,7 +447,7 @@
             "index": 1152,
             "parts": {
                 "SaveMenuStart": { "start": 1312430, "end": 1312789, "type": "Code" },
-                "windows_140815": { "start": 1312789, "end": 1312839, "type": "window" },
+                "save_menu_windows": { "start": 1312789, "end": 1312839, "type": "window" },
                 "save_menu_handlers": { "start": 1312839, "end": 1312851, "type": "@Code" },
                 "save_menu_new_game_handlers": { "start": 1312851, "end": 1312854, "type": "@Code" },
                 "save_menu_choice_routines": { "start": 1312854, "end": 1312860, "type": "@Code" },
@@ -868,7 +868,7 @@
                 "slow_spell_start_offsets": { "start": 255595, "end": 255611, "type": "Word" },
                 "spell_slow_attack_box": { "start": 255611, "end": 255619, "type": "box" },
                 "frame_def_03E683": { "start": 255619, "end": 256039, "type": "frame_def" },
-                "anim_def_03E827": { "start": 256039, "end": 256072, "type": "anim_def" },
+                "spell_stop_drift_anim": { "start": 256039, "end": 256072, "type": "anim_def" },
                 "spell_stop_anim": { "start": 256072, "end": 256085, "type": "anim_def" },
                 "spell_stop_fly_anim": { "start": 256085, "end": 256230, "type": "anim_def" },
                 "SpellStop": { "start": 256230, "end": 256548, "type": "Code" },
@@ -926,7 +926,7 @@
                 "jade_near_player_box": { "start": 1055136, "end": 1055144, "type": "box" },
                 "words_1019A8": { "start": 1055144, "end": 1055146, "type": "Word" },
                 "jade_anim_lists": { "start": 1055146, "end": 1055178, "type": "&Binary$D0" },
-                "jade_gfx_offsets": { "start": 1055178, "end": 1055212, "type": "Word" },
+                "jade_gfx_offsets": { "start": 1055178, "end": 1055212, "type": "&BitmapRaw$D1" },
                 "jade_life_anims": { "start": 1055212, "end": 1055220, "type": "&anim_def$D0" },
                 "jade_crimson_anims": { "start": 1055220, "end": 1055228, "type": "&anim_def$D0" },
                 "jade_foundation_anims": { "start": 1055228, "end": 1055236, "type": "&anim_def$D0" },
@@ -1025,7 +1025,7 @@
             "parts": {
                 "EnemyInit": { "start": 210596, "end": 210782, "type": "Code" },
                 "enemy_graphics_03375E": { "start": 210782, "end": 210998, "type": "@Binary" },
-                "enemy_palettes_033836": { "start": 210998, "end": 211070, "type": "Byte" },
+                "enemy_palette_ids": { "start": 210998, "end": 211070, "type": "Byte" },
                 "EnemyHitStep": { "start": 211070, "end": 211254, "type": "Code" },
                 "enemy_nearby_box": { "start": 211254, "end": 211262, "type": "box" },
                 "EnemyLimit": { "start": 211262, "end": 211352, "type": "Code" }
@@ -1332,7 +1332,7 @@
                 "tile_swap_spawn_words": { "start": 351739, "end": 351751, "type": "Word" },
                 "tile_swaps": { "start": 351751, "end": 351872, "type": "tile_swap" },
                 "tile_swap_list_055E80": { "start": 351872, "end": 352112, "type": "tile_swap_list" },
-                "event_list_055F70": { "start": 352112, "end": 352259, "type": "event_list" },
+                "dragon_scene_events": { "start": 352112, "end": 352259, "type": "event_list" },
                 "trigger_list_056003": { "start": 352259, "end": 352266, "type": "trigger_list" },
                 "event_list_05600A": { "start": 352266, "end": 352294, "type": "event_list" },
                 "cutscene_scene_changes": { "start": 352294, "end": 352315, "type": "scene_change" }
@@ -1348,7 +1348,7 @@
         "directories": {
             "movable": true,
             "parts": {
-                "item_directory_060000": { "start": 393216, "end": 393348, "type": "data_pointer" },
+                "data_directory": { "start": 393216, "end": 393348, "type": "data_pointer" },
                 "enemy_stat_table_060084": { "start": 393348, "end": 393591, "type": "@enemy_stats" },
                 "items_table_060177": { "start": 393591, "end": 393714, "type": "@item" },
                 "accessories_table_0601F2": { "start": 393714, "end": 393744, "type": "@equipment" },
@@ -1463,7 +1463,7 @@
                 "map_entries_066535": { "start": 419125, "end": 419171, "type": "map_entry" },
                 "cutscene_house_room": { "start": 419171, "end": 419226, "type": "room_header" },
                 "cutscene_house_palettes": { "start": 419226, "end": 419234, "type": "palette_list" },
-                "map_entry_0665A2": { "start": 419234, "end": 419257, "type": "map_entry" },
+                "dragon_scene_entry": { "start": 419234, "end": 419257, "type": "map_entry" },
                 "restaurant_palettes": { "start": 419257, "end": 419265, "type": "palette_list" },
                 "restaurant_room": { "start": 419265, "end": 419320, "type": "room_header" },
                 "map_entry_0665F8": { "start": 419320, "end": 419343, "type": "map_entry" }
@@ -1472,16 +1472,16 @@
         "icon_palettes": {
             "movable": true,
             "parts": {
-                "icon_palettes_082000": { "start": 532480, "end": 532736, "type": "Byte" },
-                "icon_palettes_082100": { "start": 532736, "end": 532992, "type": "Byte" },
-                "icon_palettes_082200": { "start": 532992, "end": 533152, "type": "Byte" },
-                "icon_palettes_0822A0": { "start": 533152, "end": 533248, "type": "Byte" },
-                "icon_palettes_082300": { "start": 533248, "end": 533344, "type": "Byte" },
-                "icon_palettes_082360": { "start": 533344, "end": 533408, "type": "Byte" },
-                "icon_palettes_0823A0": { "start": 533408, "end": 533472, "type": "Byte" },
-                "icon_palettes_0823E0": { "start": 533472, "end": 533504, "type": "Byte" },
-                "icon_palettes_082400": { "start": 533504, "end": 533760, "type": "Byte" },
-                "icon_palettes_082500": { "start": 533760, "end": 534016, "type": "Byte" }
+                "icon_palette_numbers_082000": { "start": 532480, "end": 532736, "type": "Byte" },
+                "icon_palette_numbers_082100": { "start": 532736, "end": 532992, "type": "Byte" },
+                "icon_palette_numbers_082200": { "start": 532992, "end": 533152, "type": "Byte" },
+                "icon_palette_numbers_0822A0": { "start": 533152, "end": 533248, "type": "Byte" },
+                "icon_palette_numbers_082300": { "start": 533248, "end": 533344, "type": "Byte" },
+                "icon_palette_numbers_082360": { "start": 533344, "end": 533408, "type": "Byte" },
+                "icon_palette_numbers_0823A0": { "start": 533408, "end": 533472, "type": "Byte" },
+                "icon_palette_numbers_0823E0": { "start": 533472, "end": 533504, "type": "Byte" },
+                "icon_palette_numbers_082400": { "start": 533504, "end": 533760, "type": "Byte" },
+                "icon_palette_numbers_082500": { "start": 533760, "end": 534016, "type": "Byte" }
             }
         },
         "move_speeds": {
@@ -2028,7 +2028,7 @@
             "parts": {
                 "FlagRemovedObject": { "start": 1333624, "end": 1333715, "type": "Code" },
                 "frame_def_1459D3": { "start": 1333715, "end": 1333808, "type": "frame_def" },
-                "anim_def_145A30": { "start": 1333808, "end": 1333813, "type": "anim_def" },
+                "patrol_bumper_still_anim": { "start": 1333808, "end": 1333813, "type": "anim_def" },
                 "patrol_bumper_anim": { "start": 1333813, "end": 1333830, "type": "anim_def" },
                 "PatrolBumper": { "start": 1333830, "end": 1334059, "type": "Code" }
             }
@@ -2167,7 +2167,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "frame_def_14CE43": { "start": 1363523, "end": 1366009, "type": "frame_def" },
+                "dragon_rest_frame": { "start": 1363523, "end": 1366009, "type": "frame_def" },
                 "dragon_rest_anim": { "start": 1366009, "end": 1366014, "type": "anim_def" },
                 "dragon_raise_head_anim": { "start": 1366014, "end": 1366039, "type": "anim_def" },
                 "dragon_lower_head_anim": { "start": 1366039, "end": 1366064, "type": "anim_def" },
@@ -2218,7 +2218,7 @@
                 "frame_def_02F019": { "start": 192537, "end": 192591, "type": "frame_def" },
                 "companion_drop_anim": { "start": 192591, "end": 192853, "type": "anim_def" },
                 "frame_def_02F155": { "start": 192853, "end": 192859, "type": "frame_def" },
-                "anim_def_02F15B": { "start": 192859, "end": 192864, "type": "anim_def" },
+                "drop_still_anim": { "start": 192859, "end": 192864, "type": "anim_def" },
                 "frame_def_02F160": { "start": 192864, "end": 192888, "type": "frame_def" },
                 "warp_gate_drop_anim": { "start": 192888, "end": 192905, "type": "anim_def" },
                 "EnemyRemove": { "start": 192905, "end": 194215, "type": "Code" },
@@ -2791,13 +2791,13 @@
             "movable": true,
             "parts": {
                 "text_170000": { "start": 1507328, "end": 1520665, "type": "Text" },
-                "text_173419": { "start": 1520665, "end": 1540096, "type": "Text" }
+                "text_173419": { "start": 1520665, "end": 1540264, "type": "Text" }
             }
         },
         "dialogue_b": {
             "movable": true,
             "parts": {
-                "text_178000": { "start": 1540096, "end": 1571530, "type": "Text" },
+                "text_1780A8": { "start": 1540264, "end": 1571530, "type": "Text" },
                 "binary_17FACA": { "start": 1571530, "end": 1572864, "type": "Binary" }
             }
         }

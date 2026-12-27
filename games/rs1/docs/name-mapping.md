@@ -38,18 +38,18 @@ A new command name must not consist only of the letters A to F and digits, becau
 | `OP13` | $C666 | `BALLOON` | window style | Speech window at the place set by BALLOON_AT. The style is a record of $03:A000 ($1282) | read |
 | `OP14` | $C695 | `PAUSE` | frames / 2 | Wait operand x 2 frames | read |
 | `OP15` | $C6DB | `CLOSE` |  | Close the active text window and restore the screen | read |
-| `OP16` | $BE9B | `SET_1296` |  | Sets $1296 to $28. 0 uses | read |
+| `OP16` | $BE9B | `GLYPH_PALETTE2` |  | Sets $1296 to $28 (TextCmd_GlyphPalette2). 0 uses | read |
 | `OP17` | $B9A9 | `MENU` |  | Run the choices added so far, cursor on the first | read |
 | `OP18` | $B91E | `CHOICE` |  | Add a choice at the text cursor | read |
 | `OP19` | $B427 | `ON_CHOICE` | (table of GOTO follows) | Take the GOTO entry of the picked choice; cancel falls through | read |
 | `RST` | $A151 | `END` |  | End this stream and return to the caller | read |
 | `JOB` | $B385 | `CALL` | stream, high byte first | Call a pool stream and come back | read |
 | `OP1C` | $B86A | `CALL_CHOICE` | (choices + 1) x GOTO entry | Call the stream of the picked choice; the first entry is cancel. The entries print as GOTO commands, as after ON_CHOICE | read |
-| `OP1D` | $B726 | `NUM16` |  | Print the 16-bit number of the menu value source | derived |
+| `OP1D` | $B726 | `NUM16` | address, high byte first | Print the 16-bit number at that address (TextStreamReadWord). Was read as no operand until 2026-12-27 | read |
 | `EVT` | $AF5A | `EVENT` | script | Run a bank $1D event script | read |
 | `OP1F` | $AF7B | `SETVAR` | offset, value | Write a byte in the script page $13xx | read |
 | `OP20` | $B059 | `DRAWBOX` | width, height | Draw a frame box. 0 uses in correctly read text | read |
-| `OP21` | $AFD4 | `LINESPACE` | rows | Move the text origin down. 0 uses | probable |
+| `OP21` | $AFD4 | `CURSOR_ORIGIN` | column, row | Move the origin of the cursor (TextCmd_CursorOrigin). Was LINESPACE with one operand until 2026-12-27, which misread the system streams | read |
 | `OP22` | $AF8D | `COL` | column | Set the text column from the left margin | read |
 | `OP23` | $AF9A | `UP` |  | Cursor one line up. 0 uses | read |
 | `OP24` | $AFAC | `DOWN` |  | Cursor one line down. 0 uses | read |
@@ -66,24 +66,24 @@ A new command name must not consist only of the letters A to F and digits, becau
 | `OP2F` | $C5A0 | `PUT_RAW` | glyph | Sets $12E9 and draws one glyph. 0 uses | derived |
 | `OP30` | $C58B | `BALLOON_AT` | tile X, tile Y (nibbles) | Screen tile the next speech window points at ($1293, $1294). 87 is the middle of the screen. The first audit took it for a character id: wrong | read |
 | `OP31` | $C578 | `DRAW_CHAR` | pose | Draw the character sprite at the cursor. 0 uses in correctly read text | derived |
-| `OP32` | $B6AD | `NUM2` |  | Print a 2-digit number | read |
-| `OP33` | $B6C5 | `NUM3` |  | Print a 3-digit number | derived |
+| `OP32` | $B6AD | `NUM2` | address, high byte first | Print the number at that address with 2 digits | read |
+| `OP33` | $B6C5 | `NUM3` | address, high byte first | Print the word at that address with 3 digits, up to 999 | read |
 | `OP34` | $B938 | `MENU_SCROLL` |  | Scroll the menu until the choice is visible. 1 use | read |
 | `OP35` | $B9D1 | `MENU_KEEP` |  | Run the menu with the cursor where it was. 0 uses | read |
 | `OP36` | $B9DB | `PUSH_CHOICE` |  | Push the choice. 0 uses | read |
 | `OP37` | $B9E6 | `POP_CHOICE` |  | Pop the choice. 0 uses | read |
 | `OP38` | $BA36 | `SET_CHOICE` | choice | Set the choice. 0 uses | read |
-| `OP39` | $B9F4 | `TOGGLE_12EF` |  | Toggles $12EF. 0 uses | probable |
+| `OP39` | $B9F4 | `TOGGLE_UNREAD_BIT` |  | Toggles $12EF (TextCmd_ToggleUnreadBit). 0 uses | probable |
 | `OP3A` | $A606 | `SKIP_IF_FLAG_BITS` | flag, mask | Skip the next command by the bits of a flag; bit 7 picks the mode | read |
 | `OP3B` | $A632 | `MASK_FLAG` | flag, mask | AND a flag with the mask, or OR it when bit 7 is set | read |
 | `OP3C` | $B990 | `MENU_NO_CANCEL` |  | Run the menu without cancel: $1685 makes the menu loop ignore B | read |
 | `OP3D` | $B8B7 | `CALL_FLAG` | flag, range, streams | Call the stream picked by a flag value. 0 uses | read |
-| `OP3E` | $ADD7 | `TOGGLE_1290` |  | Inverts $1290. 0 uses | probable |
+| `OP3E` | $ADD7 | `WINDOW_SCROLL` |  | Inverts $1290 (TextCmd_WindowScrollToggle). 0 uses | probable |
 | `K (3F)` | $A443 | `K` | kanji index | Kanji prefix; keep | read |
 | `S (40)` | $A227 | `SYS` | sub-command, ... | Sub-command prefix, see the $40 table | read |
 | `OP41` | $B007 | `CLEARBOX` | width, height | Fill a box with blanks. 0 uses | read |
 | `OP42` | $A9C4 | `SELECT_MEMBER` | party slot | Set the current party member $12F2. 0 uses | read |
-| `OP43` | $A68C | `TOGGLE_1686` |  | Toggles $1686 and waits a frame. 0 uses | probable |
+| `OP43` | $A68C | `TOGGLE_UNREAD_BYTE` |  | Toggles $1686 and waits a frame (TextCmd_ToggleUnreadByte) | probable |
 | `OP44` | $AE0F | `CLEAR_TEXT` |  | Clear the text screen, cursor home. 0 uses | read |
 | `OP45` | $B203 | `DIALOGFRAME` |  | Draw the fixed dialog frame. 0 uses | derived |
 | `OP46` | $C5E0 | `WAIT_TIMED` |  | Wait for a button or the message speed time | read |
@@ -365,8 +365,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank15_palette_8000` | 0x0A8000 |  | pal_battle_sprites |
 | `bank15_palette_b160` | 0x0AB160 |  | pal_battle_status_icons |
 | `bank15_palette_b180` | 0x0AB180 |  | pal_15_b180, open |
-| `bank15_palette_b840` | 0x0AB840 |  | pal_tile_animation |
-| `bank15_palette_ba40` | 0x0ABA40 |  | pal_15_ba40, open |
+| `field_bg_palettes` | 0x0AB840 |  | pal_tile_animation and pal_15_ba40, joined 2026-12-27: 16 sets of $100 bytes |
 | `bank15_palette_c840` | 0x0AC840 |  | pal_ending_sprites |
 | `bank15_palette_c940` | 0x0AC940 |  | pal_15_c940, open |
 | `bank15_tiles_ca40` | 0x0ACA40 |  | gfx_15_ca40, open |
@@ -408,17 +407,17 @@ All 102 regions of the original. "=" means that the name stays.
 | `spell_entry_table` | 0x0EE180 | `item_and_spell_tables` | spell_records |
 | `event_block_table` | 0x0EE540 | `item_and_spell_tables` | = |
 | `event_word_table` | 0x0EF140 | `item_and_spell_tables` | = |
-| `event_tail_flags_f340` | 0x0EF340 | `unread_tables_after_items` | = |
-| `event_tail_ramp_f450` | 0x0EF450 | `unread_tables_after_items` | = |
-| `event_tail_rows_f470` | 0x0EF470 | `unread_tables_after_items` | = |
-| `event_tail_zero_f4b0` | 0x0EF4B0 | `unread_tables_after_items` | event_tail_padding_1 |
-| `event_tail_lead_f550` | 0x0EF550 | `unread_tables_after_items` | = |
-| `event_tail_flags_f650` | 0x0EF650 | `unread_tables_after_items` | = |
-| `event_tail_runs_f680` | 0x0EF680 | `unread_tables_after_items` | = |
-| `event_tail_arrays_f740` | 0x0EF740 | `unread_tables_after_items` | = |
-| `event_tail_records_fac0` | 0x0EFAC0 | `unread_tables_after_items` | = |
-| `event_tail_status_text` | 0x0EFF30 | `unread_tables_after_items` | battle_status_words |
-| `event_tail_zero_ffed` | 0x0EFFED | `unread_tables_after_items` | event_tail_padding_2 |
+| `event_tail_flags_f340` | 0x0EF340 | `event_tail_tables` | = |
+| `event_tail_ramp_f450` | 0x0EF450 | `event_tail_tables` | = |
+| `event_tail_rows_f470` | 0x0EF470 | `event_tail_tables` | = |
+| `target_flags_f4b0` | 0x0EF4B0 | `event_tail_tables` | event_tail_padding_1 |
+| `target_flags_f550` | 0x0EF550 | `event_tail_tables` | = |
+| `target_flags_f650` | 0x0EF650 | `event_tail_tables` | = |
+| `event_tail_runs_f680` | 0x0EF680 | `event_tail_tables` | = |
+| `event_tail_arrays_f740` | 0x0EF740 | `event_tail_tables` | = |
+| `event_tail_records_fac0` | 0x0EFAC0 | `event_tail_tables` | = |
+| `event_tail_status_text` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
+| `event_tail_zero_ffed` | 0x0EFFED | `event_tail_tables` | event_tail_padding_2 |
 | `formation_roll_thresholds` | 0x0F0000 | `formation_tables` | = |
 | `formation_cell_tables` | 0x0F0408 | `monster_data` | data_1e_8408, open |
 | `bank1e_20a3_zero` | 0x0F20A3 | `monster_data` | data_1e_padding_1 |

@@ -24,9 +24,9 @@ JSR code_00D9FC                      ; complex spritemap copy + palette remap
 skip:
 LDA $30 : AND #$007F                ; mask to animation ID
 STA $7F000C,X : STZ $10             ; set anim ID, clear frame counter
-JSL code_04FC71                      ; advance one animation frame
+JSL NextAnimFrame                      ; advance one animation frame
 STZ $0E                              ; clear delay counter
-JSL code_04FCE6                      ; animation render step
+JSL LoadAnimFrameBox                      ; animation render step
 LDA $2C : STA $02,S : RTI           ; continue
 ```
 
@@ -105,7 +105,7 @@ The remap operation replaces palette bits (OAM bits 9–11) in every tile entry 
 
 | Related family | Connection |
 |---------------|------------|
-| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | F6 also sets `$7F000C,X` and calls `code_04FC71` — same core animation mechanism |
+| [Animation Setup](anim_setup.md) `[80]`–`[8C]` | F6 also sets `$7F000C,X` and calls `NextAnimFrame` — same core animation mechanism |
 | [Party Register](party_register.md) `[F5]` | F6 often follows F5, setting the initial animation for a newly registered party member |
 | [Sprite Attribute Set](sprite_attribs.md) `[C5]`–`[C7]` | F6's remap operates on the same OAM palette bits that C6 modifies |
 | [Party Render Init](party_render.md) `[F1]`–`[F4]` | F2–F4 also configure party member rendering; F6 adds the spritemap copy dimension |
