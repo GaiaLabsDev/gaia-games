@@ -1,5 +1,11 @@
 {
   "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
   "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
-  "Unknown": { "extension": "unk", "type": "Binary" }
+  "Unknown": { "extension": "unk", "type": "Binary" },
+  "PackedGraphics": { "extension": "lzg", "type": "Bitmap", "compressed": true, "compression": "HarvestMoonLZSS", "view": { "codec": "snes-planar", "bpp": 4 } },
+  "PackedGraphics2bpp": { "extension": "lzg2", "type": "Bitmap", "compressed": true, "compression": "HarvestMoonLZSS", "view": { "codec": "snes-planar", "bpp": 2 } },
+  "PackedMap": { "extension": "lzm", "type": "Tilemap", "compressed": true, "compression": "HarvestMoonLZSS" },
+  "Map": { "extension": "map", "type": "Tilemap" },
+  "Graphics2bpp": { "extension": "chr2", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 2 } },
+  "Packed": { "extension": "lzb", "type": "Binary", "compressed": true, "compression": "HarvestMoonLZSS" }
 }
