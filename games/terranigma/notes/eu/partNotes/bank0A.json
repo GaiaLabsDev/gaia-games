@@ -4,9 +4,9 @@
     "binary_0AA7E7": "1 bytes of $6B.",
     "binary_0AB608": "1 bytes of $6B.",
     "binary_0AC9DB": "1 bytes of $6B.",
-    "binary_0AD46B": "A pop-up text (Yummy!) as described at code_088CCB.",
     "binary_0AD512": "1 bytes of $6B.",
     "binary_0AFFB2": "A dialog end ( bounds and [EndWait], $D3), then zeros with a few $02 and $10 bytes up to the end of the half bank. No reader found.",
     "choice_table_0AA525": "Targets of COP [ChoiceJump] in code_0AA50C: three entries, as the other choice tables.",
-    "code_0AA50C": "Actor script code; COP [Cop21] stores it as the talk script ($7F0020); its COP [ChoiceJump] uses choice_table_0AA525. It was a Binary blob until the COP [Cop21] operands were read as labels."
+    "code_0AA50C": "Actor script code; COP [Cop21] stores it as the talk script ($7F0020); its COP [ChoiceJump] uses choice_table_0AA525. It was a Binary blob until the COP [Cop21] operands were read as labels.",
+    "text_0AD46B": "A pop-up text (Yummy!) as described at code_088CCB."
 }
