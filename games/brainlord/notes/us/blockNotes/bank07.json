@@ -1,3 +1,21 @@
 {
+    "song_04": "Song $04 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $0B clear), a music event (flag $18 clear).",
+    "song_05": "Song $05 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $51 clear).",
+    "song_06": "Song $06 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: ruins_1, ruins_1_b, ruins_2, ruins_2_b, ruins_3_b, ruins_3_c, ruins_3, ruins_4 and 1 more. Also a music event (flag $0E set).",
+    "song_07": "Song $07 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: platinum_1, platinum_1_b, platinum_2, platinum_3, platinum_3_b, platinum_4. Also a music event (flag $68 set).",
+    "song_08": "Song $08 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: arcs, arcs_interiors. Also a music event (flag $0D set).",
+    "song_09": "Song $09 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: castle_1, castle_1_c, castle_1_b, castle_2, castle_2_c, castle_2_d, castle_2_b, castle_3 and 7 more. Also a music event (flag $18 set), a music event (flag $0D clear).",
+    "song_10": "Song $0A of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: start, arcs_interiors, arena. Also a music event (flag $51 clear), a music event (flag $5B clear).",
+    "song_11": "Song $0B of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: field_3.",
+    "song_12": "Song $0C of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: desert.",
+    "song_13": "Song $0D of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: arena.",
+    "song_14": "Song $0E of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). No map entry or music event names it; the game may start it from code (MusicPlay).",
+    "song_15": "Song $0F of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). No map entry or music event names it; the game may start it from code (MusicPlay).",
+    "song_16": "Song $10 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: arcs_interiors.",
+    "song_17": "Song $11 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). No map entry or music event names it; the game may start it from code (MusicPlay).",
+    "song_18": "Song $12 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: droog_2, droog_2_b, droog_1, droog_1_b, droog_3, droog_3_b, droog_4.",
+    "song_19": "Song $13 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: field_5.",
+    "song_20": "Song $14 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: worm, arena. Also a music event (flag $51 set).",
+    "song_21": "Song $15 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $0E clear), a music event (flag $68 clear).",
     "text_font_gfx": "The text font, 2 bpp, 16 KB, drawn by TextDrawChar and TextDrawCharOverTile (text_engine.asm). Glyph g has its top-left tile at (g>>3)*32 + (g&7)*2: 16x16 cells with the glyph in the left 8 pixels and the lower row 16 tiles on. Every slot that the US text does not use holds one filler glyph, a vertical line; +$2200 is read by TextCallRoutineStart."
 }
