@@ -9,7 +9,7 @@
             "movable": true,
             "parts": {
                 "DebugPollPad2": { "start": 517, "end": 781, "type": "Code" },
-                "DebugHexDigits": { "start": 781, "end": 797, "type": "Binary" },
+                "DebugHexDigits": { "start": 781, "end": 797, "type": "Byte" },
                 "DebugApplyItem": { "start": 797, "end": 834, "type": "Code" },
                 "UnusedAnimWaitStep4": { "start": 29873, "end": 29907, "type": "Code" }
             }
@@ -46,7 +46,7 @@
                 "LoadMonsterFromMeta": { "start": 10590, "end": 10728, "type": "Code" },
                 "RunHazardPuff": { "start": 10732, "end": 10768, "type": "Code" },
                 "RunEnemyDeath": { "start": 10768, "end": 11124, "type": "Code" },
-                "ExpDigitTiles": { "start": 11124, "end": 11134, "type": "Binary" },
+                "ExpDigitTiles": { "start": 11124, "end": 11134, "type": "Byte" },
                 "FinishEnemyDeath": { "start": 11134, "end": 11142, "type": "Code" },
                 "NotifyLairOfDeath": { "start": 11142, "end": 11419, "type": "Code" },
                 "MusicLoadSendFade": { "start": 11419, "end": 11467, "type": "Code" },
@@ -251,8 +251,8 @@
             "parts": {
                 "gv_obj_boot_loader": { "start": 26310, "end": 26364, "type": "Code" },
                 "gv_obj_title_and_prologue": { "start": 26364, "end": 27270, "type": "Code" },
-                "gv_hdma_title_bgmode": { "start": 27270, "end": 27275, "type": "Binary" },
-                "gv_hdma_title_tm": { "start": 27275, "end": 27280, "type": "Binary" },
+                "gv_hdma_title_bgmode": { "start": 27270, "end": 27275, "type": "HdmaByteLine" },
+                "gv_hdma_title_tm": { "start": 27275, "end": 27280, "type": "HdmaByteLine" },
                 "gv_obj_title_sprite_motion": { "start": 27280, "end": 27519, "type": "Code" },
                 "gv_obj_ending_sequence": { "start": 29341, "end": 29873, "type": "Code" },
                 "gv_obj_ending_scroll": { "start": 29907, "end": 30316, "type": "Code" }
@@ -368,7 +368,7 @@
                 "gv_npc_fairy_metal_hint": { "start": 109890, "end": 110072, "type": "Code" },
                 "gv_obj_bg2_scroll_drift_01B21A": { "start": 111130, "end": 111165, "type": "Code" },
                 "gv_fx_hdma_gradient_01B273": { "start": 111219, "end": 111236, "type": "Code" },
-                "gv_hdma_gradient_table_01B284": { "start": 111236, "end": 111275, "type": "Binary" }
+                "gv_hdma_gradient_table_01B284": { "start": 111236, "end": 111275, "type": "HdmaByteLine" }
             }
         },
         "gv_underground_castle_actors": {
@@ -382,7 +382,7 @@
                 "gv_obj_elevator": { "start": 110233, "end": 110428, "type": "Code" },
                 "gv_obj_elevator_platform": { "start": 110428, "end": 110589, "type": "Code" },
                 "gv_fx_hdma_gradient_01B23D": { "start": 111165, "end": 111182, "type": "Code" },
-                "gv_hdma_gradient_table_01B24E": { "start": 111182, "end": 111219, "type": "Binary" },
+                "gv_hdma_gradient_table_01B24E": { "start": 111182, "end": 111219, "type": "HdmaByteLine" },
                 "asciistring_01B2AB": { "start": 111275, "end": 111418, "type": "ASCIIString" }
             }
         },
@@ -756,7 +756,7 @@
                 "ms_effect_hdma_bg2_wave": { "start": 140158, "end": 140247, "type": "Code" },
                 "ms_hdma_wave_offsets": { "start": 140247, "end": 140375, "type": "Word" },
                 "ms_effect_hdma_coldata_gradient": { "start": 140375, "end": 140401, "type": "Code" },
-                "ms_hdma_coldata_table": { "start": 140401, "end": 140442, "type": "Binary" }
+                "ms_hdma_coldata_table": { "start": 140401, "end": 140442, "type": "HdmaByteLine" }
             }
         },
         "ms_multi_area_actors": {
@@ -1013,7 +1013,7 @@
                 "we_boss_deathtoll_mage_handover": { "start": 20301, "end": 20547, "type": "Code" },
                 "we_boss_deathtoll_demon": { "start": 20547, "end": 21332, "type": "Code" },
                 "we_fx_ending_tm_curtain": { "start": 21958, "end": 22005, "type": "Code" },
-                "we_data_ending_tm_curtain_hdma": { "start": 22005, "end": 22012, "type": "Binary" }
+                "we_data_ending_tm_curtain_hdma": { "start": 22005, "end": 22012, "type": "HdmaByteLine" }
             }
         },
         "we_obj_master_shrine_event": {
@@ -1241,7 +1241,7 @@
             "order": -1,
             "parts": {
                 "QueueBg3ScrollHdma": { "start": 71317, "end": 71341, "type": "Code" },
-                "Bg3ScrollHdmaTable": { "start": 71341, "end": 71363, "type": "Binary" },
+                "Bg3ScrollHdmaTable": { "start": 71341, "end": 71363, "type": "HdmaWordLine" },
                 "RunSoulOfLightEffect": { "start": 71363, "end": 71774, "type": "Code" }
             }
         },

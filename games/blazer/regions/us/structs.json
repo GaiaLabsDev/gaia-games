@@ -187,5 +187,19 @@
             "Byte",
             "Byte"
         ]
+    },
+    "HdmaByteLine": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Byte"
+        ]
+    },
+    "HdmaWordLine": {
+        "delimiter": 0,
+        "types": [
+            "Byte",
+            "Word"
+        ]
     }
 }
