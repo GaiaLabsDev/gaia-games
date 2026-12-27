@@ -1,10 +1,12 @@
 {
   "unreleased": {
+    "actor_03E148": "battle_enemy_shoot_from_afar",
     "actor_03E2ED": "battle_enemy_shoot_and_retreat",
     "actor_03E7B2": "battle_enemy_steps_2B",
     "actor_03E85B": "battle_enemy_steps_2C",
     "actor_03E916": "battle_enemy_shooter",
     "actor_03E9F4": "battle_enemy_triple_shot",
+    "actor_04B3D8": "world_place_marker",
     "actor_04B763": "map_effect",
     "actor_04B881": "map_weather_effect",
     "actor_0BD8F4": "player_actor",

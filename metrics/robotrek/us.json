@@ -3,7 +3,7 @@
   "game": "robotrek",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "73414037c4246fa85dc96c7ca1f63e507d3a452c",
+  "folder": "5a94ce7e23c3b7a8b75c6d4c71a4604cb7ca4145",
   "core": {"version":"1.0.24","build":"3d0584de"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
@@ -12,17 +12,17 @@
   "verified": {"bytes":1510161,"byTrace":61244,"byReference":1388703,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 30719,
+    "bytes": 30781,
     "of": 1572191,
-    "units": 91,
+    "units": 93,
     "ofUnits": 12515,
     "code": {"bytes":669,"of":158993},
-    "data": {"bytes":30050,"of":1413198},
-    "missing": {"name":11959,"note":12292,"thinNote":36,"comments":974},
+    "data": {"bytes":30112,"of":1413198},
+    "missing": {"name":11957,"note":12290,"thinNote":36,"comments":974},
     "thin": 30,
     "onlyName": 19,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":985,"of":12298},
+    "named": {"labels":987,"of":12298},
     "described": {"blocks":71,"ofBlocks":896,"routines":129,"ofRoutines":4678},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
@@ -54,10 +54,10 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7,"documented":0},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29,"documented":0},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90,"documented":0},
-    "system": {"bytes":1002096,"mapped":1001555,"verified":956232,"named":975,"of":7763,"noted":124,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":12120,"documented":30625},
+    "system": {"bytes":1002096,"mapped":1001555,"verified":956232,"named":976,"of":7763,"noted":124,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":12102,"documented":30649},
     "unorganized": {"bytes":129122,"mapped":129122,"verified":128295,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":136,"unnamedRefs":643,"documented":0},
     "volcano_base": {"bytes":45081,"mapped":45081,"verified":44099,"named":0,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":677,"documented":0},
-    "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":0,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":35,"documented":0}
+    "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":1,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":15,"documented":38}
   },
   "lists": {
     "disputed": [],
@@ -266,7 +266,6 @@
       {"name":"current_speed_01CA1C","at":117276,"bytes":16,"why":"no name of its own; no part note","refs":23},
       {"name":"spritemap_0E8000","at":950272,"bytes":2697,"why":"no name of its own; no part note","refs":22},
       {"name":"actor_03EB98","at":256920,"bytes":33,"why":"no name of its own; no part note","refs":22},
-      {"name":"actor_03E148","at":254280,"bytes":24,"why":"no name of its own; no part note","refs":22},
       {"name":"actor_03D451","at":250961,"bytes":19,"why":"no name of its own; no part note","refs":22},
       {"name":"menu_cursor_rows_01CC99","at":117913,"bytes":390,"why":"no name of its own","refs":21},
       {"name":"InventionMachineMenu","at":761079,"bytes":82,"why":"0 of 21 instructions have a comment, the floor is 3","refs":21},
@@ -274,7 +273,6 @@
       {"name":"code_089BB5","at":564149,"bytes":5,"why":"no name of its own; no part note","refs":21},
       {"name":"effect_anims_10D000","at":1101824,"bytes":72,"why":"no name of its own","refs":20},
       {"name":"MenuCursorSprite","at":770619,"bytes":63,"why":"0 of 28 instructions have a comment, the floor is 4","refs":20},
-      {"name":"actor_04B3D8","at":308184,"bytes":38,"why":"no name of its own; no part note","refs":20},
       {"name":"GetMovePattern","at":58264,"bytes":6,"why":"the note has 14 word(s), the floor is 15","refs":20},
       {"name":"spritemap_12A000","at":1220608,"bytes":2413,"why":"no name of its own; no part note","refs":19},
       {"name":"actor_05899B","at":362907,"bytes":51,"why":"no name of its own; no part note","refs":19},
@@ -329,7 +327,9 @@
       {"name":"PlayerCheckTile","at":776503,"bytes":131,"why":"0 of 53 instructions have a comment, the floor is 7","refs":12},
       {"name":"code_04843D","at":295997,"bytes":123,"why":"no name of its own; no part note; 0 of 68 instructions have a comment, the floor is 9","refs":12},
       {"name":"code_0BAC02","at":764930,"bytes":120,"why":"no name of its own; no part note; 0 of 50 instructions have a comment, the floor is 7","refs":12},
-      {"name":"code_0BCDAA","at":773546,"bytes":111,"why":"no name of its own; no part note; 0 of 46 instructions have a comment, the floor is 6","refs":12}
+      {"name":"code_0BCDAA","at":773546,"bytes":111,"why":"no name of its own; no part note; 0 of 46 instructions have a comment, the floor is 6","refs":12},
+      {"name":"code_0BF183","at":782723,"bytes":95,"why":"no name of its own; no part note; 0 of 44 instructions have a comment, the floor is 6","refs":12},
+      {"name":"code_08F13B","at":586043,"bytes":92,"why":"no name of its own; no part note; 0 of 56 instructions have a comment, the floor is 7","refs":12}
     ],
     "thinNotes": [
       {"name":"enemy_names","at":130304,"bytes":180,"why":"the note has 12 word(s), the floor is 15","refs":3},

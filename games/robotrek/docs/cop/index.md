@@ -780,7 +780,7 @@ Parsed headers: **866**.
 | Cutscene director | Class `#68`, spawns children, `request_map` `[18]` | `actor_04EE8B` |
 | Enemy | Class `#42`, combat COP `$E*` range | `chunk_02E9AA` actors |
 | Door/warp | Class `#4A`, `COP [73]` | mansion foyer actors |
-| System helper | Shared via many script_meta scenes | `map_effect`, `actor_04B3D8` |
+| System helper | Shared via many script_meta scenes | `map_effect`, `world_place_marker` |
 
 ### Top header combinations
 

@@ -40,5 +40,6 @@
     "ShowNextCreditWhenReady": "Clears the actor's $20 and waits, one frame at a time (mark_resume), until $20 is non-zero, then goes on into ShowNextCredit. What sets $20 is open.",
     "WaitCreditReady": "As ShowNextCreditWhenReady without showing a credit: clears $20 and waits until it is non-zero, then returns. Credits scenes call it before they leave for the next map.",
     "WaitFrameReadPad": "Waits for the next NMI (RDNMI bit 7), then turns the raw pad word padRaw into the game's buttons: the face and shoulder bits go through the button configuration at $067A-$0684 into padMapped. padPressed is padMapped without the buttons still held from before ($056A); held buttons come back after 30 frames and then every 7 (auto-repeat, counter $0570).",
-    "WaitFrames": "Calls WaitFrameReadPad A times."
+    "WaitFrames": "Calls WaitFrameReadPad A times.",
+    "world_place_marker": "Object of the world map (spawn list map_spawn_0283E8, 20 records): shown only while event flag $0600 + its spawn index (0 to 19) is set, else it removes itself. It plays animation 0 of spritemap_12B000 forever. Which places the 20 flags stand for is open."
 }

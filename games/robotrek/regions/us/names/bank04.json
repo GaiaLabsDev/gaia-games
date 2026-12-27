@@ -32,6 +32,7 @@
     "303839": "ClearTextBuffer",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
+    "308184": "world_place_marker",
     "309091": "map_effect",
     "309377": "map_weather_effect",
     "309723": "ApplyColorMath",

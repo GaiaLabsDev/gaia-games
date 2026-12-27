@@ -68,7 +68,7 @@ STA $02,S : RTI                   ; continue
 
 | File | Call | Context |
 |------|------|---------|
-| `actor_04B3D8.asm:16` | `COP [D5] ( #00, @spritemap_12B000 )` | World map: init anim 0, world spritemap |
+| `world_place_marker.asm:16` | `COP [D5] ( #00, @spritemap_12B000 )` | World map: init anim 0, world spritemap |
 | `actor_04B3FE.asm:9` | `COP [D5] ( #01, @spritemap_12B000 )` | World map: init anim 1 |
 | `actor_04B506.asm:28` | `COP [D5] ( #11, @spritemap_12B000 )` | Space world: init anim 17 |
 | `chunk_048000.asm:6117` | `COP [D5] ( #05, @spritemap_128000 )` | System: init anim 5, main spritemap |

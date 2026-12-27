@@ -790,7 +790,7 @@
         "string_07DE19": { "start": 515609, "end": 515627, "type": "String" }
     },
     "world": {
-        "actor_04B3D8": { "start": 308184, "end": 308222, "type": "actor", "movable": true },
+        "world_place_marker": { "start": 308184, "end": 308222, "type": "actor", "movable": true },
         "actor_04B3FE": { "start": 308222, "end": 308258, "type": "actor", "movable": true },
         "actor_04B422": { "start": 308258, "end": 308372, "type": "actor", "movable": true },
         "actor_04B494": { "start": 308372, "end": 308486, "type": "actor", "scene": "space", "movable": true },
