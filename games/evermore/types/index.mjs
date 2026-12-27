@@ -564,6 +564,21 @@ const number24 = {
     encode: value => [value & 0xFF, value >> 8 & 0xFF, value >> 16 & 0xFF],
 };
 
+/**
+ * SizeOfNext: a 2-byte size word, the length of the file that directly follows it.
+ * Map records ($90:8F63) and resource lists read the word, then load the resource
+ * right after it with ResourceLoad. Written as `!file`; the rebuild writes the file's size.
+ */
+const sizeOfNext = {
+    size: 2,
+    read: (_rom, position) => ({ target: position + 2 }),
+    write(target, position) {
+        if (target.location !== position + 2) throw new Error(`size word at ${position.toString(16)}: its file must follow it`);
+        if (target.size === undefined || target.size > 0xFFFF) throw new Error(`size word at ${position.toString(16)}: not a file of at most 65,535 bytes`);
+        return [target.size & 0xFF, target.size >> 8];
+    },
+};
+
 /** The member types of the game */
 export default () => ({
     ScriptPointer: scriptPointer(),
@@ -591,4 +606,5 @@ export default () => ({
     PackedSmallSpriteTilePointer: spriteTilePointer(true, 0x11),
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'PackedText'),
+    SizeOfNext: sizeOfNext,
 });
