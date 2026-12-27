@@ -501,7 +501,7 @@
     "TitleSeqStartHeld": "Carry set when Start is held.",
     "TitleSeqStartPressed": "TitleSeqPushStart jumps here when Start is held (joy1_raw_high & $10).",
     "TitleSeqToDemo": "Frames 1758-1811, then the attract demo.",
-    "TitleSequenceStep8Object": "Object spawned by TitleSeqPresentsZoom: by its counter +$50 it changes palettes ($360, $340) and starts animations ($280 and later); it is deleted at $09E7.",
+    "TitleSequenceStep8Object": "Object spawned by TitleSeqPresentsZoom that draws the sprites of the title screen. Its counter +$50 counts down each frame: at $360 and $340 it sets palettes; each frame it draws the left and right ornaments, from below $280 the copyright line, and below $300 (or $200 before start is allowed) the blinking title_push_start_anim. It deletes itself once the word at $0400 is no longer $09E7.",
     "TitleStartPressed": "Carry set when title_start_allowed is not 0 and Start is held.",
     "UploadWeaponGraphics": "Graphics of the equipped weapon.",
     "VblankQueueFull": "Carry set when 1,904 or more of the 2,176 bytes of the VBlank queue are in use.",
