@@ -24,6 +24,8 @@
     "binary_0095C6": "hdma_tm_0095C6",
     "byte_00DC1E": "bit_masks_00DC1E",
     "byte_08D554": "enemy_drop_table",
+    "code_00801D": "MainLoop",
+    "code_00804E": "WaitFrameRunTasks",
     "code_008199": "CheckPause",
     "code_0081FC": "RunTaskQueue",
     "code_008223": "QueueTask",

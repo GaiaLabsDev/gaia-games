@@ -1,4 +1,6 @@
 {
+    "32797": "MainLoop",
+    "32846": "WaitFrameRunTasks",
     "33177": "CheckPause",
     "33276": "RunTaskQueue",
     "33315": "QueueTask",
