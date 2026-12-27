@@ -121,7 +121,7 @@
     "TileWordsReorder": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. Moves $44 words of [arg_ptr3] from one offset of sprite_bits_08D968 to the next (pairs read forwards).",
     "TileWordsReorderBack": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. As TileWordsReorder, with the pairs read backwards from sprite_bits_08D968+10E.",
     "UploadInterfaceGraphics": "6 KB from $C8:0000 to $5000.",
-    "UploadMode7Graphics": "Copies the 8-bit graphics of a Mode 7 screen.",
+    "UploadMode7Graphics": "Copies the 8-bit graphics of a Mode 7 screen: $4000 bytes from D_arg_ptr1 into the high bytes of VRAM from word 0 on, where Mode 7 keeps its pixels.",
     "UploadMode7Map": "64 x 64 cells.",
     "UploadRoomGraphics": "The four graphics files of a room header.",
     "UploadRoomGraphicsFile": "$2000 bytes from [$82] to address $72.",
