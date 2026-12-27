@@ -20,6 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { folderId, mustPass } from './results.mjs';
 import { toolState } from './tools.mjs';
+import { childEnv, span } from './timings.mjs';
 
 const readJson = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : null;
 export const reportPath = (id, region) => `metrics/${id}/${region}.json`;
@@ -119,10 +120,10 @@ const analysis = root => join(root, 'node_modules/@gaialabs/analysis/dist/cli.mj
 export function measure(root, id, region, { test, top, tools = root } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), json = join(dir, 'report.json');
     try {
-        const run = spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : [])], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+        const run = span('analysis metrics', () => spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : [])], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
         const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
         if (run.status !== 0 || !existsSync(json)) return { report: null, out, why: /Unknown command|Cannot find module/i.test(out) ? 'these tools do not have it yet' : /is missing|is incomplete|no \.asm files/.test(out) ? 'no complete extract' : null };
-        const { core } = toolState(tools);
+        const { core } = span('tool state', () => toolState(tools));
         return { out, report: { ...readJson(json), folder: folderId(root, id), core: { version: core?.version ?? null, build: core?.build ?? null } } };
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
@@ -147,7 +148,7 @@ export function testAndMeasure(root, id, only, { top, quiet = false, json = null
     try {
         const regions = regionsToMeasure(root, id, only);
         for (const region of regions) {
-            const file = join(dir, `${region}.json`), run = spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, region, `--results=${file}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+            const file = join(dir, `${region}.json`), run = span('byte-exact test', () => spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, region, `--results=${file}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
             const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top });

@@ -20,6 +20,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 import { toolBuilds, toolState } from './tools.mjs';
+import { childEnv, span, timedRun } from './timings.mjs';
 
 function git(cwd, args, { input, may = false } = {}) {
     const run = spawnSync('git', args, { cwd, input, encoding: 'utf-8', maxBuffer: 1 << 28 });
@@ -96,7 +97,7 @@ export async function intoDev(root, dir, branch, message, { tries = 5, pause = 1
 
 /** Runs a script of the worktree. { ok, out } */
 const node = (dir, env, ...args) => new Promise(done => {
-    const run = spawn(process.execPath, args, { cwd: dir, env: { ...process.env, ...env } });
+    const run = spawn(process.execPath, args, { cwd: dir, env: childEnv(env) });
     let out = '';
     for (const stream of [run.stdout, run.stderr]) stream.setEncoding('utf-8').on('data', text => { out += text; });
     run.on('error', error => done({ ok: false, out: error.message })).on('close', status => done({ ok: status === 0, out }));
@@ -133,10 +134,10 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         git(root, ['worktree', 'add', '--quiet', '-b', branch, dir, commit]);
         added = true;
         mkdirSync(local);
-        install(dir);   // before the first commit: its check needs a package
+        span('install', () => install(dir));   // before the first commit: its check needs a package
         if (mergeBase(dir, base, message(`Merge ${base} into the snapshot of ${ref} at ${short}`))) log(`Merged ${base}`);
         // Before the slow part. GitHub tests main with these packages, dev with the newest build of gaia-kit
-        const tests = await test(dir);
+        const tests = await span('test scripts', () => test(dir));
         if (!tests.ok) throw new Error(`the tests of the scripts fail with the published packages of package.json\n  ${tests.out.split(/\r?\n/).filter(l => /^not ok |^# \w*Error: /.test(l)).slice(0, 8).join('\n  ') || tests.out.trim().split('\n').slice(-6).join('\n  ')}\nIf they pass in this folder, the scripts need a gaia-kit that is not published yet: release that, and change package.json`);
         log('The tests of the scripts pass');
         const regions = outdated(dir, 'HEAD', { all, core: toolBuilds(toolState(dir)).core }), games = [...new Set(regions.map(r => r.id))];
@@ -146,7 +147,7 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         const failed = [], queue = [...games];
         await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => {
             for (let id; (id = queue.shift());) {
-                const from = Date.now(), { ok, out } = await measure(dir, { GAIA_LOCAL: local }, id);
+                const from = Date.now(), { ok, out } = await span('measure', () => measure(dir, { GAIA_LOCAL: local }, id), { game: id });
                 log(`  ${id}: ${ok ? 'measured' : 'FAILED'} in ${Math.round((Date.now() - from) / 1000)} s`);
                 if (!ok) failed.push(`${id}: ${out.trim().split('\n').slice(-6).join('\n    ')}`);
             }
@@ -158,7 +159,7 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
             git(dir, ['add', '--', 'metrics']);
             git(dir, ['commit', '--quiet', '--file=-'], { input: message(`Metrics of ${games.join(', ')}, measured at ${short}`) });
         }
-        const result = await check(dir, { GAIA_LOCAL: local }, base);
+        const result = await span('metrics check', () => check(dir, { GAIA_LOCAL: local }, base));
         log(`\nAs a pull request to main:\n${result.out.trimEnd()}`);
         if (!result.ok) throw new Error('main would refuse this. Repair it on dev, commit, and make a new snapshot');
         done = true;
@@ -187,6 +188,6 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         for (const [name, path] of Object.entries(process.env)) if (/_ROM$/.test(name) && path) process.env[name] = resolve(root, path);   // the worktree is elsewhere
         const dryRun = args.includes('--dry-run');
         if (!dryRun && !value('base') && git(root, ['fetch', '--quiet', 'origin', 'main'], { may: true }) === null) throw new Error('cannot fetch origin/main. Without a network: --base=origin/main takes the one that is here');
-        await snapshot(root, { ref: value('ref'), base: value('base'), all: args.includes('--all'), dryRun, ...(args.includes('--no-merge') ? { merge: false } : {}), jobs, texts: args.filter(a => !a.startsWith('--')) });
+        await timedRun(root, { command: 'snapshot', game: 'all' }, () => snapshot(root, { ref: value('ref'), base: value('base'), all: args.includes('--all'), dryRun, ...(args.includes('--no-merge') ? { merge: false } : {}), jobs, texts: args.filter(a => !a.startsWith('--')) }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }

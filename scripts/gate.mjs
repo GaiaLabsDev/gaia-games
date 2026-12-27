@@ -15,6 +15,8 @@
 // The steps after the byte-exact test read the extract it made. When that extraction failed or did not run (a region that
 // may fail its test hides why), they would read an older extract, with the file names and labels from before the change:
 // then the gate extracts the region afresh first, and names the extract when that fails too (robotrek-F3).
+// The compare takes over the extract and the builds of the test and the normal build when the map did not change between
+// them (scripts/reuse.mjs): it only diffs them with the accepted extract.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -25,6 +27,7 @@ import { localDir } from './local.mjs';
 import { measure, metricsLine, readReport, setbackWarning } from './metrics.mjs';
 import { mustPass } from './results.mjs';
 import { sanityGrowth, sanityLine, sanityOf } from './sanity.mjs';
+import { childEnv, span, timedRun } from './timings.mjs';
 import { warningsOf } from './warnings.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -38,13 +41,14 @@ const sanity = {};    // region -> counts of audit --sanity
 const metrics = {};   // region -> report of gaia-analysis metrics
 const must = {};      // region -> it passed before, so it must pass
 const extracts = {};  // region -> why its extract is not the one of this map, after one more try
+let region = null;    // the region of the step that runs, for its timings
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
 const shown = new Set();   // compare extracts and builds again, with the same warnings
 function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
     const started = Date.now();
-    const run = spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+    const run = span(label, () => spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), region ? { region } : undefined);
     const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
     const ok = run.status === 0;
     const why = !ok && skip ? skip(out) : null;
@@ -94,7 +98,7 @@ function countSanity(region) {
 
 /** Measures the extract of the byte-exact test. False when the tool failed, not when a number went down */
 function countMetrics(region, tested) {
-    const started = Date.now(), { report, why, out } = measure(root, id, region, { test: tested ? 'pass' : 'fail' });
+    const started = Date.now(), { report, why, out } = span('metrics', () => measure(root, id, region, { test: tested ? 'pass' : 'fail' }), { region });
     if (!report) {
         console.log(why ? `skip  ${'metrics'.padEnd(34)} ${why}` : `FAIL  metrics\n${out.trim().split(/\r?\n/).slice(-15).map(l => `      ${l}`).join('\n')}`);
         return why !== null;
@@ -112,7 +116,9 @@ function countMetrics(region, tested) {
     return true;
 }
 
-try {
+await timedRun(root, { command: 'gate', game: id && existsSync(join(root, 'games', id, 'game.json')) ? id : 'all', region: only ?? 'all' }, gate);
+
+function gate() { try {
     const gameJson = join(root, 'games', id ?? '', 'game.json');
     if (!id || !existsSync(gameJson)) throw new Error('usage: npm run gate <game> [<region>] [-- --no-compare]');
     const manifest = JSON.parse(readFileSync(gameJson, 'utf-8'));
@@ -121,16 +127,16 @@ try {
     if (only && !manifest.regions[only]) throw new Error(`${only} is not a region of ${id}`);
     if (!regions.length) throw new Error(`no ROM of ${id} is set in .env.local`);
     let ok = true;
-    for (const region of regions) {
+    for (region of regions) {
         shown.clear();
         const required = must[region] = mustPass(root, id, region);
         console.log(`\n${id} ${region}${required ? '' : ' (never passed its test so far)'}`);
         const began = Date.now();
-        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
+        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region, '--keep-result'], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
         const passed = results[region] = { test: tested };
         freshExtract(region, began);
         if (!tested && required) ok = false;
-        ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
+        ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region, '--keep-result'], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
         ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
         ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
@@ -138,12 +144,13 @@ try {
         ok = (passed.metrics = countMetrics(region, tested)) && ok;
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
-        ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
+        ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region, '--reuse'], {
             // from what changed since the last commit when there is a base (brainlord-F5), else from the accepted extract
             show: out => { const i = [out.indexOf('since your last commit ('), out.indexOf('against the accepted extract')].find(n => n >= 0) ?? -1; return i < 0 ? null : out.slice(out.lastIndexOf('\n', i) + 1).trimEnd().split(/\r?\n/).map(l => `      ${l}`).join('\n'); },
         }) && ok;
     }
     console.log('');
+    region = null;
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
     if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must, extracts }));
@@ -153,4 +160,4 @@ try {
 } catch (error) {
     console.error(`Error: ${error.message}`);
     process.exitCode = 1;
-}
+} }
