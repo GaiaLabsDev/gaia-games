@@ -53,7 +53,7 @@ After an event FieldReloadAfterEvent can hide the NPC that ran it and reload the
 
 ## NPCs and sprites
 
-Up to 31 NPCs per map. NpcsDrawAll draws each with 4 sprites by facing and walk frame; NpcPath_RunAll moves them along their paths, four per call. The first slots can hold the party members (PartyNpcsSetup). The leader is drawn by LeaderDraw. Party paths (field_party_path) are scripted walks of the party, used by events and map entries.
+Up to 31 NPCs per map. NpcsDrawAll draws each with 4 sprites by facing and walk frame; NpcPath_RunAll moves them along their paths, four per call. The first slots can hold the party members (VehicleNpcsSetup). The leader is drawn by LeaderDraw. Party paths (field_party_path) are scripted walks of the party, used by events and map entries.
 
 The sprites themselves are written by small routines that each set the four OAM entries of one pose: NpcOamWriteDown/Up (the tiles chosen by the caller), NpcOamWriteLeftA/B and RightA/B (fixed tiles, right is left mirrored), their Alt versions for NPCs with $143E bit 7, and LeaderOamWrite0A-3B for the leader (by partyFacingSpeed bits 4-5 and the walk frame).
 

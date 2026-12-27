@@ -1,0 +1,4 @@
+{
+    "filler_197FEA": "Unused space at the end of a bank half, filled with ASCII text: \"(Akira Ageta)(Quintet)\" (22 bytes). Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_19FFDB": "Unused space at the end of a bank half, filled with ASCII text: \"(Copyright (C) 1991-1993 Quintet)(Q)Q\" (37 bytes). Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}

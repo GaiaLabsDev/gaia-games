@@ -18,7 +18,9 @@
     "119208": "used_key_text",
     "119715": "menu_help_texts",
     "121470": "item_descriptions",
+    "121770": "item_description_none",
     "123654": "item_names",
+    "123914": "item_name_blank",
     "124717": "item_level_names",
     "124774": "name_entry_field",
     "124811": "name_entry_letters",
@@ -51,5 +53,6 @@
     "128118": "battle_command_menu",
     "128508": "item_level_numerals",
     "128848": "item_menu_names",
+    "129148": "console_test_text",
     "130304": "enemy_names"
 }

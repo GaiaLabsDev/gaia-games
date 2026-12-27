@@ -190,7 +190,7 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 | 17 | `ShowNextCredit` | Credits line emit |
 | 17 | `ShowNextCreditWhenReady` | Credits wait |
 | 16 | `CreditSceneIntro` | Credits setup |
-| 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `code_03F4B0` | Scene-local shared beats |
+| 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `CallReinforcements` | Scene-local shared beats |
 | 5 | `code_06C35C` | Mansion shared FX |
 | 2 | `code_06A924` | Litho find beat |
 
@@ -837,7 +837,7 @@ Like `[03]` `gosub_far` **without** saving `$7F001C/1E`. Control never comes bac
 
 Tail-call into shared bank `$03`/`$04` state machines (battle/enemy exits, cave transitions into `code_04BEDE`, menu jumps to `code_04B2F8`). Prefer `[09]` over `[03]` when the current script is finished.
 
-Top targets: `code_03B715` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
+Top targets: `BattleEnemyRunAway` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
 
 ```asm
 COP [86] ( #0D, #10, #05 )

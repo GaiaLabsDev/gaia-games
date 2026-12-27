@@ -1,7 +1,7 @@
 {
     "compression": "QuintetLZ",
     "uncompress": false,
-  "keepPacked": true,
+    "keepPacked": true,
     "memoryMode": "Hi",
     "cpuMode": "Fast",
     "chipset": 2,
@@ -16,10 +16,10 @@
     "nativeIrq": "IrqVector",
     "emulationReset": "ResetVector",
     "entryPoints": [
-      { "location": 65508, "name": "CopVector" },
-      { "location": 65510, "name": "IrqVector" },
-      { "location": 65514, "name": "NmiVector" },
-      { "location": 65518, "name": "IrqVector" },
-      { "location": 65532, "name": "ResetVector" }
+        { "location": 65508, "name": "CopVector" },
+        { "location": 65510, "name": "IrqVector" },
+        { "location": 65514, "name": "NmiVector" },
+        { "location": 65518, "name": "IrqVector" },
+        { "location": 65532, "name": "ResetVector" }
     ]
-  }
+}

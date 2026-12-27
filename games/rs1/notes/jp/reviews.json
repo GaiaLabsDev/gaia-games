@@ -32,6 +32,546 @@
     ],
     "hash": "a00ae42f66b3"
   },
+  "battle_sprite_b0": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "1b54cc75ec69"
+  },
+  "battle_sprite_b1": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "6419fb3fa464"
+  },
+  "battle_sprite_b10": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "7136e7c91964"
+  },
+  "battle_sprite_b11": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "958a6c5e5319"
+  },
+  "battle_sprite_b12": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "f562c7976dd7"
+  },
+  "battle_sprite_b13": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "812791b0e654"
+  },
+  "battle_sprite_b14": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "8988a4946e15"
+  },
+  "battle_sprite_b15": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "021e34115699"
+  },
+  "battle_sprite_b2": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "4d8787dbae7d"
+  },
+  "battle_sprite_b3": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "c70108cfab23"
+  },
+  "battle_sprite_b4": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "e12da5c280ee"
+  },
+  "battle_sprite_b5": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "4d120015f080"
+  },
+  "battle_sprite_b6": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "f990724e0bb9"
+  },
+  "battle_sprite_b7": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "9a8f63324295"
+  },
+  "battle_sprite_b8": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "97a098974a38"
+  },
+  "battle_sprite_b9": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Pointed to by record n of battle_sprite_records_b, which ObjectImageHeader reaches as battle_sprite_records_a + $2C0 (no pointer names it). The file holds exactly as many 4bpp tiles of 32 bytes as the record mask has bits (checked for all 16), and renders as a large battle sprite.",
+    "hash": "5164c3491f8d"
+  },
+  "battle_sprite_records_b": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "ObjectImageHeader reaches these records with no pointer: X = battle_sprite_records_a + $2C0 + 35 * (id AND $3F) when bit 6 of the battler sprite byte is set ($2C0 = the 64 records of 11 bytes of list a). 20 records of 35 bytes: a long pointer and 16 rows of 2-byte masks; the bit count of each mask equals the tile count of the file it points to.",
+    "hash": "2b476136ea42"
+  },
+  "command_pool_1c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "The text of streams $36A on, reached only through command_pool_index_1c, which TextStreamPointerSet reads past the end of command_pool_index_1a1b: each offset there is the start of one string here and the next offset its end. The first $1A0 bytes are the tail of stream $369, which starts at $1B:FFEC and runs on into this bank up to its end word, $81A0 = the start of text_36A.",
+    "hash": "c16c8ba6608b"
+  },
+  "command_pool_index_1c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "TextStreamPointerSet ($00:A01A) reads entry n of command_pool_index_1a1b with no other pointer; for n from the word at command_pool_boundary ($036A) on it reads past that table into this one (index_1a1b + $6D4 is its first byte) and takes bank $1C; each word, with bit 15 set, is the start of stream n and the next word its end. Its 150 offsets lead to the labels of command_pool_1c, the last to $1C:A614.",
+    "hash": "61ef0201b5db"
+  },
+  "event_effect_weapon_attack": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Event scripts: the effect scripts of actions and their helpers (241 labels). 85 of the 86 entries of event_script_jump_table point into these two parts (79 and 6), which event_action_effect_run ($1D:8B3A) calls by $13D2, byte 9 of the action record copied to $13C9; byte 9 is at most 77 in the item, spell and technique tables, and the items that use each entry fit what its script does (swords on entry 7, guard and the shields on the bare ev_return of entry $0C, にげる on the flee script). Seen in the emulator (claudia_O6_11): the record copy wrote $13D2 = 4 and the interpreter read entry 4 ($1D:97FD), whose script $1D:AEA0 is in the first part. The bytes parse as event scripts from start to end (byte-exact build); many labels run on into the next one.",
+    "hash": "c990867cdc46"
+  },
+  "event_script_0EB332": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Event scripts: the effect scripts of actions and their helpers (241 labels). 85 of the 86 entries of event_script_jump_table point into these two parts (79 and 6), which event_action_effect_run ($1D:8B3A) calls by $13D2, byte 9 of the action record copied to $13C9; byte 9 is at most 77 in the item, spell and technique tables, and the items that use each entry fit what its script does (swords on entry 7, guard and the shields on the bare ev_return of entry $0C, にげる on the flee script). Seen in the emulator (claudia_O6_11): the record copy wrote $13D2 = 4 and the interpreter read entry 4 ($1D:97FD), whose script $1D:AEA0 is in the first part. The bytes parse as event scripts from start to end (byte-exact build); many labels run on into the next one.",
+    "hash": "d11f96aeb394"
+  },
+  "field_sprite_sheet_00": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "f9a5507e443c"
+  },
+  "field_sprite_sheet_01": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "3a32ca53224a"
+  },
+  "field_sprite_sheet_02": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "315b6c215cbd"
+  },
+  "field_sprite_sheet_03": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "2f2b1830998f"
+  },
+  "field_sprite_sheet_04": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "993c18f52790"
+  },
+  "field_sprite_sheet_05": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "c6d7c386f49a"
+  },
+  "field_sprite_sheet_06": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "f2cc321279cc"
+  },
+  "field_sprite_sheet_07": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "9f1676635317"
+  },
+  "field_sprite_sheet_08": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "9383cec7551a"
+  },
+  "field_sprite_sheet_09": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "8eedfb5c2f0f"
+  },
+  "field_sprite_sheet_0a": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "a99bb0c90678"
+  },
+  "field_sprite_sheet_0b": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "28f62a8aa2da"
+  },
+  "field_sprite_sheet_0c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "91575f141fba"
+  },
+  "field_sprite_sheet_0d": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "7e8f42c181a9"
+  },
+  "field_sprite_sheet_0e": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "36a9101ab40e"
+  },
+  "field_sprite_sheet_0f": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "a2b18c9b4e3a"
+  },
+  "field_sprite_sheet_10": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "abe086137975"
+  },
+  "field_sprite_sheet_11": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "ab2c5ea62ec2"
+  },
+  "field_sprite_sheet_12": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "40d6cf729b5d"
+  },
+  "field_sprite_sheet_13": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "decd1ef2fe90"
+  },
+  "field_sprite_sheet_14": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "d07634f64237"
+  },
+  "field_sprite_sheet_15": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "e6a9bc69173f"
+  },
+  "field_sprite_sheet_16": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "8d2d562da243"
+  },
+  "field_sprite_sheet_17": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "d9416b233b79"
+  },
   "start_script_3_01": {
     "by": "claude-mapping-agent",
     "kind": "agent",

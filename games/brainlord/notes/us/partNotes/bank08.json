@@ -1,9 +1,10 @@
 {
-    "Bg2ParallaxHalf": "Room routine: layer 2 moves half as fast as the camera.",
+    "about_jade": "Description text that every jade item shares: its name in the first field and the question whether to put the jade in the fourth field back.",
+    "Bg2ParallaxHalf": "Room routine for a parallax layer 2: starts its object at 0, then each frame adds the camera step times $80 (half a pixel per pixel) to its position, so layer 2 scrolls half as fast as the camera, and copies the position to bg2_scroll_x and bg2_scroll_y.",
     "Bg2ScrollDrift": "Room routine of the same two rooms: layer 2 moves with the camera and drifts one pixel right and up every second frame.",
     "binary_08B848": "The text \" sndmnger (c)1993 Opus corp. \" (ASCII, 30 bytes): the name of the sound manager and its maker. No code reads it.",
     "binary_08BA6C": "1,428 zero bytes between the last routine of the sound manager and RoomLoad. No code reads them: free space (docs/code/unknown-data.md).",
-    "CameraScrollBg2": "Layer 2 follows the camera at the same speed.",
+    "CameraScrollBg2": "Layer 2 follows the camera at the same speed: adds the camera's step in X and Y to the layer 2 scroll. It is the room routine in room headers such as tower 1 and droog 2.",
     "CameraScrollX": "Moves the background and marks new columns.",
     "CameraScrollY": "Moves the background and marks new rows.",
     "CameraStepClear": "Clears the camera step and the shake of the screen.",
@@ -55,7 +56,7 @@
     "RoomColorMathAll": "Room routine of most rooms: color math on for layer 1 and the backdrop ($93), main screen layers 1, 2, 3 and sprites ($17), no subscreen and no scroll effect.",
     "RoomColorMathNoBg2": "Room routine of the castles and other rooms without layer 2: color math on for layer 1 and the backdrop ($93), main screen layers 1, 3 and sprites, no subscreen and no scroll effect, then RoomHandlerNone.",
     "RoomColorMathSubtract": "Room setup routine of house_field_map and field_3_map: colour math subtracts the sub screen (BG1 and sprites) from BG2 and BG3 on the main screen (CGWSEL 2, CGADSUB $82, TM 6, TS $11).",
-    "RoomDarkStart": "Room routine: dark_room on, layer 2 darkens the room.",
+    "RoomDarkStart": "Room routine for a dark room: sets dark_room and $D1 to $FF, layers 2 and 3 on the main screen, layer 1 and sprites on the sub screen, and color math that subtracts on layer 2, so that layer 2 darkens the room around the light.",
     "RoomDrawBg1": "Draws the 24 by 24 cells of BG1 around the camera.",
     "RoomDrawBg2": "Draws the 32 by 32 cells of BG2.",
     "RoomFrameMapScroll": "The room routine set in $03E4 by the room loading: MapScrollUpdate.",
@@ -82,7 +83,7 @@
     "SoundDriverEntry17": "Unused entry of the driver jump table.",
     "SoundDriverInit": "Jump table entry: SoundDriverReset.",
     "SoundDriverMono": "Jump table entry: mono.",
-    "SoundDriverNothing": "Unused entries of the driver end here.",
+    "SoundDriverNothing": "A lone RTL: the entries of the sound driver's call table that have no function point here, so that calling one of them does nothing.",
     "SoundDriverNothing2": "RTL for entries 7 and 8.",
     "SoundDriverNothing3": "RTL for entry $0E.",
     "SoundDriverParamsSet": "Jump table entry: SoundParamsSet.",
@@ -124,6 +125,6 @@
     "UploadMode7Map": "64 x 64 cells.",
     "UploadRoomGraphics": "The four graphics files of a room header.",
     "UploadRoomGraphicsFile": "$2000 bytes from [$82] to address $72.",
-    "VBlankDrawTileList": "Draws the tile list at [$85] in the vertical blank.",
+    "VBlankDrawTileList": "Draws a list of blocks at D_arg_ptr2 in the vertical blank: each entry is a long pointer to a block, then an X and a Y cell offset added to $74 and $75 into $76 and $77, drawn with MapDrawBlock2; a 0 word ends the list.",
     "VramWriteFF": "Not called. Writes $FF to video memory 16 times (VMDATAL/VMDATAH)."
 }

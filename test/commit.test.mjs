@@ -6,7 +6,8 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, ut
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
-import { commit, commitGame, gateProblems, lastCommit, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
+import { commit, commitGame, gateProblems, keepBases, lastCommit, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
+import { BASE, baseOf, commitTruth, putResult } from '../scripts/truth.mjs';
 import { folderId, mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
 import { openRequests, setupChecks } from '../scripts/start.mjs';
@@ -54,6 +55,23 @@ test('files that another agent stages while the pre-commit check runs stay out',
     const made = commitGame(root, 'one', 'one');
     assert.deepEqual(files(made), ['games/one/a.json']);
     assert.match(readFileSync(join(root, 'staged.txt'), 'utf-8'), /index\.lock/);
+}));
+
+test('commit keeps what its gate extracted and built as the base of the next compare (brainlord-F5)', () => repository(({ root, write }) => {
+    const said = [], log = line => said.push(line), truth = join(root, 'local/one/truth/us'), tree = () => execFileSync('git', ['ls-tree', '-r', '--name-only', BASE], { cwd: truth, encoding: 'utf-8' }).trim().split('\n');
+    write('local/one/extracted/us/main.asm', 'main {\n  RTS\n}\n');
+    write('local/one/rebuilt/us/master-lookup.json', '{}');
+    write('local/one/rebuilt/us/build.json', '{}');
+    assert.deepEqual(keepBases(root, 'one', passed, 'a'.repeat(40), log), [], 'no accepted extract: nothing to keep it in');
+    putResult(truth, join(root, 'local/one/extracted/us'), {}, { input: 'x' });
+    commitTruth(truth, 'accepted');
+    assert.deepEqual(keepBases(root, 'one', passed, 'a'.repeat(40), log), ['us']);
+    assert.deepEqual([baseOf(truth).message, tree()], ['one us at aaaaaaaaaa', ['artifacts/build.json', 'artifacts/master-lookup.json', 'extracted/main.asm']]);
+    assert.match(said.at(-1), /next gate also compares with this commit: us/);
+    assert.deepEqual(keepBases(root, 'one', { ...passed, extracts: { us: 'older than this map' } }, 'b'.repeat(40), log), [], 'an extract of another map is no base');
+    assert.equal(baseOf(truth).message, 'one us at aaaaaaaaaa');
+    keepBases(root, 'one', { check: true, regions: { us: { test: true, build: false } } }, 'c'.repeat(40), log);
+    assert.deepEqual(tree(), ['extracted/main.asm'], 'without a build, no lists of an older one');
 }));
 
 test('a refused commit leaves nothing staged', () => repository(({ root, git, write, hook }) => {

@@ -1,0 +1,3 @@
+{
+    "FaceHeroLoop": "Idle loop of this actor: each frame (wait_facing) it compares its position with the hero's, first by rows ($10, then 0 apart) and then by columns, and plays animation 1, 0, 2 or 3 for the side the hero is on. With the hero on the side of animation 0, flags $101D/$0022 or $1048/$0184 and the hero at tile 7,$3C facing it, pressing the button of $0400 starts the Transceiver talk ('I just tested it ... Want to save?', string_0C84C6); when flag $8022 is already set it goes to code_0C81E9 instead. 13 jumps from the actor's other branches lead back here."
+}

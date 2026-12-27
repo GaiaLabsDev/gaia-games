@@ -367,7 +367,7 @@ All opcodes in the range `$E0`–`$FF`. Parameter bytes follow the opcode byte. 
 
 | Opcode | Size | Name | Parameters | Description |
 |--------|------|------|------------|-------------|
-| `$E5` | 2 | **Song Volume** | `volume` | Stored as `volume − $1E` in the high byte of the song-volume word (`$58`/`$59`); applies to every channel. It is **not** the DSP MVOL register. |
+| `$E5` | 2 | **Song Volume** | `volume` | Stored as `volume − $1E` in the high byte of the song-volume word (`$58`/`$59`), in the Japanese version as `volume`; applies to every channel. It is **not** the DSP MVOL register. |
 | `$E6` | 3 | **Song Volume Slide** | `time`, `target` | |
 | `$E7` | 2 | **Tempo** | `value` | Tempo byte. See [Tempo and Timing](#tempo-and-timing). |
 | `$E8` | 3 | **Tempo Slide** | `time`, `target` | |

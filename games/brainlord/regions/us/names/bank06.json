@@ -1,5 +1,6 @@
 {
     "393216": "data_directory",
+    "394209": "shield_records_by_id",
     "394239": "magic_records_by_id",
     "394824": "arena_opponents",
     "394840": "arena_fighter_names",
@@ -22,6 +23,7 @@
     "412784": "ruins_3_room",
     "412839": "ruins_3_c_room",
     "412894": "ruins_4_room",
+    "412949": "castle_palette_list",
     "412957": "castle_1_room",
     "413012": "castle_1_b_room",
     "413067": "castle_1_c_room",

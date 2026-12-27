@@ -19,6 +19,7 @@
     "metrics": "node scripts/metrics.mjs run",
     "metrics:check": "node scripts/metrics.mjs check",
     "snapshot": "node scripts/snapshot.mjs",
+    "timings": "node scripts/timings.mjs",
     "gate": "node scripts/gate.mjs",
     "commit": "node scripts/commit.mjs",
     "request": "node scripts/plans.mjs request",
@@ -36,11 +37,12 @@
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
-    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render"
+    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
+    "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.2.7",
-    "@gaialabs/core": "1.0.24",
+    "@gaialabs/analysis": "0.3.0",
+    "@gaialabs/core": "1.1.0",
     "ajv": "8.20.0"
   }
 }

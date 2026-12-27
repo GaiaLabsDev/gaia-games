@@ -47,7 +47,7 @@ The command pool text banks, their indexes, the name tables and their reader.
 | `flag_nibbles_and_names` | $00:C7A4-$00:C82E | 139 | 1 (1 code) | 4-bit flags, printing names. |
 | `system_stream_table` | $00:F000-$00:F0FF, $00:FF88-$00:FFAF | 296 | 3 | System text stream index (offsets from system_streams), 40 unused bytes, build stamp. |
 | `system_text_streams` | $00:F100-$00:FF87 | 3720 | 2 | The 107 system text streams (PoolString) and 255 unused bytes. |
-| `window_shape_data` | $03:9DF3-$03:AFFF | 4621 | 6 | Window data: data_039DF3 (no reader found), balloon_styles (read by BalloonWindowOpen and BalloonWindowShape), unread_a110, the 13 window styles (window_shape_lists), their edge lists (window_shape_rows) and window_shape_unread_a480 (no reader found). |
+| `window_shape_data` | $03:9DF3-$03:AFFF | 4621 | 6 | Window data: window_shape_unwritten_tail (no reader found), balloon_styles (read by BalloonWindowOpen and BalloonWindowShape), unread_a110, the 13 window styles (window_shape_lists), their edge lists (window_shape_rows) and window_shape_unread_a480 (no reader found). |
 | `command_pool_a` | $1A:8000-$1A:FFFF | 32768 | 1 | The text pool, first bank ($1A). Its streams are shared by many scenes. |
 | `command_pool_b` | $1B:8000-$1B:FFFF | 32768 | 1 | The text pool, second bank ($1B). |
 | `command_pool_c` | $1C:8000-$1C:A61F | 9760 | 3 | The text pool, third bank ($1C:8000-$A61F), with a gap and the boundary word. |
@@ -127,7 +127,7 @@ The field map engine, the map record index and the field tables.
 | `field_tile_sheets` | $01:D169-$01:D2DB | 371 | 2 (2 code) | Tile sheet uploads, OAM buffer. |
 | `field_leader_sprite` | $01:D2DC-$01:D835 | 1370 | 5 (4 code) | Leader sprite. |
 | `field_npc_sprites` | $01:D836-$01:EC1D | 5096 | 1 (1 code) | NPC sprites. |
-| `field_party_npcs` | $01:EC1E-$01:ED54 | 311 | 1 (1 code) | PartyNpcsSetup. |
+| `field_party_npcs` | $01:EC1E-$01:ED54 | 311 | 1 (1 code) | VehicleNpcsSetup. |
 | `field_tile_animation` | $01:ED55-$01:FFFF | 4779 | 15 (9 code) | Water and other moving tiles. |
 | `map_record_index` | $18:8000-$18:8227 | 552 | 1 | Map record index, $18:8000-$18:8227: 276 words, one per record index (the low 12 bits of $15E0, from the map-id table at $19:E800: map id $0500 + n -> word flags << 12 \| index, word start position). |
 | `map_lookup_table` | $18:FE00-$18:FFFF | 512 | 1 | bank18_lookup_table at $18:FE00 (512 bytes). |
@@ -177,7 +177,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `object_movement` | $02:F399-$02:FEE9 | 2897 | 5 (5 code) | Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point. |
 | `object_palettes` | $02:FEEA-$02:FF83 | 154 | 2 (2 code) | Object palette effects. |
 | `display_far_entries` | $02:FF84-$02:FFCE | 75 | 3 (3 code) | Far stubs at the end of bank $02. |
-| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, read by event scripts from +$38B on), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
+| `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | audio_end_unwritten_tail ($09:A875, 1931 bytes, read by event scripts from +$38B on), then sprite_frame_pointers: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
 | `tile_rows` | $09:C000-$09:C7E1 | 2018 | 4 (4 code) | Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. |
 | `bg1_scroll` | $09:C7E2-$09:C9F7 | 534 | 1 (1 code) | BG1 scroll steps. |
 | `palette_buffers` | $09:C9F8-$09:CB13 | 284 | 2 (1 code) | Palettes at $7F:819A and $819C. |
@@ -218,7 +218,7 @@ The ending and the scene before the last battle (text command $6F): bank $03 cod
 | `ending_screen` | $03:9A8F-$03:9DF2 | 868 | 3 (2 code) | Ending screen setup, shared title and ending uploads, palettes, bands. |
 | `scene_tables` | $03:B000-$03:B7FF | 2048 | 11 | Opening script, scene objects (spawn script, 24 templates, frame lists, 24 sprite frames), ending tables (OAM script and its unread tail). |
 | `ending_text` | $03:F0C0-$03:F8BF | 2048 | 1 | ending_text_data, read by EndingTextScrollSetup, EndingTextScrollStep, EndingTextRowBuild and EndingTextStart. |
-| `ending_tiles` | $03:FDE0-$03:FF9F | 448 | 1 | title_data_fde0 ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. |
+| `ending_tiles` | $03:FDE0-$03:FF9F | 448 | 1 | ending_bg_tile_bytes ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. |
 
 ## system/audio
 

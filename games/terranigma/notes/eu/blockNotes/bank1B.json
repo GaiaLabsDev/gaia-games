@@ -1,4 +1,4 @@
 {
     "chunk_1B0000": "Not read yet. Its Binary parts, by how the bytes look:\nword_1B0000 (5068 bytes): no table head; most common bytes $00 (21 %) and $08.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
-    "mode7_map_1B8000": "Second half of the Mode 7 map of mode7_map_190000: code_0D850A copies from it with MVN #$7E, #$9B when the offset has bit 15 set."
+    "mode7_map_high": "Second half of the Mode 7 map of mode7_map_low: code_0D850A copies from it with MVN #$7E, #$9B when the offset has bit 15 set."
 }

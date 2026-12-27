@@ -1,0 +1,3 @@
+{
+    "filler_1A7FFD": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)\" (3 bytes). Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}

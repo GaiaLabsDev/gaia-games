@@ -374,6 +374,35 @@
         "onlyName": {
           "type": "integer",
           "minimum": 0
+        },
+        "through": {
+          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10)",
+          "type": "object",
+          "properties": {
+            "pieces": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "leaves": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "records": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "texts": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "pieces",
+            "leaves",
+            "records",
+            "texts"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -791,6 +820,39 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 400
+      }
+    },
+    "reads": {
+      "description": "Each trace with read ranges: whether its reads count (it ran no byte the map does not have as code), and the data bytes that only its reads support (rs1-R28)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "counted": {
+            "type": "boolean"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "trace",
+          "counted",
+          "bytes",
+          "why"
+        ],
+        "additionalProperties": false
       }
     },
     "cells": {

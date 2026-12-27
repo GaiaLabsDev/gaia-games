@@ -19,77 +19,21 @@
   "diary-entry": { "types": [ "DialogString", "Binary" ] },
   "ramp-motion": { "types": [ "&Binary", "Byte" ] },
   "meta<>": { "discriminator": 0, "delimiter": 0 },
-  "display-mode": {
-    "parent": "meta<>",
-    "discriminator": 2,
-    "types": ["Byte"]
-  },
-  "bitmap": {
-    "parent": "meta<>",
-    "discriminator": 3,
-    "types": ["Byte", "Byte", "Byte", "@Binary", "Byte"]
-  },
-  "palette": {
-    "parent": "meta<>",
-    "discriminator": 4,
-    "types": ["Byte", "Byte", "Byte", "@Binary"]
-  },
-  "tileset": {
-    "parent": "meta<>",
-    "discriminator": 5,
-    "types": ["Byte", "Byte", "Byte", "Byte", "@Binary"]
-  },
-  "tilemap": {
-    "parent": "meta<>",
-    "discriminator": 6,
-    "types": ["Byte", "@Binary"]
-  },
-  "meta-skip": {
-    "parent": "meta<>",
-    "discriminator": 14,
-    "types": ["Byte", "Byte", "Byte"]
-  },
-  "spritemap": {
-    "parent": "meta<>",
-    "discriminator": 16,
-    "types": ["Word", "Byte", "@Binary"]
-  },
-  "music": {
-    "parent": "meta<>",
-    "discriminator": 17,
-    "types": ["Byte", "Byte", "@Binary"]
-  },
-  "branch": {
-    "parent": "meta<>",
-    "discriminator": 19,
-    "types": ["Byte", "Byte"]
-  },
-  "label": {
-    "parent": "meta<>",
-    "discriminator": 20,
-    "types": ["Byte"]
-  },
-  "jump": {
-    "parent": "meta<>",
-    "discriminator": 21,
-    "types": ["Byte"]
-  },
-  "char-tiles": {
-    "parent": "meta<>",
-    "discriminator": 23,
-    "types": ["Byte", "@Binary"]
-  },
+  "display-mode": { "parent": "meta<>", "discriminator": 2, "types": [ "Byte" ] },
+  "bitmap": { "parent": "meta<>", "discriminator": 3, "types": [ "Byte", "Byte", "Byte", "@Binary", "Byte" ] },
+  "palette": { "parent": "meta<>", "discriminator": 4, "types": [ "Byte", "Byte", "Byte", "@Binary" ] },
+  "tileset": { "parent": "meta<>", "discriminator": 5, "types": [ "Byte", "Byte", "Byte", "Byte", "@Binary" ] },
+  "tilemap": { "parent": "meta<>", "discriminator": 6, "types": [ "Byte", "@Binary" ] },
+  "meta-skip": { "parent": "meta<>", "discriminator": 14, "types": [ "Byte", "Byte", "Byte" ] },
+  "spritemap": { "parent": "meta<>", "discriminator": 16, "types": [ "Word", "Byte", "@Binary" ] },
+  "music": { "parent": "meta<>", "discriminator": 17, "types": [ "Byte", "Byte", "@Binary" ] },
+  "branch": { "parent": "meta<>", "discriminator": 19, "types": [ "Byte", "Byte" ] },
+  "label": { "parent": "meta<>", "discriminator": 20, "types": [ "Byte" ] },
+  "jump": { "parent": "meta<>", "discriminator": 21, "types": [ "Byte" ] },
+  "char-tiles": { "parent": "meta<>", "discriminator": 23, "types": [ "Byte", "@Binary" ] },
   "scene-meta": { "types": [ "Word", "meta<>" ] },
-  "enemy-spawn": {
-    "discriminator": 6,
-    "delimiter": 255,
-    "types": ["Byte", "Byte", "Byte", "@actor-def", "Byte", "Byte", "Byte"]
-  },
-  "actor-spawn": {
-    "parent": "enemy-spawn",
-    "discriminator": 0,
-    "types": ["Byte", "Byte", "Byte", "@actor-def"]
-  },
+  "enemy-spawn": { "discriminator": 6, "delimiter": 255, "types": [ "Byte", "Byte", "Byte", "@actor-def", "Byte", "Byte", "Byte" ] },
+  "actor-spawn": { "parent": "enemy-spawn", "discriminator": 0, "types": [ "Byte", "Byte", "Byte", "@actor-def" ] },
   "thinker-spawn": { "types": [ "Byte", "@thinker-def" ], "delimiter": 255 },
   "scene-event": { "types": [ "enemy-spawn", "DialogString" ] },
   "warp-def": { "types": [ "scene-warp", "stair-warp" ] },
@@ -99,13 +43,13 @@
   "direction-velocity": { "types": [ "Byte", "Byte" ] },
   "enemy-stats": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
   "conveyor-index": { "types": [ "Byte", "&conveyor-zone" ], "delimiter": 0 },
-  "conveyor-zone": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte"], "delimiter": 255 },
+  "conveyor-zone": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ], "delimiter": 255 },
   "thinker-def": { "types": [ "Byte", "Byte", "Code" ] },
   "actor-def": { "types": [ "Byte", "Byte", "Byte", "Code" ] },
   "camera-keyframe": { "types": [ "Byte", "Byte" ] },
   "statue-reward": { "types": [ "Byte", "Byte", "Byte" ], "tail": 1 },
-  "option-entry": { "types": [  ], "delimiter": 65535 },
+  "option-entry": { "types": [], "delimiter": 65535 },
   "key-entry": { "types": [ "Byte", "Byte" ], "delimiter": 255 },
   "chest-entry": { "types": [ "Byte", "Byte", "Byte", "Byte" ], "delimiter": 255 },
-  "warp-record": {"types":["Byte","Word","Word","Byte","Word"]}
+  "warp-record": { "types": [ "Byte", "Word", "Word", "Byte", "Word" ] }
 }

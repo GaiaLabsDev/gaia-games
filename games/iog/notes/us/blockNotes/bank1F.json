@@ -1,0 +1,4 @@
+{
+    "filler_1F3EA0": "16,736 bytes up to the end of bank 1F that hold no game data: runs of 32 bytes FF and 32 bytes 00 with a few stray bits: a fill pattern, not game data. Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_1FFFEF": "Unused space at the end of a bank half, filled with ASCII text: \"(Akira Ageta)(Q)Q\" (17 bytes). Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}

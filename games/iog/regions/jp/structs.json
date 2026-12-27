@@ -1,6 +1,3 @@
 {
-  "map_name": {
-    "delimiter": 0,
-    "types": ["Byte", "&DialogString"]
-  }
+  "map_name": { "delimiter": 0, "types": [ "Byte", "&DialogString" ] }
 }

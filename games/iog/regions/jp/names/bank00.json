@@ -278,6 +278,7 @@
     "46451": "ClearFlagRaw",
     "46458": "ClearAllWramFlags",
     "46478": "SetFlag_0100",
+    "46489": "ClearFlag_0100",
     "46500": "TestFlag_0100",
     "46511": "ActorPoolAllocator",
     "46532": "PaletteResetAndKillThinker",
@@ -742,10 +743,13 @@
     "56702": "EnemyDefeatBossCleanup",
     "56721": "DefeatBossFinalWait",
     "56726": "NpcDespawnStub",
+    "56728": "DamageNumberShort_unused",
     "56787": "SpawnDamageNumberEffect",
     "56866": "SpawnItemSparkleEffect",
     "56892": "AppendSparkleOamEntries",
     "56954": "EnemyGemDropRouter",
+    "56962": "GemDropType1",
+    "56974": "GemDropType2",
     "56986": "GemDropTypeOther",
     "56998": "EnemyStatBonusReward",
     "57042": "RewardNone",
@@ -839,6 +843,7 @@
     "58916": "SmoothFollowTickGoESE",
     "58918": "SmoothFollowTickTargetNorth",
     "58932": "SmoothFollowTickTargetWest",
+    "58962": "SmoothFollowTickGoWSW",
     "58965": "SmoothFollowTickTargetNorthWest",
     "58980": "SmoothFollowTickGoWNW",
     "58983": "SmoothFollowApplyNNE",
@@ -1010,5 +1015,7 @@
     "62683": "ApplyOrbitalOffsetRefX",
     "62704": "ApplyOrbitalOffsetRefAddX",
     "62721": "ApplyOrbitalOffsetRefY",
-    "62742": "ApplyOrbitalOffsetRefAddY"
+    "62742": "ApplyOrbitalOffsetRefAddY",
+    "62748": "CopyRefActorPos_unused",
+    "62758": "ApplyOrbitalOffsetXY"
 }

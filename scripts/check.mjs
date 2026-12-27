@@ -12,6 +12,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
+import { span } from './timings.mjs';
 
 const MAX_SIZE = 2 * 1024 * 1024;
 const GAME = 'games/[a-z0-9][a-z0-9-]*';
@@ -171,6 +172,7 @@ const compile = root => {
 };
 
 export function schemaOf(path) {
+    if (/^local\/[^/]+\/timings\/[^/]+\.json$/.test(path)) return 'timings';   // never committed: for the test of the format
     if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
@@ -271,14 +273,14 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
     // A file that is gone from the disk but still in the index is about to be removed: only --staged looks at it
     const paths = new Set(listed.filter(p => staged || existsSync(join(root, p))));
     const games = [...new Set([...paths].map(p => p.match(/^games\/[^/]+(?=\/)/)?.[0]).filter(Boolean))].sort();
-    if (!staged) for (const game of games) if (paths.has(`${game}/package.json`)) for (const p of packedFiles(root, game)) paths.add(p);
+    if (!staged) for (const game of games) if (paths.has(`${game}/package.json`)) for (const p of span('npm pack --dry-run', () => packedFiles(root, game))) paths.add(p);
 
     const problems = [], hashes = new Set();
     for (const game of games) {
         try { for (const r of Object.values(JSON.parse(text(`${game}/game.json`)).regions)) hashes.add(r.sha1); } catch { /* reported below */ }
     }
-    const schemaProblems = schemaChecker(root);
-    for (const path of [...paths].sort()) {
+    const schemaProblems = span('load schemas', () => schemaChecker(root));
+    span('check files', () => { for (const path of [...paths].sort()) {
         if (!staged && lstatSync(join(root, path)).isSymbolicLink()) { problems.push(`${path}: is a link`); continue; }
         const data = bytes(path);
         const problem = pathProblem(path) ?? contentProblem(path, data, hashes);
@@ -288,7 +290,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         let value;
         try { value = JSON.parse(text(path)); } catch (error) { problems.push(`${path}: is not valid JSON (${error.message})`); continue; }
         problems.push(...schemaProblems(path, value));
-    }
+    } });
     for (const game of games) problems.push(...gameProblems(game, text, paths));
     for (const path of paths) {   // a report of a region that is not there would show up on the site
         const [, id, name] = /^metrics\/([^/]+)\/((?:traces\/)?[^/]+)\.json$/.exec(path) ?? [];
@@ -304,7 +306,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const staged = process.argv.includes('--staged'), game = process.argv.slice(2).find(a => !a.startsWith('--')) ?? null;
-    const { problems, warnings, files, games } = checkRepository(resolve(import.meta.dirname, '..'), { staged, game });
+    const { problems, warnings, files, games } = span('check repository', () => checkRepository(resolve(import.meta.dirname, '..'), { staged, game }));
     for (const p of problems) console.error(`  X ${p}`);
     for (const w of warnings) console.log(`  ! ${w}`);
     console.log(problems.length ? `Check: ${problems.length} problem(s)` : `Check: OK (${files} files, ${games.length} game(s)${staged ? ', staged content' : ''})`);

@@ -68,10 +68,11 @@ fluidsynth -a dsound temp/audio/iog-instruments.sf2 temp/audio/midi/bgm_secret_o
 
 ### Re-exporting
 
-```bash
-cd gaia-iog-baserom
-node export-audio.mjs
+```powershell
+npm run audio -- --game=iog --region=us
 ```
+
+The files go to `local/iog/reports/audio/us/`. The old `export-audio.mjs` of `gaia-iog-baserom` uses an older core: some songs run out of time, and fades are missing.
 
 ### Key constants
 

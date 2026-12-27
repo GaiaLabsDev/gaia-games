@@ -1,0 +1,4 @@
+{
+    "filler_127FEF": "Unused space at the end of a bank half, filled with ASCII text: \"(Akira Ageta)(Q)Q\" (17 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_12FFFC": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)Q\" (4 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}

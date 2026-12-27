@@ -87,12 +87,13 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run rebuild terranigma eu` | The normal build, with `patches/` |
 | `npm run rebuild brainlord us -- --move-test` | A test build with every movable block moved and its old range filled (`--move-test=<block>,...`, `--fill=FF`): `move-test.sfc` and `move-test.json` in `local/<game>/rebuilt/<region>/`. Core guide 08, "Move test" |
 | `npm run pack iog us` | Store the edited graphics of `local/iog/patches/us/` in the game folder, as deltas |
-| `npm run compare iog us` | What your change does to the extracted files, against the accepted ones |
+| `npm run compare iog us` | What your change does to the extracted files: since the last `npm run commit`, and against the accepted ones |
 | `npm run accept iog us` | Make the compared files the accepted ones |
 | `npm run gate terranigma eu` | The gate after a mapping step: test, normal build, `merge --check`, `names --check`, `audit --sanity`, `metrics`, `compare`, `check`, one line each plus any warnings. Without a region: every region whose ROM is set |
-| `npm run metrics terranigma eu` | How much is mapped, supported, named and documented, and the places to work on. `-- --write` also writes the reports |
+| `npm run metrics terranigma eu` | How much is mapped, supported, named and documented, and the places to work on. `-- --write` also writes the reports; `-- --json=<file>` also writes each report there (`<file>` with the region before `.json` for several regions) |
 | `npm run metrics:check` | What GitHub checks about the reports. `-- --base=origin/main --branch=main` as for a pull request to `main` |
 | `npm run snapshot` | Measure the newest commit of `dev` while others work, bring the reports into `dev`, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
+| `npm run timings iog` | Where the time of the last runs went: the slowest steps, their share, CPU against wall time, the start-up of child processes and work done twice in one run. `npm run gate`, `commit`, `npm test` and `snapshot` record each run in `local/<game>/timings/` (`local/all/` for a snapshot or `npm test` without a game), print nothing more and never commit it; `GAIA_TIMINGS=0` turns that off. `-- --runs=N --command=gate --region=us` |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
 | `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder. Refuses a step that raises a `wrong` count of `audit --sanity`, unless `--accept-wrong="<why>"` |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
@@ -149,6 +150,8 @@ The asm is not in this repository, so a pull request shows changes to the map, n
 
    The screen shows the first 20 of each. `local/iog/truth/us.changes.txt` has all of them, and `us.diff` next to it has every changed line, of the asm and of both lists.
 4. `npm run accept iog us` makes it the new truth. It refuses if something changed since you compared.
+
+**What one step did.** Only User accepts, so the truth stays where User last looked, and the comparison with it grows with every step. So `npm run commit` keeps the extract and the normal build of each commit as the base of the next step (`refs/gaia/step-base` in the truth repository, beside the truth and never on its branch). `compare`, and so `npm run gate`, then shows first what changed since the last commit, in the same form (`us.step.txt` and `us.step.diff`), and then the comparison with the truth. The base changes neither the truth nor what `accept` takes. It needs an accepted extract: without one there is nothing to keep it in.
 
 Changed the map before accepting anything? `npm run accept iog us -- --from=origin/dev` builds the truth from the map at that commit, with the gaia-core you have now. For a change to gaia-core, accept with the old build first.
 

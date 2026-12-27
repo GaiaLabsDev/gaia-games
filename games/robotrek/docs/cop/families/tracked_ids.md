@@ -173,7 +173,7 @@ Drop a claimed instance when a cutscene / NPC finishes, often right before dialo
 - **JSL:** `code_08EF7C`
 - **Source examples:**
   - `ocean/eatern_hut/actor_0C9D46.asm:84` — `#6E`
-  - `system/actor_04BB2E.asm:133` — `#50`
+  - `system/map_dark_light_around_hero.asm:133` — `#50`
   - `unorganized/actor_09DAF6.asm:52-53` — `#4B`, `#51`
 
 #### COP [58] — `branch_if_slots_below` (tracked-id capacity pre-check)
@@ -386,5 +386,5 @@ Dominant operand: `#56` (19 uses). Other common: `#4E` (6), `#51` (4), `#4D` (4)
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:62` — `#56`
   - `rococo/police_station/actor_05CE3A.asm:155` — `#4D`
-  - `system/actor_04BB2E.asm:16` — `#51`
+  - `system/map_dark_light_around_hero.asm:16` — `#51`
   - `ocean/eatern_hut/actor_0C9D46.asm:78` — `#6E`

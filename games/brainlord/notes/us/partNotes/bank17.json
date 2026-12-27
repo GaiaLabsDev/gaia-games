@@ -4,5 +4,7 @@
     "text_17651A": "Probably unused: nothing leads here, text_176460 before it ends with [END], and the two-byte matches of $651A in the ROM are all in songs (checked 2026-12-27). Its Japanese text is unreferenced too.",
     "text_176FCA": "Probably unused: nothing leads here, the text before it ends with [END], and $6FCA occurs nowhere else in the ROM (checked 2026-12-27). Its Japanese text is unreferenced too.",
     "text_1779BC": "Probably unused: nothing leads here, text_177932 before it ends with [END], and $79BC occurs nowhere else in the ROM (checked 2026-12-27). Its Japanese text is unreferenced too.",
-    "text_17B8BC": "Probably unused: nothing leads here, text_17B89C before it ends with [END], and the two-byte matches of $B8BC in the ROM are all in graphics (checked 2026-12-27). Its Japanese text is unreferenced too."
+    "text_17B8BC": "Probably unused: nothing leads here, text_17B89C before it ends with [END], and the two-byte matches of $B8BC in the ROM are all in graphics (checked 2026-12-27). Its Japanese text is unreferenced too.",
+    "text_only_the_cautious": "Sign text that warns only cautious and clever players to go on. text_table_000F86 also points to it from many of its entries, which gives it most of its references.",
+    "text_shop_price_offer": "The jade shop's offer: the price in the second number field, then a yes or no question; the shop texts that name a fairy jump to it with [IF:2]."
 }

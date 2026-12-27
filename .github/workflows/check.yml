@@ -27,6 +27,7 @@ jobs:
           git -C "$kit" log -1 --oneline
           npm --prefix "$kit" install --ignore-scripts --no-package-lock --no-audit --no-fund
           npm --prefix "$kit" run build --workspace packages/core
+          npm --prefix "$kit" run build --workspace packages/view
           npm --prefix "$kit" run build --workspace packages/analysis
           npm install --no-save --ignore-scripts --no-package-lock --no-audit --no-fund "$kit/packages/core" "$kit/packages/analysis"
       - run: npm run check

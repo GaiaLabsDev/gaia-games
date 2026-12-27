@@ -1,9 +1,11 @@
 {
     "262144": "audio_samples_12_cont",
     "294912": "audio_samples_1a_cont",
-    "305269": "data_09A875",
+    "305269": "audio_end_unwritten_tail",
     "307200": "sprite_frame_pointers",
-    "310272": "event_tables_09bc00",
+    "310272": "city_warp_commands",
+    "310368": "rank_10f5_thresholds",
+    "310496": "map_world_browser_ids",
     "311296": "BackdropBuffersInit_Entry",
     "311300": "BackdropBuffersInit",
     "311351": "BackdropPalette_LoadObject",
@@ -304,7 +306,7 @@
     "324928": "BattleUnitGetStatus",
     "324957": "BattleUnit0GetMonster_Entry",
     "324961": "BattleUnit0GetMonster",
-    "324987": "unwritten_09F57B",
+    "324987": "battle_units_unwritten_tail",
     "326912": "sprite_layouts",
     "327072": "view_layout_index"
 }

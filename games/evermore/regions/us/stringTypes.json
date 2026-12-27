@@ -109,6 +109,88 @@
                 "id": 10,
                 "types": [],
                 "newline": true
+            },
+            "Wait": {
+                "id": 128,
+                "types": [
+                    "Word"
+                ]
+            },
+            "Text7E2210": {
+                "id": 129,
+                "types": []
+            },
+            "Text7E2234": {
+                "id": 130,
+                "types": []
+            },
+            "Player3": {
+                "id": 131,
+                "types": []
+            },
+            "Player4": {
+                "id": 132,
+                "types": []
+            },
+            "WaitButton": {
+                "id": 133,
+                "types": []
+            },
+            "WaitButtonPage": {
+                "id": 134,
+                "types": []
+            },
+            "Page": {
+                "id": 135,
+                "types": []
+            },
+            "Center": {
+                "id": 146,
+                "types": []
+            },
+            "AlignLeft": {
+                "id": 147,
+                "types": []
+            },
+            "AlignRight": {
+                "id": 148,
+                "types": []
+            },
+            "WaitButtonA9": {
+                "id": 169,
+                "types": []
+            },
+            "Number1": {
+                "id": 161,
+                "types": []
+            },
+            "Number2": {
+                "id": 162,
+                "types": []
+            },
+            "Number3": {
+                "id": 163,
+                "types": []
+            },
+            "Number4": {
+                "id": 164,
+                "types": []
+            },
+            "Number5": {
+                "id": 165,
+                "types": []
+            },
+            "Number6": {
+                "id": 166,
+                "types": []
+            },
+            "Number7": {
+                "id": 167,
+                "types": []
+            },
+            "Number8": {
+                "id": 168,
+                "types": []
             }
         }
     },
@@ -223,6 +305,88 @@
                 "id": 10,
                 "types": [],
                 "newline": true
+            },
+            "Wait": {
+                "id": 128,
+                "types": [
+                    "Word"
+                ]
+            },
+            "Text7E2210": {
+                "id": 129,
+                "types": []
+            },
+            "Text7E2234": {
+                "id": 130,
+                "types": []
+            },
+            "Player3": {
+                "id": 131,
+                "types": []
+            },
+            "Player4": {
+                "id": 132,
+                "types": []
+            },
+            "WaitButton": {
+                "id": 133,
+                "types": []
+            },
+            "WaitButtonPage": {
+                "id": 134,
+                "types": []
+            },
+            "Page": {
+                "id": 135,
+                "types": []
+            },
+            "Center": {
+                "id": 146,
+                "types": []
+            },
+            "AlignLeft": {
+                "id": 147,
+                "types": []
+            },
+            "AlignRight": {
+                "id": 148,
+                "types": []
+            },
+            "WaitButtonA9": {
+                "id": 169,
+                "types": []
+            },
+            "Number1": {
+                "id": 161,
+                "types": []
+            },
+            "Number2": {
+                "id": 162,
+                "types": []
+            },
+            "Number3": {
+                "id": 163,
+                "types": []
+            },
+            "Number4": {
+                "id": 164,
+                "types": []
+            },
+            "Number5": {
+                "id": 165,
+                "types": []
+            },
+            "Number6": {
+                "id": 166,
+                "types": []
+            },
+            "Number7": {
+                "id": 167,
+                "types": []
+            },
+            "Number8": {
+                "id": 168,
+                "types": []
             }
         }
     }

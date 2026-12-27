@@ -18,12 +18,9 @@
   "Cop31": {"id":49,"parts":["Byte"]},
   "Cop32": {"id":50,"parts":["Byte"]},
   "Cop33": {"id":51,"parts":[]},
-  "Cop36": {"id":54,"parts":["Byte"]},
-  "Cop37": {"id":55,"parts":["Byte"]},
   "Cop38": {"id":56,"parts":["Word"]},
   "Cop41": {"id":65,"parts":["Word","&Code"]},
   "Cop45": {"id":69,"parts":[]},
-  "Cop46": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
   "Cop47": {"id":71,"parts":[{"repeat":["Word"],"until":[{"mask":32768,"value":32768},{"mask":61440,"value":0}]}]},
   "Cop49": {"id":73,"parts":["Word"]},
   "Cop4A": {"id":74,"parts":["Byte","Word","&Code"]},
@@ -45,8 +42,6 @@
   "Cop62": {"id":98,"parts":["Byte"]},
   "Cop63": {"id":99,"parts":["Byte","Byte"]},
   "Cop64": {"id":100,"parts":["Byte","Byte"]},
-  "Cop65": {"id":101,"parts":["Word","Word","Byte"]},
-  "Cop66": {"id":102,"parts":[],"halt":true},
   "Cop67": {"id":103,"parts":["Byte"]},
   "Cop68": {"id":104,"parts":[]},
   "Cop69": {"id":105,"parts":[]},
@@ -245,5 +240,10 @@
   "BranchOnMapTileAt": {"id":66,"parts":["Byte","Byte","Word","&Code"]},
   "BranchIfHasItem": {"id":87,"parts":["Byte","&Code"]},
   "PlayTileAnim": {"id":140,"parts":["Byte"]},
-  "WaitTileAnimEnd": {"id":149,"parts":[]}
+  "WaitTileAnimEnd": {"id":149,"parts":[]},
+  "QueueApuIo3": {"id":54,"parts":["Byte"]},
+  "QueueApuIo2": {"id":55,"parts":["Byte"]},
+  "CopyMapTilesOverFrames": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
+  "SetHitScript": {"id":101,"parts":["Word","Word","Byte"]},
+  "ResumeAfterHit": {"id":102,"parts":[],"halt":true}
 }
