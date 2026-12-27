@@ -27,7 +27,7 @@
             "Byte"
         ]
     },
-    "AnimStep": {"delimiter":65535,"types":["Byte","Byte","Byte","Byte","Byte","Byte","&Binary"]},
+    "AnimStep": {"delimiter":65535,"types":["Byte","Byte","Byte","Byte","Byte","Byte","&AnimFrame"]},
     "HubPosition": {
         "types": [
             "Word",
@@ -161,6 +161,29 @@
             "Word",
             "Word",
             "Word"
+        ]
+    },
+    "SpritePiece": {
+        "types": [
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Byte",
+            "Word"
+        ]
+    },
+    "AnimFrame": {
+        "types": [
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Word",
+            "Byte",
+            "Byte",
+            "SpritePiece[@6]"
         ]
     }
 }
