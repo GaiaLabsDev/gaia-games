@@ -284,7 +284,7 @@ Each world page has the per-file role. The files below are grouped by the area f
 | `mountain_of_souls_dungeon` | 19 | `castle_towers` | 19 | `airship_dock` | 10 |
 | `evil_world` | 13 | `deathtolls_shrine` | 11 | | |
 
-The sound effects are in [`extracted/sfx/`](../../../../local/blazer/extracted/us/sfx) (`sfx00.sfx` to `sfx20.sfx`).
+The sound effects are in [`extracted/sfx/`](../../../../local/blazer/extracted/us/sfx) (`sample_00.sfx` to `sample_20.sfx`).
 
 ---
 

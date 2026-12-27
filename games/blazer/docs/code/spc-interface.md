@@ -102,7 +102,7 @@ Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$80
 |---------|------|-------------|
 | `$01:FB49` | `MusicPointerTable` | 21 long pointers (3 bytes) to the songs; the index is the track number. |
 | `$05:8000` | `SceneAssetLists` | Holds the 65 `music < start, variant, %file >` records. |
-| `$07:8000` | the sample table | 33 samples, `extracted/sfx/sfx00.sfx`-`sfx20.sfx` (files.json entries with `chain: "sfx"`; the walk takes the start as `#$&sfx00` / `#$^sfx00`). |
+| `$07:8000` | the sample table | 33 samples, `extracted/sfx/sample_00.sfx`-`sample_20.sfx` (files.json entries with `chain: "sfx"`; the walk takes the start as `#$&sample_00` / `#$^sample_00`). |
 | `*.bgm` | 21 songs | One file per `MusicPointerTable` entry (`music_0F6D31.bgm` ...); the format is in the section "The songs". |
 | `$04:C5B3` | `mc_npc_singer_theater_play` | The only script that starts track `$12`. |
 | `$03:B98D` | `gw_npc_dog_restaurant` | The restaurant dog (writes 0 and 1 to `APUIO0`). |
@@ -262,7 +262,7 @@ All 21 files have the same shape (decoded and checked against the sample sizes: 
 | `$2C34` | 4 per sample | directory entries 13 and up |
 | `$0FFD` | 2 | the end of the song's samples |
 
-The closing record then names 1-11 samples, all of them among the ids `$08`-`$20` (`music_0F6D31` and `music_0C6897` have one, `music_0C94E8` has eleven). The sample table holds 33 samples (`sfx00`-`sfx20`, 36 to 5652 bytes); all sizes are multiples of 9, the size of one BRR block, which suggests the format.
+The closing record then names 1-11 samples, all of them among the ids `$08`-`$20` (`music_0F6D31` and `music_0C6897` have one, `music_0C94E8` has eleven). The sample table holds 33 samples (`sample_00`-`sample_20`, 36 to 5652 bytes); all sizes are multiples of 9, the size of one BRR block, which suggests the format.
 
 ### The two senders
 
