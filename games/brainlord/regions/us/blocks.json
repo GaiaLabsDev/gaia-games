@@ -337,7 +337,7 @@
                 "config_menu_handlers": { "start": 6534, "end": 6540, "type": "@Code" },
                 "MenuKeys": { "start": 6540, "end": 6995, "type": "Code" },
                 "key_config_menu": { "start": 6995, "end": 7017, "type": "menu_6" },
-                "setting_addresses_001B69": { "start": 7017, "end": 7035, "type": "Address" },
+                "key_setting_addresses": { "start": 7017, "end": 7035, "type": "Address" },
                 "menu_leave2_set_handlers": { "start": 7035, "end": 7038, "type": "@Code" },
                 "MenuLeave2Set": { "start": 7038, "end": 7164, "type": "Code" },
                 "key_button_bits": { "start": 7164, "end": 7172, "type": "Word" },
@@ -1287,7 +1287,7 @@
                 "block_drop_tiles": { "start": 350281, "end": 350297, "type": "Word" },
                 "light_switch_block_tiles": { "start": 350297, "end": 350313, "type": "Word" },
                 "tile_words_055869": { "start": 350313, "end": 350329, "type": "Word" },
-                "tile_words_055879": { "start": 350329, "end": 350345, "type": "Word" },
+                "switch_door_open_blocks": { "start": 350329, "end": 350345, "type": "Word" },
                 "tile_steps_table_055889": { "start": 350345, "end": 350369, "type": "data_pointer" },
                 "block_steps_0130_0138_0140": { "start": 350369, "end": 350377, "type": "Word" },
                 "block_steps_0150_0158_0160": { "start": 350377, "end": 350385, "type": "Word" },
@@ -1318,7 +1318,7 @@
                 "block_steps_03D0": { "start": 351568, "end": 351572, "type": "Word" },
                 "block_steps_00F8_2": { "start": 351572, "end": 351576, "type": "Word" },
                 "bytes_055D58": { "start": 351576, "end": 351577, "type": "Byte" },
-                "words_055D59": { "start": 351577, "end": 351601, "type": "Word" },
+                "defeat_text_flags": { "start": 351577, "end": 351601, "type": "Word" },
                 "random_cell_pairs": { "start": 351601, "end": 351609, "type": "Word" },
                 "words_055D79": { "start": 351609, "end": 351617, "type": "Word" },
                 "block_cell_burst_sequence": { "start": 351617, "end": 351655, "type": "Word" },
@@ -2055,7 +2055,7 @@
                 "ice_castle_boss_target_box_a": { "start": 1351278, "end": 1351286, "type": "box" },
                 "ice_castle_boss_target_box_b": { "start": 1351286, "end": 1351294, "type": "box" },
                 "steer_speed_tables": { "start": 1351294, "end": 1351296, "type": "&speed_table$D4" },
-                "player_steps_149E80": { "start": 1351296, "end": 1351336, "type": "player_step" },
+                "boss_ice_castle_scene_steps": { "start": 1351296, "end": 1351336, "type": "player_step" },
                 "boss_ice_castle_copy_body_box": { "start": 1351336, "end": 1351344, "type": "box" },
                 "boss_ice_castle_end": { "start": 1351344, "end": 1351372, "type": "boss_end" },
                 "binary_149ECC": { "start": 1351372, "end": 1351375, "type": "Binary" },
@@ -2761,7 +2761,7 @@
             "movable": true,
             "parts": {
                 "about_spike_boots": { "start": 1179648, "end": 1180413, "type": "Text" },
-                "unused_text_1202FD": { "start": 1180413, "end": 1180429, "type": "Text!" }
+                "blank_text_15": { "start": 1180413, "end": 1180429, "type": "Text!" }
             }
         },
         "names": {

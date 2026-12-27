@@ -1,5 +1,6 @@
 {
     "ask_is_this_ok": "Menu question 'Is this OK?', unused: no menu record or routine of the US ROM points at it, so the game never shows it.",
+    "blank_text_15": "Fifteen spaces and the end code: arena betting copies it with TextCopy over the two name buffers at $7E:4340 and $7E:4350, which clears them.",
     "debug_message_has_attributes_that_are": "Debug message that a record has attributes missing from the event table. Probably never shown: no long pointer to $D2:02AE exists in the ROM, and no instruction loads $02AE (checked 2026-12-27).",
     "debug_message_not_enough_tasks": "Debug message that the object slots (tasks) ran out. Probably never shown: no long pointer to $D2:02D7 exists in the ROM, and no instruction loads $02D7; SpawnListLoad stops in an endless loop instead (checked 2026-12-27).",
     "debug_message_too_many_events": "Debug message that a room has too many events. Probably never shown: no long pointer to $D2:02E9 exists in the ROM, and no instruction loads $02E9 (checked 2026-12-27).",
