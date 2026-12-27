@@ -184,9 +184,6 @@
             "shared_metatiles_15845F": {"start":1410143,"end":1411679,"type":"Metatiles"},
             "shared_celltiles_158A5F": {"start":1411679,"end":1412207,"type":"CellTiles"},
             "shared_cellprops_158C6F": {"start":1412207,"end":1412471,"type":"CellProps"},
-            "shared_metatiles_160A2A": {"start":1444394,"end":1446698,"type":"Metatiles"},
-            "shared_celltiles_16132A": {"start":1446698,"end":1447308,"type":"CellTiles"},
-            "shared_cellprops_16158C": {"start":1447308,"end":1447613,"type":"CellProps"},
             "shared_metatiles_164C85": {"start":1461381,"end":1462725,"type":"Metatiles"},
             "shared_celltiles_1651C5": {"start":1462725,"end":1463197,"type":"CellTiles"},
             "shared_map_layer2_168115": {"start":1474837,"end":1474981,"type":"RoomMap"},
@@ -260,7 +257,10 @@
             "shield_icons_gfx": {"start":465408,"end":466432,"type":"BitmapRaw"},
             "accessory_icons_gfx": {"start":466432,"end":466944,"type":"BitmapRaw"},
             "key_item_icons_gfx": {"start":466944,"end":471040,"type":"BitmapRaw"},
-            "jade_icons_gfx": {"start":471040,"end":475136,"type":"BitmapRaw"}
+            "jade_icons_gfx": {"start":471040,"end":475136,"type":"BitmapRaw"},
+            "interior_metatiles": {"start":1444394,"end":1446698,"type":"Metatiles"},
+            "interior_celltiles": {"start":1446698,"end":1447308,"type":"CellTiles"},
+            "interior_cellprops": {"start":1447308,"end":1447613,"type":"CellProps"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
