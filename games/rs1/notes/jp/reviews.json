@@ -32,6 +32,210 @@
     ],
     "hash": "a00ae42f66b3"
   },
+  "field_sprite_sheet_07": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "9f1676635317"
+  },
+  "field_sprite_sheet_08": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "9383cec7551a"
+  },
+  "field_sprite_sheet_09": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "8eedfb5c2f0f"
+  },
+  "field_sprite_sheet_0a": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "a99bb0c90678"
+  },
+  "field_sprite_sheet_0b": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "28f62a8aa2da"
+  },
+  "field_sprite_sheet_0c": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "91575f141fba"
+  },
+  "field_sprite_sheet_0d": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "7e8f42c181a9"
+  },
+  "field_sprite_sheet_0e": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "36a9101ab40e"
+  },
+  "field_sprite_sheet_0f": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "a2b18c9b4e3a"
+  },
+  "field_sprite_sheet_10": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "abe086137975"
+  },
+  "field_sprite_sheet_11": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "ab2c5ea62ec2"
+  },
+  "field_sprite_sheet_12": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "40d6cf729b5d"
+  },
+  "field_sprite_sheet_13": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "decd1ef2fe90"
+  },
+  "field_sprite_sheet_14": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "d07634f64237"
+  },
+  "field_sprite_sheet_15": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "e6a9bc69173f"
+  },
+  "field_sprite_sheet_16": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "8d2d562da243"
+  },
+  "field_sprite_sheet_17": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "d9416b233b79"
+  },
   "start_script_3_01": {
     "by": "claude-mapping-agent",
     "kind": "agent",
