@@ -608,6 +608,7 @@
     "spell_magic_missile_far_box": "Box of the spell magic missile far, in pixels from its position: left -64, right +64, top -64 and bottom +64, 128 wide and 128 high. Code in spells loads it.",
     "spell_magic_missile_near_box": "Box of the spell magic missile near, in pixels from its position: left -32, right +32, top -32 and bottom +32, 64 wide and 64 high. Code in spells loads it.",
     "spell_magic_shot_attack_box": "Box of the spell magic shot attack, in pixels from its position: left -8, right +8, top -8 and bottom +8, 16 wide and 16 high. Code in spells loads it.",
+    "spell_move_table": "Speed words of the spells: rows of 16 bytes by +$52, four X and Y pairs by +$5A, which SpellSpeedFromTable sets as the object's speeds; from byte $40 on, the offsets by +$52 that SpellMoveByTable moves an object by when no wall is there.",
     "spell_on_target_time": "Frames ($280) that SpellOnTargetStart stays on its target before it clears the status bit; the Ice Castle boss loads it too.",
     "spell_phaser_attack_box": "Box of the spell phaser attack, in pixels from its position: left -8, right +8, top -8 and bottom +8, 16 wide and 16 high. Code in spells loads it.",
     "spell_second_anim": "Second animation (Anim2Start) of four spell objects: Ice, Magic Shot, Phaser and the object of SpellSpawnD1B1; one 8 x 8 tile in two frames, 2 frames each.",
