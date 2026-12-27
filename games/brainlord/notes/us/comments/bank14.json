@@ -42,5 +42,9 @@
     "1316072": "return point x 6 bytes",
     "1316088": "its map entry",
     "1316117": "half of the gold is lost",
-    "1316133": "which text to show after the fade-in"
+    "1316133": "which text to show after the fade-in",
+    "1324985": "X on screen, plus $4000 so that the compare stays unsigned",
+    "1324994": "16 pixels left of the screen to 16 pixels right of it",
+    "1325004": "Y on screen against the range the caller set in $74 and $76",
+    "1325022": "carry clear: on screen"
 }

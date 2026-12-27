@@ -15,6 +15,7 @@
     "115905": "+1: Y",
     "115910": "+2: $20",
     "115916": "+3: 1, the record is pending",
+    "115953": "the palette id A for the object, and for the search",
     "115963": "search the six slots for a free one, id $FF; the last free one wins",
     "115987": "none free: carry set, palette slot 0",
     "116001": "take the slot: the palette id, one user",
