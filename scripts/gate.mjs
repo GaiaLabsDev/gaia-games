@@ -98,7 +98,7 @@ function countSanity(region) {
 
 /** Measures the extract of the byte-exact test. False when the tool failed, not when a number went down */
 function countMetrics(region, tested) {
-    const started = Date.now(), { report, why, out } = span('metrics', () => measure(root, id, region, { test: tested ? 'pass' : 'fail' }), { region });
+    const started = Date.now(), { report, why, out } = span('metrics step', () => measure(root, id, region, { test: tested ? 'pass' : 'fail' }), { region });
     if (!report) {
         console.log(why ? `skip  ${'metrics'.padEnd(34)} ${why}` : `FAIL  metrics\n${out.trim().split(/\r?\n/).slice(-15).map(l => `      ${l}`).join('\n')}`);
         return why !== null;

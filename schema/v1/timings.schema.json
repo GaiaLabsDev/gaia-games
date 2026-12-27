@@ -3,7 +3,7 @@
   "$id": "gaia-games:v1/timings",
   "title": "local/<game>/timings/<date>-<command>-<region>.json",
   "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen. Never committed: written by scripts/timings.mjs, read by npm run timings.",
-  "description": "How long the steps of one run of gate, commit, test or snapshot took: a tree of spans, with those of each child process below the span that started it.",
+  "description": "How long the steps of one run of gate, commit, test or snapshot took (timings of the tools, not the metrics of a map): a tree of spans, with those of each child process below the span that started it.",
   "type": "object",
   "properties": {
     "format": { "const": 1 },
