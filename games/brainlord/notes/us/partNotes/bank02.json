@@ -297,7 +297,7 @@
     "NameEntryTextStart": "Starts the text text_name_the_fairy before the name entry and goes on in NameEntryTextStartStep. The fairy's naming text, the jade shop and the end of a name entry come here.",
     "NameEntryTextStartStep": "Next step of NameEntryTextStart.",
     "NameEntryTextWait": "Runs the question text; at its end closes the window. Without event flag bit 0 it asks again (NameEntryTextStart); with it, the chosen name is taken.",
-    "NameLetterChoose": "Acts on the letter under the cursor (+$36), by its kind in name_letter_kinds: 3 ends the entry (carry set), 2 deletes a letter, 5 and 6 replace the last letter when its kind has bit $10 or $20; any other letter is added with sound 1 (+$70 letters, Z set at 8).",
+    "NameLetterChoose": "Acts on the letter under the cursor (+$36), by its kind in name_letter_kinds: 3 ends the entry (carry set), 2 deletes a letter, 5 and 6 are added only after a letter whose kind has bit $10 (for 5) or $20 (for 6); any other letter is added with sound 1 (+$70 letters, Z set at 8).",
     "NameLetterDelete": "Takes the last letter of the name away.",
     "NameLetterPointers": "Points arg_ptr1 at the current letter of the entered name in the object (+$74 plus the place +$70) and arg_ptr4 at the same place of the second buffer at +$64, both in bank 0; the name entry inputs use it.",
     "NewGameColumnsClear": "Clears the bytes +1 to +5 of the 16 rows of 18 bytes at $7E420A.",
