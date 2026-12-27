@@ -365,6 +365,12 @@
     "209883": "no HP and the opponent gone too: HP $FFFF",
     "209901": "graphics not uploaded yet: +$5E = 2, try again",
     "209916": "uploaded: +$62 = $0C and the HP bars",
+    "210208": "after $2000 of distance (+$66) it aims again",
+    "210217": "at the opponent +$6A, of 4 directions (+$60)",
+    "210232": "the speed for the direction; a collision ends the move",
+    "210246": "the distance walked added to +$66",
+    "210261": "+$64 counts frames; at $C0 the move ends",
+    "210271": "the next move (ArenaMoveChoose2)",
     "210598": "+$34 = enemy id",
     "210605": "id x3: index of the 3-byte graphics pointer",
     "210613": "graphics by id, long pointers",
@@ -391,6 +397,7 @@
     "211270": "spawn record +4, low five bits: how many of this kind may exist, 0 = any number",
     "211303": "the same enemy id",
     "211310": "that many exist already: carry set",
+    "211318": "the next enemy object (flag $4000)",
     "212091": "second animation, once",
     "212121": "gone when the numbness (bit 14) is over",
     "212133": "at the player, just in front",
@@ -964,5 +971,11 @@
     "257131": "A wall at the step: carry set, position back",
     "257152": "Free: moves by its speeds",
     "257160": "Still on screen: code_03EB9C",
-    "257174": "Past the edge: position back"
+    "257174": "Past the edge: position back",
+    "257201": "the screen place, $50 added each way",
+    "257223": "by the direction +$52",
+    "257237": "left: carry set while x is $60 or more (still inside)",
+    "257246": "up: carry set while y is $60 or more (still inside)",
+    "257255": "down: carry set once y reaches $120 (past)",
+    "257261": "right: carry set once x reaches $140 (past)"
 }

@@ -669,7 +669,7 @@
     "SpellPastBottomEdge": "Carry set when the screen y is $D8 or more.",
     "SpellPastLeftEdge": "Carry set when the screen x is below 8.",
     "SpellPastRightEdge": "Carry set when the screen x is $F8 or more.",
-    "SpellPastScreenEdge": "Carry clear when the object has passed the screen edge for its direction (+$52).",
+    "SpellPastScreenEdge": "Tests the screen place (with $50 added each way) against an edge for the direction +$52. For right and down carry is set once the object is past the edge ($140, $120); for up and left carry is set while it is still inside ($60), so those two read the other way round. The callers take carry clear as still on the screen.",
     "SpellPastTopEdge": "Carry set when the screen y is below 8.",
     "SpellPhaser": "Magic $0B.",
     "SpellPhaserObject": "Object spawned by SpellPhaser.",
