@@ -47,6 +47,8 @@
     "BoxToWorld": "Puts a box of four words (left, right, top, bottom at D_arg_ptr1) into world coordinates around object X, plus $1000 so no value goes below 0, into D_box_left to D_box_bottom for the hit tests after it.",
     "BrightnessSet": "Sets the brightness bits of INIDISP.",
     "ButtonsFromKeys": "Button masks from the key menu.",
+    "cape_herb_dot_frame": "One sprite piece, tile $5A at -4,-4; at the end of cape_herb_anim it alternates with cape_herb_row_frame for 5, 4, 3, 2 and 1 frames, a flicker that speeds up.",
+    "cape_herb_row_frame": "A row of six sprite pieces, five of tile $B0 and one of $BB flipped, 34 pixels above the player; cape_herb_anim alternates it with cape_herb_dot_frame, faster each time, at its end.",
     "ClearLayer3": "Clears video memory, fills the text layer with blanks and its copy at $7E:A000.",
     "config_menu": "Config: Message (speed) and Key (buttons). JP has a third line, Sound (stereo or mono, MenuSoundModeOpen), between them; in US that routine is left without a line.",
     "DebugMenuListInput": "Input of the debug list: answers 4 and 2 close and leave, cancel closes (MenuSoundModeCloseBack), otherwise the list input (MenuListInputDebug) and opens the chosen child menu.",

@@ -598,6 +598,8 @@
     "43776": "ItemDebugWarpGateList",
     "44095": "power_capsule_effect_anim",
     "44220": "barrier_capsule_effect_anim",
+    "44397": "cape_herb_row_frame",
+    "44428": "cape_herb_dot_frame",
     "44512": "cape_herb_anim",
     "45637": "item_effect_anim",
     "45782": "PowerCapsuleEffect",

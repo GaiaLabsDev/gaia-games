@@ -1,4 +1,5 @@
 {
+    "about_jade": "Description text that every jade item shares: its name in the first field and the question whether to put the jade in the fourth field back.",
     "Bg2ParallaxHalf": "Room routine: layer 2 moves half as fast as the camera.",
     "Bg2ScrollDrift": "Room routine of the same two rooms: layer 2 moves with the camera and drifts one pixel right and up every second frame.",
     "binary_08B848": "The text \" sndmnger (c)1993 Opus corp. \" (ASCII, 30 bytes): the name of the sound manager and its maker. No code reads it.",
