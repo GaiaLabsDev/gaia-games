@@ -7687,7 +7687,7 @@
         },
         "chunk_1C8000": {
             "parts": {
-                "PaletteAnimSets": { "start": 1867776, "end": 1881607, "type": "Binary" },
+                "PaletteAnimSets": { "start": 1867776, "end": 1881607, "type": "&pal_anim_step" },
                 "binary_1CCFFD": { "start": 1888253, "end": 1888256, "type": "Binary" },
                 "binary_1CFFFE": { "start": 1900542, "end": 1900544, "type": "Binary" }
             }
@@ -7815,7 +7815,7 @@
         },
         "chunk_208000": {
             "parts": {
-                "PaletteAnimSets20": { "start": 2129920, "end": 2132062, "type": "Binary" },
+                "PaletteAnimSets20": { "start": 2129920, "end": 2132062, "type": "&pal_anim_step" },
                 "binary_20FFFF": { "start": 2162687, "end": 2162688, "type": "Binary" }
             }
         },
