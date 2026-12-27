@@ -2558,6 +2558,8 @@
     "dialogstring_03877F": "UseItem_IncaStatueB_CheckAlt",
     "dialogstring_08B200": "camera_delta_oscillator",
     "dialogstring_08D94B": "GaiaHintSceneTable",
+    "dialogstring_08E4F8": "AbilityNameTable",
+    "dialogstring_08E542": "AbilityDescriptionTable",
     "dialogstring_08EB29": "Transform_WillToFreedan",
     "dialogstring_08EC6A": "Transform_FreedanToWill",
     "dialogstring_08EE8C": "Transform_WillToShadow",

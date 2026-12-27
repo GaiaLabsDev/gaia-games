@@ -93,7 +93,21 @@
         "chunk_028000": {
             "parts": {
                 "code_028000": { "start": 163840, "end": 164133, "type": "Code" },
-                "DialogStringCommandTable": { "start": 176276, "end": 195821, "type": "&Code" }
+                "DialogStringCommandTable": { "start": 176276, "end": 176328, "type": "&Code" },
+                "DialogCmd_EndAndWait": { "start": 176328, "end": 178687, "type": "Code" },
+                "MenuSelectionHandler": { "start": 178687, "end": 179631, "type": "Code" },
+                "TileCoordsToMapIndex": { "start": 179631, "end": 179994, "type": "Code" },
+                "ShadowShimmerInit": { "start": 179994, "end": 187416, "type": "Code" },
+                "PlayerMovementTick": { "start": 187416, "end": 187520, "type": "Code" },
+                "DispatchNorthMove": { "start": 187520, "end": 188046, "type": "Code" },
+                "ComputeYSnapOffset": { "start": 188046, "end": 188350, "type": "Code" },
+                "DispatchSouthMove": { "start": 188350, "end": 189220, "type": "Code" },
+                "DispatchEastMove": { "start": 189220, "end": 189576, "type": "Code" },
+                "EastRampDown": { "start": 189576, "end": 190226, "type": "Code" },
+                "AutoAlignNS_East": { "start": 190226, "end": 191812, "type": "Code" },
+                "CombinedProbe_Unused": { "start": 191812, "end": 195704, "type": "Code" },
+                "ShowDialogueFrame": { "start": 195704, "end": 195738, "type": "Code" },
+                "ClearBg3TilemapBuffer_PreserveHud": { "start": 195738, "end": 195821, "type": "Code" }
             }
         },
         "chunk_038000": {
@@ -110,13 +124,19 @@
         "chunk_098000": {
             "parts": {
                 "dialogstring_09AE41": { "start": 634433, "end": 634933, "type": "DialogString" },
-                "code_09B035": { "start": 634933, "end": 636038, "type": "Code" },
+                "code_09B035": { "start": 634933, "end": 635339, "type": "Code" },
+                "unused_particle_rain_spawner": { "start": 635339, "end": 635430, "type": "actor-def" },
+                "sE5_epilogue": { "start": 635430, "end": 636038, "type": "actor-def" },
                 "dialogstring_09B486": { "start": 636038, "end": 638037, "type": "DialogString" }
             }
         },
         "chunk_0A8000": {
             "parts": {
-                "ec0D_canal_worm": { "start": 688128, "end": 690148, "type": "actor-def" }
+                "ec0D_canal_worm": { "start": 688128, "end": 688748, "type": "actor-def" },
+                "ec0C_ribber": { "start": 688748, "end": 689268, "type": "actor-def" },
+                "ec12_skull_chaser": { "start": 689268, "end": 689653, "type": "actor-def" },
+                "ec0F_king_bat": { "start": 689653, "end": 690038, "type": "actor-def" },
+                "ec0C_bat": { "start": 690038, "end": 690148, "type": "actor-def" }
             }
         },
         "spriteset_pickups_effects": {
@@ -621,7 +641,8 @@
                 "DiaryRenderSlotStats": { "start": 779606, "end": 779716, "type": "Code" },
                 "dialogstring_list_0BE5C4": { "start": 779716, "end": 780228, "type": "&DialogString" },
                 "dialogstring_0BE7C4": { "start": 780228, "end": 780476, "type": "DialogString" },
-                "code_0BE8BC": { "start": 780476, "end": 780614, "type": "Code" },
+                "code_0BE8BC": { "start": 780476, "end": 780558, "type": "Code" },
+                "DiaryCursorNav_noref": { "start": 780558, "end": 780614, "type": "Code" },
                 "DiaryCursorApplyMove": { "start": 780614, "end": 780729, "type": "Code" },
                 "DiaryDrawCursorHighlight": { "start": 780729, "end": 780769, "type": "Code" },
                 "DiaryClearCursor": { "start": 780769, "end": 780803, "type": "Code" },
@@ -629,8 +650,11 @@
                 "diary_cursor_menu_table": { "start": 780868, "end": 780908, "type": "&Word" },
                 "DiaryScanSramSlots": { "start": 780908, "end": 781096, "type": "Code" },
                 "actor_def_0BEB28": { "start": 781096, "end": 781610, "type": "actor-def" },
-                "DiaryJoypadFilter_noref": { "start": 781610, "end": 781709, "type": "Code" },
-                "FormatBcdNumber": { "start": 781709, "end": 781912, "type": "Code" },
+                "DiaryJoypadFilter_noref": { "start": 781610, "end": 781660, "type": "Code" },
+                "DiaryDigitDisplay_noref": { "start": 781660, "end": 781709, "type": "Code" },
+                "FormatBcdNumber": { "start": 781709, "end": 781835, "type": "Code" },
+                "DiaryReadJoy2_noref": { "start": 781835, "end": 781843, "type": "Code" },
+                "DiaryAwaitButtonRelease_noref": { "start": 781843, "end": 781912, "type": "Code" },
                 "DiaryMenuVBlankHandler": { "start": 781912, "end": 782246, "type": "Code" }
             }
         },
@@ -638,11 +662,16 @@
             "scene": "dark_space",
             "parts": {
                 "sE6_gaia": { "start": 578220, "end": 578286, "type": "actor-def" },
-                "DarkSpaceExit": { "start": 578286, "end": 579915, "type": "Code" },
-                "GaiaHintSceneTable": { "start": 579915, "end": 582457, "type": "Binary" },
+                "DarkSpaceExit": { "start": 578286, "end": 579230, "type": "Code" },
+                "GaiaHintNotFoundSave": { "start": 579230, "end": 579915, "type": "Code" },
+                "GaiaHintSceneTable": { "start": 579915, "end": 579951, "type": "Binary" },
+                "dialogstring_08D96F": { "start": 579951, "end": 582457, "type": "DialogString" },
                 "AbilityOrbActor": { "start": 582457, "end": 582804, "type": "Code" },
                 "LookupAbilityForm": { "start": 582804, "end": 582847, "type": "Code" },
-                "AbilitySceneTable": { "start": 582847, "end": 583729, "type": "Binary" },
+                "AbilitySceneTable": { "start": 582847, "end": 582861, "type": "Binary" },
+                "dialogstring_08E4CD": { "start": 582861, "end": 582904, "type": "DialogString" },
+                "AbilityNameTable": { "start": 582904, "end": 582978, "type": "&DialogString" },
+                "AbilityDescriptionTable": { "start": 582978, "end": 583729, "type": "&DialogString" },
                 "AuraItemInteraction": { "start": 583729, "end": 584489, "type": "Code" },
                 "Transform_WillToFreedan": { "start": 584489, "end": 584546, "type": "Code" },
                 "Transform_WillToFreedanAlt": { "start": 584546, "end": 584599, "type": "Code" },
@@ -653,10 +682,19 @@
                 "ShadowTransformDialogue": { "start": 584919, "end": 585356, "type": "Code" },
                 "Transform_WillToShadow": { "start": 585356, "end": 585423, "type": "Code" },
                 "Transform_FreedanToShadow": { "start": 585423, "end": 585490, "type": "Code" },
-                "DarkSpaceAmbientParticle": { "start": 585490, "end": 586989, "type": "actor-def" }
+                "DarkSpaceAmbientParticle": { "start": 585490, "end": 585574, "type": "actor-def" },
+                "DarkSpaceRestoreControl": { "start": 585574, "end": 585628, "type": "Code" },
+                "sEA_solid_arm": { "start": 585628, "end": 586887, "type": "actor-def" },
+                "sE9_mansion_intro": { "start": 586887, "end": 586989, "type": "actor-def" }
             }
         },
-        "sFB_boot_logo": { "start": 632598, "end": 632899, "type": "actor-def", "scene": "boot_logos" }
+        "sFB_boot_logo": {
+            "scene": "boot_logos",
+            "parts": {
+                "sFB_boot_logo": { "start": 632598, "end": 632662, "type": "actor-def" },
+                "sFC_title_intro": { "start": 632662, "end": 632899, "type": "actor-def" }
+            }
+        }
     },
     "south_cape": {
         "sc01_smoke": {
@@ -1146,7 +1184,29 @@
         "ec0E_statue": { "start": 690262, "end": 690342, "type": "actor-def", "scene": "aqueduct_lockway" },
         "ec0E_switch": { "start": 690497, "end": 690561, "type": "actor-def", "scene": "aqueduct_lockway" },
         "ec0F_rusty_switch": { "start": 690561, "end": 690674, "type": "actor-def", "scene": "aqueduct_hall" },
-        "ec0E_barrier": { "start": 690674, "end": 697009, "type": "actor-def", "scene": "aqueduct_lockway" }
+        "ec0E_barrier": {
+            "scene": "aqueduct_lockway",
+            "parts": {
+                "ec0E_barrier": { "start": 690674, "end": 690882, "type": "actor-def" },
+                "ec0E_spiney": { "start": 690882, "end": 690991, "type": "actor-def" },
+                "ir1D_mudpit": { "start": 690991, "end": 691332, "type": "actor-def" },
+                "ir1D_four_way": { "start": 691332, "end": 691659, "type": "actor-def" },
+                "ir1B_slugger": { "start": 691659, "end": 691914, "type": "actor-def" },
+                "ir1D_scuttlebug": { "start": 691914, "end": 692282, "type": "actor-def" },
+                "ir21_switch": { "start": 692282, "end": 692341, "type": "actor-def" },
+                "ir1F_stone_guard1": { "start": 692341, "end": 692346, "type": "actor-def" },
+                "ir1F_stone_guard2": { "start": 692346, "end": 692351, "type": "actor-def" },
+                "ir1F_stone_guard3": { "start": 692351, "end": 692356, "type": "actor-def" },
+                "ir1F_stone_guard4": { "start": 692356, "end": 692501, "type": "actor-def" },
+                "ir1F_stone_guard5": { "start": 692501, "end": 693703, "type": "actor-def" },
+                "ir1F_stone_lord": { "start": 693703, "end": 694274, "type": "actor-def" },
+                "ir21_splop": { "start": 694274, "end": 694480, "type": "actor-def" },
+                "ir21_whirligig": { "start": 694480, "end": 694743, "type": "actor-def" },
+                "ir21_frozen_whirligig": { "start": 694743, "end": 694763, "type": "actor-def" },
+                "btF2_neo_castoth": { "start": 694763, "end": 695057, "type": "actor-def" },
+                "ir29_castoth": { "start": 695057, "end": 697009, "type": "actor-def" }
+            }
+        }
     },
     "itory": {
         "it18_warning_man": {
@@ -1371,7 +1431,13 @@
                 "ir1C_lily": { "start": 361933, "end": 363165, "type": "actor-def" }
             }
         },
-        "ir29_transform": { "start": 363391, "end": 363801, "type": "actor-def", "scene": "castoth_lair" },
+        "ir29_transform": {
+            "scene": "castoth_lair",
+            "parts": {
+                "ir29_transform": { "start": 363391, "end": 363526, "type": "actor-def" },
+                "gs2B_wreck_wave_motion": { "start": 363526, "end": 363801, "type": "actor-def" }
+            }
+        },
         "ir1D_monologue": { "start": 392662, "end": 392839, "type": "actor-def", "scene": "larai_cliff" },
         "ir26_statue": { "start": 690342, "end": 690414, "type": "actor-def", "scene": "inca_treasure_room" },
         "ir20_statue": { "start": 690414, "end": 690497, "type": "actor-def", "scene": "inca_secret_hallway" }
@@ -1393,7 +1459,8 @@
         "unused_debug_input_test": {
             "parts": {
                 "unused_debug_input_test": { "start": 776430, "end": 776482, "type": "actor-def" },
-                "CollisionLayerRenderer": { "start": 776482, "end": 776767, "type": "actor-def" }
+                "CollisionLayerRenderer": { "start": 776482, "end": 776642, "type": "actor-def" },
+                "unused_kara_dialog": { "start": 776642, "end": 776767, "type": "actor-def" }
             }
         }
     },
@@ -1434,11 +1501,21 @@
         "ApplyPlayerHitstun": { "start": 50399, "end": 50528, "type": "Code" },
         "FlickerParentActor": { "start": 51519, "end": 51531, "type": "Code" },
         "EscortFollowPathTracker": { "start": 51531, "end": 51968, "type": "Code" },
-        "SpawnDebrisBurst": { "start": 51968, "end": 53480, "type": "Code" },
+        "SpawnDebrisBurst": {
+            "parts": {
+                "SpawnDebrisBurst": { "start": 51968, "end": 52035, "type": "Code" },
+                "hit_switch": { "start": 52035, "end": 52106, "type": "actor-def" },
+                "overworld_exit": { "start": 52106, "end": 52915, "type": "actor-def" },
+                "statue_inventory_reward": { "start": 52915, "end": 53379, "type": "actor-def" },
+                "inventory_statue_slot": { "start": 53379, "end": 53480, "type": "actor-def" }
+            }
+        },
         "camera_drift": {
             "parts": {
                 "CameraDriftLoopSimple": { "start": 53480, "end": 53710, "type": "Code" },
-                "LockPlayerForGlide": { "start": 53710, "end": 54992, "type": "Code" }
+                "LockPlayerForGlide": { "start": 53710, "end": 53783, "type": "Code" },
+                "SliderGlideTriggerWest": { "start": 53783, "end": 54294, "type": "actor-def" },
+                "ramp_east": { "start": 54294, "end": 54992, "type": "actor-def" }
             }
         },
         "StopPlayerOnDeath": { "start": 62631, "end": 62653, "type": "Code" },
@@ -1464,7 +1541,12 @@
     "actors": {
         "player_transition_handlers": {
             "parts": {
-                "SpawnImpactSparkAndDie": { "start": 50528, "end": 51519, "type": "Code" }
+                "SpawnImpactSparkAndDie": { "start": 50528, "end": 50997, "type": "Code" },
+                "town_door": { "start": 50997, "end": 51055, "type": "actor-def" },
+                "freejia_street_prop": { "start": 51055, "end": 51113, "type": "actor-def" },
+                "scene_flag_init": { "start": 51113, "end": 51121, "type": "actor-def" },
+                "hidden_red_jewel": { "start": 51121, "end": 51241, "type": "actor-def" },
+                "SetPlayerIdleFacing": { "start": 51241, "end": 51519, "type": "Code" }
             }
         },
         "ramps": {
@@ -1485,10 +1567,14 @@
                 "EnemyDeathFlash": { "start": 57396, "end": 57932, "type": "Code" },
                 "collect_handler_gem": { "start": 57932, "end": 58834, "type": "Code" },
                 "smooth_follow_child": { "start": 58834, "end": 59212, "type": "Code" },
-                "InitSmoothFollowChase_unused": { "start": 59212, "end": 59854, "type": "Code" },
-                "Layer1DriftUnbounded": { "start": 59854, "end": 60034, "type": "actor-def" },
+                "InitSmoothFollowChase_unused": { "start": 59212, "end": 59258, "type": "Code" },
+                "CopySiblingFollowState": { "start": 59258, "end": 59854, "type": "Code" },
+                "Layer1DriftUnbounded": { "start": 59854, "end": 59972, "type": "actor-def" },
+                "ScrollCameraInit": { "start": 59972, "end": 60034, "type": "actor-def" },
                 "Layer1ParallaxRatio": { "start": 60034, "end": 60131, "type": "Code" },
-                "Layer1DriftWrapped": { "start": 60131, "end": 60562, "type": "actor-def" },
+                "Layer1DriftWrapped": { "start": 60131, "end": 60301, "type": "actor-def" },
+                "ScrollCameraTrack": { "start": 60301, "end": 60388, "type": "actor-def" },
+                "camera_scroll_controller": { "start": 60388, "end": 60562, "type": "actor-def" },
                 "ForcedWalkSouth": { "start": 60562, "end": 60898, "type": "Code" },
                 "TileAlignCoord": { "start": 60898, "end": 60959, "type": "Code" }
             }
@@ -1508,7 +1594,10 @@
         "sg4C_spirits": {
             "scene": "garden_main",
             "parts": {
-                "sg4C_spirit1": { "start": 391297, "end": 392232, "type": "actor-def" }
+                "sg4C_spirit1": { "start": 391297, "end": 391899, "type": "actor-def" },
+                "sg52_blocker_enemy_a": { "start": 391899, "end": 392004, "type": "actor-def" },
+                "sg52_blocker_enemy_b": { "start": 392004, "end": 392127, "type": "actor-def" },
+                "sg52_switch": { "start": 392127, "end": 392232, "type": "actor-def" }
             }
         },
         "sg54_pressure_switch": { "start": 392232, "end": 392266, "type": "actor-def", "scene": "garden_west_underside" },
@@ -1517,7 +1606,9 @@
         "sp58_missed_flight": {
             "scene": "garden_descent",
             "parts": {
-                "sp58_missed_flight": { "start": 425984, "end": 426869, "type": "actor-def" },
+                "sp58_missed_flight": { "start": 425984, "end": 426238, "type": "actor-def" },
+                "sp58_descent_cutscene": { "start": 426238, "end": 426365, "type": "actor-def" },
+                "sp58_red_eye": { "start": 426365, "end": 426869, "type": "actor-def" },
                 "sp58_monologue": { "start": 426869, "end": 427101, "type": "actor-def" }
             }
         },
@@ -1532,7 +1623,33 @@
                 "sg51_plasma_snake1": { "start": 707488, "end": 707840, "type": "actor-def" }
             }
         },
-        "sg55_mystic_statue": { "start": 707840, "end": 720689, "type": "actor-def", "scene": "viper_lair" }
+        "sg55_mystic_statue": {
+            "scene": "viper_lair",
+            "parts": {
+                "sg55_mystic_statue": { "start": 707840, "end": 708224, "type": "actor-def" },
+                "sg55_falling_tile": { "start": 708224, "end": 708251, "type": "actor-def" },
+                "sg55_viper_arena": { "start": 708251, "end": 708618, "type": "Code" },
+                "sg55_viper": { "start": 708618, "end": 710881, "type": "actor-def" },
+                "sg_bird_flight_patterns": { "start": 710881, "end": 711111, "type": "Code" },
+                "unused_window_config": { "start": 711111, "end": 711124, "type": "actor-def" },
+                "unused_follow_chain": { "start": 711124, "end": 711396, "type": "Code" },
+                "btEA_conveyor_controller": { "start": 711396, "end": 711725, "type": "actor-def" },
+                "mu5F_cyclops": { "start": 711725, "end": 712957, "type": "actor-def" },
+                "mu5F_flasher": { "start": 712957, "end": 713451, "type": "actor-def" },
+                "sp5C_slipper": { "start": 713451, "end": 714075, "type": "actor-def" },
+                "sp5C_skuddle": { "start": 714075, "end": 714706, "type": "actor-def" },
+                "mu60_plasma_chain": { "start": 714706, "end": 714976, "type": "actor-def" },
+                "av6D_steelbones": { "start": 714976, "end": 716069, "type": "actor-def" },
+                "unused_proximity_check_noref": { "start": 716069, "end": 716078, "type": "Code" },
+                "av6D_dive_bat": { "start": 716078, "end": 716226, "type": "actor-def" },
+                "av6E_draco": { "start": 716226, "end": 716630, "type": "actor-def" },
+                "av70_ramskull": { "start": 716630, "end": 716767, "type": "actor-def" },
+                "btF4_neo_male_vampire": { "start": 716767, "end": 716836, "type": "actor-def" },
+                "btF4_neo_female_vampire": { "start": 716836, "end": 716927, "type": "actor-def" },
+                "mu67_male_vampire": { "start": 716927, "end": 718482, "type": "actor-def" },
+                "mu67_female_vampire": { "start": 718482, "end": 720689, "type": "actor-def" }
+            }
+        }
     },
     "angkor_wat": {
         "future_vision_cutscene": {
@@ -1546,7 +1663,13 @@
         "awBD_fall_trigger": { "start": 562954, "end": 563060, "type": "actor-def" },
         "awB2_slider_glide_trigger": { "start": 563060, "end": 563078, "type": "actor-def", "scene": "angkor_outer_east" },
         "awB3_ledge_jump_trigger": { "start": 563078, "end": 563158, "type": "actor-def", "scene": "angkor_outer_north" },
-        "awB4_snake_pit_entry": { "start": 563158, "end": 563381, "type": "actor-def", "scene": "snake_pit" },
+        "awB4_snake_pit_entry": {
+            "scene": "snake_pit",
+            "parts": {
+                "awB4_snake_pit_entry": { "start": 563158, "end": 563291, "type": "actor-def" },
+                "awB7_sliding_gate": { "start": 563291, "end": 563381, "type": "actor-def" }
+            }
+        },
         "awBC_blinding_light": { "start": 563381, "end": 563515, "type": "actor-def", "scene": "angkor_shrine_crystal" },
         "awBF_spirit_guide": { "start": 563515, "end": 564526, "type": "actor-def", "scene": "angkor_pinnacle" },
         "awBC_bouncing_crystal": { "start": 564526, "end": 564606, "type": "actor-def", "scene": "angkor_shrine_crystal" },
@@ -1559,7 +1682,13 @@
         "pr8C_prologue1": { "start": 632899, "end": 633208, "type": "actor-def", "scene": "prologue_prophecy" },
         "pr8D_prologue2": { "start": 633208, "end": 633747, "type": "actor-def", "scene": "prologue_legends" },
         "pr8E_prologue3": { "start": 633747, "end": 633966, "type": "actor-def", "scene": "prologue_missing" },
-        "pr8F_prologue4": { "start": 633966, "end": 634433, "type": "actor-def", "scene": "prologue_mishap" }
+        "pr8F_prologue4": {
+            "scene": "prologue_mishap",
+            "parts": {
+                "pr8F_prologue4": { "start": 633966, "end": 634042, "type": "actor-def" },
+                "pr8C_prologue5": { "start": 634042, "end": 634433, "type": "actor-def" }
+            }
+        }
     },
     "thinkers": {
         "mode7_perspective": {
@@ -1588,14 +1717,27 @@
         "gs2B_bones": { "start": 366280, "end": 366360, "type": "actor-def", "scene": "ship_wreck" },
         "gs2D_kara": { "start": 366360, "end": 366521, "type": "actor-def", "scene": "ship_wreck_interior" },
         "gs2D_lily": { "start": 366521, "end": 367289, "type": "actor-def", "scene": "ship_wreck_interior" },
-        "gs2D_lance": { "start": 367289, "end": 368785, "type": "actor-def", "scene": "ship_wreck_interior" },
+        "gs2D_lance": {
+            "scene": "ship_wreck_interior",
+            "parts": {
+                "gs2D_lance": { "start": 367289, "end": 367731, "type": "actor-def" },
+                "gs2B_erik": { "start": 367731, "end": 368390, "type": "actor-def" },
+                "gs2A_shira": { "start": 368390, "end": 368785, "type": "actor-def" }
+            }
+        },
         "gs2B_seth": { "start": 368785, "end": 368977, "type": "actor-def", "scene": "ship_wreck" },
         "dc2F_adrift_fx": { "start": 368977, "end": 368998, "type": "actor-def", "scene": "adrift" },
         "dc2F_adrift": { "start": 368998, "end": 373558, "type": "actor-def", "scene": "adrift" }
     },
     "freejia": {
         "dc30_dog": { "start": 373558, "end": 373604, "type": "actor-def", "scene": "oakton" },
-        "dc30_kara": { "start": 373604, "end": 374804, "type": "actor-def", "scene": "oakton" },
+        "dc30_kara": {
+            "scene": "oakton",
+            "parts": {
+                "dc30_kara": { "start": 373604, "end": 373800, "type": "actor-def" },
+                "dc31_rescuer": { "start": 373800, "end": 374804, "type": "actor-def" }
+            }
+        },
         "dc31_kara": { "start": 374804, "end": 374957, "type": "actor-def", "scene": "oakton_interior" },
         "fr32_laborer_npc": { "start": 374957, "end": 375007, "type": "actor-def", "scene": "freejia" },
         "fr32_kara": { "start": 375007, "end": 375361, "type": "actor-def", "scene": "freejia" },
@@ -1648,16 +1790,41 @@
         "dm3F_mine_collapse_trigger": { "start": 382780, "end": 382820, "type": "actor-def", "scene": "mine_main" },
         "dm47_imas": { "start": 382820, "end": 383021, "type": "actor-def", "scene": "mine_inner" },
         "dm47_remus": { "start": 383021, "end": 383204, "type": "actor-def", "scene": "mine_inner" },
-        "dm47_sam": { "start": 383204, "end": 383839, "type": "actor-def", "scene": "mine_inner" },
+        "dm47_sam": {
+            "scene": "mine_inner",
+            "parts": {
+                "dm47_sam": { "start": 383204, "end": 383822, "type": "actor-def" },
+                "dm_mine_static_prop": { "start": 383822, "end": 383839, "type": "Code" }
+            }
+        },
         "dm45_key": { "start": 383839, "end": 383963, "type": "actor-def", "scene": "mine_morgue" },
         "dm44_cell_door": { "start": 383963, "end": 384210, "type": "actor-def", "scene": "mine_foyer" },
         "dm40_hidden_dark_space": { "start": 384210, "end": 384246, "type": "actor-def", "scene": "mine_collapsed_tunnel" },
         "dm3F_elevator_door": { "start": 384246, "end": 384352, "type": "actor-def", "scene": "mine_main" },
-        "dm3F_elevator_sign": { "start": 384352, "end": 384463, "type": "actor-def", "scene": "mine_main" },
+        "dm3F_elevator_sign": {
+            "scene": "mine_main",
+            "parts": {
+                "dm3F_elevator_sign": { "start": 384352, "end": 384419, "type": "actor-def" },
+                "dm41_bat_spawner": { "start": 384419, "end": 384463, "type": "actor-def" }
+            }
+        },
         "dm40_trapped_slave": { "start": 384463, "end": 384827, "type": "actor-def", "scene": "mine_collapsed_tunnel" },
         "dm3E_intro": { "start": 392839, "end": 393144, "type": "actor-def", "scene": "mine_entrance" },
         "dm43_elevator": { "start": 697577, "end": 697849, "type": "actor-def", "scene": "mine_elevator" },
-        "dm3F_laborer": { "start": 697849, "end": 706274, "type": "actor-def", "scene": "mine_main" }
+        "dm3F_laborer": {
+            "scene": "mine_main",
+            "parts": {
+                "dm3F_laborer": { "start": 697849, "end": 698555, "type": "actor-def" },
+                "dm3D_breakable_wall": { "start": 698555, "end": 698656, "type": "actor-def" },
+                "dm3D_flayzer": { "start": 698656, "end": 700097, "type": "actor-def" },
+                "dm3D_grundit": { "start": 700097, "end": 700287, "type": "actor-def" },
+                "dm3D_eye_stalker1": { "start": 700287, "end": 701282, "type": "actor-def" },
+                "sg4C_auto_advance": { "start": 701282, "end": 701308, "type": "actor-def" },
+                "sg4D_blue_cyber": { "start": 701308, "end": 704458, "type": "actor-def" },
+                "sg4D_knight_armor1": { "start": 704458, "end": 705516, "type": "actor-def" },
+                "sg4D_dynapede": { "start": 705516, "end": 706274, "type": "actor-def" }
+            }
+        }
     },
     "nazca": {
         "na49_neil": { "start": 384827, "end": 385985, "type": "actor-def", "scene": "neils_cottage" },
@@ -1717,7 +1884,14 @@
     "great_wall": {
         "gw82_trail_intro": { "start": 504402, "end": 504517, "type": "actor-def", "scene": "wall_entrance" },
         "gw82_necklace_stone": { "start": 504517, "end": 504725, "type": "actor-def" },
-        "gw83_lily": { "start": 504725, "end": 506325, "type": "actor-def", "scene": "wall_dive" },
+        "gw83_lily": {
+            "scene": "wall_dive",
+            "parts": {
+                "gw83_lily": { "start": 504725, "end": 504976, "type": "actor-def" },
+                "gw8B_lance": { "start": 504976, "end": 505757, "type": "actor-def" },
+                "e_gw8B_lily": { "start": 505757, "end": 506325, "type": "Code" }
+            }
+        },
         "gw85_retractable_gate": { "start": 506325, "end": 506372, "type": "actor-def", "scene": "wall_rampway" },
         "gw85_short_switch_spear": { "start": 506372, "end": 506419, "type": "actor-def", "scene": "wall_rampway" },
         "gw85_long_switch_spear": { "start": 506419, "end": 506466, "type": "actor-def", "scene": "wall_rampway" },
@@ -1725,7 +1899,36 @@
         "gw83_switch": { "start": 506513, "end": 506581, "type": "actor-def", "scene": "wall_dive" },
         "gw88_tomb_dark_space": { "start": 506581, "end": 506639, "type": "actor-def", "scene": "wall_tomb" },
         "gw85_spin_dash_gate": { "start": 517113, "end": 517151, "type": "actor-def", "scene": "wall_rampway" },
-        "gw88_short_wall_spear": { "start": 756708, "end": 765345, "type": "actor-def", "scene": "wall_tomb" }
+        "gw88_short_wall_spear": {
+            "scene": "wall_tomb",
+            "parts": {
+                "gw88_short_wall_spear": { "start": 756708, "end": 756764, "type": "actor-def" },
+                "gw82_wall_spear": { "start": 756764, "end": 756828, "type": "actor-def" },
+                "gw82_fire_bug": { "start": 756828, "end": 757162, "type": "actor-def" },
+                "gw82_eyesore": { "start": 757162, "end": 758799, "type": "actor-def" },
+                "gw83_asp": { "start": 758799, "end": 759847, "type": "actor-def" },
+                "mtA1_fire_sprite": { "start": 759847, "end": 760718, "type": "actor-def" },
+                "mtA0_skulker1": { "start": 760718, "end": 760728, "type": "actor-def" },
+                "mtA0_skulker_ns": { "start": 760728, "end": 760880, "type": "actor-def" },
+                "mtA0_skulker2": { "start": 760880, "end": 760890, "type": "actor-def" },
+                "mtA0_skulker_ew": { "start": 760890, "end": 761083, "type": "actor-def" },
+                "mtA1_yorrick_1": { "start": 761083, "end": 761273, "type": "actor-def" },
+                "mtA1_yorrick_2": { "start": 761273, "end": 761463, "type": "actor-def" },
+                "mtA1_yorrick_3": { "start": 761463, "end": 761663, "type": "actor-def" },
+                "mtA1_yorrick_4": { "start": 761663, "end": 761865, "type": "actor-def" },
+                "mtA0_acid_spider1": { "start": 761865, "end": 761909, "type": "actor-def" },
+                "mtA0_acid_spider2": { "start": 761909, "end": 761953, "type": "actor-def" },
+                "mtA0_acid_spider3": { "start": 761953, "end": 761997, "type": "actor-def" },
+                "mtA0_acid_spider4": { "start": 761997, "end": 762043, "type": "actor-def" },
+                "mtA0_acid_spider5": { "start": 762043, "end": 763339, "type": "actor-def" },
+                "pyDD_queen_arena_boundary": { "start": 763339, "end": 763398, "type": "actor-def" },
+                "btF6_neo_queen": { "start": 763398, "end": 764557, "type": "actor-def" },
+                "pyDD_queen_orb_shot": { "start": 764557, "end": 765079, "type": "Code" },
+                "mummy_queen_angle_table": { "start": 765079, "end": 765087, "type": "Binary" },
+                "pyDD_queen_phase_transition": { "start": 765087, "end": 765262, "type": "Code" },
+                "pyDD_queen_debris": { "start": 765262, "end": 765345, "type": "Code" }
+            }
+        }
     },
     "euro": {
         "eu91_intro": { "start": 506639, "end": 507180, "type": "actor-def", "scene": "euro" },
@@ -1741,7 +1944,13 @@
         "eu97_life_medicine": { "start": 510337, "end": 510550, "type": "actor-def", "scene": "flea_market" },
         "eu97_dark_medicine": { "start": 510550, "end": 510830, "type": "actor-def", "scene": "flea_market" },
         "eu94_employee": { "start": 510830, "end": 511118, "type": "actor-def", "scene": "rolek_office" },
-        "eu91_peeking_man": { "start": 511118, "end": 511190, "type": "actor-def", "scene": "euro" },
+        "eu91_peeking_man": {
+            "scene": "euro",
+            "parts": {
+                "eu91_peeking_man": { "start": 511118, "end": 511177, "type": "actor-def" },
+                "euro_bg_scroll_actor": { "start": 511177, "end": 511190, "type": "actor-def" }
+            }
+        },
         "eu9D_slaves": { "start": 511190, "end": 511551, "type": "actor-def", "scene": "dark_chapel" },
         "eu9D_bones": { "start": 511551, "end": 511578, "type": "actor-def", "scene": "dark_chapel" },
         "eu91_shop_queue": { "start": 511578, "end": 512452, "type": "actor-def", "scene": "euro" },
@@ -1754,17 +1963,44 @@
         "eu95_ann": { "start": 514746, "end": 515405, "type": "actor-def", "scene": "rolek_mansion" },
         "eu95_neils_father": { "start": 515405, "end": 515652, "type": "actor-def", "scene": "rolek_mansion" },
         "eu95_neils_mother": { "start": 515652, "end": 515798, "type": "actor-def", "scene": "rolek_mansion" },
-        "eu95_neil": { "start": 515798, "end": 516152, "type": "actor-def", "scene": "rolek_mansion" },
+        "eu95_neil": {
+            "scene": "rolek_mansion",
+            "parts": {
+                "eu95_neil": { "start": 515798, "end": 516077, "type": "actor-def" },
+                "eu91_book": { "start": 516077, "end": 516152, "type": "actor-def" }
+            }
+        },
         "eu93_found": { "start": 516152, "end": 516253, "type": "actor-def", "scene": "power_house" },
         "eu9D_altar": { "start": 516253, "end": 516400, "type": "actor-def", "scene": "dark_chapel" },
         "eu9A_friezer": { "start": 516400, "end": 516518, "type": "actor-def", "scene": "friezers_house" },
         "eu9A_max": { "start": 516518, "end": 516619, "type": "actor-def", "scene": "friezers_house" },
-        "eu9A_rudy": { "start": 516619, "end": 517113, "type": "actor-def", "scene": "friezers_house" }
+        "eu9A_rudy": {
+            "scene": "friezers_house",
+            "parts": {
+                "eu9A_rudy": { "start": 516619, "end": 516706, "type": "actor-def" },
+                "mtA0_intro": { "start": 516706, "end": 516849, "type": "actor-def" },
+                "mtA2_mushroom_drop_gate": { "start": 516849, "end": 516929, "type": "actor-def" },
+                "mtA5_mushroom_drop_gate_a": { "start": 516929, "end": 517009, "type": "actor-def" },
+                "mtA5_mushroom_drop_gate_b": { "start": 517009, "end": 517113, "type": "actor-def" }
+            }
+        }
     },
     "native_village": {
         "nvAC_bones": { "start": 557056, "end": 557133, "type": "actor-def", "scene": "native_village" },
-        "nvAC_kara": { "start": 557133, "end": 558322, "type": "actor-def", "scene": "native_village" },
-        "nvAC_erik": { "start": 558322, "end": 559671, "type": "actor-def", "scene": "native_village" },
+        "nvAC_kara": {
+            "scene": "native_village",
+            "parts": {
+                "nvAC_kara": { "start": 557133, "end": 557467, "type": "actor-def" },
+                "nv_village_event_sprite": { "start": 557467, "end": 558322, "type": "Code" }
+            }
+        },
+        "nvAC_erik": {
+            "scene": "native_village",
+            "parts": {
+                "nvAC_erik": { "start": 558322, "end": 558589, "type": "actor-def" },
+                "nvAC_hamlet": { "start": 558589, "end": 559671, "type": "actor-def" }
+            }
+        },
         "nvAD_kara": { "start": 559671, "end": 559893, "type": "actor-def", "scene": "vacant_hut" },
         "nvAD_erik": { "start": 559893, "end": 560006, "type": "actor-def", "scene": "vacant_hut" },
         "nvAD_hamlet": { "start": 560006, "end": 560073, "type": "actor-def", "scene": "vacant_hut" },
@@ -1826,7 +2062,13 @@
     },
     "pyramid": {
         "pyD0_ledge_jump_trigger": { "start": 569883, "end": 570097, "type": "actor-def" },
-        "pyCC_dark_space_portal": { "start": 570097, "end": 570323, "type": "actor-def", "scene": "pyramid_main" },
+        "pyCC_dark_space_portal": {
+            "scene": "pyramid_main",
+            "parts": {
+                "pyCC_dark_space_portal": { "start": 570097, "end": 570155, "type": "actor-def" },
+                "pyCC_entrance_portal": { "start": 570155, "end": 570323, "type": "actor-def" }
+            }
+        },
         "pyCD_flame_statue": { "start": 570323, "end": 570532, "type": "actor-def", "scene": "puzzle_room" },
         "pyCD_jackal": { "start": 570532, "end": 571790, "type": "actor-def", "scene": "puzzle_room" },
         "pyCD_kara": { "start": 571790, "end": 572924, "type": "actor-def", "scene": "puzzle_room" },
@@ -1845,7 +2087,25 @@
         "pyCD_puzzle": { "start": 575281, "end": 575704, "type": "actor-def", "scene": "puzzle_room" },
         "pyCC_portal": { "start": 575704, "end": 575878, "type": "actor-def", "scene": "pyramid_main" },
         "pyDD_mystic_statue": { "start": 575878, "end": 576010, "type": "actor-def", "scene": "mummy_queen_lair" },
-        "pyDD_queen_invincible_orb": { "start": 765345, "end": 776331, "type": "actor-def", "scene": "mummy_queen_lair" }
+        "pyDD_queen_invincible_orb": {
+            "scene": "mummy_queen_lair",
+            "parts": {
+                "pyDD_queen_invincible_orb": { "start": 765345, "end": 765354, "type": "actor-def" },
+                "pyDD_teleporter": { "start": 765354, "end": 765746, "type": "actor-def" },
+                "awB0_zip_fly": { "start": 765746, "end": 766359, "type": "actor-def" },
+                "awB0_shrubber": { "start": 766359, "end": 766552, "type": "actor-def" },
+                "awB0_zombie": { "start": 766552, "end": 767994, "type": "actor-def" },
+                "awB1_gorgon": { "start": 767994, "end": 768831, "type": "actor-def" },
+                "awB1_wall_walker1": { "start": 768831, "end": 769392, "type": "actor-def" },
+                "awB1_goldcap": { "start": 769392, "end": 769740, "type": "actor-def" },
+                "aw_spirit_follower": { "start": 769740, "end": 769950, "type": "Code" },
+                "awB1_wall_walker3": { "start": 769950, "end": 770407, "type": "actor-def" },
+                "pyD2_haunt": { "start": 770407, "end": 770944, "type": "actor-def" },
+                "pyCE_tuts": { "start": 770944, "end": 771462, "type": "actor-def" },
+                "pyCC_mystic_ball": { "start": 771462, "end": 771963, "type": "actor-def" },
+                "pyCC_blaster": { "start": 771963, "end": 776331, "type": "actor-def" }
+            }
+        }
     },
     "babel_tower": {
         "btE3_dao_travel_spirit": { "start": 622592, "end": 622762, "type": "actor-def", "scene": "babel_upper_floors" },
@@ -1864,15 +2124,51 @@
         "btE1_comet_soon": { "start": 627800, "end": 628193, "type": "actor-def", "scene": "babel_light_elevator" },
         "btE2_brought_back": { "start": 628193, "end": 628426, "type": "actor-def", "scene": "babel_exterior" },
         "btDE_monologue": { "start": 628426, "end": 628626, "type": "actor-def", "scene": "babel_entrance" },
-        "btDF_crystal_ring": { "start": 628626, "end": 629089, "type": "actor-def", "scene": "babel_lower_floors" },
+        "btDF_crystal_ring": {
+            "scene": "babel_lower_floors",
+            "parts": {
+                "btDF_crystal_ring": { "start": 628626, "end": 629071, "type": "actor-def" },
+                "bt_static_sprite": { "start": 629071, "end": 629089, "type": "Code" }
+            }
+        },
         "btDF_spirits": { "start": 629089, "end": 629826, "type": "actor-def", "scene": "babel_lower_floors" },
-        "btDF_kara": { "start": 629826, "end": 632253, "type": "actor-def", "scene": "babel_lower_floors" },
-        "sE7_space_bg_scroll": { "start": 782246, "end": 782859, "type": "thinker-def", "scene": "space_flight" },
-        "sE7_space_flight_controller": { "start": 782859, "end": 785001, "type": "actor-def", "scene": "space_flight" }
+        "btDF_kara": {
+            "scene": "babel_lower_floors",
+            "parts": {
+                "btDF_kara": { "start": 629826, "end": 630342, "type": "actor-def" },
+                "GaiaNpcSprite": { "start": 630342, "end": 630413, "type": "Code" },
+                "hint_npc1": { "start": 630413, "end": 630427, "type": "actor-def" },
+                "hint_npc2": { "start": 630427, "end": 631066, "type": "actor-def" },
+                "dark_rewards1": { "start": 631066, "end": 631080, "type": "actor-def" },
+                "dark_rewards2": { "start": 631080, "end": 632253, "type": "actor-def" }
+            }
+        },
+        "sE7_space_bg_scroll": {
+            "scene": "space_flight",
+            "parts": {
+                "sE7_space_bg_scroll": { "start": 782246, "end": 782271, "type": "thinker-def" },
+                "sE8_comet_display_config": { "start": 782271, "end": 782859, "type": "thinker-def" }
+            }
+        },
+        "sE7_space_flight_controller": {
+            "scene": "space_flight",
+            "parts": {
+                "sE7_space_flight_controller": { "start": 782859, "end": 783088, "type": "actor-def" },
+                "sE8_dark_gaia": { "start": 783088, "end": 785001, "type": "actor-def" }
+            }
+        }
     },
     "ending": {
         "s90_changed_world": { "start": 638037, "end": 638444, "type": "actor-def", "scene": "ending_changed_world" },
-        "s89_new_babel": { "start": 638444, "end": 645328, "type": "actor-def", "scene": "ending_new_babel" }
+        "s89_new_babel": {
+            "scene": "ending_new_babel",
+            "parts": {
+                "s89_new_babel": { "start": 638444, "end": 638797, "type": "actor-def" },
+                "sF7_credits": { "start": 638797, "end": 639393, "type": "actor-def" },
+                "sF0_class_dismissed": { "start": 639393, "end": 642790, "type": "actor-def" },
+                "CreditPositionLookup": { "start": 642790, "end": 645328, "type": "Code" }
+            }
+        }
     },
     "seaside_palace": {
         "sp5A_monologue": { "start": 427101, "end": 427449, "type": "actor-def", "scene": "palace_main" },
@@ -1899,14 +2195,28 @@
         "mu60_floor_spikes": { "start": 432931, "end": 432985, "type": "actor-def" },
         "mu64_switch_spikes": { "start": 432985, "end": 433031, "type": "actor-def", "scene": "mu_connector" },
         "mu60_force_ball": { "start": 433031, "end": 433270, "type": "actor-def" },
-        "mu66_rama_spirits": { "start": 433270, "end": 435632, "type": "actor-def", "scene": "mu_altar_room" },
+        "mu66_rama_spirits": {
+            "scene": "mu_altar_room",
+            "parts": {
+                "mu66_rama_spirits": { "start": 433270, "end": 434393, "type": "actor-def" },
+                "mu67_erik": { "start": 434393, "end": 434723, "type": "actor-def" },
+                "mu67_bomb": { "start": 434723, "end": 435632, "type": "actor-def" }
+            }
+        },
         "mu67_neil_lily": {
             "scene": "mu_vampire_lair",
             "parts": {
                 "mu67_neil": { "start": 435632, "end": 435860, "type": "actor-def" }
             }
         },
-        "mu67_lair_curtain": { "start": 435860, "end": 436528, "type": "actor-def", "scene": "mu_vampire_lair" }
+        "mu67_lair_curtain": {
+            "scene": "mu_vampire_lair",
+            "parts": {
+                "mu67_lair_curtain": { "start": 435860, "end": 435890, "type": "actor-def" },
+                "mu67_kara": { "start": 435890, "end": 436319, "type": "actor-def" },
+                "e_mu67_lily": { "start": 436319, "end": 436528, "type": "Code" }
+            }
+        }
     },
     "angel_village": {
         "st68_campfire": { "start": 436528, "end": 436568, "type": "actor-def", "scene": "undersea_tunnel" },
@@ -1924,7 +2234,13 @@
         "av6A_neil": { "start": 441780, "end": 442147, "type": "actor-def", "scene": "angel_annex" },
         "av69_lily": { "start": 442147, "end": 442358, "type": "actor-def", "scene": "angel_entrance" },
         "av6A_lily": { "start": 442358, "end": 442542, "type": "actor-def", "scene": "angel_annex" },
-        "av69_kara": { "start": 442542, "end": 442824, "type": "actor-def", "scene": "angel_entrance" },
+        "av69_kara": {
+            "scene": "angel_entrance",
+            "parts": {
+                "av69_kara": { "start": 442542, "end": 442600, "type": "actor-def" },
+                "av6A_kara": { "start": 442600, "end": 442824, "type": "actor-def" }
+            }
+        },
         "av69_erik": { "start": 442824, "end": 442903, "type": "actor-def", "scene": "angel_entrance" },
         "av6A_erik": { "start": 442903, "end": 443464, "type": "actor-def", "scene": "angel_annex" },
         "av6B_ocean_ache": { "start": 443464, "end": 443595, "type": "actor-def", "scene": "angel_village" },
