@@ -294,7 +294,7 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 ### Speed: text_delay
 
-`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue_01B33A` and then 5, 1, 5, 2 and 5 in `code_01B38A`, `code_01B3DD` and `code_01B438`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene_025E98`, `code_025FF7`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
+`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue_01B33A` and then 5, 1, 5, 2 and 5 in `code_01B38A`, `code_01B3DD` and `code_01B438`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene_025E98`, `mc_dock_dr_leo_key_handover_talk_025FF7`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
 
 ---
 
