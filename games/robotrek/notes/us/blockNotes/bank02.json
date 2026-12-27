@@ -1,3 +1,4 @@
 {
-    "map_spawn_lists": "The actors of each map (by map number; 0 = none), spawned by SpawnMapActors when the map loads. A record: flags (bits $C1 go to the high byte of actor field $0A), x and y in tiles, a byte for actor field $04, a byte for $7F000A, the actor's code (3 bytes) and its graphics (3 bytes, to $7F0000). $FE and $FD start shorter records (code_00F844, code_00F84D); $FC links the actor after actor $0EEE instead of at the end; $FF ends the list."
+    "map_spawn_lists": "The actors of each map (by map number; 0 = none), spawned by SpawnMapActors when the map loads. A record: flags (bits $C1 go to the high byte of actor field $0A), x and y in tiles, a byte for actor field $04, a byte for $7F000A, the actor's code (3 bytes) and its graphics (3 bytes, to $7F0000). $FE and $FD start shorter records (code_00F844, code_00F84D); $FC links the actor after actor $0EEE instead of at the end; $FF ends the list.",
+    "palettes_026BE8": "384 bytes of colours (BGR555), 12 palettes of 16. The render-source loader in cop_handlers_render_source_load copies one palette, 32 bytes, to $7E38E0 with MVN, picked by the index it was given."
 }

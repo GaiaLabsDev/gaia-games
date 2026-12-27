@@ -88,7 +88,6 @@
                 "word_01FF7E": { "start": 130942, "end": 130950, "type": "Word" }
             }
         },
-        "palettes_026BE8": { "start": 158696, "end": 159080, "type": "Word[10]", "movable": true },
         "map_spawn_lists": { "start": 163840, "end": 190890, "type": "&map-spawn" },
         "actor_02E9AA": { "start": 190890, "end": 191413, "type": "actor", "movable": true },
         "actor_02EBB5": { "start": 191413, "end": 191970, "type": "actor", "movable": true },

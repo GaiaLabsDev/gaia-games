@@ -8,11 +8,11 @@
     "RawSpritemap2": { "extension": "raw.sprite2.asm", "type": "Spritemap", "struct": "~&sprite_set2", "base": 0, "upper": true },
     "Music": { "extension": "bgm", "type": "Music" },
     "Sound": { "extension": "sfx", "header": -2, "type": "Sound" },
-    "Unknown": { "extension": "unk", "type": "Unknown" },
+    "Unknown": { "extension": "unk", "type": "Binary" },
     "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
     "Binary": { "extension": "raw", "type": "Binary" },
-    "Filler": { "extension": "fill", "type": "Unknown", "pinnedOnly": true },
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true },
     "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" }
 }
