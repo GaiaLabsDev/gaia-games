@@ -31,7 +31,7 @@
     "ArenaPayoutFind": "Payout of the fighter the player bet on, times the stake.",
     "ArenaPayoutFindStep": "Next step of ArenaPayoutFind.",
     "ArenaStakeDown": "Lowers the digit picked by +$62 and redraws the stake.",
-    "ArenaStakeDraw": "Draws the two digits of the stake and the arrow.",
+    "ArenaStakeDraw": "Draws the arena stake into the window buffer from $7E:E686: the two digits the player sets (+$52 tens, +$50 ones) times 100, so with two zeros after them; glyph $0E at E68E, and every 16 frames the cursor glyph over the digit +$62 points at. Then ArenaStakeDrawSub.",
     "ArenaStakeDrawSub": "Called only by ArenaStakeDraw.",
     "ArenaStakeInput": "Reads the buttons on the stake line: enter answers, up and down change a digit (ArenaStakeUp, ArenaStakeDown), left and right pick the digit in +$62.",
     "ArenaStakeInputStep": "Input of the stake (ArenaStakeInput); cancel goes back.",
