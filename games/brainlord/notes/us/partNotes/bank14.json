@@ -640,7 +640,7 @@
     "steered_platform_ridden_anim": "Animation of the steered platform while the hero rides it, its first frame frame_def_144C16 (steered_platform_anim has two); the code compares it at +1: one frame held for $FF frames.",
     "steered_platform_speeds": "Speed x and y of the steered platform by direction (up, right, down, left) while the hero rides it: 2 pixels a frame ($200) on one axis and 0 on the other.",
     "SteeredPlatform": "Load event type $1F: a platform the player rides and steers. A pressed direction button sets its direction to the player's; it moves 2 pixels a frame and carries the player (player_carrier). It also moves in the player's direction when the player pushes it (player_push_block $18).",
-    "SteeredPlatformGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
+    "SteeredPlatformGfxShare": "Start of a steered platform: shares steered_platform_gfx with palette $25; then each frame, when ridden, the pressed direction steers it, a wall or object turns it at random, and it carries the hero with sound $2B; pushed, it slides $10 frames.",
     "SteerToTargetBySpeedBoxes": "Steers object X towards its target +$64: picks one of the caller's speed tables at D_arg_ptr2 by where the target is (2 in ice_castle_boss_target_box_a, 1 in box b, else 0), doubles each speed that points at the target, moves, and every $10 frames turns one step of 16 towards it. The ice castle boss, tornado_b and a platinum shrine boss part use it.",
     "TitleSeqEnixLogoObject": "Object started by TitleSeqEnixLogo (in $menu_handler).",
     "TitleSeqMenuObject": "Object started by TitleSeqMenu (in $menu_handler).",
