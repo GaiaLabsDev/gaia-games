@@ -615,7 +615,7 @@
     "TornadoObjectChild": "Object spawned by TornadoObject.",
     "TornadoPull": "Main handler of the tornado: removed when far off screen, drawn with sort Y 4 so it lies on top, and pulls the player toward it with TornadoBPullPlayer.",
     "Type2CObject": "Object spawned by Type2C.",
-    "Type3BStart": "Object spawned by SpawnType3B, SpawnBossIceCastle.",
+    "Type3BStart": "Scene before the ice castle boss (from SpawnBossIceCastle and SpawnType3B): the player walks by player_steps_149E80, then the boss speaks (text_17DFB2, or text_17DFED once flag $18 is set); sets flag 6 and deletes itself.",
     "wandering_ice_block_direction_bits": "Bit of each direction (up 8, right 4, down 2, left 1), as trigger_direction_bits, for WanderingIceBlockWait.",
     "wandering_ice_block_probe_offsets": "X and Y offset by direction (up, right, down, left) of the spot tested before the block of event 12 moves: 32 pixels.",
     "wandering_ice_block_speeds": "X and Y speed of the block of event 12 by direction: 2 pixels a frame.",
