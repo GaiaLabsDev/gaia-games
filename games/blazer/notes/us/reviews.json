@@ -23,6 +23,78 @@
     "verified": "One table with CopHandlerTable_00_3C: HandleCop (cop_dispatch, {22069}) does JMP (CopHandlerTable_00_3C,X) with X = command id * 2, so ids 3D-7F read these filler words and ids 80-B2 read CopHandlerTable_80_B2 at CopHandlerTable_00_3C + $100. Each entry of 80-B2 is a routine that starts with TYX; Cop80_SetAnimation ran in the us-warp-run trace.",
     "hash": "333d08bf20b7"
   },
+  "PlayerUnarmedAnims": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "An animation table is reached through the actor bank $24 with base $8000: ApplyPlayerWeaponPose sets $24 = $0A for the unarmed hero, and this table is the word list at $0A:8000.",
+    "hash": "a3a4823148eb"
+  },
+  "SaveSlotLineTemplates": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "DrawSaveSlotMenu (engine_title_file_select) loads Y = SaveSlotLineTemplates and adds $14 after each slot ({28177}); SaveSlot2-4LineTemplate inside the part are the templates of slots 2-4, 20 bytes apart.",
+    "hash": "affdc5a10825"
+  },
+  "SoulOfDetectionText": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "DrawRecruitedSouls (lib_menus) loads Y = SoulOfMagicianText and adds $15 per soul bit of souls_flags; these four strings are the 2nd-5th 21-byte steps of that walk.",
+    "hash": "0d42f5645a4d"
+  },
+  "SoulOfLightText": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "DrawRecruitedSouls (lib_menus) loads Y = SoulOfMagicianText and adds $15 per soul bit of souls_flags; these four strings are the 2nd-5th 21-byte steps of that walk.",
+    "hash": "19bcb5bffaf0"
+  },
+  "SoulOfRealityText": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "DrawRecruitedSouls (lib_menus) loads Y = SoulOfMagicianText and adds $15 per soul bit of souls_flags; these four strings are the 2nd-5th 21-byte steps of that walk.",
+    "hash": "86a9d0c9754e"
+  },
+  "SoulOfShieldText": {
+    "by": "claude-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "DrawRecruitedSouls (lib_menus) loads Y = SoulOfMagicianText and adds $15 per soul bit of souls_flags; these four strings are the 2nd-5th 21-byte steps of that walk.",
+    "hash": "c5bcd9a79c95"
+  },
   "WeaponOverlayAnims": {
     "by": "agent",
     "kind": "agent",
