@@ -3,14 +3,14 @@
   "game": "robotrek",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "39dd03914321fde23e236379303444720456094c",
+  "folder": "97c35e1ccb71c8719c5b52671eac0257256c6dab",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",
   "mapped": {"bytes":1561222,"of":1572864,"binary":3430},
-  "verified": {"bytes":978153,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":935385,"disputed":314},
-  "twin": {"with":"us","bytes":935385},
+  "verified": {"bytes":977523,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":934755,"disputed":314},
+  "twin": {"with":"us","bytes":934755},
   "documented": {
     "named": {"labels":0,"of":11847},
     "described": {"blocks":0,"ofBlocks":18,"routines":0,"ofRoutines":4981},
@@ -19,7 +19,7 @@
   "agreement": {"with":"us","shared":0,"conflicts":0},
   "groups": {
     "sfx": {"bytes":162626,"mapped":162626,"verified":139398,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":52,"unnamedRefs":0},
-    "system": {"bytes":1401962,"mapped":1398532,"verified":838691,"named":0,"of":11847,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21490}
+    "system": {"bytes":1401962,"mapped":1398532,"verified":838061,"named":0,"of":11847,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21490}
   },
   "lists": {
     "disputed": [
@@ -68,7 +68,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "ttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvv..",
     "ttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttt......vvvvvvvvvttttttttvvvvttttttttttttttttttttttttttvv",
-    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvv.",
+    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvt.",
     "ttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttvttttttv..",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",

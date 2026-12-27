@@ -755,5 +755,11 @@
             "sprite-palette",
             "sprite-tiles"
         ]
+    },
+    "enemy-drop": {
+        "types": [
+            "Word",
+            "Byte"
+        ]
     }
 }

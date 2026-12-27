@@ -226,7 +226,7 @@
                 "level_exp": { "start": 577884, "end": 578284, "type": "level-exp" },
                 "growth_curves": { "start": 578284, "end": 578644, "type": "growth-curve" },
                 "byte_08D454": { "start": 578644, "end": 578900, "type": "Byte" },
-                "enemy_drop_table": { "start": 578900, "end": 579530, "type": "Byte" },
+                "enemy_drop_table": { "start": 578900, "end": 579530, "type": "enemy-drop" },
                 "enemy_rare_drops": { "start": 579530, "end": 579694, "type": "Word" },
                 "string_list_08D86E": { "start": 579694, "end": 580135, "type": "&String" },
                 "word_08DA27": { "start": 580135, "end": 580137, "type": "Word" },
