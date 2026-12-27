@@ -61,7 +61,7 @@
     "DebugMenuCloseLeave4_2": "Debug menu, Flag page: closes its window and ends with MenuLeave4, which leaves every menu. Reached from DebugMenuFlagStep, when the menu it opened answered 4.",
     "DebugMenuCloseLeave4_3": "Debug menu, Sound page: closes its window and ends with MenuLeave4, which leaves every menu. Reached from DebugMenuSoundStep, when the menu it opened answered 4.",
     "DebugMenuCloseLeave4_4": "Debug menu, Level page: closes its window and ends with MenuLeave4, which leaves every menu. Reached from DebugMenuLevelStep, when the menu it opened answered 4.",
-    "DebugMenuDigitPairDraw": "Writes the tiles of $76 and $79 (+$2200) at arg_ptr3 and arg_ptr4.",
+    "DebugMenuDigitPairDraw": "Debug menu: writes two digit tiles, the digits in $76 and $79 plus $2200, into both copies of the window at arg_ptr3 and arg_ptr4, side by side, for a two-digit value.",
     "DebugMenuEscape": "Page Escape of the debug menu: opens the small window window_defs+$78 with menu_yes_no, where Yes switches debug_escape on (DebugEscapeOn) and No off (DebugEscapeOff), and goes on with the debug list input.",
     "DebugMenuFlag": "Page Flag of the debug menu: opens one line in window_defs+$B4 with the handlers debug_flag_toggle_handlers, clears the chosen flag number (+$60 and +$62), and goes on in DebugMenuFlagStep, which toggles the flag through DebugFlagToggle.",
     "DebugMenuFlagCloseBack": "Debug menu, Flag page: closes its window and goes back to the menu before it with MenuBack. Reached from DebugMenuFlagStep, on the cancel button.",
