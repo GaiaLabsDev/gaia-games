@@ -188,7 +188,7 @@
     "eye_unused_anim": "Animation of EyeUnusedObject, spawned by EyeSpawnUnused.",
     "eye_wide_column_box": "Box of the eye wide column, in pixels from its position: left -56, right +56, top -256 and bottom +256, 112 wide and 512 high. Code in eye loads it.",
     "EyeEmerge": "Moves up with acceleration (step -$20) until it is clear of the tiles (TileBoxTest), then starts its body and shadow animations (EyeHop).",
-    "EyeHiddenWait": "Hidden, not an enemy (flag $4000 off): waits until the player enters eye_column_box but is not inside eye_wide_column_box, then plays the peek animation facing the player's side (EyePeek).",
+    "EyeHiddenWait": "Hidden eye, not an enemy (flag $4000 off): waits until the player comes into its column (eye_column_box), then until the player has left the wider column (eye_wide_column_box), and then peeks out to the player's side (EyePeek).",
     "EyeHitCheck": "Hits by magic, weapon and shield, then hurts the player.",
     "EyeHitReveal": "Plays the hit animation; at its end becomes an enemy (flag $4000) and goes on with EyeEmerge.",
     "EyeHop": "Hops towards the player in 8 directions (eye_hop_speeds) on an arc of $20 frames, waits for its animation (EyeRun), and repeats.",
