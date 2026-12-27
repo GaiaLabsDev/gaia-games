@@ -551,7 +551,7 @@
     "SaveMenuSlotsDraw": "Draws the save slots of the save menu: for a slot in use, the line save_slot_line with its two numbers (bytes +$0C and +$0B of the slot at $30:7000) and the hero's name; for a free one, the word \"free\".",
     "SaveMenuSlotsInput": "Input on the slot list: opens the chosen line's menu, or closes the window and goes back to SaveMenuStart.",
     "SaveMenuSlotsOpenWait": "Waits until the VBlank queue is free, then starts SaveMenuSlotsWindowObject in $0500 and goes on with SaveMenuSlotsInput.",
-    "SaveMenuSlotsWindowObject": "Opens the slot window (save_slot_menu), draws the slots in use and uploads it.",
+    "SaveMenuSlotsWindowObject": "Opens the window of the two save slots (save_slot_menu in save_menu_windows+$1E) with MenuInit, draws the slots in use (SaveMenuSlotsDraw) and its lines, uploads it and idles in MenuIdle until a line is chosen.",
     "SaveMenuStart": "Start of the save menu: waits for the uploads, slides the text layer into place, turns the screen on and opens a menu that depends on which of the two save files exist (SaveSlotsUsed): none, one or both.",
     "SavePoint": "Load event type $31: a save point (SavePointWait). Spawns an object with the handler SavePointGfxShare in a slot from $80 on and sets it up from its record with ObjectSetFromRecord.",
     "SavePointGfxShare": "Start of a save point: shares the sheet at tower_toronto_rooms_gfx+$D000 or deletes itself when there is no room, then palette $F2, save_point_anim, flags $0140, and waits in SavePointWait.",

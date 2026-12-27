@@ -65,7 +65,7 @@
     "JadeReactNearPlayer": "Reaction of jades 7 and $0C: when this object is near the player (jade_near_player_box), sets bit 3.",
     "JadeReactTarget": "Reaction of jades 6 and $0B: when the jade is free and this object is near the player (jade_near_player_box), sets bits 3 and 2 and keeps the object in the jade +$30.",
     "JadeResetPosition": "Puts jade X on the hero: clears its counters, sets its sprite attributes, uploads its tiles from sword_figure_jades_gfx (jade_gfx_offsets) to its sprite slot, the first jade at $0A00 and the second next to it, and starts its animation.",
-    "JadeSpeedTable": "Picks the speed table chase_speeds when the object is in box_101944, else speeds_01C0.",
+    "JadeSpeedTable": "Picks the speed table of a jade: chase_speeds while the jade is inside box_101944 around the hero, else speeds_01C0, both in the bank of move_speeds; the pointer goes back to the caller.",
     "JadeTargetBesidePlayer": "Sets obj_move_script and obj_path_pos to a place beside the player, by the player's direction (jade_beside_player_offsets, or jade_beside_player_offsets_vram with a VRAM slot).",
     "JadeTouchTest": "Carry set when the jade object in Y is active, its level byte is below $13 and it is in jade_touch_box; then flips bit 7 of $01B6.",
     "JadeWalkAnimate": "Puts the player's direction (0-3) times 4 into +$60. When bit 1 of +$35 is set, stops the jade and tests the move; when it is free, clears that bit."
