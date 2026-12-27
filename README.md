@@ -9,6 +9,7 @@ Maps of SNES games for GaiaLabs. A map says what each address of a ROM holds: co
 | Game | Folder | Regions |
 |---|---|---|
 | Brain Lord | [games/brainlord](games/brainlord) | USA, Japan |
+| Harvest Moon | [games/harvestmoon](games/harvestmoon) | USA |
 | Illusion of Gaia | [games/iog](games/iog) | USA, Japan |
 | Robotrek | [games/robotrek](games/robotrek) | USA, Japan |
 | Romancing SaGa | [games/rs1](games/rs1) | Japan (Rev 1) |
