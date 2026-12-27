@@ -1,0 +1,3 @@
+{
+    "filler_137FED": "Unused space at the end of a bank half, filled with ASCII text: \"(Akira Ageta)(Q)(Q)\" (19 bytes). Checked filler: us-boot-school.json, us-scene-tour-1.json and us-scene-tour-2.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}
