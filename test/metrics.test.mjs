@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import * as analysis from '@gaialabs/analysis';
-import { checkMetrics, explained, gamesIn, metricsLine, percent, readHistory, readReport, setbacks, setbackWarning, writeReport } from '../scripts/metrics.mjs';
+import { checkMetrics, documentedDrop, explained, gamesIn, metricsLine, percent, readHistory, readReport, setbacks, setbackWarning, writeReport } from '../scripts/metrics.mjs';
 import { folderId } from '../scripts/results.mjs';
 
 const ROM = 'a'.repeat(40), GUARDS = { format: 1, guards: { main: 'fail', dev: 'warn' }, stale: { main: 'fail', dev: 'warn' }, failFrom: '2027-01-03' };
@@ -34,6 +34,26 @@ test('percentages and the line of the gate', () => {
     assert.equal(metricsLine(make(500, 250)), 'Mapped 50.0 %, accuracy 50.0 %, named 25.0 %');
     assert.equal(metricsLine(make(600, 240, { verified: { bytes: 240, disputed: 3 } }), make(500, 250)), 'Mapped 60.0 % (+10.0), accuracy 40.0 % (-10.0), named 25.0 %, 3 bytes disputed (+3)');
     assert.equal(metricsLine(make(64, 64, { stage: 'setup' })), 'Set up, mapping not started');
+});
+
+/** A report of format 2: Documented counts `bytes` of `of` */
+const make2 = (mapped, verified, documented, more = {}) => { const r = make(mapped, verified, more); return { ...r, format: 2, documented: { ...r.documented, bytes: documented, of: mapped - 64, units: 1, ofUnits: 4 }, lists: { ...r.lists, undocumented: [], thinNotes: [] } }; };
+
+test('Documented: in the line from format 2 on, in the history, and a drop only warns', t => {
+    assert.equal(metricsLine(make2(564, 250, 125)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 25.0 %');
+    assert.equal(metricsLine(make2(564, 250, 250), make(564, 250)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 50.0 %', 'no change against a report of format 1');
+    assert.equal(metricsLine(make2(564, 250, 250), make2(564, 250, 125)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 50.0 % (+25.0)');
+    assert.equal(documentedDrop(make(564, 250), make2(564, 250, 100)), null);
+    assert.match(documentedDrop(make2(564, 250, 250), make2(564, 250, 100)), /from 50\.0 % to 20\.0 %/);
+    const { root, put, check } = repository(t), show = path => path === 'metrics/one/us.json' ? JSON.stringify(make2(500, 250, 300)) : null;
+    put(500, 250);
+    assert.deepEqual(check({ branch: 'main' }).errors, [], 'a report of format 1 still passes');
+    const r2 = make2(500, 250, 100);
+    writeReport(root, { ...r2, folder: folderId(root, 'one') });
+    assert.deepEqual(readHistory(root, 'one', 'us').map(e => [e.documented, e.documentedOf]), [[undefined, undefined], [100, 436]]);
+    const result = check({ show, branch: 'main' });
+    assert.deepEqual(result.errors, [], 'a drop of Documented fails nowhere');
+    assert.match(result.warnings.join(), /Documented went down from 68\.8 % to 22\.9 %/);
 });
 
 test('the gate warns about what main would refuse, until the changelog says why', () => {
