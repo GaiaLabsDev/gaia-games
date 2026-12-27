@@ -121,7 +121,7 @@
     "ObjectPaletteLoad": "Takes a palette slot (PaletteAlloc, A = 8) and, when it gets one, copies object palette A into it and queues it (ObjectPaletteCopy). Returns the slot in X (0: none free). Was QueueDescriptorUpload.",
     "ObjectSpriteRebuild": "Rebuilds the sprite of the display object at X with layout A: frees its VRAM tile run (the word at +$4C, or +$3C when bit 4 of +$01 is set; VramTilesFree) and builds a new one with DisplayFrameBuild from layout A and the sheet byte at +$14 (SpriteLayoutAddress picks the layout). Called with kind_sprite_layout_numbers when the object is built and in the two link passes. Was PaletteA: the argument is a layout, not a palette.",
     "PaletteAlloc": "Takes a free palette (first word has bit 15 set) of paletteShadow and returns its address in X (0 when none), first word cleared. A picks the range: 1 = palettes 1-2, 3 = 3-7, 8 = 8-13, anything else = 14-15.",
-    "PaletteFree": "Marks the palette at X free again by setting bit 15 of its first word.",
+    "PaletteFree": "Marks the palette at X free again: its first word becomes $8000 (bit 15 set, the rest of the word 0), not only bit 15.",
     "PaletteIndexOf": "Returns the number (0-7 within its half of CGRAM) of the palette at X.",
     "PaletteQueueUpload": "Queues the 32 bytes of the palette at X for upload to CGRAM and returns its palette number.",
     "PaletteRestore": "Copies the palette at X back from its backup at X+$200.",
