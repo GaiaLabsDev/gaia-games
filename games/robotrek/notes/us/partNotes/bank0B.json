@@ -3,6 +3,7 @@
     "ClearMenuWindow": "Used by the menus before they draw a page (50 calls): clears $0B76 and $0B78, queues task $10 with $080C = 0 and $0810 = $0405, sets bit 0 of $0B72, clears the BG3 text buffer (ClearTextBuffer) and goes on into ClearMenuRowBuffer. What task $10 and $0B76/$0B78 do is open.",
     "ClearMenuWindowLong": "ClearMenuWindow for callers in other banks (JSL).",
     "DispatchPadButton": "Yields one frame, then takes the buttons pressed and not masked ($padMapped without $padMask). For the first in the order of the bits $0080, $8000, $0040, $4000, $0800, $0400, $0200, $0100, $2000, $0020, $0010, $1000 (A, B, X, Y, the four directions, Select, L, R, Start, if padMapped keeps the joypad's bit order) it ORs them into $056A, keeps the pressed buttons of the profile in $056C, clears $padMapped and runs the handler of padHandlers (installed by InstallPadProfile) for that button, if there is one. The menus jump back here after each handler.",
+    "EndItemUse": "Clears $05D8 and goes back to the hero's tile check (PlayerCheckTile).",
     "enemy_ambusher": "Map enemy that waits until the player comes within 2 tiles, plays animation 8, then chases as enemy_chaser.",
     "enemy_chaser": "Map enemy that walks after the player (chase_step) while fewer than 8 enemies chase ($09E2 counts them; its number * 2 goes to $20); the others wander as enemy_wanderer.",
     "enemy_hidden": "Map enemy that stays hidden (bit $2000 of $06) until the player comes within 4 tiles, then blinks for 8 frames and wanders as enemy_wanderer.",
@@ -12,9 +13,12 @@
     "GetGrowthValue": "A low byte = growth_curves record, high byte = level: returns the base plus the first level increments of that record.",
     "GetItemDef": "A = item number: X = offset of its record in item_defs, A = word 1 of the record.",
     "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018.",
+    "ItemCantBeUsedHere": "Plays sound 9 and shows cant_use_item_here_text: '<item> can't be used here.'",
+    "map_item_uses": "Map routines of the usable items $49-$79, by item id - $49: EndItemUse for items that do nothing on the map, ItemCantBeUsedHere for $63-$70, and routines of their own for the others (some check the tile in front of the hero and change it).",
     "player_actor": "The hero on the map. Loads its bitmap to $7FD000, starts its helpers (CurrentZonesTask and two render children, one more when $22 is set), installs pad_profile_0BB5C3, then each frame waits for flag $8321, stores its own actor in $0EEE and dispatches the pad (dispatch_pad) before PlayerCheckTile.",
     "PlayerCheckTile": "Unless $0BC0 is set: reads the tile kind under the hero into $30 and $0BAC; kind $0B plays animation $11, kind 2 turns solid off, kinds 6 and 7 go to loc_0BD973; other kinds wait one animation frame.",
     "PrintConsoleString01": "PrintConsoleString with data bank $81 (the console strings of bank 01) and attribute $20, then sets bit 0 of $0EE2: the tile buffer is sent to VRAM.",
     "PrintConsoleString01Pal4": "PrintConsoleString01 with the attribute $30 instead of $20: priority and BG palette 4 instead of 0, the highlighted text of the menus.",
-    "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82)."
+    "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82).",
+    "UseItemButton": "Hero's pad handler for the Use Item button (pad_profile_0BB5C3 entry 1; the button is set on the options page). Does nothing during a text ($0ECE), while $05AE or $0872 is set, or when the item set for the button ($0676) is not one of $49-$79. Else counts $05D8 up, looks at what is in front of the hero (code_0BF239, $0BAA) and runs the item's routine of map_item_uses by $0676 - $49."
 }

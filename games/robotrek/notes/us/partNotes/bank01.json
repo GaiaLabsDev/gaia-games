@@ -1,4 +1,5 @@
 {
+    "cant_use_item_here_text": "Message of ItemCantBeUsedHere: the name of the item set for the Use Item button ($0676, item_names) and 'can't be used here.'",
     "enemy_names": "Console strings of the enemy names shown in battle, by enemy id.",
     "item_descriptions": "Description of each item, by item number ($0B82 or $0B9E); entry 0 is \"There's nothing there.\"",
     "item_level_names": "Level suffixes \"Lv1\", \"Lv2\" ... printed after an item name, by $0BA0.",

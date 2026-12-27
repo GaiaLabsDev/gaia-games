@@ -261,7 +261,7 @@ Then loads trailer:
 unk21_0BB5C3 [
   unk21 < [
     unk25 <  >              ;00  $8000 — empty
-    unk24 < &code_0BE86A >  ;01  $4000 — handler
+    unk24 < &UseItemButton >  ;01  $4000 — handler
     unk24 < &code_0BE22E >  ;02  $2000
     …
     unk24 < &code_0BE278 >  ;08  $0080 — interact
