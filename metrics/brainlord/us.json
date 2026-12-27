@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "4ff5fc0af7c00523bcbf969a367c74d60f82817f",
+  "folder": "18f59262020f589d1d969c9d3a0b2a608b16ad7d",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -14,7 +14,7 @@
   "documented": {
     "named": {"labels":4870,"of":10497},
     "described": {"blocks":174,"ofBlocks":174,"routines":2532,"ofRoutines":2537},
-    "reviewed": {"bytes":12288,"people":0,"agents":12288}
+    "reviewed": {"bytes":12322,"people":0,"agents":12322}
   },
   "agreement": null,
   "groups": {
@@ -27,7 +27,7 @@
     "functions": {"bytes":12385,"mapped":12169,"verified":11711,"named":210,"of":216,"noted":197,"routines":197,"reviewed":0,"parts":39,"unnamedRefs":32},
     "menus": {"bytes":24588,"mapped":24540,"verified":23253,"named":351,"of":354,"noted":288,"routines":288,"reviewed":0,"parts":112,"unnamedRefs":46},
     "platinum": {"bytes":70356,"mapped":70356,"verified":70174,"named":150,"of":224,"noted":109,"routines":109,"reviewed":0,"parts":78,"unnamedRefs":116},
-    "player": {"bytes":57683,"mapped":57651,"verified":54285,"named":788,"of":1813,"noted":359,"routines":361,"reviewed":0,"parts":376,"unnamedRefs":1608},
+    "player": {"bytes":57683,"mapped":57651,"verified":54285,"named":788,"of":1813,"noted":359,"routines":361,"reviewed":2,"parts":376,"unnamedRefs":1608},
     "ruins": {"bytes":42853,"mapped":42853,"verified":42432,"named":167,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":109},
     "system": {"bytes":886338,"mapped":884722,"verified":879360,"named":591,"of":740,"noted":543,"routines":545,"reviewed":2,"parts":396,"unnamedRefs":235},
     "tables": {"bytes":78877,"mapped":78871,"verified":78647,"named":649,"of":2732,"noted":6,"routines":6,"reviewed":0,"parts":362,"unnamedRefs":4317},
