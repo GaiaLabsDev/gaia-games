@@ -74,7 +74,8 @@
                 "binary_0198C4": { "start": 104644, "end": 104698, "type": "Binary" },
                 "binary_0198FA": { "start": 104698, "end": 104707, "type": "Binary" },
                 "music_table": { "start": 104707, "end": 104920, "type": "SongRef" },
-                "binary_0199D8": { "start": 104920, "end": 131072, "type": "Binary" }
+                "binary_0199D8": { "start": 104920, "end": 105264, "type": "Binary" },
+                "binary_019BDC": { "start": 105436, "end": 108380, "type": "Binary" }
             }
         },
         "chunk_020000": {
@@ -90,11 +91,6 @@
         "chunk_030000": {
             "parts": {
                 "binary_030000": { "start": 196608, "end": 229376, "type": "Binary" }
-            }
-        },
-        "chunk_038000": {
-            "parts": {
-                "binary_038000": { "start": 229376, "end": 262144, "type": "Binary" }
             }
         },
         "chunk_040000": {
@@ -135,11 +131,6 @@
                 "binary_04781C": { "start": 292892, "end": 294912, "type": "Binary" }
             }
         },
-        "chunk_048000": {
-            "parts": {
-                "binary_048000": { "start": 294912, "end": 327680, "type": "Binary" }
-            }
-        },
         "chunk_050000": {
             "parts": {
                 "binary_050000": { "start": 327680, "end": 333824, "type": "Binary" },
@@ -148,21 +139,11 @@
                 "binary_056BBB": { "start": 355259, "end": 360448, "type": "Binary" }
             }
         },
-        "chunk_058000": {
-            "parts": {
-                "binary_058000": { "start": 360448, "end": 393216, "type": "Binary" }
-            }
-        },
         "chunk_060000": {
             "parts": {
                 "binary_060000": { "start": 393216, "end": 393472, "type": "Binary" },
                 "binary_0619E5": { "start": 399845, "end": 399853, "type": "Binary" },
                 "binary_062054": { "start": 401491, "end": 425984, "type": "Binary" }
-            }
-        },
-        "chunk_068000": {
-            "parts": {
-                "binary_068000": { "start": 425984, "end": 458752, "type": "Binary" }
             }
         },
         "chunk_070000": {
@@ -188,11 +169,6 @@
                 "binary_075C1A": { "start": 482330, "end": 491520, "type": "Binary" }
             }
         },
-        "chunk_078000": {
-            "parts": {
-                "binary_078000": { "start": 491520, "end": 524288, "type": "Binary" }
-            }
-        },
         "chunk_080000": {
             "parts": {
                 "binary_080000": { "start": 524288, "end": 524289, "type": "Binary" },
@@ -208,11 +184,6 @@
                 "binary_080CDD": { "start": 527581, "end": 527610, "type": "Binary" },
                 "objscript_080CFA": { "start": 527610, "end": 529827, "type": "ObjectScript" },
                 "binary_0815A3": { "start": 529827, "end": 557056, "type": "Binary" }
-            }
-        },
-        "chunk_088000": {
-            "parts": {
-                "binary_088000": { "start": 557056, "end": 589824, "type": "Binary" }
             }
         },
         "chunk_090000": {
@@ -232,11 +203,6 @@
                 "binary_095E3B": { "start": 613947, "end": 622592, "type": "Binary" }
             }
         },
-        "chunk_098000": {
-            "parts": {
-                "binary_098000": { "start": 622592, "end": 655360, "type": "Binary" }
-            }
-        },
         "chunk_0A0000": {
             "parts": {
                 "binary_0A0000": { "start": 655360, "end": 688128, "type": "Binary" }
@@ -244,7 +210,6 @@
         },
         "chunk_0A8000": {
             "parts": {
-                "binary_0A8000": { "start": 688128, "end": 698302, "type": "Binary" },
                 "binary_0AA7BE": { "start": 698302, "end": 701153, "type": "Binary" },
                 "binary_0AB2E1": { "start": 701153, "end": 701393, "type": "Binary" },
                 "binary_0AB3D1": { "start": 701393, "end": 701654, "type": "Binary" },

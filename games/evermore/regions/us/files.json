@@ -418,6 +418,18 @@
             "map_resource_5F": {"start":2996634,"end":2996689,"type":"PackedResource"},
             "map_resource_60": {"start":3001416,"end":3001527,"type":"PackedResource"},
             "map_resource_26": {"start":3002138,"end":3002203,"type":"PackedResource"}
+        },
+        "sound": {
+            "sound_uploads_81a": {"start":105264,"end":105436,"type":"SoundUpload"},
+            "sound_uploads_81": {"start":108380,"end":131072,"type":"SoundUpload"},
+            "sound_uploads_83": {"start":229376,"end":262144,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_84": {"start":294912,"end":327680,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_85": {"start":360448,"end":393216,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_86": {"start":425984,"end":458752,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_87": {"start":491520,"end":524288,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_88": {"start":557056,"end":589824,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_89": {"start":622592,"end":655360,"type":"SoundUpload","upper":true,"chain":"sound_uploads"},
+            "sound_uploads_8a": {"start":688128,"end":698302,"type":"SoundUpload","upper":true,"chain":"sound_uploads"}
         }
     }
 }
