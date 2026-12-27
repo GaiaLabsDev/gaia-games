@@ -503,7 +503,7 @@
     "TitleSeqStartPressed": "TitleSeqPushStart jumps here when Start is held (joy1_raw_high & $10).",
     "TitleSeqToDemo": "Frames 1758-1811, then the attract demo.",
     "TitleSequenceStep8Object": "Object spawned by TitleSeqPresentsZoom that draws the sprites of the title screen. Its counter +$50 counts down each frame: at $360 and $340 it sets palettes; each frame it draws the left and right ornaments, from below $280 the copyright line, and below $300 (or $200 before start is allowed) the blinking title_push_start_anim. It deletes itself once the word at $0400 is no longer $09E7.",
-    "TitleStartPressed": "Carry set when title_start_allowed is not 0 and Start is held.",
+    "TitleStartPressed": "Carry set when the title screen may be left (title_start_allowed not 0) and Start (bit 4 of the raw high joypad byte) is held; otherwise carry clear.",
     "UploadWeaponGraphics": "Graphics of the equipped weapon.",
     "VblankQueueFull": "Carry set when 1,904 or more of the 2,176 bytes of the VBlank queue are in use.",
     "VBlankQueuePush": "Queues the routine in D_arg_ptr1 with its arguments (D_arg_ptr2, D_arg_ptr3 and $72-$79) for the vertical blank: 17 bytes per entry, 128 entries at $7E:4380. A full queue drops the entry. VBlankQueueRunOne runs one entry per frame.",
