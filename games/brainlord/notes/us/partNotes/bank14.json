@@ -220,7 +220,7 @@
     "boulder_push_steps": "Offset x, y of the next spot of a pushed block by direction: $20 pixels, tested with BlockSpotIsFree.",
     "BoulderDraw": "Draws the object.",
     "BoulderGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
-    "BoulderMoveEnd": "Puts the position back after the test.",
+    "BoulderMoveEnd": "End of the boulder's test move: takes the saved Y, X and X fraction back off the stack into its position, so that the test leaves it where it was.",
     "BoulderPushWait": "A block the player can push: drawn while on screen, shaking when pushed; when the player pushes into it (player_push_block $18) and the spot beyond is free of walls and objects, it starts sliding (BoulderSlide).",
     "BoulderSlide": "Slides in the push direction (sound $13 now and then) while the spot ahead is free; when it stops, sound, push_block_anim and back to BoulderStart.",
     "BoulderStart": "From block_drop: +$64 and speed 0, cell stop $D0, then BoulderPushWait.",

@@ -213,7 +213,7 @@
     "StaffRollRowClearVram": "VBlank job: clears one 32-tile row of the BG1 map at $74 by DMA.",
     "StaffRollStartWait": "First step of the staff roll: waits the frames in +$60 ($20), sets up the screen (UploadListSceneScreenSetup2), then sets a count of $0880 frames and hands over to StaffRollBgWait.",
     "StaffRollText": "Scrolls BG1 up one line every 2 frames; every 8 lines writes the next line of staff_roll_texts on BG1 one character at a time ($0A clears the next two rows, $20 is a blank). $FF stops the music and ends with StaffRollEnd.",
-    "TileAnimPause": "Stops the animated background tiles (tile_anim_pause = $FF).",
+    "TileAnimPause": "Stops the animated background tiles: sets tile_anim_pause to $FF, so that the tile animation of the room does not step until it is cleared again.",
     "TitleScreenObjectDraw": "Draws the object at (128, 132) without uploading.",
     "TitleScreenObjectDraw2": "Draws the object at (128, 96) without uploading.",
     "TitleSeqStartObject": "Object spawned by TitleSeqStart.",

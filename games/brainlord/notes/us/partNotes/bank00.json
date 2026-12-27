@@ -66,7 +66,7 @@
     "Divide16By8": "Divides the word $72 by the byte $74 by shifting and subtracting; the quotient stays in $72, the rest in $76.",
     "DmaOamBuffer": "DMA ch4: $7E:2000, $220 bytes -> OAM.",
     "draw_player_first": "Two routines called in turn: PlayerAnimDraw, then AnimDrawFlash. So the player's sprites go into the buffer before the second sprite set, and the player is drawn in front.",
-    "draw_player_second": "AnimDrawFlash, then PlayerAnimDraw: the player's sprites are added after the second sprite set.",
+    "draw_player_second": "Draw order with AnimDrawFlash first, then PlayerAnimDraw: the player's sprites are added after the second sprite set of the frame.",
     "EffectDelete": "Frees one of the five effect slots (handler $C0:0E96).",
     "EffectSpawn": "Takes the first free of the five slots $0C00-$0E00; ObjectSpawn with priority 0 comes here.",
     "emulation_reset_00F7FA": "Emulation RESET vector $FFFC.",

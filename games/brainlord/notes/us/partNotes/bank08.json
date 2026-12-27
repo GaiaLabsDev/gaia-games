@@ -83,7 +83,7 @@
     "SoundDriverEntry17": "Unused entry of the driver jump table.",
     "SoundDriverInit": "Jump table entry: SoundDriverReset.",
     "SoundDriverMono": "Jump table entry: mono.",
-    "SoundDriverNothing": "Unused entries of the driver end here.",
+    "SoundDriverNothing": "A lone RTL: the entries of the sound driver's call table that have no function point here, so that calling one of them does nothing.",
     "SoundDriverNothing2": "RTL for entries 7 and 8.",
     "SoundDriverNothing3": "RTL for entry $0E.",
     "SoundDriverParamsSet": "Jump table entry: SoundParamsSet.",
