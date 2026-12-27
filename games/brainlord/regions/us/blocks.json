@@ -1467,8 +1467,8 @@
         "icon_palettes": {
             "movable": true,
             "parts": {
-                "icon_palette_numbers_082000": { "start": 532480, "end": 532736, "type": "Byte" },
-                "icon_palette_numbers_082100": { "start": 532736, "end": 532992, "type": "Byte" },
+                "interface_tile_palette_numbers": { "start": 532480, "end": 532736, "type": "Byte" },
+                "small_icon_palette_numbers": { "start": 532736, "end": 532992, "type": "Byte" },
                 "item_icon_palette_numbers": { "start": 532992, "end": 533152, "type": "Byte" },
                 "weapon_icon_palette_numbers": { "start": 533152, "end": 533248, "type": "Byte" },
                 "armor_icon_palette_numbers": { "start": 533248, "end": 533344, "type": "Byte" },
