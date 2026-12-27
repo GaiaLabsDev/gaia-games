@@ -98,7 +98,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 29 (`$01D`) | `text_1715F4` | – | `text_1715F4` |
 | 30 (`$01E`) | `BossTowerOfLightPlayerHold` | – | – |
 | 31 (`$01F`) | `text_1742A4`, `BossAbellRuinsDeath` | `text_172E5E`, `text_177AFB` | `text_1729BF`, `text_172A31` |
-| 32 (`$020`) | `text_171AF6`, `text_1742A4` | `text_177AFB` | `text_172E52`, `text_172E5E` |
+| 32 (`$020`) | `text_171AF6`, `text_1742A4` | `text_177AFB` | `ferris_name_line`, `text_172E5E` |
 | 33 (`$021`) | `text_17BE28` | `text_1742A4` | `shop_jades_1_list`, `shop_jades_2_list`, `text_inn_morning_record_ask`, `text_174CCC` and 3 more |
 | 34 (`$022`) | – | `PlayerDie` | `TextFn31ArenaBetResultObject`, `ArenaBetResultText`, `ArenaMatchEnd`, `TextFn30ArenaFightResultObject` and 1 more |
 | 35 (`$023`) | `text_17DDE0` | – | `text_17DDE0` |
@@ -190,7 +190,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 122 (`$07A`) | `text_066744` | – | `text_066744` |
 | 123 (`$07B`) | `text_0667FB` | – | `text_0667FB` |
 | 124 (`$07C`) | `text_17F9C5` | – | `text_17F9C5` |
-| 125 (`$07D`) | `text_06660F` | – | `text_06660F` |
+| 125 (`$07D`) | `ferris_every_200_years` | – | `ferris_every_200_years` |
 | 126 (`$07E`) | `text_176460`, `text_177052` | – | `text_176460` |
 | 127 (`$07F`) | `text_176927`, `text_177052` | – | `ferris_waaah_a_mouse_a` |
 | 128 (`$080`) | `text_176C06` | – | `barness_take_a_break_the` |

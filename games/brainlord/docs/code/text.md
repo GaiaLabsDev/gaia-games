@@ -62,7 +62,7 @@ Names the game stores without dictionary words (characters, fairies, places, are
 
 The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `barness_ok_if_everyones_here` and `text_178000`.
 
-Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `text_171040`, `text_17B8BC`): unused, or reached in a way it does not look for.
+Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `your_room_is_upstairs`, `this_village_has_a_good`): unused, or reached in a way it does not look for.
 
 ## Who points at a text
 

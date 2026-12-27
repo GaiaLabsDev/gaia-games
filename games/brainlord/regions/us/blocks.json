@@ -2748,7 +2748,7 @@
         "room_and_event_texts": {
             "movable": true,
             "parts": {
-                "text_06660F": { "start": 419343, "end": 424096, "type": "Text" }
+                "ferris_every_200_years": { "start": 419343, "end": 424096, "type": "Text" }
             }
         },
         "item_texts": {
