@@ -36,7 +36,8 @@
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
-    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render"
+    "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
+    "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
     "@gaialabs/analysis": "0.2.7",
