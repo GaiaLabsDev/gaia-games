@@ -156,6 +156,9 @@
     "967945": "data_1DC509",
     "968110": "event_var_bb_clear",
     "968270": "data_1DC64E",
+    "968410": "event_unit_hp_subtract",
+    "968515": "event_unit_byte6a_get",
+    "969065": "event_unit_word68_get",
     "969978": "event_unit_record_offset",
     "969991": "event_dest_add_page",
     "970264": "event_number_popup_set",
@@ -166,6 +169,8 @@
     "971664": "event_song_start",
     "972569": "event_var_10bc_clear",
     "972576": "event_script_run_text",
+    "972762": "event_field_command_0ffe",
+    "972989": "event_var_b2_clear",
     "973043": "event_var96_add2",
     "973049": "data_1DD8F9"
 }
