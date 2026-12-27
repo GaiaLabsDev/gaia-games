@@ -3,13 +3,13 @@
   "game": "blazer",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "4eaa0ea0aa2b68b1ec5ebff8ed6c56496aa724af",
+  "folder": "6421b262b6934cc82ad3b05bfc11ad63b40bdceb",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1025595,"of":1048576,"binary":22981},
-  "verified": {"bytes":1001642,"byTrace":0,"byReference":1000851,"byCheck":319,"byReview":0,"byTwin":472,"disputed":0},
+  "verified": {"bytes":1010956,"byTrace":0,"byReference":1010165,"byCheck":319,"byReview":0,"byTwin":472,"disputed":0},
   "twin": {"with":"us","bytes":472},
   "documented": {
     "named": {"labels":523,"of":6311},
@@ -46,7 +46,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0},
     "st_elles": {"bytes":12031,"mapped":12031,"verified":11521,"named":0,"of":415,"noted":0,"routines":350,"reviewed":0,"parts":89,"unnamedRefs":572},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0},
-    "system": {"bytes":331089,"mapped":312324,"verified":290215,"named":374,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5640},
+    "system": {"bytes":331089,"mapped":312324,"verified":299529,"named":374,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5640},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0},
     "underground_castle": {"bytes":18721,"mapped":18721,"verified":18721,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0},
     "up_above": {"bytes":83463,"mapped":83463,"verified":83463,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":46,"unnamedRefs":0},
@@ -64,7 +64,6 @@
     "unreferencedData": [
       {"name":"asciistring_007E8A","at":32394,"bytes":149},
       {"name":"CopFillerTable_3D_7F","at":21949,"bytes":134},
-      {"name":"MagicAnims","at":491520,"bytes":108},
       {"name":"CopHandlerTable_80_B2","at":22083,"bytes":102},
       {"name":"WeaponOverlayAnims","at":393216,"bytes":88},
       {"name":"asciistring_007F1F","at":32543,"bytes":71},
@@ -99,7 +98,7 @@
       "filler_0FFD57"
     ]
   },
-  "unreferenced": {"places":40,"bytes":1217},
+  "unreferenced": {"places":39,"bytes":1109},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..",
@@ -109,7 +108,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvv",
     "ttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "tttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",

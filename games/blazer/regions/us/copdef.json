@@ -96,7 +96,7 @@
   "A5": {"id":165,"parts":["&Code","&Code","&Code","&Code"]},
   "A6": {"id":166,"parts":[]},
   "A7": {"id":167,"parts":[]},
-  "A8": {"id":168,"parts":["Word","Byte"]},
+  "A8": {"id":168,"parts":["@Binary"]},
   "A9": {"id":169,"parts":["Word","Byte"]},
   "AA": {"id":170,"parts":["Byte"]},
   "AB": {"id":171,"parts":["@Code","Word","Word","Word"],"note":"unused in the scripts; like B2 but x and y are absolute (spawns an actor from a long entry address)"},
