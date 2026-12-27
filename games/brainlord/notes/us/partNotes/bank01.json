@@ -94,7 +94,7 @@
     "DebugMenuSound": "Page Sound of the debug menu: opens two lines in window_defs+$AA with the handlers debug_sound_play_routines, which play music and sounds by number, draws the lines and goes on in its step.",
     "DebugMenuSoundCloseBack": "Debug menu, Sound page: closes its window and goes back to the menu before it with MenuBack. Reached from DebugMenuSoundStep, on the cancel button.",
     "DebugMenuSoundInput": "Input on the sound lines of the debug menu: Enter gives answer 1, up and down move between the lines, right and left step the value of the line (DebugMenuSoundNextDraw, DebugMenuSoundPrevDraw) and repeat while held; all lines are drawn again (DebugMenuSoundsDraw).",
-    "DebugMenuSoundNext": "Raises debug_music (or debug_sound, when +$36 is not 0), wrapping.",
+    "DebugMenuSoundNext": "Right on the Sound page of the debug menu: raises the song number debug_music (line 0, wrapping from $20 to 0) or the sound number debug_sound (line 1, from $50 to 0); held, it repeats every $0C frames.",
     "DebugMenuSoundNextDraw": "DebugMenuSoundNext, then DebugMenuSoundsDraw.",
     "DebugMenuSoundPrev": "Left on the Sound page of the debug menu: lowers the song number debug_music (line 0, wrapping from 0 to $20) or the sound number debug_sound (line 1, from 0 to $50); held, it repeats every $0C frames.",
     "DebugMenuSoundPrevDraw": "DebugMenuSoundPrev, then DebugMenuSoundsDraw.",
