@@ -6,7 +6,8 @@
 //     -- --move-test[=<block>,...] [--fill=FF]   a test build that moves every movable block (or those named) away
 //                                       from its original place and fills the old ranges: move-test.sfc, move-test.json
 //   npm run pack <game> <region>        put the graphics etc. of local/<game>/patches/<region>/ into the game folder, as deltas
-//   npm run compare <game> <region>     what a changed map or gaia-core does to the asm, against the accepted extract
+//   npm run compare <game> <region>     what a changed map or gaia-core does to the asm, against the accepted extract;
+//                                       first what changed since the last `npm run commit`, when it kept a base
 //   npm run accept <game> <region>      make the compared extract the accepted one (-- --from=<commit>: that of an older map)
 //
 //
@@ -18,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mustPass, mustPassAt } from './results.mjs';
-import { commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
+import { BASE, baseOf, commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -160,19 +161,35 @@ async function produce(game, dir, must = mustPass(root, game.manifest.id, game.r
     putResult(dir, game.extractedDir, artifacts, { input, passed, mayFail });
 }
 
-async function compare(game) {
-    const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
-    if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
-    await produce(game, dir);
-    const { files, lists, sections } = differences(dir), { passed, mayFail } = lastState(dir), asm = files.filter(f => f.to.startsWith('extracted/'));
-    const report = join(game.localDir, 'truth', `${game.region}.changes.txt`), patch = join(game.localDir, 'truth', `${game.region}.diff`);
+/** The sections of a comparison with `ref`: [title, lines] for the extracted files, then the lists of files and labels */
+function changesSince(dir, ref) {
+    const { files, lists, sections } = differences(dir, ref), asm = files.filter(f => f.to.startsWith('extracted/'));
     const lines = asm.map(f => {
         const path = f.to.slice('extracted/'.length);
         return `${f.status}  ${f.from === f.to ? path : `${f.from.slice('extracted/'.length)} -> ${path}`}  ${f.added === null ? '(binary)' : `+${f.added} -${f.removed}`}`;
     });
     const all = [...(asm.length ? [[`Extracted files: ${asm.length}, +${asm.reduce((n, f) => n + f.added, 0)} -${asm.reduce((n, f) => n + f.removed, 0)} lines`, lines]] : []), ...sections];
     const text = limit => all.map(([title, list]) => [title, ...list.slice(0, limit).map(l => `  ${l}`), ...(list.length > limit ? [`  ... and ${list.length - limit} more`] : []), ''].join('\n')).join('\n');
-    console.log(`\n${name} against the accepted extract:\n`);
+    return { files, lists, asm, all, text };
+}
+
+async function compare(game) {
+    const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
+    if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
+    await produce(game, dir);
+    const { passed, mayFail } = lastState(dir), base = baseOf(dir);
+    // What this step did: since the build that `npm run commit` kept (brainlord-F5). The truth below stays User's checkpoint
+    if (base) {
+        const step = changesSince(dir, BASE), report = join(game.localDir, 'truth', `${game.region}.step.txt`), patch = join(game.localDir, 'truth', `${game.region}.step.diff`);
+        console.log(`\n${name} since your last commit (${base.message}):\n`);
+        writeFileSync(report, step.all.length ? step.text(Infinity) : 'no difference\n');
+        writeDiff(dir, patch, BASE);
+        if (!step.files.length) console.log('  no difference');
+        else console.log(`${step.text(20)}${step.asm.length ? '' : 'The extracted files are the same\n'}\nAll changes:  ${report}\nAll lines:    ${patch}`);
+    }
+    const { files, lists, asm, all, text } = changesSince(dir, 'HEAD');
+    const report = join(game.localDir, 'truth', `${game.region}.changes.txt`), patch = join(game.localDir, 'truth', `${game.region}.diff`);
+    console.log(`\n${name} against the accepted extract${base ? ', all steps since User accepted it' : ''}:\n`);
     // Also without a difference, or the files of an older compare would stay
     writeFileSync(report, all.length ? text(Infinity) : 'no difference\n');
     writeDiff(dir, patch);
