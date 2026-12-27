@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2026-12-27",
   "folder": "cf3c8ad3d92134a29cf8bb71e687150d97081ee5",
-  "core": {"version":"1.1.0","build":"692b5317"},
+  "core": {"version":"1.1.1","build":"6347c4c1"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
@@ -18,16 +18,16 @@
   "verified": {"bytes":2666172,"byTrace":609697,"byReference":2056395,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 996830,
+    "bytes": 1224892,
     "of": 3003970,
-    "units": 7909,
+    "units": 14738,
     "ofUnits": 28534,
-    "code": {"bytes":437,"of":121852},
-    "data": {"bytes":996393,"of":2882118},
-    "missing": {"name":20364,"note":20551,"thinNote":12,"comments":716},
+    "code": {"bytes":501,"of":121852},
+    "data": {"bytes":1224391,"of":2882118},
+    "missing": {"name":13536,"note":13723,"thinNote":12,"comments":710},
     "thin": 0,
     "onlyName": 24,
-    "through": {"pieces":1,"leaves":586,"records":7145,"texts":0},
+    "through": {"pieces":1,"leaves":586,"records":7145,"texts":0,"parents":6828},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":930,"of":31265},
     "described": {"blocks":0,"ofBlocks":61,"routines":76,"ofRoutines":1530},
@@ -35,7 +35,7 @@
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":3003970,"verified":2666092,"named":930,"of":31265,"noted":76,"routines":1530,"reviewed":0,"parts":3123,"unnamedRefs":34333,"documented":996830}
+    "system": {"bytes":3145648,"mapped":3003970,"verified":2666092,"named":930,"of":31265,"noted":76,"routines":1530,"reviewed":0,"parts":3123,"unnamedRefs":34333,"documented":1224892}
   },
   "lists": {
     "disputed": [],

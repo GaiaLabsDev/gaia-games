@@ -4,30 +4,30 @@
   "region": "jp",
   "date": "2026-12-27",
   "folder": "ccfb47bb49f2ad75eb54a9eb15942abafd9c9149",
-  "core": {"version":"1.1.0","build":"692b5317"},
+  "core": {"version":"1.1.1","build":"6347c4c1"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1047824,"of":1048576,"binary":0,"opaque":0,"arrays":736},
+  "mapped": {"bytes":1048080,"of":1048576,"binary":0,"opaque":0,"arrays":480},
   "rawBlocks": {
     "min": 64,
-    "count": 3,
-    "bytes": 736,
-    "inner": {"count":3,"bytes":736,"refs":3}
+    "count": 1,
+    "bytes": 480,
+    "inner": {"count":1,"bytes":480,"refs":1}
   },
-  "verified": {"bytes":1007106,"byTrace":122348,"byReference":812230,"byCheck":644,"byReview":71884,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1007362,"byTrace":122348,"byReference":812486,"byCheck":644,"byReview":71884,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1037931,
-    "of": 1047760,
-    "units": 5729,
-    "ofUnits": 6123,
+    "bytes": 1038187,
+    "of": 1048016,
+    "units": 5731,
+    "ofUnits": 6125,
     "code": {"bytes":106749,"of":110445},
-    "data": {"bytes":931182,"of":937315},
+    "data": {"bytes":931438,"of":937571},
     "missing": {"name":10,"note":115,"thinNote":278,"comments":0},
     "thin": 275,
     "onlyName": 1,
-    "through": {"pieces":268,"leaves":498,"records":1317,"texts":0},
+    "through": {"pieces":268,"leaves":498,"records":1317,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":5306,"of":5314},
     "described": {"blocks":378,"ofBlocks":382,"routines":1669,"ofRoutines":1987},
@@ -90,7 +90,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":925167,"verified":886593,"named":5025,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":897,"documented":917242},
+    "system": {"bytes":925903,"mapped":925423,"verified":886849,"named":5025,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":897,"documented":917498},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -288,17 +288,14 @@
       {"name":"event_turn_condition_damage_next","at":954017,"bytes":53,"kind":"unverified","by":"event_turn_condition_damage_loop","why":"only unverified units refer to it: event_turn_condition_damage_loop and 1 more; event_turn_condition_damage_loop: event_turn_flag7a_damage_next refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"}
     ],
     "rawBlocks": [
-      {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array"},
-      {"name":"audio_sample_loop_offsets","at":151936,"bytes":128,"type":"Word","kind":"array"},
-      {"name":"sample_setting_table_d240","at":152128,"bytes":128,"type":"Word","kind":"array"}
+      {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array"}
     ],
     "rawInner": [
-      {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[224],"stride":null},
-      {"name":"audio_sample_loop_offsets","at":151936,"bytes":128,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[1],"stride":null},
-      {"name":"sample_setting_table_d240","at":152128,"bytes":128,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[1],"stride":null}
+      {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[224],"stride":null}
     ],
     "explainedArrays": [
       "audio_end_unwritten_tail",
+      "audio_sample_loop_offsets",
       "bank18_lookup_table",
       "bank1c_name_table_2",
       "bank1c_tail_padding",
@@ -341,6 +338,7 @@
       "rank_10f5_thresholds",
       "row_record_numbers",
       "sample_setting_table_d200",
+      "sample_setting_table_d240",
       "single_tile_blocks",
       "spc_upload_unwritten_tail",
       "spell_prices",
