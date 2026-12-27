@@ -317,7 +317,7 @@
     "205129": "step set 0-7, then read on",
     "205137": "the word after $80: the new script, in the same bank; carry set",
     "205159": "clear bit 7 of the direction byte",
-    "205171": "step set x3: its entry in move_table_142274",
+    "205171": "step set x3: its entry in move_step_sets",
     "205199": "the script's bank",
     "205205": "the script byte now: a direction",
     "205216": "x3: the step list of that direction in the set",

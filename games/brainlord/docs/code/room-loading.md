@@ -207,7 +207,7 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 
 `$7E:4180` holds 16 slots of 8 bytes, one per palette of the screen (0–7 background, 8–15 sprites): palette id, speed, threshold, change flag (bit 0), offset in the buffer at `$7E:2800`. `PaletteSet` fills a slot. While the flag is set, `PalettesUpdate` works on it:
 
-- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `bytes_01C403`.
+- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `palette_fade_steps`.
 - At the end (`PaletteCopy`), the palette is copied as it is. If `$D1` is not zero, all colors except those of slots 0 and 1 are inverted.
 
 `DmaCgramBuffer` sends the buffer to the screen. No other palette data was found; there are no tables for color cycling. `$C1:2000` and `$C1:4400` hold the same 1 KB list of rising tile numbers; nothing that reads it is known.
@@ -227,7 +227,7 @@ The 47 distinct room graphics pointers merge into 13 ranges, one or more per ban
 | `RoomLoad` | Loads the room of the map entry in this order: screen off and old lists cleared, the four graphics files, layer 2 unpacked and drawn, layer 1 unpacked, palettes, the init routine (+36), the animated tiles (+39), the second routine (+42), the cell timers, the load events, the spawn list, layer 1 drawn, the song |
 | `UploadRoomGraphics` | The four graphics files of 8 KB named at room header +18 |
 | `RoomDrawBg1`, `RoomDrawBg2` | Draw the 24 × 24 cells of layer 1 around the camera, and the 32 × 32 cells of layer 2 |
-| `RoomEventsRun` | Calls the handler of every load event of the room (`event_handlers_0511C4`); an event may replace parts of what was loaded |
+| `RoomEventsRun` | Calls the handler of every load event of the room (`room_record_handlers`); an event may replace parts of what was loaded |
 | `SpawnListLoad` | Copies the spawn list to `$7E:81D8`, inserting a run-time flag byte before each id |
 | `TileAnimStart`, `TileAnimRun` | Start the room's list of animated tiles and run it: one upload a frame, or a command |
 | `RoomBufferRoutinesStart` | Room header +48, used by no room: copies `$800` bytes to `$7E:9800` and starts an object with the rest of the record |

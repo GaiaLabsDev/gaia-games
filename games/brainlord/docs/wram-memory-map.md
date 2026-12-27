@@ -35,7 +35,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$009E` | `anim_ended` | 1 | `$FF` when the animation went back to its first frame in this call, else 0 | `sprite_animation` |
 | `$009F` | `anim_new_frame` | 1 | `$FF` when a new frame was set up in this call, else 0 | `sprite_animation` |
 | `$00A1` | `random_seed` | 2 | seed of `RandomNext` | `RandomNext`, `EmulationReset` |
-| `$00A5` | `nmi_flag` | 1 | bit 0: set by the NMI, the main loop waits for it | `native_nmi_00F74A`, `MainLoop` |
+| `$00A5` | `nmi_flag` | 1 | bit 0: set by the NMI, the main loop waits for it | `NmiHandler`, `MainLoop` |
 | `$00A9` | `player_action` | 2 | what the player's action does (number of an entry in a routine table) | [room-loading.md](code/room-loading.md) |
 | `$00AC` | `text_speed` | 1 | text speed | `TextStep` |
 | `$00AD` | `text_speed_count` | 1 | countdown of the text speed | `TextStep` |
@@ -86,8 +86,8 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0199` | `m7b_shadow` | 2 | | `WriteScrollRegisters` |
 | `$019B` | `m7c_shadow` | 2 | | `WriteScrollRegisters` |
 | `$019D` | `m7d_shadow` | 2 | | `WriteScrollRegisters` |
-| `$019F` | `m7a_split` | 2 | matrix for the lines below the split of a Mode 7 screen | `native_irq_00F701` |
-| `$01A5` | `m7d_split` | 2 |  | `native_irq_00F701` |
+| `$019F` | `m7a_split` | 2 | matrix for the lines below the split of a Mode 7 screen | `IrqMode7Split` |
+| `$01A5` | `m7d_split` | 2 |  | `IrqMode7Split` |
 | `$01A7` | `m7x_offset` | 2 | added to the scroll value for `M7X` | `WriteScrollRegisters` |
 | `$01A9` | `m7y_offset` | 2 | added to the scroll value for `M7Y` | `WriteScrollRegisters` |
 | `$01AB` | `hdma_table0_end` | 2 | where the next entry of the HDMA table of channel 0 goes, in `$7E` (`$8C00` or `$9200` at the start of a frame) | `HdmaTableSwap`, `HdmaTable0Add` |
@@ -111,7 +111,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0334` | `sprite_upload_row_size` | 2 | `$0040` = 2 rows of 2 tiles, `$0080` = 4 rows of 4 tiles | `UploadTileBlock` |
 | `$0338` | `sprite_upload_source` | 3 | 0 = nothing to do | `UploadTileBlock` |
 | `$033A` | `sprite_upload_source_bank` | 1 | bank of `sprite_upload_source` | `UploadTileBlock` |
-| `$033C` | `nmi_counter` | 2 | counted by the NMI | `native_nmi_00F74A` |
+| `$033C` | `nmi_counter` | 2 | counted by the NMI | `NmiHandler` |
 | `$033E` | `frame_counter` | 2 | counted once per pass of the main loop | `MainLoopObjects` |
 | `$0340` | `sprite_layer2_next` | 2 | next free entry of the second draw order list (`$1D10`-`$1D40`, 8 bytes each) | `SpriteLayer2Add` |
 | `$0342` | `sprite_layer_next` | 2 | next free entry of the draw order list (`$1D50`-`$1E80`, 8 bytes each) | `SpriteLayerAdd` |
@@ -121,7 +121,7 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$035E` | `scroll_new_edges` | 2 | edges to draw: bit 0 left, 1 right, 2 top, 3 bottom | `CameraScrollX`, `CameraScrollY` |
 | `$0362` | `bg1_scroll_x` | 2 | | `WriteScrollRegisters` |
 | `$0364` | `bg1_scroll_y` | 2 | | `WriteScrollRegisters` |
-| `$0366` | `bg1_scroll_x_split` | 2 | scroll value for the lines below the split of a Mode 7 screen | `native_irq_00F701` |
+| `$0366` | `bg1_scroll_x_split` | 2 | scroll value for the lines below the split of a Mode 7 screen | `IrqMode7Split` |
 | `$0368` | `bg2_scroll_x` | 2 | | `WriteScrollRegisters` |
 | `$036A` | `bg2_scroll_y` | 2 | | `WriteScrollRegisters` |
 | `$036C` | `bg3_scroll_y` | 2 | | `WriteScrollRegisters` |
@@ -130,9 +130,9 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0372` | `shake_y` | 2 | | `WriteScrollRegisters`, `BlockDropLandShake` |
 | `$0374` | `gold` | 3 | at most 9,999,999 | `GoldAdd`, `GoldPay` |
 | `$0376` | `gold_high` | 1 | third byte of `gold` | `GoldAdd`, `GoldPay` |
-| `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `native_nmi_00F74A` |
-| `$0379` | `play_time_minutes` | 1 | | `native_nmi_00F74A` |
-| `$037A` | `play_time_hours` | 1 | goes back to 0 at 99 | `native_nmi_00F74A` |
+| `$0378` | `play_time_ticks` | 1 | play time: 225 ticks of 16 frames are one minute | `NmiHandler` |
+| `$0379` | `play_time_minutes` | 1 | | `NmiHandler` |
+| `$037A` | `play_time_hours` | 1 | goes back to 0 at 99 | `NmiHandler` |
 | `$037B` | `after_fade_in` | 1 | number of the thing to do after the fade-in (texts, the end of an arena match), 0 = nothing; the main menu stays closed until then | `FadeInAfterUploadsStep`, `MenuFieldWatch` |
 | `$037C` | `save_slot` | 2 | file in use, 0 or 1 | `SaveLoad`, `SaveGame` |
 | `$037E` | `return_point` | 1 | number of the return point used after a defeat | `PlayerReturn` |

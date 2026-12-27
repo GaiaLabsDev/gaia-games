@@ -2,7 +2,7 @@
     "294912": "SoundCall",
     "294930": "SoundCallDispatch",
     "294954": "SoundCallEnd",
-    "294961": "sound_call_table_048031",
+    "294961": "sound_call_functions",
     "295015": "SoundFn00Reset",
     "295035": "SoundFn01Start",
     "295050": "SoundFn02SetSend",

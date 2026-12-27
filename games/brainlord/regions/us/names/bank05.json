@@ -74,6 +74,7 @@
     "330593": "character_anims_horned_figure",
     "330617": "person_looks",
     "332227": "RoomRecordNothing",
+    "332228": "room_record_handlers",
     "332423": "trigger_handlers",
     "332618": "arena_scene_changes",
     "332653": "event_list_empty",

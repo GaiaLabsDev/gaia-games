@@ -363,7 +363,7 @@
     "579182": "tile $C0 drawn there",
     "579194": "the cell row of the camera, 32 pixels left of it, gives the page of the timers",
     "579222": "the timers at $7F:8000: each frame one page of $100 bytes, by the frame count (bits 8-11)",
-    "579251": "each timer counts down; at 0 code_08D7B8 for the cell",
+    "579251": "each timer counts down; at 0 TileSwapSpawnForTimer for the cell",
     "579274": "then the cells just off the screen at once: $13 at the top",
     "579296": "a timer set: cleared, TileSwapSpawnNow for the cell",
     "579325": "$13 at $100 pixels below",

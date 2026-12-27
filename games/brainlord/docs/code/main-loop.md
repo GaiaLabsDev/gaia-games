@@ -12,8 +12,8 @@ Code: `interrupts_and_main_loop` (`$C0:F701`–`$C0:FFFF`), `fades_and_vblank_qu
 
 | Interrupt | What it does |
 |---|---|
-| NMI, `native_nmi_00F74A` | sets bit 0 of `$A5` (a new frame), counts `nmi_counter`, runs the play time: 225 ticks of 16 frames are a minute, after 98:59 the clock starts again at 0 |
-| IRQ, `native_irq_00F701` | Mode 7 screens only: scroll and matrix for the lower part of the picture |
+| NMI, `NmiHandler` | sets bit 0 of `$A5` (a new frame), counts `nmi_counter`, runs the play time: 225 ticks of 16 frames are a minute, after 98:59 the clock starts again at 0 |
+| IRQ, `IrqMode7Split` | Mode 7 screens only: scroll and matrix for the lower part of the picture |
 
 The NMI writes nothing to video memory. All uploads are at the top of the main loop.
 

@@ -14,7 +14,7 @@
                 "binary_00058C": { "start": 1420, "end": 1422, "type": "Binary" },
                 "title_logo_zoom_scales": { "start": 1422, "end": 1456, "type": "Word" },
                 "TitleSeqLogoZoom": { "start": 1456, "end": 3053, "type": "Code" },
-                "demo_input_table_000BED": { "start": 3053, "end": 3065, "type": "data_pointer" },
+                "demo_inputs": { "start": 3053, "end": 3065, "type": "data_pointer" },
                 "TitleSeqStartPressed": { "start": 3065, "end": 3454, "type": "Code" }
             }
         },
@@ -45,9 +45,9 @@
         "interrupts_and_main_loop": {
             "index": 3840,
             "parts": {
-                "native_cop_00F700": { "start": 63232, "end": 63233, "type": "Code" },
-                "native_irq_00F701": { "start": 63233, "end": 63306, "type": "Code" },
-                "native_nmi_00F74A": { "start": 63306, "end": 63482, "type": "Code" },
+                "CopReturn": { "start": 63232, "end": 63233, "type": "Code" },
+                "IrqMode7Split": { "start": 63233, "end": 63306, "type": "Code" },
+                "NmiHandler": { "start": 63306, "end": 63482, "type": "Code" },
                 "EmulationReset": { "start": 63482, "end": 65166, "type": "Code" },
                 "init_ppu_register_pairs": { "start": 65166, "end": 65291, "type": "Byte" },
                 "init_cpu_register_pairs": { "start": 65291, "end": 65320, "type": "Byte" }
@@ -83,7 +83,7 @@
             "index": 3840,
             "parts": {
                 "UploadListScene": { "start": 109547, "end": 109723, "type": "Code" },
-                "upload_steps_01AC9B": { "start": 109723, "end": 109993, "type": "upload_step" },
+                "restaurant_scene_upload_steps": { "start": 109723, "end": 109993, "type": "upload_step" },
                 "binary_01ADA9": { "start": 109993, "end": 109996, "type": "Binary" },
                 "UploadListSceneUploadSteps": { "start": 109996, "end": 111073, "type": "Code" }
             }
@@ -113,8 +113,8 @@
             "movable": true,
             "parts": {
                 "PalettesSetSprite": { "start": 114326, "end": 115715, "type": "Code" },
-                "bytes_01C403": { "start": 115715, "end": 115731, "type": "Byte" },
-                "bytes_01C413": { "start": 115731, "end": 115747, "type": "Byte" },
+                "palette_fade_steps": { "start": 115715, "end": 115731, "type": "Byte" },
+                "palette_fade_frame_masks": { "start": 115731, "end": 115747, "type": "Byte" },
                 "DmaCgramBuffer": { "start": 115747, "end": 115795, "type": "Code" }
             }
         },
@@ -123,7 +123,7 @@
             "index": 3840,
             "parts": {
                 "PaletteSlotsReset": { "start": 115795, "end": 115879, "type": "Code" },
-                "bytes_01C4A7": { "start": 115879, "end": 115887, "type": "Byte" },
+                "sprite_slot_numbers_unused": { "start": 115879, "end": 115887, "type": "Byte" },
                 "PaletteSet": { "start": 115887, "end": 116554, "type": "Code" },
                 "anim_slot_vram_addresses": { "start": 116554, "end": 116586, "type": "Word" },
                 "AnimStartNoUpload": { "start": 116586, "end": 116794, "type": "Code" },
@@ -224,7 +224,7 @@
                 "SoundCall": { "start": 294912, "end": 294914, "type": "Code" },
                 "binary_048002": { "start": 294914, "end": 294930, "type": "Binary" },
                 "SoundCallDispatch": { "start": 294930, "end": 294961, "type": "Code" },
-                "sound_call_table_048031": { "start": 294961, "end": 295015, "type": "&Code" },
+                "sound_call_functions": { "start": 294961, "end": 295015, "type": "&Code" },
                 "SoundFn00Reset": { "start": 295015, "end": 297380, "type": "Code" }
             }
         },
@@ -1215,7 +1215,7 @@
             "movable": true,
             "parts": {
                 "RoomRecordNothing": { "start": 332227, "end": 332228, "type": "Code" },
-                "event_handlers_0511C4": { "start": 332228, "end": 332423, "type": "@Code" },
+                "room_record_handlers": { "start": 332228, "end": 332423, "type": "@Code" },
                 "trigger_handlers": { "start": 332423, "end": 332618, "type": "@Code" },
                 "arena_scene_changes": { "start": 332618, "end": 332653, "type": "scene_change" }
             }
@@ -1355,7 +1355,7 @@
                 "shield_records_by_id": { "start": 394209, "end": 394239, "type": "@equipment" },
                 "magic_records_by_id": { "start": 394239, "end": 394332, "type": "@magic" },
                 "dictionary_words": { "start": 394332, "end": 394668, "type": "@Text!" },
-                "arena_match_table_0605AC": { "start": 394668, "end": 394824, "type": "@arena_match" },
+                "arena_match_records_by_number": { "start": 394668, "end": 394824, "type": "@arena_match" },
                 "arena_opponents": { "start": 394824, "end": 394840, "type": "Byte" },
                 "arena_fighter_names": { "start": 394840, "end": 394876, "type": "@Text!" },
                 "arena_moves_table": { "start": 394876, "end": 394912, "type": "data_pointer" }
@@ -1492,7 +1492,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "move_table_142274": { "start": 1319540, "end": 1319564, "type": "data_pointer" },
+                "move_step_sets": { "start": 1319540, "end": 1319564, "type": "data_pointer" },
                 "move_paths_14228C": { "start": 1319564, "end": 1319756, "type": "@path" },
                 "move_paths_14234C": { "start": 1319756, "end": 1319948, "type": "@path" },
                 "move_paths_14240C": { "start": 1319948, "end": 1320140, "type": "@path" },
