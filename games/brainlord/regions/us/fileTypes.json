@@ -12,7 +12,7 @@
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
     "Meta17": { "extension": "dmp", "header": 4, "type": "Meta17", "compressed": true },
-    "Sample": { "extension": "brr", "type": "Sound" },
+    "Sample": { "extension": "brr", "type": "Sound", "view": { "codec": "snes-brr" } },
     "Song": { "extension": "song", "type": "Music" },
     "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" },
     "SoundEffect": { "extension": "effect", "type": "Sound" },
