@@ -229,7 +229,7 @@
     "GiantSkeletonAnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "GiantSkeletonAttack": "Started when the player is in the box in front of it: plays the attack animation for its direction, with the larger box giant_skeleton_attack_boxes from frame 2 on, then walks again.",
     "GiantSkeletonAttackStart": "Reached from GiantSkeletonFrame (JML) when the player is in the attack reach box: starts giant_skeleton_attack_anims for its direction and sets GiantSkeletonAttack as the handler.",
-    "GiantSkeletonFrame": "Every frame: far away, jades, drawing, hits.",
+    "GiantSkeletonFrame": "The giant skeleton's frame handler: removed when far away, drawn, and on a hit it takes EnemyHitStep (with +$5E = 1 it then goes to GiantSkeletonAfterHitStart). On a new animation frame it attacks when the player is in reach; it moves only once per animation frame, at the speed in +$58, and wanders with new sprites when its direction changes.",
     "GiantSkeletonHits": "Checks hits given and taken with the full box; the states jump here.",
     "GiantSkeletonHitsAt": "As GiantSkeletonHits with the box already in arg_ptr1.",
     "GiantSkeletonObject": "Object spawned by GiantSkeleton.",
