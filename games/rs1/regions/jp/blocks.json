@@ -1975,10 +1975,7 @@
             "scene": "north_estamir_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A755": { "start": 796501, "end": 796512, "type": "map-header" },
-                "map_record_A755_tiles": { "start": 796512, "end": 796517, "type": "map-tiles" },
-                "map_record_A755_object_set": { "start": 796517, "end": 796518, "type": "Byte" },
-                "map_record_A755_objects": { "start": 796518, "end": 796539, "type": "map-object" }
+                "map_record_A755": { "start": 796501, "end": 796539, "type": "map-record" }
             }
         }
     },
@@ -3197,11 +3194,7 @@
             "scene": "merchant_ship_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FB91": { "start": 818065, "end": 818076, "type": "map-header" },
-                "map_record_FB91_tiles": { "start": 818076, "end": 818081, "type": "map-tiles" },
-                "map_record_FB91_object_set": { "start": 818081, "end": 818082, "type": "Byte" },
-                "map_record_FB91_objects": { "start": 818082, "end": 818164, "type": "map-object" },
-                "map_record_FB91_triggers": { "start": 818164, "end": 818168, "type": "map-triggers" }
+                "map_record_FB91": { "start": 818065, "end": 818168, "type": "map-record" }
             }
         },
         "merchant_ship_03_map": {
