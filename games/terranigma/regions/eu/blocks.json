@@ -107,7 +107,7 @@
                 "Cop63Handler": { "start": 40101, "end": 40166, "type": "Code" },
                 "Cop64Handler": { "start": 40166, "end": 40197, "type": "Code" },
                 "code_009D05": { "start": 40197, "end": 40282, "type": "Code" },
-                "Cop66Handler": { "start": 40282, "end": 40306, "type": "Code" },
+                "CopResumeAfterHit": { "start": 40282, "end": 40306, "type": "Code" },
                 "Cop67Handler": { "start": 40306, "end": 40323, "type": "Code" },
                 "Cop68Handler": { "start": 40323, "end": 40367, "type": "Code" },
                 "Cop69Handler": { "start": 40367, "end": 40406, "type": "Code" },

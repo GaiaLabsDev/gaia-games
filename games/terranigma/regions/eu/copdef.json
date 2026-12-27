@@ -42,8 +42,6 @@
   "Cop62": {"id":98,"parts":["Byte"]},
   "Cop63": {"id":99,"parts":["Byte","Byte"]},
   "Cop64": {"id":100,"parts":["Byte","Byte"]},
-  "Cop65": {"id":101,"parts":["Word","Word","Byte"]},
-  "Cop66": {"id":102,"parts":[],"halt":true},
   "Cop67": {"id":103,"parts":["Byte"]},
   "Cop68": {"id":104,"parts":[]},
   "Cop69": {"id":105,"parts":[]},
@@ -245,5 +243,7 @@
   "WaitTileAnimEnd": {"id":149,"parts":[]},
   "QueueApuIo3": {"id":54,"parts":["Byte"]},
   "QueueApuIo2": {"id":55,"parts":["Byte"]},
-  "CopyMapTilesOverFrames": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]}
+  "CopyMapTilesOverFrames": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
+  "SetHitScript": {"id":101,"parts":["Word","Word","Byte"]},
+  "ResumeAfterHit": {"id":102,"parts":[],"halt":true}
 }
