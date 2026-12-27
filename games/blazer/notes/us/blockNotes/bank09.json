@@ -1,0 +1,4 @@
+{
+    "filler_097FEA": "Unused space at the end of a bank (22 bytes, 097FEA-098000), not cleared by the build of the game: 22 of its bytes equal the same offsets one bank before (08FFEA): a stale copy left in the bank buffer of the build. Nothing refers to it and no trace executed it. Kept as Filler, pinnedOnly (read 2026-12-27, filler-notes.mjs).",
+    "filler_09FFED": "Unused space at the end of a bank (19 bytes, 09FFED-0A0000), not cleared by the build of the game: 19 of its bytes equal the same offsets one bank before (097FED): a stale copy left in the bank buffer of the build. Nothing refers to it and no trace executed it. Kept as Filler, pinnedOnly (read 2026-12-27, filler-notes.mjs)."
+}

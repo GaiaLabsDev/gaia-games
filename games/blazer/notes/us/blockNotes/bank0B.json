@@ -1,0 +1,3 @@
+{
+    "filler_0BFFF2": "Unused space at the end of a bank (14 bytes, 0BFFF2-0C0000), not cleared by the build of the game: 14 of its bytes equal the same offsets one bank before (0B7FF2): a stale copy left in the bank buffer of the build. Nothing refers to it and no trace executed it. Kept as Filler, pinnedOnly (read 2026-12-27, filler-notes.mjs)."
+}
