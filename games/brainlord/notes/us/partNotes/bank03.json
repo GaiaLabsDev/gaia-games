@@ -720,7 +720,7 @@
     "stone_head_body_box": "Box of the stone head body, in pixels from its position: left -16, right +16, top -16 and bottom +16, 32 wide and 32 high. Code in stone_head loads it.",
     "stone_head_shot_box": "Box of the stone head's shot: the shield stops it, otherwise it hurts the player.",
     "stone_statue_body_box": "Box of the stone statue body, in pixels from its position: left -10, right +10, top -12 and bottom +8, 20 wide and 20 high. Code in stone_statue loads it.",
-    "stone_statue_shadow_anim": "The statue's shadow, three dark ovals that shrink (tiles $08, $0A, $0C of spritegfx_12A0AD): stone_statue_shadow_anim on the ground, stone_statue_shadow_mid_anim and stone_statue_shadow_small_anim higher in a hop. StoneStatueShadowFollow picks one from stone_statue_shadow_anims by the hop height.",
+    "stone_statue_shadow_anim": "The statue's shadow, three dark ovals that shrink (tiles $08, $0A, $0C of stone_statue_gfx): stone_statue_shadow_anim on the ground, stone_statue_shadow_mid_anim and stone_statue_shadow_small_anim higher in a hop. StoneStatueShadowFollow picks one from stone_statue_shadow_anims by the hop height.",
     "stone_statue_shadow_anims": "Shadow by hop height (the statue's +move_script+1, minus 1, compared with words_03B81C): below -$0F stone_statue_shadow_small_anim, below -9 stone_statue_shadow_mid_anim, otherwise stone_statue_shadow_anim.",
     "StoneHeadAnimByDirection": "Stone head: starts the animation for the direction in +$60 (0-7) from the table at arg_ptr1.",
     "StoneHeadDrawUntilEnd": "Draws the animation and deletes itself when it has ended.",

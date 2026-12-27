@@ -1,4 +1,5 @@
 {
+    "boss_child_2c_gfx": "Sprite tiles of object type $2C (SpawnType2C), a horned figure over an oval shadow, 32 tiles of 4bpp: entry $2C of enemy_sprite_gfx_table, and person look $68 of person_looks shows the same sheet.",
     "enemy_54_gfx": "Graphics tiles, 4096 bytes, named by one reader: Enemy54GfxAlloc (enemy_54.asm) at +$0000. Sprite tiles of enemy $54, loaded by Enemy54GfxAlloc in the castle; a rendering (2026-12-27) shows four frames of a round armoured body.",
     "magnet_sphere_gfx": "Sprite tiles of the enemy magnet sphere, 4 bpp, 2 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $09, which SpawnMagnetSphere passes to it.",
     "menu_texts_a": "Menu and message texts.\n$D2:0000-$D2:030C: 49 data parts.\n\nUsed from other blocks (8 of 36, most used first):\n- about_bound: item_records\n- about_fire_ball: item_records\n- about_flame_ring: item_records\n- about_ghost: item_records\n- about_ice: item_records\n- about_impulse: item_records\n- about_lightning: item_records\n- about_magic_missile: item_records",
@@ -8,7 +9,6 @@
     "platinum_gfx": "Room tiles of the Platinum Shrine, 4 bpp, 24 KB: the 8 KB sets +$0000 and +$2000 of the seven Platinum rooms, and +$4000 of six of them. The title sequence (TitleSeqIntroStart, TitleSeqReloadAfterDemo) also loads +$5800 and +$5C00, and a tile_block record reads +$01C0.",
     "ruins_boss_gfx": "Room tiles of the Abell Ruins boss room, 4 bpp, 16 KB: its third and fourth 8 KB sets (+$0000, +$2000); the first two come from ruins_rooms_gfx. Only ruins_boss_room names it.",
     "sand_worm_gfx": "Sprite tiles of the enemy sand worm, 4 bpp, 6 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $04, which SandWormSpawnPart passes to it.",
-    "spritegfx_1268AD": "Graphics tiles, 1024 bytes, named by 2 readers: enemy_sprite_gfx_table (enemy_common.asm) at +$0000; person_looks (character_looks.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "spritegfx_12A0AD": "Graphics tiles, 1024 bytes, named by one reader: enemy_sprite_gfx_table (enemy_common.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "stone_statue_gfx": "Sprite tiles of the stone statue (id $26, SpawnStoneStatue), 32 tiles of 4bpp, entry $26 of enemy_sprite_gfx_table; tiles $08, $0A and $0C are the three ovals of its shadow (stone_statue_shadow_anim).",
     "tetsujin_gfx": "Sprite tiles of the enemy tetsujin, 4 bpp, 6 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $1D, which SpawnTetsujin passes to it."
 }

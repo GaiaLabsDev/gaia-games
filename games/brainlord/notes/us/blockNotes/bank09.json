@@ -1,9 +1,9 @@
 {
     "boulder_gfx": "Sprite tiles of the rolling and sliding boulders, 2 KB: +$0000 is shared by BoulderGfxShare, ChasingBoulderGfxShare, FixedSlideBoulderGfxShare, BlockDropGfxShare2 and the Abell Ruins boss, +$0400 by CellBurstGfxShare (droog).",
+    "companion_drop_gfx": "Sprite tiles of drop 4 of drop_records (companion_drop_anim), 32 tiles of 4bpp: rendered 2026-12-27, eight frames of a small round figure that moves its arms, each over a shadow.",
     "drop_items_gfx": "Graphics tiles, 1024 bytes, named by one reader: drop_records (enemy_drops.asm) at +$0000. A rendering (2026-12-27) shows the small drops: apple, cheese, herbs, small and big hearts.",
     "effects_gfx": "Graphics tiles, 9216 bytes, named by 2 readers: PlayerStart (player_actions.asm) at +$0400, +$0800, +$0C00, +$1000, +$1400, +$1800, +$1C00, +$2000; item_graphics_0097DA (player_collision.asm) at +$0000. A rendering (2026-12-27) shows the digits 0-9, a cursor and the sprites of spells and hits; PlayerStart loads its parts at the start of play.",
     "player_gfx": "The hero's sprite tiles, 4 bpp, 48 KB: the poses of the player character, 16x16 sprites laid out two tiles wide with their lower half 16 tiles on. The player setup (player_actions.asm) and the staff roll objects put its address into object +$1A/+$1C, the graphics pointer of a slot. Rendered 2026-12-27 (reports/render/us/spritegfx_092400_head.png).",
-    "spritegfx_09E800": "Graphics tiles, 1024 bytes, named by one reader: drop_records (enemy_drops.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "spritegfx_09EC00": "Graphics tiles, 2048 bytes, named by 2 readers: drop_records (enemy_drops.asm) at +$0000; push_object_looks (push_objects_and_save_points.asm) at +$0400. What the tiles show is not yet looked at in a rendering.",
-    "warp_gate_gfx": "Sprite tiles of the warp gate that the text events build, one sheet of 1 KB, loaded by TextEventsGateObject and TextEventsGfxShare (text_events.asm)."
+    "warp_gate_gfx": "Sprite tiles of the warp gate that the text events build, one sheet of 1 KB, loaded by TextEventsGateObject and TextEventsGfxShare (text_events.asm).",
+    "warp_gate_heart_rock_gfx": "Sprite tiles, 64 tiles of 4bpp, rendered 2026-12-27: swirls and a sphere for the warp gate drop (drop 3) and a big heart (drop 7) of drop_records, and from +$0400 the round rock of push_object_looks look 0."
 }
