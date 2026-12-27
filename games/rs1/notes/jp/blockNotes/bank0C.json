@@ -241,6 +241,7 @@
     "world_map_tables": "The world map region table ($19:8000), the town blocks and the country symbols of each region.",
     "world_map_unused": "What follows the last world-map stream (Jelton, region $04) up to the field tables at $19:A800.",
     "world_map_weston": "World map of region $08 (worldMapNumber $1681), compressed (PlaneRLE). WorldMapDecode unpacks it into 576 tile map words at $7F:2B50 for the world map screen; world_map_regions entry $08 points here.",
+    "world_map_zero_fill": "80 zero bytes at $19:8080-$19:80CF after the world map country symbol tables (country_symbols_map*), before the next table; no code or pointer reaches them.",
     "yeoville_01_map": "yeoville_01_record ($18:8C7D) is the record of map $015: tilemap streams map_stream_16_A66B and map_stream_16_A71A, tileset $00, outside byte $00, palette set $00, area name $2F, $15FE/$15FF = $5C/$07, flags $70; then tile animations, objects, $FE/$FF pair, stream arguments. Layout of a record: map_record_index.",
     "yeoville_02_map": "yeoville_02_record ($18:8CF2) is the record of map $016: tilemap streams map_stream_16_83AF and map_stream_16_85CD, tileset $03, outside byte $00, palette set $00, area name $2F, $15FE/$15FF = $00/$08, flags $60; then tile animations, objects, stream arguments. Layout of a record: map_record_index."
 }

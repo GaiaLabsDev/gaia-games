@@ -1337,6 +1337,9 @@
         },
         "world_jelton": {
             "world_map_jelton": {"start":827575,"end":828176,"type":"WorldMap"}
+        },
+        "world_tables": {
+            "world_map_zero_fill": {"start":819328,"end":819408,"type":"Filler"}
         }
     },
     "title": {

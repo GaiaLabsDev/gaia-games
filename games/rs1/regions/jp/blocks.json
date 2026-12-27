@@ -972,7 +972,8 @@
         "object_movement": {
             "scene": "display_objects",
             "parts": {
-                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" },
+                "sine_table": { "start": 95061, "end": 95095, "type": "Word" },
+                "y_step_table": { "start": 95095, "end": 95129, "type": "Word" },
                 "TrigMultiply": { "start": 95129, "end": 95370, "type": "Code" },
                 "ObjectSpriteFree": { "start": 95370, "end": 96106, "type": "Code" },
                 "ObjectSetXAddY": { "start": 96106, "end": 97440, "type": "Code" },
@@ -3500,7 +3501,6 @@
                 "world_map_regions": { "start": 819200, "end": 819264, "type": "world-map-region" },
                 "town_blocks": { "start": 819264, "end": 819296, "type": "&town-block" },
                 "country_symbol_pointers": { "start": 819296, "end": 819328, "type": "&country-symbol" },
-                "world_map_zero_fill": { "start": 819328, "end": 819408, "type": "Byte" },
                 "town_blocks_map08": { "start": 819408, "end": 819537, "type": "town-block" },
                 "country_symbols_map08": { "start": 819537, "end": 819578, "type": "country-symbol" },
                 "town_blocks_map09": { "start": 819578, "end": 819691, "type": "town-block" },

@@ -3,27 +3,27 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "c2d364aed1a119a2283143830a19c32809d5f563",
+  "folder": "0cd07ddb2934935529ed030d7c4ec29b0791353f",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1047676,"of":1048576,"binary":0,"opaque":0,"arrays":884},
+  "mapped": {"bytes":1047824,"of":1048576,"binary":0,"opaque":0,"arrays":736},
   "rawBlocks": {
     "min": 64,
-    "count": 5,
-    "bytes": 884,
+    "count": 3,
+    "bytes": 736,
     "inner": {"count":3,"bytes":736,"refs":3}
   },
-  "verified": {"bytes":1006702,"byTrace":122092,"byReference":812162,"byCheck":564,"byReview":71884,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1006850,"byTrace":122092,"byReference":812230,"byCheck":644,"byReview":71884,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1030466,
-    "of": 1047612,
-    "units": 5458,
-    "ofUnits": 6121,
+    "bytes": 1030614,
+    "of": 1047760,
+    "units": 5461,
+    "ofUnits": 6124,
     "code": {"bytes":105664,"of":110445},
-    "data": {"bytes":924802,"of":937167},
+    "data": {"bytes":924950,"of":937315},
     "missing": {"name":28,"note":394,"thinNote":268,"comments":0},
     "thin": 265,
     "onlyName": 1,
@@ -90,7 +90,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":925099,"verified":886269,"named":5004,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":1436,"documented":909860},
+    "system": {"bytes":925903,"mapped":925167,"verified":886337,"named":5005,"of":5034,"noted":1656,"routines":1973,"reviewed":51,"parts":1367,"unnamedRefs":1436,"documented":909928},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -106,7 +106,7 @@
     "weiserheim": {"bytes":1368,"mapped":1368,"verified":1368,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":1368},
     "west_cave": {"bytes":876,"mapped":876,"verified":876,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":876},
     "weston": {"bytes":969,"mapped":969,"verified":969,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":969},
-    "world_map": {"bytes":10240,"mapped":10160,"verified":8896,"named":37,"of":37,"noted":0,"routines":0,"reviewed":0,"parts":49,"unnamedRefs":0,"documented":9902},
+    "world_map": {"bytes":10240,"mapped":10240,"verified":8976,"named":36,"of":36,"noted":0,"routines":0,"reviewed":0,"parts":49,"unnamedRefs":0,"documented":9982},
     "yeoville": {"bytes":624,"mapped":624,"verified":624,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":624}
   },
   "lists": {
@@ -190,9 +190,7 @@
     "rawBlocks": [
       {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array"},
       {"name":"audio_sample_loop_offsets","at":151936,"bytes":128,"type":"Word","kind":"array"},
-      {"name":"sample_setting_table_d240","at":152128,"bytes":128,"type":"Word","kind":"array"},
-      {"name":"world_map_zero_fill","at":819328,"bytes":80,"type":"Byte","kind":"array"},
-      {"name":"sine_table","at":95061,"bytes":68,"type":"Byte","kind":"array"}
+      {"name":"sample_setting_table_d240","at":152128,"bytes":128,"type":"Word","kind":"array"}
     ],
     "rawInner": [
       {"name":"display_object_aux_views","at":995848,"bytes":480,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[224],"stride":null},
