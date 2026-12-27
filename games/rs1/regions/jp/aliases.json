@@ -396,6 +396,7 @@
     "audio_sample_d200": "sample_setting_table_d200",
     "audio_sample_d240": "sample_setting_table_d240",
     "audio_table_c980": "song_sample_ids",
+    "backdrop_blocks": "backdrop_blocks_a",
     "bank03_scene1_color_script": "scene1_color_script",
     "bank0c_tiles_8000": "backdrop_tiles",
     "bank14_tiles_c500": "sprite_sheet_tiles",

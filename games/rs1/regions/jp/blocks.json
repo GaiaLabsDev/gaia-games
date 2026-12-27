@@ -1735,7 +1735,8 @@
             "parts": {
                 "backdrop_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
                 "backdrop_tile_sets": { "start": 999016, "end": 999032, "type": "Byte" },
-                "backdrop_blocks": { "start": 999032, "end": 1001080, "type": "Byte" },
+                "backdrop_blocks_a": { "start": 999032, "end": 1000056, "type": "backdrop-block" },
+                "backdrop_blocks_b": { "start": 1000056, "end": 1001080, "type": "backdrop-block" },
                 "display_object_descriptor_table": { "start": 1001080, "end": 1001144, "type": "Byte" },
                 "backdrop_maps_pad": { "start": 1003764, "end": 1003768, "type": "Byte" }
             }
