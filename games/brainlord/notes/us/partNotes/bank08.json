@@ -88,7 +88,7 @@
     "SoundDriverPlay": "Calls the sound driver to start a track.",
     "SoundDriverPlayNew": "Jump table entry: SoundRingPushNew.",
     "SoundDriverPlayNew2": "Jump table entry: SoundRingPushNew.",
-    "SoundDriverReset": "Clears $1F00-$1FFF, sends sound calls 0 and 1 and reads the ports.",
+    "SoundDriverReset": "Resets the sound state: with data bank 0, clears $1F00-$1FFF, sends the sound calls 0 and 1 to the sound chip, and reads its ports.",
     "SoundDriverSound": "Jump table entry: SoundRingPushSound.",
     "SoundDriverStereo": "Jump table entry: stereo.",
     "SoundDriverStop": "Calls the sound driver to stop.",

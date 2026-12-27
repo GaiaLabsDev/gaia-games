@@ -96,7 +96,7 @@
     "DebugMenuSoundInput": "Input on the sound lines of the debug menu: Enter gives answer 1, up and down move between the lines, right and left step the value of the line (DebugMenuSoundNextDraw, DebugMenuSoundPrevDraw) and repeat while held; all lines are drawn again (DebugMenuSoundsDraw).",
     "DebugMenuSoundNext": "Raises debug_music (or debug_sound, when +$36 is not 0), wrapping.",
     "DebugMenuSoundNextDraw": "DebugMenuSoundNext, then DebugMenuSoundsDraw.",
-    "DebugMenuSoundPrev": "Lowers debug_music (or debug_sound, when +$36 is not 0), wrapping.",
+    "DebugMenuSoundPrev": "Left on the Sound page of the debug menu: lowers the song number debug_music (line 0, wrapping from 0 to $20) or the sound number debug_sound (line 1, from 0 to $50); held, it repeats every $0C frames.",
     "DebugMenuSoundPrevDraw": "DebugMenuSoundPrev, then DebugMenuSoundsDraw.",
     "DebugMenuSoundsDraw": "Draws the two lines of the debug sound menu: the numbers of debug_music and debug_sound in four digits each, a digit cursor before each, and the selection mark $18 on the line that +$36 picks; then uploads window_defs+AA at once and sets $03AD to $FF.",
     "DebugMenuSoundStep": "Input of the Sound page of the debug menu: answers 4 and 2 close and leave (DebugMenuCloseLeave4_3, DebugMenuCloseLeave2_3), answer 1 waits, Cancel goes back (DebugMenuSoundCloseBack), and else the list input runs the chosen line.",
