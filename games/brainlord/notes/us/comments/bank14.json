@@ -115,9 +115,21 @@
     "1338401": "blocked: the rest of the step is kept to walk back, after $20-$3F frames",
     "1338431": "turn around and walk back 1-4 steps",
     "1338470": "free: move by the speeds",
+    "1338850": "Bit 2 of the direction selects the second half",
+    "1338859": "Plus the direction in +$62, times 3: long pointers",
+    "1338875": "The table at +$74",
+    "1338887": "Animation of that entry into D_arg_ptr1",
+    "1338907": "Started: +$60 takes the new direction",
+    "1338914": "Carry set: pointer kept as its speed table, tile box $FF",
     "1340598": "Its box around its position",
     "1340615": "No tests while its hit timer runs",
     "1340619": "Hit by magic, an attack or the shield",
     "1340634": "Not stopped by the shield: it can hurt the player",
-    "1345935": "its body box, set in world coordinates"
+    "1345935": "its body box, set in world coordinates",
+    "1356623": "Box number: +hp_max and 3, times 3",
+    "1356637": "That box around its position",
+    "1356665": "Hit timer, +$5E and HP kept",
+    "1356677": "Hit tests, and the player hurt by it",
+    "1356691": "HP, +$5E and hit timer back: no damage to it",
+    "1356701": "Back as before"
 }

@@ -284,5 +284,11 @@
     "247271": "spawn BossEndExplosionSpawner, flag $80",
     "247290": "carry set, no free slot: nothing",
     "247295": "the new object gets the pointer in $D_arg_ptr1 at +$60",
-    "247309": "the boss's position, and the boss itself at +$64"
+    "247309": "the boss's position, and the boss itself at +$64",
+    "250469": "The owner object in +$50",
+    "250471": "Bit 0 of its +$52: Y speed instead of X",
+    "250481": "That speed negated",
+    "250493": "Takes the owner's speed and moves by it",
+    "250514": "Owner +$50 = 1, this object deleted",
+    "250529": "Owner +$50 = 1 only"
 }
