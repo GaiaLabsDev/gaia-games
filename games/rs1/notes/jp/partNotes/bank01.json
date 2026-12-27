@@ -308,7 +308,7 @@
     "HdmaStartColdata": "Starts HDMA channel 1 on COLDATA (one register, indirect) from the table at $7F:0200.",
     "HeapAlloc": "Takes X bytes from the heap, rounded up to blocks of $80 (HeapAllocBlocks). Returns the address in X, or 0.",
     "HeapAllocBlocks": "Takes A blocks of $80 bytes from the heap: finds the first run of A free bytes (0) in heapMap, writes A, A-1, ... 1 into them, and raises heapMap+0 to the highest block number in use when it is higher. Returns the address heapMap + block x $80 in X, or 0 when no run is long enough (then it also writes $FF to direct page $80).",
-    "HeapFree": "Frees the heap memory at X (HeapFreeBlocks).",
+    "HeapFree": "Frees the heap memory at X (HeapFreeBlocks). Other banks call it as HeapFree_Far, for example ReleaseTransferEntries for the source of a sent transfer.",
     "HeapFreeBlocks": "Frees the heap run that starts at X (X must be a block start, else nothing happens): clears its map bytes, then lowers the bytes of the blocks before it that are larger than the run's length by that length.",
     "HeapInit": "Starts the heap of bank $7F: clears X bytes of heapMap and reserves them (HeapAlloc X), so the map holds its own first blocks.",
     "HighestBit16": "Returns the number of the highest set bit of X (0-15), $FF when X is 0.",
