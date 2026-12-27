@@ -449,7 +449,7 @@
     "PlayerWeaponsSlotHas06E1": "Carry clear when the object at $0B00 or $0B80 has the handler $06E1.",
     "PlayerWeaponsStep1": "Handler step; set by PlayerCellsBlockedStart.",
     "PlayerWeaponsStep2": "Handler step; set by code_0071B2.",
-    "PlayerWeaponsStep3": "Handler step; set by code_00728C.",
+    "PlayerWeaponsStep3": "A step of the player that PlayerCellAheadOther sets (entered past its NOP): moves without pad speed, the camera follows and the moving pose is drawn; object flag bit 0 starts an attack, and $AB set returns the player to standing.",
     "PoisonEffect": "Shown on the player while player_condition bit 15 is set.",
     "PowerCapsuleEffect": "Sparkle on the player while the Power Capsule works (from ItemPowerCapsule, and from PlayerStart when it is still on): starts power_capsule_effect_anim, then each frame draws it at the player raised by the jump height, until power_capsule_on is cleared.",
     "QueuesEmptyWaitObject": "Not called. Object: +$60 = 2, its handler goes on at +$13 and waits until the VBlank queue and the video memory word queue are empty.",

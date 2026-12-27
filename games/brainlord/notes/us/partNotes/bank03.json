@@ -151,7 +151,7 @@
     "EnemyDraw": "Draws an enemy for this frame: slows its animation when the hero's magic says so (EnemySlowAnim), takes its screen position and draws it, flashing while hit; carry set when the animation has ended.",
     "EnemyDrawNoUpload": "As EnemyDraw, without sprite sheet uploads: slows the animation when the hero's magic says so, takes the screen position, flashes while hit, and draws the second animation; carry set when the animation has ended.",
     "EnemyFacePlayer": "Turns enemy X toward the hero ($0880): the direction 0-3 from DirectionTo4 into +$60, and bit 0 of it times 2 into +$61. Many enemies call it when they start or turn.",
-    "EnemyFlash": "Hit flash; carry clear = invisible this frame.",
+    "EnemyFlash": "The hit flash of an enemy while +obj_hit_timer runs: every 4 frames its own palette and palette 1 change places, or, with flag bit 7, it blinks; carry clear means invisible this frame.",
     "EnemyHitByAttack": "Tests the enemy against the first box list (weapon swings and shots of the player, filled by AttackBoxAdd) and takes the owner's +$48; carry set = hit.",
     "EnemyHitByAttackQuiet": "As EnemyHitByAttack, without the hit sound: sets D_arg_ptr1 to 1 and branches into the attack test that both share.",
     "EnemyHitByMagic": "Tests the enemy against the second list (magic and jades).",
