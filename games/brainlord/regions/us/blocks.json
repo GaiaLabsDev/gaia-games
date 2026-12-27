@@ -310,7 +310,7 @@
                 "SaveSlotInput2": { "start": 1311841, "end": 1312320, "type": "Code" },
                 "save_erased_one_menu": { "start": 1312320, "end": 1312327, "type": "menu_1" },
                 "save_erased_both_menu": { "start": 1312327, "end": 1312337, "type": "menu_2" },
-                "windows_140651": { "start": 1312337, "end": 1312357, "type": "window" },
+                "save_erased_windows": { "start": 1312337, "end": 1312357, "type": "window" },
                 "SaveDataButtonWait": { "start": 1312357, "end": 1312430, "type": "Code" }
             }
         },
@@ -1454,7 +1454,7 @@
                 "room_buffer_routine_sets": { "start": 418661, "end": 418695, "type": "room_buffer_routines" },
                 "tile_anim_066387": { "start": 418695, "end": 418731, "type": "tile_anim" },
                 "tile_upload_0663AB": { "start": 418731, "end": 418741, "type": "tile_upload" },
-                "door_list_0663B5": { "start": 418741, "end": 419125, "type": "door_list" },
+                "arcs_doors": { "start": 418741, "end": 419125, "type": "door_list" },
                 "map_entries_066535": { "start": 419125, "end": 419171, "type": "map_entry" },
                 "cutscene_house_room": { "start": 419171, "end": 419226, "type": "room_header" },
                 "cutscene_house_palettes": { "start": 419226, "end": 419234, "type": "palette_list" },
@@ -2665,7 +2665,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "tile_frames_148AF4": { "start": 1346292, "end": 1346397, "type": "tile_frames" },
+                "boss_abell_ruins_start_tile_frames": { "start": 1346292, "end": 1346397, "type": "tile_frames" },
                 "boss_abell_ruins_walk_tile_frames": { "start": 1346397, "end": 1346424, "type": "tile_frames" },
                 "tile_pieces_148B78": { "start": 1346424, "end": 1346754, "type": "tile_pieces" },
                 "SpawnBossAbellRuins": { "start": 1346754, "end": 1347355, "type": "Code" },
