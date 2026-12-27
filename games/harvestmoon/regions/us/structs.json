@@ -1,3 +1,6 @@
 {
-    "door_exit": { "types": [ "Byte", "Byte", "Byte", "Byte", "Word", "Word" ] }
+    "door_exit": { "types": [ "Byte", "Byte", "Byte", "Byte", "Word", "Word" ] },
+    "scene_load": { "types": [ "Word", "@Binary" ] },
+    "scene_header": { "types": [ "Byte", "Word", "Byte", "Byte", "Byte", "Byte", "Word", "Word", "Word", "Word", "scene_load[@4]", "scene_load[@5]" ] },
+    "scene_header_short": { "types": [ "Byte", "Byte", "Byte", "Byte", "scene_load[@2]", "scene_load[@3]" ] }
 }

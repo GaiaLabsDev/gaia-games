@@ -1,0 +1,7 @@
+{
+  "unreleased": {
+    "code_0027AE": "SceneHeaderReadByte",
+    "code_0027C6": "SceneLoadFromHeader",
+    "word_002A68": "scene_size_words_1A"
+  }
+}
