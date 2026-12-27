@@ -119,6 +119,33 @@ A concern, something you think is wrong or risky and cannot settle yourself, goe
   npm run feedback ${id} -- new concern "<title>" "<what you saw, what you would do>"     and name its id in your answer`;
 }
 
+const newer = (a, b) => {   // whether version a is newer than b: "1.0.23" and "1.0.21"
+    const [x, y] = [a, b].map(v => String(v).replace(/^[^\d]*/, '').split(/[.+-]/).slice(0, 3).map(Number));
+    for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+};
+
+/**
+ * The reports on main measured with an older @gaialabs/core or @gaialabs/analysis than package.json pins, as one line, or
+ * null. Reads `ref` as it is here (no fetch); a missing ref or a report without the version is no error.
+ */
+export function mainVersionsLine(root, ref = 'origin/main') {
+    const pins = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8')), deps = { ...pins.devDependencies, ...pins.dependencies };
+    if (!git(root, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`)) return null;
+    const oldest = {};
+    for (const path of git(root, 'ls-tree', '-r', '--name-only', ref, '--', 'metrics').split('\n').filter(p => /^metrics\/[^/]+\/[^/.]+\.json$/.test(p))) {
+        let report;
+        try { report = JSON.parse(git(root, 'show', `${ref}:${path}`)); } catch { continue; }
+        for (const name of ['core', 'analysis']) {
+            const version = report?.[name]?.version;
+            if (version && (!oldest[name] || newer(oldest[name], version))) oldest[name] = version;
+        }
+    }
+    const old = ['core', 'analysis'].filter(name => oldest[name] && deps[`@gaialabs/${name}`] && newer(deps[`@gaialabs/${name}`], oldest[name]));
+    if (!old.length) return null;
+    return `The reports on ${ref.replace(/^origin\//, '')} were measured with ${old.map(name => `@gaialabs/${name} ${oldest[name]}`).join(' and ')}, package.json pins ${old.map(name => deps[`@gaialabs/${name}`]).join(' and ')}: npm run snapshot -- --all, then a pull request to main (README, "Send dev to main while agents work")`;
+}
+
 function games(root) {
     console.log('\nGames');
     for (const id of readdirSync(join(root, 'games'))) {
@@ -129,6 +156,8 @@ function games(root) {
             console.log(`  ${(i ? '' : id).padEnd(12)} ${region.padEnd(4)} ${report ? metricsLine(report) : 'not measured yet'}`);
         }
     }
+    const versions = mainVersionsLine(root);
+    if (versions) console.log(`\n${versions}`);
     console.log('\nNext: npm start <game>. For a game that is not listed: npm run new <game> <region>');
 }
 
