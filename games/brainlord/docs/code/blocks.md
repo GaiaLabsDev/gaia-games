@@ -88,7 +88,7 @@ The player, weapons, magic, jades
 | `$C0:A448` | 5935 | `item_effects` | yes |  | effects of used items, started by the menu, and their animations |
 | `$C0:BB77` | 152 | `player_hit_boxes` | yes |  | PlayerBodyBoxSet, PlayerShieldBoxSet (X = the player) |
 | `$C2:050B` | 1417 | `player_shots` |  |  | the two objects at $0B00 and $0B80, which start in front of the player |
-| `$C3:0000` | 7005 | `jade_objects` |  |  | the two objects at $0A00 and $0A80, one per equipped jade, table by jade id in jade_table_0300D1 |
+| `$C3:0000` | 7005 | `jade_objects` |  |  | the two objects at $0A00 and $0A80, one per equipped jade, table by jade id in jade_object_handlers |
 | `$C3:C851` | 9707 | `spells` |  |  | one spell object per magic id |
 | `$D0:085B` | 2893 | `jade_frames` |  |  | frames of the jade objects |
 | `$D0:13A8` | 1676 | `jade_movement` |  |  | movement and animation of the jade objects |
