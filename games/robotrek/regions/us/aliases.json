@@ -1,5 +1,10 @@
 {
   "unreleased": {
+    "actor_0BF754": "enemy_wanderer",
+    "actor_0BF816": "enemy_hidden",
+    "actor_0BF86C": "enemy_wander_then_chase",
+    "actor_0BF904": "enemy_chaser",
+    "actor_0BFA55": "enemy_ambusher",
     "addr_list_00FCCA": "sprite_palette_list",
     "addr_list_00FD9C": "sprite_tile_list",
     "addr_list_038000": "battle_spawn_lists",

@@ -20,5 +20,10 @@
     "777440": "CurrentZonesTask",
     "782818": "FindTreasureAt",
     "783041": "InitEnemyStats",
-    "783468": "GetGrowthValue"
+    "783468": "GetGrowthValue",
+    "784212": "enemy_wanderer",
+    "784406": "enemy_hidden",
+    "784492": "enemy_wander_then_chase",
+    "784644": "enemy_chaser",
+    "784981": "enemy_ambusher"
 }
