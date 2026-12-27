@@ -57,9 +57,16 @@
     "120888": "interface tiles at $5000",
     "120961": "second row of the icon, 256 bytes further",
     "120969": "next row of tiles",
+    "120983": "$74 = number of sprites; 0 uploads nothing",
     "120990": "32 bytes per 4-bit tile, two tiles wide",
+    "120996": "$72 = sprite number: 8 per row, each two tiles wide",
     "121017": "sprite tiles at $6000",
+    "121024": "two tile rows per sprite",
+    "121034": "$74 = number of sprites; 0 uploads nothing",
+    "121039": "x64: bytes of the sprites",
+    "121047": "$72 = sprite number: 8 per row, each two tiles wide",
     "121068": "sprite tiles at $7000",
+    "121075": "two tile rows per sprite",
     "121084": "waits for a vertical blank per row",
     "121155": "second row, 512 bytes further"
 }
