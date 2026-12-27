@@ -857,7 +857,7 @@
     "tile_anim6_row_offsets": "8 bytes $0E, $0C ... $00: the row offset that MapTileAnim6Step adds to the tile address at $FF40 for animation step 0-7 (the step counter at $FF01 wraps at 8), so the steps walk the rows from the last to the first.",
     "tile_animation_unwritten_tail": "1038 bytes after MapPaletteCycle up to $01:FEC0: noise, then runs of zero bytes with single bits set, twice. No reader found: the look of space the program never wrote.",
     "TileAnimSlotScrollDown": "Kind 0 of MapTileScrollStep: runs TileGfxScrollDown on the four tiles of the animation slot, from its graphics address at $FF40 + $96 and $10 bytes apart, so they move one pixel row down.",
-    "TileAnimSlotScrollUp": "Kind 1 of MapTileScrollStep: as TileAnimSlotScrollDown with TileGfxScrollUp, one pixel row up.",
+    "TileAnimSlotScrollUp": "Kind 1 of MapTileScrollStep: runs TileGfxScrollUp on the four tiles of the animation slot, from its graphics address at $FF40 + $96 and $10 bytes apart, so they move one pixel row up. As TileAnimSlotScrollDown.",
     "TileAttrCheck": "Carry set when the attribute in A has bit 5 set and bits 9-10 clear.",
     "TileAttrTest20A": "Carry set when the attribute in A has bits 10, 9 and 5 set and bit 8 clear.",
     "TileAttrTest20B": "Carry set when the attribute in A has bits 10, 9, 8 and 5 set.",
