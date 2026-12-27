@@ -150,6 +150,8 @@
     "927225": "text_3FD",
     "927241": "text_3FE",
     "950272": "event_script_table",
+    "950396": "event_battle_start",
+    "950498": "event_battle_setup",
     "956409": "data_1D97F9",
     "960433": "event_damage_random_apply",
     "963549": "event_var_b2_set_2",
