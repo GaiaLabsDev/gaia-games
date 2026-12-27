@@ -3,7 +3,7 @@
   "game": "iog",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "667279210d0bed9a5a5b9d3908feb0490667cfbb",
+  "folder": "7712e5beff921ad1450947ff8591ab59a6f45e48",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3","size":2097152},
   "stage": "started",
@@ -15,7 +15,7 @@
     "bytes": 10400,
     "inner": {"count":9,"bytes":7785,"refs":295}
   },
-  "verified": {"bytes":2057362,"byTrace":196467,"byReference":1811661,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2072842,"byTrace":50331,"byReference":1973277,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 374918,
@@ -59,7 +59,7 @@
     "prologue": {"bytes":37654,"mapped":37654,"verified":37651,"named":8,"of":40,"noted":1,"routines":24,"reviewed":0,"parts":37,"unnamedRefs":71,"documented":940},
     "pyramid": {"bytes":93683,"mapped":93683,"verified":93637,"named":66,"of":238,"noted":0,"routines":159,"reviewed":0,"parts":78,"unnamedRefs":366,"documented":3133},
     "seaside_palace": {"bytes":40202,"mapped":40202,"verified":40199,"named":69,"of":184,"noted":0,"routines":116,"reviewed":0,"parts":37,"unnamedRefs":256,"documented":4349},
-    "sfx": {"bytes":161616,"mapped":161616,"verified":146136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":60,"unnamedRefs":0,"documented":0},
+    "sfx": {"bytes":161616,"mapped":161616,"verified":161616,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":60,"unnamedRefs":0,"documented":0},
     "shared": {"bytes":69818,"mapped":69818,"verified":69818,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":24,"unnamedRefs":0,"documented":0},
     "sky_garden": {"bytes":65834,"mapped":65710,"verified":65623,"named":61,"of":360,"noted":3,"routines":294,"reviewed":0,"parts":63,"unnamedRefs":704,"documented":3401},
     "south_cape": {"bytes":65328,"mapped":65328,"verified":65305,"named":147,"of":330,"noted":0,"routines":162,"reviewed":0,"parts":70,"unnamedRefs":324,"documented":11573},
@@ -74,10 +74,6 @@
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [
-      {"name":"sfx2D","at":535271,"bytes":8442},
-      {"name":"sfx38","at":610784,"bytes":5004},
-      {"name":"sfx3A","at":616413,"bytes":1413},
-      {"name":"sfx39","at":615790,"bytes":621},
       {"name":"neg_sine_halfwave_16bit","at":116629,"bytes":512},
       {"name":"cosine_table_16bit_tail","at":117141,"bytes":256},
       {"name":"dialogstring_05F8F7","at":391415,"bytes":165},
@@ -149,10 +145,6 @@
       {"name":"palette_padding_16D318","at":1495832,"bytes":1}
     ],
     "unverified": [
-      {"name":"sfx2D","at":535271,"bytes":8442,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"sfx38","at":610784,"bytes":5004,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"sfx3A","at":616413,"bytes":1413,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"sfx39","at":615790,"bytes":621,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"neg_sine_halfwave_16bit","at":116629,"bytes":512,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"actor_09AA6E","at":633454,"bytes":383,"kind":"unverified","by":"code_09ABEE","why":"only unverified units refer to it: code_09ABEE; code_09ABEE: actor_09AA6E refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
       {"name":"DiaryMenuVBlankHandler","at":783014,"bytes":334,"kind":"unverified","by":"DiaryAwaitButtonRelease_noref","why":"only unverified units refer to it: DiaryAwaitButtonRelease_noref; DiaryAwaitButtonRelease_noref: nothing refers to it"},
@@ -248,7 +240,11 @@
       {"name":"DiaryCursorApplyMove","at":781374,"bytes":46,"kind":"unverified","by":"DiaryCursorNav_noref","why":"only unverified units refer to it: DiaryCursorNav_noref and 4 more; DiaryCursorNav_noref: nothing refers to it"},
       {"name":"dialogstring_0BF095","at":782485,"bytes":46,"kind":"unverified","by":"DebugMenuLevel3","why":"only unverified units refer to it: DebugMenuLevel3; the chain begins at debug_man: nothing refers to it","root":"debug_man"},
       {"name":"dialogstring_08A870","at":567408,"bytes":43,"kind":"unverified","by":"code_08A86B","why":"only unverified units refer to it: code_08A86B; the chain begins at daC3_sandy: nothing refers to it","root":"daC3_sandy"},
-      {"name":"code_0CEBCC","at":846796,"bytes":43,"kind":"unreferenced","why":"nothing refers to it"}
+      {"name":"code_0CEBCC","at":846796,"bytes":43,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"DiaryJoypadFilter_noref","at":782712,"bytes":42,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"RngStep_Unused","at":164423,"bytes":41,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"code_09BBCE","at":637902,"bytes":41,"kind":"unverified","by":"unused_kara_dialog","why":"only unverified units refer to it: unused_kara_dialog; unused_kara_dialog: nothing refers to it"},
+      {"name":"dialogstring_0BF0C3","at":782531,"bytes":41,"kind":"unverified","by":"DebugMenuLevel4","why":"only unverified units refer to it: DebugMenuLevel4; the chain begins at debug_man: nothing refers to it","root":"debug_man"}
     ],
     "rawBlocks": [
       {"name":"file_002380","at":9088,"bytes":3002,"type":"Unknown","kind":"binary"},
@@ -576,17 +572,17 @@
       {"name":"palette_padding_16D318","at":1495832,"bytes":1,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":73,"bytes":17644},
-  "unverified": {"places":417,"bytes":29211},
+  "unreferenced": {"places":69,"bytes":2164},
+  "unverified": {"places":413,"bytes":13731},
   "traces": [
     "us-boot-school.json",
     "us-scene-tour-1.json",
     "us-scene-tour-2.json"
   ],
   "reads": [
-    {"trace":"us-boot-school.json","counted":true,"bytes":80553,"why":"every byte it ran is code of the map"},
-    {"trace":"us-scene-tour-1.json","counted":true,"bytes":47378,"why":"every byte it ran is code of the map"},
-    {"trace":"us-scene-tour-2.json","counted":true,"bytes":18211,"why":"every byte it ran is code of the map"}
+    {"trace":"us-boot-school.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
+    {"trace":"us-scene-tour-1.json","counted":true,"bytes":2,"why":"every byte it ran is code of the map"},
+    {"trace":"us-scene-tour-2.json","counted":true,"bytes":4,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
     "vvvvvvvvvvvvvvv.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -597,8 +593,8 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvtttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....",
