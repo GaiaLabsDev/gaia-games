@@ -83,6 +83,13 @@ The battle records at $7F:6000 + unit x $100 and the party records at $7E:0000 +
 
 Buffs: event_effect_buff writes +$75 (kind in the low nibble, level in the high nibble) and +$76. Kind 0 (力の水) adds level x 2 to the attacker's わんりょく in event_damage_roll_buffed; kinds 1 (カモフラージュ), 4 (ウインドバリア), 5 (インビジ) and 6 (夢想法) lower the hit chance $13D6 in event_buff_hit_modify; kind 7 (スペルエンハンス) adds level x 2 to the spell power in event_spell_power_get; kind 3 (アースヒール) adds level x 5 to the regeneration of event_turn_regen_loop. Stat lowering (event_effect_stat_lower) reads byte 3 of the action record as a mask of the eight stats, bit 7 first.
 
+### A battle turn
+
+1. Turn keys: each party unit gets its current すばやさ plus a random value below 20 (event_turn_keys_build), each enemy its すばやさ plus a random value below that (event_turn_enemy_keys_build); a set bit in the words at $7F:6640-$6646 forces the key to $FF or 0. Each side is sorted largest first (event_pairs_sort_desc) and the two lists are merged into the turn order at $7F:6650, ties to the party (event_turn_order_merge).
+2. Actions: event_turn_action_loop takes each unit of the turn order, counts its buff timer +$76 down, copies its record to $1302 and runs its action; event_action_effect_run comes back to the loop.
+3. End of turn: poison costs max HP / 8 when a roll below 100 is above 40 (event_turn_poison_loop); regeneration gives max HP / 16, plus level x 5 under アースヒール (event_turn_regen_loop).
+4. Result: no party left goes to event_battle_party_down ($10B5 = 4, or 2 when a member fled), no enemy left to event_battle_won ($10B5 = 1).
+
 ## Routines
 
 | Routine | Block | What it does |
