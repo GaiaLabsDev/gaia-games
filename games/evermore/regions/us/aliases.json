@@ -501,6 +501,7 @@
     "word_0459A4": "weapon_flag_addresses",
     "word_0459C0": "weapon_flag_masks",
     "word_0459DC": "weapon_groups",
+    "word_0537DA": "resource_list_0537DA",
     "word_0CCC60": "tilemap_zero_word",
     "word_0EB55A": "character_pointers"
   }

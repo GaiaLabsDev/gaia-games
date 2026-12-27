@@ -143,7 +143,7 @@
         "chunk_050000": {
             "parts": {
                 "binary_050000": { "start": 327680, "end": 333824, "type": "Binary" },
-                "binary_0537DA": { "start": 341978, "end": 341980, "type": "Binary" },
+                "resource_list_0537DA": { "start": 341978, "end": 341980, "type": "Word" },
                 "binary_05555B": { "start": 349530, "end": 350049, "type": "Binary" },
                 "binary_056BBB": { "start": 355259, "end": 360448, "type": "Binary" }
             }

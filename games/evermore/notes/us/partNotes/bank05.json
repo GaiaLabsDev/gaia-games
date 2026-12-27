@@ -1,0 +1,3 @@
+{
+    "resource_list_0537DA": "Head of a list of packed resources, each a length word followed by the resource (here 7,550 bytes, res_0537DC). The setup at $80:BD9B stores its address in $1494/$1496; code_00C0D0 loads the resource after the word with ResourceLoad to $7F:0000 and steps on by the length to the next entry."
+}
