@@ -164,5 +164,10 @@
     "124130": "Sound number, four digits at $7E:E6AE",
     "124161": "Digit cursor before each line",
     "124220": "Line +$36 gets the mark $18",
-    "124249": "Window uploaded now"
+    "124249": "Window uploaded now",
+    "124850": "jade_1: byte +$0A of its record, four digits at $7E:E68E",
+    "124904": "jade_2: the same at $7E:E6AE",
+    "124958": "Digit cursor before each line",
+    "125017": "Line +$36 gets the mark $18",
+    "125046": "Window uploaded now"
 }

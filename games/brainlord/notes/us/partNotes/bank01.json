@@ -83,7 +83,7 @@
     "DebugMenuRecordDown": "Lowers byte +$0A of the record for the id in jade_1 or jade_2.",
     "DebugMenuRecordDownDraw": "DebugMenuRecordDown, then DebugMenuRecordsDraw.",
     "DebugMenuRecordInput": "Reads the buttons on the record lines.",
-    "DebugMenuRecordsDraw": "Draws numbers from the records of the ids from jade_1 on.",
+    "DebugMenuRecordsDraw": "Draws the two lines of a debug menu page: byte +$0A of the records of jade_1 ($0900) and jade_2 ($0901) in four digits each, a digit cursor before each, and the selection mark $18 on the line that +$36 picks; then uploads window_defs+B4 at once.",
     "DebugMenuRecordUp": "Raises byte +$0A of the record for the id in jade_1 or jade_2 (up to $13).",
     "DebugMenuRecordUpDraw": "DebugMenuRecordUp, then DebugMenuRecordsDraw.",
     "DebugMenuSet": "Page Set: switches debug_set.",
