@@ -1,0 +1,13 @@
+{
+    "2033398": "EffectTask: call the handler selected by $0EBB through the table at 0x1F07AD",
+    "2033417": "Toggle bits 4-5 of $00B7 every other frame",
+    "2033425": "Clamp the effect bounds $0EC2 and $0EC4",
+    "2033468": "Append the start run between $0EBE and $0EC0 to the $7FF600 buffer",
+    "2033481": "Append the main run from $0EC0 down to $0EBE",
+    "2033495": "Append the tail run when $0EC0 is below $E0",
+    "2033498": "Terminate the buffer and copy the 4-byte header of the second page",
+    "2033522": "Wait one frame and run again",
+    "2033529": "AppendEffectRecords: split values above $70 into two records of three bytes",
+    "2033550": "First record of the split pair uses value $70",
+    "2033573": "Second record carries the remainder"
+}

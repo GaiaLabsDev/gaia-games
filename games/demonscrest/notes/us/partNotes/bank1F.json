@@ -1,0 +1,3 @@
+{
+    "EffectTask": "Task 16: calls one of six handlers selected by $0EBB through the pointer table at 0x1F07AD, toggles bits 4-5 of $00B7 on alternate frames, appends 3-byte records to the $7FF600 buffer through AppendEffectRecords and yields one frame."
+}

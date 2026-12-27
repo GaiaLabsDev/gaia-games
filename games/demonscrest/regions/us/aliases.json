@@ -15,7 +15,25 @@
     "code_00029B": "SchedulerSwitchTask",
     "code_000329": "NmiHandler",
     "code_000669": "IrqHandler",
+    "code_002F38": "StageRunTask",
+    "code_003017": "UpdateBgScroll",
+    "code_00305F": "StageAreaInit",
+    "code_0030BB": "StageAreaUpdate",
+    "code_0039A1": "FadeBrightnessIn1",
+    "code_0039B5": "FadeBrightnessIn2",
+    "code_0039CF": "FadeBrightnessIn5",
+    "code_0039E3": "FadeTaskEnd",
+    "code_0039E6": "FadeBrightnessOut2",
+    "code_0039F8": "FadeBrightnessOut1",
+    "code_003A0A": "FadeBrightnessOut5",
+    "code_004501": "VramDmaQueueTask",
+    "code_004522": "AddVramDmaEntries",
     "code_007FA4": "NmiVector",
-    "code_007FA8": "IrqVector"
+    "code_007FA8": "IrqVector",
+    "code_1F06F6": "EffectTask",
+    "code_1F0779": "AppendEffectRecords",
+    "irq_handler_table_00068B": "IrqHandlerTable",
+    "irq_mode_table_0003C2": "IrqModeSetupTable",
+    "scheduler_task_table_0002C3": "SchedulerTaskTable"
   }
 }

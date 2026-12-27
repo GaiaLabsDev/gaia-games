@@ -1,0 +1,5 @@
+{
+    "scheduler-task-table": { "types": [ "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code" ] },
+    "irq-mode-table": { "types": [ "&Code", "&Code" ] },
+    "irq-handler-table": { "types": [ "&Code", "&Code", "&Code", "&Code" ] }
+}
