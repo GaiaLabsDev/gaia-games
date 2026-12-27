@@ -11,7 +11,7 @@
     "JadeNearPlayerY": "Carry set when the object's y is within 1 of the player's.",
     "JadePairTest": "Runs JadeTouchTest on $0A00 and $0A80, then JadeClaimTest starting from the one picked by $01B6.",
     "JadePathStep": "Next step of a jade's path around the hero: from words_10191C and bytes_1018DC it takes the next state (+$62) and the facing; when the facing changes, it starts the matching animation from the jade's list (+$3A).",
-    "JadeReact": "Calls the reaction of the jade by its number.",
+    "JadeReact": "Reaction of a jade to the object in Y: when bit 0 of that object's +$35 is set, calls the routine for its type (obj_enemy_id) from jade_react_table_101894; JadeReactNone, the plain RTL, is the entry for types without one.",
     "JadeReactBoth": "Lets both jade objects ($0A00 and $0A80) react to enemy X through JadeReact, for example to attack it. Most enemies call it every frame from their main step.",
     "JadeReactInBox": "Reaction of jades 5 and $0A: when the jade is free (bit 2 of +$35 clear) and this object is in jade_react_box, sets bit 3.",
     "JadeReactNearest": "Reaction of jades 2 and $0D (Y = the jade): when the jade +$52 is 0 and this object is nearer to the player than +$54 (|dx| + |dy|), keeps the distance and the direction away from the player (+$50) and sets bit 3 of +$35.",
