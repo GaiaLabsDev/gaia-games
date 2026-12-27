@@ -458,7 +458,7 @@
     "ObjectInColumn": "Not called. As ObjectInLine, for the column only: carry set when Y is within $10 pixels horizontally; A = 0 (up) or 2 (down).",
     "ObjectInRow": "Not called. As ObjectInLine, for the row only: carry set when Y is within $10 pixels of X vertically; A = 3 (left) or 1 (right).",
     "ObjectKnockbackSpeed": "Speed x and y of an object thrown away from a hit, by its direction +$5F (0-7) from object_knockback_speeds, 4 bytes a direction; arg_ptr1 is kept.",
-    "ObjectMoveByDirection": "Sets the speed for the direction in +$60 and moves the object with collision.",
+    "ObjectMoveByDirection": "Moves an object one frame in its direction +$60: sets its speed for that direction (ObjectSetSpeed4, from its speed table and status bits) and moves it with collision (ObjectMoveCollide).",
     "ObjectMoveByDirectionNoCollide": "Sets the speed for the direction in +$60 and moves the object without collision.",
     "ObjectMoveByDirectionSlow": "Moves the object as ObjectMoveByDirectionNoCollide does, but with the speed table chase_speeds in place of its own for that move, and puts its own table back afterwards; WallFollowOpenSide uses it.",
     "ObjectMoveCollide": "Moves object X by its speed (+$26, +$28) against its tile box (+$7D): X first, then Y, so the object slides along walls; a blocked axis goes to ObjectMoveCollideX or Y. Carry set when the first move was blocked.",

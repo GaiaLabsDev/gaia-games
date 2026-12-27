@@ -297,7 +297,7 @@
     "MenuStatusHasKind6": "Carry set when one of the 48 item slots from $0920 holds a jade (kind 6 in bits 8-11 of the item word); the status window then offers the jade list.",
     "MenuStatusInput": "The status window: Cancel closes it (MenuStatusWindowCloseBack); when there is a jade record (MenuStatusHasKind6) it opens the jade list as a child menu.",
     "MenuStatusJadeInfoOpen": "Entry of menu_status_jade_info_open_handlers: opens a window for the chosen entry (+$36 + +$46 of the menu) and writes the numbers of its jade record (JadeStatsFind, JadeRecordFind), then MenuStatusJadeInfoWait.",
-    "MenuStatusJadeInfoWait": "Waits for Enter or Cancel, then closes the jade info window.",
+    "MenuStatusJadeInfoWait": "Jade info window of the Status menu: each frame it waits for Enter or Cancel (button_enter_cancel in joy_pressed), then closes the window and goes back through MenuStatusCloseBack.",
     "MenuStatusKind6List": "Builds the list of the jades for the status menu: goes through the $30 item words at $0920, lists the number of each entry of kind 6 at $7E:F890 with its record pointer (JadeRecordFind) at $7E:F7DC, and keeps the place of the first two numbers of $14 or more in +$50 and +$51.",
     "MenuStatusListInput": "Input of the jade list in the status menu: list input with scrolling (MenuListInput); when the cursor or the scroll changed the list is drawn again; a chosen line opens its child menu, and Cancel or answers 4 and 2 close the list (MenuStatusCloseLeave2).",
     "MenuStatusListOpen": "Entry of menu_status_list_open_handlers: builds the list (MenuStatusKind6List), at most 9 rows, opens and draws it with scroll arrows, then MenuStatusListInput.",
