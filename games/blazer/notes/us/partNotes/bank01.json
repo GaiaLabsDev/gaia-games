@@ -152,7 +152,7 @@
     "gv_npc_bridge_guard_pass_talk": "'Please pass.'",
     "gv_npc_bridge_guard_released": "Appears; after the first talk (flag $0202) he steps aside for the hero.",
     "gv_npc_bridge_guard_released_talk": "'I am the guard of the bridge. I guess it is not really necessary to...', flag $0202.",
-    "gv_npc_bridge_guard_stay_aside": "Stays aside (animation $01).",
+    "gv_npc_bridge_guard_stay_aside": "Stays aside: animation $01 once, then a yield and on to code_0185D8 (COP 27), the guard's next step.",
     "gv_npc_bridge_guard_step_aside": "Steps aside (animation $03, then $01), tiles blocked there, flag $0004 set; already aside: stands (animation $01).",
     "gv_npc_bridge_guard_step_back": "Steps back (animation $04), tiles blocked, flag $0004 cleared.",
     "gv_npc_bridge_guard_watch": "After the first talk ('Please pass.'): each frame, the hero within 4 tiles makes him step aside; once aside (flag $0004) he steps back when the hero is away; otherwise he faces the hero.",
