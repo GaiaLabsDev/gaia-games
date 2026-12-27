@@ -234,7 +234,7 @@
                 "string_list_08DAF5": { "start": 580341, "end": 581241, "type": "&String" },
                 "string_08DE79": { "start": 581241, "end": 583069, "type": "String" },
                 "code_08E59D": { "start": 583069, "end": 584312, "type": "Code" },
-                "word_08EA78": { "start": 584312, "end": 584424, "type": "Word" },
+                "item_icon_offsets": { "start": 584312, "end": 584424, "type": "Word" },
                 "code_08EAE8": { "start": 584424, "end": 585873, "type": "Code" },
                 "item_ranges_08F091": { "start": 585873, "end": 585884, "type": "item-range" },
                 "code_08F09C": { "start": 585884, "end": 586040, "type": "Code" },

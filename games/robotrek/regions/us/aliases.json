@@ -318,6 +318,8 @@
     "code_04BA06": "ColorMathHideBg2",
     "code_04CE37": "ShowNextCredit",
     "code_08E757": "LoadEffectFrame",
+    "code_08E9B4": "DrawRobotEquipIcons",
+    "code_08EA22": "DrawItemIcon",
     "code_08EEBD": "UpdateExpToNext",
     "code_08F00D": "CountItemsInRanges",
     "code_08F1A4": "InstallPadProfile",
@@ -364,6 +366,7 @@
     "consolestring_01F229": "program_screen_frame",
     "consolestring_01F352": "skill_screen_frame",
     "consolestring_01F476": "battle_command_menu",
+    "rawbitmap_16C000": "item_icons",
     "script_meta_028000": "map_spawn_lists",
     "string_list_01CE51": "name_entry_prompts",
     "string_list_01CF52": "treasure_messages",
@@ -400,6 +403,7 @@
     "unk38_0092C6": "hdma_indirect_0092C6",
     "unk39_04BA1B": "color_math_04BA1B",
     "unk40_08F091": "item_ranges_08F091",
-    "unk42_list_03ACA0": "combo_step_routines"
+    "unk42_list_03ACA0": "combo_step_routines",
+    "word_08EA78": "item_icon_offsets"
   }
 }
