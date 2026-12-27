@@ -321,7 +321,7 @@
     "IceBlock": "Load event type $14: an ice crystal block the player pushes.",
     "IceBlockDraw": "Draws the object.",
     "IceBlockGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
-    "IceBlockMoveEnd": "Puts the position back and moves on.",
+    "IceBlockMoveEnd": "End of the ice block's move: puts back the position from before the test move, and breaks it with BreakableIceBlockHit when a sword swing hits it.",
     "IceBlockPushWait": "A block the player can push, as BoulderPushWait (also the block that BlockDropIceBlock drops).",
     "IceBlockSlide": "Slides in the push direction while the spot ahead is free, then waits again.",
     "IceBlockStart": "From block_drop: cell stop $D0, +$64 and speed 0, then IceBlockPushWait.",

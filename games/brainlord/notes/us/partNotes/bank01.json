@@ -10,7 +10,7 @@
     "AnimDraw": "Steps the animation, queues new sheets and puts its pieces into the sprite list; $9E = the animation has ended.",
     "AnimDraw2": "As AnimDraw for the second animation (+$74).",
     "AnimDraw2BufferFull": "Sets bit 7 of sprite_buffer_full.",
-    "AnimDraw2Call": "Calls AnimDraw2.",
+    "AnimDraw2Call": "Calls AnimDraw2 with a JSL and returns with RTL, adding nothing; eight places in the code call it instead of AnimDraw2.",
     "AnimDraw2CallKeep78": "Not called. AnimDraw2 with +$78 kept.",
     "AnimDrawAt08": "As AnimDraw for the animation of object X at +$08: draws the pieces of the current frame into the sprite buffer at its screen position, pieces far off screen at $180. The jades draw themselves with it.",
     "AnimDrawAt08BufferFull": "Sets bit 7 of sprite_buffer_full.",

@@ -46,7 +46,7 @@
     "SoundSendSongsSub": "Called only by SoundSendSongs.",
     "SoundSendWait": "Waits until the sound CPU has taken the last command (port 0 echoes $76), then sends the command in A on port 0 with the top bit flipped, and keeps it in $76.",
     "SoundSendWord": "Sends the word in A on port 2 as data and waits for the echo on port 0.",
-    "SoundSendWordAt1C": "Sends $1C as an address and A as data, then adds 2 to $1C.",
+    "SoundSendWordAt1C": "Sends the word in A to the sound CPU at the address in $1C (SoundSendAddress, then SoundSendWord) and adds 2 to $1C, so that calls in a row fill memory word by word.",
     "SoundSetFindSong": "Looks for song $30 in the list at [$2C] ($22 entries); carry set when it is not there.",
     "SoundSetListsRead": "Reads the lengths and addresses of the instrument, effect and song lists of a sound set.",
     "SoundSetRead": "Pointers and counts of the three lists of set $1A.",
