@@ -5,6 +5,7 @@
     "240800": "combo_step_routines",
     "240992": "ActorScriptReturn",
     "241052": "AttackWithSlotItem",
+    "243477": "BattleEnemyRunAway",
     "244216": "BattleEnemyDefeated",
     "248827": "spritemap_ptrs_03CBFB",
     "249622": "battle_enemy_keep_distance",

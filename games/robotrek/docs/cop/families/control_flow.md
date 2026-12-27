@@ -837,7 +837,7 @@ Like `[03]` `gosub_far` **without** saving `$7F001C/1E`. Control never comes bac
 
 Tail-call into shared bank `$03`/`$04` state machines (battle/enemy exits, cave transitions into `code_04BEDE`, menu jumps to `code_04B2F8`). Prefer `[09]` over `[03]` when the current script is finished.
 
-Top targets: `code_03B715` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
+Top targets: `BattleEnemyRunAway` (8), `BattleEnemyDefeated` (7), `code_04BEDE` (2).
 
 ```asm
 COP [86] ( #0D, #10, #05 )
