@@ -131,10 +131,15 @@ Processes a byte stream into `NspcEvent` objects.
 | `note` | `pitch`, `midiNote`, `duration`, `gateTime`, `velocity` | `$80`–`$C7`, `$CA`–`$DF` (+ ties extend the previous note) |
 | `rest` | `duration` | `$C9` (and orphan ties) |
 | `setInstrument` | `slot` | `$E0` and percussion bytes |
+| `pattern` | — | The start of each pattern; volume and pan slides stop here |
 | `tempo` | `value` | `$E7` |
+| `tempoSlide` | `time`, `value` | `$E8` |
 | `mainVolume` | `value` | `$E5` (song volume) |
+| `mainVolumeSlide` | `time`, `value` | `$E6` |
 | `volume` | `value` | `$ED` (channel volume) |
+| `volumeSlide` | `time`, `value` | `$EE` |
 | `pan` | `value` | `$E1` |
+| `panSlide` | `time`, `value` | `$E2` |
 | `tuning` | `value` | `$F4` |
 | `vibrato` | `delay`, `rate`, `depth` | `$E3` |
 | `vibratoOff` | — | `$E4` |
@@ -142,7 +147,7 @@ Processes a byte stream into `NspcEvent` objects.
 | `echoOff` | — | `$F6` |
 | `end` | — | `$00` |
 
-Slides and envelopes (`$E2`, `$E6`, `$E8`, `$EE`, `$F1`/`$F2`, `$F8`, `$F9`), tremolo (`$EB`/`$EC`), `$F0`, `$F7` and `$FF` are consumed with the right parameter counts but not modelled in MIDI.
+The echo slide (`$F8`), pitch envelopes and slides (`$F1`/`$F2`, `$F9`), tremolo (`$EB`/`$EC`), `$F0`, `$F7` and `$FF` are consumed with the right parameter counts but not modelled in MIDI.
 
 ---
 
@@ -221,7 +226,7 @@ Checked against the exact simulation: Acoustic guitar 1 (`$FF $70`) decays at �
 
 ## MIDI Generation
 
-**Source:** `src/audio/midi/mapper.ts`, `src/audio/midi/tempo.ts`, `src/audio/midi/writer.ts`
+**Source:** `src/audio/midi/mapper.ts`, `src/audio/midi/slides.ts`, `src/audio/midi/tempo.ts`, `src/audio/midi/writer.ts`
 
 ### `buildMidiTracks(decoded: DecodedBgm): MidiTrackData[]`
 
@@ -234,7 +239,7 @@ Converts disassembled N-SPC events to MIDI track data.
 3. Process the loop body **once** (the endless loop is not unrolled)
 4. Apply **LEAD_IN_TICKS** (960 MIDI ticks ≈ 1.5 s silence) offset to all events
 5. Collect tempo events globally from ALL channels (tempo is global in N-SPC) and deduplicate them (last-at-same-tick wins)
-6. Merge channel volume (`$ED`) and song volume (`$E5`) into one CC7 stream per channel; derive each channel's CC91 from the song-wide echo state
+6. Work out the slides tick by tick (`expandSlides`), merge channel volume (`$ED`, `$EE`) and song volume (`$E5`, `$E6`) into one CC7 stream per channel; derive each channel's CC91 from the song-wide echo state
 
 #### Event mapping
 
@@ -243,9 +248,9 @@ Converts disassembled N-SPC events to MIDI track data.
 | `note` | Note-on at tick, note-off at tick + `gateTime` (converted to MIDI ticks); velocity = `round(127 × raw / 255)` |
 | `rest` | Advances tick counter only |
 | `setInstrument` | Program Change (program = sampleId) |
-| `tempo` | MIDI tempo meta-event (µs/quarter from tempo byte formula) |
-| `volume` + `mainVolume` | CC7 = `round(127 × chanVol / 255 × songVol)`, `songVol = ((param − $1E) & $FF) / 255`; re-emitted whenever either changes |
-| `pan` | CC10 via the engine's pan curve (see below) |
+| `tempo`, `tempoSlide` | MIDI tempo meta-events (µs/quarter from tempo byte formula) |
+| `volume` + `mainVolume`, with their slides | CC7 = `round(127 × chanVol / 255 × songVol)`, `songVol = ((param − $1E) & $FF) / 255`; re-emitted whenever either changes |
+| `pan`, `panSlide` | CC10 via the engine's pan curve (see below) |
 | `tuning` | Pitch Bend (centered at 8192, ±2 semitone range) |
 | `vibrato` / `vibratoOff` | CC1 (modulation) |
 | `echo` / `echoOff` | CC91 (reverb send) on **every channel whose bit is set in the `$F5` voice mask** (level = average of the two EVOL values); 0 on the other channels |
@@ -254,7 +259,7 @@ Converts disassembled N-SPC events to MIDI track data.
 
 ```
 Format 1 (multi-track)
-├── Track 0: Conductor (tempo events, time signature)
+├── Track 0: Conductor (tempo events, markers loopStart and loopEnd)
 ├── Track 1: Channel 1 (notes, controls, programs, pitch bends)
 ├── Track 2: Channel 2
 │   ...
@@ -337,6 +342,8 @@ so **pan 0 is hard RIGHT, pan 20 hard LEFT** (the opposite of MIDI CC10). `nspcP
 | `temp/audio/midi/*.mid` | MIDI files for all 30 BGM tracks |
 
 ### Export script
+
+`npm run audio -- --game=iog --region=us` writes WAV, MIDI and SoundFont files to `local/iog/reports/audio/us/`. It replaces the script below, which uses an older core without the slides and with timing faults in some songs.
 
 `gaia-iog-baserom/export-audio.mjs` — Automated pipeline that:
 1. Builds the SF2 from `extracted/sfx/*.sfx`
