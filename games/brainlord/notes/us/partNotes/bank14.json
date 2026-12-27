@@ -280,7 +280,7 @@
     "DragonOnScreenWait": "Event $35: empties the jade slots each frame (JadesRemove, as in all steps up to the idle ones) and waits until the dragon is at least $18 pixels down the screen, then starts dragon_raise_head_anim.",
     "DragonScene": "Load event type $39: spawns DragonSceneObject. Placed by entry 2 of dragon_scene_events (map entry $C6:65A2, dragon_room; the 2026-12-26 search had missed event_body records).",
     "DragonSceneAnim": "Plays dragon_scene_anim to its end, then dragon_scene_end_anim with palette 7, and waits $80 frames.",
-    "DragonSceneIdle": "Draws the dragon.",
+    "DragonSceneIdle": "Last step of the dragon in its scene, set by DragonScenePaletteWait after DragonSceneSoundObject is spawned: each frame it places the dragon on the screen and draws it (DragonDraw).",
     "DragonSceneObject": "Object spawned by DragonScene: the dragon curled on its altar, drawn as sprites in palette 7 with BG2 switched off. Seen in Mesen2 on 2026-12-27 (recipe bl_scene: warp to $C6:65A2 from us_first_control.mss; picture reports/render/us/dragon_scene_event39.png): about 250 frames of dragon_scene_anim, then the room turns blue with colour math while the tile animation runs, the view scrolls until the room leaves the screen, and the scene change takes the player to another room (about 2,100 frames in all).",
     "DragonScenePaletteWait": "After $80 frames sets palettes $D6 and $D7 and spawns DragonSceneTilesObject and DragonSceneSoundObject.",
     "DragonSceneScrollAndLeave": "Every 4 frames adds 1 to the BG2 scroll y, takes 1 from the BG1 scroll y and moves the dragon 1 pixel down; $20 frames before the end starts the scene change cutscene_scene_changes, then deletes itself.",
