@@ -45,7 +45,7 @@
     "DebugEscapeOff": "The Off choice of the Escape page of the debug menu (debug_escape_handlers): clears debug_escape and leaves the menu with MenuLeave2. What the flag changes in the game is not settled.",
     "DebugEscapeOn": "The On choice of the Escape page of the debug menu (debug_escape_handlers): sets debug_escape to $FF and leaves the menu with MenuLeave2. What the flag changes in the game is not settled.",
     "DebugFlagToggle": "Debug menu entry that toggles the flag whose number is in debug_flag: FlagTest, then FlagClear when it was set or FlagSet when it was clear, and back to the menu with MenuBack.",
-    "DebugFrameInput": "Not called. Debug buttons each frame: Start+Select held and Select pressed restarts warm (code_00F7A1); Select pressed unlocks the debug menu ($56 in debug_unlocked); with debug_slow, slow motion and frame step with L and R.",
+    "DebugFrameInput": "Not called. Debug buttons each frame: Start and Select held with Select just pressed restarts warm (code_00F7A1); L or R held together with Select unlocks the debug menu ($56 in debug_unlocked); with debug_slow, L or R held slows the game by a frame mask, R sets and L clears a hold in $01BB that waits frame by frame.",
     "DebugJadeLevelSet": "For the jade at [$D_arg_ptr1]: sets the values of its record for the level in +$0A. +$0B (3 bytes) = EXP per level (jade_stats +0) x level, +$0E = 0, +$10 = jade_stats +3 x level.",
     "DebugMemoryCloseBack": "Debug menu, Memory page: closes its window and goes back to the menu before it with MenuBack. Reached from DebugMemoryDraw, when debug_memory_address is 0.",
     "DebugMemoryDraw": "Debug menu, page Memory: draws the address and the bytes in hex and uploads the window (window_defs+118).",
