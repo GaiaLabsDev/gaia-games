@@ -83,7 +83,7 @@
     "BossEndSounds": "Spawns the sound object of the boss end.",
     "BossEndSoundsRun": "Object after the tower boss: deletes itself when its move script word runs out; until then each time the second word reaches 0 it plays sound $35 again.",
     "BossTilesAnimate": "Next of the eight tile lists of tile_pieces_table_03C78F.",
-    "BossTowerOfLightDrawUntilEnd": "Draws the animation and deletes itself when it has ended.",
+    "BossTowerOfLightDrawUntilEnd": "Handler of each explosion that BossEndExplosionSpawner places in the box of a defeated boss: draws its animation (Anim2Draw) every frame and deletes it when the animation has ended.",
     "BossTowerOfLightEndCheck": "When the HP is 0 and +$66 is $0100, runs BossEnd with boss_tower_of_light_end.",
     "BossTowerOfLightHpStage": "Y = 0 while HP is $42 or more, 1 while $21 or more, 2 below.",
     "BossTowerOfLightObject": "Start of the Tower of Light boss: shows layers 1-3 and sprites on the main screen, places it at $0400, $0330, loads the stats of type $33 and its tile box; each frame after that it spits fire balls (FireBallSpawn) faster as +$68 rises, runs BossTowerOfLightRun and checks its hit boxes.",
