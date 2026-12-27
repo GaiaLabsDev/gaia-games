@@ -56,5 +56,9 @@
     "1054662": "the direction from the player, of 16",
     "1054676": "the distance |dx| + |dy| to the player",
     "1054703": "nearer than the one kept in +$54?",
-    "1054711": "kept: distance, direction (+$50), bit 3 of +$35"
+    "1054711": "kept: distance, direction (+$50), bit 3 of +$35",
+    "1054774": "only while the jade has no target (bit 2 of +$35)",
+    "1054784": "this object in jade_near_player_box around the player?",
+    "1054810": "yes: bits 3 and 2 of +$35",
+    "1054828": "and this object as its target (+$30)"
 }
