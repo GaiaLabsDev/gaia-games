@@ -89,7 +89,6 @@
   "Cop82": {"id":130,"parts":["Byte","Byte"]},
   "Cop83": {"id":131,"parts":["Byte","Byte"]},
   "Cop84": {"id":132,"parts":["Byte","Byte","Byte"]},
-  "Cop85": {"id":133,"parts":["Byte","Byte"]},
   "Cop86": {"id":134,"parts":["Byte","Byte"]},
   "Cop87": {"id":135,"parts":["Byte","Byte","Byte"]},
   "Cop88": {"id":136,"parts":["Byte","Byte","Byte"]},
@@ -98,7 +97,6 @@
   "Cop8B": {"id":139,"parts":["Byte","Byte"]},
   "Cop8C": {"id":140,"parts":["Byte"]},
   "Cop8D": {"id":141,"parts":["Byte","Byte"]},
-  "Cop8F": {"id":143,"parts":[]},
   "Cop90": {"id":144,"parts":[]},
   "Cop91": {"id":145,"parts":[]},
   "Cop92": {"id":146,"parts":[]},
@@ -239,11 +237,13 @@
   "MarkActorTiles": {"id":59,"parts":[]},
   "UnmarkActorTiles": {"id":60,"parts":[]},
   "MarkTilesAt": {"id":61,"parts":["Byte","Byte","Byte"]},
-  "AnimateAndYield": {"id":142,"parts":[]},
   "SetAnimation": {"id":128,"parts":["Byte"]},
   "WaitFrames": {"id":193,"parts":["Word"]},
   "SetResumePoint": {"id":188,"parts":[]},
   "Yield": {"id":189,"parts":[]},
   "SetTalkScript": {"id":33,"parts":["Word"]},
-  "UnlinkActor": {"id":167,"parts":[]}
+  "UnlinkActor": {"id":167,"parts":[]},
+  "PlayAnimation": {"id":142,"parts":[]},
+  "PlayAnimationRepeat": {"id":143,"parts":[]},
+  "SetAnimationRepeat": {"id":133,"parts":["Byte","Byte"]}
 }
