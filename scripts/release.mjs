@@ -1,10 +1,15 @@
 // Prepares a release of one game on a computer with its ROMs, and checks and stages it on GitHub, which has none.
 //
 //   npm run release <game> [patch|minor|major|x.y.z]   test every region, write the report, commit (-- --dry-run: change nothing)
+//   npm run release:notes [<game>]                     what the changelog of the next release would say, and which commits have no note
 //   npm run release:check                              what would be published, and what keeps it from it
 //
 // On GitHub: `release.mjs stage` also sends what is ready to npm's staging area, where User approves it.
 // `release.mjs tag [--wait=<minutes>]` adds the Git tag and GitHub release of versions that are on npm.
+//
+// The changelog is for people who use the map. It comes from the notes that `npm run commit -- --change` put into the commit
+// messages since the last release, or from `## Unreleased` when that is written by hand. Without either, a release stops,
+// unless `-- --internal` says that nothing changes for them. The website shows these texts as news.
 //
 // releases/<game>.json is the report: which regions passed with which gaia-core, and Git's ID of the tested folder. If a
 // file of the game changes later, the ID is another one and the report no longer counts. A region that never passed may
@@ -148,15 +153,86 @@ async function check(root, stage) {
     return !failed;
 }
 
-/** `## Unreleased` of CHANGELOG.md gets the version. Without that section, the commits since the last report are listed. */
-export function changelogWith(text, version, date, commits, failing) {
-    const heading = `## ${version} (${date})`, note = failing.length ? `\n\nThe byte-exact test does not pass yet: ${failing.join(', ')}. The mapping is still in progress there.` : '';
-    const old = text ?? '# Changelog\n';
-    if (old.includes(`\n## ${version} (`)) return old;   // the same version again, after a change
-    if (/^## Unreleased[ \t]*$/m.test(old)) return old.replace(/^## Unreleased[ \t]*$/m, () => heading + note);
-    const entry = `${heading}${note}\n\n${commits.length ? commits.map(c => `- ${c}`).join('\n') : '- First release from this repository'}\n`;
-    const at = old.search(/^## /m);
-    return at < 0 ? `${old.trimEnd()}\n\n${entry}` : `${old.slice(0, at)}${entry}\n${old.slice(at)}`;
+/** The notes for a game in a commit message: `Change-iog: <text>`, and indented lines that go on with it. `npm run commit` writes
+ * them (--change); they count anywhere in the message, not only where Git looks for trailers */
+export function changeNotes(message, id) {
+    return [...message.replace(/\r\n/g, '\n').matchAll(/^Change-([\w-]+):[ \t]*(.*(?:\n[ \t]+\S.*)*)/gm)]
+        .filter(([, name]) => name === id).map(([, , text]) => text.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+}
+
+/** What the commits since the last release of a game say about it: { first, notes, silent }. `silent` are those that change
+ * its folder and have no note, the newest first; `first` is true when it was never released from here */
+export function notesSince(root, id) {
+    const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]), notes = new Set(), silent = [];
+    if (!last) return { first: true, notes: [], silent };
+    const touching = new Set(git(root, ['log', '--format=%H', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n'));
+    for (const entry of git(root, ['log', '--format=%H%x00%B%x01', `${last}..HEAD`]).split('\x01')) {
+        const [hash, message] = entry.trim().split('\x00');
+        if (!message) continue;
+        for (const note of changeNotes(message, id)) notes.add(note);
+        const subject = message.split('\n')[0];
+        if (touching.has(hash) && !/^Release [\w-]+ \d/.test(subject) && !changeNotes(message, id).length) silent.push(`${hash.slice(0, 7)} ${subject}`);
+    }
+    return { first: false, notes: [...notes], silent };
+}
+
+const UNRELEASED = /^## Unreleased[ \t]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m;
+/** What is under `## Unreleased`: { text, metrics }. The lines "- Metrics <region>: <why>" explain a number to the checks, not
+ * to the people who use the map, so they are kept apart from the text */
+export function unreleased(changelog) {
+    const text = [], metrics = [];
+    let list = text;
+    for (const line of (UNRELEASED.exec((changelog ?? '').replace(/\r\n/g, '\n'))?.[1] ?? '').split('\n')) {
+        if (/^- Metrics \w+: /.test(line)) list = metrics;
+        else if (!/^[ \t]+\S/.test(line)) list = text;   // an indented line goes on with the one before
+        list.push(line);
+    }
+    return { text: text.join('\n').trim(), metrics };
+}
+
+/** The changelog with the section of a version: the text of `## Unreleased` as it is, or else the notes. When the version is
+ * there already (released again after a change, before npm had it), they are added to its section. The "- Metrics" lines go
+ * to `## Metrics` at the end: main looks for them in this file, and the news on the website takes only the versions. */
+export function changelogWith(text, version, date, notes, failing) {
+    const old = (text ?? '# Changelog\n').replace(/\r\n/g, '\n'), found = unreleased(old), body = found.text || notes.map(n => `- ${n}`).join('\n');
+    let out = old.replace(UNRELEASED, '');
+    const start = out.indexOf(`\n## ${version} (`);
+    if (start >= 0) {
+        const next = out.indexOf('\n## ', start + 1), end = next < 0 ? out.length : next;
+        if (body) out = `${out.slice(0, end).trimEnd()}\n${body}\n${out.slice(end)}`;
+    } else {
+        const note = failing.length ? `The byte-exact test does not pass yet: ${failing.join(', ')}. The mapping is still in progress there.\n\n` : '';
+        const entry = `## ${version} (${date})\n\n${note}${body}\n`, at = out.search(/^## /m);
+        out = at < 0 ? `${out.trimEnd()}\n\n${entry}` : `${out.slice(0, at)}${entry}\n${out.slice(at)}`;
+    }
+    if (!found.metrics.length) return out;
+    const lines = `### ${version}\n\n${found.metrics.join('\n')}\n`, head = /^## Metrics[ \t]*\n\n?/m;
+    return head.test(out) ? out.replace(head, () => `## Metrics\n\n${lines}\n`) : `${out.trimEnd()}\n\n## Metrics\n\n${lines}`;
+}
+
+const MOST = 10;
+/** A list of commits without a note, not all of them: a game has hundreds */
+const listed = (silent, indent) => silent.slice(0, MOST).map(s => `\n${indent}${s}`).join('') + (silent.length > MOST ? `\n${indent}and ${silent.length - MOST} more` : '');
+
+/** The notes of a release, or an error that says what to do when there are none */
+export function notesFor(id, version, text, { first, notes, silent }, internal) {
+    if (notes.length || unreleased(text).text || (text ?? '').includes(`\n## ${version} (`)) return notes;
+    if (first) return ['First release from this repository'];
+    if (internal) return ['Maintenance: nothing changes for users'];
+    throw new Error(`no release: nothing says what changes in ${id} for the people who use it.${silent.length ? `\n  ${silent.length} commits, none with a note:${listed(silent, '    ')}` : ''}
+  Write it under "## Unreleased" in games/${id}/CHANGELOG.md and commit that. If nothing changes for them: npm run release ${id} ... -- --internal`);
+}
+
+/** `npm run release:notes`: the text of the next release of each game as it stands, to read before a release */
+export function showNotes(root, ids, say = console.log) {
+    for (const id of ids) {
+        const path = join(root, 'games', id, 'CHANGELOG.md'), { text, metrics } = unreleased(existsSync(path) ? readFileSync(path, 'utf-8') : ''), { first, notes, silent } = notesSince(root, id);
+        const list = notes.map(n => `- ${n}`).join('\n');
+        say(`\n${id}${text ? ', from ## Unreleased' : ''}\n${text || list || (first ? '- First release from this repository' : silent.length ? '(no notes)' : '(nothing new)')}`);
+        if (text && list) say(`\n  Not used, because ## Unreleased is there. Notes of the commits:\n${list.replace(/^/gm, '    ')}`);
+        if (metrics.length) say(`\n  ${metrics.filter(l => l.startsWith('- ')).length} "- Metrics" lines go to ## Metrics, not into the news`);
+        if (silent.length) say(`\n  ${silent.length} commits without a note:${listed(silent, '    ')}`);
+    }
 }
 
 /** The text of an aliases.json with its `unreleased` renames under the version, or null when it has none */
@@ -178,7 +254,7 @@ function runTests(root, id, file) {
 }
 
 /** The last parameter is for tests, which have no ROM and no npm */
-export async function release(root, id, step, dryRun, { versionsOf = npmVersions, coreHere = localCore, publishedBuild = (version, into) => buildOf(installCore(version, into)), test = runTests, measureRegion = measure, log: say = console.log } = {}) {
+export async function release(root, id, step, dryRun, { versionsOf = npmVersions, coreHere = localCore, publishedBuild = (version, into) => buildOf(installCore(version, into)), test = runTests, measureRegion = measure, internal = false, log: say = console.log } = {}) {
     if (!id || !gamesIn(root).includes(id)) throw new Error(`there is no game '${id ?? ''}' (there is ${gamesIn(root).join(', ')})`);
     if (git(root, ['diff', '--cached', '--name-only'])) throw new Error('there are staged changes: commit or unstage them first');
     if (git(root, ['status', '--porcelain', '--', `games/${id}`, `metrics/${id}`, reportPath(id)])) throw new Error(`games/${id} or metrics/${id} has changes: commit them first`);
@@ -187,6 +263,8 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
     const parts = v => v.split('.').map(Number), older = parts(version).map((n, i) => n - parts(manifest.version)[i]).find(Boolean) < 0;
     if (older) throw new Error(`${version} is older than ${manifest.version}`);
     if (versionsOf(name).includes(version)) throw new Error(`${name} ${version} is on npm already: npm run release ${id} patch (or minor, major)`);
+    // Before the tests, which take minutes
+    const log = join(folder, 'CHANGELOG.md'), changelog = existsSync(log) ? readFileSync(log, 'utf-8') : undefined, notes = notesFor(id, version, changelog, notesSince(root, id), internal);
 
     // Everybody must be able to use the gaia-core that the game was tested with
     const core = coreHere();
@@ -210,8 +288,6 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
             const text = releasedAliases(readFileSync(file, 'utf-8'), version);
             if (text) writeFileSync(file, text);
         }
-        const last = git(root, ['log', '-1', '--format=%H', '--', reportPath(id)]);
-        const commits = last ? git(root, ['log', '--format=%s', '--no-merges', `${last}..HEAD`, '--', `games/${id}`]).split('\n').filter(Boolean) : [];
 
         const results = test(root, id, join(temp, 'results.json'));
         const regions = Object.fromEntries(Object.entries(manifest.regions).map(([region, { sha1 }]) => {
@@ -225,8 +301,7 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
         const missing = Object.entries(regions).filter(([, r]) => r.result === 'not tested' || (r.result !== 'pass' && r.passedSince));
         if (missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'was not tested or has no ROM' : `does not pass, and did in ${r.passedSince}`}`).join(', ')}`);
 
-        const log = join(folder, 'CHANGELOG.md');
-        writeFileSync(log, changelogWith(existsSync(log) ? readFileSync(log, 'utf-8') : undefined, version, date, commits, Object.keys(regions).filter(r => regions[r].result !== 'pass')));
+        writeFileSync(log, changelogWith(changelog, version, date, notes, Object.keys(regions).filter(r => regions[r].result !== 'pass')));
         // The version and the changelog are part of the folder: the metrics of the last commit no longer name this one
         for (const region of Object.keys(regions)) {
             const { report, out } = measureRegion(root, id, region, { test: regions[region].result });
@@ -307,8 +382,8 @@ export async function tag(root, { wait = 0, versionsOf = npmVersions, github = g
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), [command, id, step] = process.argv.slice(2).filter(a => !a.startsWith('--'));
     try {
-        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run')), check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root, { wait: Number(process.argv.find(a => a.startsWith('--wait='))?.slice(7) ?? 0) }) }[command];
-        if (!run) throw new Error('usage: npm run release <game> [patch|minor|major|x.y.z], npm run release:check');
+        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run'), { internal: process.argv.includes('--internal') }), notes: () => { if (id && !gamesIn(root).includes(id)) throw new Error(`there is no game '${id}' (there is ${gamesIn(root).join(', ')})`); showNotes(root, id ? [id] : gamesIn(root)); return true; }, check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root, { wait: Number(process.argv.find(a => a.startsWith('--wait='))?.slice(7) ?? 0) }) }[command];
+        if (!run) throw new Error('usage: npm run release <game> [patch|minor|major|x.y.z], npm run release:notes, npm run release:check');
         if (!await run()) process.exitCode = 1;
     } catch (error) {
         console.error(`Error: ${error.message}${error.stderr ? `\n${error.stderr}` : ''}`);
