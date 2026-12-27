@@ -533,6 +533,36 @@ function scriptBranch() {
 }
 
 /**
+ * ScriptCallBack: the operand of the script opcodes $A6 (a word) and $A5 (a byte, the VM ORs $FF00 into it).
+ * code_0CD340 / code_0CD35C add it to the packed script address of the opcode byte (upper halves counted one after
+ * another, as ScriptPointer does) and subtract $10000, so the call always goes backwards, by 1 to $10000 bytes.
+ *
+ * @param {1 | 2} size
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function scriptCallBack(size) {
+    const linear = location => (location >> 16) * 0x8000 + (location & 0x7FFF);
+    const location = value => (value >> 15) << 16 | 0x8000 | value & 0x7FFF;
+    return {
+        size,
+        target: 'Script',
+        read(rom, position) {
+            const operand = size === 2 ? rom[position] | rom[position + 1] << 8 : 0xFF00 | rom[position];
+            return { target: location(linear(position - 1) + operand - 0x10000) };
+        },
+        write(target, position) {
+            const distance = linear(target.location) - linear(position - 1);
+            const lowest = size === 2 ? -0x10000 : -0x100;
+            if (!(target.location & 0x8000) || !(position & 0x8000) || distance < lowest || distance > -1) {
+                throw new Error(`No script call back at ${position.toString(16)} can reach ${target.location.toString(16)}`);
+            }
+            const operand = distance + 0x10000;
+            return size === 2 ? [operand & 0xFF, operand >> 8] : [operand & 0xFF];
+        },
+    };
+}
+
+/**
  * TextPointer: an entry of the display text table ($91:D000). Bits 0-14 are an offset in the lower half of a bank,
  * bits 15-22 the bank - $C0, bit 23 is set when the text is packed. One member type per form, so that the struct
  * variants of `TextRef` give a plain text and a packed one different target types.
@@ -583,6 +613,8 @@ const sizeOfNext = {
 export default () => ({
     ScriptPointer: scriptPointer(),
     ScriptBranch: scriptBranch(),
+    ScriptCallBack16: scriptCallBack(2),
+    ScriptCallBack8: scriptCallBack(1),
     PointerHigh: mirrorPointer(0x80),
     PointerLow: mirrorPointer(0xC0),
     NamePointer: namePointer(),
