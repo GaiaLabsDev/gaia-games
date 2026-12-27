@@ -57,8 +57,10 @@ export function gateProblems(gate, before) {
     if (!Object.keys(gate.regions).length) problems.push('no region was tested');
     for (const [region, steps] of Object.entries(gate.regions)) for (const [step, passed] of Object.entries(steps)) {
         if (passed) continue;
-        if (gate.must?.[region] !== false) problems.push(`${region}: ${step} fails`);
-        else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit`);
+        // the checks read the extract: when the gate could not make one of this map, that is the first thing to repair
+        const stale = step !== 'test' && gate.extracts?.[region] ? ` (${gate.extracts[region]})` : '';
+        if (gate.must?.[region] !== false) problems.push(`${region}: ${step} fails${stale}`);
+        else if (before?.regions?.[region]?.[step]) problems.push(`${region}: ${step} fails, and passed at the last commit${stale}`);
     }
     return problems;
 }

@@ -100,6 +100,12 @@ test('a region that never passed may fail what failed before, and nothing else',
     assert.equal(gateProblems({ check: false, regions: {} }, null).length, 2);
 });
 
+test('a check that fails on an extract the gate could not make says so', () => {
+    const gate = { check: true, must: { jp: false }, regions: { jp: { test: false, merge: false, names: true } }, extracts: { jp: 'its extract x is incomplete: run npm run extract one jp and read its error' } };
+    const before = { regions: { jp: { test: false, merge: true, names: true } } };
+    assert.deepEqual(gateProblems(gate, before), ['jp: merge fails, and passed at the last commit (its extract x is incomplete: run npm run extract one jp and read its error)']);
+});
+
 test('a region must pass once it did, in a release or at a commit, with the same ROM', () => repository(({ root, write }) => {
     const release = us => write('releases/one.json', JSON.stringify({ version: '1.2.0', regions: { us } })), metrics = (test, sha1 = '0') => write('metrics/one/us.json', JSON.stringify({ test, rom: { sha1 } }));
     assert.equal(mustPass(root, 'one', 'us'), false);

@@ -1,0 +1,29 @@
+// Whether the extract of a region is the one the gate just made, for the steps that read it (merge --check, names --check,
+// audit --sanity, metrics). The byte-exact test extracts first; when that extraction fails or never starts, the steps after
+// it would read an older extract: with names and file names from before the change, or a half-written one.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { localDir } from './local.mjs';
+
+/** local/<game>/extracted/<region>, or below GAIA_LOCAL (gaia-core gameWorkspace) */
+export const extractedDir = (root, id, region, env = process.env) => join(localDir(root, id, env), 'extracted', region);
+
+/** The marker of gaia-core's extraction (.extract-state.json), or null */
+export function extractState(dir) {
+    const path = join(dir, '.extract-state.json');
+    if (!existsSync(path)) return null;
+    try { return JSON.parse(readFileSync(path, 'utf-8')); } catch { return { status: 'unreadable' }; }
+}
+
+/**
+ * Why the extract with this marker cannot stand for the map as it is now, or null when it can: it must be complete,
+ * with address tags, and begun at `since` (ms) or later.
+ */
+export function extractProblem(state, since) {
+    if (!state) return 'missing';
+    if (state.status !== 'complete') return `incomplete (its marker says '${state.status}'): its extraction failed or still runs`;
+    if (state.mode && state.mode !== 'tagged') return `without address tags (mode '${state.mode}')`;
+    const started = Date.parse(state.startedAt ?? '');
+    if (!(started >= since)) return `older than this gate (made ${state.startedAt ?? 'at an unknown time'}): the extraction of the byte-exact test did not run or failed`;
+    return null;
+}
