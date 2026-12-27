@@ -1,4 +1,9 @@
 {
+    "1310730": "the window slides in by window_slide_step until its offset reaches $FFE1",
+    "1310754": "then window_defs+$3C opens with the dialogue box tiles",
+    "1310781": "the screen on, a fade in after the uploads (list 3)",
+    "1310806": "text_enter_player_name",
+    "1310827": "next: SaveDataNameEntryOpen",
     "1311249": "first copy",
     "1311268": "second copy, 2 files further",
     "1311283": "the first one is bad, the second good: copy it over",
