@@ -414,7 +414,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `target_flags_f550` | 0x0EF550 | `event_tail_tables` | = |
 | `target_flags_f650` | 0x0EF650 | `event_tail_tables` | = |
 | `event_tail_runs_f680` | 0x0EF680 | `event_tail_tables` | = |
-| `event_tail_arrays_f740` | 0x0EF740 | `event_tail_tables` | = |
+| `monster_money_bases` | 0x0EF740 | `event_tail_tables` | = |
 | `event_tail_records_fac0` | 0x0EFAC0 | `event_tail_tables` | = |
 | `event_tail_status_text` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
 | `event_tail_zero_ffed` | 0x0EFFED | `event_tail_tables` | event_tail_padding_2 |

@@ -1416,7 +1416,9 @@
                 "target_flags_f550": { "start": 980304, "end": 980560, "type": "Byte" },
                 "target_flags_f650": { "start": 980560, "end": 980608, "type": "Byte" },
                 "event_tail_runs_f680": { "start": 980608, "end": 980800, "type": "Byte" },
-                "event_tail_arrays_f740": { "start": 980800, "end": 981696, "type": "Byte" },
+                "monster_money_bases": { "start": 980800, "end": 981056, "type": "Byte" },
+                "item_prices": { "start": 981056, "end": 981536, "type": "Word" },
+                "spell_prices": { "start": 981536, "end": 981696, "type": "Word" },
                 "event_tail_records_fac0": { "start": 981696, "end": 982832, "type": "Byte" },
                 "event_tail_status_text": { "start": 982832, "end": 983021, "type": "Byte" }
             }
