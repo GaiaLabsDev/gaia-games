@@ -12,7 +12,7 @@ Each battle unit is a record of $100 bytes at $7F:6000 (the party units are the 
 
 | Offset | Meaning |
 |---|---|
-| +$0C-$0D | Status word, as party record +$0C (`event_unit_status_get` copies it to $137D) |
+| +$0C-$0D | Status word, as party record +$0C (`event_unit_status_get` copies it to $137D). Bits 7 to 0 of +$0C: blind, curse, paralysis, sleep, transform, poison, meditation, illusion; of +$0D: death, petrification, faint, marionette, escaped, possession, temptation, panic (the label lists that event_status_low_label_scan and event_status_high_label_scan show, decoded with the NameString map) |
 | +$0E-$0F | Current HP (`event_unit_hp_subtract`) |
 | +$45-$62 | 15 item slots (item, count) |
 | +$6C-$6D | Screen position in tiles, column then row: StatusIconAdd takes the low 5 bits of each, times 8; `event_script_0E8183` sets the place +$70 to (column - $12) / 4 at battle start |
