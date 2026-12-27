@@ -26,6 +26,7 @@
     "299732": "dialog_text_commands",
     "299859": "PrintPromptString",
     "299891": "PrintDictionaryWord",
+    "299927": "DialogPrintSpeaker",
     "302893": "PrintConsoleString",
     "302936": "console_string_commands",
     "303839": "ClearTextBuffer",
