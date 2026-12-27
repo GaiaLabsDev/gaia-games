@@ -477,7 +477,7 @@
     "title_ornament_right_anim": "The ornament right of \"Enix Presents\" (Mesen2, US), drawn at screen (176, 40).",
     "title_push_start_anim": "\"PUSH START\" (seen in Mesen2, US), drawn by TitleSequenceStep8Object at screen (128, 136) while bit 5 of its counter +$50 is set, so it blinks every 32 frames.",
     "TitleSeqAfterLogo": "Title sequence on a black screen after the logo (frames 359-381 in Mesen2): waits for scene_reload, then goes on with TitleSeqIntroStart.",
-    "TitleSeqAttractDemo": "Attract demo in the field (child slot $0480 = $C0:0FFC); frames 1811-3128, then back to TitleSeqIntroStart.",
+    "TitleSeqAttractDemo": "Attract demo in the field (child slot $0480 = $C0:0FFC), frames 1811-3128: plays a recorded input word each frame as if pressed. A mark in the recording, or start held, ends it; it then shows \"push start\", stops the music, takes the next of three demos and goes back to TitleSeqIntroStart.",
     "TitleSeqAttractDemoEnd": "Ends the demo: sound, brightness, music and typing off, next demo number (0-2), back to TitleSeqReloadAfterDemo.",
     "TitleSeqAttractDemoStep": "Next step of TitleSeqAttractDemo.",
     "TitleSeqEmblemFadeWait": "After $80 frames fades the emblem around the text in and waits $60 frames.",
