@@ -328,6 +328,7 @@
     "path_platform_anim": "The single frame of the platform of events 09 and 20, which follows its move script while the player rides it.",
     "PathPlatform": "Load event type $09: a platform on a move script that never stops.",
     "PathPlatformGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
+    "patrol_bumper_still_anim": "Nothing refers to it. Holds frame_def_1459D3 for good, the second frame of patrol_bumper_anim: the bumper standing still.",
     "PatrolBumper": "Load event type $1C: spawns PatrolBumperGfxShare.",
     "PatrolBumperDraw": "Draws the object.",
     "PatrolBumperGfxShare": "Loads its sprite sheet, or deletes itself when there is no room; then walks the move script of its direction, and on touch (within $18 pixels, unless the player was just hit) turns the player away and knocks them back (player_flags $22).",

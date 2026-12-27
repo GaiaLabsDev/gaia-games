@@ -990,6 +990,7 @@
     "255579": "spell_slow_tile_box",
     "255595": "slow_spell_start_offsets",
     "255611": "spell_slow_attack_box",
+    "256039": "spell_stop_drift_anim",
     "256072": "spell_stop_anim",
     "256085": "spell_stop_fly_anim",
     "256230": "SpellStop",

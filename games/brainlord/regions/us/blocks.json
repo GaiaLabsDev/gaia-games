@@ -868,7 +868,7 @@
                 "slow_spell_start_offsets": { "start": 255595, "end": 255611, "type": "Word" },
                 "spell_slow_attack_box": { "start": 255611, "end": 255619, "type": "box" },
                 "frame_def_03E683": { "start": 255619, "end": 256039, "type": "frame_def" },
-                "anim_def_03E827": { "start": 256039, "end": 256072, "type": "anim_def" },
+                "spell_stop_drift_anim": { "start": 256039, "end": 256072, "type": "anim_def" },
                 "spell_stop_anim": { "start": 256072, "end": 256085, "type": "anim_def" },
                 "spell_stop_fly_anim": { "start": 256085, "end": 256230, "type": "anim_def" },
                 "SpellStop": { "start": 256230, "end": 256548, "type": "Code" },
@@ -2028,7 +2028,7 @@
             "parts": {
                 "FlagRemovedObject": { "start": 1333624, "end": 1333715, "type": "Code" },
                 "frame_def_1459D3": { "start": 1333715, "end": 1333808, "type": "frame_def" },
-                "anim_def_145A30": { "start": 1333808, "end": 1333813, "type": "anim_def" },
+                "patrol_bumper_still_anim": { "start": 1333808, "end": 1333813, "type": "anim_def" },
                 "patrol_bumper_anim": { "start": 1333813, "end": 1333830, "type": "anim_def" },
                 "PatrolBumper": { "start": 1333830, "end": 1334059, "type": "Code" }
             }
@@ -2218,7 +2218,7 @@
                 "frame_def_02F019": { "start": 192537, "end": 192591, "type": "frame_def" },
                 "companion_drop_anim": { "start": 192591, "end": 192853, "type": "anim_def" },
                 "frame_def_02F155": { "start": 192853, "end": 192859, "type": "frame_def" },
-                "anim_def_02F15B": { "start": 192859, "end": 192864, "type": "anim_def" },
+                "drop_still_anim": { "start": 192859, "end": 192864, "type": "anim_def" },
                 "frame_def_02F160": { "start": 192864, "end": 192888, "type": "frame_def" },
                 "warp_gate_drop_anim": { "start": 192888, "end": 192905, "type": "anim_def" },
                 "EnemyRemove": { "start": 192905, "end": 194215, "type": "Code" },

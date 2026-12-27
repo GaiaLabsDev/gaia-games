@@ -222,6 +222,7 @@
     "1333624": "FlagRemovedObject",
     "1333664": "FlagRemovedObjectInit",
     "1333687": "FlagRemovedObjectWait",
+    "1333808": "patrol_bumper_still_anim",
     "1333813": "patrol_bumper_anim",
     "1333830": "PatrolBumper",
     "1333856": "PatrolBumperGfxShare",

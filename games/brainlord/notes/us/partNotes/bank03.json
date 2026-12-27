@@ -510,6 +510,7 @@
     "SpawnWoodnor3": "Object type $2F, evidence in docs/code/object-types.md.",
     "spell_on_target_time": "Frames ($280) that SpellOnTargetStart stays on its target before it clears the status bit; the Ice Castle boss loads it too.",
     "spell_second_anim": "Second animation (Anim2Start) of four spell objects: Ice, Magic Shot, Phaser and the object of SpellSpawnD1B1; one 8 x 8 tile in two frames, 2 frames each.",
+    "spell_stop_drift_anim": "Nothing refers to it. The tiles of spell_stop_anim ($4E, then $4A or $4B mirrored four ways), shown four times at offsets that move from -9,-15 to -8,-8: the Stop sparkle drifting into place.",
     "SpellAnimByDirection": "Starts the animation for the direction in +$52 (0-3) from the table ghost_spell_anims.",
     "SpellBound": "Magic 9.",
     "SpellBoundSpawn": "Spawns SpellBoundSpawnObject with A in +$60.",
