@@ -1,12 +1,11 @@
 {
-    "icongfx_070000": "Graphics tiles, 2560 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_070A00": "Graphics tiles, 1536 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_071000": "Graphics tiles, 1536 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_071600": "Graphics tiles, 1024 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_071A00": "Graphics tiles, 1024 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_071E00": "Graphics tiles, 512 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_072000": "Graphics tiles, 4096 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
-    "icongfx_073000": "Graphics tiles, 4096 bytes, named by one reader: icon_gfx_table (menu_windows.asm) at +$0000. What the tiles show is not yet looked at in a rendering.",
+    "accessory_icons_gfx": "4bpp icon tiles of category 5, the accessories (items.md), 512 bytes: entry 5 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are accessory_icon_palette_numbers.",
+    "armor_icons_gfx": "4bpp icon tiles of category 3, the armor (items.md), 1536 bytes: entry 3 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are armor_icon_palette_numbers.",
+    "helmet_icons_gfx": "4bpp icon tiles of category 2, the helmets (items.md), 1024 bytes: entry 2 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are helmet_icon_palette_numbers.",
+    "item_icons_gfx": "4bpp icon tiles of category 0, the items (items.md), 2560 bytes: entry 0 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are item_icon_palette_numbers.",
+    "jade_icons_gfx": "4bpp icon tiles of category 6, the jades (items.md), 4096 bytes: entry 6 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are jade_icon_palette_numbers.",
+    "key_item_icons_gfx": "4bpp icon tiles of category 7, the key items (items.md), 4096 bytes: entry 7 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are key_item_icon_palette_numbers.",
+    "shield_icons_gfx": "4bpp icon tiles of category 4, the shields (items.md), 1024 bytes: entry 4 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are shield_icon_palette_numbers.",
     "song_04": "Song $04 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $0B clear), a music event (flag $18 clear).",
     "song_05": "Song $05 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $51 clear).",
     "song_06": "Song $06 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: ruins_1, ruins_1_b, ruins_2, ruins_2_b, ruins_3_b, ruins_3_c, ruins_3, ruins_4 and 1 more. Also a music event (flag $0E set).",
@@ -25,5 +24,6 @@
     "song_19": "Song $13 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: field_5.",
     "song_20": "Song $14 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). The map entries of these rooms ask for it: worm, arena. Also a music event (flag $51 set).",
     "song_21": "Song $15 of sound_song_table, sequence data for the sound driver (format not worked out, docs/code/sound.md). Also a music event (flag $0E clear), a music event (flag $68 clear).",
-    "text_font_gfx": "The text font, 2 bpp, 16 KB, drawn by TextDrawChar and TextDrawCharOverTile (text_engine.asm). Glyph g has its top-left tile at (g>>3)*32 + (g&7)*2: 16x16 cells with the glyph in the left 8 pixels and the lower row 16 tiles on. Every slot that the US text does not use holds one filler glyph, a vertical line; +$2200 is read by TextCallRoutineStart."
+    "text_font_gfx": "The text font, 2 bpp, 16 KB, drawn by TextDrawChar and TextDrawCharOverTile (text_engine.asm). Glyph g has its top-left tile at (g>>3)*32 + (g&7)*2: 16x16 cells with the glyph in the left 8 pixels and the lower row 16 tiles on. Every slot that the US text does not use holds one filler glyph, a vertical line; +$2200 is read by TextCallRoutineStart.",
+    "weapon_icons_gfx": "4bpp icon tiles of category 1, the weapons (items.md), 1536 bytes: entry 1 of icon_gfx_table, which the menu windows take by the category byte of an item word (bits 8-10); their palettes are weapon_icon_palette_numbers."
 }
