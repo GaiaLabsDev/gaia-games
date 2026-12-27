@@ -630,7 +630,7 @@
     "SpellAnimByDirection": "Ghost spells: starts the animation for the direction in +$52 (0-3) from the table ghost_spell_anims.",
     "SpellBound": "Magic 9, Bound: spawns two bouncing parts (SpellBoundSpawn), one in the hero's direction and one in the direction before it, then deletes the casting object.",
     "SpellBoundSpawn": "Spawns SpellBoundSpawnObject with A in +$60.",
-    "SpellBoundSpawnObject": "Object spawned by SpellBoundSpawn.",
+    "SpellBoundSpawnObject": "Shot spawned by SpellBoundSpawn: magic attack 9, speed $300 and $C0 frames of life, anim_magic_missile_start and sound $25; it moves and bounces off walls with its attack box until the time is over, it hits, or it leaves the screen, and ends with anim_magic_missile_fly.",
     "SpellDeleteNextFrame": "Deletes the object; set when SpellFindEnemyInBox finds no enemy.",
     "SpellDeleteOffScreen": "Spell object step: deleted when ObjectScreenTest finds it off the screen; otherwise SpellsDrawUntilEnd2 below draws its animation with Anim2Draw and deletes it once the animation has ended.",
     "SpellEdgeTest": "Tests the screen edge the object moves toward (by the signs of its speeds).",
