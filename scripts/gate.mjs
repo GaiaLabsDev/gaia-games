@@ -22,7 +22,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { lastCommit } from './commit.mjs';
-import { extractedDir, extractProblem, extractState } from './extracts.mjs';
+import { extractedDir, extractProblem, extractState, staleExtractNote } from './extracts.mjs';
 import { localDir } from './local.mjs';
 import { measure, metricsLine, readReport, setbackWarning } from './metrics.mjs';
 import { mustPass } from './results.mjs';
@@ -45,12 +45,14 @@ let region = null;    // the region of the step that runs, for its timings
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
+let lastRun = null;   // { ok, out } of the last step, for the note on a stale extract
 const shown = new Set();   // compare extracts and builds again, with the same warnings
 function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
     const started = Date.now();
     const run = span(label, () => spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), region ? { region } : undefined);
     const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
     const ok = run.status === 0;
+    lastRun = { ok, out };
     const why = !ok && skip ? skip(out) : null;
     if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
     // the test of a region that never passed exits 0 when it fails: show it as failed, with its reason, without failing the gate
@@ -78,7 +80,7 @@ function freshExtract(region, since) {
     const again = Date.now();
     step('extract afresh', ['scripts/game.mjs', 'extract', id, region]);
     const still = extractProblem(extractState(dir), again);
-    if (still) console.log(`      ${extracts[region] = `its extract ${dir} is ${still}: run npm run extract ${id} ${region} and read its error`}`);
+    if (still) console.log(`      ${extracts[region] = staleExtractNote({ id, region, dir, problem: still, afresh: lastRun })}`);
 }
 
 /** Counts what the other steps cannot see, on the extract of the byte-exact test. Never fails the gate */
