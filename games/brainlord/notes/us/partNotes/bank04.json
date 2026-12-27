@@ -16,7 +16,7 @@
     "SoundDriverWait": "Waits until port 2 reads $0968 (the driver runs), then clears $76.",
     "SoundFn00Reset": "Functions 0 and 6-$0F: SoundUploadReset and SoundPackageFind, then keeps port 0 in $76 for SoundSendWait.",
     "SoundFn01Start": "Function 1: SoundPackageFind and SoundDriverStart.",
-    "SoundFn02SetSend": "Function 2: sends sound set Y ($1A).",
+    "SoundFn02SetSend": "Function 2 of the sound calls (sound_call_table_048031): finds the sound package (SoundPackageFind) and sends the sound set Y, kept in $1A, to the sound chip with SoundSetSend, then returns through SoundCallEnd.",
     "SoundFn03Command": "Function 3: sends command Y and waits for the answer (SoundSendWait).",
     "SoundFn04Port1": "Function 4: writes Y to port 1 (SoundPort1Write).",
     "SoundFn05SetSendAt": "Sound function 5: finds the sound package with SoundPackageFind, then sends set 0 with SoundSetSend, with $02 = Y and $04 = X as given by the caller.",
