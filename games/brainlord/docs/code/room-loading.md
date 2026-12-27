@@ -185,7 +185,7 @@ Item icons are 2-bit, 16 × 16 pixels: 8 sheets `item_icons_gfx`–`073000`, lis
 
 `debug_warp_list` lists 757 map entries for the debug menu's Warp (`DebugWarp`, number in `$01C6`).
 
-`item_graphics_0097DA` (16 records: address, two numbers for the upload, one stored in `$08B1`) is picked by `$08D5`. Its sheets show weapon effects and digits (`$C9:0000`) and shields and helmets (`$C8:2600`); what `$08D5` stands for is not confirmed.
+`weapon_graphics_loads` (16 records: address, two numbers for the upload, one stored in `$08B1`) is picked by `$08D5`. Its sheets show weapon effects and digits (`$C9:0000`) and shields and helmets (`$C8:2600`); what `$08D5` stands for is not confirmed.
 
 ## Tile sets
 

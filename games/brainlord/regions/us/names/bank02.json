@@ -41,6 +41,8 @@
     "133420": "AttackBoomerangReturn",
     "133543": "AttackBoomerangBounceBack",
     "133664": "AttackBoomerangEnd",
+    "133678": "boomerang_pad_classes",
+    "133694": "boomerang_bends",
     "133714": "arrow_boomerang_box",
     "133722": "DefeatCountSoundDelay",
     "133750": "IsArenaEntry",
