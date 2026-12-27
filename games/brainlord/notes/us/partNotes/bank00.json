@@ -49,7 +49,7 @@
     "binary_00058C": "Two zero bytes in front of title_logo_zoom_scales. Not read: the zoom routines read the table from index 0 at its label. Probably padding.",
     "BitsClearAt7A": "Clears the bits of the mask in $7C in the byte at [arg_ptr3] + $7A (AND with the mask inverted), keeping the other bits; ItemEffectsBitsWrite uses it to take flags away.",
     "BitsSetAt7A": "Sets bits in a byte of a bit table: ORs the mask $7C into the byte at arg_ptr3 + $7A. ItemEffectsBitsWrite uses it, with BitsClearAt7A, to write two bits of $78 into two bytes.",
-    "BodyBoxOverlapTest": "Carry set when the body box ($00-$06) and the box at $64-$6A overlap.",
+    "BodyBoxOverlapTest": "Sets carry when the body box (body_box_left to body_box_bottom, $00-$06) overlaps the box in box_left to box_bottom ($64-$6A), with the same edge tests on each axis as BoxOverlapTest.",
     "bow_anims": "Bow, one animation for each facing, from player_bow_up_anim to player_bow_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "bow_shield_anims": "Bow shield, one animation for each facing, from shield_bow_up_anim to shield_bow_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "BoxToWorld": "Puts a box of four words (left, right, top, bottom at D_arg_ptr1) into world coordinates around object X, plus $1000 so no value goes below 0, into D_box_left to D_box_bottom for the hit tests after it.",

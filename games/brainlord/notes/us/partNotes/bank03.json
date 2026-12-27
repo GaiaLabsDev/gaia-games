@@ -201,7 +201,7 @@
     "EnemyInitShared": "Enemy setup with a shared sprite sheet, for the enemy id in A: shares the sheet from enemy_sprite_gfx_table, loads the stats, checks the enemy limit and takes the palette from enemy_palette_ids. Carry set when there is no room for the sheet or the enemy.",
     "EnemyIsHit": "Carry set while the push after a hit runs for object X (its count +$5E is not 0), so the enemy's own step waits and EnemyHitStep moves it instead.",
     "EnemyKnockback": "Pushes the enemy away from the hit.",
-    "EnemyLimit": "Carry set = more of this kind exist than the spawn record allows.",
+    "EnemyLimit": "Sets carry when more enemies of this id exist than the low five bits of byte 4 of the spawn record allow (0 = any number), counting the objects with flag $4000 and the same enemy id.",
     "EnemyLoadStats": "Enemy id A: record from $C6:0084; HP -> +$42/+$44, attack -> +$48, record pointer -> +$18.",
     "EnemyMoveYDie": "Not called from anywhere the map knows. Adds the signed byte move_script+1 to the object's Y, then jumps to EnemyDie, so the enemy dies a few pixels moved.",
     "EnemyNearby": "Carry clear = another enemy is within 32 pixels; the caller then stands still for 64 frames, so enemies do not walk into each other.",
