@@ -95,6 +95,10 @@
     "183752": "bit number",
     "183765": "byte number",
     "183772": "1,024 flags from $7E:8158",
+    "183787": "bit of the flag within its byte",
+    "183796": "inverted: every bit but the flag's",
+    "183803": "byte of the flag = A / 8",
+    "183814": "flag cleared",
     "183845": "1,024 flags from $7E:8158",
     "183854": "carry clear = flag not set",
     "183856": "carry set = flag set",
@@ -123,5 +127,9 @@
     "196046": "ring of 64 sound numbers at $7E:5540",
     "196075": "tells the driver which sound to play",
     "196086": "runs every frame, also without a new sound",
-    "196119": "full: the sound is dropped"
+    "196113": "keep the sound id",
+    "196114": "X = write place; the next place is tested against the read place",
+    "196119": "full: the sound is dropped",
+    "196128": "sound id into the ring",
+    "196136": "the ring has 64 places"
 }
