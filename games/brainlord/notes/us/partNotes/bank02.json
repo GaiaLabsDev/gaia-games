@@ -278,7 +278,7 @@
     "MusicStop": "Sends command $3B to the sound chip; the callers wait 32 frames, so it probably fades out.",
     "MusicStopIfChanged": "Stops the music when the map entry at [$88] has another track.",
     "MusicUnlessFlag": "Load event type $2F.",
-    "NameEntryCursorUp": "Moves the cursor up a row (from the top to row 5) with a sound, skipping empty letters.",
+    "NameEntryCursorUp": "Moves the cursor of the name entry grid, whose index is row * 16 + column in five rows: four entry points for up, down, left and right, each wrapping around. It skips cells of kind 4 in name_letter_kinds (left and right also kind 1), erases and redraws the cursor and plays sound 0.",
     "NameEntryGridInput": "The letter grid: Cancel deletes a letter, Enter acts on the letter under the cursor (NameLetterChoose); the end letter goes on to NameEntryNameConfirm.",
     "NameEntryInput": "Buttons in the letter grid.",
     "NameEntryNameConfirm": "Draws the entry name (with $74 = $F7, the name of the chosen jade record) and asks \"Is the name … OK?\" (text_name_ok), then NameEntryTextWait.",
