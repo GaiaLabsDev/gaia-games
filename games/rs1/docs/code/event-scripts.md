@@ -83,6 +83,8 @@ The battle records at $7F:6000 + unit x $100 and the party records at $7E:0000 +
 
 Buffs: event_effect_buff writes +$75 (kind in the low nibble, level in the high nibble) and +$76. Kind 0 (力の水) adds level x 2 to the attacker's わんりょく in event_damage_roll_buffed; kinds 1 (カモフラージュ), 4 (ウインドバリア), 5 (インビジ) and 6 (夢想法) lower the hit chance $13D6 in event_buff_hit_modify; kind 7 (スペルエンハンス) adds level x 2 to the spell power in event_spell_power_get; kind 3 (アースヒール) adds level x 5 to the regeneration of event_turn_regen_loop. Stat lowering (event_effect_stat_lower) reads byte 3 of the action record as a mask of the eight stats, bit 7 first.
 
+Stances: before a hit, event_target_action_record_load copies the record of the action the target has chosen this turn to $13A1-$13AC. Its byte 8 ($13A9) is a stance: bit 0 guard (shields, ぼうぎょ, からにはいる; event_damage_guard_halve halves the damage), bit 1 クロスカウンター, bit 4 邪剣波 and 撃剣波, bit 6 the monsters' ぼうぎょ, bit 7 ハヤブサ斬り and ふどう剣. event_target_stance_react branches on it. A hit also ends the hiding buffs インビジ and カモフラージュ (event_target_hiding_buff_end).
+
 ### A battle turn
 
 1. Turn keys: each party unit gets its current すばやさ plus a random value below 20 (event_turn_keys_build), each enemy its すばやさ plus a random value below that (event_turn_enemy_keys_build); a set bit in the words at $7F:6640-$6646 forces the key to $FF or 0. Each side is sorted largest first (event_pairs_sort_desc) and the two lists are merged into the turn order at $7F:6650, ties to the party (event_turn_order_merge).
