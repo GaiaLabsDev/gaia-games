@@ -1,5 +1,7 @@
 {
   "unreleased": {
+    "actor_03CF16": "battle_enemy_keep_distance",
+    "actor_03CFD2": "battle_enemy_lob_shot",
     "actor_03D451": "battle_enemy_shot_or_barrage",
     "actor_03E148": "battle_enemy_shoot_from_afar",
     "actor_03E2ED": "battle_enemy_shoot_and_retreat",

@@ -7,6 +7,8 @@
     "241052": "AttackWithSlotItem",
     "244216": "BattleEnemyDefeated",
     "248827": "spritemap_ptrs_03CBFB",
+    "249622": "battle_enemy_keep_distance",
+    "249810": "battle_enemy_lob_shot",
     "250961": "battle_enemy_shot_or_barrage",
     "254280": "battle_enemy_shoot_from_afar",
     "254701": "battle_enemy_shoot_and_retreat",
