@@ -416,7 +416,8 @@
             "sprite_tiles_8x8_d4": {"start":1310720,"end":1335002,"type":"SpriteBundle8"},
             "sprite_tiles_8x8_d5": {"start":1376256,"end":1400126,"type":"SpriteBundle8"},
             "sprite_tiles_8x8_d6": {"start":1441792,"end":1462204,"type":"SpriteBundle8"},
-            "sprite_tiles_8x8_d7": {"start":1507328,"end":1510028,"type":"SpriteBundle8"}
+            "sprite_tiles_8x8_d7": {"start":1507328,"end":1510028,"type":"SpriteBundle8"},
+            "white_colours": {"start":1021728,"end":1021758,"type":"Palette"}
         }
     }
 }

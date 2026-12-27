@@ -1,0 +1,3 @@
+{
+    "white_colours": "15 words of $7FFF (white in 15-bit colour). Two routines set $8F:9720 as a source and $7E:3274 as a target before a copy."
+}

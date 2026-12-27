@@ -26,6 +26,5 @@
     "position_step_4dir": "The same steps as position_step_8dir, diagonals replaced by straight directions. code_0FAC84 calls it with the facing at +$22 of the actor at $4C and a distance of 16.",
     "position_step_8dir": "Steps for 8 directions, clockwise from up: each handler moves the position at $46 (x) / $48 (y) by the distance in $12.",
     "received_text": "Printed before an amount and the currency name from currency_name_pointers.",
-    "velocity_by_direction_8dir": "8 handlers of code_0FAD51, picked by $04: each sets the velocity pair $1A (x) / $1C (y) from the speed in $02 (capped by +$64 of the actor), negated (DEC, EOR #$FFFF) in some directions.",
-    "white_colours": "15 words of $7FFF (white in 15-bit colour). Two routines set $8F:9720 as a source and $7E:3274 as a target before a copy."
+    "velocity_by_direction_8dir": "8 handlers of code_0FAD51, picked by $04: each sets the velocity pair $1A (x) / $1C (y) from the speed in $02 (capped by +$64 of the actor), negated (DEC, EOR #$FFFF) in some directions."
 }

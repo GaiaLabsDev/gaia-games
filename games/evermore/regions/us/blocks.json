@@ -799,7 +799,6 @@
                 "code_0F9144": { "start": 1020228, "end": 1020781, "type": "Code" },
                 "binary_0F936D": { "start": 1020781, "end": 1021035, "type": "Binary" },
                 "code_0F946B": { "start": 1021035, "end": 1021728, "type": "Code" },
-                "white_colours": { "start": 1021728, "end": 1021758, "type": "Word" },
                 "code_0F973E": { "start": 1021758, "end": 1021873, "type": "Code" },
                 "is_now_level_text": { "start": 1021873, "end": 1021888, "type": "Text" },
                 "code_0F97C0": { "start": 1021888, "end": 1021953, "type": "Code" },

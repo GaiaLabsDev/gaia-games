@@ -3,7 +3,7 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "e2a930fe302fc6c77ebace9248cd4663c70b21ad",
+  "folder": "601001fa37232ad5a69961d8a21ddfff39050c10",
   "core": {"version":"1.0.23","build":"879a1208"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
@@ -21,13 +21,13 @@
     "missing": {"name":24636,"note":24683,"thinNote":68,"comments":716},
     "thin": 56,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":283,"of":40247},
+    "named": {"labels":282,"of":40246},
     "described": {"blocks":0,"ofBlocks":96,"routines":78,"ofRoutines":1541},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":2000468,"verified":192498,"named":283,"of":40247,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43657,"documented":53056}
+    "system": {"bytes":3145648,"mapped":2000468,"verified":192498,"named":282,"of":40246,"noted":78,"routines":1541,"reviewed":0,"parts":2713,"unnamedRefs":43657,"documented":53056}
   },
   "lists": {
     "disputed": [
