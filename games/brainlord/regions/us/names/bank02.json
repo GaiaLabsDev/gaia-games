@@ -91,7 +91,7 @@
     "137836": "ObjectInLine",
     "137914": "RandomBelow",
     "137927": "RandomWord",
-    "137939": "RandomWordKeepXY",
+    "137939": "RandomNextWord",
     "137951": "CellPropertyAt",
     "138022": "SpawnListsNothing",
     "138023": "TextRoutineDone",

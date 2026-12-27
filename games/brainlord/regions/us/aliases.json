@@ -1724,7 +1724,7 @@
     "code_020A20": "AttackBoomerangEnd",
     "code_021602": "ObjectInWayAhead",
     "code_021A6C": "ObjectInLine",
-    "code_021AD3": "RandomWordKeepXY",
+    "code_021AD3": "RandomNextWord",
     "code_021B26": "SpawnListsNothing",
     "code_021B79": "NumberToTextPadded",
     "code_021BA8": "NumberToTextPadded6",

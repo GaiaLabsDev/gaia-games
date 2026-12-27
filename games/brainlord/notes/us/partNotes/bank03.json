@@ -518,7 +518,7 @@
     "PigDrummerTimerRandom": "+$50 = $100 plus a random number below $80.",
     "PigDrummerWander": "Wanders in four directions (EnemyWander4). When its timer +$50 ($100-$17F frames, PigDrummerTimerRandom) runs out it attacks (PigDrummerAttack).",
     "Random": "Random word from the seed $A1 (RandomNext), below the limit in X; while attract_mode is set it gives 0, so the attract demos run the same way every time.",
-    "RandomNext": "Next random number below X: the seed $A1 is made odd and multiplied by 899 for the new seed, and the high byte of the seed times X is the result in A. Used by RandomWordKeepXY and the heal sparks.",
+    "RandomNext": "Next random number below X: the seed $A1 is made odd and multiplied by 899 for the new seed, and the high byte of the seed times X is the result in A. Used by RandomNextWord and the heal sparks.",
     "round_spinner_anim": "The round spinner's roll: four frames of 10 frames each, looped; started by RoundSpinnerObject and by RoundSpinnerStep1 after its rest.",
     "round_spinner_column_box": "Player in the column of the object (x -4 to 4, y -256 to 256 pixels from the object): RoundSpinnerFrame1.",
     "round_spinner_fast_anim": "The four frames of round_spinner_anim at one frame each: started by RoundSpinnerFrame1 when the player is in round_spinner_row_box or round_spinner_column_box, for $40 frames of RoundSpinnerFrame2.",
