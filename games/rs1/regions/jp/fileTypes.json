@@ -10,5 +10,6 @@
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
     "Unknown": { "extension": "unk", "type": "Binary" },
-    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true }
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true },
+    "BackdropMap": { "extension": "bmap", "type": "Tilemap", "compressed": true, "compression": "BackdropLZ", "view": { "codec": "snes-tilemap", "width": 32 } }
 }
