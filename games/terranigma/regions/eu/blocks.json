@@ -97,7 +97,7 @@
                 "Cop56Handler": { "start": 39545, "end": 39573, "type": "Code" },
                 "Cop57Handler": { "start": 39573, "end": 39602, "type": "Code" },
                 "Cop58Handler": { "start": 39602, "end": 39721, "type": "Code" },
-                "Cop5BHandler": { "start": 39721, "end": 39767, "type": "Code" },
+                "CopUnpackToRam": { "start": 39721, "end": 39767, "type": "Code" },
                 "Cop5CHandler": { "start": 39767, "end": 39796, "type": "Code" },
                 "Cop5DHandler": { "start": 39796, "end": 39830, "type": "Code" },
                 "Cop5EHandler": { "start": 39830, "end": 39914, "type": "Code" },

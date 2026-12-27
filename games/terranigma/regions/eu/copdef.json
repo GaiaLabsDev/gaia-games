@@ -46,8 +46,6 @@
   "Cop57": {"id":87,"parts":["Byte","&Code"]},
   "Cop58": {"id":88,"parts":["Byte","&Code"]},
   "Cop59": {"id":89,"parts":["Byte"]},
-  "Cop5A": {"id":90,"parts":["Byte","Word","Byte","Byte"]},
-  "Cop5B": {"id":91,"parts":["Word","Byte","Word"]},
   "Cop5C": {"id":92,"parts":["Word","Byte"]},
   "Cop5D": {"id":93,"parts":["Word","Byte","&Code"]},
   "Cop5E": {"id":94,"parts":["Byte","Byte","Byte","Byte","&Code"]},
@@ -245,5 +243,7 @@
   "TurnToPlayerWhenFaced": {"id":35,"parts":["&Code"]},
   "GiveScript": {"id":203,"parts":["Byte","Word","Byte"]},
   "BranchOnPlayerX": {"id":211,"parts":["Word","&Code","&Code","&Code"],"halt":true},
-  "BranchOnPlayerY": {"id":212,"parts":["Word","&Code","&Code","&Code"],"halt":true}
+  "BranchOnPlayerY": {"id":212,"parts":["Word","&Code","&Code","&Code"],"halt":true},
+  "CopyColors": {"id":90,"parts":["Byte","Word","Byte","Byte"]},
+  "UnpackToRam": {"id":91,"parts":["Word","Byte","Word"]}
 }
