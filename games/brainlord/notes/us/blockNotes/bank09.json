@@ -1,0 +1,3 @@
+{
+    "player_gfx": "The hero's sprite tiles, 4 bpp, 48 KB: the poses of the player character, 16x16 sprites laid out two tiles wide with their lower half 16 tiles on. The player setup (player_actions.asm) and the staff roll objects put its address into object +$1A/+$1C, the graphics pointer of a slot. Rendered 2026-12-27 (reports/render/us/spritegfx_092400_head.png)."
+}
