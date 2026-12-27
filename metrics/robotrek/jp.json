@@ -3,14 +3,14 @@
   "game": "robotrek",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "278b92217f1e3e94f97ededed96b12648a172d43",
+  "folder": "6f7e8180996634ee76c073abcbcc52dbf751ca8a",
   "core": {"version":"1.0.24","build":"73dff4fe"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",
   "mapped": {"bytes":1561222,"of":1572864,"binary":3430},
-  "verified": {"bytes":977523,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":934755,"disputed":314},
-  "twin": {"with":"us","bytes":934755},
+  "verified": {"bytes":977536,"byTrace":0,"byReference":42704,"byCheck":64,"byReview":0,"byTwin":934768,"disputed":314},
+  "twin": {"with":"us","bytes":934768},
   "documented": {
     "bytes": 0,
     "of": 1561158,
@@ -29,7 +29,7 @@
   "agreement": {"with":"us","shared":0,"conflicts":0},
   "groups": {
     "sfx": {"bytes":162626,"mapped":162626,"verified":139398,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":52,"unnamedRefs":0,"documented":0},
-    "system": {"bytes":1401962,"mapped":1398532,"verified":838061,"named":0,"of":11848,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21496,"documented":0}
+    "system": {"bytes":1401962,"mapped":1398532,"verified":838074,"named":0,"of":11848,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21496,"documented":0}
   },
   "lists": {
     "disputed": [

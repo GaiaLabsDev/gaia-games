@@ -1,0 +1,3 @@
+{
+  "JumpByMenuChoice": "reads its return address from the stack, adds the menu choice * 2 and jumps through the &Code list after the JSR"
+}
