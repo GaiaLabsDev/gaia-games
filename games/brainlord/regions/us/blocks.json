@@ -1332,7 +1332,7 @@
                 "tile_swap_spawn_words": { "start": 351739, "end": 351751, "type": "Word" },
                 "tile_swaps": { "start": 351751, "end": 351872, "type": "tile_swap" },
                 "tile_swap_list_055E80": { "start": 351872, "end": 352112, "type": "tile_swap_list" },
-                "event_list_055F70": { "start": 352112, "end": 352259, "type": "event_list" },
+                "dragon_scene_events": { "start": 352112, "end": 352259, "type": "event_list" },
                 "trigger_list_056003": { "start": 352259, "end": 352266, "type": "trigger_list" },
                 "event_list_05600A": { "start": 352266, "end": 352294, "type": "event_list" },
                 "cutscene_scene_changes": { "start": 352294, "end": 352315, "type": "scene_change" }
@@ -1463,7 +1463,7 @@
                 "map_entries_066535": { "start": 419125, "end": 419171, "type": "map_entry" },
                 "cutscene_house_room": { "start": 419171, "end": 419226, "type": "room_header" },
                 "cutscene_house_palettes": { "start": 419226, "end": 419234, "type": "palette_list" },
-                "map_entry_0665A2": { "start": 419234, "end": 419257, "type": "map_entry" },
+                "dragon_scene_entry": { "start": 419234, "end": 419257, "type": "map_entry" },
                 "restaurant_palettes": { "start": 419257, "end": 419265, "type": "palette_list" },
                 "restaurant_room": { "start": 419265, "end": 419320, "type": "room_header" },
                 "map_entry_0665F8": { "start": 419320, "end": 419343, "type": "map_entry" }
