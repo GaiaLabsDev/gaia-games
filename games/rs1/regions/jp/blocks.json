@@ -579,14 +579,36 @@
                 "step_speed_frame_masks": { "start": 54083, "end": 54093, "type": "Byte" },
                 "LeaderWalkFrameCheck": { "start": 54093, "end": 54125, "type": "Code" },
                 "BitTableTest12": { "start": 54125, "end": 54173, "type": "Code" },
-                "LeaderSpriteHide": { "start": 54173, "end": 55350, "type": "Code" }
+                "LeaderSpriteHide": { "start": 54173, "end": 54190, "type": "Code" },
+                "LeaderOamWrite2B": { "start": 54190, "end": 54325, "type": "Code" },
+                "LeaderOamWrite2A": { "start": 54325, "end": 54460, "type": "Code" },
+                "LeaderOamWrite3B": { "start": 54460, "end": 54583, "type": "Code" },
+                "LeaderOamWrite3A": { "start": 54583, "end": 54706, "type": "Code" },
+                "LeaderOamWrite1A": { "start": 54706, "end": 54829, "type": "Code" },
+                "LeaderOamWrite1B": { "start": 54829, "end": 54958, "type": "Code" },
+                "LeaderOamWrite0A": { "start": 54958, "end": 55081, "type": "Code" },
+                "LeaderOamWrite0B": { "start": 55081, "end": 55210, "type": "Code" },
+                "LeaderSpriteAttrSet": { "start": 55210, "end": 55350, "type": "Code" }
             }
         },
         "field_npc_sprites": {
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "NpcsDrawAll": { "start": 55350, "end": 60446, "type": "Code" }
+                "NpcsDrawAll": { "start": 55350, "end": 57152, "type": "Code" },
+                "NpcOamWriteDown": { "start": 57152, "end": 57349, "type": "Code" },
+                "NpcOamWriteUp": { "start": 57349, "end": 57544, "type": "Code" },
+                "NpcOamWriteLeftA": { "start": 57544, "end": 57739, "type": "Code" },
+                "NpcOamWriteLeftB": { "start": 57739, "end": 57930, "type": "Code" },
+                "NpcOamWriteRightA": { "start": 57930, "end": 58137, "type": "Code" },
+                "NpcOamWriteRightB": { "start": 58137, "end": 58340, "type": "Code" },
+                "NpcSpriteHide": { "start": 58340, "end": 59150, "type": "Code" },
+                "NpcOamWriteDownAlt": { "start": 59150, "end": 59365, "type": "Code" },
+                "NpcOamWriteUpAlt": { "start": 59365, "end": 59578, "type": "Code" },
+                "NpcOamWriteLeftAltA": { "start": 59578, "end": 59791, "type": "Code" },
+                "NpcOamWriteLeftAltB": { "start": 59791, "end": 60000, "type": "Code" },
+                "NpcOamWriteRightAltA": { "start": 60000, "end": 60225, "type": "Code" },
+                "NpcOamWriteRightAltB": { "start": 60225, "end": 60446, "type": "Code" }
             }
         },
         "field_party_npcs": {
