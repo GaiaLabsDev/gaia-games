@@ -37,7 +37,7 @@
     "binary_00940A": "Cop41Handler",
     "binary_0094E1": "CopSetMapTileRetry",
     "binary_009505": "Cop45Handler",
-    "binary_009532": "Cop46Handler",
+    "binary_009532": "CopCopyMapTilesOverFrames",
     "binary_0097B9": "Cop4CHandler",
     "binary_009801": "Cop4DHandler",
     "binary_00988D": "Cop50Handler",

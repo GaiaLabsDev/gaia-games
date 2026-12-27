@@ -81,7 +81,7 @@
     "38113": "CopSetMapTileRetry",
     "38126": "ScriptSetMapTile",
     "38149": "Cop45Handler",
-    "38194": "Cop46Handler",
+    "38194": "CopCopyMapTilesOverFrames",
     "38458": "Cop47Handler",
     "38603": "CopUnlinkUnlessFlag",
     "38630": "Cop49Handler",

@@ -75,7 +75,7 @@
                 "CopSetMapTileRetry": { "start": 38113, "end": 38126, "type": "Code" },
                 "ScriptSetMapTile": { "start": 38126, "end": 38149, "type": "Code" },
                 "Cop45Handler": { "start": 38149, "end": 38194, "type": "Code" },
-                "Cop46Handler": { "start": 38194, "end": 38283, "type": "Code" },
+                "CopCopyMapTilesOverFrames": { "start": 38194, "end": 38283, "type": "Code" },
                 "code_00958B": { "start": 38283, "end": 38373, "type": "Code" },
                 "code_0095E5": { "start": 38373, "end": 38394, "type": "Code" },
                 "code_0095FA": { "start": 38394, "end": 38426, "type": "Code" },
