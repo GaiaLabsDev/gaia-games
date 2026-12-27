@@ -77,6 +77,10 @@ Battle actions run an effect script chosen by their record. event_action_record_
 
 The names come from the item, spell and technique names that point at each entry (item_technique_names: items at +0, spells at +$A00, techniques at +$D20, 10 bytes each, as the extract decodes them with the rs1-kana-kanji codec); the notes say which scripts were read and which carry only their users' names.
 
+### Unit records seen by the effect scripts
+
+The battle records at $7F:6000 + unit x $100 and the party records at $7E:0000 + member x $80 begin alike: +0 the name, +$0A and +$0B (for party members the template and byte 0 of character_table), +$0C the status word, +$0E the HP, +$10 the maximum HP, then eight stats twice: the base at +$16-+$1D (the stat books raise it with the current value) and the current at +$1E-+$25 (battle effects raise it). The stats follow the names in event_tail_status_text: わんりょく, たいりょく, きようさ, すばやさ, ちりょく, せいしん, あい, みりょく. During an action $1300 holds the acting unit and $1302 a copy of its record from +0, so $1320 is its current わんりょく and $1324 its current ちりょく. Getters: event_unit_strength_get, event_unit_vitality_get, event_unit_agility_net_get, event_unit_intelligence_get, event_unit_spirit_get.
+
 ## Routines
 
 | Routine | Block | What it does |
