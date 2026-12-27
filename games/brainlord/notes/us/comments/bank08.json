@@ -276,6 +276,7 @@
     "579654": "next word of the list",
     "579661": "the long pointer in the record",
     "579681": "$800 bytes from there to $7E:9800",
+    "579697": "copied a word at a time",
     "579708": "RoomBufferRoutinesObject, spawn flag $88",
     "579734": "+$50/+$52: the rest of the record",
     "580218": "pairs of offsets from tile_word_move_pairs, forwards",
