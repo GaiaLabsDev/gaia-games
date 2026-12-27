@@ -1,0 +1,6 @@
+{
+    "filler_0E7FF9": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)(Q)Q\" (7 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_0EB9FD": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)\" (3 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_0EDFFC": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)Q\" (4 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_0EFFF9": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)(Q)Q\" (7 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}

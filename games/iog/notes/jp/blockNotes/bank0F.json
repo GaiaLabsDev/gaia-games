@@ -1,0 +1,5 @@
+{
+    "filler_0F7FD6": "Unused space at the end of a bank half, filled with ASCII text: \"(Copyright (C) 1991-1993 Quintet)(Quintet)\" (42 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_0FBFF9": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)(Q)Q\" (7 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it.",
+    "filler_0FFFFB": "Unused space at the end of a bank half, filled with ASCII text: \"(Q)QQ\" (5 bytes). Checked filler: jp-boot-school.json, jp-scene-tour-1.json, jp-scene-tour-2.json, jp-scene-tour-3.json and jp-scene-tour-4.json show no run and no read of it; no label or pointer in the extracted code refers to it."
+}
