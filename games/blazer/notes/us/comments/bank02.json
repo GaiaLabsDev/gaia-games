@@ -13,7 +13,7 @@
     "132653": "bit 15 clear: jumps when flag $0705 is clear, i.e. for the first thanks",
     "134349": "returned from lair $E9: spawns the one-shot with the 'Hooray' text",
     "134367": "bit 15 clear: jumps when flag $0007 is clear (the one-shot has not run): the normal visit",
-    "134426": "flag $0003 is set by the snail's first talk handler (ms_npc_snail_vehicle_talk_020F51)",
+    "134426": "flag $0003 is set by the snail's first talk handler (ms_npc_snail_vehicle_talk)",
     "135108": "item $1C = the Dream Rod; jumps when it is not equipped",
     "135347": "bit 15 set: jumps when flag $1B03 (Silver Stone given) is set",
     "135359": "item $3D = Silver Stone",

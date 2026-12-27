@@ -116,7 +116,7 @@ Stats below are **walkthrough** HP / EXP from 03-greenwood.md and enemy-bestiary
 | Walking Plant | 6, 12 | w1:`$2E` · `gw_enemy_walking_plant` | A | Vine children via COP 85 |
 | Stone Statue | 13, 12 | w1:`$2F` · `gw_enemy_stone_statue` | A | |
 | Purple Flower | 3, 6 | w1:`$30` · `gw_enemy_purple_flower` | A | |
-| Bee / Purple Flower's Bee | 3, 6 | w1:`$30` child `gw_enemy_purple_flower_script_0FB57F` | B | Same stats in ROM; walkthrough splits names (OQ-I004-11, OQ-I004-15) |
+| Bee / Purple Flower's Bee | 3, 6 | w1:`$30` child `gw_enemy_purple_flower_script` | B | Same stats in ROM; walkthrough splits names (OQ-I004-11, OQ-I004-15) |
 | Spirit Ball | 40, 1100 | w1:`$33` · `gw_enemy_spirit_ball` | A | Immunity `$0800` until Spirit Sword |
 | Ghost Head | 8, 14 | w1:`$35` · `gw_enemy_ghost_head` | A | |
 | Green Lizard Man | 8, 14 | w1:`$37`/`$38` · `gw_enemy_lizard_man_chaser`, `gw_enemy_lizard_man_wanderer` | B | ROM 12/12 and 15/15 EXP vs guide 8/14 (OQ-I035-1) |
@@ -159,7 +159,7 @@ Progression gates: **Soul of Light** for Light Shrine B1F darkness; **Ice Armor*
 | --- | --- | --- | --- |
 | Boss HP / EXP | 50 HP, 30 EXP each | Meta `$3D`: 50 HP, EXP `$0030` | consistent |
 | Green Lizard Man stats | 8 HP, 14 EXP | Meta `$37`/`$38`: 12/12 and 15/15 | mismatch, see **OQ-I035-1** |
-| Bee vs flower | Separate bestiary rows | Single meta `$30`; bee is child `gw_enemy_purple_flower_script_0FB57F` | mismatch, see **OQ-I004-11** |
+| Bee vs flower | Separate bestiary rows | Single meta `$30`; bee is child `gw_enemy_purple_flower_script` | mismatch, see **OQ-I004-11** |
 | Master's Emblem C print | Master's Emblem C | Item string `the Master s Emblem C` | mismatch, see **OQ-I004-6** |
 | Red-Hot Mirror print | Red-Hot Mirror | `the Red+Hot Mirror` (font `+`) | encoding artefact; not a discrepancy |
 | Statue positions (L/R) | Water far right, Fire middle | Formation `$20` flip routing (block note) | mismatch, see **OQ-I035-13** |
