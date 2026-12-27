@@ -1,4 +1,7 @@
 {
+    "133921": "the tile list becomes the object's animation, from its first step",
+    "133936": "byte 3 of the step: its time",
+    "133942": "bytes 0-2: pointer to the tiles, queued for upload",
     "134197": "record byte 0: X, in units of 8 pixels",
     "134213": "record byte 1: Y, in units of 16 pixels",
     "134232": "record byte 3: direction",
