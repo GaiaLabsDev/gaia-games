@@ -125,8 +125,6 @@
   "CopD0": {"id":208,"parts":["Word","Word","Word","Word","Word","Word","Byte","Byte","Word"]},
   "CopD1": {"id":209,"parts":[]},
   "CopD2": {"id":210,"parts":["Byte","Byte","Byte","&Code"]},
-  "CopD3": {"id":211,"parts":["Word","&Code","&Code","&Code"],"halt":true},
-  "CopD4": {"id":212,"parts":["Word","&Code","&Code","&Code"],"halt":true},
   "CopD5": {"id":213,"parts":["Byte","Byte"]},
   "CopD7": {"id":215,"parts":["&Code","&Code"],"halt":true},
   "CopDA": {"id":218,"parts":["Word"]},
@@ -245,5 +243,7 @@
   "BranchOnTileWest": {"id":196,"parts":["&Code"]},
   "BranchOnTileEast": {"id":197,"parts":["&Code"]},
   "TurnToPlayerWhenFaced": {"id":35,"parts":["&Code"]},
-  "GiveScript": {"id":203,"parts":["Byte","Word","Byte"]}
+  "GiveScript": {"id":203,"parts":["Byte","Word","Byte"]},
+  "BranchOnPlayerX": {"id":211,"parts":["Word","&Code","&Code","&Code"],"halt":true},
+  "BranchOnPlayerY": {"id":212,"parts":["Word","&Code","&Code","&Code"],"halt":true}
 }
