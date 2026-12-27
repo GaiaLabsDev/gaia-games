@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "460f3c1c1b50a218ea640134c955559d493bb329",
+  "folder": "f54b82c03c3ebd146bd38c906542768619a6f4a3",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -24,8 +24,8 @@
     "ofUnits": 10833,
     "code": {"bytes":80067,"of":199027},
     "data": {"bytes":1185235,"of":1329336},
-    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":663},
-    "thin": 525,
+    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":662},
+    "thin": 526,
     "onlyName": 40,
     "through": {"pieces":21,"leaves":1750,"records":1572,"texts":104},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -418,6 +418,7 @@
       {"name":"Mode7ScreenLoad","at":574565,"bytes":247,"why":"the note has 5 word(s), the floor is 15","refs":2},
       {"name":"TetsujinSpawnShotObject","at":231195,"bytes":239,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"SpellFireBallObject","at":249461,"bytes":231,"why":"the note has 4 word(s), the floor is 15","refs":2},
+      {"name":"SpellSpawnD67AObject","at":251514,"bytes":219,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"TitleSeqReloadScreenOn","at":565,"bytes":212,"why":"the note has 12 word(s), the floor is 15","refs":2},
       {"name":"RoundSpinnerStep1","at":242349,"bytes":209,"why":"the note has 6 word(s), the floor is 15","refs":2},
       {"name":"ShopEquipmentOpenObject","at":139816,"bytes":208,"why":"the note has 6 word(s), the floor is 15","refs":3},
@@ -506,8 +507,7 @@
       {"name":"Enemy54SpawnChild","at":1373702,"bytes":93,"why":"the note has 11 word(s), the floor is 15","refs":3},
       {"name":"MenuItemEquip","at":11358,"bytes":91,"why":"the note has 9 word(s), the floor is 15","refs":1},
       {"name":"DefaultNames","at":189509,"bytes":91,"why":"the note has 7 word(s), the floor is 15","refs":1},
-      {"name":"SpellMagicMissileSpawnObject","at":252019,"bytes":91,"why":"the note has 4 word(s), the floor is 15","refs":2},
-      {"name":"TextDrawChar","at":183644,"bytes":90,"why":"the note has 6 word(s), the floor is 15","refs":2}
+      {"name":"SpellMagicMissileSpawnObject","at":252019,"bytes":91,"why":"the note has 4 word(s), the floor is 15","refs":2}
     ],
     "onlyName": [
       {"name":"spritegfx_0FE000","at":1040384,"bytes":8192,"why":"no name of its own","refs":29},
