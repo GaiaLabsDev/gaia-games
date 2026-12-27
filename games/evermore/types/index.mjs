@@ -610,6 +610,28 @@ const sizeOfNext = {
     },
 };
 
+/**
+ * fromTable: a value that is an offset into a table that does not hold it (R12, R14), counted from the label `table`
+ * in steps of `step` bytes. Text ids of the show-text script opcodes are byte offsets into text_pointer_table, the
+ * operand of ScriptA3CallGlobal is an entry number of global_script_table (3 bytes each, code_0CCE5C), map script
+ * operands are byte offsets into map_script_table, word +8 of script_area_header is the offset of global_script_table
+ * from map_script_table, and binary_0CE6E6 holds the offsets of the two fonts from $C4:0000.
+ */
+function fromTable(table, size, step = 1) {
+    return {
+        size,
+        read(rom, position, { locationOf }) {
+            const value = size === 1 ? rom[position] : rom[position] | rom[position + 1] << 8;
+            return { target: locationOf(table) + value * step };
+        },
+        write(target, position, { locationOf }) {
+            const distance = target.location - locationOf(table), value = distance / step;
+            if (!Number.isInteger(value) || value < 0 || value >= (size === 1 ? 0x100 : 0x10000)) throw new Error(`offset at ${position.toString(16)}: ${target.location.toString(16)} is no entry of ${table} that the value can name`);
+            return size === 1 ? [value] : [value & 0xFF, value >> 8];
+        },
+    };
+}
+
 /** The member types of the game */
 export default () => ({
     ScriptPointer: scriptPointer(),
@@ -640,4 +662,9 @@ export default () => ({
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'PackedText'),
     SizeOfNext: sizeOfNext,
+    TextId: fromTable('text_pointer_table', 2),
+    GlobalScriptIndex: fromTable('global_script_table', 1, 3),
+    MapScriptOffset: fromTable('map_script_table', 2),
+    FromMapScriptTable: fromTable('map_script_table', 2),
+    FontOffset: fromTable('text_font_0', 2),
 });
