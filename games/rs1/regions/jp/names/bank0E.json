@@ -152,6 +152,16 @@
     "950272": "event_script_table",
     "950396": "event_battle_start",
     "950498": "event_battle_setup",
+    "952178": "event_target_choose",
+    "952213": "event_target_flag_high",
+    "952233": "event_target_flag_slot",
+    "952249": "event_target_flag_test",
+    "952265": "event_target_pick_random",
+    "952297": "event_target_pick_by_hp",
+    "952308": "event_target_hp_keys",
+    "952368": "event_target_sort_step",
+    "952411": "event_target_sort_next",
+    "952437": "event_target_none",
     "956409": "data_1D97F9",
     "960433": "event_damage_random_apply",
     "963549": "event_var_b2_set_2",
@@ -202,5 +212,8 @@
     "972989": "event_var_b2_clear",
     "972995": "event_var_b2_set",
     "973043": "event_var96_add2",
-    "973049": "data_1DD8F9"
+    "973049": "data_1DD8F9",
+    "980144": "target_flags_f4b0",
+    "980304": "target_flags_f550",
+    "980560": "target_flags_f650"
 }
