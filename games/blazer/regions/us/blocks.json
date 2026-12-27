@@ -1021,7 +1021,7 @@
             "movable": true,
             "parts": {
                 "we_obj_master_shrine_event_01EC4B": { "start": 126027, "end": 126573, "type": "Code" },
-                "asciistring_01EEC5": { "start": 126661, "end": 126666, "type": "ASCIIString" }
+                "text_wait_and_close_01EEC5": { "start": 126661, "end": 126666, "type": "ASCIIString" }
             }
         },
         "we_evil_world_actors": {
@@ -1436,7 +1436,7 @@
                 "cm_npc_master_shrine_menu_00766C": { "start": 30316, "end": 30419, "type": "Code" },
                 "cm_data_master_move_hub_positions_0076D3": { "start": 30419, "end": 30447, "type": "HubPosition" },
                 "cm_npc_master_record_0076EF": { "start": 30447, "end": 31099, "type": "Code" },
-                "asciistring_007A52": { "start": 31314, "end": 31319, "type": "ASCIIString" }
+                "text_wait_and_close_007A52": { "start": 31314, "end": 31319, "type": "ASCIIString" }
             }
         },
         "shared_choice_prompt_texts": {
@@ -1453,7 +1453,7 @@
                 "cm_npc_fairy_gem_setup_01B161": { "start": 110945, "end": 110972, "type": "Code" },
                 "cm_npc_fairy_gem_idle_01B17C": { "start": 110972, "end": 110993, "type": "Code" },
                 "cm_npc_captive_plea_01B191": { "start": 110993, "end": 111095, "type": "Code" },
-                "asciistring_01B988": { "start": 113032, "end": 113037, "type": "ASCIIString" }
+                "text_wait_and_close_01B988": { "start": 113032, "end": 113037, "type": "ASCIIString" }
             }
         },
         "shared_actor_helpers_bank4": {

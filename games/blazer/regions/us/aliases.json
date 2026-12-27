@@ -1,5 +1,13 @@
 {
   "unreleased": {
+    "asciistring_007A52": "text_wait_and_close_007A52",
+    "asciistring_01B988": "text_wait_and_close_01B988",
+    "asciistring_01EC46": "text_wait_and_close_01EC46",
+    "asciistring_01EEC5": "text_wait_and_close_01EEC5",
+    "asciistring_02251E": "text_wait_and_close_02251E",
+    "asciistring_023FA3": "text_wait_and_close_023FA3",
+    "asciistring_0270DF": "text_wait_and_close_0270DF",
+    "asciistring_0FAA44": "text_wait_and_close_0FAA44",
     "graphics_029002": "up_above_hub_sprite_tiles",
     "graphics_02B66C": "up_above_shrine_bg_tiles_lo",
     "graphics_02D66C": "grass_valley_village_bg_tiles_lo",
