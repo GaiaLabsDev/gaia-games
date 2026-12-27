@@ -46,7 +46,7 @@
                 "CopOpenTextLong": { "start": 35901, "end": 35914, "type": "Code" },
                 "CopRunText": { "start": 35914, "end": 36028, "type": "Code" },
                 "CopWaitTextDone": { "start": 36028, "end": 36040, "type": "Code" },
-                "Cop21Handler": { "start": 36040, "end": 36217, "type": "Code" },
+                "CopSetTalkScript": { "start": 36040, "end": 36217, "type": "Code" },
                 "code_008D79": { "start": 36217, "end": 36227, "type": "Code" },
                 "code_008D83": { "start": 36227, "end": 36279, "type": "Code" },
                 "code_008DB7": { "start": 36279, "end": 36403, "type": "Code" },

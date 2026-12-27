@@ -8,7 +8,6 @@
   "Cop17": {"id":23,"parts":["Byte","Word","Word"]},
   "Cop18": {"id":24,"parts":["Byte","Byte","Word","Word"]},
   "Cop19": {"id":25,"parts":["Word","Byte","Word","Word","Word","Byte","Word","Word"]},
-  "Cop21": {"id":33,"parts":["Word"]},
   "Cop22": {"id":34,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0+1"}],"conditions":[
     {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
   ]},
@@ -86,7 +85,6 @@
   "Cop76": {"id":118,"parts":["Word"]},
   "Cop77": {"id":119,"parts":[]},
   "Cop78": {"id":120,"parts":["Byte"]},
-  "Cop80": {"id":128,"parts":["Byte"]},
   "Cop81": {"id":129,"parts":["Byte"]},
   "Cop82": {"id":130,"parts":["Byte","Byte"]},
   "Cop83": {"id":131,"parts":["Byte","Byte"]},
@@ -100,7 +98,6 @@
   "Cop8B": {"id":139,"parts":["Byte","Byte"]},
   "Cop8C": {"id":140,"parts":["Byte"]},
   "Cop8D": {"id":141,"parts":["Byte","Byte"]},
-  "Cop8E": {"id":142,"parts":[]},
   "Cop8F": {"id":143,"parts":[]},
   "Cop90": {"id":144,"parts":[]},
   "Cop91": {"id":145,"parts":[]},
@@ -125,7 +122,6 @@
   "CopA4": {"id":164,"parts":["@Code","Word","Word","Word"]},
   "CopA5": {"id":165,"parts":["@Code","Word","Word"]},
   "CopA6": {"id":166,"parts":["@Code","Word","Word","Word"]},
-  "CopA7": {"id":167,"parts":[]},
   "CopA8": {"id":168,"parts":["Byte"]},
   "CopA9": {"id":169,"parts":["@Code"]},
   "CopAA": {"id":170,"parts":["@Code"]},
@@ -148,12 +144,9 @@
   "CopB9": {"id":185,"parts":[]},
   "CopBA": {"id":186,"parts":["Byte"]},
   "CopBB": {"id":187,"parts":["Byte"]},
-  "CopBC": {"id":188,"parts":[]},
-  "CopBD": {"id":189,"parts":[]},
   "CopBE": {"id":190,"parts":["@Code","Word"],"halt":true},
   "CopBF": {"id":191,"parts":["@Code"]},
   "CopC0": {"id":192,"parts":["@Code"]},
-  "CopC1": {"id":193,"parts":["Word"]},
   "CopC2": {"id":194,"parts":["&Code"]},
   "CopC3": {"id":195,"parts":["&Code"]},
   "CopC4": {"id":196,"parts":["&Code"]},
@@ -245,5 +238,12 @@
   "MoveToY": {"id":58,"parts":["Byte","Byte","Byte"]},
   "MarkActorTiles": {"id":59,"parts":[]},
   "UnmarkActorTiles": {"id":60,"parts":[]},
-  "MarkTilesAt": {"id":61,"parts":["Byte","Byte","Byte"]}
+  "MarkTilesAt": {"id":61,"parts":["Byte","Byte","Byte"]},
+  "AnimateAndYield": {"id":142,"parts":[]},
+  "SetAnimation": {"id":128,"parts":["Byte"]},
+  "WaitFrames": {"id":193,"parts":["Word"]},
+  "SetResumePoint": {"id":188,"parts":[]},
+  "Yield": {"id":189,"parts":[]},
+  "SetTalkScript": {"id":33,"parts":["Word"]},
+  "UnlinkActor": {"id":167,"parts":[]}
 }

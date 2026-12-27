@@ -15,8 +15,8 @@
     "binary_16EAAE": "1 bytes of $6B.",
     "binary_16F746": "1 bytes of $6B.",
     "choice_table_16DDD3": "Targets of COP [ChoiceJump] in code_16DDC3, as the other choice tables: three entries.",
-    "code_16A65D": "Actor script code; a BRA back into the routine before; code_16A65F after it is the talk script that COP [Cop21] in code_16A5E1 stores. It was a Binary blob until the COP [Cop21] operands were read as labels.",
-    "code_16CAED": "Script that COP [Cop21] in the code before the table stores in $7F0020 of the actor (as other scripts store the script that runs when the actor is talked to); split from the table before it, which hid it.",
+    "code_16A65D": "Actor script code; a BRA back into the routine before; code_16A65F after it is the talk script that COP [SetTalkScript] in code_16A5E1 stores. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
+    "code_16CAED": "Script that COP [SetTalkScript] in the code before the table stores in $7F0020 of the actor (as other scripts store the script that runs when the actor is talked to); split from the table before it, which hid it.",
     "follow_anims_16CAE1": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
     "follow_anims_16DDB7": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
     "text_16C6A5": "A pop-up text (Zzzz) as described at code_088CCB."
