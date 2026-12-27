@@ -2305,6 +2305,7 @@
     "code_0AFF31": "unused_random_position_noref",
     "code_0AFF40": "RandomPlayerOffset",
     "code_0BAA8D": "pyDD_queen_orb_shot",
+    "code_0BAB96": "pyDD_queen_spirit_attack",
     "code_0BAC9F": "pyDD_queen_phase_transition",
     "code_0BAD4E": "pyDD_queen_debris",
     "code_0BBECC": "aw_spirit_follower",
