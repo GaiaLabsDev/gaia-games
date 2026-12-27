@@ -348,7 +348,7 @@
     "100967": "event flag $1F02 is set by RunEnding (Deathtoll defeated): the post-ending Lisa",
     "101170": "event flag $1F01 is set by Lisa's dream (gv_underground_castle_actors): the dream is over, the epilogue follows",
     "101232": "area 0 scene $0B: the ending (PlacementA00S0B, type $57)",
-    "102977": "slot 5 (the tool shop owner) resumes at asciistring_018480, which is code (OQ-I034-1)",
+    "102977": "slot 5 (the tool shop owner) resumes at gv_npc_tool_shop_owner_teddy_pose, which is code (OQ-I034-1)",
     "103555": "hidden helper (flags $2000) placed at the top of the map: it only watches tile ($30,$04) in front of the painting",
     "103618": "slot 0 is the hero: his tile ($30,$04) in front of the painting",
     "103630": "item $1D is Leo's Brush: not equipped jumps to the 'sad face' texts, equipped drags the hero into the painting",
