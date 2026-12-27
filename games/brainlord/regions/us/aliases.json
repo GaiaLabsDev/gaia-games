@@ -49,6 +49,7 @@
     "BossChild2CStep2": "BossChild2CDrawThenDelete",
     "BossIceCastleStep1": "BossIceCastleDefeat",
     "BossIceCastleStep2": "BossIceCastleDefeatFlash",
+    "BossIceCastleTargetInBoxes": "SteerToTargetBySpeedBoxes",
     "BossPlatinumShrineGfxAlloc1": "BossPlatinumShrineUpperGfxAlloc",
     "BossPlatinumShrineGfxAlloc2": "BossPlatinumShrineShotGfxAlloc",
     "BossPlatinumShrineGfxAlloc3": "BossPlatinumShrineLeftGfxAlloc",

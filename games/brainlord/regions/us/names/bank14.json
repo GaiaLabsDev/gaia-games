@@ -476,7 +476,7 @@
     "1350506": "BossIceCastleDefeatFlash",
     "1350568": "BossIceCastleDrawFlash",
     "1350597": "BossIceCastleMagicHit",
-    "1350711": "BossIceCastleTargetInBoxes",
+    "1350711": "SteerToTargetBySpeedBoxes",
     "1350929": "BossIceCastleEndSpawn",
     "1350988": "BossIceCastleEndSpawnObject",
     "1351218": "BossIceCastleEndSpawnObjectChild",

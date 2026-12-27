@@ -69,7 +69,7 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
   |---|---|---|
   | `$C1:7286` (`enemy_01_stats`) | the enemy record of an object (object +`$18`) | `ArenaOpponentRandom`, `DropHeart` (`EnemyGoldAdd`), `EnemyDropsGold` |
   | `$C5:136D` (`event_list_empty`) | the load event or trigger record of an object (object +`$16`) | `FlagRemovedObjectWait`, `ChestClosedWait`, `ChestOpening`, `ReadSpotObject`, `ReadSpotText`, `SavePointWait`, `HealSpotGfxShare`, `HealSpotActWait` |
-  | `$D4:1534` (`speeds_none`) | a speed table | `ObjectSetSpeedAt`, `JadeObjectsTargetInBoxes`, `JadeLightSub2`, `JadeSpeedTable`, `HarpyBTargetInBoxes`, `BossIceCastleTargetInBoxes`, `LaserTurretPatrol`, `TetsujinWander` |
+  | `$D4:1534` (`speeds_none`) | a speed table | `ObjectSetSpeedAt`, `JadeObjectsTargetInBoxes`, `JadeLightSub2`, `JadeSpeedTable`, `HarpyBTargetInBoxes`, `SteerToTargetBySpeedBoxes`, `LaserTurretPatrol`, `TetsujinWander` |
   | `$C2:0511`, `$C3:6634`, `$C3:76EA`, `$C3:84BD`, `$C3:8E07`, `$C3:939A`, `$C3:9993`, `$C3:AC4B` | an animation from a table | `WoodnorSpawnShotObject`, `PigDrummer3AnimByDirection`, `ArenaPigDrummerAnim`, `ArenaArmoredGiantAnim`, `ArenaKnifeFighterAnim`, `ArenaHunchbackAnim`, `ArenaGhostWarriorAnim`, `ArenaMaceSwingerAnim`, `SpellAnimByDirection` |
   | `$D0:1010`, `$D0:19EC`, `$D1:0000` | an animation list, an animation, graphics | `JadeResetPosition` |
   | `$D4:8AF4` (`tile_frames_148AF4`) | a tile list | `BossAbellRuinsWalk` |
