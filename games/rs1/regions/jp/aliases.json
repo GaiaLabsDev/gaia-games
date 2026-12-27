@@ -549,6 +549,7 @@
     "event_script_0ED8BD": "event_var_b2_clear",
     "event_script_0ED8C3": "event_var_b2_set",
     "event_script_0ED8F3": "event_var96_add2",
+    "event_script_unreferenced_11": "event_song_play_keep",
     "event_tail_flags_f650": "target_flags_f650",
     "event_tail_lead_f550": "target_flags_f550",
     "event_tail_zero_f4b0": "target_flags_f4b0",
