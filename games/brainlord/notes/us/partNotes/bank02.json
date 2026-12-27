@@ -172,7 +172,7 @@
     "HeldSwitchFindDoor": "Object spawned by HeldSwitch.",
     "HpAddOne": "One more HP for the hero unless HP is 0 or already at the most: redraws the HP meter and plays sound 9. Hearts, heal spots, food and the Life jade call it once per point.",
     "HpDraw": "Draws the HP meter of the status display into its copy at $7E:A758: one heart tile per 2 HP of the most (at most 20 HP shown), full, half or empty by the current HP, and keeps the HP drawn in hp_shown.",
-    "HpDrawVram": "VBlank job (VBlankQueuePush) that writes to VRAM, queued by HpDraw, MagicBarFill.",
+    "HpDrawVram": "Vertical blank job queued by HpDraw and MagicBarFill: writes ten tile words from D_arg_ptr2 to VRAM at the word address in $74, with the address stepping after each high byte.",
     "IconsDraw": "Draws the tiles of the icons into the window.",
     "IconsDrawAndUpload": "Draws the icons of up to 16 items of the list at D_arg_ptr1 (IconsDraw) and sends them to video memory, so a shop or item page shows the icons of its items.",
     "IconsDrawNext": "Steps to the next icon.",

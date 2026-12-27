@@ -198,6 +198,7 @@
     "1362895": "Then layer 2 X at $0100",
     "1363377": "Hit timer running: counted down",
     "1363384": "Palette 6: $72 = 5, or 8 when bit 1 is clear",
+    "1363405": "Palette 6 set",
     "1363411": "Palette 4: $72 = 5, or $11 when bit 1 is clear",
     "1372405": "The camera follows it; drawn",
     "1372413": "Hit: EnemyHitStep, sprites uploaded again first when needed",
