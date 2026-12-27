@@ -80,6 +80,7 @@
     "1333558": "Position from before the test move, off the stack",
     "1333569": "Then the real move by its speed",
     "1334577": "Its animation, no upload",
+    "1334594": "Move script fields: 0, then $28",
     "1334601": "+$60 = $20 frames of flight",
     "1334611": "Thrown up: height speed $FD80",
     "1334616": "X speed: $100 + 2 * (0-$7F)",
