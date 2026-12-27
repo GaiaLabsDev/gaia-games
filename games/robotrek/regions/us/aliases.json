@@ -7,6 +7,7 @@
     "binary_008A50": "hdma_tm_008A50",
     "binary_0095C6": "hdma_tm_0095C6",
     "byte_00DC1E": "bit_masks_00DC1E",
+    "byte_08D554": "enemy_drop_table",
     "code_008199": "CheckPause",
     "code_0081FC": "RunTaskQueue",
     "code_008223": "QueueTask",
@@ -301,6 +302,10 @@
     "code_00FE03": "DmaSpriteTiles",
     "code_03A347": "RunWeaponRoutine",
     "code_03AD9C": "AttackWithSlotItem",
+    "code_03FB43": "MapEnemyAfterBattle",
+    "code_03FC2C": "OpenEnemyDrop",
+    "code_03FC7B": "TouchEnemyDrop",
+    "code_03FCA9": "PickEnemyDrop",
     "code_048000": "WaitFrameReadPad",
     "code_0480BA": "EnableNmi",
     "code_0480CB": "DisableNmi",
@@ -431,6 +436,7 @@
     "unk39_04BA1B": "color_math_04BA1B",
     "unk40_08F091": "item_ranges_08F091",
     "unk42_list_03ACA0": "combo_step_routines",
+    "word_08D7CA": "enemy_rare_drops",
     "word_08EA78": "item_icon_offsets"
   }
 }

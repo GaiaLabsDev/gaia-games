@@ -124,7 +124,7 @@
                 "spritemap_ptrs_03CBFB": { "start": 248827, "end": 248839, "type": "spritemap-ptr" },
                 "code_03CC07": { "start": 248839, "end": 259473, "type": "Code" },
                 "enemy_stats": { "start": 259473, "end": 260931, "type": "enemy-stats" },
-                "code_03FB43": { "start": 260931, "end": 261369, "type": "Code" }
+                "MapEnemyAfterBattle": { "start": 260931, "end": 261369, "type": "Code" }
             }
         },
         "map_meta": {
@@ -226,8 +226,8 @@
                 "level_exp": { "start": 577884, "end": 578284, "type": "level-exp" },
                 "growth_curves": { "start": 578284, "end": 578644, "type": "growth-curve" },
                 "byte_08D454": { "start": 578644, "end": 578900, "type": "Byte" },
-                "byte_08D554": { "start": 578900, "end": 579530, "type": "Byte" },
-                "word_08D7CA": { "start": 579530, "end": 579694, "type": "Word" },
+                "enemy_drop_table": { "start": 578900, "end": 579530, "type": "Byte" },
+                "enemy_rare_drops": { "start": 579530, "end": 579694, "type": "Word" },
                 "string_list_08D86E": { "start": 579694, "end": 580135, "type": "&String" },
                 "word_08DA27": { "start": 580135, "end": 580137, "type": "Word" },
                 "string_08DA29": { "start": 580137, "end": 580341, "type": "String" },

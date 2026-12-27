@@ -5,5 +5,9 @@
     "240800": "combo_step_routines",
     "241052": "AttackWithSlotItem",
     "248827": "spritemap_ptrs_03CBFB",
-    "259473": "enemy_stats"
+    "259473": "enemy_stats",
+    "260931": "MapEnemyAfterBattle",
+    "261164": "OpenEnemyDrop",
+    "261243": "TouchEnemyDrop",
+    "261289": "PickEnemyDrop"
 }

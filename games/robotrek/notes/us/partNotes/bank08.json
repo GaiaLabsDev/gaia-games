@@ -1,5 +1,7 @@
 {
     "CountItemsInRanges": "For list A of item_ranges_08F091, counts each item id of each range in the 72 inventory slots at $7E4102 and writes one pair (value from BinToBcd, item id) per id held to $0B86 and on; unused pairs stay $FF0F.",
+    "enemy_drop_table": "Three bytes per battle group, read by PickEnemyDrop: the word of the usual drop, then an offset into enemy_rare_drops for the rare one.",
+    "enemy_rare_drops": "Words of rare enemy drops, two per entry; PickEnemyDrop picks one 1 time in 16.",
     "growth_curves": "Records of 3 words read by GetGrowthValue: a base value (0 = none; negative = handled apart at 0x0BF4B8), a word kept in $0004, and the offset in this bank of a list of byte increments, one per level, summed onto the base (negative = no list). Likely stat growth by level; which stats is open.",
     "InstallPadProfile": "A = address of a pad_profiles entry (bank $0B): fills padHandlers ($0574, one word per button), padMask and padProfileFlags from it.",
     "item_ranges_08F091": "Lists of item id ranges for CountItemsInRanges, 4 bytes apart by index: a flag byte (bit 7 ends the list), the first id, and the id after the last. List 0: $75-$77; list 1: $4E and $74-$79.",

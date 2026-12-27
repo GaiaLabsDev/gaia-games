@@ -417,11 +417,11 @@ After `COP [73]` (warp setup), doors (`#4A` and many `#49` triggers) far-gosub t
 
 ```asm
 COP [73] ( #$0000, #$C175, @code_0786A2, @code_078689 )
-COP [03] ( @code_03FB43 )    ; gosub_far door open FX / state
+COP [03] ( @MapEnemyAfterBattle )    ; gosub_far door open FX / state
 ; … dialog / flags after return …
 ```
 
-`code_03FB43` (`chunk_038000.asm`) plays the open animation / flag choreography and ends the success path with **`COP [04]`**.
+`MapEnemyAfterBattle` (`chunk_038000.asm`) plays the open animation / flag choreography and ends the success path with **`COP [04]`**.
 
 **Pattern B — Screen fade / transition helpers (bank `$04`)**  
 
@@ -457,7 +457,7 @@ code_0C82C2 {
 
 | Count | Target | Purpose |
 |------:|--------|---------|
-| 44 | `code_03FB43` | Shared door/warp open |
+| 44 | `MapEnemyAfterBattle` | Shared door/warp open |
 | 11 | `code_04BF4D` | Transition effect |
 | 5 | `code_0CAC14` | (inn/UI family) |
 | 2 each | `code_0CAC7A`, `0CAC46`, `0C82CA` | Inn / menu |
@@ -477,7 +477,7 @@ code_0C82C2 {
 - **WRAM:** `$02`, `$04` (stack), `$2A`, `$2C`
 - **Actor RAM:** `$7F001C`, `$7F001E`
 - **Source examples:**
-  - `fathers_house/fathers_yard/actor_07863A.asm:13` — door → `@code_03FB43`
+  - `fathers_house/fathers_yard/actor_07863A.asm:13` — door → `@MapEnemyAfterBattle`
   - `hacker_fortress/return_to_quintenix/actor_04E38A.asm:33,42` — fades
   - `native_village/native_inn/actor_07BD34.asm:35,57` — inn helpers
   - `system/actor_0C8000.asm:306` — menu far entry
@@ -516,7 +516,7 @@ Mirrors `[01]`, but restores **bank** as well. Empty `$7F001C` → end actor tic
 
 Epilogue of every far-gosub library routine that must return to a foreign-bank caller:
 
-- Door opener `code_03FB43` (success path)
+- Door opener `MapEnemyAfterBattle` (success path)
 - Fade/transition `code_04BF14` / `04BF32` / `04BF4D`
 - Menu leaves in `actor_0C8000` — many short dialog branches end with bare `COP [04]` because they were entered via `[03]` from another bank:
 
@@ -610,7 +610,7 @@ TRB $06                      ; flash off
 COP [06]                     ; repeat_yield → back to TSB or exit
 ```
 
-Seen throughout cutscenes (`crystal_dream/actor_0CECF0.asm` `code_0CED68` / `0CED8B`), doors (`code_03FB43`), world map FX, etc. Top counts: `#$0020` (37), `#$0003` (31), `#$0004` (20), `#$0008` (16), `#$0010` (14).
+Seen throughout cutscenes (`crystal_dream/actor_0CECF0.asm` `code_0CED68` / `0CED8B`), doors (`MapEnemyAfterBattle`), world map FX, etc. Top counts: `#$0020` (37), `#$0003` (31), `#$0004` (20), `#$0008` (16), `#$0010` (14).
 
 **Pattern B — Credits multi-line wait (`[07]` closer)**  
 

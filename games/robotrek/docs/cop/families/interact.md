@@ -169,8 +169,8 @@ COP [23] ( &code_058ADE )          ; alt for $004C mode
 ; idle…
 
 ; combat/object helper: same handler for both, then clear
-COP [22] ( &code_03FC7B )
-COP [23] ( &code_03FC7B )
+COP [22] ( &TouchEnemyDrop )
+COP [23] ( &TouchEnemyDrop )
 ...
 COP [22] ( #$0000 )
 COP [23] ( #$0000 )
@@ -179,7 +179,7 @@ COP [23] ( #$0000 )
 | Site | Role |
 |------|------|
 | `system/actor_0589D9.asm:18` | Primary + alt with flag/item check in alt path |
-| `system/chunk_038000.asm:14828` | Install same `&code_03FC7B` on both slots |
+| `system/chunk_038000.asm:14828` | Install same `&TouchEnemyDrop` on both slots |
 | `system/chunk_038000.asm:14862` | Clear both with `#$0000` |
 
 | Item | Value |

@@ -4,13 +4,13 @@
 
 ## Overview
 
-Pre-battle setup, in-battle polling, and post-battle result dispatch for scripted enemy encounters. These three opcodes work together with a **battle slot table** (four parallel WRAM arrays at `$7E3E20`–`$7E3ED4`, 30 word slots each) and the `code_03FB43` battle initialization routine. Nearly every boss and overworld enemy actor uses this trio.
+Pre-battle setup, in-battle polling, and post-battle result dispatch for scripted enemy encounters. These three opcodes work together with a **battle slot table** (four parallel WRAM arrays at `$7E3E20`–`$7E3ED4`, 30 word slots each) and the `MapEnemyAfterBattle` battle initialization routine. Nearly every boss and overworld enemy actor uses this trio.
 
 Typical call pattern:
 
 ```asm
     COP [73] ( param, flag_id, @win_handler, @lose_handler )
-    COP [03] ( @code_03FB43 )       ; battle init (common subroutine)
+    COP [03] ( @MapEnemyAfterBattle )       ; battle init (common subroutine)
     COP [44]                        ; solid_on
     ...
     COP [72] ( #08 )                ; poll for battle result
@@ -49,7 +49,7 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 | `code_04FD4E` | Actor self-destruct (unlink from chain, decrement `$56` actor count) |
 | `TestEventFlagLong` | Test story flag (wrapper around `TestEventFlag`) — carry set if flag is set |
 | `WriteEventFlagLong` | Set story flag (wrapper around `WriteEventFlag`) |
-| `code_03FB43` | Battle actor initialization — common subroutine called by `COP [03]` after `[73]` |
+| `MapEnemyAfterBattle` | Battle actor initialization — common subroutine called by `COP [03]` after `[73]` |
 
 ## Family notes
 
@@ -262,12 +262,12 @@ Call `code_04FD4E` to destroy the actor.
 
 ```asm
     COP [73] ( #$0000, #$C175, @code_win, @code_lose )
-    COP [03] ( @code_03FB43 )    ; battle init
+    COP [03] ( @MapEnemyAfterBattle )    ; battle init
     COP [44]                     ; solid_on
     ...idle/patrol loop with COP [72]...
 ```
 
-On first visit: flag `#$C175` is clear → encounter activates. When combat ends: `code_03FB43` routes back, flag gets set, and the actor either jumps to `@code_win` or `@code_lose`.
+On first visit: flag `#$C175` is clear → encounter activates. When combat ends: `MapEnemyAfterBattle` routes back, flag gets set, and the actor either jumps to `@code_win` or `@code_lose`.
 
 On subsequent visits: flag `#$C175` is set → `TestEventFlagLong` returns carry → actor self-destructs.
 
@@ -275,7 +275,7 @@ On subsequent visits: flag `#$C175` is set → `TestEventFlagLong` returns carry
 
 ```asm
     COP [73] ( #$0000, #$0000, $000000, $000000 )
-    COP [03] ( @code_03FB43 )
+    COP [03] ( @MapEnemyAfterBattle )
     COP [44]
     ...
 ```
