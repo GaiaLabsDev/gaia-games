@@ -28,7 +28,7 @@
     "1022040": "item $18 = Phoenix: when it is owned the Stick is not given again",
     "1022047": "item $34 = Red-Hot Stick",
     "1022204": "item $24 = Thunder Ring: owned, the guard steps aside at once",
-    "1022234": "waits while flag $0002 is clear; it is set by the answer 'Okay, wait' (se_npc_mermaid_guard_west_script_0F99B6)",
+    "1022234": "waits while flag $0002 is clear; it is set by the answer 'Okay, wait' (se_npc_mermaid_guard_west_answer_wait)",
     "1022743": "flag $0506 is set by the Big Pearl dolphin when he has taken the Pearl in the dream",
     "1022749": "item $1C = Dream Rod, it must be equipped",
     "1022761": "A07S04 at pixel ($50,$200): the dream",
