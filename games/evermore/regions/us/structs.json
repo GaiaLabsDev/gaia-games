@@ -744,5 +744,7 @@
     "Script3CPlaceCharacterFlags": { "parent": "Script", "discriminator": 60, "types": [ "Word", "Word", "Byte", "Byte" ] },
     "ScriptBAPlaceCharacter": { "parent": "Script", "discriminator": 186, "types": [ "Byte", "Byte", "Byte" ] },
     "ScriptC2AddCharacterSpawner": { "parent": "Script", "discriminator": 194, "types": [ "Byte", "Byte", "Byte" ] },
-    "SizedFile": { "types": [ "SizeOfNext" ] }
+    "SizedFile": { "types": [ "SizeOfNext" ] },
+    "GlobalScriptTableOffset": { "types": [ "FromMapScriptTable" ] },
+    "FontOffsets": { "types": [ "FontOffset", "FontOffset" ] }
 }
