@@ -1,5 +1,9 @@
 {
     "495568": "hdma_screens_078FD0",
+    "497788": "pal_anim_loop_header",
+    "497791": "PalAnimLoopActor",
+    "497829": "tile_anim_loop_header",
+    "497832": "TileAnimLoopActor",
     "497999": "hdma_indirect_07994F",
     "498009": "hdma_m7sel_079959",
     "504268": "circle_half_widths",

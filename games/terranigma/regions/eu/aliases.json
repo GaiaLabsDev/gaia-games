@@ -1,5 +1,8 @@
 {
   "unreleased": {
+    "actor_header_04A129": "start_actor_header",
+    "actor_header_fb_07987C": "pal_anim_loop_header",
+    "actor_header_fb_0798A5": "tile_anim_loop_header",
     "binary_000000": "packed_000000",
     "binary_001834": "packed_001834",
     "binary_00303B": "packed_00303B",
@@ -1698,6 +1701,7 @@
     "code_00FA65": "ActorUnpackFirst",
     "code_00FB5A": "ActorUnpackSecond",
     "code_00FCD2": "ActorUploadVram",
+    "code_04A12E": "StartActorInit",
     "code_068236": "RandomNext",
     "code_0683BE": "LzUnpack",
     "code_0684B9": "LzUnpackRamOrVram",
@@ -1715,13 +1719,17 @@
     "code_069010": "MapMetaStart",
     "code_06902C": "MapMetaGoto",
     "code_0690E7": "MapMetaReadPointer",
+    "code_07987F": "PalAnimLoopActor",
+    "code_0798A8": "TileAnimLoopActor",
     "code_0D855D": "MapFlagPatches",
     "code_0D8756": "SceneAreaFind",
     "code_0D8DF8": "MapTileSetA",
     "code_0D8ED6": "MapTileSetB",
     "code_0DDABD": "item_effect_rts_targets",
+    "code_10F88D": "PlayerStandByFacing",
     "code_1990D5": "text_1990D5",
     "text_1680A6": "actor_header_1680A6",
-    "tile_anims_1D_more": "tile_anims_1D"
+    "tile_anims_1D_more": "tile_anims_1D",
+    "tile_trigger_19E105": "tile_triggers_none"
   }
 }

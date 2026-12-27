@@ -3,8 +3,8 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "0a8447adb5e85ca15a217f634a148384942de215",
-  "core": {"version":"1.0.24","build":"73dff4fe"},
+  "folder": "5d1a62830e4d49ac7f26b8cce8eb05a73d646ad2",
+  "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
@@ -12,24 +12,24 @@
   "verified": {"bytes":3909054,"byTrace":107107,"byReference":3598533,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 41720,
+    "bytes": 42833,
     "of": 4181240,
-    "units": 802,
+    "units": 906,
     "ofUnits": 26186,
-    "code": {"bytes":1035,"of":369984},
-    "data": {"bytes":40685,"of":3811256},
-    "missing": {"name":25047,"note":25145,"thinNote":69,"comments":2015},
+    "code": {"bytes":1111,"of":369984},
+    "data": {"bytes":41722,"of":3811256},
+    "missing": {"name":24942,"note":25040,"thinNote":69,"comments":2015},
     "thin": 7,
     "onlyName": 114,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1081,"of":24936},
-    "described": {"blocks":102,"ofBlocks":143,"routines":133,"ofRoutines":9323},
+    "named": {"labels":1186,"of":24936},
+    "described": {"blocks":102,"ofBlocks":143,"routines":137,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974766,"mapped":961782,"verified":820059,"named":1081,"of":24936,"noted":133,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":40834,"documented":35501},
+    "system": {"bytes":974766,"mapped":961782,"verified":820059,"named":1186,"of":24936,"noted":137,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":37944,"documented":36614},
     "unsorted": {"bytes":3117770,"mapped":3117770,"verified":2987227,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":3220}
   },
   "lists": {
@@ -170,14 +170,9 @@
       {"name":"filler_3F0000","bytes":32768,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"}
     ],
     "undocumented": [
-      {"name":"tile_trigger_19E105","at":1696005,"bytes":1,"why":"no name of its own; no part note","refs":1013},
-      {"name":"actor_header_04A129","at":303401,"bytes":5,"why":"no name of its own; no part note","refs":903},
-      {"name":"actor_header_fb_07987C","at":497788,"bytes":3,"why":"no name of its own; no part note","refs":543},
       {"name":"code_0487C1","at":296897,"bytes":13,"why":"no name of its own; no part note","refs":427},
       {"name":"binary_24C000","at":2408448,"bytes":140,"why":"no name of its own; no part note","refs":288},
       {"name":"palette_0E2A0C","at":928268,"bytes":14080,"why":"no name of its own; no part note","refs":245},
-      {"name":"actor_header_fb_0798A5","at":497829,"bytes":3,"why":"no name of its own; no part note","refs":233},
-      {"name":"code_10F88D","at":1112205,"bytes":10,"why":"no name of its own; no part note","refs":192},
       {"name":"palette_2D45E6","at":2967014,"bytes":4992,"why":"no name of its own; no part note","refs":142},
       {"name":"sprite_frame_2A8802","at":2787330,"bytes":24,"why":"no name of its own; no part note","refs":126},
       {"name":"LzUnpack","at":426942,"bytes":22,"why":"no part note","refs":114},
@@ -269,7 +264,12 @@
       {"name":"code_0EFCE5","at":982245,"bytes":6,"why":"no name of its own; no part note","refs":27},
       {"name":"actor_header_088038","at":557112,"bytes":5,"why":"no name of its own; no part note","refs":27},
       {"name":"actor_header_0C81E7","at":819687,"bytes":5,"why":"no name of its own; no part note","refs":27},
-      {"name":"packed_0C5513","at":808211,"bytes":968,"why":"no name of its own; no part note","refs":26}
+      {"name":"packed_0C5513","at":808211,"bytes":968,"why":"no name of its own; no part note","refs":26},
+      {"name":"tiles_1DABC3","at":1944515,"bytes":640,"why":"no name of its own; no part note","refs":26},
+      {"name":"code_05E313","at":385811,"bytes":216,"why":"no name of its own; no part note; 0 of 81 instructions have a comment, the floor is 11","refs":26},
+      {"name":"code_0FC558","at":1033560,"bytes":54,"why":"no name of its own; no part note; 0 of 19 instructions have a comment, the floor is 3","refs":26},
+      {"name":"code_0586BB","at":362171,"bytes":13,"why":"no name of its own; no part note","refs":26},
+      {"name":"actor_header_159410","at":1414160,"bytes":5,"why":"no name of its own; no part note","refs":26}
     ],
     "thinNotes": [
       {"name":"CopSetAnimationAndMotion","at":41438,"bytes":34,"why":"the note has 12 word(s), the floor is 15","refs":1},
