@@ -514,7 +514,7 @@
     "NpcPath_Right": "Path bytes $4x: steps right. Path byte handler: $CA holds the current path byte (set by NpcPathStep); its low nibble is the count or argument, zero skips the step.",
     "NpcPath_RunAll": "Runs four NPC paths per call: three NpcPathStep calls and the one it falls into, which goes on through the 31 NPC slots (0 to $1E).",
     "NpcPath_Skip": "NPC path bytes that do nothing.",
-    "NpcPath_Special": "Path bytes $00-$0F (handler 0): $CA, the current path byte from NpcPathStep, picks the special action (2 is tested first).",
+    "NpcPath_Special": "Path bytes $00-$0F (handler 0): $CA, the current path byte from NpcPathStep, picks the special action, and only 2 does anything: the word after the path position ($7E:A400 + $C0 + 1, the two bytes that follow) becomes the NPC's place (npcX/npcY), and the low nibble of its $1165 byte goes up by 3. Other values return at once.",
     "NpcPath_Up": "Path bytes $2x: steps up. Path byte handler: $CA holds the current path byte (set by NpcPathStep); its low nibble is the count or argument, zero skips the step.",
     "NpcPathStep": "Runs the path of one NPC ($7E, 0 to $1E; wraps to 0) per call. Skipped when $1165,X bit 6 is set or $143E,X bits 2-3 are clear. The path is 16 bytes per NPC at $7E:A400; the high nibble of the current byte picks the handler in npc_path_handlers. $CA: the path byte it hands to the handler.",
     "NpcsDrawAll": "Draws the 31 NPCs ($00 = 0 to $1E) with NpcDraw; each one uses 4 sprites at $1A00 + index * 16.",
