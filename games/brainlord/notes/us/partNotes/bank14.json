@@ -158,7 +158,7 @@
     "BossPlatinumShrineLeftSplit": "Blinks for $40 frames, then wanders with random speeds (BossPlatinumShrineRandomSpeed) until both shots are gone (+$52 = 0), then LeftReturn.",
     "BossPlatinumShrineMove": "Moves in the 4-way direction +$68 with the speed table $1834 (standing still at HP 0); clears +$6A when it runs into something.",
     "BossPlatinumShrineObject": "Object spawned by BossPlatinumShrine.",
-    "BossPlatinumShrineOwnerHp": "Loads the HP of the object in +$50.",
+    "BossPlatinumShrineOwnerHp": "HP of the owner object +$50, for the upper part of the platinum shrine boss. The code after it is that part's end: explosions, then 12 parts at once, a wait of $500 frames, and it is gone.",
     "BossPlatinumShrineParent52Dec": "Lowers +$52 of the object in +$40.",
     "BossPlatinumShrineParentFrameOffset": "Reads the current frame of the parent (+$50); its entry +$54 holds signed x and y bytes that are added, with 8, to +speed_x and +speed_y; +$60 = 1 and +$61 = the x byte.",
     "BossPlatinumShrinePartPlace": "Places a part at angle A + +$52 (of 12) from the animation frame.",
