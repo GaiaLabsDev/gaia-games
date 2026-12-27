@@ -1,0 +1,3 @@
+{
+    "door_exit": { "types": [ "Byte", "Byte", "Byte", "Byte", "Word", "Word" ] }
+}

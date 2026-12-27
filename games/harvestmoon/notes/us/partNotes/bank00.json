@@ -1,0 +1,3 @@
+{
+    "door_exits": "Exits of the doors and screen edges, 59 records of 8 bytes, indexed by the door id that the scene door list at [$0D] gives for $0878 (code at $80:9AA6-9C56). Byte 0 is the target scene, written to $098B; byte 1 is not read there; byte 2 goes to $92 and, when not 0, calls $80:A5E1; byte 3 holds conditions: bit 0 adds the season ($7F:1F19) to the scene, bit 6 picks other scenes on certain days ($7F:1F1B), bits 1 and 2 shut the door from or before hour 17 ($7F:1F1C), bits 3, 4 and 5 test $7F:1F1A, bit 7 tests $0196 bit 4. The two words are the X and Y where the player appears ($017D, $017F)."
+}

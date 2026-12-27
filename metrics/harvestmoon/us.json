@@ -3,33 +3,33 @@
   "game": "harvestmoon",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "41bfe469389d2611455fe34bc7edfa62570d684b",
+  "folder": "bc6c673d6f678a13ae6c7704464e50c5311ea393",
   "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"a64a5634429a4f5341868a40c220d7be89fda70a","size":2097152},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":85818,"of":2097152,"binary":2011334},
-  "verified": {"bytes":77412,"byTrace":40633,"byReference":36699,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "mapped": {"bytes":86290,"of":2097152,"binary":2010862},
+  "verified": {"bytes":77884,"byTrace":40633,"byReference":37171,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 0,
-    "of": 85738,
-    "units": 0,
-    "ofUnits": 758,
+    "bytes": 472,
+    "of": 86210,
+    "units": 1,
+    "ofUnits": 759,
     "code": {"bytes":0,"of":85734},
-    "data": {"bytes":0,"of":4},
+    "data": {"bytes":472,"of":476},
     "missing": {"name":758,"note":758,"thinNote":0,"comments":436},
     "thin": 0,
     "onlyName": 0,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":0,"of":8338},
+    "named": {"labels":1,"of":8340},
     "described": {"blocks":0,"ofBlocks":64,"routines":0,"ofRoutines":762},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":2097072,"mapped":85738,"verified":77332,"named":0,"of":8338,"noted":0,"routines":762,"reviewed":0,"parts":384,"unnamedRefs":2715,"documented":0}
+    "system": {"bytes":2097072,"mapped":86210,"verified":77804,"named":1,"of":8340,"noted":0,"routines":762,"reviewed":0,"parts":386,"unnamedRefs":2732,"documented":472}
   },
   "lists": {
     "disputed": [],
@@ -155,7 +155,7 @@
     {"trace":"us-play-warp2.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
-    "vvvvvvvvvvvvvvvvvvvvv..............vvvvvvvvvvvv.................vtttvvttvtv.......vvvvvvvv........vv..vvv.......................",
+    "vvvvvvvvvvvvvvvvvvvvv......v.......vvvvvvvvvvvv.................vtttvvttvtv.......vvvvvvvv........vv..vvv.......................",
     "vvvvv.vvvttttttttttvvvvvv................vvvvvvvvvvvvv..........vvvvvvv..vvv.........vvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvv.....",
     "vvvvvvvvvv.v..............v.vv..vvvv.vvvv.......................vvvvvvvv........................................................",
     "................................................................................................................................",
