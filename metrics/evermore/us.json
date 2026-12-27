@@ -3,13 +3,13 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "7412f7c6405ce6ad920b557f1fc9446a589528ae",
+  "folder": "931e0647379fa5fc02665d8b929f2ec2d59857b7",
   "core": {"version":"1.0.24","build":"73dff4fe"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":2104449,"of":3145728,"binary":1041279},
-  "verified": {"bytes":848890,"byTrace":0,"byReference":848810,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":860570,"byTrace":0,"byReference":860490,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 74323,
@@ -28,7 +28,7 @@
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":2104369,"verified":848810,"named":822,"of":40249,"noted":76,"routines":1530,"reviewed":0,"parts":2712,"unnamedRefs":43654,"documented":74323}
+    "system": {"bytes":3145648,"mapped":2104369,"verified":860490,"named":822,"of":40249,"noted":76,"routines":1530,"reviewed":0,"parts":2712,"unnamedRefs":43654,"documented":74323}
   },
   "lists": {
     "disputed": [],
@@ -41,7 +41,6 @@
     "conflicts": [],
     "unreferencedData": [
       {"name":"maptilereflow_2E1860","at":3020896,"bytes":13824},
-      {"name":"binary_1CC322","at":1884962,"bytes":11680},
       {"name":"res_051800","at":333824,"bytes":8154},
       {"name":"res_0537DC","at":341980,"bytes":7550},
       {"name":"res_1C9387","at":1872775,"bytes":7135},
@@ -139,7 +138,8 @@
       {"name":"binary_27AA31","at":2599473,"bytes":1906},
       {"name":"res_28EE1A","at":2682394,"bytes":1899},
       {"name":"res_27B1A8","at":2601384,"bytes":1879},
-      {"name":"res_268CE8","at":2526440,"bytes":1833}
+      {"name":"res_268CE8","at":2526440,"bytes":1833},
+      {"name":"binary_27827F","at":2589311,"bytes":1833}
     ],
     "mixedFillers": [],
     "undocumented": [
@@ -334,7 +334,7 @@
       {"name":"code_0C9DFA","at":826874,"bytes":9,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":4924,"bytes":597253},
+  "unreferenced": {"places":4923,"bytes":585573},
   "traces": [],
   "cells": [
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvttvvvvv..tttttt............................",
@@ -365,7 +365,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv........tttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttttttttttttttttt........",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttttttttt...............",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..............tttttttttttttttttttttttt..........tttttttttttttttttttttttttttttt",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..............tttttttttttttttttttttttt..........vvvvvvvvvvvvvvvvvvvvvvtttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttt..tttttttttttttttttttttt.ttttttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.............tttttttttttttttttttttttttttttttttttttttttt..tttttttttttttttt....",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.................ttttttttttttttttttt..tttttttttttttttttttt.tttttttttttttttt.....v",
