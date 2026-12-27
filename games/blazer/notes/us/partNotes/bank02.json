@@ -458,7 +458,7 @@
     "ms_npc_girl_race_starter_talk": "Talk: checks the jockeys $D4, $EF and $F0, then the track $E9. A jockey missing: not all members are ready (loc_021B69); no track: the track is not finished (loc_021B6E).",
     "ms_npc_girl_race_starter_talk_ready": "Everyone ready: the track is finished; sets flag $0002.",
     "ms_npc_girl_race_starter_talk_start": "At the start line: \"on your mark\"; sets flag $0001 (the race starts), then the short talk.",
-    "ms_npc_girl_race_starter_talk_started": "Talk during the race: \"All right!\"",
+    "ms_npc_girl_race_starter_talk_started": "Talk during the race: the line \"All right!\". Two more entry points after it give the members line and the track line.",
     "ms_npc_grandma_magic_demo": "Grandma $EA: shows her magic to the hero.\n\nWhen: placement script (type $14); COP 3B captive until lair record $EA (top of Snow Mountain, Undead Caribou).\nSees: before the release the shared plea; after it ms_npc_grandma_magic_demo_released (puff, talk handler ms_npc_grandma_magic_demo_talk, blocked tiles). The talk handler says 'Oh honey, I can still use magic. Look!' and COP 27 continues at ms_npc_grandma_magic_demo_warp: a puff is spawned relative to her (COP B2), sound $4E, the hero's x is written to $0100 and the script waits 225 frames (COP 03 / 04), sound $4E again, the hero is put at ($0020,$01A0) and 'You see?' is shown.\nWhy: the hero is moved by the magic; the position is written straight into player_actor.\nIn: X = D = slot $06.\nOut: RTL.\nClobbers: A, Y.",
     "ms_npc_grandma_magic_demo_released": "Released: the appear puff, the talk handler, tiles blocked, the entry kept here.",
     "ms_npc_grandma_magic_demo_talk": "Talk: she can still use magic, \"Look!\", then the warp.",
