@@ -1,5 +1,7 @@
 {
   "unreleased": {
+    "actor_03E7B2": "battle_enemy_steps_2B",
+    "actor_03E85B": "battle_enemy_steps_2C",
     "actor_04B763": "map_effect",
     "actor_0BD8F4": "player_actor",
     "actor_0BF754": "enemy_wanderer",
