@@ -44,7 +44,7 @@
     "ArmoredGiantAnimByDirection": "Starts the animation of table $82 for the direction $60.",
     "ArmoredGiantAttack": "Plays the attack animation (armored_giant_attack_anims), with armored_giant_attack_boxes on its second frame, then walks on.",
     "ArmoredGiantAttackStart": "Reached from ArmoredGiantFrame (JML) when the player is in the attack reach box: starts armored_giant_attack_anims for its direction and sets ArmoredGiantAttack as the handler.",
-    "ArmoredGiantFrame": "Every frame: far away, jades, drawing, hits.",
+    "ArmoredGiantFrame": "The armored giant's frame handler: removed when far away, drawn, and on a hit it takes EnemyHitStep. While +$68 counts down it only wanders; after that it attacks when the player is in the reach box of its direction. A new direction gives it a new animation; its hit checks follow.",
     "ArmoredGiantGuard": "An attack on its armour (not the box for its direction) does no harm: it turns to face the player with the guard animation for $40 frames, then turns back and walks on (ArmoredGiantFrame).",
     "ArmoredGiantHitChecks1": "When not flashing: tests magic and the shield on armored_giant_body_box and hits the player, then tests attacks and magic on the box for the direction in +$60.",
     "ArmoredGiantHitChecks1NoSheets": "ArmoredGiantHitChecks1 with sheets_queued at $FF, then restores it.",
