@@ -574,7 +574,7 @@
     "ms_npc_snail_old_man_child_talk": "Talk: the old man was a child half a year ago.",
     "ms_npc_snail_vehicle": "Snail $F7: the boy's snail.\n\nWhen: placement script (type $1D, tile ($1F,$19)); COP 3B captive until lair record $F7 (the ice hill, Purple Wizards).\nSees: plea; after the release ms_npc_snail_vehicle_released: puff, talk handler ms_npc_snail_vehicle_talk ('Week, week!', sets scene flag $0003), blocked tiles; the script waits for flag $0003 to be set and then cleared (the boy answers), plays animation $18 and sets the talk handler ms_npc_snail_vehicle_talk_go ('Let's go!', then the handler becomes ms_npc_snail_vehicle_talk_riding 'This is our vehicle.') whose COP 27 continues at ms_npc_snail_vehicle_ride, a walking loop (animations $1C, $1D, $1B with flip X) for ever.\nWhy: the snail starts the little scene in which the boy answers and leaves.\nIn: X = D = slot $0F.\nOut: loops for ever.\nClobbers: A.",
     "ms_npc_snail_vehicle_released": "Released: the appear puff, the \"Week, week!\" talk, tiles blocked; waits for flag $0003 and then for flag $0003 to clear, then animation $18 and the \"Let's go!\" talk.",
-    "ms_npc_snail_vehicle_ride": "Tiles opened; walks its round for ever (animations $1C, $1D, $1B).",
+    "ms_npc_snail_vehicle_ride": "Tiles opened (COP 16); then the snail walks its round for ever: animation $1C, then $1D seven and $1B eleven times unflipped, $1D nine and $1C six times flipped, $1D twice and $1C four times unflipped, and again.",
     "ms_npc_snail_vehicle_talk": "Talk: \"Week, week!\"; sets flag $0003.",
     "ms_npc_snail_vehicle_talk_go": "Talk: \"Let's go!\", then the \"our vehicle\" talk and the ride.",
     "ms_npc_snail_vehicle_talk_riding": "Talk while riding: this is our vehicle.",
