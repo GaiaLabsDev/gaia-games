@@ -1,7 +1,7 @@
 // What npm start <game> says to do next: the trend, the numbers, whether a region may be ported, what a request unparks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layoutLine, nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
+import { closingLine, feedbackLines, layoutLine, nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
 
 const entry = (date, mapped, verified, named) => ({ date, stage: 'started', mapped, of: 1000, verified, named, labels: 100 });
 const report = (more = {}) => ({ stage: 'started', mapped: { bytes: 960, of: 1000 }, verified: { bytes: 900, disputed: 0 }, traces: ['t.json'], lists: { unreferencedData: [] }, ...more });
@@ -39,4 +39,24 @@ test('database files out of their layout are named with json --format; none, no 
     assert.equal(layoutLine(undefined, 'iog', 'us'), null);   // a build of analysis without layoutDifferences
     assert.equal(layoutLine([{ file: 'overrides.json', before: 120, after: 40 }], 'iog', 'jp'),
         'Not in their layout: overrides.json (120 -> 40 lines). Before other changes: npm run json -- --format --game=iog --region=jp, then commit that alone');
+});
+
+test('the Feedback block lists open entries and the answers of the tools since the last commit', () => {
+    const text = '# Feedback\n\n- [ ] F1 (2026-12-20, us, pitfall) `blocks`: lost a label\n  What happened.\n  Kit (2026-12-21, planned): old answer.\n  Kit (2026-12-27, user): passed on.\n- [x] F2 (2026-12-20, all, idea) closed long ago\n  Kit (2026-12-21, noted): x\n- [x] F3 (2026-12-26, jp, concern) closed today\n  Kit (2026-12-27, done): repaired in dev.\n';
+    assert.deepEqual(feedbackLines(text, '2026-12-27'), [
+        '  F1 pitfall us: `blocks`: lost a label',
+        '    Kit (2026-12-27, user): passed on.',
+        '  F3 closed, concern jp: closed today',
+        '    Kit (2026-12-27, done): repaired in dev.',
+    ]);
+    assert.equal(feedbackLines(text, null).filter(l => l.startsWith('    Kit')).length, 4);
+    assert.deepEqual(feedbackLines('# Feedback\n', '2026-12-27'), []);
+});
+
+test('the closing line asks for feedback before stopping, and for concerns with their command', () => {
+    const line = closingLine('iog', 0);
+    assert.match(line, /Before you stop, and after you took back a change of your own: write feedback, one entry per topic/);
+    assert.match(line, /npm run feedback iog -- new concern "<title>" "<what you saw, what you would do>"/);
+    assert.match(line, /npm run feedback iog -- note F<n>/);
+    assert.match(closingLine('iog', 2), /^Do the messages above first\./);
 });

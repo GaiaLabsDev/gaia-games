@@ -90,3 +90,24 @@ test('feedback is written by the mapping agent and answered by the tools agent',
     assert.match(read('feedback'), /- \[ \] F1 \(2026-12-27, jp, pitfall\) `blocks --dry-run`: the dry run hid the lost label\n {2}I read 40 changed labels and missed the one lost\.\n {2}Cost: a take-back\.\n {2}Kit \(2026-12-27, planned\): lost labels first, in phase 4\.\n- \[x\] F2 \(2026-12-27, all, works\) npm run metrics lists\n {2}Saved an hour\.\n {2}Kit \(2026-12-27, noted\): quoted in guide 04\.\n$/);
     assert.equal(git('log', '-1', '--format=%s').trim(), 'feedback: F2 noted');
 }));
+
+test('a concern is feedback; the tools agent may pass it on to User, and a note adds to it below its text', () => local(({ change, read }) => {
+    assert.equal(change('feedback', 'new', ['concern', 'types.json may hold dead entries', 'I saw 40 entries the same as the default.', 'I would drop them after a gate.'], { region: 'us', topic: 'types' }), 'F1');
+    change('feedback', 'note', ['F1', 'Also in jp.']);
+    change('feedback', 'kit', ['F1', 'user', 'a choice for User: drop entries that change nothing?']);
+    assert.throws(() => change('feedback', 'kit', ['F1', 'later', 'x']), /one of planned, request, user/);
+    assert.match(read('feedback'), /- \[ \] F1 \(2026-12-27, us, concern\) `types`: types\.json may hold dead entries\n {2}I saw 40 entries the same as the default\.\n {2}I would drop them after a gate\.\n {2}Note \(2026-12-27\): Also in jp\.\n {2}Kit \(2026-12-27, user\): a choice for User: drop entries that change nothing\?\n$/);
+    change('feedback', 'kit', ['F1', 'done', 'audit lists them now.']);
+    assert.match(read('feedback'), /- \[x\] F1 /);
+}));
+
+test('a second open entry on the same topic is written, with a hint to add a note instead', () => local(({ dir }) => {
+    applyChange(dir, 'feedback', planChange('feedback', 'new', ['friction', 'slow', 'a'], { topic: 'blocks' }, '2026-12-27'));
+    const second = planChange('feedback', 'new', ['idea', 'faster', 'b'], { topic: 'blocks' }, '2026-12-27');
+    assert.equal(applyChange(dir, 'feedback', second), 'F2');
+    assert.deepEqual(second.warnings, ['F1 is open on the same topic (blocks): add to it with note F1 "<text>" instead of a new entry, unless this is another matter']);
+    const other = planChange('feedback', 'new', ['idea', 'x', 'c'], { topic: 'names' }, '2026-12-27');
+    applyChange(dir, 'feedback', other);
+    assert.deepEqual(other.warnings, []);
+    assert.throws(() => planChange('feedback', 'reopen', ['F1', 'x']), /feedback has no reopen/);
+}));
