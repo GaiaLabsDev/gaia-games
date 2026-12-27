@@ -3,45 +3,43 @@
   "game": "evermore",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "aee7a03f5bc8b5b9fd444e3141f611aecde3f7b8",
+  "folder": "4b2879a2c4a7b5e44bbf1bd779f4e4461f8bf7cb",
   "core": {"version":"1.1.0","build":"85954017"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":2970832,"of":3145728,"binary":152197,"opaque":20914,"arrays":1785},
+  "mapped": {"bytes":2971276,"of":3145728,"binary":151753,"opaque":20914,"arrays":1785},
   "rawBlocks": {
     "min": 64,
-    "count": 214,
-    "bytes": 131856,
-    "inner": {"count":27,"bytes":15065,"refs":367}
+    "count": 213,
+    "bytes": 131412,
+    "inner": {"count":26,"bytes":14621,"refs":307}
   },
-  "verified": {"bytes":2574803,"byTrace":610378,"byReference":1964345,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2575229,"byTrace":610378,"byReference":1964771,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 996386,
-    "of": 2970752,
-    "units": 7865,
-    "ofUnits": 28487,
+    "bytes": 996830,
+    "of": 2971196,
+    "units": 7909,
+    "ofUnits": 28531,
     "code": {"bytes":437,"of":121852},
-    "data": {"bytes":995949,"of":2848900},
+    "data": {"bytes":996393,"of":2849344},
     "missing": {"name":20363,"note":20548,"thinNote":12,"comments":716},
     "thin": 0,
     "onlyName": 24,
-    "through": {"pieces":1,"leaves":542,"records":7145,"texts":0},
+    "through": {"pieces":1,"leaves":586,"records":7145,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":927,"of":31308},
+    "named": {"labels":928,"of":31309},
     "described": {"blocks":0,"ofBlocks":62,"routines":76,"ofRoutines":1530},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":3145648,"mapped":2970752,"verified":2574723,"named":927,"of":31308,"noted":76,"routines":1530,"reviewed":0,"parts":2739,"unnamedRefs":34427,"documented":996386}
+    "system": {"bytes":3145648,"mapped":2971196,"verified":2575149,"named":928,"of":31309,"noted":76,"routines":1530,"reviewed":0,"parts":2739,"unnamedRefs":34427,"documented":996830}
   },
   "lists": {
     "disputed": [],
-    "unfit": [
-      {"name":"text_046E62","at":290402,"bytes":2,"why":"the text has no end of its own"}
-    ],
+    "unfit": [],
     "conflicts": [],
     "unreferencedData": [
       {"name":"text_font_1","at":265346,"bytes":3202},
@@ -284,7 +282,6 @@
       {"name":"binary_093A88","at":604808,"bytes":575,"type":"Binary","kind":"binary"},
       {"name":"binary_05555B","at":349530,"bytes":517,"type":"Binary","kind":"binary"},
       {"name":"text_long_word_offsets","at":1176684,"bytes":512,"type":"Binary","kind":"binary"},
-      {"name":"046E64","at":290404,"bytes":444,"type":"Binary","kind":"binary"},
       {"name":"binary_1BE1C9","at":1827273,"bytes":444,"type":"Binary","kind":"binary"},
       {"name":"binary_1B8000","at":1802240,"bytes":422,"type":"Binary","kind":"binary"},
       {"name":"binary_178000","at":1540096,"bytes":410,"type":"Binary","kind":"binary"},
@@ -347,12 +344,12 @@
       {"name":"bit_masks_16","at":43167,"bytes":136,"type":"Word","kind":"array"},
       {"name":"2C82BC","at":2917052,"bytes":135,"type":"Binary","kind":"binary"},
       {"name":"binary_0B8000","at":753664,"bytes":134,"type":"Binary","kind":"binary"},
-      {"name":"10C925","at":1100069,"bytes":134,"type":"Binary","kind":"binary"}
+      {"name":"10C925","at":1100069,"bytes":134,"type":"Binary","kind":"binary"},
+      {"name":"binary_18EF88","at":1634184,"bytes":134,"type":"Binary","kind":"binary"}
     ],
     "rawInner": [
       {"name":"00CAAD","at":51885,"bytes":5556,"type":"Binary","kind":"binary","refs":95,"offsets":56,"fields":[],"stride":null},
       {"name":"00F0F1","at":61681,"bytes":2163,"type":"Binary","kind":"binary","refs":64,"offsets":16,"fields":[418,420,422,424,426,428,430,432,434,436,438,440,442,444,446,448],"stride":null},
-      {"name":"046E64","at":290404,"bytes":444,"type":"Binary","kind":"binary","refs":60,"offsets":42,"fields":[],"stride":null},
       {"name":"binary_0700E0","at":458976,"bytes":88,"type":"Binary","kind":"binary","refs":21,"offsets":21,"fields":[],"stride":4},
       {"name":"binary_0EA889","at":960649,"bytes":1246,"type":"Binary","kind":"binary","refs":19,"offsets":9,"fields":[],"stride":null},
       {"name":"10C925","at":1100069,"bytes":134,"type":"Binary","kind":"binary","refs":16,"offsets":16,"fields":[102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132],"stride":null},
@@ -517,8 +514,8 @@
       {"name":"code_0C9DFA","at":826874,"bytes":9,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":2943,"bytes":58266},
-  "unverified": {"places":12843,"bytes":389269},
+  "unreferenced": {"places":2944,"bytes":58278},
+  "unverified": {"places":12844,"bytes":389287},
   "traces": [
     "us-boot-warps-menus.json"
   ],
@@ -530,7 +527,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.......vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv................................................................",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvttttttt...............vvvtttttttttttttt.v.vtvvvvv.vvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvttttttt...............vvvtttttttttttttt.v.vtvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "............................................................vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     ".vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "ttttttttttttttttttttttttttvvvttvttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
