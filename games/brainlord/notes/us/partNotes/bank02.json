@@ -694,7 +694,7 @@
     "TextUploadUpper": "Writes the header of an upload of the upper half of a character to the list at D_arg_ptr3: the word $0080, the VRAM address in $72 and the length $0010, and moves D_arg_ptr3 past them.",
     "TextWait": "Holds the text for this frame and goes back to the first text state.",
     "TextYesNo": "Opens the box Yes / No.",
-    "TextYesNoSub": "Called only by TextYesNo.",
+    "TextYesNoSub": "Shared end of TextYesNo: clears the text speed counter and returns with the carry clear; TextYesNo jumps and branches here from three places.",
     "TileGfxBitsRotate2": "Rotates one bit left through the two rows at $7E3980 and $7E39A0, X.",
     "TileGfxBitsRotate4": "Rotates one byte column of a tile copy one bit to the left through the four rows at $7E:3980, $39A0, $39C0 and $39E0 (X selects the byte), so the top bit of the first row comes back at the bottom of the last. TileGfxRotateTiles4 calls it to scroll tile pictures.",
     "TileGfxCopy800": "Copies $800 bytes from [arg_ptr1] to [arg_ptr2], from the end.",
