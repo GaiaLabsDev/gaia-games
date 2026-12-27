@@ -25,6 +25,6 @@
     "pixel_masks": "Four lists of 8 words, indexed by (value at $02 / 8) AND 7: masks that fill from the left ($8000, $C000 ... $FF00), and three more forms; the first and the third list are read and stored at +4/+A and +6 of the record at Y. What draws with them is not read.",
     "position_step_4dir": "The same steps as position_step_8dir, diagonals replaced by straight directions. code_0FAC84 calls it with the facing at +$22 of the actor at $4C and a distance of 16.",
     "position_step_8dir": "Steps for 8 directions, clockwise from up: each handler moves the position at $46 (x) / $48 (y) by the distance in $12.",
-    "received_text": "Printed before an amount and the currency name from currency_name_pointers.",
+    "received_text": "Received, then a space: the routine before it adds money to moneyAmounts and, when the amount is 500 or more, prints this, the amount and the currency name from currency_name_pointers.",
     "velocity_by_direction_8dir": "8 handlers of code_0FAD51, picked by $04: each sets the velocity pair $1A (x) / $1C (y) from the speed in $02 (capped by +$64 of the actor), negated (DEC, EOR #$FFFF) in some directions."
 }
