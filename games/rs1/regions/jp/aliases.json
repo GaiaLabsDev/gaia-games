@@ -567,6 +567,7 @@
     "field18EA": "mapArgsPointer",
     "field18EC": "mapObjectSet",
     "field18FD": "npcFacingSaved",
+    "formation_advance_scripts": "formation_bg2_advance_1",
     "loc_005EB7": "EventOp_Next",
     "loc_0060A1": "EventExpr_Next",
     "loc_00BFC7": "FieldCommand_End",
