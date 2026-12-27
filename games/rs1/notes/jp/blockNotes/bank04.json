@@ -19,7 +19,7 @@
     "palette_buffers": "Rotate, save and restore of the two palettes whose addresses are in stripPalette and backdropPalette, and the queue of their rows for upload.",
     "palette_slots": "The palette shadow of the display engine (paletteShadow): claim and free a 32-byte palette, queue it for CGRAM, rotate it, save and restore it from its backup.",
     "sprite_frame_table": "data_09A875 ($09:A875, 1931 bytes, read by event scripts from +$38B on), then sprite_frame_pointers and sprite_frames, the frames that ObjectLoadFrame and SpriteCanvasBuild read, and 1 KB of tables that event scripts read in bank $09 (event_tables_09bc00).",
-    "sprite_frames_fill": "Zeros from the end of the last frame to $09:BBFF.",
+    "sprite_frames_fill": "Zeros from the end of the last sprite frame ($09:BAAF) to $09:BBFF, 336 bytes before the next table: no reference leads into them; they fill the rest of the space that sprite_frames had.",
     "sprite_windows": "Sprite windows: the window pool, node chains, tile records, open and close, layouts and the class 7 moves.",
     "tile_rows": "Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. Each routine has a 4-byte _Entry in front of it.",
     "tilemap_buffers": "The owner map of the VRAM tiles (vramTileOwners: BG tiles from word $0800, sprite tiles from $6C00) and its owner ids: allocate runs and rectangles of tiles, free them, upload into them and turn addresses into tile numbers. The file name is from the first pass, when this was thought to be a tilemap.",
