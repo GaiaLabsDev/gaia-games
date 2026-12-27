@@ -636,6 +636,59 @@
             "additionalProperties": false
           }
         },
+        "unverified": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "kind": {
+                "enum": [
+                  "unreferenced",
+                  "unverified",
+                  "not-followed",
+                  "unfit",
+                  "partly"
+                ]
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "root": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
         "rawBlocks": {
           "type": "array",
           "items": {
@@ -925,6 +978,24 @@
       "additionalProperties": false
     },
     "unreferenced": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "places",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "unverified": {
       "type": "object",
       "properties": {
         "places": {
