@@ -1,0 +1,12 @@
+{
+    "323289": "direct page = 2 bytes of locals; the arguments follow from $0A",
+    "323302": "data bank 0",
+    "323309": "$10: the length; 0 copies nothing",
+    "323316": "MVN counts length - 1",
+    "323321": "$01-$04: MVN dst,src then RTS, built on the stack page",
+    "323337": "Y: destination, X: source",
+    "323341": "$11: the number of 256-byte pieces",
+    "323346": "return address for the RTS of the stub",
+    "323350": "and the stub's address (the direct page) to RTS into",
+    "323363": "no interrupts during a piece"
+}
