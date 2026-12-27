@@ -493,7 +493,7 @@
     "TitleSeqOpenMenu": "Mesen: frames 1301-1357 after Start at 1300.",
     "TitleSeqPresentsZoom": "Zooms the \"Enix Presents\" line in above the emblem (frames 820-862), then the full title; Start skips there (TitleSeqFullTitle).",
     "TitleSeqPresentsZoomStart": "After $60 frames sets the Mode 7 split for the line above the emblem, then TitleSeqPresentsZoom.",
-    "TitleSeqPushStart": "Full title screen with PUSH START (frames 862-1758 with no input).",
+    "TitleSeqPushStart": "Waits on the full title screen: start pressed (TitleSeqPushStartTest) goes on to TitleSeqStartPressed. Its counter +$50 counts down: at $40 it spawns TitleSeqPushStartObject and stops the music; at 0 it turns the IRQs off, sets attract mode and goes on to the demo with TitleSeqToDemo.",
     "TitleSeqPushStartObject": "Object spawned by TitleSeqPushStart, TitleSeqAttractDemo.",
     "TitleSeqPushStartTest": "After $200 frames ($300 once title_start_allowed is set), sets title_start_allowed; carry set when Start is not held.",
     "TitleSeqReloadAfterDemo": "After an attract demo: resets the object lists and queues and loads the Mode 7 title screen again.",

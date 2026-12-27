@@ -316,7 +316,7 @@
     "PersonListAdd": "Adds the byte $72 to the person list at $7E8058 (person_list_length, up to $1C).",
     "PlayerListAdd": "Adds an entry of two words ($72, $74) to the list of steps for the hero at $7E:8078 (player_list_length, at most $D8 bytes; a full list gets an end mark instead), then ends the text routine. Scenes move the hero with it.",
     "PlayerObjectFlagsSet2": "Clears bit 0 and sets bit 1 of player_object_flags, which marks the hero as busy with an object, for example a chest, a switch door or a talk.",
-    "PlayerReachesObject": "Spot in front of the player ($08E2, only while $08EE bit 0 is set) lies on this object.",
+    "PlayerReachesObject": "Carry set when the spot in front of the player lies within 12 pixels of this object on both axes; the spot is the player's position plus the reach_offsets entry of its direction. Tested only while bit 0 of player_object_flags is set; otherwise carry clear.",
     "PlayerRest": "Restores the hero: HP to the most, the poison and numbness bits (14, 15) of player_condition cleared, and of player_flags only bits 1 and 5 kept. Inns, death, revival and the return use it.",
     "PlayerShotFree": "Not called. Sets the handler PlayerShotSlotEmpty.",
     "PlayerShotSlotEmpty": "Empty state of a slot for the hero's shots: clears the object (ObjectClear) and then keeps a handler that does nothing, until a weapon or spell puts a shot there.",
