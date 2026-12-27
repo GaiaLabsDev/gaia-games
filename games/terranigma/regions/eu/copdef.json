@@ -18,8 +18,6 @@
   "Cop31": {"id":49,"parts":["Byte"]},
   "Cop32": {"id":50,"parts":["Byte"]},
   "Cop33": {"id":51,"parts":[]},
-  "Cop36": {"id":54,"parts":["Byte"]},
-  "Cop37": {"id":55,"parts":["Byte"]},
   "Cop38": {"id":56,"parts":["Word"]},
   "Cop41": {"id":65,"parts":["Word","&Code"]},
   "Cop45": {"id":69,"parts":[]},
@@ -245,5 +243,7 @@
   "BranchOnMapTileAt": {"id":66,"parts":["Byte","Byte","Word","&Code"]},
   "BranchIfHasItem": {"id":87,"parts":["Byte","&Code"]},
   "PlayTileAnim": {"id":140,"parts":["Byte"]},
-  "WaitTileAnimEnd": {"id":149,"parts":[]}
+  "WaitTileAnimEnd": {"id":149,"parts":[]},
+  "QueueApuIo3": {"id":54,"parts":["Byte"]},
+  "QueueApuIo2": {"id":55,"parts":["Byte"]}
 }
