@@ -264,7 +264,7 @@
     "MenuIconsDraw16": "Writes the icon palettes (MenuIconsPaletteSet16), then copies the graphics of the 16 entries at arg_ptr1 (menu_small_icons_gfx, or interface_gfx for an empty one).",
     "MenuIconsGfxCopy": "For each of the 5 entries at arg_ptr1, copies the icon graphics (icon_gfx_table) to its place.",
     "MenuIconsPaletteSet": "For each of the 5 entries at arg_ptr1, writes its icon palette (icon_palette_table) into the window copies of icon_window_copies.",
-    "MenuIconsPaletteSet16": "For each of the 16 entries at arg_ptr1, writes its palette (icon_palettes_082100) into the window copies of icon_window_copies16.",
+    "MenuIconsPaletteSet16": "For each of the 16 entries at arg_ptr1, writes its palette (icon_palette_numbers_082100) into the window copies of icon_window_copies16.",
     "MenuStatusWindowSub": "Called only by MenuStatusWindow.",
     "MenuWindowRowsUpload": "Copies the menu window's tiles to the tilemap copy two rows at a time (WindowSaveRow) and queues each upload.",
     "MenuWindowsBlankPairDraw": "A = $1F (blank), then the tile writes of MenuWindowsDigitPairDraw2.",
