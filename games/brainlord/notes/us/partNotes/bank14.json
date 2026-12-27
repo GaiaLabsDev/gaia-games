@@ -247,7 +247,7 @@
     "dragon_raise_head_anim": "The dragon lifts its head from the resting pose towards the player (seen in Mesen2 on entering the dragon room); dragon_lower_head_anim plays the same frames backwards.",
     "dragon_rest_frame": "Sprite frame of the dragon at rest, 20 sprite pieces; the dragon animations in this file show it between their other frames, for 2 or 32 frames each.",
     "dragon_scene_anim": "Blinks between the resting frame and dragon_rest_alt_frame, then plays 12 other frames and holds the last; dragon_scene_end_anim keeps that last frame. Seen 2026-12-27 in its room (see DragonSceneObject).",
-    "DragonDraw": "Draws the dragon, not during a pause.",
+    "DragonDraw": "Draws one object of the dragon with AnimDrawNoUpload, unless the game is paused (pause_a or pause_b set): then it draws nothing. The dragon's routines call it from three places to draw.",
     "DragonFirstAnim": "Plays dragon_raise_head_anim to its end, then dragon_head_raised_anim.",
     "DragonFlag6Anim": "Plays dragon_lower_head_anim to its end, then dragon_rest_anim.",
     "DragonFlag6Wait": "Plays dragon_head_raised_anim until flag 6 is set (text_17F381, the end of the Fire Drake's talk: text_17F043 to text_17F3DB raise Power by 5 and Guard by 10, then set flag 6, and the scene changes to map entry $C6:3067), then dragon_lower_head_anim.",
