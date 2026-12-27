@@ -471,7 +471,7 @@
     "SaveDataNameConfirm": "Draws the entry name (Remeer when +$74 is $F7) and asks \"Is the name … OK?\" (text_name_ok), then SaveDataNameAccepted.",
     "SaveDataNameEntryInput": "Input of the name in the save menu's name entry: the grid input with letters, Cancel deletes a letter, and ending the name (carry set) asks to confirm it (SaveDataNameConfirm); the name is drawn again every 16 frames.",
     "SaveDataNameEntryOpen": "Opens the name entry of a new game (name_entry_menu, window_defs+6E), then SaveDataNameEntryInput.",
-    "SaveDataNothing": "RTL, the target of two branches.",
+    "SaveDataNothing": "A lone RTL, the target of two branches of SaveDataNameEntryInput: with menu answer 4 or 2 (a later menu left all menus or two levels) the name input does nothing this frame.",
     "SaveDataReloadDelay": "Counts down +$44 of the menu object; at 0 it sets scene_reload to $FF, so the scene loads again, and makes MenuIdle the menu handler, which frees the slot.",
     "SaveDataReloadDelaySet": "Set by TitleSeqEnixLogoObject: puts $10 in +$44 of the menu object and makes SaveDataReloadDelay the handler, which reloads the scene once those $10 frames have run.",
     "SaveDataStartFade": "After a save file is chosen: fades out for the frames in +$10, then sets scene_reload so that the game loads, and hands over to the code just after it.",
