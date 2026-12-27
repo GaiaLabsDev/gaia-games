@@ -429,7 +429,7 @@
     "ReadSpot": "Load event type $1D: spawns ReadSpotObject.",
     "ReadSpotObject": "Object spawned by ReadSpot.",
     "ReadSpotReadWait": "Something the player can read only from the sides in its direction mask (read_spot_read_side_masks): when the player acts on it from there, sets player_object_flags bit 1 and goes on with ReadSpotText.",
-    "ReadSpotText": "Starts the text at record +4 as player action 1, then waits again.",
+    "ReadSpotText": "A read spot was read: starts the text of word 4 of its spawn record as hero action 1, then waits again in ReadSpotReadWait.",
     "RiddenPathPlatform": "Load event type $20: a platform on a move script that moves while the player rides it.",
     "RiddenPathPlatformGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
     "RiddenPathPlatformMove": "Follows its move script and carries the player (its movement goes into player_push_x and y); at the end of the script sets +$64 and waits, so it moves again only after the player stepped off and back on.",
