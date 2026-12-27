@@ -11,7 +11,7 @@
     "CameraStepClear": "Clears the camera step in x and y and the screen shake in x and y; RoomLoad, Mode7ScreenLoad and PlayerCameraFollow use it so that the view starts still.",
     "CellTimersStart1": "Spawns the object that changes map cells near the camera when their time is over.",
     "CellTimersStart1Object": "Object spawned by CellTimersStart1.",
-    "CellTimersStart2": "The second kind of it.",
+    "CellTimersStart2": "The second kind of cell timers, started by the room loading unless bit 0 of byte +51 of the room record is set (room_no_cell_timers2): spawns CellTimersStart2Object and clears the timers at $7F:8000 to the end of the bank.",
     "CellTimersStart2Object": "Object spawned by CellTimersStart2.",
     "DoorCellDraw": "Draws cell arg_ptr1 at the BG1 map place of $76.",
     "helmet_icon_palette_numbers": "Icons of category 2, the helmets (items.md): the palette number (0-7) of each 8x8 tile of their icons, one byte a tile, at ((n-1)&$78)*4 + ((n-1)&7)*2 for icon n. icon_palette_table entry 2; IconsDraw and MenuIconsPaletteSet read it.",
