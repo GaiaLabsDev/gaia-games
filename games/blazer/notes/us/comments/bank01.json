@@ -162,6 +162,7 @@
     "67844": "One row: dp$0C cells, x from the left edge",
     "67855": "Source cell: its metatile and collision byte are read here and stored at the destination cell",
     "67867": "X = map offset of the destination cell (dp$16 / $18)",
+    "67885": "Destination x + 16 - scroll x must be below $111, the same for y",
     "67898": "Only cells inside the view (plus a 16-pixel margin) are queued for VRAM",
     "67915": "The new metatile's four tile words into the queue",
     "67978": "and its four VRAM addresses",
