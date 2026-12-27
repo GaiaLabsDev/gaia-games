@@ -1,5 +1,5 @@
 {
-    "binary_1995B4": "Five bytes (03 30 E2 00 00), as binary_18C4DE.",
+    "actor_header_1995B4": "Five bytes (03 30 E2 00 00), as actor_header_18C4DE.",
     "binary_19C330": "10 bytes of $00: unused space.",
     "binary_19FCFA": "Pointers to three variable records (binary_19FD00...), picked by $048E - 1 in code_04FC52, which reads a count byte and an index into binary_04E7BA from each. The records are not read yet.",
     "binary_19FD00": "768 bytes of records ending $FFFF (03 00 2A 02 FF FF, AC 03 01 01 00 02 ...). Read with LDA $@binary_19FD00,X by code of the actor scripts. Not typed: record length not read.",
