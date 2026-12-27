@@ -222,5 +222,10 @@
     "126557": "row times $10 plus $0600: the address shown",
     "126575": "its four hex digits to $7EEA3E",
     "126598": "the window redrawn at once",
-    "126615": "$03AD = $FF"
+    "126615": "$03AD = $FF",
+    "126903": "high nibble of the high byte to $74",
+    "126911": "digits A-F: tile = digit + $E8",
+    "126920": "low nibble of the high byte to $77",
+    "126933": "high nibble of the low byte to $76",
+    "126950": "low nibble of the low byte to $79"
 }
