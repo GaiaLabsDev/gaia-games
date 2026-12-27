@@ -1,10 +1,10 @@
 {
-  "format": 1,
+  "format": 2,
   "game": "terranigma",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "0db10fd6bea8ff4a38b3fc348bc1a152fe66bbe6",
-  "core": {"version":"1.0.22","build":"b22f37dd"},
+  "folder": "a4715ce4fe25fd5a04b167784a8296ba528d326b",
+  "core": {"version":"1.0.22","build":"12f2ccef"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",
   "test": "pass",
@@ -12,20 +12,31 @@
   "verified": {"bytes":80,"byTrace":0,"byReference":0,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": {"with":"eu","bytes":0},
   "documented": {
+    "bytes": 0,
+    "of": 0,
+    "units": 0,
+    "ofUnits": 0,
+    "code": {"bytes":0,"of":0},
+    "data": {"bytes":0,"of":0},
+    "missing": {"name":0,"note":0,"thinNote":0,"comments":0},
+    "thin": 0,
+    "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":0,"of":133},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":0},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": {"with":"eu","shared":0,"conflicts":0},
   "groups": {
-    "system": {"bytes":4194224,"mapped":0,"verified":0,"named":0,"of":133,"noted":0,"routines":0,"reviewed":0,"parts":133,"unnamedRefs":0}
+    "system": {"bytes":4194224,"mapped":0,"verified":0,"named":0,"of":133,"noted":0,"routines":0,"reviewed":0,"parts":133,"unnamedRefs":0,"documented":0}
   },
   "lists": {
     "disputed": [],
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [],
-    "mixedFillers": []
+    "mixedFillers": [],
+    "undocumented": [],
+    "thinNotes": []
   },
   "unreferenced": {"places":0,"bytes":0},
   "traces": [],
