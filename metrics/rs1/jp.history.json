@@ -15,6 +15,7 @@
     {"date":"2026-12-27","folder":"eceaf36f13ecc7bc87a34c78f5fff1ff022db73a","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":755041,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
     {"date":"2026-12-27","folder":"a7511fffd075701bde3b62eb4d7fd59e532dbb5d","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":758625,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
     {"date":"2026-12-27","folder":"f2662c1a23ae1a4a42d7b178c5464a24c7e77905","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":773665,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
-    {"date":"2026-12-27","folder":"f1101726f55482a4f79d07ca475262292c66a1b2","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":790049,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0}
+    {"date":"2026-12-27","folder":"f1101726f55482a4f79d07ca475262292c66a1b2","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":790049,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0},
+    {"date":"2026-12-27","folder":"96c1b215c492b420c024c6b7d3fbe046939499ef","stage":"started","test":"pass","mapped":1048008,"of":1048576,"binary":552,"verified":854049,"disputed":0,"named":4727,"labels":6207,"noted":1613,"routines":1941,"reviewedByPeople":0,"reviewedByAgents":0}
   ]
 }
