@@ -617,7 +617,7 @@
     "172223": "GoldDrawStatus",
     "172415": "GoldDrawWindow",
     "172580": "GoldDrawStatusVram",
-    "172696": "PlayerStartSubVram",
+    "172696": "VramWrite9Words",
     "172825": "window_defs",
     "173125": "MenuDrawItems",
     "173291": "MenuDrawList",

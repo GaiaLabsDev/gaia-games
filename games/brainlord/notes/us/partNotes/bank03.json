@@ -18,7 +18,7 @@
     "ArenaHoldStart": "Start routine of arena move $0A: nothing.",
     "ArenaMoveChase": "Moves 1 and 6: walks towards the opponent, aiming again each $2000 of distance (ArenaChaseStart sets +$66 to $FFFF so it aims at once).",
     "ArenaMoveChoose": "One of 100 moves at random into +$62: a move's share of the group is its chance in percent.",
-    "ArenaMoveChoose2": "As ArenaMoveChoose from the third group of 100.",
+    "ArenaMoveChoose2": "As ArenaMoveChoose, from the third group of 100 moves (after a move) of the fighter's move table: finds the table, adds $C8, chooses a move at random and runs it with ArenaMoveRun.",
     "ArenaMoveFace1": "Moves 5 and 7: after ArenaFaceStart; when the animation ends chooses the next move, then runs move $0B.",
     "ArenaMoveFace3": "Move 2: after ArenaFaceStart; at each end of the animation sound $14, and after the third one move $0B.",
     "ArenaMoveFlee": "Moves 4 and 9: walks away from the opponent until it runs into something or $C0 frames pass.",

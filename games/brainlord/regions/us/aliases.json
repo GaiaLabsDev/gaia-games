@@ -479,6 +479,7 @@
     "PlayerShotsStep3": "AttackBoomerangCurve",
     "PlayerShotsStep4": "AttackBoomerangReturn",
     "PlayerShotsStep5": "AttackBoomerangBounceBack",
+    "PlayerStartSubVram": "VramWrite9Words",
     "PlayerWeaponsStep10": "AttackMorningStarBackStep",
     "PlayerWeaponsStep10Anim": "AttackMorningStarBackAnim",
     "PlayerWeaponsStep10Start": "AttackMorningStarBackStart",

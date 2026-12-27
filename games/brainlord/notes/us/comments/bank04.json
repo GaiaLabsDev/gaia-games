@@ -21,6 +21,7 @@
     "295580": "empties the number tables",
     "295583": "the driver stops and waits for data",
     "295586": "instruments, samples, effects, songs, then the number tables",
+    "295614": "Six sections, 4 bytes each",
     "295616": "six offsets, high byte first",
     "295630": "offset to address: only the upper half of each bank is used",
     "295638": "start of the package $C4:89A4",
