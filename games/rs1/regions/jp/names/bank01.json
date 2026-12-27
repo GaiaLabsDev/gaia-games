@@ -425,7 +425,7 @@
     "84314": "MemCopyFar_Done",
     "84326": "MemReplaceByte_Far",
     "84330": "MemReplaceByte",
-    "84364": "random_table",
+    "84364": "random_table_a",
     "84876": "RandomBelow_Far",
     "84880": "RandomBelow",
     "84958": "window_fill_zero_words",

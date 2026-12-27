@@ -1614,6 +1614,7 @@
     "palette819A": "stripPalette",
     "palette819C": "backdropPalette",
     "palette_fade_steps": "palette_fade_step_table",
+    "random_table": "random_table_a",
     "spriteDescriptorSlots": "spriteSheetSlots",
     "tileSlotBits": "vramOwnerIds",
     "tile_objects": "battle_units",

@@ -687,5 +687,6 @@
   "opening_palette_to_30": { "parent": "opening_step", "discriminator": 253, "types": [] },
   "opening_sprite_start": { "types": [ "Word", "Word" ] },
   "opening_sprite_group": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
-  "city_warp_command": { "types": [ "Byte", "Word" ] }
+  "city_warp_command": { "types": [ "Byte", "Word" ] },
+  "glyph-tile": { "types": [ "Byte", "Byte" ] }
 }

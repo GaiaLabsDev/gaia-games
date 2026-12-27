@@ -8,7 +8,7 @@
     "engine_frame_wait": "The frame wait of the main code: WaitFrame runs the per-frame services and waits for the NMI, WaitForButton waits for a key. Also the IRQ vector, which jumps to the display engine's IrqWrapper, and long entries for load, save and screen clearing.",
     "engine_joypad": "Joypads: ReadJoypads stores JOY1 and JOY2 each frame, and PadAutoRepeat makes the key repeat that menus and text read. SoftRestart, the L+R+Start+Select check, is never reached.",
     "engine_ppu_setup": "PPU registers at start (InitPpuRegisters), the fill of VRAM $5000-$5FFF, and the two OAM buffers that WaitFrame alternates every 16 frames while $0F is set.",
-    "engine_random": "The random numbers of the main code: RandomRange returns a number from $1207 to $1208 (D = $1200). The display engine has its own (RandomBelow, random_table).",
+    "engine_random": "The random numbers of the main code: RandomRange returns a number from $1207 to $1208 (D = $1200). The display engine has its own (RandomBelow, random_table_a).",
     "engine_vblank_nmi": "The NMI, once per frame in vertical blank: it sends the OAM shadow, runs the DMA transfers queued in vblankDmaRequest, starts the HDMA channels and reads the joypads.",
     "event_expressions": "The expressions of event scripts: sub-ops that read operands (constants, RAM, random numbers), compare, add, multiply and divide, and skip the parts of a condition that do not run.",
     "event_interpreter": "The event script interpreter: EventScriptRun starts a script of bank $1D, EventInterpreter_Step reads its ops (set, jump, call a script or a 65816 routine, raise, lower, copy) and hands expressions to event_expressions. Field commands of kinds 9, $0A, $0C and $0E and text command $1E start scripts.",

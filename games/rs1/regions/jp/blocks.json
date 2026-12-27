@@ -86,7 +86,7 @@
         "glyph_tile_marks": {
             "scene": "text",
             "parts": {
-                "glyph_tile_marks": { "start": 4096, "end": 4608, "type": "Word" }
+                "glyph_tile_marks": { "start": 4096, "end": 4608, "type": "glyph-tile" }
             }
         },
         "scene_launch": {
@@ -905,7 +905,8 @@
                 "MemCopyBackward_Done": { "start": 84191, "end": 84285, "type": "Code" },
                 "MemCopyFar_AfterMove": { "start": 84285, "end": 84314, "type": "Code" },
                 "MemCopyFar_Done": { "start": 84314, "end": 84364, "type": "Code" },
-                "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
+                "random_table_a": { "start": 84364, "end": 84620, "type": "Byte" },
+                "random_table_b": { "start": 84620, "end": 84876, "type": "Byte" },
                 "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" }
             }
         },

@@ -329,8 +329,8 @@ Banks $02 and $09 run with DB = $7F, so `$8020` in their code is $7F:8020. Most 
 | Address | Name | Use |
 |---|---|---|
 | `$7F:8020` | `displayFlags` | 1 while a DisplayStart runs; bit 1 (set by the start scripts and display scripts) lets the IRQ write the BG scroll registers |
-| `$7F:8022` | `randomIndexA` | Index into random_table (RandomBelow) |
-| `$7F:8023` | `randomIndexB` | Index into random_table+$100 (RandomBelow) |
+| `$7F:8022` | `randomIndexA` | Index into random_table_a (RandomBelow) |
+| `$7F:8023` | `randomIndexB` | Index into random_table_b (RandomBelow) |
 | `$7F:8024` | `irqFrameCount` | Counted up by the IRQ frame handler, counted down by WaitIrqFrame |
 | `$7F:8026` | `irqEnableCount` | Calls of IrqEnable not yet matched by IrqDisable; the IRQ goes off at 0 |
 | `$7F:8028` | `displayUpdateLock` | Not 0 while OAM, the transfer queue or objects change; the IRQ then skips its uploads |
