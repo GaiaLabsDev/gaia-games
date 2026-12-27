@@ -1493,49 +1493,49 @@
             "scene": "crystal_city_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8228": { "start": 786984, "end": 787182, "type": "map-record" }
+                "crystal_city_01_record": { "start": 786984, "end": 787182, "type": "map-record" }
             }
         },
         "crystal_city_02_map": {
             "scene": "crystal_city_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_82EE": { "start": 787182, "end": 787317, "type": "map-record" }
+                "crystal_city_02_record": { "start": 787182, "end": 787317, "type": "map-record" }
             }
         },
         "crystal_city_03_map": {
             "scene": "crystal_city_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8375": { "start": 787317, "end": 787504, "type": "map-record" }
+                "crystal_city_03_record": { "start": 787317, "end": 787504, "type": "map-record" }
             }
         },
         "crystal_city_04_map": {
             "scene": "crystal_city_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8430": { "start": 787504, "end": 787551, "type": "map-record" }
+                "crystal_city_04_record": { "start": 787504, "end": 787551, "type": "map-record" }
             }
         },
         "crystal_city_05_map": {
             "scene": "crystal_city_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_845F": { "start": 787551, "end": 787635, "type": "map-record" }
+                "crystal_city_05_record": { "start": 787551, "end": 787635, "type": "map-record" }
             }
         },
         "crystal_city_06_map": {
             "scene": "crystal_city_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_84B3": { "start": 787635, "end": 787661, "type": "map-record" }
+                "crystal_city_06_record": { "start": 787635, "end": 787661, "type": "map-record" }
             }
         },
         "crystal_city_07_map": {
             "scene": "crystal_city_07",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_84E7": { "start": 787687, "end": 787839, "type": "map-record" }
+                "crystal_city_07_record": { "start": 787687, "end": 787839, "type": "map-record" }
             }
         }
     },
@@ -1544,35 +1544,35 @@
             "scene": "isthmus_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_84CD": { "start": 787661, "end": 787687, "type": "map-record" }
+                "isthmus_01_record": { "start": 787661, "end": 787687, "type": "map-record" }
             }
         },
         "isthmus_02_map": {
             "scene": "isthmus_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_857F": { "start": 787839, "end": 787952, "type": "map-record" }
+                "isthmus_02_record": { "start": 787839, "end": 787952, "type": "map-record" }
             }
         },
         "isthmus_03_map": {
             "scene": "isthmus_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_85F0": { "start": 787952, "end": 788159, "type": "map-record" }
+                "isthmus_03_record": { "start": 787952, "end": 788159, "type": "map-record" }
             }
         },
         "isthmus_04_map": {
             "scene": "isthmus_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_86BF": { "start": 788159, "end": 788339, "type": "map-record" }
+                "isthmus_04_record": { "start": 788159, "end": 788339, "type": "map-record" }
             }
         },
         "isthmus_05_map": {
             "scene": "isthmus_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8773": { "start": 788339, "end": 788472, "type": "map-record" }
+                "isthmus_05_record": { "start": 788339, "end": 788472, "type": "map-record" }
             }
         }
     },
@@ -1581,7 +1581,7 @@
             "scene": "east_cave_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_87F8": { "start": 788472, "end": 788599, "type": "map-record" }
+                "east_cave_01_record": { "start": 788472, "end": 788599, "type": "map-record" }
             }
         }
     },
@@ -1590,28 +1590,28 @@
             "scene": "last_dungeon_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8877": { "start": 788599, "end": 788755, "type": "map-record" }
+                "last_dungeon_01_record": { "start": 788599, "end": 788755, "type": "map-record" }
             }
         },
         "last_dungeon_02_map": {
             "scene": "last_dungeon_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8913": { "start": 788755, "end": 788909, "type": "map-record" }
+                "last_dungeon_02_record": { "start": 788755, "end": 788909, "type": "map-record" }
             }
         },
         "last_dungeon_03_map": {
             "scene": "last_dungeon_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_89AD": { "start": 788909, "end": 789063, "type": "map-record" }
+                "last_dungeon_03_record": { "start": 788909, "end": 789063, "type": "map-record" }
             }
         },
         "last_dungeon_04_map": {
             "scene": "last_dungeon_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8A47": { "start": 789063, "end": 789134, "type": "map-record" }
+                "last_dungeon_04_record": { "start": 789063, "end": 789134, "type": "map-record" }
             }
         }
     },
@@ -1620,14 +1620,14 @@
             "scene": "crystal_lake_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8A8E": { "start": 789134, "end": 789265, "type": "map-record" }
+                "crystal_lake_01_record": { "start": 789134, "end": 789265, "type": "map-record" }
             }
         },
         "crystal_lake_02_map": {
             "scene": "crystal_lake_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8B11": { "start": 789265, "end": 789453, "type": "map-record" }
+                "crystal_lake_02_record": { "start": 789265, "end": 789453, "type": "map-record" }
             }
         }
     },
@@ -1636,14 +1636,14 @@
             "scene": "altours_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8BCD": { "start": 789453, "end": 789494, "type": "map-record" }
+                "altours_01_record": { "start": 789453, "end": 789494, "type": "map-record" }
             }
         },
         "altours_02_map": {
             "scene": "altours_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8BF6": { "start": 789494, "end": 789629, "type": "map-record" }
+                "altours_02_record": { "start": 789494, "end": 789629, "type": "map-record" }
             }
         }
     },
@@ -1652,14 +1652,14 @@
             "scene": "yeoville_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8C7D": { "start": 789629, "end": 789746, "type": "map-record" }
+                "yeoville_01_record": { "start": 789629, "end": 789746, "type": "map-record" }
             }
         },
         "yeoville_02_map": {
             "scene": "yeoville_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8CF2": { "start": 789746, "end": 789872, "type": "map-record" }
+                "yeoville_02_record": { "start": 789746, "end": 789872, "type": "map-record" }
             }
         }
     },
@@ -1668,28 +1668,28 @@
             "scene": "mt_scurve_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8D70": { "start": 789872, "end": 790027, "type": "map-record" }
+                "mt_scurve_01_record": { "start": 789872, "end": 790027, "type": "map-record" }
             }
         },
         "mt_scurve_02_map": {
             "scene": "mt_scurve_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8E0B": { "start": 790027, "end": 790197, "type": "map-record" }
+                "mt_scurve_02_record": { "start": 790027, "end": 790197, "type": "map-record" }
             }
         },
         "mt_scurve_03_map": {
             "scene": "mt_scurve_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8EB5": { "start": 790197, "end": 790367, "type": "map-record" }
+                "mt_scurve_03_record": { "start": 790197, "end": 790367, "type": "map-record" }
             }
         },
         "mt_scurve_04_map": {
             "scene": "mt_scurve_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_8F5F": { "start": 790367, "end": 790560, "type": "map-record" }
+                "mt_scurve_04_record": { "start": 790367, "end": 790560, "type": "map-record" }
             }
         }
     },
@@ -1698,70 +1698,70 @@
             "scene": "melvir_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9020": { "start": 790560, "end": 791041, "type": "map-record" }
+                "melvir_01_record": { "start": 790560, "end": 791041, "type": "map-record" }
             }
         },
         "melvir_02_map": {
             "scene": "melvir_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9201": { "start": 791041, "end": 791251, "type": "map-record" }
+                "melvir_02_record": { "start": 791041, "end": 791251, "type": "map-record" }
             }
         },
         "melvir_03_map": {
             "scene": "melvir_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_92D3": { "start": 791251, "end": 791406, "type": "map-record" }
+                "melvir_03_record": { "start": 791251, "end": 791406, "type": "map-record" }
             }
         },
         "melvir_04_map": {
             "scene": "melvir_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_936E": { "start": 791406, "end": 791707, "type": "map-record" }
+                "melvir_04_record": { "start": 791406, "end": 791707, "type": "map-record" }
             }
         },
         "melvir_05_map": {
             "scene": "melvir_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_949B": { "start": 791707, "end": 791763, "type": "map-record" }
+                "melvir_05_record": { "start": 791707, "end": 791763, "type": "map-record" }
             }
         },
         "melvir_06_map": {
             "scene": "melvir_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_94D3": { "start": 791763, "end": 791940, "type": "map-record" }
+                "melvir_06_record": { "start": 791763, "end": 791940, "type": "map-record" }
             }
         },
         "melvir_07_map": {
             "scene": "melvir_07",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_96DC": { "start": 792284, "end": 792453, "type": "map-record" }
+                "melvir_07_record": { "start": 792284, "end": 792453, "type": "map-record" }
             }
         },
         "melvir_08_map": {
             "scene": "melvir_08",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9785": { "start": 792453, "end": 792752, "type": "map-record" }
+                "melvir_08_record": { "start": 792453, "end": 792752, "type": "map-record" }
             }
         },
         "melvir_09_map": {
             "scene": "melvir_09",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_98B0": { "start": 792752, "end": 792911, "type": "map-record" }
+                "melvir_09_record": { "start": 792752, "end": 792911, "type": "map-record" }
             }
         },
         "melvir_10_map": {
             "scene": "melvir_10",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FA88": { "start": 817800, "end": 817920, "type": "map-record" }
+                "melvir_10_record": { "start": 817800, "end": 817920, "type": "map-record" }
             }
         },
         "melvir_11_map": {
@@ -1769,7 +1769,7 @@
             "origin": "map_stream_16_8000",
             "parts": {
                 "map_record_FD60": { "start": 818528, "end": 818538, "type": "Byte" },
-                "map_record_FD6A": { "start": 818538, "end": 818549, "type": "map-header" }
+                "melvir_11_record": { "start": 818538, "end": 818549, "type": "map-header" }
             }
         }
     },
@@ -1778,14 +1778,14 @@
             "scene": "melvir_sewer_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9584": { "start": 791940, "end": 792141, "type": "map-record" }
+                "melvir_sewer_01_record": { "start": 791940, "end": 792141, "type": "map-record" }
             }
         },
         "melvir_sewer_02_map": {
             "scene": "melvir_sewer_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_964D": { "start": 792141, "end": 792284, "type": "map-record" }
+                "melvir_sewer_02_record": { "start": 792141, "end": 792284, "type": "map-record" }
             }
         }
     },
@@ -1794,35 +1794,35 @@
             "scene": "loban_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_994F": { "start": 792911, "end": 793026, "type": "map-record" }
+                "loban_01_record": { "start": 792911, "end": 793026, "type": "map-record" }
             }
         },
         "loban_02_map": {
             "scene": "loban_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_99C2": { "start": 793026, "end": 793156, "type": "map-record" }
+                "loban_02_record": { "start": 793026, "end": 793156, "type": "map-record" }
             }
         },
         "loban_03_map": {
             "scene": "loban_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9A44": { "start": 793156, "end": 793214, "type": "map-record" }
+                "loban_03_record": { "start": 793156, "end": 793214, "type": "map-record" }
             }
         },
         "loban_04_map": {
             "scene": "loban_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9A7E": { "start": 793214, "end": 793382, "type": "map-record" }
+                "loban_04_record": { "start": 793214, "end": 793382, "type": "map-record" }
             }
         },
         "loban_05_map": {
             "scene": "loban_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9B26": { "start": 793382, "end": 793500, "type": "map-record" }
+                "loban_05_record": { "start": 793382, "end": 793500, "type": "map-record" }
             }
         }
     },
@@ -1831,21 +1831,21 @@
             "scene": "bruelle_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9B9C": { "start": 793500, "end": 793653, "type": "map-record" }
+                "bruelle_01_record": { "start": 793500, "end": 793653, "type": "map-record" }
             }
         },
         "bruelle_02_map": {
             "scene": "bruelle_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9C35": { "start": 793653, "end": 793862, "type": "map-record" }
+                "bruelle_02_record": { "start": 793653, "end": 793862, "type": "map-record" }
             }
         },
         "bruelle_03_map": {
             "scene": "bruelle_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9D06": { "start": 793862, "end": 793925, "type": "map-record" }
+                "bruelle_03_record": { "start": 793862, "end": 793925, "type": "map-record" }
             }
         }
     },
@@ -1854,7 +1854,7 @@
             "scene": "mazewood_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9D45": { "start": 793925, "end": 794186, "type": "map-record" }
+                "mazewood_01_record": { "start": 793925, "end": 794186, "type": "map-record" }
             }
         }
     },
@@ -1863,49 +1863,49 @@
             "scene": "aurefont_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9E4A": { "start": 794186, "end": 794484, "type": "map-record" }
+                "aurefont_01_record": { "start": 794186, "end": 794484, "type": "map-record" }
             }
         },
         "aurefont_02_map": {
             "scene": "aurefont_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9F74": { "start": 794484, "end": 794597, "type": "map-record" }
+                "aurefont_02_record": { "start": 794484, "end": 794597, "type": "map-record" }
             }
         },
         "aurefont_03_map": {
             "scene": "aurefont_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_9FE5": { "start": 794597, "end": 794668, "type": "map-record" }
+                "aurefont_03_record": { "start": 794597, "end": 794668, "type": "map-record" }
             }
         },
         "aurefont_04_map": {
             "scene": "aurefont_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A02C": { "start": 794668, "end": 794839, "type": "map-record" }
+                "aurefont_04_record": { "start": 794668, "end": 794839, "type": "map-record" }
             }
         },
         "aurefont_05_map": {
             "scene": "aurefont_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A0D7": { "start": 794839, "end": 794987, "type": "map-record" }
+                "aurefont_05_record": { "start": 794839, "end": 794987, "type": "map-record" }
             }
         },
         "aurefont_06_map": {
             "scene": "aurefont_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A16B": { "start": 794987, "end": 795131, "type": "map-record" }
+                "aurefont_06_record": { "start": 794987, "end": 795131, "type": "map-record" }
             }
         },
         "aurefont_07_map": {
             "scene": "aurefont_07",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A1FB": { "start": 795131, "end": 795267, "type": "map-record" }
+                "aurefont_07_record": { "start": 795131, "end": 795267, "type": "map-record" }
             }
         }
     },
@@ -1914,7 +1914,7 @@
             "scene": "bayre_plateau_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A283": { "start": 795267, "end": 795403, "type": "map-record" }
+                "bayre_plateau_01_record": { "start": 795267, "end": 795403, "type": "map-record" }
             }
         }
     },
@@ -1923,28 +1923,28 @@
             "scene": "great_pit_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A30B": { "start": 795403, "end": 795547, "type": "map-record" }
+                "great_pit_01_record": { "start": 795403, "end": 795547, "type": "map-record" }
             }
         },
         "great_pit_02_map": {
             "scene": "great_pit_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A39B": { "start": 795547, "end": 795674, "type": "map-record" }
+                "great_pit_02_record": { "start": 795547, "end": 795674, "type": "map-record" }
             }
         },
         "great_pit_03_map": {
             "scene": "great_pit_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A41A": { "start": 795674, "end": 795807, "type": "map-record" }
+                "great_pit_03_record": { "start": 795674, "end": 795807, "type": "map-record" }
             }
         },
         "great_pit_04_map": {
             "scene": "great_pit_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A49F": { "start": 795807, "end": 795888, "type": "map-record" }
+                "great_pit_04_record": { "start": 795807, "end": 795888, "type": "map-record" }
             }
         }
     },
@@ -1953,28 +1953,28 @@
             "scene": "north_estamir_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A4F0": { "start": 795888, "end": 796094, "type": "map-record" }
+                "north_estamir_01_record": { "start": 795888, "end": 796094, "type": "map-record" }
             }
         },
         "north_estamir_02_map": {
             "scene": "north_estamir_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A5BE": { "start": 796094, "end": 796291, "type": "map-record" }
+                "north_estamir_02_record": { "start": 796094, "end": 796291, "type": "map-record" }
             }
         },
         "north_estamir_03_map": {
             "scene": "north_estamir_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A683": { "start": 796291, "end": 796501, "type": "map-record" }
+                "north_estamir_03_record": { "start": 796291, "end": 796501, "type": "map-record" }
             }
         },
         "north_estamir_04_map": {
             "scene": "north_estamir_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A755": { "start": 796501, "end": 796539, "type": "map-record" }
+                "north_estamir_04_record": { "start": 796501, "end": 796539, "type": "map-record" }
             }
         }
     },
@@ -1983,28 +1983,28 @@
             "scene": "south_estamir_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A77B": { "start": 796539, "end": 796811, "type": "map-record" }
+                "south_estamir_01_record": { "start": 796539, "end": 796811, "type": "map-record" }
             }
         },
         "south_estamir_02_map": {
             "scene": "south_estamir_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A88B": { "start": 796811, "end": 797015, "type": "map-record" }
+                "south_estamir_02_record": { "start": 796811, "end": 797015, "type": "map-record" }
             }
         },
         "south_estamir_03_map": {
             "scene": "south_estamir_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A957": { "start": 797015, "end": 797178, "type": "map-record" }
+                "south_estamir_03_record": { "start": 797015, "end": 797178, "type": "map-record" }
             }
         },
         "south_estamir_04_map": {
             "scene": "south_estamir_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_A9FA": { "start": 797178, "end": 797215, "type": "map-record" }
+                "south_estamir_04_record": { "start": 797178, "end": 797215, "type": "map-record" }
             }
         }
     },
@@ -2013,28 +2013,28 @@
             "scene": "estamir_sewer_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AA1F": { "start": 797215, "end": 797378, "type": "map-record" }
+                "estamir_sewer_01_record": { "start": 797215, "end": 797378, "type": "map-record" }
             }
         },
         "estamir_sewer_02_map": {
             "scene": "estamir_sewer_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AAC2": { "start": 797378, "end": 797462, "type": "map-record" }
+                "estamir_sewer_02_record": { "start": 797378, "end": 797462, "type": "map-record" }
             }
         },
         "estamir_sewer_03_map": {
             "scene": "estamir_sewer_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AB16": { "start": 797462, "end": 797499, "type": "map-record" }
+                "estamir_sewer_03_record": { "start": 797462, "end": 797499, "type": "map-record" }
             }
         },
         "estamir_sewer_04_map": {
             "scene": "estamir_sewer_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AB3B": { "start": 797499, "end": 797642, "type": "map-record" }
+                "estamir_sewer_04_record": { "start": 797499, "end": 797642, "type": "map-record" }
             }
         }
     },
@@ -2043,14 +2043,14 @@
             "scene": "tarmitta_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_ABCA": { "start": 797642, "end": 797960, "type": "map-record" }
+                "tarmitta_01_record": { "start": 797642, "end": 797960, "type": "map-record" }
             }
         },
         "tarmitta_02_map": {
             "scene": "tarmitta_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AD08": { "start": 797960, "end": 798084, "type": "map-record" }
+                "tarmitta_02_record": { "start": 797960, "end": 798084, "type": "map-record" }
             }
         }
     },
@@ -2059,14 +2059,14 @@
             "scene": "sekhet_palace_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AD84": { "start": 798084, "end": 798184, "type": "map-record" }
+                "sekhet_palace_01_record": { "start": 798084, "end": 798184, "type": "map-record" }
             }
         },
         "sekhet_palace_02_map": {
             "scene": "sekhet_palace_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_ADE8": { "start": 798184, "end": 798260, "type": "map-record" }
+                "sekhet_palace_02_record": { "start": 798184, "end": 798260, "type": "map-record" }
             }
         }
     },
@@ -2076,21 +2076,21 @@
             "origin": "map_stream_16_8000",
             "parts": {
                 "map_record_AE34": { "start": 798260, "end": 798261, "type": "Byte" },
-                "map_record_AE35": { "start": 798261, "end": 798409, "type": "map-record" }
+                "assassins_guild_01_record": { "start": 798261, "end": 798409, "type": "map-record" }
             }
         },
         "assassins_guild_02_map": {
             "scene": "assassins_guild_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AEC9": { "start": 798409, "end": 798555, "type": "map-record" }
+                "assassins_guild_02_record": { "start": 798409, "end": 798555, "type": "map-record" }
             }
         },
         "assassins_guild_03_map": {
             "scene": "assassins_guild_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AF5B": { "start": 798555, "end": 798707, "type": "map-record" }
+                "assassins_guild_03_record": { "start": 798555, "end": 798707, "type": "map-record" }
             }
         }
     },
@@ -2099,7 +2099,7 @@
             "scene": "lake_malar_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_AFF3": { "start": 798707, "end": 798830, "type": "map-record" }
+                "lake_malar_01_record": { "start": 798707, "end": 798830, "type": "map-record" }
             }
         }
     },
@@ -2108,35 +2108,35 @@
             "scene": "water_d_temple_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B06E": { "start": 798830, "end": 798908, "type": "map-record" }
+                "water_d_temple_01_record": { "start": 798830, "end": 798908, "type": "map-record" }
             }
         },
         "water_d_temple_02_map": {
             "scene": "water_d_temple_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B0BC": { "start": 798908, "end": 799060, "type": "map-record" }
+                "water_d_temple_02_record": { "start": 798908, "end": 799060, "type": "map-record" }
             }
         },
         "water_d_temple_03_map": {
             "scene": "water_d_temple_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B154": { "start": 799060, "end": 799231, "type": "map-record" }
+                "water_d_temple_03_record": { "start": 799060, "end": 799231, "type": "map-record" }
             }
         },
         "water_d_temple_04_map": {
             "scene": "water_d_temple_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B1FF": { "start": 799231, "end": 799395, "type": "map-record" }
+                "water_d_temple_04_record": { "start": 799231, "end": 799395, "type": "map-record" }
             }
         },
         "water_d_temple_05_map": {
             "scene": "water_d_temple_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B2A3": { "start": 799395, "end": 799504, "type": "map-record" }
+                "water_d_temple_05_record": { "start": 799395, "end": 799504, "type": "map-record" }
             }
         }
     },
@@ -2145,14 +2145,14 @@
             "scene": "weston_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B310": { "start": 799504, "end": 799724, "type": "map-record" }
+                "weston_01_record": { "start": 799504, "end": 799724, "type": "map-record" }
             }
         },
         "weston_02_map": {
             "scene": "weston_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B3EC": { "start": 799724, "end": 799848, "type": "map-record" }
+                "weston_02_record": { "start": 799724, "end": 799848, "type": "map-record" }
             }
         }
     },
@@ -2161,7 +2161,7 @@
             "scene": "north_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B468": { "start": 799848, "end": 799927, "type": "map-record" }
+                "north_village_01_record": { "start": 799848, "end": 799927, "type": "map-record" }
             }
         }
     },
@@ -2170,7 +2170,7 @@
             "scene": "ne_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B4B7": { "start": 799927, "end": 800046, "type": "map-record" }
+                "ne_village_01_record": { "start": 799927, "end": 800046, "type": "map-record" }
             }
         }
     },
@@ -2179,7 +2179,7 @@
             "scene": "new_road_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B52E": { "start": 800046, "end": 800215, "type": "map-record" }
+                "new_road_01_record": { "start": 800046, "end": 800215, "type": "map-record" }
             }
         }
     },
@@ -2188,14 +2188,14 @@
             "scene": "cave_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B5D7": { "start": 800215, "end": 800300, "type": "map-record" }
+                "cave_01_record": { "start": 800215, "end": 800300, "type": "map-record" }
             }
         },
         "cave_02_map": {
             "scene": "cave_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B62C": { "start": 800300, "end": 800423, "type": "map-record" }
+                "cave_02_record": { "start": 800300, "end": 800423, "type": "map-record" }
             }
         }
     },
@@ -2204,21 +2204,21 @@
             "scene": "dungeon_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B6A7": { "start": 800423, "end": 800582, "type": "map-record" }
+                "dungeon_01_record": { "start": 800423, "end": 800582, "type": "map-record" }
             }
         },
         "dungeon_02_map": {
             "scene": "dungeon_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B746": { "start": 800582, "end": 800742, "type": "map-record" }
+                "dungeon_02_record": { "start": 800582, "end": 800742, "type": "map-record" }
             }
         },
         "dungeon_03_map": {
             "scene": "dungeon_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B7E6": { "start": 800742, "end": 800889, "type": "map-record" }
+                "dungeon_03_record": { "start": 800742, "end": 800889, "type": "map-record" }
             }
         }
     },
@@ -2227,28 +2227,28 @@
             "scene": "vampire_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B879": { "start": 800889, "end": 801041, "type": "map-record" }
+                "vampire_01_record": { "start": 800889, "end": 801041, "type": "map-record" }
             }
         },
         "vampire_02_map": {
             "scene": "vampire_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B911": { "start": 801041, "end": 801193, "type": "map-record" }
+                "vampire_02_record": { "start": 801041, "end": 801193, "type": "map-record" }
             }
         },
         "vampire_03_map": {
             "scene": "vampire_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_B9A9": { "start": 801193, "end": 801323, "type": "map-record" }
+                "vampire_03_record": { "start": 801193, "end": 801323, "type": "map-record" }
             }
         },
         "vampire_04_map": {
             "scene": "vampire_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BA2B": { "start": 801323, "end": 801502, "type": "map-record" }
+                "vampire_04_record": { "start": 801323, "end": 801502, "type": "map-record" }
             }
         }
     },
@@ -2257,35 +2257,35 @@
             "scene": "jewel_beast_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BADE": { "start": 801502, "end": 801663, "type": "map-record" }
+                "jewel_beast_01_record": { "start": 801502, "end": 801663, "type": "map-record" }
             }
         },
         "jewel_beast_02_map": {
             "scene": "jewel_beast_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BB7F": { "start": 801663, "end": 801735, "type": "map-record" }
+                "jewel_beast_02_record": { "start": 801663, "end": 801735, "type": "map-record" }
             }
         },
         "jewel_beast_03_map": {
             "scene": "jewel_beast_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BBC7": { "start": 801735, "end": 801904, "type": "map-record" }
+                "jewel_beast_03_record": { "start": 801735, "end": 801904, "type": "map-record" }
             }
         },
         "jewel_beast_04_map": {
             "scene": "jewel_beast_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BC70": { "start": 801904, "end": 802016, "type": "map-record" }
+                "jewel_beast_04_record": { "start": 801904, "end": 802016, "type": "map-record" }
             }
         },
         "jewel_beast_05_map": {
             "scene": "jewel_beast_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BCE0": { "start": 802016, "end": 802207, "type": "map-record" }
+                "jewel_beast_05_record": { "start": 802016, "end": 802207, "type": "map-record" }
             }
         }
     },
@@ -2295,14 +2295,14 @@
             "origin": "map_stream_16_8000",
             "parts": {
                 "map_record_BD9F": { "start": 802207, "end": 802208, "type": "Byte" },
-                "map_record_BDA0": { "start": 802208, "end": 802384, "type": "map-record" }
+                "valhalland_01_record": { "start": 802208, "end": 802384, "type": "map-record" }
             }
         },
         "valhalland_02_map": {
             "scene": "valhalland_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C51D": { "start": 804125, "end": 804208, "type": "map-record" }
+                "valhalland_02_record": { "start": 804125, "end": 804208, "type": "map-record" }
             }
         }
     },
@@ -2311,21 +2311,21 @@
             "scene": "gatos_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BE50": { "start": 802384, "end": 802465, "type": "map-record" }
+                "gatos_village_01_record": { "start": 802384, "end": 802465, "type": "map-record" }
             }
         },
         "gatos_village_02_map": {
             "scene": "gatos_village_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BEA1": { "start": 802465, "end": 802574, "type": "map-record" }
+                "gatos_village_02_record": { "start": 802465, "end": 802574, "type": "map-record" }
             }
         },
         "gatos_village_03_map": {
             "scene": "gatos_village_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BF0E": { "start": 802574, "end": 802640, "type": "map-record" }
+                "gatos_village_03_record": { "start": 802574, "end": 802640, "type": "map-record" }
             }
         }
     },
@@ -2334,42 +2334,42 @@
             "scene": "frozen_lake_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BF50": { "start": 802640, "end": 802658, "type": "map-record" }
+                "frozen_lake_01_record": { "start": 802640, "end": 802658, "type": "map-record" }
             }
         },
         "frozen_lake_02_map": {
             "scene": "frozen_lake_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_BF62": { "start": 802658, "end": 802830, "type": "map-record" }
+                "frozen_lake_02_record": { "start": 802658, "end": 802830, "type": "map-record" }
             }
         },
         "frozen_lake_03_map": {
             "scene": "frozen_lake_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C00E": { "start": 802830, "end": 802986, "type": "map-record" }
+                "frozen_lake_03_record": { "start": 802830, "end": 802986, "type": "map-record" }
             }
         },
         "frozen_lake_04_map": {
             "scene": "frozen_lake_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C0AA": { "start": 802986, "end": 803130, "type": "map-record" }
+                "frozen_lake_04_record": { "start": 802986, "end": 803130, "type": "map-record" }
             }
         },
         "frozen_lake_05_map": {
             "scene": "frozen_lake_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C13A": { "start": 803130, "end": 803271, "type": "map-record" }
+                "frozen_lake_05_record": { "start": 803130, "end": 803271, "type": "map-record" }
             }
         },
         "frozen_lake_06_map": {
             "scene": "frozen_lake_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C1C7": { "start": 803271, "end": 803420, "type": "map-record" }
+                "frozen_lake_06_record": { "start": 803271, "end": 803420, "type": "map-record" }
             }
         }
     },
@@ -2378,14 +2378,14 @@
             "scene": "south_cave_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C25C": { "start": 803420, "end": 803563, "type": "map-record" }
+                "south_cave_01_record": { "start": 803420, "end": 803563, "type": "map-record" }
             }
         },
         "south_cave_02_map": {
             "scene": "south_cave_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C2EB": { "start": 803563, "end": 803691, "type": "map-record" }
+                "south_cave_02_record": { "start": 803563, "end": 803691, "type": "map-record" }
             }
         }
     },
@@ -2394,21 +2394,21 @@
             "scene": "west_cave_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C36B": { "start": 803691, "end": 803835, "type": "map-record" }
+                "west_cave_01_record": { "start": 803691, "end": 803835, "type": "map-record" }
             }
         },
         "west_cave_02_map": {
             "scene": "west_cave_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C3FB": { "start": 803835, "end": 803972, "type": "map-record" }
+                "west_cave_02_record": { "start": 803835, "end": 803972, "type": "map-record" }
             }
         },
         "west_cave_03_map": {
             "scene": "west_cave_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C484": { "start": 803972, "end": 804125, "type": "map-record" }
+                "west_cave_03_record": { "start": 803972, "end": 804125, "type": "map-record" }
             }
         }
     },
@@ -2417,7 +2417,7 @@
             "scene": "copper_pass_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C570": { "start": 804208, "end": 804243, "type": "map-record" }
+                "copper_pass_01_record": { "start": 804208, "end": 804243, "type": "map-record" }
             }
         }
     },
@@ -2426,42 +2426,42 @@
             "scene": "mirsaburg_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C593": { "start": 804243, "end": 804435, "type": "map-record" }
+                "mirsaburg_01_record": { "start": 804243, "end": 804435, "type": "map-record" }
             }
         },
         "mirsaburg_02_map": {
             "scene": "mirsaburg_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C653": { "start": 804435, "end": 804544, "type": "map-record" }
+                "mirsaburg_02_record": { "start": 804435, "end": 804544, "type": "map-record" }
             }
         },
         "mirsaburg_03_map": {
             "scene": "mirsaburg_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C6C0": { "start": 804544, "end": 804694, "type": "map-record" }
+                "mirsaburg_03_record": { "start": 804544, "end": 804694, "type": "map-record" }
             }
         },
         "mirsaburg_04_map": {
             "scene": "mirsaburg_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C756": { "start": 804694, "end": 804885, "type": "map-record" }
+                "mirsaburg_04_record": { "start": 804694, "end": 804885, "type": "map-record" }
             }
         },
         "mirsaburg_05_map": {
             "scene": "mirsaburg_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C815": { "start": 804885, "end": 804942, "type": "map-record" }
+                "mirsaburg_05_record": { "start": 804885, "end": 804942, "type": "map-record" }
             }
         },
         "mirsaburg_06_map": {
             "scene": "mirsaburg_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FD75": { "start": 818549, "end": 818688, "type": "map-record" }
+                "mirsaburg_06_record": { "start": 818549, "end": 818688, "type": "map-record" }
             }
         }
     },
@@ -2470,21 +2470,21 @@
             "scene": "eugenstadt_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C84E": { "start": 804942, "end": 805022, "type": "map-record" }
+                "eugenstadt_01_record": { "start": 804942, "end": 805022, "type": "map-record" }
             }
         },
         "eugenstadt_02_map": {
             "scene": "eugenstadt_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C89E": { "start": 805022, "end": 805131, "type": "map-record" }
+                "eugenstadt_02_record": { "start": 805022, "end": 805131, "type": "map-record" }
             }
         },
         "eugenstadt_03_map": {
             "scene": "eugenstadt_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C90B": { "start": 805131, "end": 805207, "type": "map-record" }
+                "eugenstadt_03_record": { "start": 805131, "end": 805207, "type": "map-record" }
             }
         }
     },
@@ -2493,21 +2493,21 @@
             "scene": "weiserheim_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_C957": { "start": 805207, "end": 805391, "type": "map-record" }
+                "weiserheim_01_record": { "start": 805207, "end": 805391, "type": "map-record" }
             }
         },
         "weiserheim_02_map": {
             "scene": "weiserheim_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CA0F": { "start": 805391, "end": 805511, "type": "map-record" }
+                "weiserheim_02_record": { "start": 805391, "end": 805511, "type": "map-record" }
             }
         },
         "weiserheim_03_map": {
             "scene": "weiserheim_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CA87": { "start": 805511, "end": 805592, "type": "map-record" }
+                "weiserheim_03_record": { "start": 805511, "end": 805592, "type": "map-record" }
             }
         }
     },
@@ -2516,21 +2516,21 @@
             "scene": "monsters_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CAD8": { "start": 805592, "end": 805744, "type": "map-record" }
+                "monsters_01_record": { "start": 805592, "end": 805744, "type": "map-record" }
             }
         },
         "monsters_02_map": {
             "scene": "monsters_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CB70": { "start": 805744, "end": 805901, "type": "map-record" }
+                "monsters_02_record": { "start": 805744, "end": 805901, "type": "map-record" }
             }
         },
         "monsters_03_map": {
             "scene": "monsters_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CC0D": { "start": 805901, "end": 806052, "type": "map-record" }
+                "monsters_03_record": { "start": 805901, "end": 806052, "type": "map-record" }
             }
         }
     },
@@ -2539,28 +2539,28 @@
             "scene": "constance_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CCA4": { "start": 806052, "end": 806193, "type": "map-record" }
+                "constance_01_record": { "start": 806052, "end": 806193, "type": "map-record" }
             }
         },
         "constance_02_map": {
             "scene": "constance_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CD31": { "start": 806193, "end": 806351, "type": "map-record" }
+                "constance_02_record": { "start": 806193, "end": 806351, "type": "map-record" }
             }
         },
         "constance_03_map": {
             "scene": "constance_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CDCF": { "start": 806351, "end": 806490, "type": "map-record" }
+                "constance_03_record": { "start": 806351, "end": 806490, "type": "map-record" }
             }
         },
         "constance_04_map": {
             "scene": "constance_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CE5A": { "start": 806490, "end": 806648, "type": "map-record" }
+                "constance_04_record": { "start": 806490, "end": 806648, "type": "map-record" }
             }
         }
     },
@@ -2569,35 +2569,35 @@
             "scene": "theodore_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CEF8": { "start": 806648, "end": 806807, "type": "map-record" }
+                "theodore_01_record": { "start": 806648, "end": 806807, "type": "map-record" }
             }
         },
         "theodore_02_map": {
             "scene": "theodore_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_CF97": { "start": 806807, "end": 806952, "type": "map-record" }
+                "theodore_02_record": { "start": 806807, "end": 806952, "type": "map-record" }
             }
         },
         "theodore_03_map": {
             "scene": "theodore_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D028": { "start": 806952, "end": 807101, "type": "map-record" }
+                "theodore_03_record": { "start": 806952, "end": 807101, "type": "map-record" }
             }
         },
         "theodore_04_map": {
             "scene": "theodore_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D0BD": { "start": 807101, "end": 807239, "type": "map-record" }
+                "theodore_04_record": { "start": 807101, "end": 807239, "type": "map-record" }
             }
         },
         "theodore_05_map": {
             "scene": "theodore_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D147": { "start": 807239, "end": 807408, "type": "map-record" }
+                "theodore_05_record": { "start": 807239, "end": 807408, "type": "map-record" }
             }
         }
     },
@@ -2606,14 +2606,14 @@
             "scene": "northpoint_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D1F0": { "start": 807408, "end": 807488, "type": "map-record" }
+                "northpoint_01_record": { "start": 807408, "end": 807488, "type": "map-record" }
             }
         },
         "northpoint_02_map": {
             "scene": "northpoint_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D240": { "start": 807488, "end": 807687, "type": "map-record" }
+                "northpoint_02_record": { "start": 807488, "end": 807687, "type": "map-record" }
             }
         }
     },
@@ -2622,14 +2622,14 @@
             "scene": "uro_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D307": { "start": 807687, "end": 807777, "type": "map-record" }
+                "uro_01_record": { "start": 807687, "end": 807777, "type": "map-record" }
             }
         },
         "uro_02_map": {
             "scene": "uro_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D361": { "start": 807777, "end": 807966, "type": "map-record" }
+                "uro_02_record": { "start": 807777, "end": 807966, "type": "map-record" }
             }
         }
     },
@@ -2638,14 +2638,14 @@
             "scene": "galessa_steppes_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D41E": { "start": 807966, "end": 808128, "type": "map-record" }
+                "galessa_steppes_01_record": { "start": 807966, "end": 808128, "type": "map-record" }
             }
         },
         "galessa_steppes_02_map": {
             "scene": "galessa_steppes_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DCCA": { "start": 810186, "end": 810241, "type": "map-record" }
+                "galessa_steppes_02_record": { "start": 810186, "end": 810241, "type": "map-record" }
             }
         }
     },
@@ -2654,14 +2654,14 @@
             "scene": "taralian_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D4C0": { "start": 808128, "end": 808218, "type": "map-record" }
+                "taralian_village_01_record": { "start": 808128, "end": 808218, "type": "map-record" }
             }
         },
         "taralian_village_02_map": {
             "scene": "taralian_village_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D51A": { "start": 808218, "end": 808301, "type": "map-record" }
+                "taralian_village_02_record": { "start": 808218, "end": 808301, "type": "map-record" }
             }
         }
     },
@@ -2670,35 +2670,35 @@
             "scene": "old_castle_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D56D": { "start": 808301, "end": 808436, "type": "map-record" }
+                "old_castle_01_record": { "start": 808301, "end": 808436, "type": "map-record" }
             }
         },
         "old_castle_02_map": {
             "scene": "old_castle_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D5F4": { "start": 808436, "end": 808599, "type": "map-record" }
+                "old_castle_02_record": { "start": 808436, "end": 808599, "type": "map-record" }
             }
         },
         "old_castle_03_map": {
             "scene": "old_castle_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D697": { "start": 808599, "end": 808759, "type": "map-record" }
+                "old_castle_03_record": { "start": 808599, "end": 808759, "type": "map-record" }
             }
         },
         "old_castle_04_map": {
             "scene": "old_castle_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D737": { "start": 808759, "end": 808919, "type": "map-record" }
+                "old_castle_04_record": { "start": 808759, "end": 808919, "type": "map-record" }
             }
         },
         "old_castle_05_map": {
             "scene": "old_castle_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D7D7": { "start": 808919, "end": 809087, "type": "map-record" }
+                "old_castle_05_record": { "start": 808919, "end": 809087, "type": "map-record" }
             }
         }
     },
@@ -2707,7 +2707,7 @@
             "scene": "kaklim_desert_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D87F": { "start": 809087, "end": 809222, "type": "map-record" }
+                "kaklim_desert_01_record": { "start": 809087, "end": 809222, "type": "map-record" }
             }
         }
     },
@@ -2716,42 +2716,42 @@
             "scene": "under_desert_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D906": { "start": 809222, "end": 809384, "type": "map-record" }
+                "under_desert_01_record": { "start": 809222, "end": 809384, "type": "map-record" }
             }
         },
         "under_desert_02_map": {
             "scene": "under_desert_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_D9A8": { "start": 809384, "end": 809559, "type": "map-record" }
+                "under_desert_02_record": { "start": 809384, "end": 809559, "type": "map-record" }
             }
         },
         "under_desert_03_map": {
             "scene": "under_desert_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DA57": { "start": 809559, "end": 809731, "type": "map-record" }
+                "under_desert_03_record": { "start": 809559, "end": 809731, "type": "map-record" }
             }
         },
         "under_desert_04_map": {
             "scene": "under_desert_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DB03": { "start": 809731, "end": 809900, "type": "map-record" }
+                "under_desert_04_record": { "start": 809731, "end": 809900, "type": "map-record" }
             }
         },
         "under_desert_05_map": {
             "scene": "under_desert_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DBAC": { "start": 809900, "end": 810030, "type": "map-record" }
+                "under_desert_05_record": { "start": 809900, "end": 810030, "type": "map-record" }
             }
         },
         "under_desert_06_map": {
             "scene": "under_desert_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DC2E": { "start": 810030, "end": 810186, "type": "map-record" }
+                "under_desert_06_record": { "start": 810030, "end": 810186, "type": "map-record" }
             }
         }
     },
@@ -2760,7 +2760,7 @@
             "scene": "final_trial_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DD01": { "start": 810241, "end": 810464, "type": "map-record" }
+                "final_trial_01_record": { "start": 810241, "end": 810464, "type": "map-record" }
             }
         }
     },
@@ -2769,14 +2769,14 @@
             "scene": "oapu_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DDE0": { "start": 810464, "end": 810568, "type": "map-record" }
+                "oapu_01_record": { "start": 810464, "end": 810568, "type": "map-record" }
             }
         },
         "oapu_02_map": {
             "scene": "oapu_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DE48": { "start": 810568, "end": 810779, "type": "map-record" }
+                "oapu_02_record": { "start": 810568, "end": 810779, "type": "map-record" }
             }
         }
     },
@@ -2785,14 +2785,14 @@
             "scene": "godongo_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DF1B": { "start": 810779, "end": 810910, "type": "map-record" }
+                "godongo_01_record": { "start": 810779, "end": 810910, "type": "map-record" }
             }
         },
         "godongo_02_map": {
             "scene": "godongo_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DF9E": { "start": 810910, "end": 810980, "type": "map-record" }
+                "godongo_02_record": { "start": 810910, "end": 810980, "type": "map-record" }
             }
         }
     },
@@ -2801,21 +2801,21 @@
             "scene": "jungle_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_DFE4": { "start": 810980, "end": 811127, "type": "map-record" }
+                "jungle_01_record": { "start": 810980, "end": 811127, "type": "map-record" }
             }
         },
         "jungle_02_map": {
             "scene": "jungle_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E108": { "start": 811272, "end": 811428, "type": "map-record" }
+                "jungle_02_record": { "start": 811272, "end": 811428, "type": "map-record" }
             }
         },
         "jungle_03_map": {
             "scene": "jungle_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E1A4": { "start": 811428, "end": 811564, "type": "map-record" }
+                "jungle_03_record": { "start": 811428, "end": 811564, "type": "map-record" }
             }
         }
     },
@@ -2824,14 +2824,14 @@
             "scene": "geckling_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E077": { "start": 811127, "end": 811160, "type": "map-record" }
+                "geckling_village_01_record": { "start": 811127, "end": 811160, "type": "map-record" }
             }
         },
         "geckling_village_02_map": {
             "scene": "geckling_village_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E098": { "start": 811160, "end": 811272, "type": "map-record" }
+                "geckling_village_02_record": { "start": 811160, "end": 811272, "type": "map-record" }
             }
         }
     },
@@ -2840,21 +2840,21 @@
             "scene": "silvers_cave_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E22C": { "start": 811564, "end": 811700, "type": "map-record" }
+                "silvers_cave_01_record": { "start": 811564, "end": 811700, "type": "map-record" }
             }
         },
         "silvers_cave_02_map": {
             "scene": "silvers_cave_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E2B4": { "start": 811700, "end": 811876, "type": "map-record" }
+                "silvers_cave_02_record": { "start": 811700, "end": 811876, "type": "map-record" }
             }
         },
         "silvers_cave_03_map": {
             "scene": "silvers_cave_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E364": { "start": 811876, "end": 812032, "type": "map-record" }
+                "silvers_cave_03_record": { "start": 811876, "end": 812032, "type": "map-record" }
             }
         }
     },
@@ -2863,35 +2863,35 @@
             "scene": "twinmoon_temple_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E400": { "start": 812032, "end": 812083, "type": "map-record" }
+                "twinmoon_temple_01_record": { "start": 812032, "end": 812083, "type": "map-record" }
             }
         },
         "twinmoon_temple_02_map": {
             "scene": "twinmoon_temple_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E433": { "start": 812083, "end": 812230, "type": "map-record" }
+                "twinmoon_temple_02_record": { "start": 812083, "end": 812230, "type": "map-record" }
             }
         },
         "twinmoon_temple_03_map": {
             "scene": "twinmoon_temple_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E4C6": { "start": 812230, "end": 812372, "type": "map-record" }
+                "twinmoon_temple_03_record": { "start": 812230, "end": 812372, "type": "map-record" }
             }
         },
         "twinmoon_temple_04_map": {
             "scene": "twinmoon_temple_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E554": { "start": 812372, "end": 812539, "type": "map-record" }
+                "twinmoon_temple_04_record": { "start": 812372, "end": 812539, "type": "map-record" }
             }
         },
         "twinmoon_temple_05_map": {
             "scene": "twinmoon_temple_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E5FB": { "start": 812539, "end": 812715, "type": "map-record" }
+                "twinmoon_temple_05_record": { "start": 812539, "end": 812715, "type": "map-record" }
             }
         }
     },
@@ -2900,14 +2900,14 @@
             "scene": "jelton_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E6AB": { "start": 812715, "end": 812932, "type": "map-record" }
+                "jelton_01_record": { "start": 812715, "end": 812932, "type": "map-record" }
             }
         },
         "jelton_02_map": {
             "scene": "jelton_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E784": { "start": 812932, "end": 813119, "type": "map-record" }
+                "jelton_02_record": { "start": 812932, "end": 813119, "type": "map-record" }
             }
         }
     },
@@ -2916,35 +2916,35 @@
             "scene": "mt_tomae_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E83F": { "start": 813119, "end": 813299, "type": "map-record" }
+                "mt_tomae_01_record": { "start": 813119, "end": 813299, "type": "map-record" }
             }
         },
         "mt_tomae_02_map": {
             "scene": "mt_tomae_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E8F3": { "start": 813299, "end": 813456, "type": "map-record" }
+                "mt_tomae_02_record": { "start": 813299, "end": 813456, "type": "map-record" }
             }
         },
         "mt_tomae_03_map": {
             "scene": "mt_tomae_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_E990": { "start": 813456, "end": 813619, "type": "map-record" }
+                "mt_tomae_03_record": { "start": 813456, "end": 813619, "type": "map-record" }
             }
         },
         "mt_tomae_04_map": {
             "scene": "mt_tomae_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EA33": { "start": 813619, "end": 813786, "type": "map-record" }
+                "mt_tomae_04_record": { "start": 813619, "end": 813786, "type": "map-record" }
             }
         },
         "mt_tomae_05_map": {
             "scene": "mt_tomae_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EADA": { "start": 813786, "end": 813897, "type": "map-record" }
+                "mt_tomae_05_record": { "start": 813786, "end": 813897, "type": "map-record" }
             }
         }
     },
@@ -2953,42 +2953,42 @@
             "scene": "underworld_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EB49": { "start": 813897, "end": 814133, "type": "map-record" }
+                "underworld_01_record": { "start": 813897, "end": 814133, "type": "map-record" }
             }
         },
         "underworld_02_map": {
             "scene": "underworld_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EC35": { "start": 814133, "end": 814220, "type": "map-record" }
+                "underworld_02_record": { "start": 814133, "end": 814220, "type": "map-record" }
             }
         },
         "underworld_03_map": {
             "scene": "underworld_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EC8C": { "start": 814220, "end": 814341, "type": "map-record" }
+                "underworld_03_record": { "start": 814220, "end": 814341, "type": "map-record" }
             }
         },
         "underworld_04_map": {
             "scene": "underworld_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_ED05": { "start": 814341, "end": 814489, "type": "map-record" }
+                "underworld_04_record": { "start": 814341, "end": 814489, "type": "map-record" }
             }
         },
         "underworld_05_map": {
             "scene": "underworld_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_ED99": { "start": 814489, "end": 814620, "type": "map-record" }
+                "underworld_05_record": { "start": 814489, "end": 814620, "type": "map-record" }
             }
         },
         "underworld_06_map": {
             "scene": "underworld_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EE1C": { "start": 814620, "end": 814796, "type": "map-record" }
+                "underworld_06_record": { "start": 814620, "end": 814796, "type": "map-record" }
             }
         }
     },
@@ -2997,7 +2997,7 @@
             "scene": "plains_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EECC": { "start": 814796, "end": 814952, "type": "map-record" }
+                "plains_01_record": { "start": 814796, "end": 814952, "type": "map-record" }
             }
         }
     },
@@ -3006,21 +3006,21 @@
             "scene": "treasure_hole_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EF68": { "start": 814952, "end": 815087, "type": "map-record" }
+                "treasure_hole_01_record": { "start": 814952, "end": 815087, "type": "map-record" }
             }
         },
         "treasure_hole_02_map": {
             "scene": "treasure_hole_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_EFEF": { "start": 815087, "end": 815229, "type": "map-record" }
+                "treasure_hole_02_record": { "start": 815087, "end": 815229, "type": "map-record" }
             }
         },
         "treasure_hole_03_map": {
             "scene": "treasure_hole_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F07D": { "start": 815229, "end": 815369, "type": "map-record" }
+                "treasure_hole_03_record": { "start": 815229, "end": 815369, "type": "map-record" }
             }
         }
     },
@@ -3029,63 +3029,63 @@
             "scene": "dinosaur_nest_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F109": { "start": 815369, "end": 815438, "type": "map-record" }
+                "dinosaur_nest_01_record": { "start": 815369, "end": 815438, "type": "map-record" }
             }
         },
         "dinosaur_nest_02_map": {
             "scene": "dinosaur_nest_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F14E": { "start": 815438, "end": 815511, "type": "map-record" }
+                "dinosaur_nest_02_record": { "start": 815438, "end": 815511, "type": "map-record" }
             }
         },
         "dinosaur_nest_03_map": {
             "scene": "dinosaur_nest_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F197": { "start": 815511, "end": 815601, "type": "map-record" }
+                "dinosaur_nest_03_record": { "start": 815511, "end": 815601, "type": "map-record" }
             }
         },
         "dinosaur_nest_04_map": {
             "scene": "dinosaur_nest_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F1F1": { "start": 815601, "end": 815691, "type": "map-record" }
+                "dinosaur_nest_04_record": { "start": 815601, "end": 815691, "type": "map-record" }
             }
         },
         "dinosaur_nest_05_map": {
             "scene": "dinosaur_nest_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F24B": { "start": 815691, "end": 815772, "type": "map-record" }
+                "dinosaur_nest_05_record": { "start": 815691, "end": 815772, "type": "map-record" }
             }
         },
         "dinosaur_nest_06_map": {
             "scene": "dinosaur_nest_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F29C": { "start": 815772, "end": 815857, "type": "map-record" }
+                "dinosaur_nest_06_record": { "start": 815772, "end": 815857, "type": "map-record" }
             }
         },
         "dinosaur_nest_07_map": {
             "scene": "dinosaur_nest_07",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F2F1": { "start": 815857, "end": 815945, "type": "map-record" }
+                "dinosaur_nest_07_record": { "start": 815857, "end": 815945, "type": "map-record" }
             }
         },
         "dinosaur_nest_08_map": {
             "scene": "dinosaur_nest_08",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F349": { "start": 815945, "end": 816003, "type": "map-record" }
+                "dinosaur_nest_08_record": { "start": 815945, "end": 816003, "type": "map-record" }
             }
         },
         "dinosaur_nest_09_map": {
             "scene": "dinosaur_nest_09",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F383": { "start": 816003, "end": 816101, "type": "map-record" }
+                "dinosaur_nest_09_record": { "start": 816003, "end": 816101, "type": "map-record" }
             }
         }
     },
@@ -3094,42 +3094,42 @@
             "scene": "isle_of_evil_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F3E5": { "start": 816101, "end": 816242, "type": "map-record" }
+                "isle_of_evil_01_record": { "start": 816101, "end": 816242, "type": "map-record" }
             }
         },
         "isle_of_evil_02_map": {
             "scene": "isle_of_evil_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F472": { "start": 816242, "end": 816381, "type": "map-record" }
+                "isle_of_evil_02_record": { "start": 816242, "end": 816381, "type": "map-record" }
             }
         },
         "isle_of_evil_03_map": {
             "scene": "isle_of_evil_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F4FD": { "start": 816381, "end": 816536, "type": "map-record" }
+                "isle_of_evil_03_record": { "start": 816381, "end": 816536, "type": "map-record" }
             }
         },
         "isle_of_evil_04_map": {
             "scene": "isle_of_evil_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F598": { "start": 816536, "end": 816701, "type": "map-record" }
+                "isle_of_evil_04_record": { "start": 816536, "end": 816701, "type": "map-record" }
             }
         },
         "isle_of_evil_05_map": {
             "scene": "isle_of_evil_05",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F63D": { "start": 816701, "end": 816880, "type": "map-record" }
+                "isle_of_evil_05_record": { "start": 816701, "end": 816880, "type": "map-record" }
             }
         },
         "isle_of_evil_06_map": {
             "scene": "isle_of_evil_06",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F6F0": { "start": 816880, "end": 817013, "type": "map-record" }
+                "isle_of_evil_06_record": { "start": 816880, "end": 817013, "type": "map-record" }
             }
         }
     },
@@ -3138,14 +3138,14 @@
             "scene": "giants_village_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F775": { "start": 817013, "end": 817086, "type": "map-record" }
+                "giants_village_01_record": { "start": 817013, "end": 817086, "type": "map-record" }
             }
         },
         "giants_village_02_map": {
             "scene": "giants_village_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F7BE": { "start": 817086, "end": 817254, "type": "map-record" }
+                "giants_village_02_record": { "start": 817086, "end": 817254, "type": "map-record" }
             }
         }
     },
@@ -3154,21 +3154,21 @@
             "scene": "pirates_coast_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F866": { "start": 817254, "end": 817460, "type": "map-record" }
+                "pirates_coast_01_record": { "start": 817254, "end": 817460, "type": "map-record" }
             }
         },
         "pirates_coast_02_map": {
             "scene": "pirates_coast_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F934": { "start": 817460, "end": 817598, "type": "map-record" }
+                "pirates_coast_02_record": { "start": 817460, "end": 817598, "type": "map-record" }
             }
         },
         "pirates_coast_03_map": {
             "scene": "pirates_coast_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_F9BE": { "start": 817598, "end": 817703, "type": "map-record" }
+                "pirates_coast_03_record": { "start": 817598, "end": 817703, "type": "map-record" }
             }
         }
     },
@@ -3177,7 +3177,7 @@
             "scene": "mask_isle_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FA27": { "start": 817703, "end": 817800, "type": "map-record" }
+                "mask_isle_01_record": { "start": 817703, "end": 817800, "type": "map-record" }
             }
         }
     },
@@ -3186,28 +3186,28 @@
             "scene": "merchant_ship_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FB00": { "start": 817920, "end": 818065, "type": "map-record" }
+                "merchant_ship_01_record": { "start": 817920, "end": 818065, "type": "map-record" }
             }
         },
         "merchant_ship_02_map": {
             "scene": "merchant_ship_02",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FB91": { "start": 818065, "end": 818168, "type": "map-record" }
+                "merchant_ship_02_record": { "start": 818065, "end": 818168, "type": "map-record" }
             }
         },
         "merchant_ship_03_map": {
             "scene": "merchant_ship_03",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FBF8": { "start": 818168, "end": 818238, "type": "map-record" }
+                "merchant_ship_03_record": { "start": 818168, "end": 818238, "type": "map-record" }
             }
         },
         "merchant_ship_04_map": {
             "scene": "merchant_ship_04",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FC3E": { "start": 818238, "end": 818367, "type": "map-record" }
+                "merchant_ship_04_record": { "start": 818238, "end": 818367, "type": "map-record" }
             }
         }
     },
@@ -3216,7 +3216,7 @@
             "scene": "coral_sea_01",
             "origin": "map_stream_16_8000",
             "parts": {
-                "map_record_FCBF": { "start": 818367, "end": 818528, "type": "map-record" }
+                "coral_sea_01_record": { "start": 818367, "end": 818528, "type": "map-record" }
             }
         }
     },
