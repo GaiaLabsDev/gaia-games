@@ -632,6 +632,7 @@
     "loc_00EB41": "NpcOamWriteRightAltB",
     "loc_00F18B": "TileAnimSlotScrollDown",
     "loc_00F219": "TileAnimSlotScrollUp",
+    "loc_020180": "SoundSongStart",
     "map_entry_commands": "map_world_browser_ids",
     "monster_lists": "monster_gear_lists",
     "monster_lists_a": "monster_gear_lists_a",

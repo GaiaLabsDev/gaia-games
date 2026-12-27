@@ -1099,7 +1099,8 @@
             "scene": "audio",
             "direct": 5888,
             "parts": {
-                "UploadSoundDriverFar": { "start": 131072, "end": 131756, "type": "Code" },
+                "UploadSoundDriverFar": { "start": 131072, "end": 131456, "type": "Code" },
+                "SoundSongStart": { "start": 131456, "end": 131756, "type": "Code" },
                 "SoundSampleSlotsUpdateAll": { "start": 131756, "end": 131759, "type": "Code" },
                 "SoundSampleSlotsUpdate": { "start": 131759, "end": 132610, "type": "Code", "index": 0 }
             }
