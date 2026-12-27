@@ -187,7 +187,7 @@
     "SpriteLayerAdd": "Puts the sprite pieces of the object into the draw order by its screen Y (+$12).",
     "SpriteLayerListInit": "Sets the sprite buffer pointer ($7E2480) and the two list ends at $1D40 and $1D48.",
     "SpritePaletteAlloc": "Finds or shares a sprite palette for palette id A (+$1E, +$1F); carry set = none free.",
-    "SpritePaletteAllocNew": "As SpritePaletteAlloc, never shares.",
+    "SpritePaletteAllocNew": "As SpritePaletteAlloc, but never shares a palette that is already loaded: takes a free one of the sprite palettes, counts one user, keeps the slot in +$1A and loads palette A into it (PaletteSet); slot 0 when none is free.",
     "SpritePaletteFree": "Gives the sprite palette of the object back.",
     "SpritePalettesReset": "Empties the sprite palette table and the palette slots.",
     "SpriteSheetAlloc": "As SpriteSheetShare, never shares.",

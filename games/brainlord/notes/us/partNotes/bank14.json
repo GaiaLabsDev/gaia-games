@@ -322,7 +322,7 @@
     "moving_platform_anim": "Two frames, $20 frames each, while nobody rides the platform.",
     "ObjectCornersCellTest": "Reads the cells at (-10, +10), (+10, +10) and (-10, -10) from the object with PlayerCellAt, and stops at the first of type $0A or one that blocks (cell_props & cell_stop); the result is in +cell_props. The fourth test reads (-10, -10) again, not (+10, -10).",
     "ObjectHitBySwordSwing": "Carry set when the player is in the sword swing (handler AttackSwordStep at $C0:7BF6, +$52 = $12) and the object is within $10 pixels of the point in front of the player (offset from cell_ahead_offsets by player_direction).",
-    "ObjectIsOnScreen": "Carry clear = on the screen, height limits $74 and $76.",
+    "ObjectIsOnScreen": "Carry clear when object X is on the screen: X within -16 to +272 pixels of the camera, and Y between the limits in $74 and $76 (both with $4000 added). Ice blocks and wanderers stop or wait when off screen.",
     "ObjectOffScreenResult": "Not called. $72 = $FF and carry set.",
     "path_none": "Four steps that do not move; 128 entries of move_table_142274 point to it.",
     "path_platform_anim": "The single frame of the platform of events 09 and 20, which follows its move script while the player rides it.",
