@@ -101,7 +101,7 @@ Primary use case: spawning **screen effect / overlay actors** that run independe
 - Yield with `COP [CB]` and self-clean
 
 Common targets:
-- `code_04BB57` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `SetTaskEntry`, yields
+- `StartHeroSpotWindow` (7 sites) — screen dim/flash effect: writes `COLDATA`, installs interrupt handler via `SetTaskEntry`, yields
 - `code_0CAC03` (3 sites) — subtractive color fill: writes `CGADSUB` = `#$B3`, `COLDATA` = `#$FF`
 - `code_06F4A1` (2 sites) — Prinky's Mansion brightness controller
 - `CurrentZonesTask` — map-dependent NPC table loader (via `map_current_zones`)
@@ -110,7 +110,7 @@ Common targets:
 
 ```
 ; Inn fade-to-black effect (native_village)
-COP [A2] ( @code_04BB57, #$2800 )
+COP [A2] ( @StartHeroSpotWindow, #$2800 )
 
 ; Screen flash (Prinky's Mansion entrance)
 COP [A2] ( @code_06F4A1, #$0800 )

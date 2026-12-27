@@ -113,7 +113,7 @@ Same skeleton in illusion forest (`#$004F`), Prinky (`#$0062`), system robots (`
   - `fathers_house/actor_07A684.asm:19` — `#$01BC`
   - `forest_of_illusions/illusion_warning/actor_06AC68.asm:10` — `#$004F`
   - `prinkys_mansion/actor_06E420.asm:18` — `#$0062`
-  - `system/actor_04BB2E.asm:107` — `#$0324` (poll via `[CD]`)
+  - `system/map_dark_light_around_hero.asm:107` — `#$0324` (poll via `[CD]`)
 
 #### COP [2C] — `claim_follower_slot` (join party track)
 
@@ -231,7 +231,7 @@ follow:
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:33` — after `[2B]`/`[45]`
   - `fathers_house/chicken_farm/actor_07A575.asm:24` — chicken recruit
-  - `system/actor_04BB2E.asm:120` — system companion
+  - `system/map_dark_light_around_hero.asm:120` — system companion
   - `native_village/native_village/actor_07B7D4.asm:38` — `[2C]` then `[2E]`
 
 ##### Related (`[2B]`–`[2C]` recruit / claim)
@@ -341,7 +341,7 @@ On a successful step, `$2C` already points at `COP [98]` — the step-wait runs,
 - **Source examples:**
   - `fathers_house/actor_07A684.asm:37` — `#08, #$01BB`
   - `fathers_house/chicken_farm/actor_07A575.asm:28` — `#08, #$FFFF`
-  - `system/actor_04BB2E.asm:124` — `#0C, #$0325`
+  - `system/map_dark_light_around_hero.asm:124` — `#0C, #$0325`
   - `prinkys_mansion/actor_06E420.asm:27` — `#0D, #$005C`
 
 #### COP [2E] — `follower_step_anim` (follower step + custom anim)

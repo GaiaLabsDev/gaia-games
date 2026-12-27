@@ -1,3 +1,5 @@
 {
+    "map_anim_loop_random_phase": "Map decoration that plays animation $0E in a loop at sprite priority $30, starting at a random frame (0 to 7 from rng_tick), so copies side by side do not move in step. Six copies stand in two rows on the map of spawn list map_spawn_02A5D0 in the volcano base; what the animation shows is open.",
+    "map_sign": "A sign that shows a text by map when the hero reads it: maps $1C and $1D the Rococo police warning about hacker monsters, $75 'There's no one here!', $E7 the welcome to Hacker Island, $79 the South Isle tool shop, $78 the South Isle welcome, $146 to $149 and $160 'Danger! Do Not Enter!!', any other map the Fisherman's House. The texts are the strings after it.",
     "string_07C0D0": "A villager line that no show_dialog of the map names: code_07BFB3 picks string_07BFF6, string_07C08E or string_07C124 by flags, code_07BFD8 shows string_07C04A. Unused text, or one reached by a branch the map lacks."
 }

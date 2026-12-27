@@ -41,6 +41,8 @@
     "309723": "ApplyColorMath",
     "309766": "ColorMathHideBg2",
     "309787": "color_math_04BA1B",
+    "310062": "map_dark_light_around_hero",
+    "310103": "StartHeroSpotWindow",
     "314875": "CreditSceneIntro",
     "314926": "ShowNextCreditWhenReady",
     "314935": "ShowNextCredit",

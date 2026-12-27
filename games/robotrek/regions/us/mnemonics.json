@@ -34,6 +34,8 @@
     "2146": "scrollAreaTop",
     "2148": "scrollAreaWidth",
     "2150": "scrollAreaHeight",
+    "2174": "spotWindowSize",
+    "2176": "spotWindowActor",
     "3826": "cameraTarget",
     "3828": "actorListFirst",
     "3830": "actorListLast"
