@@ -1,0 +1,21 @@
+{
+    "112": "schedulerStack",
+    "114": "currentTaskSlot",
+    "128": "paletteUpdateFlag",
+    "129": "vramDmaList1Offset",
+    "130": "vramDmaList2Offset",
+    "131": "vblankFlag",
+    "132": "irqMode",
+    "133": "frameCounter",
+    "134": "taskActive",
+    "135": "vramUpdateFlags",
+    "140": "stageReadyFlag",
+    "141": "stageId",
+    "160": "screenBrightness",
+    "161": "bgMode",
+    "183": "hdmaEnable",
+    "231": "frameDelay",
+    "249": "areaId",
+    "1280": "vramDmaList1",
+    "1536": "vramDmaList2"
+}
