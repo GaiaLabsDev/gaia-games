@@ -50,7 +50,7 @@
                 "code_008D79": { "start": 36217, "end": 36227, "type": "Code" },
                 "code_008D83": { "start": 36227, "end": 36279, "type": "Code" },
                 "code_008DB7": { "start": 36279, "end": 36403, "type": "Code" },
-                "Cop25Handler": { "start": 36403, "end": 36413, "type": "Code" },
+                "CopStepRandom": { "start": 36403, "end": 36413, "type": "Code" },
                 "Cop27Handler": { "start": 36413, "end": 36438, "type": "Code" },
                 "Cop26Handler": { "start": 36438, "end": 36717, "type": "Code" },
                 "byte_008F6D": { "start": 36717, "end": 36741, "type": "Byte" },

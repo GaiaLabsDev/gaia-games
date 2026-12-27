@@ -13,7 +13,6 @@
   ]},
   "Cop23": {"id":35,"parts":["&Code"]},
   "Cop24": {"id":36,"parts":["Byte","&Code"]},
-  "Cop25": {"id":37,"parts":[]},
   "Cop26": {"id":38,"parts":["Byte","Word","Byte"]},
   "Cop27": {"id":39,"parts":["Byte","Byte","Byte","Word","Byte"]},
   "Cop28": {"id":40,"parts":["Byte"]},
@@ -36,7 +35,6 @@
   "Cop45": {"id":69,"parts":[]},
   "Cop46": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
   "Cop47": {"id":71,"parts":[{"repeat":["Word"],"until":[{"mask":32768,"value":32768},{"mask":61440,"value":0}]}]},
-  "Cop48": {"id":72,"parts":["Word"]},
   "Cop49": {"id":73,"parts":["Word"]},
   "Cop4A": {"id":74,"parts":["Byte","Word","&Code"]},
   "Cop4B": {"id":75,"parts":["Byte","Word"]},
@@ -135,7 +133,6 @@
   "CopBA": {"id":186,"parts":["Byte"]},
   "CopBB": {"id":187,"parts":["Byte"]},
   "CopBE": {"id":190,"parts":["@Code","Word"],"halt":true},
-  "CopBF": {"id":191,"parts":["@Code"]},
   "CopC2": {"id":194,"parts":["&Code"]},
   "CopC3": {"id":195,"parts":["&Code"]},
   "CopC4": {"id":196,"parts":["&Code"]},
@@ -166,7 +163,6 @@
   "CopD5": {"id":213,"parts":["Byte","Byte"]},
   "CopD6": {"id":214,"parts":["Byte","&Code"]},
   "CopD7": {"id":215,"parts":["&Code","&Code"],"halt":true},
-  "CopD8": {"id":216,"parts":["Word","Byte"]},
   "CopD9": {"id":217,"parts":["Byte"]},
   "CopDA": {"id":218,"parts":["Word"]},
   "CopDB": {"id":219,"parts":["&Code","Byte","Word","&Code"]},
@@ -175,7 +171,6 @@
     {"offset":0,"value":0,"parts":["Byte","Byte","Byte","Byte","Byte","Byte","Byte"]}
   ]},
   "CopDE": {"id":222,"parts":["Byte"]},
-  "CopDF": {"id":223,"parts":["Word","Byte"]},
   "CopE0": {"id":224,"parts":["Byte"]},
   "CopE1": {"id":225,"parts":["Byte","Byte"]},
   "CopE2": {"id":226,"parts":[]},
@@ -245,5 +240,10 @@
   "SetAnimationMotion": {"id":129,"parts":["Byte"]},
   "SetAnimationAndMotion": {"id":130,"parts":["Byte","Byte"]},
   "SetAnimationAndSprites": {"id":131,"parts":["Byte","Byte"]},
-  "SetAnimationMotionSprites": {"id":132,"parts":["Byte","Byte","Byte"]}
+  "SetAnimationMotionSprites": {"id":132,"parts":["Byte","Byte","Byte"]},
+  "GivePlayerScript": {"id":223,"parts":["Word","Byte"]},
+  "SetSpriteSet": {"id":216,"parts":["Word","Byte"]},
+  "YieldAt": {"id":191,"parts":["@Code"]},
+  "StepRandom": {"id":37,"parts":[]},
+  "UnlinkUnlessFlag": {"id":72,"parts":["Word"]}
 }
