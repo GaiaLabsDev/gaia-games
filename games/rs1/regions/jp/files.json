@@ -27,7 +27,12 @@
             "backdrop_map_cbc6": {"start":1002438,"end":1002646,"type":"BackdropMap"},
             "backdrop_map_cc96": {"start":1002646,"end":1002887,"type":"BackdropMap"},
             "backdrop_map_cd87": {"start":1002887,"end":1003380,"type":"BackdropMap"},
-            "backdrop_map_cf74": {"start":1003380,"end":1003764,"type":"BackdropMap"}
+            "backdrop_map_cf74": {"start":1003380,"end":1003764,"type":"BackdropMap"},
+            "target_colours": {"start":4608,"end":4736,"type":"Palette"},
+            "menu_palette": {"start":5206,"end":5334,"type":"Palette"},
+            "map_layer_palette_init": {"start":84962,"end":84994,"type":"Palette"},
+            "palette_mono": {"start":319299,"end":319331,"type":"Palette"},
+            "sprite_frames_fill": {"start":309936,"end":310272,"type":"Filler"}
         },
         "battle_sprites": {
             "battle_sprite_a1": {"start":491520,"end":492448,"type":"Bitmap"},
