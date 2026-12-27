@@ -294,7 +294,7 @@
     "MenuStatus": "Main menu, line Status.",
     "MenuStatusCloseBack": "Jade info window of the status menu: closes its window and goes back to the menu before it with MenuBack. Reached from MenuStatusJadeInfoWait, after Enter or Cancel.",
     "MenuStatusCloseLeave2": "Status menu (MenuStatusListInput): when the list is left, closes its window and makes MenuLeave2 the menu handler, which closes the menu.",
-    "MenuStatusHasKind6": "Carry set when one of the 48 words from $0920 has $0600 in bits 8-11.",
+    "MenuStatusHasKind6": "Carry set when one of the 48 item slots from $0920 holds a jade (kind 6 in bits 8-11 of the item word); the status window then offers the jade list.",
     "MenuStatusInput": "The status window: Cancel closes it (MenuStatusWindowCloseBack); when there is a jade record (MenuStatusHasKind6) it opens the jade list as a child menu.",
     "MenuStatusJadeInfoOpen": "Entry of menu_status_jade_info_open_handlers: opens a window for the chosen entry (+$36 + +$46 of the menu) and writes the numbers of its jade record (JadeStatsFind, JadeRecordFind), then MenuStatusJadeInfoWait.",
     "MenuStatusJadeInfoWait": "Waits for Enter or Cancel, then closes the jade info window.",

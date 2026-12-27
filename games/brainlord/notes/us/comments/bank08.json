@@ -1,4 +1,8 @@
 {
+    "571499": "data bank 0",
+    "571508": "$1F00-$1FFF cleared",
+    "571518": "sound calls 0 and 1",
+    "571532": "the ports read",
     "571611": "no interrupts meanwhile",
     "571613": "the command X with bit 7",
     "571616": "next place in the ring $1F84-$1F93",
@@ -210,6 +214,9 @@
     "578348": "CellTimersStart1Object, spawn flag $80",
     "578374": "the timers at $7F:8000 cleared",
     "578387": "to the end of the bank",
+    "579009": "CellTimersStart2Object, spawn flag $80",
+    "579035": "the timers at $7F:8000 cleared",
+    "579048": "to the end of the bank",
     "579525": "TileSwapAtObject, spawn flag $80",
     "579547": "+$60: the cell",
     "579552": "+$62/+$64: the words tile_swap_spawn_words",
