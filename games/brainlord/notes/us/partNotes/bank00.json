@@ -412,7 +412,7 @@
     "PlayerMagicCast": "Spawns the object of the chosen magic.",
     "PlayerMagicCharge": "Fills the magic bar while the attack button is held: every second frame, if the room allows magic and no effect object is out, +$46 counts up to the cost in +$47, with a sound every other step and sound 5 when full. L and R choose the previous or next magic (+$57) while nothing is charged.",
     "PlayerMagicEndStand": "From player_magic when no magic is released: sound $3C, clears bit 0 of player_push_flags and runs on into PlayerStand.",
-    "PlayerMagicRelease": "Uses the charge up and casts.",
+    "PlayerMagicRelease": "Releases the charged magic: drops a queued sprite sheet, clears bits 0 and 1 of player_object_flags and the charge (+$46, +$63), redraws the magic bar, starts the release animation and hit box, casts with PlayerMagicCast and goes on with PlayerMagicReleaseStep.",
     "PlayerMagicReleaseAnim": "Starts the animation and shield for the player's direction from magic_release_anims and magic_release_shield_anims.",
     "PlayerMagicReleaseStep": "Next step of PlayerMagicRelease.",
     "PlayerMagicReleaseTest": "Attack button let go: carry set when the charge was full.",
