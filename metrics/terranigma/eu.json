@@ -3,39 +3,30 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "4a86d5b389dcfbd9e913449465fdb0be76592041",
+  "folder": "38561e3aa0126f9f45a219cbd4ee3673244d88fc",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":3961831,"of":4194304,"binary":232473},
-  "verified": {"bytes":2381587,"byTrace":107107,"byReference":2274399,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2381786,"byTrace":107107,"byReference":2274598,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":350,"of":24886},
+    "named": {"labels":350,"of":24857},
     "described": {"blocks":102,"ofBlocks":143,"routines":42,"ofRoutines":9271},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":977986,"mapped":948846,"verified":809280,"named":350,"of":24886,"noted":42,"routines":9271,"reviewed":0,"parts":7769,"unnamedRefs":40740},
+    "system": {"bytes":977986,"mapped":948846,"verified":809479,"named":350,"of":24857,"noted":42,"routines":9271,"reviewed":0,"parts":7769,"unnamedRefs":40670},
     "unsorted": {"bytes":3114550,"mapped":2911217,"verified":1470539,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1511,"unnamedRefs":0}
   },
   "lists": {
     "disputed": [],
     "unfit": [
       {"name":"text_0E89F4","at":952820,"bytes":63,"why":"the text has a byte without a character, [02]"},
-      {"name":"text_12A423","at":1221667,"bytes":9,"why":"the text has a byte without a character, [E0]"},
-      {"name":"text_12E0F3","at":1237235,"bytes":29,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E110","at":1237264,"bytes":26,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E12A","at":1237290,"bytes":29,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E147","at":1237319,"bytes":29,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E164","at":1237348,"bytes":39,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E18B","at":1237387,"bytes":27,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E1A6","at":1237414,"bytes":24,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E293","at":1237651,"bytes":20,"why":"the text has a byte without a character, [10]"},
-      {"name":"text_12E2A7","at":1237671,"bytes":23,"why":"the text has a byte without a character, [10]"}
+      {"name":"text_12A423","at":1221667,"bytes":9,"why":"the text has a byte without a character, [E0]"}
     ],
     "conflicts": [],
     "unreferencedData": [
@@ -169,7 +160,7 @@
       "filler_3F0000"
     ]
   },
-  "unreferenced": {"places":3038,"bytes":1292522},
+  "unreferenced": {"places":3037,"bytes":1292569},
   "traces": [
     "eu-boot-newgame.json",
     "eu-warp-play.json"
@@ -193,7 +184,7 @@
     "vvtvvvtvvvvvvv..................................................vvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvtvttvvvvvvvvvvvttvvt...........",
     "vvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvtvvvvvvvvvvvvvvvvvtvvvtvttttvvtvvvvvvvvvvvttttvvvvvvvv.",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvttvvvvvttvttvvvvvvvvvvvvtt.",
-    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvttttttttttttttttttttttttttttvvvvvtvvvvvvvvvvvvtvvvvv..........",
+    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvttttttttttttttttttttttttttttvvvvvtvvvvvvvvvvvvvvvvvv..........",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvtvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvt..............",
     "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvtttvvvvvvvvvvttvvtvttvvvvvvvvv.",
     "ttttttttttttttttttvvvttttttvvvttttttttttttttttttttttttttttttttttttvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvttvvvvvvvvtt..........",
