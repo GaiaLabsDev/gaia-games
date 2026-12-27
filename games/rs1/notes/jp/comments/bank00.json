@@ -1,3 +1,18 @@
 {
-    "744": "No branch follows the compare (two NOPs), and nothing jumps to SoftRestart: holding L, R, Start and Select restarts nothing"
+    "744": "No branch follows the compare (two NOPs), and nothing jumps to SoftRestart: holding L, R, Start and Select restarts nothing",
+    "8357": "next byte of the stream, not yet consumed",
+    "8361": "a $3F before it: this byte is a kanji index, print it",
+    "8367": "$00-$0F: field commands",
+    "8374": "$3F prints (marks a kanji next)",
+    "8378": "$4C and up are characters",
+    "8382": "$10-$4B: a command, through text_command_handlers",
+    "8399": "a character, or the kanji after $3F",
+    "8402": "past the byte; zero flag set at the end of the stream",
+    "8407": "stream ended: show what was drawn",
+    "8410": "a called stream: go back to the caller's level",
+    "8414": "outermost level: back to story streams, clear $16BC",
+    "8420": "$166C set: close the windows and return (loc_00214A)",
+    "8425": "a menu screen was on: turn it off and restore the field display",
+    "8440": "screen off, NMI off while the PPU is set back",
+    "8455": "BG mode 1, BG3 priority"
 }

@@ -137,7 +137,7 @@
     "DisplayObjectOp_MoveStep": "Op $13 (3 bytes): moves the record's object one step by the move mode in byte 1 (A high; byte 2 goes in A low) through ObjectMoveStep: fixed, random or wandering direction. Was DescriptorCopy.",
     "DisplayObjectOp_MoveToward": "Op $02 (2 bytes): for a kind-2 object, moves it byte 1 pixels toward the point in record +$1A (DisplayObjectStepToward) and advances 2; once the distance left is below byte 1 it wakes the records waiting at the target (DisplayRecordsWakeAtTarget) and returns 0, which frees the record. Any other kind returns 0 at once. Was AnimationTick.",
     "DisplayObjectOp_MoveUp": "Op $04 (2 bytes): moves the record's object up by byte 1 pixels (Class2MoveUp or SpriteWindowMoveUp by its kind; other kinds do nothing).",
-    "DisplayObjectOp_Nop1": "The handler of the unused opcodes of 1 byte: advances 1.",
+    "DisplayObjectOp_Nop1": "The handler of every display-script opcode of 1 byte that does nothing: returns in X the script position of the display record at Y ($06) plus 1, the next opcode. 125 entries of the opcode table of display_object_runtime point here.",
     "DisplayObjectOp_Nop2": "The handler of the unused opcodes of 2 bytes: advances 2.",
     "DisplayObjectOp_Nop3": "Handler shape that skips 3 bytes; no opcode of the table points to it. Was ReturnDataPlus3.",
     "DisplayObjectOp_Nop4": "Skips 4 bytes; no opcode points to it. Was ReturnDataPlus4.",
