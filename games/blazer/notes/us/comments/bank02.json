@@ -296,6 +296,7 @@
     "160584": "P, A, X and Y are kept",
     "160592": "byte index = (bit number & $3F8) >> 3, added to the array address on the stack",
     "160611": "mask 01 02 04 ... 80 indexed by bit & 7",
+    "160628": "P, A, X and Y are kept",
     "160636": "Y + bit number / 8: the byte",
     "160649": "Bit number and 7: the mask from SwitchBitMasks",
     "160659": "Inverted and ANDed: the bit is cleared",
