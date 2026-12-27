@@ -1,3 +1,15 @@
 {
-    "code_021DCD": "Screen and VRAM setup code between code_021BBD and code_0220B9, typed Code in P3.2 because StageRunTask calls several of its routines; the routines are not read or named yet."
+    "AreaInitArea11": "Area $11 setup hook: sets Mode 7 matrix A and D to $0300, $00C4 to $0010, M7SEL $80, $00AE/$00AF to $10/$01, DP $02 and $04 to $80, and $00B2/$00B3 to $02/$71.",
+    "AreaInitArea1E": "Area $1E setup hook: clears Mode 7 matrix B and C, sets the same BG and Mode 7 registers as the default hook, then calls code_029C89 and code_029C3C to load blocks 1-3 and fill the $7FF000 and $7FF610 buffers.",
+    "AreaInitDefault": "Default area setup hook for areas $0C, $0E, $10, $13, $14, $1B, $1C and $1D: sets the Mode 7 matrix A and D words to $0100, clears B and C, sets BG1SC/BG3SC/BG2SC and the BG name-base registers, chooses a block loader through the table at $8D87, then loads blocks 1-7 and resets the $7FF000-$7FF6FF buffers.",
+    "AreaUpdateArea11": "Area $11 per-frame hook: reads the state index from DP $00 ($1DCE), calls the handler through the seven-entry table at $2ADAB, then calls code_02AE43.",
+    "AreaUpdateArea1E": "Area $1E per-frame hook: calls code_029CD3 to compute the Mode 7 row table from $06/$08/$0A and $33, then code_029C7F writes $33-$6E to $7FF610.",
+    "AreaUpdateDefault": "Default per-frame area hook: returns while DP $38 ($1E06) is nonzero, otherwise rebuilds the Mode 7 matrix buffers at $7FF01E/$7FF1FE/$7FF3FE, writes the $7FF600 descriptor, and updates the $7FF6B0 and $7FF610 row lists.",
+    "code_021DCD": "Screen and VRAM setup code between code_021BBD and code_0220B9, typed Code in P3.2 because StageRunTask calls several of its routines; the routines are not read or named yet.",
+    "code_029D98": "Updates the three Mode 7 matrix buffers at $7FF01E, $7FF1FE and $7FF3FE: writes $33 to the buffer headers, calls code_029F8C to choose a quadrant, then jumps with D=0 through the four generators in code_list_029DDC at $29DE4-$29F24.",
+    "code_02A034": "Builds the row list at $7FF6B0 and the 15-entry table at DP $15/$7FF6E0, and when bits 8-9 of $1348 are set scales the $8C6D table by $1346.",
+    "code_02A162": "Area-specific block loader used when $8D87,X is nonzero: Y=$8D87,X indexes the block list at $8D79, and code_02A17D copies the block descriptions at $8C8D/$8C91 to VRAM by DMA.",
+    "code_02A1EE": "Area $1E gate check: walks the bit masks at $8D61 and $8D6B for $1E51/$1E54 and returns a result in Y; Y=3 when $1E58 bit 0 is set, Y=1 or $FF on the first loop, and Y=2 when all later masks match.",
+    "code_02AE43": "Shared area $11 update: every $02 frames it lowers $04 by 6, stores it back in $02, calls code_1E104B, clamps the result to $10-$F0, passes it to code_01077B with A=$069D, then stores the returned word at $0031,X and $FFF0 at $0034,X.",
+    "QueueAreaVramDma": "Checks area state $0EAE: returns for values below 3, stores $0EAE in $00CE for values 3-$0E, then appends an 8-byte VRAM DMA entry at $0500 indexed by $0081 (VMAIN $80, VMADD $5400, size $0800, source $BF:CF30) and advances $0081 by 8."
 }

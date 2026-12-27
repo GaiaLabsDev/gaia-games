@@ -1,3 +1,5 @@
 {
+    "code_1F0211": "Bank $1F script dispatcher called at $BE:8211: $0EB9 selects one of five handlers through the table at $1F0217, and handler 0 uses the byte index $0EBA to walk the 14-entry table at $1F022D. The handlers set area or state values and start scheduler tasks $10-$1E in slot $20.",
+    "code_1F06C1": "Task start stubs for the bank $1F script code: code_1F06C1 and code_1F06C5 load task ids $18 and $1E and jump to the slot $20 setup in code_1F06B9; code_1F06C9 and code_1F06D6 load tasks $10 and $02, call code_1F06E6 and switch task; code_1F06DA stores X in $0EAE, sets $0EAC to 1 and jumps to code_002CB9.",
     "EffectTask": "Task 16: calls one of six handlers selected by $0EBB through the pointer table at 0x1F07AD, toggles bits 4-5 of $00B7 on alternate frames, appends 3-byte records to the $7FF600 buffer through AppendEffectRecords and yields one frame."
 }

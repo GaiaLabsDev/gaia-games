@@ -1,4 +1,13 @@
 {
+    "2032145": "Dispatcher at $BE:8211: $0EB9 selects one of five handlers through $1F0217",
+    "2032161": "Handler 0: $0EBA is stepped by 2 into the 14-entry table at $1F022D",
+    "2032201": "Table handler 0 sets $0EE4=$08 and starts task 2 through code_1F06D6",
+    "2033318": "Start task $12 in slot $20",
+    "2033337": "Load task $14 and slot $20, then jump to SchedulerInitSlot",
+    "2033345": "Load task $18; code_1F06C5 loads $1E, then both use the slot $20 setup",
+    "2033353": "Task $10 start: call code_1F06E6 with X, store X in $areaId, then switch task",
+    "2033366": "Task $02 start uses the same call, area store and switch path",
+    "2033370": "Store X in $0EAE, set $0EAC=1 and jump to the area setup code at $002CB9",
     "2033398": "EffectTask: call the handler selected by $0EBB through the table at 0x1F07AD",
     "2033417": "Toggle bits 4-5 of $00B7 every other frame",
     "2033425": "Clamp the effect bounds $0EC2 and $0EC4",

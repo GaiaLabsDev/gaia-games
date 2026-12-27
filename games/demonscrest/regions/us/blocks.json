@@ -68,7 +68,7 @@
                 "code_00245A": { "start": 9306, "end": 10955, "type": "Code" },
                 "binary_002ACB": { "start": 10955, "end": 10981, "type": "Binary" },
                 "code_002AE5": { "start": 10981, "end": 11396, "type": "Code" },
-                "binary_002C84": { "start": 11396, "end": 11576, "type": "Binary" },
+                "code_002C84": { "start": 11396, "end": 11576, "type": "Code" },
                 "code_002D38": { "start": 11576, "end": 11581, "type": "Code" },
                 "binary_002D3D": { "start": 11581, "end": 11589, "type": "Binary" },
                 "code_002D45": { "start": 11589, "end": 11704, "type": "Code" },
@@ -83,10 +83,16 @@
                 "StageRunTask": { "start": 12088, "end": 12311, "type": "Code" },
                 "UpdateBgScroll": { "start": 12311, "end": 12383, "type": "Code" },
                 "StageAreaInit": { "start": 12383, "end": 12395, "type": "Code" },
-                "binary_00306B": { "start": 12395, "end": 12459, "type": "Binary" },
-                "binary_0030AB": { "start": 12459, "end": 12475, "type": "Binary" },
+                "AreaInitHookTable": { "start": 12395, "end": 12459, "type": "area-hook-table" },
+                "AreaHookReturn": { "start": 12459, "end": 12460, "type": "Code" },
+                "AreaInitDefaultStub": { "start": 12460, "end": 12465, "type": "Code" },
+                "AreaInitArea11Stub": { "start": 12465, "end": 12470, "type": "Code" },
+                "AreaInitArea1EStub": { "start": 12470, "end": 12475, "type": "Code" },
                 "StageAreaUpdate": { "start": 12475, "end": 12487, "type": "Code" },
-                "binary_0030C7": { "start": 12487, "end": 12566, "type": "Binary" },
+                "AreaUpdateHookTable": { "start": 12487, "end": 12551, "type": "area-hook-table" },
+                "AreaUpdateDefaultStub": { "start": 12551, "end": 12556, "type": "Code" },
+                "AreaUpdateArea11Stub": { "start": 12556, "end": 12561, "type": "Code" },
+                "AreaUpdateArea1EStub": { "start": 12561, "end": 12566, "type": "Code" },
                 "code_003116": { "start": 12566, "end": 13522, "type": "Code" },
                 "binary_0034D2": { "start": 13522, "end": 13548, "type": "Binary" },
                 "code_0034EC": { "start": 13548, "end": 13685, "type": "Code" },
@@ -116,7 +122,7 @@
                 "code_003D43": { "start": 15683, "end": 15707, "type": "Code" },
                 "binary_003D5B": { "start": 15707, "end": 15728, "type": "Binary" },
                 "code_003D70": { "start": 15728, "end": 15967, "type": "Code" },
-                "binary_003E5F": { "start": 15967, "end": 16048, "type": "Binary" },
+                "code_003E5F": { "start": 15967, "end": 16048, "type": "Code" },
                 "code_003EB0": { "start": 16048, "end": 17229, "type": "Code" },
                 "binary_00434D": { "start": 17229, "end": 17261, "type": "Binary" },
                 "code_00436D": { "start": 17261, "end": 17665, "type": "Code" },
@@ -302,7 +308,11 @@
                 "code_029A1A": { "start": 170522, "end": 170558, "type": "Code" },
                 "binary_029A3E": { "start": 170558, "end": 170771, "type": "Binary" },
                 "code_029B13": { "start": 170771, "end": 170833, "type": "Code" },
-                "binary_029B51": { "start": 170833, "end": 196608, "type": "Binary" }
+                "QueueAreaVramDma": { "start": 170833, "end": 170890, "type": "Code" },
+                "AreaInitDefault": { "start": 170890, "end": 172618, "type": "Code" },
+                "binary_02A24A": { "start": 172618, "end": 175471, "type": "Binary" },
+                "AreaInitArea11": { "start": 175471, "end": 175747, "type": "Code" },
+                "binary_02AE83": { "start": 175747, "end": 196608, "type": "Binary" }
             }
         },
         "chunk_030000": {
@@ -591,9 +601,10 @@
         },
         "chunk_1F0000": {
             "parts": {
-                "binary_1F0000": { "start": 2031616, "end": 2033337, "type": "Binary" },
+                "binary_1F0000": { "start": 2031616, "end": 2032145, "type": "Binary" },
+                "code_1F0211": { "start": 2032145, "end": 2033337, "type": "Code" },
                 "code_1F06B9": { "start": 2033337, "end": 2033345, "type": "Code" },
-                "binary_1F06C1": { "start": 2033345, "end": 2033382, "type": "Binary" },
+                "code_1F06C1": { "start": 2033345, "end": 2033382, "type": "Code" },
                 "code_1F06E6": { "start": 2033382, "end": 2033398, "type": "Code" },
                 "EffectTask": { "start": 2033398, "end": 2033581, "type": "Code" },
                 "binary_1F07AD": { "start": 2033581, "end": 2064384, "type": "Binary" }
