@@ -424,7 +424,7 @@
     "PlayerObjectAhead": "Object with flag 8 where the player would stand; carry set = found, Y.",
     "PlayerObjectAheadTest": "As PlayerObjectAhead, keeps Y; carry set = there is an object and its +$68 is not 0.",
     "PlayerPoseSet4": "Picks the hero's next routine and animation for one of four directions (the low two bits of the direction) from the table at D_arg_ptr2, then starts them. Pushing, shield knockback and leaning use it.",
-    "PlayerPoseSet8": "Routine and animation by direction, eight directions.",
+    "PlayerPoseSet8": "Takes the long pointer for the player's direction (and 7, 3 bytes each) from the table at D_arg_ptr2; it points at a record of two long pointers, and each is called in turn through JumpIndirect85, with D_arg_ptr1 kept over both calls.",
     "PlayerPushAnim": "Plays the push animation for the direction to its end, then stands. Attack, jump and magic still work.",
     "PlayerPushCell": "Cells that push the player.",
     "PlayerPushFromCell": "Sets the player push speeds from cell_push_speeds for the cell, centering the player when the pad is not held.",

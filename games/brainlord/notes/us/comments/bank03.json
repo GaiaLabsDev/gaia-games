@@ -393,5 +393,19 @@
     "250481": "That speed negated",
     "250493": "Takes the owner's speed and moves by it",
     "250514": "Owner +$50 = 1, this object deleted",
-    "250529": "Owner +$50 = 1 only"
+    "250529": "Owner +$50 = 1 only",
+    "256931": "Row +$52 (16 bytes), column +$5A (4 bytes)",
+    "256960": "X speed, then Y speed",
+    "256973": "Blocked: sound $2D, position back",
+    "256989": "Turns left or right at random (+1 or -1 of +$52)",
+    "257015": "Try that direction",
+    "257028": "Blocked: the opposite direction",
+    "257051": "Blocked again: the other side",
+    "257082": "No way out: deleted",
+    "257089": "Step of direction +$52, 4 bytes each, at +$40",
+    "257102": "Position kept over the test",
+    "257131": "A wall at the step: carry set, position back",
+    "257152": "Free: moves by its speeds",
+    "257160": "Still on screen: code_03EB9C",
+    "257174": "Past the edge: position back"
 }
