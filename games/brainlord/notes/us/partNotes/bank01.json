@@ -79,7 +79,7 @@
     "DebugMenuMemoryCloseBack": "Clears the memory address, closes the memory window (window_defs+122) and goes back.",
     "DebugMenuMemoryCloseLeave2": "Leaves the memory viewer of the debug menu: closes its window (window_defs+122) and sets MenuLeave2 as the menu handler, which closes the menus below it.",
     "DebugMenuMemoryObject": "Object that DebugMenuMemory starts in slot $0800: opens the memory viewer's window (window_defs+118) and hands over to DebugMemoryDraw, which shows the memory bytes.",
-    "DebugMenuMemoryStep": "Next step of DebugMenuMemory.",
+    "DebugMenuMemoryStep": "Each frame of the memory page of the debug menu: cancel goes back, enter leaves; the cursor row picks an address $0600 plus $10 per row, which is kept in debug_memory_address, drawn as four hex digits, and the window is uploaded at once.",
     "DebugMenuNumberDraw": "Writes the two digits of the byte in A at arg_ptr3, with tile attribute $22.",
     "DebugMenuRecordDown": "Lowers byte +$0A of the record for the id in jade_1 or jade_2.",
     "DebugMenuRecordDownDraw": "DebugMenuRecordDown, then DebugMenuRecordsDraw.",

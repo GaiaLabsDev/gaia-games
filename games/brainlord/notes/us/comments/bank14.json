@@ -120,6 +120,11 @@
     "1334634": "Bit 7 of the random word: to the left",
     "1334651": "Y speed the same way",
     "1334688": "Next: CellBurstDebrisFly",
+    "1336206": "the long healing lights as a new object",
+    "1336229": "spawned: the pause B count goes up",
+    "1336234": "wait $40 frames",
+    "1336260": "each frame: the count",
+    "1336272": "then $20 frames of HealSpotHealHp",
     "1337750": "Past the test byte: the flag word",
     "1337766": "The text pointer after the flag word",
     "1337772": "Address and bank of text_empty?",
@@ -332,5 +337,9 @@
     "1372708": "+$4C = $40, the guard time; the old direction kept in +$4D",
     "1372716": "the opponent +$6A: the player ($0880) or another fighter",
     "1372731": "faces the opponent: its direction reversed",
-    "1372739": "guard animation, then ArenaArmoredGiantGuard"
+    "1372739": "guard animation, then ArenaArmoredGiantGuard",
+    "1373998": "a flame as a new object, priority $80; none free: gone",
+    "1374025": "sprite attributes $30, +$66 = $10, +$68 = $1C",
+    "1374043": "by the player's direction: +$60 and its X and Y speed",
+    "1374077": "its flame animation; then this object is gone"
 }

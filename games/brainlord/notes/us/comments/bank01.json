@@ -185,5 +185,11 @@
     "124981": "Cursor before the second line",
     "125017": "Line +$36 gets the mark $18",
     "125046": "Window uploaded now",
-    "125063": "$03AD = $FF"
+    "125063": "$03AD = $FF",
+    "126524": "cancel: back; enter: leave the debug menu",
+    "126547": "the cursor moves over the rows",
+    "126557": "row times $10 plus $0600: the address shown",
+    "126575": "its four hex digits to $7EEA3E",
+    "126598": "the window redrawn at once",
+    "126615": "$03AD = $FF"
 }

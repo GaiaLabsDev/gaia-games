@@ -530,7 +530,7 @@
     "TextCharWriteRight": "Not called. As TextCharWriteLeft for the right half ($7E:3690): the character is shifted by 4 pixels.",
     "TextCopy": "Copies a text from D_arg_ptr2 to D_arg_ptr3 byte by byte up to and with the end code $F7. Chest texts, shop offers and number texts build their lines with it.",
     "TextCopyBytes": "Copies text bytes from [arg_ptr2] to [arg_ptr3], one at a time, up to the end code $F7, which it does not copy; both pointers stop on the end.",
-    "TextCopyTiles": "Copies a text up to $F7 as tile words with attribute $22.",
+    "TextCopyTiles": "Copies a text at D_arg_ptr2 up to its end byte $F7 to D_arg_ptr3 as tile words with attribute $22. The second entry writes the digits in $74-$79 to $7E4340, leaving out blanks ($1F), and ends them with $F7.",
     "TextDictionary": "Codes from $88 on.",
     "TextDrawChar": "Draws one character from the font.",
     "TextDrawCharOverTile": "Not called; JP has no such routine, but draws the kana voicing marks $1A/$1B of dictionary words the same way inside TextCallRoutineStart, so this is probably what is left of that. Draws a character over the font tile at text_font_gfx+640 (or +660 at loc_02CCD2), with TextCharWriteOverLeft or, in an odd column, TextCharWriteOverRight.",
