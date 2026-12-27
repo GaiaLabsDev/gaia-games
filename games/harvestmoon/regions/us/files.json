@@ -67,9 +67,6 @@
             "gfx_0FEF97": {"start":1044375,"end":1046506,"type":"PackedGraphics"},
             "gfx_100000": {"start":1048576,"end":1050857,"type":"PackedGraphics"},
             "gfx_1008E9": {"start":1050857,"end":1053234,"type":"PackedGraphics"},
-            "map_108000": {"start":1081344,"end":1114112,"type":"Map"},
-            "map_110000": {"start":1114112,"end":1146880,"type":"Map"},
-            "map_118000": {"start":1146880,"end":1179648,"type":"Map"},
             "map_120000": {"start":1179648,"end":1180078,"type":"PackedMap"},
             "map_1201AE": {"start":1180078,"end":1182253,"type":"PackedMap"},
             "map_120A2D": {"start":1182253,"end":1184860,"type":"PackedMap"},
@@ -141,7 +138,10 @@
             "gfx_101232": {"start":1053234,"end":1059614,"type":"PackedGraphics"},
             "gfx_102B1E": {"start":1059614,"end":1067695,"type":"PackedGraphics"},
             "gfx_104AAF": {"start":1067695,"end":1074818,"type":"PackedGraphics"},
-            "gfx_106682": {"start":1074818,"end":1080521,"type":"PackedGraphics"}
+            "gfx_106682": {"start":1074818,"end":1080521,"type":"PackedGraphics"},
+            "farm_map": {"start":1081344,"end":1114112,"type":"Map"},
+            "mountain_map": {"start":1114112,"end":1146880,"type":"Map"},
+            "town_map": {"start":1146880,"end":1179648,"type":"Map"}
         }
     }
 }
