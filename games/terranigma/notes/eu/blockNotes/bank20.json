@@ -1,4 +1,4 @@
 {
     "chunk_200000": "Not read yet. Its Binary parts, by how the bytes look:\ntilemap_206DBF (4096 bytes): no table head; most common bytes $20 (34 %) and $80.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
-    "chunk_208000": "Palette animation sets of the second table (PaletteAnimSets20), then graphics_20885E."
+    "chunk_208000": "Palette animation sets of the second table (pal_anim_step_list_pointers_20), then graphics_20885E."
 }
