@@ -86,7 +86,7 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `1D` `29` `0E` `18` | event | Byte, `@Text` | a text; zero in most `0E` and `18` records |
 | `02` | trigger | Byte, `@Text` | a text (signs, books). 125 records |
 
-Player action `$0204` shows `text_it_is_locked` ("It is locked.") and `$0205` shows `text_chest_is_locked`: the high byte picks text table 2 of `text_tables_050007`, the low byte the entry (`MenuFieldTalkStart`).
+Player action `$0204` shows `text_it_is_locked` ("It is locked.") and `$0205` shows `text_chest_is_locked`: the high byte picks text table 2 of `action_text_tables`, the low byte the entry (`MenuFieldTalkStart`).
 
 Other types keep five raw bytes (`trigger_body`, `event_body`). Trigger type `2C` (20 records) has the empty handler in the trigger table.
 

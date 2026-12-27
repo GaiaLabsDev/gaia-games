@@ -26,7 +26,7 @@
                 "object_handlers_000F57": { "start": 3927, "end": 3948, "type": "@Code" },
                 "object_handlers_000F6C": { "start": 3948, "end": 3972, "type": "@Code" },
                 "window_slide_step": { "start": 3972, "end": 3974, "type": "Word" },
-                "text_table_000F86": { "start": 3974, "end": 4079, "type": "@Text" }
+                "action_texts": { "start": 3974, "end": 4079, "type": "@Text" }
             }
         },
         "fades_and_vblank_queue": {
@@ -1175,7 +1175,7 @@
             "movable": true,
             "parts": {
                 "inn_prices_050000": { "start": 327680, "end": 327687, "type": "inn_prices" },
-                "text_tables_050007": { "start": 327687, "end": 327696, "type": "data_pointer" },
+                "action_text_tables": { "start": 327687, "end": 327696, "type": "data_pointer" },
                 "person_first_texts": { "start": 327696, "end": 328326, "type": "@Text" }
             }
         },
