@@ -6,7 +6,7 @@ Code: `interrupts_and_main_loop` (`$C0:F701`–`$C0:FFFF`), `fades_and_vblank_qu
 
 ## Start
 
-`emulation_reset_00F7FA` clears the memory, sends the sound driver to the sound chip and goes on in the part shared with the soft restart: registers, stereo, empty queues and object lists, the start values of the random numbers. The slot `$0400` gets `TitleSeqStart` as its handler, the interrupts go on, and `MainLoop` begins. The soft restart (`code_00F7A1`) skips the sound driver and keeps `$7E:FD80`–`$FFFF`, where the number tables of the loaded sound set are.
+`EmulationReset` clears the memory, sends the sound driver to the sound chip and goes on in the part shared with the soft restart: registers, stereo, empty queues and object lists, the start values of the random numbers. The slot `$0400` gets `TitleSeqStart` as its handler, the interrupts go on, and `MainLoop` begins. The soft restart (`code_00F7A1`) skips the sound driver and keeps `$7E:FD80`–`$FFFF`, where the number tables of the loaded sound set are.
 
 ## Interrupts
 

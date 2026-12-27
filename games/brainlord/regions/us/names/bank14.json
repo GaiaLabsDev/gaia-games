@@ -403,6 +403,7 @@
     "1345206": "laser_turret_body_box",
     "1345214": "laser_turret_b_anims",
     "1345218": "laser_turret_shot_anims",
+    "1345230": "laser_turret_shot_move_script",
     "1345246": "laser_turret_move_script",
     "1345262": "laser_turret_shot_boxes",
     "1345294": "laser_turret_shot_speeds",
@@ -742,5 +743,7 @@
     "1373980": "enemy_54_hit_box",
     "1373988": "enemy_54_wake_box",
     "1373996": "AttackFireSwordObject",
-    "1374097": "AttackFireSwordObjectChild"
+    "1374097": "AttackFireSwordObjectChild",
+    "1374164": "fire_sword_flame_speeds",
+    "1374182": "fire_sword_flame_offsets"
 }

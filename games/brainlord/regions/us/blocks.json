@@ -23,8 +23,8 @@
             "index": 3840,
             "parts": {
                 "GameSceneLoad": { "start": 3454, "end": 3927, "type": "Code" },
-                "object_handlers_000F57": { "start": 3927, "end": 3948, "type": "@Code" },
-                "object_handlers_000F6C": { "start": 3948, "end": 3972, "type": "@Code" },
+                "game_scene_slot_handlers": { "start": 3927, "end": 3948, "type": "@Code" },
+                "idle_slot_handlers": { "start": 3948, "end": 3972, "type": "@Code" },
                 "window_slide_step": { "start": 3972, "end": 3974, "type": "Word" },
                 "action_texts": { "start": 3974, "end": 4079, "type": "@Text" }
             }
@@ -48,7 +48,7 @@
                 "native_cop_00F700": { "start": 63232, "end": 63233, "type": "Code" },
                 "native_irq_00F701": { "start": 63233, "end": 63306, "type": "Code" },
                 "native_nmi_00F74A": { "start": 63306, "end": 63482, "type": "Code" },
-                "emulation_reset_00F7FA": { "start": 63482, "end": 65166, "type": "Code" },
+                "EmulationReset": { "start": 63482, "end": 65166, "type": "Code" },
                 "init_ppu_register_pairs": { "start": 65166, "end": 65291, "type": "Byte" },
                 "init_cpu_register_pairs": { "start": 65291, "end": 65320, "type": "Byte" }
             }
@@ -567,7 +567,7 @@
             "indexY": 3840,
             "parts": {
                 "PlayerCellsBlockedStart": { "start": 28742, "end": 29419, "type": "Code" },
-                "weapon_attack_table_0072EB": { "start": 29419, "end": 29536, "type": "@Code" },
+                "weapon_attack_routines": { "start": 29419, "end": 29536, "type": "@Code" },
                 "AttackBareHands": { "start": 29536, "end": 32286, "type": "Code" }
             }
         },
@@ -801,7 +801,7 @@
                 "frame_def_03CBD1": { "start": 248785, "end": 248857, "type": "frame_def" },
                 "fire_sword_flame_anim": { "start": 248857, "end": 248908, "type": "anim_def" },
                 "SpellFlameRing": { "start": 248908, "end": 249401, "type": "Code" },
-                "box_03CE39": { "start": 249401, "end": 249409, "type": "box" },
+                "flame_ring_part_box": { "start": 249401, "end": 249409, "type": "box" },
                 "flame_ring_part_anims": { "start": 249409, "end": 249415, "type": "&anim_def$C3" },
                 "flame_ring_part_angles": { "start": 249415, "end": 249421, "type": "Word" },
                 "SpellFireBall": { "start": 249421, "end": 249837, "type": "Code" },
@@ -815,17 +815,17 @@
                 "SpellImpulse": { "start": 250082, "end": 250687, "type": "Code" },
                 "impulse_speeds": { "start": 250687, "end": 250703, "type": "Word" },
                 "impulse_start_offsets": { "start": 250703, "end": 250719, "type": "Word" },
-                "box_03D35F": { "start": 250719, "end": 250727, "type": "box" },
+                "spell_d1b1_link_box": { "start": 250719, "end": 250727, "type": "box" },
                 "frame_def_03D367": { "start": 250727, "end": 250921, "type": "frame_def" },
                 "lightning_up_anim": { "start": 250921, "end": 250941, "type": "anim_def" },
                 "lightning_hit_anim": { "start": 250941, "end": 251102, "type": "anim_def" },
                 "SpellLightning": { "start": 251102, "end": 251733, "type": "Code" },
                 "words_03D755": { "start": 251733, "end": 251735, "type": "Word" },
-                "words_03D757": { "start": 251735, "end": 251749, "type": "Word" },
-                "words_03D765": { "start": 251749, "end": 251765, "type": "Word" },
+                "lightning_side_speeds_y": { "start": 251735, "end": 251749, "type": "Word" },
+                "lightning_speeds": { "start": 251749, "end": 251765, "type": "Word" },
                 "words_03D775": { "start": 251765, "end": 251767, "type": "Word" },
-                "words_03D777": { "start": 251767, "end": 251781, "type": "Word" },
-                "box_03D785": { "start": 251781, "end": 251789, "type": "box" },
+                "lightning_start_offsets_y": { "start": 251767, "end": 251781, "type": "Word" },
+                "lightning_side_shot_box": { "start": 251781, "end": 251789, "type": "box" },
                 "lightning_anims": { "start": 251789, "end": 251805, "type": "anim_slot" },
                 "frame_def_03D79D": { "start": 251805, "end": 251901, "type": "frame_def" },
                 "anim_magic_missile_start": { "start": 251901, "end": 251910, "type": "anim_def" },
@@ -862,7 +862,7 @@
                 "spell_on_target_time": { "start": 255282, "end": 255284, "type": "Word" },
                 "SpellOnTargetStart": { "start": 255284, "end": 255547, "type": "Code" },
                 "words_03E63B": { "start": 255547, "end": 255549, "type": "Word" },
-                "words_03E63D": { "start": 255549, "end": 255579, "type": "Word" },
+                "home_on_enemy_speeds": { "start": 255549, "end": 255579, "type": "Word" },
                 "spell_slow_tile_box": { "start": 255579, "end": 255595, "type": "tile_box" },
                 "slow_spell_start_offsets": { "start": 255595, "end": 255611, "type": "Word" },
                 "spell_slow_attack_box": { "start": 255611, "end": 255619, "type": "box" },
@@ -943,9 +943,9 @@
             "index": 3840,
             "parts": {
                 "AttackFireSwordObject": { "start": 1373996, "end": 1374164, "type": "Code" },
-                "words_14F7D4": { "start": 1374164, "end": 1374180, "type": "Word" },
+                "fire_sword_flame_speeds": { "start": 1374164, "end": 1374180, "type": "Word" },
                 "words_14F7E4": { "start": 1374180, "end": 1374182, "type": "Word" },
-                "words_14F7E6": { "start": 1374182, "end": 1374196, "type": "Word" }
+                "fire_sword_flame_offsets": { "start": 1374182, "end": 1374196, "type": "Word" }
             }
         }
     },
@@ -2654,7 +2654,7 @@
                 "laser_turret_body_box": { "start": 1345206, "end": 1345214, "type": "box" },
                 "laser_turret_b_anims": { "start": 1345214, "end": 1345218, "type": "&anim_def$D4" },
                 "laser_turret_shot_anims": { "start": 1345218, "end": 1345230, "type": "@anim_def" },
-                "words_1486CE": { "start": 1345230, "end": 1345246, "type": "Word" },
+                "laser_turret_shot_move_script": { "start": 1345230, "end": 1345246, "type": "Word" },
                 "laser_turret_move_script": { "start": 1345246, "end": 1345262, "type": "Word" },
                 "laser_turret_shot_boxes": { "start": 1345262, "end": 1345294, "type": "box" },
                 "laser_turret_shot_speeds": { "start": 1345294, "end": 1345310, "type": "Word" }

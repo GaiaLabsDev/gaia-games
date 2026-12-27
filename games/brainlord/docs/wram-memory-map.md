@@ -34,13 +34,13 @@ Addresses in bank `$7E` (`$0000`–`$1FFF` is also visible in the banks `$00`–
 | `$0094` | `jade_stats_ptr` | 3 | record of a jade in the ROM, found by `JadeStatsFind` | `JadeStatsFind`, `EnemyDropsJadeAdd50` |
 | `$009E` | `anim_ended` | 1 | `$FF` when the animation went back to its first frame in this call, else 0 | `sprite_animation` |
 | `$009F` | `anim_new_frame` | 1 | `$FF` when a new frame was set up in this call, else 0 | `sprite_animation` |
-| `$00A1` | `random_seed` | 2 | seed of `RandomNext` | `RandomNext`, `emulation_reset_00F7FA` |
+| `$00A1` | `random_seed` | 2 | seed of `RandomNext` | `RandomNext`, `EmulationReset` |
 | `$00A5` | `nmi_flag` | 1 | bit 0: set by the NMI, the main loop waits for it | `native_nmi_00F74A`, `MainLoop` |
 | `$00A9` | `player_action` | 2 | what the player's action does (number of an entry in a routine table) | [room-loading.md](code/room-loading.md) |
 | `$00AC` | `text_speed` | 1 | text speed | `TextStep` |
 | `$00AD` | `text_speed_count` | 1 | countdown of the text speed | `TextStep` |
 | `$00B3` | `cell_props_ptr` | 3 | cell properties of the room | `PlayerCellUnderTest` |
-| `$00BC` | `buffer_7f_ptr` | 3 | bank `$7F` buffer (cell map; also the stack of the flood fill) | `emulation_reset_00F7FA`, `ShowConnectedFill` |
+| `$00BC` | `buffer_7f_ptr` | 3 | bank `$7F` buffer (cell map; also the stack of the flood fill) | `EmulationReset`, `ShowConnectedFill` |
 | `$00C5` | `object_running` | 2 | slot of the object that is running | `MainLoopObjects` |
 | `$00C7` | `sprite_buffer_full` | 1 | bit 7 set: the sprite buffer is full, nothing more is drawn this frame | `AnimDraw`, `AnimDrawBufferFull` |
 | `$00C8` | `sprite_buffer_full_prev` | 1 | sprite_buffer_full of the frame before | `code_01DAD4` |

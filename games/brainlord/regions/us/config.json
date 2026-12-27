@@ -20,7 +20,7 @@
   "emulationCop": 63232,
   "emulationAbort": 63232,
   "emulationNmi": 63232,
-  "emulationReset": "emulation_reset_00F7FA",
+  "emulationReset": "EmulationReset",
   "emulationBrk": 63232,
   "vectorFFE0": 63232,
   "vectorFFE2": 63232,

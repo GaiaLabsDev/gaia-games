@@ -827,7 +827,7 @@
     "1344773": "attributes $20, +$60 the direction, flags 0, cell stop $50",
     "1344795": "its place and attack",
     "1344812": "spawn record $88D8",
-    "1344820": "its move script words_1486CE",
+    "1344820": "its move script laser_turret_shot_move_script",
     "1345123": "the player jumping (PlayerJumpStep): no test",
     "1345137": "the shot box for the direction +$60, 8 bytes each",
     "1345163": "blocked by the raised shield?",
