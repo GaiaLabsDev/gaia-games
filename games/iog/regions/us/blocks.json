@@ -1654,7 +1654,7 @@
         },
         "pyDD_queen_orb_shot": { "start": 764586, "end": 764851, "type": "Code", "scene": "mummy_queen_lair", "movable": false },
         "pyDD_queen_spirit_attack": { "start": 764851, "end": 765053, "type": "Code", "scene": "mummy_queen_lair", "movable": false },
-        "mummy_queen_angle_table": { "start": 765108, "end": 765116, "type": "Binary", "scene": "mummy_queen_lair", "movable": false },
+        "mummy_queen_angle_table": { "start": 765108, "end": 765116, "type": "Byte", "scene": "mummy_queen_lair", "movable": false },
         "pyDD_queen_phase_transition": { "start": 765116, "end": 765291, "type": "Code", "scene": "mummy_queen_lair", "movable": false },
         "pyDD_queen_debris": { "start": 765291, "end": 765374, "type": "Code", "scene": "mummy_queen_lair", "movable": false },
         "pyDD_queen_invincible_orb": { "start": 765374, "end": 765383, "type": "actor-def", "scene": "mummy_queen_lair", "movable": true },

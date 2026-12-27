@@ -1924,7 +1924,7 @@
                 "pyDD_queen_arena_boundary": { "start": 763339, "end": 763398, "type": "actor-def" },
                 "btF6_neo_queen": { "start": 763398, "end": 764557, "type": "actor-def" },
                 "pyDD_queen_orb_shot": { "start": 764557, "end": 765079, "type": "Code" },
-                "mummy_queen_angle_table": { "start": 765079, "end": 765087, "type": "Binary" },
+                "mummy_queen_angle_table": { "start": 765079, "end": 765087, "type": "Byte" },
                 "pyDD_queen_phase_transition": { "start": 765087, "end": 765262, "type": "Code" },
                 "pyDD_queen_debris": { "start": 765262, "end": 765345, "type": "Code" }
             }

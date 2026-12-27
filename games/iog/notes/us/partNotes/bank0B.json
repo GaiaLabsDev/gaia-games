@@ -257,6 +257,7 @@
     "loc_0BF3BA": "Publish the remapped word to joypadCurrent / joypadRaw, update the consumption mask and start the auto-repeat counter for masked directions.",
     "loc_0BF3E2": "Reset the auto-repeat counter.",
     "loc_0BF3E5": "Remove consumed buttons and joypadMaskStd from joypadCurrent.",
+    "mummy_queen_angle_table": "Eight start angles 00, 20, 40 ... E0 (one eighth of a turn apart). pyDD_queen_orb_shot and pyDD_queen_spirit_attack index it with a counter (and 7), read a word, keep the low byte and store it as orbitAngle of the new orb, so successive orbs start at evenly spaced angles.",
     "ReadSramSettings": "Read sound/button settings from SRAM for the selected slot.\nExtracts $0B24 (sound mode) and $0B26 (button layout) from the slot's save data.",
     "ReadSramSettings_StoreButtonType": "Store the button type (values >= 2 were clamped to 0).",
     "ReadSramSettings_StoreSound": "Store the sound setting (values >= 2 were clamped to 0) and continue with the button type.",
