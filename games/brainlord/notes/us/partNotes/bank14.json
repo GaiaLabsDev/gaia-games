@@ -333,7 +333,7 @@
     "laser_turret_shot_anims": "Animation of a laser turret shot by its direction (+$60, 0-3): two animations, each used twice.",
     "laser_turret_shot_boxes": "One box by direction (up, right, down, left), $10 pixels ahead of the shot; tested against the player's shield (EnemyHitByShieldQuiet). tetsujin_shot_boxes are the same.",
     "LaserTurretBeam": "Counts the pause +$64 down; while +$56 runs, raises +$58 each frame, and after it waits $40 frames. Otherwise, when the player is in line (ObjectInLine) and bit 0 of that direction differs from +$60, starts again with +$56 = $34 and +$58 = $16.",
-    "LaserTurretBObject": "Object spawned by LaserTurretB.",
+    "LaserTurretBObject": "Start of the laser turret B (from SpawnLaserTurretB), in two entries that set +$60 to 1 or 0 and so pick its animation: sets its tile box, starts laser_turret_b_anims once its sprites are ready, takes its patrol from its speed table, and goes on with LaserTurretPatrol.",
     "LaserTurretPatrol": "Moves to and fro along a line (turns back at a wall), faster while firing. When the player is in line it fires (LaserTurretBeam): two shots towards the player, the second with a move script.",
     "LaserTurretShieldHit": "Unless the player's handler is $6F55, tests the box for the direction against the raised shield.",
     "LaserTurretShotFly": "A laser shot (sound $3F) flying until it leaves the screen or meets a wall. The raised shield deletes it; hitting the player goes on with LaserTurretShotHitHold.",
