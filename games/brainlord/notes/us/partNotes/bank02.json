@@ -44,6 +44,7 @@
     "arrow_down_anim": "Arrow flying down, entry 2 of arrow_anims (the hero's bow) and of woodnor_arrow_anims: one frame, shown 1 frame and repeated.",
     "arrow_left_anim": "Arrow flying left, entry 3 of arrow_anims (the hero's bow) and of woodnor_arrow_anims: one frame, shown 1 frame and repeated.",
     "arrow_right_anim": "Arrow flying right, entry 1 of arrow_anims (the hero's bow) and of woodnor_arrow_anims: one frame, shown 1 frame and repeated.",
+    "arrow_start_offsets": "Offsets of a new arrow from the hero, an x and a y word for each of the four directions; AttackBow adds them, and the word at +6 also places the cell test at the arrow's tip.",
     "arrow_up_anim": "Arrow flying up, entry 0 of arrow_anims (the hero's bow) and of woodnor_arrow_anims: one frame, shown 1 frame and repeated.",
     "AttackBoomerangBounceBack": "After a wall: flies back towards the player (move script 5) until it is clear of the wall, then AttackBoomerangReturn; also caught within 8 pixels.",
     "AttackBoomerangCurve": "Second move script of the throw, by its direction (boomerang_curve_move_scripts); at its end or on a wall it turns towards the player (AttackBoomerangReturn).",

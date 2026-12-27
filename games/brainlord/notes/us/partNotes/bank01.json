@@ -1,4 +1,5 @@
 {
+    "anim_slot_vram_addresses": "Video memory word address of each of the 16 sprite sheet slots, $6000 to $7E00 in steps of $200, read by the sheet uploads to queue an object's frame.",
     "Anim2Draw": "Draws the current frame of object X's second animation (+$74-$79) as AnimDraw does, without uploads (Anim2DrawStep). Shots, drops and shadows use it.",
     "Anim2DrawBufferFull": "The same as AnimDraw2BufferFull, for Anim2DrawStep: sets bit 7 of sprite_buffer_full, then only steps the frame timer of the second animation (+$74-$79): the next frame when +$79 runs out, back to the first after the last, setting anim_ended.",
     "Anim2DrawStep": "Body of Anim2Draw: draws the frame of step +$78 of the second animation (+$74) into the sprite buffer at the object's screen position, pieces more than $40 off screen parked at x $180.",
