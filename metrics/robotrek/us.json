@@ -9,7 +9,7 @@
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1569247,"of":1572864,"binary":3617},
-  "verified": {"bytes":1484926,"byTrace":0,"byReference":1424712,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1486274,"byTrace":44634,"byReference":1381426,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "named": {"labels":886,"of":12298},
@@ -20,10 +20,10 @@
   "groups": {
     "airbase": {"bytes":5142,"mapped":5142,"verified":4751,"named":0,"of":120,"noted":0,"routines":60,"reviewed":0,"parts":14,"unnamedRefs":169},
     "battle_backgrounds": {"bytes":4096,"mapped":4096,"verified":4096,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":32,"unnamedRefs":0},
-    "boot": {"bytes":25087,"mapped":25087,"verified":24863,"named":0,"of":93,"noted":0,"routines":26,"reviewed":0,"parts":51,"unnamedRefs":109},
+    "boot": {"bytes":25087,"mapped":25087,"verified":25087,"named":0,"of":93,"noted":0,"routines":26,"reviewed":0,"parts":51,"unnamedRefs":109},
     "central_continent": {"bytes":6283,"mapped":6283,"verified":5995,"named":0,"of":130,"noted":0,"routines":65,"reviewed":0,"parts":17,"unnamedRefs":172},
     "choco": {"bytes":8701,"mapped":8701,"verified":6783,"named":0,"of":158,"noted":0,"routines":70,"reviewed":0,"parts":22,"unnamedRefs":188},
-    "credits": {"bytes":9653,"mapped":9601,"verified":8705,"named":3,"of":170,"noted":1,"routines":33,"reviewed":0,"parts":92,"unnamedRefs":268},
+    "credits": {"bytes":9653,"mapped":9601,"verified":8790,"named":3,"of":170,"noted":1,"routines":33,"reviewed":0,"parts":92,"unnamedRefs":268},
     "events": {"bytes":2708,"mapped":2708,"verified":2631,"named":0,"of":49,"noted":0,"routines":15,"reviewed":0,"parts":19,"unnamedRefs":67},
     "fathers_house": {"bytes":1814,"mapped":1814,"verified":1808,"named":0,"of":9,"noted":0,"routines":6,"reviewed":0,"parts":3,"unnamedRefs":12},
     "forest_of_illusions": {"bytes":1030,"mapped":1030,"verified":988,"named":0,"of":22,"noted":0,"routines":13,"reviewed":0,"parts":2,"unnamedRefs":29},
@@ -44,7 +44,7 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90},
-    "system": {"bytes":1002096,"mapped":998531,"verified":931306,"named":881,"of":7763,"noted":70,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":14899},
+    "system": {"bytes":1002096,"mapped":998531,"verified":932345,"named":881,"of":7763,"noted":70,"routines":2434,"reviewed":0,"parts":919,"unnamedRefs":14899},
     "unorganized": {"bytes":143781,"mapped":143781,"verified":142954,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":161,"unnamedRefs":643},
     "volcano_base": {"bytes":45081,"mapped":45081,"verified":44099,"named":0,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":677},
     "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":0,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":35}
@@ -94,20 +94,23 @@
     ]
   },
   "unreferenced": {"places":115,"bytes":2483},
-  "traces": [],
+  "traces": [
+    "us-boot-intro.json",
+    "us-warp-sweep.json"
+  ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvtvvvvvvvvvvvvvttvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttvttvvvtttvvvvtttttttttttttttttttttvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......vvtvvvvvvvvvvvvvtvvvvvvttvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......vvtvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "ttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvtttvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvtvvvvvvvvvvvvvvvtvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvtvvvvvvvvvvvvvvvtvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvtvvttvvvvvvvvvvvvtvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
