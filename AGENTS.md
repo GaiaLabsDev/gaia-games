@@ -115,6 +115,8 @@ npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I r
 npm run feedback <game> -- new concern "types.json repeats the default" "In us, 40 entries set the type the part has anyway (types.json, 0A8000-0A9F00). I would remove them in one blocks spec after a gate." --region=us --topic=types
 ```
 
+**Much work for little gain:** when a pass would take a large amount of work for little gain (for example a name and a note for every internal branch target of a routine that is already well documented, core guide 04, "Documented"), do not pad it and do not skip it silently. Write a `concern` with the counts, pause that pass until User answers, and go on with other items.
+
 The tools agent answers with a `Kit` line: `planned`, `request` and `user` (passed on to User) keep it open, `noted`, `no-change` and `done` close it. `npm start <game>` shows the open entries and the answers since your last commit under "Feedback".
 
 ## Stop and ask User only when
