@@ -2,14 +2,14 @@
   "format": 1,
   "game": "brainlord",
   "region": "us",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "folder": "0e6578e16a1e96ff0acd467b2ccc43d06a1dddf3",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1527873,"of":1572864,"binary":8387},
-  "verified": {"bytes":1482497,"byTrace":0,"byReference":1482433,"byCheck":64,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1482504,"byTrace":73834,"byReference":1408606,"byCheck":64,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "named": {"labels":4865,"of":10497},
@@ -29,7 +29,7 @@
     "platinum": {"bytes":70356,"mapped":70356,"verified":70174,"named":150,"of":224,"noted":109,"routines":109,"reviewed":0,"parts":78,"unnamedRefs":116},
     "player": {"bytes":57683,"mapped":57651,"verified":54285,"named":787,"of":1812,"noted":359,"routines":360,"reviewed":0,"parts":376,"unnamedRefs":1626},
     "ruins": {"bytes":42853,"mapped":42853,"verified":42432,"named":167,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":109},
-    "system": {"bytes":886338,"mapped":884722,"verified":850681,"named":591,"of":740,"noted":543,"routines":545,"reviewed":0,"parts":396,"unnamedRefs":235},
+    "system": {"bytes":886338,"mapped":884722,"verified":850688,"named":591,"of":740,"noted":543,"routines":545,"reviewed":0,"parts":396,"unnamedRefs":235},
     "tables": {"bytes":78877,"mapped":78871,"verified":78647,"named":646,"of":2732,"noted":6,"routines":6,"reviewed":0,"parts":362,"unnamedRefs":4402},
     "texts": {"bytes":79478,"mapped":78144,"verified":74700,"named":538,"of":1751,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":1136},
     "toronto": {"bytes":46801,"mapped":46801,"verified":46786,"named":136,"of":138,"noted":97,"routines":97,"reviewed":0,"parts":62,"unnamedRefs":7},
@@ -112,7 +112,10 @@
     "mixedFillers": []
   },
   "unreferenced": {"places":203,"bytes":31569},
-  "traces": [],
+  "traces": [
+    "us-attract.json",
+    "us-warp-sweep.json"
+  ],
   "cells": [
     "vvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv........................vvvv",
     "vvvvvvvvvvvvvvvv..vvvvvvvvvvvvvvvv......vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....vvvvvvvvvvvvvvvtvvvvvvvvvtvtvvvvvvvvvvvvvvvv....",
