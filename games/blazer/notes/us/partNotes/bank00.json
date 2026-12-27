@@ -213,7 +213,7 @@
     "DebugHexLowNibble": "Low nibble of A as an ASCII hex digit through DebugHexDigits; M = 1 on exit (B holds the next table byte). Clobbers: A, X.",
     "DebugPollPad2": "Pad 2 debug shortcuts (never called).\n\nWhen: never; no reference exists in the ROM.\nSees: nothing in the shipped game.\nWhy: probably a developer hook (inference, OQ-I005-22).\nIn: M = 1.\nOut: Select on pad 2 runs DebugScanBanks; B waits 30 frames; Y runs DebugShowPosition.\nClobbers: A, X, Y; reads JOY2H ($421B).",
     "DebugScanBank": "Scans $8000-$FFFF of the bank in A for the bytes 02 01 AA followed by a word of $8000 or more and calls ShowDialogueText with $03F3 = $040A for each hit; nothing calls it; inferred: a developer tool that shows one after the other the texts found after that byte pattern (OQ-I023-4). In: A = bank. DBR restored. Clobbers: A, X, Y, $03F3.",
-    "DebugScanBanks": "Calls DebugScanBank for banks $00, $03, $04 and $1F (never called).",
+    "DebugScanBanks": "Calls DebugScanBank for banks $00, $03, $04 and $1F in turn, then returns (RTS). Its only caller is the unreferenced debug loop (Select on pad 2).",
     "DebugShowPosition": "Writes area, scene, location, tile x, x low digit, tile y, y low digit and the actor count as hex digits into $1F06-$1F1A, prints the buffer from $1F02 with PrintTextString and sets vram_upload_flags = 1 (never called). Clobbers: A, X, Y.",
     "DeflectHit": "BRK #$4C: sound $4C (the hit is deflected) and return without damage.",
     "DeflectProjectile": "BRK #$4C: sound $4C and return without damage.",
