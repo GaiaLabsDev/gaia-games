@@ -74,7 +74,7 @@
     "1026373": "the hero inside the box widened by $18 makes the fairy look at him (animation $0C)",
     "1026399": "0: 'I want to return to myself!', 1: 'Help! Somebody please.', 2 and 3: 'Please somebody help me.'",
     "1028341": "four facings by the placement's flip bits",
-    "1028413": "the lizard's shot, gw_enemy_water_lizard_script_0FB2DB, at (0,12)",
+    "1028413": "the lizard's shot, gw_enemy_water_lizard_splash_down, at (0,12)",
     "1029181": "the hero is in the statue's box widened by 1: wake up",
     "1029268": "occupied tile: pick another spot",
     "1029516": "$06AA: PopFreeSlot's pool-full value; the bee ends when no slot is left for a mover",
