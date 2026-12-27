@@ -176,7 +176,6 @@
             "spritegfx_0CF800": {"start":849920,"end":851968,"type":"BitmapRaw"},
             "spritegfx_0FE000": {"start":1040384,"end":1048576,"type":"BitmapRaw"},
             "spritegfx_116000": {"start":1138688,"end":1155072,"type":"BitmapRaw","crossPage":true},
-            "spritegfx_11E800": {"start":1173504,"end":1178624,"type":"BitmapRaw"},
             "spritegfx_1268AD": {"start":1206445,"end":1207469,"type":"BitmapRaw"},
             "spritegfx_12A0AD": {"start":1220781,"end":1221805,"type":"BitmapRaw"},
             "shared_celltiles_1566D2": {"start":1402578,"end":1403504,"type":"CellTiles"},
@@ -260,7 +259,8 @@
             "interior_metatiles": {"start":1444394,"end":1446698,"type":"Metatiles"},
             "interior_celltiles": {"start":1446698,"end":1447308,"type":"CellTiles"},
             "interior_cellprops": {"start":1447308,"end":1447613,"type":"CellProps"},
-            "people_sprite_gfx": {"start":811008,"end":826368,"type":"BitmapRaw","crossPage":true}
+            "people_sprite_gfx": {"start":811008,"end":826368,"type":"BitmapRaw","crossPage":true},
+            "staff_roll_shadow_gfx": {"start":1173504,"end":1178624,"type":"BitmapRaw"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
