@@ -115,6 +115,8 @@ npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I r
 npm run feedback <game> -- new concern "types.json repeats the default" "In us, 40 entries set the type the part has anyway (types.json, 0A8000-0A9F00). I would remove them in one blocks spec after a gate." --region=us --topic=types
 ```
 
+**Slow tools:** each `npm run gate`, `npm run commit` and `npm test` records how long its steps took in `local/<game>/timings/` (never committed; `GAIA_TIMINGS=0` turns it off). Never edit those files. When a gate or a commit feels slow, or `npm start` says the last gate took much longer, run `npm run timings <game>` and write a `friction` entry with its slowest steps and their seconds: `npm run feedback <game> -- new friction "gate of us takes 40 s" "<the slowest steps from npm run timings>" --region=us --topic=timings`.
+
 **Much work for little gain:** when a pass would take a large amount of work for little gain (for example a name and a note for every internal branch target of a routine that is already well documented, core guide 04, "Documented"), do not pad it and do not skip it silently. Write a `concern` with the counts, pause that pass until User answers, and go on with other items.
 
 The tools agent answers with a `Kit` line: `planned`, `request` and `user` (passed on to User) keep it open, `noted`, `no-change` and `done` close it. `npm start <game>` shows the open entries and the answers since your last commit under "Feedback".
