@@ -731,7 +731,7 @@
     "TetsujinStartIfPlayerInBox": "When the player is in tetsujin_start_column_box or tetsujin_start_row_box: goes on to TetsujinShoot, facing the player.",
     "TetsujinWander": "Wanders in four directions (EnemyWander4), faster with some speed tables; turns its animation with the direction. When the player is in its boxes it shoots (TetsujinShoot).",
     "TileBoxTest": "Tests the four corners of the object's tile box (long pointer at obj_tile_box) with WallTest and keeps only the properties in obj_cell_stop; carry set when one is left, which means blocked, and the properties stay in $7A.",
-    "TileListStepKeepAnim": "Runs TileListStep and puts the animation step and step count back.",
+    "TileListStepKeepAnim": "Runs TileListStep for the walks of the platinum shrine boss (phases 1 and 2), and puts the animation step and step count back afterwards, so that its walk animation is not changed by it.",
     "Type01Object": "Object spawned by Type01.",
     "Type1AObject": "Object spawned by Type1A.",
     "wall_follow_range_box": "Box of the wall follow range, in pixels from its position: left -80, right +80, top -80 and bottom +80, 160 wide and 160 high. Code in object_helpers loads it.",
