@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "harvestmoon",
+  "title": "Harvest Moon",
+  "version": "0.1.0",
+  "minCore": "1.0.16",
+  "regions": {
+    "us": {
+      "title": "Harvest Moon (USA)",
+      "sha1": "a64a5634429a4f5341868a40c220d7be89fda70a",
+      "rom": {
+        "size": 2097152,
+        "crc32": "f829129e",
+        "checksum": "7e3c",
+        "complement": "81c3",
+        "checksumMatches": true
+      }
+    }
+  },
+  "credits": [
+    {
+      "name": "The Admiral",
+      "role": "FAQ/Walkthrough v1.3 (GameFAQs): places, people, items, calendar and scoring, used as a reference"
+    },
+    {
+      "name": "StrategyWiki",
+      "role": "Harvest Moon guide: used as a reference",
+      "url": "https://strategywiki.org/wiki/Harvest_Moon"
+    },
+    {
+      "name": "RPGClassics",
+      "role": "Harvest Moon shrine: used as a reference",
+      "url": "https://shrines.rpgclassics.com/snes/hm/"
+    }
+  ]
+}
