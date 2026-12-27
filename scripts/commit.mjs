@@ -38,6 +38,7 @@ import { toolChanges } from './requests.mjs';
 import { sanityLine, wrongGrowth } from './sanity.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 import { keepBase } from './truth.mjs';
+import { childEnv, span, timedRun } from './timings.mjs';
 
 const STATE = 'last-commit.json';
 const wait = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -161,7 +162,7 @@ export function commitGame(root, id, message, { tries = 240 } = {}) {
 function runGate(root, id) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-gate-')), json = join(dir, 'gate.json');
     try {
-        spawnSync(process.execPath, [join(root, 'scripts/gate.mjs'), id, '--no-compare', `--json=${json}`], { cwd: root, stdio: 'inherit' });
+        span('gate', () => spawnSync(process.execPath, [join(root, 'scripts/gate.mjs'), id, '--no-compare', `--json=${json}`], { cwd: root, stdio: 'inherit', env: childEnv() }));
         if (!existsSync(json)) throw new Error('the gate did not finish');
         return JSON.parse(readFileSync(json, 'utf-8'));
     } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -194,8 +195,8 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         else if (wrong.length) problems.push(...wrong.map(w => `${w}. Your step added contradictions to the map (npm run audit -- --sanity --game=${id} --region=${w.split(':')[0]} lists them): settle them in this step. Only if they must stay, commit with --accept-wrong="<why>"`));
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
-        for (const report of Object.values(result.metrics ?? {})) writeReport(root, report);
-        made = commitGame(root, id, message);
+        span('write reports', () => { for (const report of Object.values(result.metrics ?? {})) writeReport(root, report); });
+        made = span('git commit', () => commitGame(root, id, message));
     }
     // Only a report was different, and measuring gave the committed one again: nothing is left to commit
     if (made) {
@@ -203,13 +204,13 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
         log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
-        keepBases(root, id, result, made, log);
+        span('keep bases', () => keepBases(root, id, result, made, log));
     } else log(`${path}: nothing to commit`);
-    if (versioned && git(local, ['status', '--porcelain']).trim()) {
+    if (versioned && git(local, ['status', '--porcelain']).trim()) span('git commit local', () => {
         git(local, ['add', '--all'], { tries: 20 });
         git(local, ['commit', '--quiet', '--file=-'], { input: message, tries: 20 });
         log(`Committed local/${id}: ${git(local, ['rev-parse', '--short', 'HEAD']).trim()}`);
-    } else if (!versioned) log(`local/${id} has no history: npm run local ${id} -- --init`);
+    }); else if (!versioned) log(`local/${id} has no history: npm run local ${id} -- --init`);
     const mine = changed();
     if (mine) log(`Left over in ${path}:\n${mine}`);
     return made;
@@ -226,6 +227,6 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        commit(root, id, message, { acceptWrong: acceptWrong ?? null });
+        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }

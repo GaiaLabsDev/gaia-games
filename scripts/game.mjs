@@ -20,6 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mustPass, mustPassAt } from './results.mjs';
 import { BASE, baseOf, commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
+import { span, timedRun } from './timings.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -30,7 +31,7 @@ const moveTestArg = process.argv.find(a => a === '--move-test' || a.startsWith('
 const fillArg = process.argv.find(a => a.startsWith('--fill='))?.slice('--fill='.length);
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
-const core = await import('@gaialabs/core').catch(error => {
+const core = await span('load core', () => import('@gaialabs/core')).catch(error => {
     if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
     console.error('@gaialabs/core is not installed: see "Work on a game" in README.md');
     process.exit(1);
@@ -51,8 +52,8 @@ function romOf(game) {
     const path = process.env[game.romVariable];
     if (!path) throw new Error(`set ${game.romVariable} in .env.local to the path of your ROM`);
     if (!existsSync(path)) throw new Error(`${game.romVariable}: there is no file ${path}`);
-    const data = readFileSync(path), expected = game.manifest.regions[game.region].sha1;
-    if (sha1(data) !== expected) {
+    const data = span('read ROM to check it', () => readFileSync(path)), expected = game.manifest.regions[game.region].sha1;
+    if (span('SHA-1 of ROM', () => sha1(data)) !== expected) {
         const headered = data.length % 1024 === 512 && sha1(data.subarray(512)) === expected;
         throw new Error(`${path} is not the ROM of ${game.manifest.id} ${game.region}: ${headered ? 'it has a 512-byte copier header, remove it' : `its SHA-1 is not ${expected}`}`);
     }
@@ -97,7 +98,7 @@ async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : un
         'master-lookup.json': `{\n${labels.map(([name, part]) => `${JSON.stringify(name)}: "${hex(part.location)}"`).join(',\n')}\n}\n`,
         'build.json': JSON.stringify(build, null, 2) + '\n',
     };
-    for (const [file, text] of Object.entries(artifacts)) writeFileSync(join(game.rebuiltDir, file), text);
+    span('write artifacts', () => { for (const [file, text] of Object.entries(artifacts)) writeFileSync(join(game.rebuiltDir, file), text); });
     console.log(`ROM: ${out}\nSHA-1: ${build.sha1}\nSize: ${build.size} bytes, checksum: ${build.checksum}`);
     return artifacts;
 }
@@ -158,7 +159,7 @@ async function produce(game, dir, must = mustPass(root, game.manifest.id, game.r
         if (!mayFail) throw error;
         console.log(`No artifacts, the region does not build yet: ${error.message}`);
     }
-    putResult(dir, game.extractedDir, artifacts, { input, passed, mayFail });
+    span('put result in truth', () => putResult(dir, game.extractedDir, artifacts, { input, passed, mayFail }));
 }
 
 /** The sections of a comparison with `ref`: [title, lines] for the extracted files, then the lists of files and labels */
@@ -180,19 +181,19 @@ async function compare(game) {
     const { passed, mayFail } = lastState(dir), base = baseOf(dir);
     // What this step did: since the build that `npm run commit` kept (brainlord-F5). The truth below stays User's checkpoint
     if (base) {
-        const step = changesSince(dir, BASE), report = join(game.localDir, 'truth', `${game.region}.step.txt`), patch = join(game.localDir, 'truth', `${game.region}.step.diff`);
+        const step = span('diff since commit', () => changesSince(dir, BASE)), report = join(game.localDir, 'truth', `${game.region}.step.txt`), patch = join(game.localDir, 'truth', `${game.region}.step.diff`);
         console.log(`\n${name} since your last commit (${base.message}):\n`);
         writeFileSync(report, step.all.length ? step.text(Infinity) : 'no difference\n');
-        writeDiff(dir, patch, BASE);
+        span('write diff since commit', () => writeDiff(dir, patch, BASE));
         if (!step.files.length) console.log('  no difference');
         else console.log(`${step.text(20)}${step.asm.length ? '' : 'The extracted files are the same\n'}\nAll changes:  ${report}\nAll lines:    ${patch}`);
     }
-    const { files, lists, asm, all, text } = changesSince(dir, 'HEAD');
+    const { files, lists, asm, all, text } = span('diff with accepted', () => changesSince(dir, 'HEAD'));
     const report = join(game.localDir, 'truth', `${game.region}.changes.txt`), patch = join(game.localDir, 'truth', `${game.region}.diff`);
     console.log(`\n${name} against the accepted extract${base ? ', all steps since User accepted it' : ''}:\n`);
     // Also without a difference, or the files of an older compare would stay
     writeFileSync(report, all.length ? text(Infinity) : 'no difference\n');
-    writeDiff(dir, patch);
+    span('write diff with accepted', () => writeDiff(dir, patch));
     if (!files.length) console.log('  no difference');
     else {
         console.log(text(20));
@@ -243,7 +244,7 @@ async function testAll() {
                 await extract(game, romPath);
                 const result = await byteExactTest(game, romPath);
                 // a view never changes the build, but one that cannot give back its file would let an editor damage it
-                const views = core.checkViews?.(game.module, new Uint8Array(readFileSync(romPath)));
+                const views = span('check views', () => core.checkViews?.(game.module, new Uint8Array(readFileSync(romPath))));
                 if (views) {
                     const readOnly = Object.entries(views.readOnly).map(([codec, n]) => `${n} read only (${codec})`);
                     console.log(`Views: ${[`${views.checked} files`, ...readOnly].join(', ')}${views.errors.length ? `, ${views.errors.length} wrong` : ''}`);
@@ -263,9 +264,9 @@ async function testAll() {
 }
 
 try {
-    if (command === 'test') { if (!await testAll()) process.exitCode = 1; }
+    if (command === 'test') { if (!await timedRun(root, { command: 'test', game: id ?? 'all', region: regionName ?? 'all' }, testAll)) process.exitCode = 1; }
     else if (['extract', 'rebuild', 'pack', 'compare', 'accept'].includes(command) && id && regionName) {
-        if (await { extract, rebuild, pack, compare, accept }[command](await open(id, regionName)) === false) process.exitCode = 1;
+        if (await span(command, async () => await { extract, rebuild, pack, compare, accept }[command](await open(id, regionName)), { game: id, region: regionName }) === false) process.exitCode = 1;
     }
     else { console.error('Usage: npm run extract|rebuild|pack|compare|accept <game> <region>, npm test [<game> [<region>]]'); process.exitCode = 1; }
 } catch (error) {
