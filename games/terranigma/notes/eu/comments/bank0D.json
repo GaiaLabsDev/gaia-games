@@ -10,5 +10,20 @@
     "889503": "table address",
     "889506": "table bank (A high)",
     "889510": "enable the channel in the HDMAEN shadow, take the next channel bit",
-    "889516": "five bytes per entry"
+    "889516": "five bytes per entry",
+    "891039": "chunk number",
+    "891046": "$02 = chunk * $200 bytes",
+    "891048": "next free record of the DMA list",
+    "891062": "count byte: done when chunk * 2 reaches it",
+    "891073": "size $200 bytes",
+    "891093": "VRAM word address $4B00 + chunk * $100",
+    "891099": "DMA mode: two registers, to VMDATAL/H",
+    "891113": "10 bytes per record",
+    "891410": "entry = (set - 1) * 4",
+    "891415": "first block: bank in the high byte, 0 = none",
+    "891424": "MVN banks: source bank, target $7F",
+    "891443": "to $7F:0640",
+    "891447": "MVN in RAM at $0402",
+    "891451": "second block, $3C bytes further on",
+    "891479": "to $7F:07E0, half the length"
 }
