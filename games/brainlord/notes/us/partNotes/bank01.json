@@ -149,7 +149,7 @@
     "falling_object_shadow_anim": "The shadow of types $5C and $5D (second animation).",
     "FallingObjectsGfxShare1": "Loads its sprite sheet, or deletes itself when there is no room.",
     "FallingObjectsGfxShare2": "Loads its sprite sheet, or deletes itself when there is no room.",
-    "FallingObjectsGfxShare3": "Loads its sprite sheet, or deletes itself when there is no room.",
+    "FallingObjectsGfxShare3": "Start of a falling object (SpawnType5DFallingObject, and the collapse at the end of the platinum shrine boss): shares falling_objects_gfx or is deleted when there is no room, takes palette $1F, starts the object and shadow animations, then waits with Type5DFallWait.",
     "fin_logo_anim": "The word \"Fin\" in script letters, 64x32 (8 pieces of cutscene_house_gfx), drawn at the centre of the screen by event 3D (Mesen2 2026-12-26, warp to map entry 0).",
     "OamHighTableFirst": "Builds the OAM high table of the first group in place: bits 0-1 of byte +3 of each sprite's second word ($7E:2203 on, 4 bytes per sprite, copied +$200 from its OAM entry) go into $7E:2200, one byte per 4 sprites (count from sprite_buffer2_ptr); the bytes left up to $7E:2208 get $55 (sprites off screen).",
     "OamHighTableRest": "The same for the second group ($7E:2283 on, count from sprite_buffer_ptr) into $7E:2208-$221F. When sprite_buffer_full is negative, sprite_buffer_ptr is set to $01F0 first.",
