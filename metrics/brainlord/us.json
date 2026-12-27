@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "1d458d3e9eeee0f3447f0e58e9c2eca71dc67b32",
+  "folder": "71333c5b10d851a4f002eb566858b42b70ffbf8c",
   "core": {"version":"1.1.0","build":"85954017"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -24,8 +24,8 @@
     "ofUnits": 10833,
     "code": {"bytes":62548,"of":199027},
     "data": {"bytes":1185049,"of":1329336},
-    "missing": {"name":2614,"note":3565,"thinNote":908,"comments":1165},
-    "thin": 229,
+    "missing": {"name":2614,"note":3565,"thinNote":908,"comments":1163},
+    "thin": 231,
     "onlyName": 40,
     "through": {"pieces":18,"leaves":1750,"records":1572,"texts":98},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -409,6 +409,8 @@
     ],
     "thinNotes": [
       {"name":"PlayerCornersKind7","at":33961,"bytes":316,"why":"the note has 12 word(s), the floor is 15","refs":2},
+      {"name":"MenuMainKeysDraw","at":7172,"bytes":306,"why":"the note has 13 word(s), the floor is 15","refs":2},
+      {"name":"Mode7ScreenLoad","at":574565,"bytes":247,"why":"the note has 5 word(s), the floor is 15","refs":2},
       {"name":"AttackBowObject","at":132407,"bytes":195,"why":"the note has 8 word(s), the floor is 15","refs":2},
       {"name":"TornadoObjectChild","at":1343831,"bytes":186,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"BossIceCastleSpawnAtPlayerObject","at":1349981,"bytes":157,"why":"the note has 4 word(s), the floor is 15","refs":2},
@@ -505,9 +507,7 @@
       {"name":"TextFn77PersonRunRight","at":161542,"bytes":10,"why":"the note has 8 word(s), the floor is 15","refs":1},
       {"name":"TextFn78PersonRunDown","at":161552,"bytes":10,"why":"the note has 8 word(s), the floor is 15","refs":1},
       {"name":"TextFn79PersonRunLeft","at":161562,"bytes":10,"why":"the note has 8 word(s), the floor is 15","refs":1},
-      {"name":"ObjectDirection60Prev","at":205847,"bytes":10,"why":"the note has 9 word(s), the floor is 15","refs":1},
-      {"name":"save_erased_both_menu","at":1312327,"bytes":10,"why":"the note has 9 word(s), the floor is 15","refs":4},
-      {"name":"BossPlatinumShrineParent52Dec","at":1361665,"bytes":10,"why":"the note has 7 word(s), the floor is 15","refs":3}
+      {"name":"ObjectDirection60Prev","at":205847,"bytes":10,"why":"the note has 9 word(s), the floor is 15","refs":1}
     ],
     "onlyName": [
       {"name":"spritegfx_0FE000","at":1040384,"bytes":8192,"why":"no name of its own","refs":29},
