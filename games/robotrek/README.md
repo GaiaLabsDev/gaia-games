@@ -10,7 +10,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | HiROM FastROM, 1.5 MiB | HiROM FastROM, 1.5 MiB |
 | SHA-1 | `e315830e71cc6da91234813f70835d26802c0ea1` | `af9bcfaa13d2cdbed7d946fcb68e7028210a2489` |
 
-**State:** `us` passes the byte-exact test; all of it is mapped, much of it with neutral names. `jp` extracts but does not rebuild yet.
+**State:** `us` passes the byte-exact test; nearly all of it is mapped, and about a third of its labels have names, among them all handlers of the COP commands. `jp` extracts, but does not rebuild to the original yet, and has no names.
 
 `types/index.mjs` holds the pointer type of the map lists. `patches/us/` holds the shared changes a normal build applies (uncompressed assets, faster music loading, dialog fixes, boot logo), with their graphics as `.delta.json`.
 

@@ -11,7 +11,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | HiROM FastROM, 4 MiB | HiROM FastROM, 4 MiB |
 | SHA-1 | `911239b4b21106ae4a284454d345c55554985525` | `f787672e766a43a73d9bd310fcb3c2cac024b227` |
 
-**State:** both regions pass the byte-exact test. `eu` is at an early stage: the engine entry points, the operands of the 240 COP commands and the scene list are mapped, most code has neutral names. `jp` has its header and raw blocks only.
+**State:** both regions pass the byte-exact test. Most of `eu` is mapped: code, actor scripts, dialogs and other texts, tables, graphics, music and samples. Most labels still have neutral names; more than half of the COP commands have names that say what they do. `jp` has its header and raw blocks only.
 
 - [docs/scenes.md](docs/scenes.md): scene ids with their place names
 - [docs/sources.md](docs/sources.md): pages used as a reference

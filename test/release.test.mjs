@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { explained } from '../scripts/metrics.mjs';
-import { changelogWith, changeNotes, folderId, nextVersion, notesFor, notesSince, refusal, release, releasedAliases, releaseStates, reportProblems, showNotes, tag, unreleased } from '../scripts/release.mjs';
+import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, showNotes, tag, unreleased } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -143,6 +143,24 @@ test('change notes come from the commits since the last release of the game', t 
     assert.deepEqual([notes, silent.length], [['The menu has names'], 12]);
     showNotes(root, ['demo'], text => said.push(text));
     assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}12 commits without a note:/);
+});
+
+test('a release is due for a region that passes at last, enough notes, an old note or a text that is ready', t => {
+    const { root, write, git, report } = repository(t), day = 86_400_000;
+    const commit = message => { git('add', '.'); git('commit', '-qm', message, '--allow-empty'); };
+    commit('start');
+    assert.equal(releaseDue(root, 'demo'), null, 'the first release is by hand');
+    report(); commit('Release demo 1.1.0');
+    commit('quiet'); assert.equal(releaseDue(root, 'demo'), null);
+    commit('a\n\nChange-demo: One'); assert.equal(releaseDue(root, 'demo'), null);
+    assert.match(releaseDue(root, 'demo', Date.now() + 15 * day).join(), /^a change note from \d{4}-\d\d-\d\d$/);
+    for (const n of ['Two', 'Three', 'Four', 'Five']) commit(`b\n\nChange-demo: ${n}`);
+    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0: release due (5 change notes)']);
+    write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Metrics us: a table was no table\n');
+    assert.deepEqual(releaseDue(root, 'demo'), ['5 change notes'], 'the reasons for metrics are no text');
+    write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Text\n');
+    for (const region of ['us', 'jp']) write(`metrics/demo/${region}.json`, { format: 1, game: 'demo', region, test: 'pass' });
+    assert.deepEqual(releaseDue(root, 'demo'), ['jp passes the byte-exact test for the first time', 'its text is ready', '5 change notes']);
 });
 
 test('a release puts the renames since the last one under its version', () => {
