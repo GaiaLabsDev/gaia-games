@@ -237,7 +237,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 ### Giving an item to someone
 
-*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_released_talk_0245CB`), the pass (`gv_npc_boy_secret_passage_released_talk`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk`) and the Delicious Seeds (`gw_npc_squirrel_exchanger_script_01E024`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
+*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_released_talk_0245CB`), the pass (`gv_npc_boy_secret_passage_released_talk`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk`) and the Delicious Seeds (`gw_npc_squirrel_exchanger_exchange`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
 
 *When:* `CheckPlayerDeath` runs every frame. With `player_hp` and `heal_pending` both 0 it tests the equipped Medical Herb (`$38`: `heal_pending = player_max_hp`, `Cop0B`, the player lives), then `TryStrangeBottle` (`$39`: removed, the player dies and keeps the Gems), then `TryMagicBell` (`$40`: not removed, the player dies and keeps the Gems), else `ZeroGemsAndDie`. The Bell test is OQ-I006-1.
 
@@ -259,7 +259,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | `$22` | Mushroom Shoes | 1 | - | 0 | 1 | 2 | equipped on ice |
 | `$23` | a mobile key | 1 | - | 0 | 0 | 1 | airship |
 | `$24` | Thunder Ring | 1 | - | 0 | 3 | 1 | |
-| `$25` | Delicious Seeds | 0 | `$1C` | 1 | 1 | 1 | squirrel, `gw_npc_squirrel_exchanger_script_01E024` |
+| `$25` | Delicious Seeds | 0 | `$1C` | 1 | 1 | 1 | squirrel, `gw_npc_squirrel_exchanger_exchange` |
 | `$26` | Leaves | 1 | - | 0 | 1 | 2 | the second "Leaves": OQ-I012-12 |
 | `$27` | a door key | 1 | - | 0 | 0 | 1 | |
 | `$28` | Platinum Card | 1 | - | 0 | 1 | 1 | |
@@ -275,7 +275,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 Items that are also flags:
 
 - **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `gw_npc_deer_master_emblems_fairy_gem_talk` jumps to `gw_npc_deer_master_emblems_fairy_gem_emblems` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
-- **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`gw_npc_guardian_of_the_woods_script_01D51D`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech`) is said once, guarded by `$1F03`.
+- **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`gw_npc_guardian_of_the_woods_green_stone`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech`) is said once, guarded by `$1F03`.
 - **The Red-Hot items.** The Mountain of Souls scripts take `$32`, `$33` and `$34` with three `Cop0B` for the Phoenix call (`ms_mountain_house_elders_actors`); flag `$0A00` follows, `$0A01` is cleared in the World of Evil. Who calls the Phoenix is OQ-I037-1.
 
 ### Souls

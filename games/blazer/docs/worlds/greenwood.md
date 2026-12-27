@@ -70,7 +70,7 @@ Animals use **COP 14** (appear after lair switch) or **COP 3B** (captive plea) a
 | Psycho Sword | `gw_npc_squirrel_exchanger` | `04/04` | Trades for equipped **Delicious Seeds** (item `$25`) | Soul of Light |
 | Soul of Light (soul) | `gw_npc_mole_soul_of_light` | `04/02` / hole | Joins party; souls_flags bit `$02`, flag `$0303` | Soul of Light |
 | Ice Armor | chest `15/0C` | `04/01` | [`ChestListLoc15`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Ice Armor |
-| Leaves of GreenWood | `gw_npc_mole_soul_of_light` (`gw_npc_mole_soul_of_light_script_01D803`) | `04/02` | Pickup at dog bones; flag `$0304` | Leaves |
+| Leaves of GreenWood | `gw_npc_mole_soul_of_light` (`gw_npc_mole_soul_of_light_leaves`) | `04/02` | Pickup at dog bones; flag `$0304` | Leaves |
 | Light Arrow | `gw_npc_fairy_gem_light_arrow` | `05/07` | Magic item `$12`; flag `$1C07` | Lostside Part 2 |
 | Mole's Ribbon | chest `16/0D` | `04/02` | [`ChestListLoc16`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Boss Preparation |
 | Shield Bracelet | `gw_npc_mole_roommate_bracelet` | `04/02` | After ghost takes ribbon (`$0403`) | Boss Preparation |
