@@ -529,6 +529,7 @@
     "event_script_0ED198": "event_random_below_100",
     "event_script_0ED19E": "event_bag_slot_address",
     "event_script_0ED1A9": "event_field_command_get",
+    "event_script_0ED1B0": "event_bitset_10fd_address",
     "event_script_0ED2C1": "event_fill_7f_range",
     "event_script_0ED2E9": "event_display_queue_run_only",
     "event_script_0ED326": "event_byte_at_98_get",

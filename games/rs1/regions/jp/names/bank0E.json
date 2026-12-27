@@ -209,6 +209,7 @@
     "971160": "event_random_below_100",
     "971166": "event_bag_slot_address",
     "971177": "event_field_command_get",
+    "971184": "event_bitset_10fd_address",
     "971457": "event_fill_7f_range",
     "971497": "event_display_queue_run_only",
     "971558": "event_byte_at_98_get",
