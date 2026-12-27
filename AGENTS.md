@@ -16,6 +16,7 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 A map says **what every byte is**, so that somebody who does not know the ROM can read it. The gate cannot check that: a ROM that is one `Binary` part passes it. A review of all games found maps that passed every step and still hid routines as hex, cut code into pieces where a playthrough had ended, and carried thousands of entries that did nothing. So:
 
 - **Read the bytes, then type them.** Not run, not reached, "the decoder complained" and "now the test passes" say something about a log or a tool, never about what the bytes are. A log, a census or a script gives candidates.
+- **Write notes and comments by reading each routine, never with a script.** Comments generated from a template missed what differed between routines, and one was wrong. A script may list what to read; the words come from reading ([guide 14, Notes](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/14-naming-notes-docs.md#notes)).
 - **`Binary` means "nobody has looked".** It is where you start, not a decision. What stays has a note: what it looks like, and what would settle it.
 - **Illusion of Gaia is the model:** few large parts, each typed for what it is, 6 `Binary` parts, 67 entries in `types.json`.
 - **The same repair twice means that the cause is somewhere else.** Stop, find it, and repair it, or write a request.
