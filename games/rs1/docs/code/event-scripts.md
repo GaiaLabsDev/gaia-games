@@ -68,7 +68,7 @@ Battle actions run an effect script chosen by their record. event_action_record_
 | $0C | event_effect_guard | shields, ぼうぎょ (bare ev_return) |
 | $0D | event_effect_element_attack | breaths, attack spells |
 | $0E, $0F | event_effect_status_high_attack, event_effect_status_low_attack | glares, scents, pollens |
-| $10, $11 | event_effect_area_attack, event_effect_wall | group spells, walls |
+| $10, $11, $12 | event_effect_area_attack, event_effect_wall, event_effect_line_attack | group spells (every unit of a side), walls (a band from the chosen place), and $12 used by no record (a line through the chosen target) |
 | $13-$2E | stat_lower ($26), buff ($18), burn_up, elemental, weapon_enchant, poison_cure, rain_call, earth_heal, weapon_bless, armor_bless, javelin, simulacrum, light_darkness, mist, star_dark_sword, stat_raise ($23), holy_grail, animate, earthquake, life_drain, death_hand, injury, phantom_warrior, dispel_illusion, quick | spells and items with these names (see each note) |
 | $2F-$43 | status_strike, leg_sweep, kings_sword, sweep_attack, pierce_attack, power_strike, petrify_sword, dream_sword, frenzy_slash, burst_sword, annihilate, ichimonji, frenzy_strike, shell_breaker, slayer; the others neutral | the weapon techniques (睡魔剣, 足ばらい, 王者の剣, 円舞剣, くしざし, 必殺衝, せきか剣 ...) |
 | $44-$4D | multi_attack, step_forward, step_back, sleep_paralysis, cling, invisible_sword, dream_bow, attack_bonus, miracle_water | battle commands, monster attacks, techniques |

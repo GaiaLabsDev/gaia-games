@@ -907,6 +907,8 @@
     "event_script_0ED7C1": "event_var_10bc_set",
     "event_script_0ED7C8": "event_stat_base_raise",
     "event_script_0ED7DA": "event_field_command_0ffe",
+    "event_script_0ED7E6": "event_weapon_weak_check",
+    "event_script_0ED80A": "event_weapon_weak_set",
     "event_script_0ED818": "event_party_hp_get",
     "event_script_0ED837": "event_action_cost_pay",
     "event_script_0ED85D": "event_action_uses_spend",

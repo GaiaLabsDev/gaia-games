@@ -587,6 +587,8 @@
     "972737": "event_var_10bc_set",
     "972744": "event_stat_base_raise",
     "972762": "event_field_command_0ffe",
+    "972774": "event_weapon_weak_check",
+    "972810": "event_weapon_weak_set",
     "972824": "event_party_hp_get",
     "972855": "event_action_cost_pay",
     "972893": "event_action_uses_spend",
