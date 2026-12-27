@@ -403,7 +403,7 @@
     "platinum_boss_tile_box": "Tile box of the Platinum Shrine boss: cell offsets and pixel edges from -$30 to $40 across and -$24 to $44 down. The boss code loads it in two places.",
     "platinum_last_side_explosions": "boss_explosions record of the last left or right creature (its owner's count +$56 reaches 0): longer than platinum_side_explosions ($180 frames).",
     "platinum_owner_explosions": "boss_explosions record of BossPlatinumShrineOwnerHp: a small box ($08 on each side).",
-    "platinum_phase2_explosions": "boss_explosions record of the second phase (BossPlatinumShrinePhase2Defeat, BossPlatinumShrinePhase2LeftBurst).",
+    "platinum_phase2_explosions": "boss_explosions record of the second phase of the platinum shrine boss (BossPlatinumShrinePhase2Defeat, BossPlatinumShrinePhase2LeftBurst): $40 frames, between platinum_side_explosions and the last.",
     "platinum_shot_explosion": "boss_explosions record with an empty box, for one explosion where a shot lands or a part spawns.",
     "platinum_side_explosions": "boss_explosions record of the left and right creatures of the platinum shrine boss when they fall (BossPlatinumShrineLeftReturn, BossPlatinumShrineRightChase): $60 frames, shorter than platinum_last_side_explosions.",
     "PlayerDieStepObject": "Object handler that PlayerDieFlash sets once the player has died: stores $20 in its screen X field and hands over to PlayerReturn, which halves the gold and enters the last return point.",
