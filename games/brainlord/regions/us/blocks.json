@@ -2167,7 +2167,7 @@
             "movable": true,
             "index": 3840,
             "parts": {
-                "frame_def_14CE43": { "start": 1363523, "end": 1366009, "type": "frame_def" },
+                "dragon_rest_frame": { "start": 1363523, "end": 1366009, "type": "frame_def" },
                 "dragon_rest_anim": { "start": 1366009, "end": 1366014, "type": "anim_def" },
                 "dragon_raise_head_anim": { "start": 1366014, "end": 1366039, "type": "anim_def" },
                 "dragon_lower_head_anim": { "start": 1366039, "end": 1366064, "type": "anim_def" },

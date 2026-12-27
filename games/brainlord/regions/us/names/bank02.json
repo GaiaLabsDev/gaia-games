@@ -661,6 +661,7 @@
     "176938": "WindowCloseAt",
     "177057": "WindowCloseAtRows",
     "177215": "WindowUploadAtVram",
+    "177235": "WindowUploadWords",
     "177288": "WindowSaveRow",
     "177341": "DialogueBoxTiles",
     "177941": "MenuStatusWindowSub",

@@ -240,7 +240,7 @@
     "ChestSpawn": "Load event type $01.",
     "CopyBytesDown": "Y bytes from [$85] to [$88].",
     "dragon_raise_head_anim": "The dragon lifts its head from the resting pose towards the player (seen in Mesen2 on entering the dragon room); dragon_lower_head_anim plays the same frames backwards.",
-    "dragon_scene_anim": "Blinks between the resting frame and frame_def_14D78F, then plays 12 other frames and holds the last; dragon_scene_end_anim keeps that last frame. Seen 2026-12-27 in its room (see DragonSceneObject).",
+    "dragon_scene_anim": "Blinks between the resting frame and dragon_rest_alt_frame, then plays 12 other frames and holds the last; dragon_scene_end_anim keeps that last frame. Seen 2026-12-27 in its room (see DragonSceneObject).",
     "DragonDraw": "Draws the dragon, not during a pause.",
     "DragonFirstAnim": "Plays dragon_raise_head_anim to its end, then dragon_head_raised_anim.",
     "DragonFlag6Anim": "Plays dragon_lower_head_anim to its end, then dragon_rest_anim.",
