@@ -1276,6 +1276,7 @@
     "event_tail_flags_f650": "target_flags_f650",
     "event_tail_lead_f550": "target_flags_f550",
     "event_tail_runs_f680": "growth_base_chances",
+    "event_tail_status_text": "battle_labels",
     "event_tail_zero_f4b0": "target_flags_f4b0",
     "face_sprite_mask": "sprite_layouts",
     "field1800": "temp1800",

@@ -1442,8 +1442,8 @@
                 "hit_display_by_item": { "start": 982365, "end": 982493, "type": "Byte" },
                 "hit_display_by_action": { "start": 982493, "end": 982572, "type": "Byte" },
                 "hit_display_by_item_use": { "start": 982572, "end": 982829, "type": "Byte" },
-                "miss_label_text": { "start": 982829, "end": 982832, "type": "Byte" },
-                "event_tail_status_text": { "start": 982832, "end": 983021, "type": "Byte" }
+                "miss_label_text": { "start": 982829, "end": 982835, "type": "NameString(6)" },
+                "battle_labels": { "start": 982835, "end": 983021, "type": "NameString(6)" }
             }
         },
         "formation_tables": {

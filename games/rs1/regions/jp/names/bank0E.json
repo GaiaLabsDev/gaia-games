@@ -730,5 +730,6 @@
     "980304": "target_flags_f550",
     "980560": "target_flags_f650",
     "980608": "growth_base_chances",
-    "980800": "monster_money_bases"
+    "980800": "monster_money_bases",
+    "982835": "battle_labels"
 }

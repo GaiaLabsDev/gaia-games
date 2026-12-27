@@ -416,7 +416,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `growth_base_chances` | 0x0EF680 | `event_tail_tables` | = |
 | `monster_money_bases` | 0x0EF740 | `event_tail_tables` | = |
 | `event_tail_records_fac0` | 0x0EFAC0 | `event_tail_tables` | = |
-| `event_tail_status_text` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
+| `battle_labels` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
 | `event_tail_zero_ffed` | 0x0EFFED | `event_tail_tables` | event_tail_padding_2 |
 | `formation_roll_thresholds` | 0x0F0000 | `formation_tables` | = |
 | `formation_cell_tables` | 0x0F0408 | `monster_data` | data_1e_8408, open |
