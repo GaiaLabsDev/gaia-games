@@ -3,23 +3,23 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "38561e3aa0126f9f45a219cbd4ee3673244d88fc",
+  "folder": "5896b60086c352b5cdef30d872cec7f83f76aa58",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":3961831,"of":4194304,"binary":232473},
-  "verified": {"bytes":2381786,"byTrace":107107,"byReference":2274598,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2381833,"byTrace":107107,"byReference":2274645,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":350,"of":24857},
+    "named": {"labels":350,"of":24887},
     "described": {"blocks":102,"ofBlocks":143,"routines":42,"ofRoutines":9271},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0},
-    "system": {"bytes":977986,"mapped":948846,"verified":809479,"named":350,"of":24857,"noted":42,"routines":9271,"reviewed":0,"parts":7769,"unnamedRefs":40670},
+    "system": {"bytes":977986,"mapped":948846,"verified":809526,"named":350,"of":24887,"noted":42,"routines":9271,"reviewed":0,"parts":7769,"unnamedRefs":40742},
     "unsorted": {"bytes":3114550,"mapped":2911217,"verified":1470539,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1511,"unnamedRefs":0}
   },
   "lists": {
@@ -160,7 +160,7 @@
       "filler_3F0000"
     ]
   },
-  "unreferenced": {"places":3037,"bytes":1292569},
+  "unreferenced": {"places":3038,"bytes":1292522},
   "traces": [
     "eu-boot-newgame.json",
     "eu-warp-play.json"
