@@ -75,7 +75,7 @@
     "BossTowerOfLightDrawUntilEnd": "Draws the animation and deletes itself when it has ended.",
     "BossTowerOfLightEndCheck": "When the HP is 0 and +$66 is $0100, runs BossEnd with boss_tower_of_light_end.",
     "BossTowerOfLightHpStage": "Y = 0 while HP is $42 or more, 1 while $21 or more, 2 below.",
-    "BossTowerOfLightObject": "Object spawned by BossTowerOfLight.",
+    "BossTowerOfLightObject": "Start of the Tower of Light boss: shows layers 1-3 and sprites on the main screen, places it at $0400, $0330, loads the stats of type $33 and its tile box; each frame after that it spits fire balls (FireBallSpawn) faster as +$68 rises, runs BossTowerOfLightRun and checks its hit boxes.",
     "BossTowerOfLightPickDirection": "Tries each of the four directions except the one toward the player and keeps in $7A the one with the longest free run (BossTowerOfLightRunLength).",
     "BossTowerOfLightPlayerHold": "Locks the joypad for $C0 frames and sets player_no_damage.",
     "BossTowerOfLightRun": "When the player is in boss_tower_of_light_range_box or at set times, picks a direction (BossTowerOfLightPickDirection) and runs that way.",
