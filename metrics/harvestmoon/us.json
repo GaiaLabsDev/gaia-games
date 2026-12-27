@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2026-12-27",
   "folder": "323cf87e2a50c3e8ed8ce4087ed8b330a2b9ff01",
-  "core": {"version":"1.0.24","build":"5a5c9cb2"},
+  "core": {"version":"1.1.0","build":"a093cf36"},
   "rom": {"sha1":"a64a5634429a4f5341868a40c220d7be89fda70a","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -21,6 +21,7 @@
     "missing": {"name":752,"note":752,"thinNote":0,"comments":435},
     "thin": 0,
     "onlyName": 0,
+    "through": {"pieces":0,"leaves":0,"records":0,"texts":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":0,"of":8338},
     "described": {"blocks":0,"ofBlocks":64,"routines":0,"ofRoutines":756},
@@ -147,6 +148,11 @@
     "us-play-farm1.json",
     "us-play-warp1.json",
     "us-play-warp2.json"
+  ],
+  "reads": [
+    {"trace":"us-play-farm1.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
+    {"trace":"us-play-warp1.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
+    {"trace":"us-play-warp2.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvv..............vvvvvvvvvvvv.................vtttvvttvtv.......vvvvvvvv........vv..vvv.......................",
