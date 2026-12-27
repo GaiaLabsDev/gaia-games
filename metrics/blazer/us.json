@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "1f033c9597adc5ebd2b58d8b6fba5251131242d4",
+  "folder": "a2227050d73645b1148fe99aa2d97e6506282d9e",
   "core": {"version":"1.0.24","build":"5a5c9cb2"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
@@ -12,13 +12,13 @@
   "verified": {"bytes":1026937,"byTrace":30173,"byReference":990462,"byCheck":100,"byReview":6202,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 947670,
+    "bytes": 947814,
     "of": 1028784,
-    "units": 4362,
+    "units": 4364,
     "ofUnits": 6107,
-    "code": {"bytes":72014,"of":89556},
+    "code": {"bytes":72158,"of":89556},
     "data": {"bytes":875656,"of":939228},
-    "missing": {"name":44,"note":1104,"thinNote":491,"comments":146},
+    "missing": {"name":44,"note":1104,"thinNote":491,"comments":144},
     "thin": 489,
     "onlyName": 6,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -37,9 +37,9 @@
     "deathtolls_shrine": {"bytes":22509,"mapped":22509,"verified":22509,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":11,"unnamedRefs":0,"documented":22509},
     "evil_world": {"bytes":25871,"mapped":25871,"verified":25871,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0,"documented":25871},
     "ghost_ship": {"bytes":18360,"mapped":18360,"verified":18360,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":18360},
-    "grass_valley": {"bytes":24284,"mapped":24284,"verified":24201,"named":660,"of":670,"noted":503,"routines":503,"reviewed":1,"parts":116,"unnamedRefs":122,"documented":11040},
+    "grass_valley": {"bytes":24284,"mapped":24284,"verified":24201,"named":660,"of":670,"noted":503,"routines":503,"reviewed":1,"parts":116,"unnamedRefs":122,"documented":11120},
     "grass_valley_village": {"bytes":16506,"mapped":16506,"verified":16506,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":16506},
-    "greenwood": {"bytes":18277,"mapped":18277,"verified":18060,"named":696,"of":702,"noted":590,"routines":590,"reviewed":0,"parts":74,"unnamedRefs":70,"documented":8212},
+    "greenwood": {"bytes":18277,"mapped":18277,"verified":18060,"named":696,"of":702,"noted":590,"routines":590,"reviewed":0,"parts":74,"unnamedRefs":70,"documented":8276},
     "laboratory_dungeon": {"bytes":35007,"mapped":35007,"verified":35007,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":17,"unnamedRefs":0,"documented":35007},
     "leos_lab": {"bytes":11245,"mapped":11245,"verified":11245,"named":473,"of":476,"noted":411,"routines":411,"reviewed":0,"parts":49,"unnamedRefs":98,"documented":5353},
     "leos_laboratory": {"bytes":12828,"mapped":12828,"verified":12828,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":12828},
@@ -135,7 +135,6 @@
       {"name":"filler_0FFC9D","bytes":867,"counted":false,"traces":[],"why":"no note with \"Checked filler: <trace>.json ...\""}
     ],
     "undocumented": [
-      {"name":"gw_boss_water_statue_puddle_first_left","at":14015,"bytes":64,"why":"1 of 23 instructions have a comment, the floor is 3","refs":10},
       {"name":"StartBackstepLeft","at":7877,"bytes":54,"why":"2 of 22 instructions have a comment, the floor is 3","refs":9},
       {"name":"palette_07D000","at":512000,"bytes":256,"why":"no name of its own","refs":8},
       {"name":"SetBitInArray","at":160584,"bytes":44,"why":"2 of 28 instructions have a comment, the floor is 4","refs":7},
@@ -234,7 +233,8 @@
       {"name":"gw_npc_dog_smell_text_01CE48","at":118344,"bytes":95,"why":"no name of its own; no part note","refs":2},
       {"name":"ReadLzByte","at":78562,"bytes":93,"why":"7 of 58 instructions have a comment, the floor is 8","refs":2},
       {"name":"ChangeSceneIfRequested","at":161665,"bytes":84,"why":"2 of 29 instructions have a comment, the floor is 4","refs":2},
-      {"name":"LoadEquippedMagicGfx","at":74908,"bytes":82,"why":"3 of 38 instructions have a comment, the floor is 5","refs":2}
+      {"name":"LoadEquippedMagicGfx","at":74908,"bytes":82,"why":"3 of 38 instructions have a comment, the floor is 5","refs":2},
+      {"name":"UpdateLayerScrollX","at":66785,"bytes":78,"why":"3 of 39 instructions have a comment, the floor is 5","refs":2}
     ],
     "thinNotes": [
       {"name":"CopHandlerTable_80_B2","at":22328,"bytes":102,"why":"the note has 10 word(s), the floor is 15","refs":0},
