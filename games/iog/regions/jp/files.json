@@ -1284,6 +1284,9 @@
             "filler_19FFF3": {"start":1703923,"end":1703936,"type":"Filler"},
             "filler_1DFFF9": {"start":1966073,"end":1966080,"type":"Filler"},
             "filler_1FFFFB": {"start":2097147,"end":2097152,"type":"Filler"}
+        },
+        "engine": {
+            "spc_sound_engine": {"start":168657,"end":171632,"type":"SoundProgram"}
         }
     },
     "unused": {

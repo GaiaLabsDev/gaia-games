@@ -11,5 +11,6 @@
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } },
     "Meta17": { "extension": "dmp", "header": 4, "type": "Meta17", "compressed": true, "view": { "codec": "snes-tilemap", "skip": 4, "width": 64, "block": [ 32, 32 ] } },
-    "Filler": { "extension": "fill", "type": "Unknown", "pinnedOnly": true }
+    "Filler": { "extension": "fill", "type": "Filler", "pinnedOnly": true },
+    "SoundProgram": { "extension": "spc", "type": "SoundProgram" }
 }

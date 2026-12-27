@@ -93,7 +93,6 @@
         "chunk_028000": {
             "parts": {
                 "code_028000": { "start": 163840, "end": 164133, "type": "Code" },
-                "spc_sound_engine": { "start": 168657, "end": 171632, "type": "Binary" },
                 "DialogStringCommandTable": { "start": 176276, "end": 195821, "type": "&Code" }
             }
         },

@@ -1281,6 +1281,9 @@
             "set_overworld": {"start":1721966,"end":1723250,"type":"Tileset"},
             "pal_overworld_tiles": {"start":1992851,"end":1993075,"type":"Palette"},
             "pal_overworld_sprites": {"start":1993075,"end":1993299,"type":"Palette"}
+        },
+        "engine": {
+            "spc_sound_engine": {"start":168464,"end":171490,"type":"SoundProgram"}
         }
     },
     "unused": {
