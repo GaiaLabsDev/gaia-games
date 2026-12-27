@@ -1,6 +1,6 @@
 # Facing Control (`[DD]`–`[E1]`)
 
-Five opcodes that modify the actor's facing/flip state in `$0A` and advance one animation frame. All share the same epilogue: `STZ $10 : JSL code_04FC71 : STZ $10 : STZ $0E : LDA $2C : STA $02,S : RTI`. `[E2]` is a related unused proximity branch that shares the party member lookup mechanism.
+Five opcodes that modify the actor's facing/flip state in `$0A` and advance one animation frame. All share the same epilogue: `STZ $10 : JSL NextAnimFrame : STZ $10 : STZ $0E : LDA $2C : STA $02,S : RTI`. `[E2]` is a related unused proximity branch that shares the party member lookup mechanism.
 
 ## Overview
 
@@ -18,7 +18,7 @@ After modifying `$0A`, all five (and E2) execute:
 
 ```
 STZ $10                ; clear animation frame counter
-JSL code_04FC71        ; advance one animation frame
+JSL NextAnimFrame        ; advance one animation frame
 STZ $10                ; re-clear frame counter
 STZ $0E                ; clear delay counter
 LDA $2C : STA $02,S   ; continue
@@ -231,7 +231,7 @@ Inline layout: `Word (threshold), &Code (left), &Code (center), &Code (right)` =
 
 3. **E1 dominance**: E1 (103 sites) accounts for 61% of this family. It's the standard "face toward target" op used before every movement decision in party member AI.
 
-4. **Shared epilogue**: All ops reset both `$10` (frame counter) and `$0E` (delay counter) to 0 after calling `code_04FC71`. This ensures the actor is in a clean animation state after the facing change — ready for the next animation command.
+4. **Shared epilogue**: All ops reset both `$10` (frame counter) and `$0E` (delay counter) to 0 after calling `NextAnimFrame`. This ensures the actor is in a clean animation state after the facing change — ready for the next animation command.
 
 5. **OAM attribute bits**: Bit 14 (`#$4000`) is the SNES OAM horizontal flip. Bit 15 (`#$8000`) is the vertical flip. The high byte of `$0A` maps directly to OAM attribute byte `vhoopppc` (see [Sprite Attribute Set](sprite_attribs.md)).
 

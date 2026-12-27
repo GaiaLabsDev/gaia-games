@@ -149,7 +149,7 @@
                 "code_049A44": { "start": 301636, "end": 302504, "type": "Code" },
                 "byte_049DA8": { "start": 302504, "end": 302520, "type": "Byte" },
                 "code_049DB8": { "start": 302520, "end": 302936, "type": "Code" },
-                "code_list_049F58": { "start": 302936, "end": 302966, "type": "&Code" },
+                "console_string_commands": { "start": 302936, "end": 302966, "type": "&Code" },
                 "code_049F76": { "start": 302966, "end": 304056, "type": "Code" },
                 "const_04A3B8": { "start": 304056, "end": 304260, "type": "const" },
                 "ResetPpuRegisters": { "start": 304260, "end": 304289, "type": "Code" },

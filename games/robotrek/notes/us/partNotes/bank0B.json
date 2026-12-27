@@ -1,6 +1,9 @@
 {
+    "DispatchPadButton": "Yields one frame, then takes the buttons pressed and not masked ($padMapped without $padMask). For the first in the order of the bits $0080, $8000, $0040, $4000, $0800, $0400, $0200, $0100, $2000, $0020, $0010, $1000 (A, B, X, Y, the four directions, Select, L, R, Start, if padMapped keeps the joypad's bit order) it ORs them into $056A, keeps the pressed buttons of the profile in $056C, clears $padMapped and runs the handler of padHandlers (installed by InstallPadProfile) for that button, if there is one. The menus jump back here after each handler.",
     "FindTreasureAt": "Looks up the tile in front of the player ($0016 = x, $001A = y in tiles) in the current map's list of map_treasures. Carry set and Y = the record when found; the A and X buttons are then taken out of padMapped.",
     "GetGrowthValue": "A low byte = growth_curves record, high byte = level: returns the base plus the first level increments of that record.",
     "GetItemDef": "A = item number: X = offset of its record in item_defs, A = word 1 of the record.",
-    "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018."
+    "InitEnemyStats": "Copies the enemy_stats record of the actor's kind into its battle fields in $7F1000-$7F2000 and clears $7F1012 and $7F1018.",
+    "PrintConsoleString01": "PrintConsoleString with data bank $81 (the console strings of bank 01) and attribute $20, then sets bit 0 of $0EE2: the tile buffer is sent to VRAM.",
+    "PrintConsoleString02": "The same as PrintConsoleString01 for strings in bank 02 (data bank $82)."
 }

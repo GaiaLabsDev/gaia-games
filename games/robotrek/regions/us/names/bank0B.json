@@ -1,4 +1,5 @@
 {
+    "753887": "DispatchPadButton",
     "754080": "MenuCursorUp",
     "754085": "MenuCursor2Up",
     "754265": "MenuCursorDown",
@@ -8,6 +9,9 @@
     "754495": "MenuCursorLeft",
     "754500": "MenuCursor2Left",
     "767375": "pad_profiles",
+    "773296": "PrintConsoleString01",
+    "773329": "PrintConsoleString01Long",
+    "773333": "PrintConsoleString02",
     "775473": "GetItemDef",
     "777440": "CurrentZonesTask",
     "782818": "FindTreasureAt",

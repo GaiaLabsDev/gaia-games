@@ -4,18 +4,18 @@
 
 ## Overview
 
-Six parameterless opcodes that **block or yield** the actor's script until an animation, frame count, or child sprite condition completes. Five use the animation frame-advance helper `code_04FC71`; one uses the child-alive guard `code_00E616`. These are the "wait" companions to the animation setup family (`[80]`–`[8C]`) and child sprite family (`[8D]`–`[90]`).
+Six parameterless opcodes that **block or yield** the actor's script until an animation, frame count, or child sprite condition completes. Five use the animation frame-advance helper `NextAnimFrame`; one uses the child-alive guard `code_00E616`. These are the "wait" companions to the animation setup family (`[80]`–`[8C]`) and child sprite family (`[8D]`–`[90]`).
 
 | Op | Name | Mechanism | Yield condition | Uses |
 |----|------|-----------|----------------|-----:|
-| `[97]` | `wait_anim_done` | `code_04FC71` | Animation sequence ends | 2076 |
-| `[98]` | `wait_anim_frames` | `code_04FC71` loop × `$12` | Frame counter exhausted or anim ends | 931 |
-| `[99]` | `wait_anim_clear_sprmap` | `code_04FC71` + clear `$08 #$0800` | Animation sequence ends | 33 |
-| `[9A]` | `anim_until_interact_destroy` | `code_04FC71` loop + `$06 #$4000` check | Anim ends OR interact → self-destruct | 46 |
-| `[9B]` | `anim_step_tick` | `code_04FC71` + `$0E24` decrement | Step counter exhausted | 2 |
+| `[97]` | `wait_anim_done` | `NextAnimFrame` | Animation sequence ends | 2076 |
+| `[98]` | `wait_anim_frames` | `NextAnimFrame` loop × `$12` | Frame counter exhausted or anim ends | 931 |
+| `[99]` | `wait_anim_clear_sprmap` | `NextAnimFrame` + clear `$08 #$0800` | Animation sequence ends | 33 |
+| `[9A]` | `anim_until_interact_destroy` | `NextAnimFrame` loop + `$06 #$4000` check | Anim ends OR interact → self-destruct | 46 |
+| `[9B]` | `anim_step_tick` | `NextAnimFrame` + `$0E24` decrement | Step counter exhausted | 2 |
 | `[9C]` | `child_wait` | `code_00E616` | Child sprite dies | 53 |
 
-## Shared helper: `code_04FC71` — animation frame advance
+## Shared helper: `NextAnimFrame` — animation frame advance
 
 Located at `chunk_048000.asm:8077`. This is the core animation tick function used by all ops except `[9C]`.
 
@@ -47,7 +47,7 @@ Located at `chunk_048000.asm:8077`. This is the core animation tick function use
 - **Parameters:** (none)
 - **Usage count:** 2076
 
-The most fundamental animation wait — the **#3 most-used COP overall**. Calls `code_04FC71` once per script tick. If the animation is still in progress (carry set), clears velocities (`$1C`/`$1E`), saves script pointer, and continues (RTI → re-executes next tick). If animation ends (carry clear), yields (PLA PLA RTL → returns to engine).
+The most fundamental animation wait — the **#3 most-used COP overall**. Calls `NextAnimFrame` once per script tick. If the animation is still in progress (carry set), clears velocities (`$1C`/`$1E`), saves script pointer, and continues (RTI → re-executes next tick). If animation ends (carry clear), yields (PLA PLA RTL → returns to engine).
 
 Virtually every actor that plays an animation uses `[97]` after an animation setup op (`[80]`–`[87]`, `[84]`, `[91]`, `[D5]`, etc.).
 
@@ -56,7 +56,7 @@ Virtually every actor that plays an animation uses `[97]` after an animation set
 ```asm
 CopWaitAnimDone {
     TYX
-    JSL $@code_04FC71       ; advance animation frame
+    JSL $@NextAnimFrame       ; advance animation frame
     BCC loc_00C22F           ; carry clear = anim done → yield
     STZ $1C                  ; clear X velocity
     STZ $1E                  ; clear Y velocity
@@ -92,7 +92,7 @@ CopWaitAnimDone {
 - **Parameters:** (none) — consumes `$12` (frame count) set by a prior `[84]`/`[85]`/`[86]`/`[87]`/`[92]`/`[94]`/`[96]`
 - **Usage count:** 931
 
-Calls `code_04FC71` in a **tight loop**, decrementing `$12` each successful frame. Exits when either:
+Calls `NextAnimFrame` in a **tight loop**, decrementing `$12` each successful frame. Exits when either:
 - `$12` reaches 0 → clears velocities, saves script pointer, RTI (frame budget exhausted, continue)
 - Animation ends (carry clear) → PLA PLA RTL (yield)
 
@@ -105,7 +105,7 @@ CopWaitAnimFrames {
     TYX
 
   loc_00C233:
-    JSL $@code_04FC71       ; advance frame
+    JSL $@NextAnimFrame       ; advance frame
     BCC loc_00C246           ; anim done → yield
     DEC $12                  ; decrement frame counter
     BNE loc_00C233           ; loop if frames remain
@@ -151,7 +151,7 @@ Identical to `[97]` except it also **clears `$08 bit #$0800`** — the spritemap
 ```asm
 CopWaitAnimClearSprmap {
     TYX
-    JSL $@code_04FC71       ; advance animation frame
+    JSL $@NextAnimFrame       ; advance animation frame
     BCC loc_00C25E           ; anim done → yield
     STZ $1C
     STZ $1E
@@ -188,7 +188,7 @@ CopWaitAnimClearSprmap {
 - **Parameters:** (none)
 - **Usage count:** 46
 
-Loops calling `code_04FC71` repeatedly. If the animation finishes (carry clear), yields normally (PLA PLA RTL). But each iteration also checks `$06 bit #$4000` (interaction-busy flag). If the flag is set, the handler clears velocities and calls **`code_04FD4E`** (actor self-destruct) — unlinking the actor from the chain and freeing its slot — then yields.
+Loops calling `NextAnimFrame` repeatedly. If the animation finishes (carry clear), yields normally (PLA PLA RTL). But each iteration also checks `$06 bit #$4000` (interaction-busy flag). If the flag is set, the handler clears velocities and calls **`code_04FD4E`** (actor self-destruct) — unlinking the actor from the chain and freeing its slot — then yields.
 
 This implements "play death/dismiss animation, but if the player initiates interaction mid-animation, immediately destroy the actor." Used in battle system actors for KO animations (46 sites). All call sites are the **last op** before `RTL` — it's always a terminal action.
 
@@ -199,7 +199,7 @@ CopAnimUntilInteractDestroy {
     TYX
 
   loc_00C262:
-    JSL $@code_04FC71       ; advance frame
+    JSL $@NextAnimFrame       ; advance frame
     BCC loc_00C277           ; anim done → yield
     LDA $06
     BIT #$4000               ; interaction-busy flag?
@@ -241,7 +241,7 @@ A specialized animation tick with a **step counter**. The handler:
 1. Decrements `$0E24` (step counter, set by `COP [88]`)
 2. If `$0E24 < 0` (underflow): skip animation, continue script immediately
 3. If `$0E24 == 0`: decrement `$10` (frame timer), then fall through
-4. If `$0E24 > 0`: decrement `$10`, then call `code_04FC71` — if animation done, continue; if not, refill `$0E24` from `$0E + 1`, clear `$0E`, yield
+4. If `$0E24 > 0`: decrement `$10`, then call `NextAnimFrame` — if animation done, continue; if not, refill `$0E24` from `$0E + 1`, clear `$0E`, yield
 
 This implements a "walk N steps" animation where each "step" is a complete animation cycle. `$0E24` counts down the remaining steps; each step advances through the full animation, and when the step counter is exhausted, the op continues the script.
 
@@ -258,7 +258,7 @@ CopAnimStepTick {
     DEC $10                  ; > 0 → decrement frame timer
 
   loc_00C284:
-    JSL $@code_04FC71       ; advance animation
+    JSL $@NextAnimFrame       ; advance animation
     BCC loc_00C293           ; anim done → step boundary
 
   loc_00C28A:                ; continue script
@@ -382,7 +382,7 @@ So: child alive → yield (keep waiting). Child dead → continue script. This m
 - **`[9B]` is extremely rare** (2 sites). It implements multi-step walk animations counted by `$0E24`, which is set by `COP [88]` (also rare: 2 sites). The pair `[88]` + `[9B]` is always used together.
 - **`[9C]` blocks on child death**, not animation. It's the wait companion for `[8F]`/`[90]` (spawn_child / spawn_child_w) and also appears in the `actor_04B763` rendering loop.
 - **All ops are parameterless** — state comes from previously-set actor fields (`$12`, `$0E24`, `$7F0020,X`, etc.).
-- **Yield convention**: `[97]`–`[9B]` yield via PLA PLA RTL when animation ends (carry clear from `code_04FC71`). `[9C]` yields when child is dead (carry set from `code_00E616`). Both patterns re-enter via RTI (re-tick) while the blocking condition holds.
+- **Yield convention**: `[97]`–`[9B]` yield via PLA PLA RTL when animation ends (carry clear from `NextAnimFrame`). `[9C]` yields when child is dead (carry set from `code_00E616`). Both patterns re-enter via RTI (re-tick) while the blocking condition holds.
 
 ## Relationship to other families
 
@@ -395,7 +395,7 @@ So: child alive → yield (keep waiting). Child dead → continue script. This m
   │     └── Related: [6E]–[70] npc_lifecycle (different destroy paths)
   ├── [9B] anim_step_tick      ← companion to [88] set_anim_step
   ├── [9C] child_wait          ← companion to [8D]–[90] child_sprite family
-  ├── code_04FC71              — shared animation frame advance (used by [97]–[9B])
+  ├── NextAnimFrame              — shared animation frame advance (used by [97]–[9B])
   ├── code_00E616              — child-alive guard (used by [9C], [8D], [8E])
   ├── [9E]/[9F] sprmap_render_wait — render_config family: render wait for [91]–[94]
   └── [A0]/[A1] bitmap_render_wait — render_config family: render wait for [95]/[96]

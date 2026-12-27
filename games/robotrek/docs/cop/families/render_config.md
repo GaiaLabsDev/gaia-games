@@ -378,7 +378,7 @@ All 6 call sites use byte `#00` and are in the battle system (`chunk_038000.asm`
 ### Shared mechanism
 
 Both call `code_08E665` (DMA setup — queues a VRAM transfer of sprite data to `$7E:4800`) first, then tick `code_08E59D` (spritemap render frame advance) which:
-- Navigates the spritemap bank data (same as `code_04FC71` but with OAM position updates)
+- Navigates the spritemap bank data (same as `NextAnimFrame` but with OAM position updates)
 - Updates actor position `$00`/`$02` based on frame displacement
 - Reads sprite attribute data (`$14`/`$16`/`$18`/`$1A`)
 - Returns C=0 (still animating) or C=1 (animation done)
@@ -405,7 +405,7 @@ Guarded by `$0EE2 bit #$0002` — only queues once per frame.
 
 ### Helper: `code_08E59D` — spritemap render tick
 
-Located at `chunk_08D15C.asm:1944`. The "rendering" counterpart of `code_04FC71`:
+Located at `chunk_08D15C.asm:1944`. The "rendering" counterpart of `NextAnimFrame`:
 - Same frame navigation: `$7F000C,X` → `$7F0000,X`/`$7F0002,X` → frame table → frame data
 - Also updates actor position `$00`/`$02` with displacement offsets (facing-aware via `$0A`)
 - Reads visual attributes into `$14`/`$16`/`$18`/`$1A`
@@ -622,7 +622,7 @@ CopBitmapRenderWaitMulti {
 - **Bitmap overlays** (`[95]`/`[96]`/`[A0]`/`[A1]`): A separate rendering path that DMA's raw bitmap data to `$7E:4800` (VRAM). The `word_04B879` table maps bitmap indices to offsets within `rawbitmap_128FAE`.
 - **`[96]` and `[A1]` are both unused**: The speed variants of bitmap overlay setup and wait have 0 call sites.
 - **`[9D]` OAM copy**: Stands alone as a utility — copies 32 bytes of sprite attribute data from a staging buffer (`$7F:0A00`) to the active OAM table (`$7E:3800`). All 6 sites use byte `#00` (index from `$04`).
-- **Three rendering pipelines**: (1) Animation via `code_04FC71` ([97]/[98] wait); (2) Spritemap via `code_08E59D` ([9E]/[9F] wait); (3) Bitmap via `code_08E69B` ([A0]/[A1] wait). Pipeline 2 additionally moves the actor's position.
+- **Three rendering pipelines**: (1) Animation via `NextAnimFrame` ([97]/[98] wait); (2) Spritemap via `code_08E59D` ([9E]/[9F] wait); (3) Bitmap via `code_08E69B` ([A0]/[A1] wait). Pipeline 2 additionally moves the actor's position.
 
 ## Relationship to other families
 
@@ -641,5 +641,5 @@ CopBitmapRenderWaitMulti {
   ├── [B2] (cleanup)              — often follows [9E]/[9F] in battle
   ├── [8B] set_anim_sprmap        — related: reload spritemap via code_08F322
   ├── [8D]–[90] child_sprite      — related: spawn child sprites (simpler mechanism)
-  └── [97]–[9C] anim_wait         — related: wait for code_04FC71 (different pipeline)
+  └── [97]–[9C] anim_wait         — related: wait for NextAnimFrame (different pipeline)
 ```

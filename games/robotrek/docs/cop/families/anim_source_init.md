@@ -33,7 +33,7 @@ These ops merge the functionality of several simpler ops:
 
 ### Key difference from `[C8]`
 
-`[C8]` (`load_spritemap`) with byte `#01` also resets animation and calls `code_04FC71`/`code_04FCE6` to advance frame 0 and set up the collision box. D5/D6 do **not** call these helpers — they just set the fields without advancing any frames. The animation frame advance happens on the next render tick.
+`[C8]` (`load_spritemap`) with byte `#01` also resets animation and calls `NextAnimFrame`/`LoadAnimFrameBox` to advance frame 0 and set up the collision box. D5/D6 do **not** call these helpers — they just set the fields without advancing any frames. The animation frame advance happens on the next render tick.
 
 ---
 
@@ -127,7 +127,7 @@ STA $02,S : RTI                   ; continue
 
 1. **Convenience ops**: D5/D6 exist to reduce the number of COP instructions in common initialization sequences. Instead of `[C8] + [80] + [C7] + [CB]`, a single D5 does all four in 5 bytes of script space.
 
-2. **No frame advance**: Unlike `[C8]` with byte `#01`, D5/D6 do not call `code_04FC71`/`code_04FCE6`. The actor's collision box is not updated until the next render tick. This makes them lighter-weight for cases where rendering hasn't started yet.
+2. **No frame advance**: Unlike `[C8]` with byte `#01`, D5/D6 do not call `NextAnimFrame`/`LoadAnimFrameBox`. The actor's collision box is not updated until the next render tick. This makes them lighter-weight for cases where rendering hasn't started yet.
 
 3. **Name table reset**: Both always clear `$0A` bit 8 (`#$0100`), equivalent to `COP [C7] ( #00 )`. This ensures the actor uses tile page 0.
 

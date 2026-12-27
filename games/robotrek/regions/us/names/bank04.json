@@ -22,11 +22,16 @@
     "299538": "UploadToApu",
     "299859": "PrintPromptString",
     "299891": "PrintDictionaryWord",
+    "302893": "PrintConsoleString",
+    "302936": "console_string_commands",
     "304260": "ResetPpuRegisters",
     "304289": "reg_write_04A4A1",
     "309723": "ApplyColorMath",
     "309766": "ColorMathHideBg2",
     "309787": "color_math_04BA1B",
     "314875": "code_04CDFB",
-    "314935": "ShowNextCredit"
+    "314935": "ShowNextCredit",
+    "326764": "RestartAnim",
+    "326769": "NextAnimFrame",
+    "326886": "LoadAnimFrameBox"
 }
