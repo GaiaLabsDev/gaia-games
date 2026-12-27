@@ -255,7 +255,7 @@
     "GiantBeetleSpriteUpload": "On a new frame lowers sheets_queued, otherwise uploads the sprite.",
     "GiantBeetleTurnStart": "Reached from GiantBeetleWalk and GiantBeetleCharge (JML): sets GiantBeetleTurnUpload as the handler, then GiantBeetleHitCheck.",
     "GiantBeetleTurnUpload": "After a turn: waits for the sprite upload, starts the walk animation for the new direction and walks on (GiantBeetleWalk).",
-    "GiantBeetleWalk": "Walks (far away, jades, drawing, hits); when it has been hit (hit timer running) it starts a charge (GiantBeetleChargeStart).",
+    "GiantBeetleWalk": "Walks (far away, jades, drawing, hits); when it has been hit (hit timer running) it starts a charge (GiantBeetleChargeBegin). On a new direction it uploads its sprites and turns its animation.",
     "GiantSkeletonAfterHitAnim": "Plays giant_skeleton_hit_anim to its end, then walks again (GiantSkeletonFrame).",
     "GiantSkeletonAfterHitStart": "After the first hit reaction (+$5E = 1): uploads, then starts giant_skeleton_hit_anim (GiantSkeletonAfterHitAnim).",
     "GiantSkeletonAnimByDirection": "Starts the giant skeleton's animation for its direction: entry (+$60 and 3) of the word table at D_arg_ptr1, in the bank of that table, goes to AnimStart.",
