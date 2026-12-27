@@ -173,7 +173,7 @@
         "actor_04BD1D": { "start": 310557, "end": 310740, "type": "actor", "movable": true },
         "actor_058000": { "start": 360448, "end": 360482, "type": "actor", "movable": true },
         "actor_05808D": { "start": 360589, "end": 360985, "type": "actor", "movable": true },
-        "actor_05899B": { "start": 362907, "end": 362969, "type": "actor", "movable": true },
+        "map_anim_hidden_in_weather": { "start": 362907, "end": 362969, "type": "actor", "movable": true },
         "actor_0589D9": { "start": 362969, "end": 363947, "type": "actor", "movable": false },
         "actor_058DAB": { "start": 363947, "end": 364636, "type": "actor", "movable": false },
         "actor_05905C": { "start": 364636, "end": 365281, "type": "actor", "movable": false },

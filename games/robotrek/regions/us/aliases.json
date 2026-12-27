@@ -11,6 +11,7 @@
     "actor_04B3D8": "world_place_marker",
     "actor_04B763": "map_effect",
     "actor_04B881": "map_weather_effect",
+    "actor_05899B": "map_anim_hidden_in_weather",
     "actor_0BD8F4": "player_actor",
     "actor_0BF754": "enemy_wanderer",
     "actor_0BF77D": "enemy_opens_tile",
