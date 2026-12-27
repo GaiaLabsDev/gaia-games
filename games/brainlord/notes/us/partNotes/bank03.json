@@ -637,7 +637,7 @@
     "SpellFindEnemy": "Looks for an object with the enemy flag $4000 (ObjectFindByFlags) for the magic missile (SpellMagicMissileSpawnObject) to aim at; when there is none it gives the player's slot $0880.",
     "SpellFindEnemyInBox": "Finds an enemy on screen that is in spell_target_row_box or spell_target_column_box (by +$52) and not in spell_target_near_box.",
     "SpellFindEnemyNext": "Second part of SpellFindEnemy: every enemy on screen that is not marked yet (flag 8) is marked and put in the list at $7E:F946 (count in $7E:F944); at the end one of the list is chosen at random, or the player when the list is empty.",
-    "SpellFindEnemyOnScreen": "Finds an enemy (flag $4000) on screen, or gives the player.",
+    "SpellFindEnemyOnScreen": "Finds the target of a spell: the first enemy (flag $4000) that is not stopped (status bit 1) and on the screen, or the hero itself when there is none.",
     "SpellFireBall": "Spell object for magic 5, and for every number that has no spell of its own: spawns SpellFireBallObject with OAM attributes $30 and +$37 cleared, then deletes itself.",
     "SpellFireBallObject": "Shot of magic 5 and of every magic number without a spell of its own, spawned by SpellFireBall: magic attack 5, the crimson jade shot animation, fire_ball_speeds and start offsets by the hero's facing, sound $1E. At a wall or a hit it bursts for $55 frames with a large attack box and scattered sparks (SpellSpawnScattered).",
     "SpellFlameRing": "Magic 4, the flame ring: spawns three flame parts with $78 = $C0 and three more with $78 = $40 (SpellFlameRingSpawn3), deletes the casting object and plays sound $1E.",

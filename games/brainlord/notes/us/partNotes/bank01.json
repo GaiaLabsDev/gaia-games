@@ -100,7 +100,7 @@
     "DebugMenuSoundPrevDraw": "DebugMenuSoundPrev, then DebugMenuSoundsDraw.",
     "DebugMenuSoundsDraw": "Draws the two lines of the debug sound menu: the numbers of debug_music and debug_sound in four digits each, a digit cursor before each, and the selection mark $18 on the line that +$36 picks; then uploads window_defs+AA at once and sets $03AD to $FF.",
     "DebugMenuSoundStep": "Next step of DebugMenuSound.",
-    "DebugMenuStep": "Next step of DebugMenu.",
+    "DebugMenuStep": "Input on the list of pages of the debug menu: answer 4 closes and leaves, answer 2 counts as none, answer 1 waits for the page, Cancel goes back, and else the list input opens the chosen page.",
     "DebugMenuTask": "Page Task of the debug menu: opens the small window window_defs+$78 with menu_yes_no, where Yes switches debug_task on (DebugTaskOn) and No off (DebugTaskOff), and goes on with the debug list input.",
     "DebugMenuTime": "Page Time of the debug menu: opens the small window window_defs+$78 with menu_yes_no, where Yes switches debug_time on (DebugTimeOn) and No off (DebugTimeOff), and goes on with the debug list input.",
     "DebugMenuWarp": "Page Warp of the debug menu: opens one line in window_defs+$B4 with the handlers debug_warp_handlers, draws the number to warp to, and goes on in its step, where a number is chosen for DebugWarp.",
