@@ -454,7 +454,7 @@
     "ms_npc_girl_race_starter_check_flash": "Checks switch $EF (Flash).",
     "ms_npc_girl_race_starter_check_third": "Checks switch $F0 (the third jockey).",
     "ms_npc_girl_race_starter_check_track": "Checks switch $E9 (the track builder).",
-    "ms_npc_girl_race_starter_released": "Released: the appear puff, the talk handler. After flag $0002 (everyone ready) she walks to the start line (animations $0B, $0A, $0B, $07), takes the start talk; after flag $0001 (the race started) she steps aside (animations $0B, $09, $08).",
+    "ms_npc_girl_race_starter_released": "The girl who starts the snail race: a puff and her talk; after flag $0002 (everyone ready) she walks to the start line (animations $0B, $0A, $0B, $07) and takes the start talk; after flag $0001 (the race started) she steps aside (animations $0B, $09, $08).",
     "ms_npc_girl_race_starter_talk": "Talk: checks the jockeys $D4, $EF and $F0, then the track $E9. A jockey missing: not all members are ready (loc_021B69); no track: the track is not finished (loc_021B6E).",
     "ms_npc_girl_race_starter_talk_ready": "Everyone ready: the track is finished; sets flag $0002.",
     "ms_npc_girl_race_starter_talk_start": "At the start line: \"on your mark\"; sets flag $0001 (the race starts), then the short talk.",
