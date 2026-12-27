@@ -187,8 +187,6 @@
             "spritegfx_09EC00": {"start":650240,"end":652288,"type":"BitmapRaw"},
             "spritegfx_0C6000": {"start":811008,"end":826368,"type":"BitmapRaw","crossPage":true},
             "spritegfx_0CF800": {"start":849920,"end":851968,"type":"BitmapRaw"},
-            "spritegfx_0EE400": {"start":975872,"end":977920,"type":"BitmapRaw"},
-            "spritegfx_0F8000": {"start":1015808,"end":1026048,"type":"BitmapRaw"},
             "spritegfx_0FE000": {"start":1040384,"end":1048576,"type":"BitmapRaw"},
             "spritegfx_116000": {"start":1138688,"end":1155072,"type":"BitmapRaw","crossPage":true},
             "spritegfx_11E800": {"start":1173504,"end":1178624,"type":"BitmapRaw"},
@@ -253,7 +251,9 @@
             "patrol_bumper_gfx": {"start":711680,"end":720896,"type":"BitmapRaw"},
             "animated_tiles_gfx": {"start":753664,"end":759808,"type":"BitmapRaw"},
             "title_mode7_gfx": {"start":880640,"end":897024,"type":"BitmapRaw","crossPage":true,"view":{"codec":"mode7-tiles"}},
-            "title_mode7_map": {"start":1431066,"end":1435162,"type":"Mode7Map"}
+            "title_mode7_map": {"start":1431066,"end":1435162,"type":"Mode7Map"},
+            "stone_head_gfx_tail": {"start":975872,"end":977920,"type":"BitmapRaw"},
+            "mace_swinger_gfx_tail": {"start":1015808,"end":1026048,"type":"BitmapRaw"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},

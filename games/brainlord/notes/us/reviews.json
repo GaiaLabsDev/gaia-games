@@ -21,19 +21,7 @@
     ],
     "hash": "02d1d570456a"
   },
-  "spritegfx_0EE400": {
-    "by": "mapping-agent",
-    "kind": "agent",
-    "date": "2026-12-27",
-    "checked": [
-      "type",
-      "name",
-      "note"
-    ],
-    "verified": "Mesen2 2026-12-26: DmaVramQueueEntry sends CE:E400 as an animation frame of enemy 27 (sheet base shared_gfx_0E3000+B000) in map entry C62DB5",
-    "hash": "d539f2e84ca5"
-  },
-  "spritegfx_0F8000": {
+  "mace_swinger_gfx_tail": {
     "by": "mapping-agent",
     "kind": "agent",
     "date": "2026-12-27",
@@ -44,5 +32,17 @@
     ],
     "verified": "Mesen2 2026-12-26: DmaVramQueueEntry sends CF:8000-CF:A3FF as animation frames of enemy 24 (sheet base shared_gfx_0F0000+6800) in map entries C62207, C62332, C62360",
     "hash": "d4d76d4d5cab"
+  },
+  "stone_head_gfx_tail": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Mesen2 2026-12-26: DmaVramQueueEntry sends CE:E400 as an animation frame of enemy 27 (sheet base shared_gfx_0E3000+B000) in map entry C62DB5",
+    "hash": "d539f2e84ca5"
   }
 }
