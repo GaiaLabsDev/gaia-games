@@ -165,6 +165,15 @@ test('a report that only differed by hand is measured again, and nothing is comm
     assert.deepEqual([git('status', '--porcelain'), lastCommit(root, 'one').commit], ['', made]);
 }));
 
+test('--change becomes a line of the commit message, before the trailers', () => repository(({ root, write, git }) => {
+    write('games/one/a.json', '2');
+    const said = [], options = { log: text => said.push(text), gate: () => passed, changes: ['The menu\n has names', 'Two'] };
+    assert.ok(commit(root, 'one', 'one us: m\n\nCo-Authored-By: X <x@example.invalid>', options));
+    assert.equal(git('log', '-1', '--format=%B').trim(), 'one us: m\n\nChange-one: The menu has names\nChange-one: Two\n\nCo-Authored-By: X <x@example.invalid>');
+    assert.equal(commit(root, 'one', 'again', options), null);
+    assert.match(said.join('\n'), /--change is not in a commit/);
+}));
+
 test('a metrics setback is refused until the changelog says why', () => repository(({ root, write, git }) => {
     const grouped = (verified) => ({ ...report(), verified: { bytes: verified, disputed: 0 }, groups: { system: { mapped: 5, verified } }, lists: { disputed: [] } });
     const log = () => {};

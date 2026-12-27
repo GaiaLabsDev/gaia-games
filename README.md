@@ -95,7 +95,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run snapshot` | Measure the newest commit of `dev` while others work, bring the reports into `dev`, and leave a branch for `main`. `-- --dry-run` only says what is outdated |
 | `npm run timings iog` | Where the time of the last runs went: the slowest steps, their share, CPU against wall time, the start-up of child processes and work done twice in one run. `npm run gate`, `commit`, `npm test` and `snapshot` record each run in `local/<game>/timings/` (`local/all/` for a snapshot or `npm test` without a game), print nothing more and never commit it; `GAIA_TIMINGS=0` turns that off. `-- --runs=N --command=gate --region=us` |
 | `npm run new terranigma us -- --extends=eu` | Set up a region from its ROM; also for a game that is here. `-- --facts` only writes the facts of a ROM into `game.json` |
-| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder. Refuses a step that raises a `wrong` count of `audit --sanity`, unless `--accept-wrong="<why>"` |
+| `npm run commit terranigma -- "<message>"` | Run the gate for every region, then commit `games/terranigma/` with its reports in `metrics/terranigma/` and nothing else, and `local/terranigma/` with it. Safe while others work in this folder. Refuses a step that raises a `wrong` count of `audit --sanity`, unless `--accept-wrong="<why>"`. `--change="<text>"` adds a line for the changelog of the next release |
 | `npm run local terranigma import/copdef.mjs` | Run a script of yours from `local/terranigma/scripts/`, in this folder, with `GAIA_GAME`, `GAIA_GAME_DIR` and `GAIA_LOCAL_DIR` set |
 | `npm run local terranigma -- --init` | Make `local/terranigma/` a Git repository of its own. `npm run new` does it for a new game |
 | `npm run audit -- --game=terranigma --region=eu` | What is mapped, documented and referenced |
@@ -104,6 +104,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run review`, `trace` | Record what you read and checked, and what an emulator ran, as evidence; same options |
 | `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
+| `npm run release:notes` | What the changelog of the next release of each game would say, and how many commits have no note. With a game: only that one |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
 | `npm run test:check` | The tests of the scripts, as GitHub runs them. Also the metrics guard: a report of the installed tools must pass `schema/v1` (below) |
@@ -178,8 +179,8 @@ local/terranigma/
 
 Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
 
-1. Commit your work on `dev`. If you like, describe it under `## Unreleased` in `games/<game>/CHANGELOG.md`; otherwise the commits are listed.
-2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a region that passed before does not pass, nothing changes.
+1. Commit your work on `dev`. Run `npm run release:notes <game>`: it shows what the changelog would say, from the notes that `npm run commit -- --change="<text>"` put into the commits since the last release. To say it differently, write the whole text under `## Unreleased` in `games/<game>/CHANGELOG.md` and commit that: it is then used in place of the notes. The `- Metrics` lines there do not count as text; the release moves them to `## Metrics` at the end of the file. The website shows the section of each version as [news](https://gaialabsdev.github.io/news/).
+2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a region that passed before does not pass, nothing changes. Without a note and without a text under `## Unreleased` it stops at once; when nothing changes for users, add `-- --internal`.
 3. Push `dev` and open a pull request to `main`. The "Release check" lists what will be published.
 4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag and the GitHub release follow within minutes if you approve within an hour, otherwise within some hours, or at once with Actions, Tag releases, Run workflow.
 

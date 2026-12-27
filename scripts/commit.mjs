@@ -2,6 +2,7 @@
 //
 //   npm run commit <game> -- "<message>" ["<paragraph>" ...]    each further text is a paragraph, such as Co-Authored-By
 //   npm run commit <game> -- --file=<message.txt>
+//   npm run commit <game> -- "<message>" --change="<text>"        what people who use the map notice: for the changelog of the next release and the news
 //   npm run commit <game> -- "<message>" --accept-wrong="<why>"   commit although a wrong count of audit --sanity went up
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
@@ -168,7 +169,8 @@ function runGate(root, id) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null } = {}) {
+export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [] } = {}) {
+    if (changes.length) message = withParagraph(message, changes.map(text => `Change-${id}: ${text.replace(/\s*\n\s*/g, ' ')}`).join('\n'));
     const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id)]).trim();
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
@@ -205,7 +207,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
         log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
         span('keep bases', () => keepBases(root, id, result, made, log));
-    } else log(`${path}: nothing to commit`);
+    } else log(`${path}: nothing to commit${changes.length ? '. The text of --change is not in a commit: give it again with the next one' : ''}`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) span('git commit local', () => {
         git(local, ['add', '--all'], { tries: 20 });
         git(local, ['commit', '--quiet', '--file=-'], { input: message, tries: 20 });
@@ -220,13 +222,15 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..');
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong='));
+        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change='));
         const acceptWrong = args.find(a => a.startsWith('--accept-wrong='))?.slice('--accept-wrong='.length).trim();
         if (acceptWrong === '') throw new Error('--accept-wrong needs the reason: --accept-wrong="<why the contradictions stay>"');
+        const changes = args.filter(a => a.startsWith('--change=')).map(a => a.slice('--change='.length).trim());
+        if (changes.includes('')) throw new Error('--change needs a text: --change="<what people who use the map notice>"');
         const [id, ...texts] = args.filter(a => !a.startsWith('--'));
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null }));
+        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }
