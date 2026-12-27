@@ -937,7 +937,7 @@
                 "mc_dock_soldier_start_ship_025B1A": { "start": 154394, "end": 154790, "type": "Code" },
                 "mc_dock_soldier_outburst_025CA6": { "start": 154790, "end": 155233, "type": "Code" },
                 "mc_dock_dr_leo_025E61": { "start": 155233, "end": 156220, "type": "Code" },
-                "asciistring_026240": { "start": 156224, "end": 157416, "type": "ASCIIString" },
+                "mc_dock_dr_leo_hostage_scene_text_026240": { "start": 156224, "end": 157416, "type": "ASCIIString" },
                 "mc_dock_lisa_arrives_0266E8": { "start": 157416, "end": 158198, "type": "Code" },
                 "mc_dream_soldier_dialogue_026A4E": { "start": 158286, "end": 159073, "type": "Code" },
                 "mc_dream_actor_a_026D61": { "start": 159073, "end": 159094, "type": "Code" },
@@ -960,7 +960,7 @@
             "parts": {
                 "mc_obj_harp_string_pickup_0269F6": { "start": 158198, "end": 158286, "type": "Code" },
                 "mc_npc_fairy_dungeon_hint_026E9D": { "start": 159389, "end": 159416, "type": "Code" },
-                "asciistring_026EB8": { "start": 159416, "end": 159529, "type": "ASCIIString" },
+                "mc_npc_fairy_dungeon_hint_text_026EB8": { "start": 159416, "end": 159529, "type": "ASCIIString" },
                 "mc_npc_fairy_dungeon_hint_text_026F29": { "start": 159529, "end": 159536, "type": "Code" },
                 "mc_obj_floor_spikes_026F30": { "start": 159536, "end": 159556, "type": "Code" }
             }
@@ -974,7 +974,7 @@
         },
         "mc_return_prompt_and_chest_hint_texts": {
             "parts": {
-                "asciistring_026DF2": { "start": 159218, "end": 159349, "type": "ASCIIString" },
+                "mc_fairy_chest_hint_then_prompt_text_026DF2": { "start": 159218, "end": 159349, "type": "ASCIIString" },
                 "mc_fairy_chest_hint_then_prompt_026E75": { "start": 159349, "end": 159389, "type": "Code" },
                 "asciistring_02706C": { "start": 159852, "end": 159972, "type": "ASCIIString" }
             }

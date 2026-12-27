@@ -85,7 +85,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$02:A277` | `TitleMenuCursorOffsets` | Five BG3 cursor offsets: `$02CA`, `$038A`, `$044A`, `$050A`, `$05CA` |
 | `$02:CF02` | `ChoiceYesNoText` | `Yes / No` window of the Record questions |
 | `$02:CF23` | `ChoiceRecordMoveQuitText` | `Record / Move / Quit` (3 entries); `ChoiceRecordQuitText` at `$02:CF43` (2 entries) |
-| `$00:F7B0` | `asciistring_0077B0` | The Master's strings: greeting `$F7B0`/`$F7C1`, record question `$F7D4`, `Finished recording` `$F7FA`, `Rest well` `$F825`, farewell `$F848`, comfort `$F86A`, stone hint `$F8BB`, common tail `$FA52` |
+| `$00:F7B0` | `cm_npc_master_greeting_text_0077B0` | The Master's strings: greeting `$F7B0`/`$F7C1`, record question `$F7D4`, `Finished recording` `$F7FA`, `Rest well` `$F825`, farewell `$F848`, comfort `$F86A`, stone hint `$F8BB`, common tail `$FA52` |
 
 ### State
 
@@ -166,7 +166,7 @@ The routine uses dp `$0C`, `$16` and `$18` as scratch. The main loop runs with D
 ### `cm_npc_master_record_0076EF`
 
 **When:** the hero stands on tile (7, 4) of a shrine scene (`cm_npc_master_shrine_poll_00766E`, `COP 0D` on slot 0) and chooses **Record** in the greeting menu.
-**Sees:** the voice `I will record all you have accomplished- Is this okay?` (`asciistring_0077D4`) with Yes / No. No or cancel is the farewell. On Yes a sound plays (`BRK #$66`), the hero cannot move for 61 frames (`joy_block_mask |= $7FC0`, `COP 03 #3D`), then `Finished recording- Do you wish to continue?` (`asciistring_0077FA`). Yes ends in the farewell and the game goes on; No shows `Rest well, there is still much to be done-` (`asciistring_007825`), blocks the pad for good, plays the appear puff (`cm_fx_master_hero_puff_007798`), hides the hero (`COP 34`), fades the music and ends the script.
+**Sees:** the voice `I will record all you have accomplished- Is this okay?` (`cm_npc_master_record_text_0077D4`) with Yes / No. No or cancel is the farewell. On Yes a sound plays (`BRK #$66`), the hero cannot move for 61 frames (`joy_block_mask |= $7FC0`, `COP 03 #3D`), then `Finished recording- Do you wish to continue?` (`cm_npc_master_record_text_0077FA`). Yes ends in the farewell and the game goes on; No shows `Rest well, there is still much to be done-` (`cm_npc_master_record_text_007825`), blocks the pad for good, plays the appear puff (`cm_fx_master_hero_puff_007798`), hides the hero (`COP 34`), fades the music and ends the script.
 **Why:** the save point is a conversation, not a menu key, so it can only happen in a shrine, where the hero was also healed on arrival (`COP 37` at `cm_npc_master_shrine_menu_00766C`; the walkthrough: a place to heal and save). The second question lets the player stop playing at once; nothing after `Rest well` gives the pad back, so the session ends there (OQ-I041-1, carried).
 
 The script also saves `X` around the call (`PHX`, `JSL SaveGameToSlot`, `PLX`), because every COP command after it needs X = the actor's slot. The slot is whatever `save_slot` holds, and the only writer of `save_slot` is `HandleFileSelectChoice`: **Record always writes the file that was chosen at the title**, including the empty file of a new game. There is no way to move a game to another slot.

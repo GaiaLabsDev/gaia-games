@@ -2,7 +2,7 @@
     "1015849": "flag $0704 is set by the son in Servas's dream (se_npc_servas_son_0FA3A5): afterwards the dolphin only repeats that he always has the same dream",
     "1015867": "A09S02, the dream (the ghost ship before it sank), arrival pixel ($78,$410); transition type 4 was set by COP 3C",
     "1016055": "souls_flags bit $04 = Soul of Shield",
-    "1016771": "flag $0007 is set by the talk handler code_0F841B: the angelfish then does one show jump (code_0F83D6) and clears it",
+    "1016771": "flag $0007 is set by the talk handler se_npc_angelfish_best_jumper_released_talk_0F841B: the angelfish then does one show jump (code_0F83D6) and clears it",
     "1016914": "the teacher counts her students by their switches: $C2 Anna, $A5 Kanna, $8B Nanna; any one missing leaves her with the hint text",
     "1016962": "flag $0003 starts the three dancers: they wait for it in a COP 07 loop",
     "1017372": "flag $0503 = the volcano of Durean is out (set by se_obj_durean_tears_spot_0FA5FA)",

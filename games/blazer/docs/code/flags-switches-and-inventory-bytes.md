@@ -151,7 +151,7 @@ The flags in use, by byte (reads and writes are COP sites; "group" is the area f
 | Byte | Flags | Reads / writes | Group and meaning |
 |------|-------|----------------|-------------------|
 | `$00` | `$0000-$0007` | 96 / 92 | all seven areas; scene-local scratch and counters (lifetime above); 14 of the 114 flags are ever cleared, 7 of them here |
-| `$01`-`$02` | `$0101-$0107`, `$0200-$0207` (12 named) | 15 / 13 | Grass Valley village and Underground Castle; `$0200` is the boy who accepts the pass (`code_01991A`) |
+| `$01`-`$02` | `$0101-$0107`, `$0200-$0207` (12 named) | 15 / 13 | Grass Valley village and Underground Castle; `$0200` is the boy who accepts the pass (`gv_npc_boy_secret_passage_released_talk_01991A`) |
 | `$03`-`$04` | `$0301-$0307`, `$0400-$0407` (15) | 24 / 15 | Grass Valley and the Woods of GreenWood (`$0303` the Soul of Light, `$0307` Monmo at her hole); `$0405-$0407` St. Elles |
 | `$05`-`$07` | 24 flags | 35 / 24 | St. Elles, GreenWood, Leo's Laboratory, Magridd's Castle, the Mountain of Souls: NPC talks and passages |
 | `$08`-`$0A` | 19 flags | 30 / 28 | Leo's Laboratory, Magridd's Castle, St. Elles, Grass Valley, GreenWood; `$0A00` and `$0A01` are the Phoenix flags (Mountain of Souls, read also in the World of Evil) |
@@ -237,7 +237,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 ### Giving an item to someone
 
-*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`code_0245CB`), the pass (`code_01991A`), the Mole's Ribbon (`code_01D908`) and the Delicious Seeds (`code_01E024`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
+*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_released_talk_0245CB`), the pass (`gv_npc_boy_secret_passage_released_talk_01991A`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk_01D908`) and the Delicious Seeds (`code_01E024`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
 
 *When:* `CheckPlayerDeath` runs every frame. With `player_hp` and `heal_pending` both 0 it tests the equipped Medical Herb (`$38`: `heal_pending = player_max_hp`, `Cop0B`, the player lives), then `TryStrangeBottle` (`$39`: removed, the player dies and keeps the Gems), then `TryMagicBell` (`$40`: not removed, the player dies and keeps the Gems), else `ZeroGemsAndDie`. The Bell test is OQ-I006-1.
 
@@ -248,7 +248,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | Id | ROM name | `0A` | Chest location | `0B` | `18` | `19` | Notes |
 |----|----------|------|----------------|------|------|------|-------|
 | `$19` | Goat s Food | 1 | - | 1 | 2 | 0 | goat |
-| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `code_0245CB` |
+| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `mc_npc_singer_theater_harp_released_talk_0245CB` |
 | `$1B` | a pass | 1 | - | 1 | 1 | 1 | boy, flag `$0200` |
 | `$1C` | Dream Rod | 0 | `$05` | 0 | 1 | 10 | equipped to speak to sleepers |
 | `$1D` | Leo s brush | 0 | `$06` | 0 | 1 | 1 | painting |
@@ -284,11 +284,11 @@ Items that are also flags:
 
 | Bit | Soul | Writer | Event flag |
 |-----|------|--------|------------|
-| `$01` | Magician | talk handler `code_01A7DC` in `gv_up_above_trial_room_and_lisa_turbo_actors`: `STA $souls_flags` with 1 (it also gives item `$11`) | `$0504` |
+| `$01` | Magician | talk handler `gv_npc_magician_released_talk_01A7DC` in `gv_up_above_trial_room_and_lisa_turbo_actors`: `STA $souls_flags` with 1 (it also gives item `$11`) | `$0504` |
 | `$02` | Light | the root in `gw_woods_trio_moles_and_dreams_actors`: `ORA #$02` | `$0303` |
 | `$04` | Shield | `se_npc_angelfish_soul_of_shield_0F80A4`: `ORA #$04` | `$0701` |
 | `$08` | Detection | `ll_npc_door_soul_of_detection_022E10`: `ORA #$08` | `$0603` |
-| `$10` | Reality | `code_025203` in `mc_castle_actors`: `ORA #$10` | `$0604` |
+| `$10` | Reality | `mc_npc_soldier_soul_of_reality_released_talk_025203` in `mc_castle_actors`: `ORA #$10` | `$0604` |
 
 *Readers:* `RunSoulOrb` stays hidden while `souls_flags` is 0; `RunSoulOfLightEffect`, `RunSoulOfRealityEffect`, `RunSoulOfDetectionEffect` and `RunSoulOfShieldEffect` poll their bit every frame and write the window effect once (the Shield effect also spawns `DestroyHazardsNearOrb`); `DrawRecruitedSouls` prints one line per set bit. `RunEnding` tests `souls_flags & $1F` for exactly 1 (only the Magician: singular text) and clears it, and `gv_front_end` clears it again before the closing scene. All five names and effects agree with `items.md` (Souls).
 

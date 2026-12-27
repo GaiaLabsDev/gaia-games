@@ -308,7 +308,7 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 ### A worked example: the restaurant dog
 
-`gw_npc_dog_restaurant_01B98D` is the dog of the GreenWood restaurant; its talk script `code_01BA28` is a small program built from `COP 01`, `COP 1A` and `text_delay`. The walkthrough tells the same story: the dog offers to show the menu, the special turns out to be the hero, and he admits it was a joke (03-greenwood.md).
+`gw_npc_dog_restaurant_01B98D` is the dog of the GreenWood restaurant; its talk script `gw_npc_dog_restaurant_released_talk_01BA28` is a small program built from `COP 01`, `COP 1A` and `text_delay`. The walkthrough tells the same story: the dog offers to show the menu, the special turns out to be the hero, and he admits it was a joke (03-greenwood.md).
 
 | Step | Script | What happens |
 |------|--------|--------------|
@@ -424,4 +424,4 @@ Carried, still open: OQ-I010-1 (`text_delay` byte or word), OQ-I010-2 and OQ-I00
 - [cop/index.md](../cop/index.md): the command catalogue.
 - walkthrough/README.md: the game terms.
 - [menus-inventory-status-hud.md](menus-inventory-status-hud.md): the menus, the status screen and the HUD, which call `PrintTextString` for every window and number.
-- [spc-interface.md](spc-interface.md): the sound driver behind `BRK`, and the `APUIO0` writes around the restaurant dog's joke (`code_01BA28`).
+- [spc-interface.md](spc-interface.md): the sound driver behind `BRK`, and the `APUIO0` writes around the restaurant dog's joke (`gw_npc_dog_restaurant_released_talk_01BA28`).
