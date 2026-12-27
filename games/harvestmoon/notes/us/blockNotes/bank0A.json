@@ -1,0 +1,6 @@
+{
+    "gfx_0A0000": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $29 and $2A to $2000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3.",
+    "gfx_0AC000": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $15, $16 and $17 to $2000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3.",
+    "gfx_0AD6E2": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $15, $16 and $17 to $3000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3.",
+    "gfx_0AE8A3": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $18, $19 and $1A to $2000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3."
+}

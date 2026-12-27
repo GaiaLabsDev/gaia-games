@@ -1957,7 +1957,7 @@
     "84358": "Y counts down",
     "84893": "data bank $7F (the random indices)",
     "84898": "$01: the highest value allowed, A - 1",
-    "84912": "entry randomIndexA of random_table",
+    "84912": "entry randomIndexA of random_table_a",
     "84929": "plus entry 100 + randomIndexB",
     "84936": "A counts up; B counts down each time A wraps",
     "84944": "too large: try again",

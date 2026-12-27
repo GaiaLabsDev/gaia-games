@@ -80,15 +80,15 @@ The player, weapons, magic, jades
 |---|---|---|---|---|---|
 | `$C0:342E` | 9863 | `player_frames` | yes |  | frames and animations of the player |
 | `$C0:5AB5` | 4401 | `player_actions` | yes |  | handlers of the player object |
-| `$C0:6BE6` | 1120 | `player_magic` | yes |  | starts the spell object; table by magic id in spell_table_006D06 |
-| `$C0:7046` | 3544 | `player_weapons` | yes |  | attack routine per weapon id, table weapon_attack_table_0072EB |
+| `$C0:6BE6` | 1120 | `player_magic` | yes |  | starts the spell object; table by magic id in spells_by_magic_id |
+| `$C0:7046` | 3544 | `player_weapons` | yes |  | attack routine per weapon id, table weapon_attack_routines |
 | `$C0:7E1E` | 497 | `player_helpers` |  |  | called every frame by most player handlers; runs on over the page end into $C0:800E |
 | `$C0:800F` | 7143 | `player_collision` |  |  | tiles and objects around the player, attack boxes, magic charge |
 | `$C0:9BF6` | 2130 | `item_use` | yes |  | animation tables of the player, then the use of an item chosen in the menu |
 | `$C0:A448` | 5935 | `item_effects` | yes |  | effects of used items, started by the menu, and their animations |
 | `$C0:BB77` | 152 | `player_hit_boxes` | yes |  | PlayerBodyBoxSet, PlayerShieldBoxSet (X = the player) |
 | `$C2:050B` | 1417 | `player_shots` |  |  | the two objects at $0B00 and $0B80, which start in front of the player |
-| `$C3:0000` | 7005 | `jade_objects` |  |  | the two objects at $0A00 and $0A80, one per equipped jade, table by jade id in jade_table_0300D1 |
+| `$C3:0000` | 7005 | `jade_objects` |  |  | the two objects at $0A00 and $0A80, one per equipped jade, table by jade id in jade_object_handlers |
 | `$C3:C851` | 9707 | `spells` |  |  | one spell object per magic id |
 | `$D0:085B` | 2893 | `jade_frames` |  |  | frames of the jade objects |
 | `$D0:13A8` | 1676 | `jade_movement` |  |  | movement and animation of the jade objects |

@@ -6,14 +6,14 @@ Code: `interrupts_and_main_loop` (`$C0:F701`–`$C0:FFFF`), `fades_and_vblank_qu
 
 ## Start
 
-`emulation_reset_00F7FA` clears the memory, sends the sound driver to the sound chip and goes on in the part shared with the soft restart: registers, stereo, empty queues and object lists, the start values of the random numbers. The slot `$0400` gets `TitleSeqStart` as its handler, the interrupts go on, and `MainLoop` begins. The soft restart (`code_00F7A1`) skips the sound driver and keeps `$7E:FD80`–`$FFFF`, where the number tables of the loaded sound set are.
+`EmulationReset` clears the memory, sends the sound driver to the sound chip and goes on in the part shared with the soft restart: registers, stereo, empty queues and object lists, the start values of the random numbers. The slot `$0400` gets `TitleSeqStart` as its handler, the interrupts go on, and `MainLoop` begins. The soft restart (`code_00F7A1`) skips the sound driver and keeps `$7E:FD80`–`$FFFF`, where the number tables of the loaded sound set are.
 
 ## Interrupts
 
 | Interrupt | What it does |
 |---|---|
-| NMI, `native_nmi_00F74A` | sets bit 0 of `$A5` (a new frame), counts `nmi_counter`, runs the play time: 225 ticks of 16 frames are a minute, after 98:59 the clock starts again at 0 |
-| IRQ, `native_irq_00F701` | Mode 7 screens only: scroll and matrix for the lower part of the picture |
+| NMI, `NmiHandler` | sets bit 0 of `$A5` (a new frame), counts `nmi_counter`, runs the play time: 225 ticks of 16 frames are a minute, after 98:59 the clock starts again at 0 |
+| IRQ, `IrqMode7Split` | Mode 7 screens only: scroll and matrix for the lower part of the picture |
 
 The NMI writes nothing to video memory. All uploads are at the top of the main loop.
 
@@ -69,10 +69,10 @@ Bank numbers in the code are written as references: `#$^label` (a byte) or `#$*l
   |---|---|---|
   | `$C1:7286` (`enemy_01_stats`) | the enemy record of an object (object +`$18`) | `ArenaOpponentRandom`, `DropHeart` (`EnemyGoldAdd`), `EnemyDropsGold` |
   | `$C5:136D` (`event_list_empty`) | the load event or trigger record of an object (object +`$16`) | `FlagRemovedObjectWait`, `ChestClosedWait`, `ChestOpening`, `ReadSpotObject`, `ReadSpotText`, `SavePointWait`, `HealSpotGfxShare`, `HealSpotActWait` |
-  | `$D4:1534` (`speeds_none`) | a speed table | `ObjectSetSpeedAt`, `JadeObjectsTargetInBoxes`, `JadeLightSub2`, `JadeSpeedTable`, `HarpyBTargetInBoxes`, `BossIceCastleTargetInBoxes`, `LaserTurretPatrol`, `TetsujinWander` |
+  | `$D4:1534` (`speeds_none`) | a speed table | `ObjectSetSpeedAt`, `JadeObjectsTargetInBoxes`, `JadeLightSub2`, `JadeSpeedTable`, `HarpyBTargetInBoxes`, `SteerToTargetBySpeedBoxes`, `LaserTurretPatrol`, `TetsujinWander` |
   | `$C2:0511`, `$C3:6634`, `$C3:76EA`, `$C3:84BD`, `$C3:8E07`, `$C3:939A`, `$C3:9993`, `$C3:AC4B` | an animation from a table | `WoodnorSpawnShotObject`, `PigDrummer3AnimByDirection`, `ArenaPigDrummerAnim`, `ArenaArmoredGiantAnim`, `ArenaKnifeFighterAnim`, `ArenaHunchbackAnim`, `ArenaGhostWarriorAnim`, `ArenaMaceSwingerAnim`, `SpellAnimByDirection` |
   | `$D0:1010`, `$D0:19EC`, `$D1:0000` | an animation list, an animation, graphics | `JadeResetPosition` |
-  | `$D4:8AF4` (`tile_frames_148AF4`) | a tile list | `BossAbellRuinsWalk` |
+  | `$D4:8AF4` (`boss_abell_ruins_start_tile_frames`) | a tile list | `BossAbellRuinsWalk` |
   | `PlayerStart` | compared with an object's handler | `ObjectHitBySwordSwing` (`breakable_ice_block`) |
 - Five DMA uploads (`UploadInterfaceGraphics`, `SpriteBufferClear`, `UploadTextBlocks`, `TextScrollClearLast` twice) load all three bytes of their source as references (`#$<`, `#$>`, `#$^`), so the address follows the label. Two of the sources are in blocks (`sprite_buffer_init` in `sprite_animation`, `text_fill_tiles` in `text_engine`); the first pass pinned those two blocks because the low and high bytes were plain numbers then. `sprite_animation` is `movable` since 2026-12-25, after a move test (`npm run rebuild brainlord <region> -- --move-test=sprite_animation`, the old place watched in Mesen2: no read). `text_engine` is `movable` too since the same day (after R3): its move test read the old place only one byte past `flag_bit_masks`, whose 16-bit read never uses that byte.
 - An address below `$8000` in a 2-byte pointer or a short `JSR`/`JMP` comes out of gaia-core as a plain number, because it could be RAM. The parts name their bank (`&anim_def$C3`) and the 18 short calls have an entry in `labels.json`, so both are references now.

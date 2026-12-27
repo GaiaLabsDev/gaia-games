@@ -98,6 +98,16 @@
         "binary": {
           "type": "integer",
           "minimum": 0
+        },
+        "opaque": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes of files whose file type reads as Binary: not mapped, not in binary. Since 2026-12-27"
+        },
+        "arrays": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bytes of bare Byte or Word arrays of rawBlocks.min bytes or more: not mapped. Since 2026-12-27"
         }
       },
       "required": [
@@ -376,7 +386,7 @@
           "minimum": 0
         },
         "through": {
-          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10)",
+          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10) or, with a name of their own, any documented unit refers to (blazer-R9), data with a generated name that only documented data units reach (parents, brainlord-F15; absent before 2026-12-27)",
           "type": "object",
           "properties": {
             "pieces": {
@@ -392,6 +402,10 @@
               "minimum": 0
             },
             "texts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "parents": {
               "type": "integer",
               "minimum": 0
             }
@@ -626,6 +640,177 @@
             "additionalProperties": false
           }
         },
+        "unverified": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "kind": {
+                "enum": [
+                  "unreferenced",
+                  "unverified",
+                  "not-followed",
+                  "unfit",
+                  "partly"
+                ]
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "root": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "why",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rawBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "kind": {
+                "enum": [
+                  "binary",
+                  "opaque",
+                  "array"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "type",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rawInner": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "kind": {
+                "enum": [
+                  "binary",
+                  "opaque",
+                  "array"
+                ]
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offsets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stride": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "type",
+              "kind",
+              "refs",
+              "offsets",
+              "stride",
+              "fields"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "explainedArrays": {
+          "type": "array",
+          "description": "Every bare array of rawBlocks.min bytes or more that counts as mapped: a name of its own, a note above the floor, nothing read inside it. Mapped needs it without the extract",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
         "mixedFillers": {
           "type": "array",
           "items": {
@@ -814,6 +999,24 @@
       ],
       "additionalProperties": false
     },
+    "unverified": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "places",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
     "traces": {
       "type": "array",
       "items": {
@@ -861,6 +1064,54 @@
         "type": "string",
         "pattern": "^[vtd.]{1,128}$"
       }
+    },
+    "rawBlocks": {
+      "type": "object",
+      "description": "Entries of raw bytes (Binary, opaque files, bare arrays) of min bytes or more: what the gate counts. Since 2026-12-27",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inner": {
+          "type": "object",
+          "description": "Raw blocks that references land inside, after their start: records, not an array",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "count",
+            "bytes",
+            "refs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "min",
+        "count",
+        "bytes"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

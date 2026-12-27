@@ -73,7 +73,7 @@ The game talks to the sound code in two layers. The sound manager (`sound_queue`
 | `SoundSetStereo`, `SoundSetMono` | The stereo or mono setting (config menu, start-up, title sequence): function `$19` with 0 or 1, then `$3D` or `$3C` to the chip |
 | `SoundRingPush`, `SoundRingPushNew` | Put a command into the ring at `$1F84`–`$1F93`; the second one drops it when it is the last one pushed |
 | `SoundRingRun` | Takes one command from that ring: with bit 7 a song (function `$13`), otherwise an effect written to port 1 once the chip has answered |
-| `SoundCallDispatch` | Runs upload function A from `sound_call_table_048031`, with direct page `$1F00` |
+| `SoundCallDispatch` | Runs upload function A from `sound_call_functions`, with direct page `$1F00` |
 | `SoundFn13Song` | Function `$13`: plays song Y, sending its sound set first when the loaded set lacks it (`SoundSongSetFind`) |
 | `SoundSetSend` | Sends one set: its instruments, the samples they use (each once), the effects and songs, then the number tables |
 | `SoundPackageFind`, `SoundSetRead` | Read the six section pointers of the package, and the three lists of a set |

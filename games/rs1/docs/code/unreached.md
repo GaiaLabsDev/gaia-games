@@ -20,7 +20,7 @@ Nothing here proves that the game never runs them: a pointer that the code build
 | Part | Where | What it does |
 |---|---|---|
 | `data_1ED380` | $1E:D380 | Calls and tilemap uploads; no end, runs on into the next script |
-| `data_1ED3DE` | $1E:D3DE | 32 children of display_object_18, waits, ends |
+| `data_1ED3DE` | $1E:D3DE | 32 children of display_pierce_hit, waits, ends |
 | `data_1EDBA7` | $1E:DBA7 | Draws an actor, a descriptor, then a tail jump |
 | `data_1EEB27` | $1E:EB27 | Eight calls of one script, ends |
 | `data_1EF02F` | $1E:F02F | Blits $1B and $1C in turn, eight times, ends |

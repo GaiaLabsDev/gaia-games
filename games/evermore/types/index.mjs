@@ -533,6 +533,36 @@ function scriptBranch() {
 }
 
 /**
+ * ScriptCallBack: the operand of the script opcodes $A6 (a word) and $A5 (a byte, the VM ORs $FF00 into it).
+ * code_0CD340 / code_0CD35C add it to the packed script address of the opcode byte (upper halves counted one after
+ * another, as ScriptPointer does) and subtract $10000, so the call always goes backwards, by 1 to $10000 bytes.
+ *
+ * @param {1 | 2} size
+ * @returns {import("@gaialabs/core").DbMemberType}
+ */
+function scriptCallBack(size) {
+    const linear = location => (location >> 16) * 0x8000 + (location & 0x7FFF);
+    const location = value => (value >> 15) << 16 | 0x8000 | value & 0x7FFF;
+    return {
+        size,
+        target: 'Script',
+        read(rom, position) {
+            const operand = size === 2 ? rom[position] | rom[position + 1] << 8 : 0xFF00 | rom[position];
+            return { target: location(linear(position - 1) + operand - 0x10000) };
+        },
+        write(target, position) {
+            const distance = linear(target.location) - linear(position - 1);
+            const lowest = size === 2 ? -0x10000 : -0x100;
+            if (!(target.location & 0x8000) || !(position & 0x8000) || distance < lowest || distance > -1) {
+                throw new Error(`No script call back at ${position.toString(16)} can reach ${target.location.toString(16)}`);
+            }
+            const operand = distance + 0x10000;
+            return size === 2 ? [operand & 0xFF, operand >> 8] : [operand & 0xFF];
+        },
+    };
+}
+
+/**
  * TextPointer: an entry of the display text table ($91:D000). Bits 0-14 are an offset in the lower half of a bank,
  * bits 15-22 the bank - $C0, bit 23 is set when the text is packed. One member type per form, so that the struct
  * variants of `TextRef` give a plain text and a packed one different target types.
@@ -567,11 +597,12 @@ const number24 = {
 /**
  * SizeOfNext: a 2-byte size word, the length of the file that directly follows it.
  * Map records ($90:8F63) and resource lists read the word, then load the resource
- * right after it with ResourceLoad. Written as `!file`; the rebuild writes the file's size.
+ * right after it with ResourceLoad. Written as `!file`; the rebuild writes the file's size. Also the byte lengths
+ * of the two trigger lists of a map record (a part each, R13); a length of 0 (no list) reads as the number 0.
  */
 const sizeOfNext = {
     size: 2,
-    read: (_rom, position) => ({ target: position + 2 }),
+    read: (rom, position) => (rom[position] | rom[position + 1] << 8) === 0 ? 0 : { target: position + 2 },
     write(target, position) {
         if (target.location !== position + 2) throw new Error(`size word at ${position.toString(16)}: its file must follow it`);
         if (target.size === undefined || target.size > 0xFFFF) throw new Error(`size word at ${position.toString(16)}: not a file of at most 65,535 bytes`);
@@ -579,10 +610,34 @@ const sizeOfNext = {
     },
 };
 
+/**
+ * fromTable: a value that is an offset into a table that does not hold it (R12, R14), counted from the label `table`
+ * in steps of `step` bytes. Text ids of the show-text script opcodes are byte offsets into text_pointer_table, the
+ * operand of ScriptA3CallGlobal is an entry number of global_script_table (3 bytes each, code_0CCE5C), map script
+ * operands are byte offsets into map_script_table, word +8 of script_area_header is the offset of global_script_table
+ * from map_script_table, and binary_0CE6E6 holds the offsets of the two fonts from $C4:0000.
+ */
+function fromTable(table, size, step = 1) {
+    return {
+        size,
+        read(rom, position, { locationOf }) {
+            const value = size === 1 ? rom[position] : rom[position] | rom[position + 1] << 8;
+            return { target: locationOf(table) + value * step };
+        },
+        write(target, position, { locationOf }) {
+            const distance = target.location - locationOf(table), value = distance / step;
+            if (!Number.isInteger(value) || value < 0 || value >= (size === 1 ? 0x100 : 0x10000)) throw new Error(`offset at ${position.toString(16)}: ${target.location.toString(16)} is no entry of ${table} that the value can name`);
+            return size === 1 ? [value] : [value & 0xFF, value >> 8];
+        },
+    };
+}
+
 /** The member types of the game */
 export default () => ({
     ScriptPointer: scriptPointer(),
     ScriptBranch: scriptBranch(),
+    ScriptCallBack16: scriptCallBack(2),
+    ScriptCallBack8: scriptCallBack(1),
     PointerHigh: mirrorPointer(0x80),
     PointerLow: mirrorPointer(0xC0),
     NamePointer: namePointer(),
@@ -607,4 +662,9 @@ export default () => ({
     PlainTextPointer: textPointer(false, 'Text'),
     PackedTextPointer: textPointer(true, 'PackedText'),
     SizeOfNext: sizeOfNext,
+    TextId: fromTable('text_pointer_table', 2),
+    GlobalScriptIndex: fromTable('global_script_table', 1, 3),
+    MapScriptOffset: fromTable('map_script_table', 2),
+    FromMapScriptTable: fromTable('map_script_table', 2),
+    FontOffset: fromTable('text_font_0', 2),
 });

@@ -11,5 +11,12 @@
   "SmallSpriteTile": { "extension": "spr8", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
   "PackedSmallSpriteTile": { "extension": "pspr8", "type": "Bitmap", "compressed": true, "compression": "SpriteMask8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
   "SpriteBundle16": { "extension": "sprb16", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle16", "view": { "codec": "snes-planar", "bpp": 4, "width": 2 } },
-  "SpriteBundle8": { "extension": "sprb8", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } }
+  "SpriteBundle8": { "extension": "sprb8", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
+  "SoundUpload": { "extension": "spcd", "type": "SoundProgram" },
+  "MapTilePieces": { "extension": "mtp", "type": "Bitmap" },
+  "MapTileList": { "extension": "mtl", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
+  "MapBlockSet": { "extension": "mbs", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
+  "PackedBitmap": { "extension": "gfx", "type": "Bitmap", "compressed": true, "compression": "EvermoreResource" },
+  "PackedTilemap": { "extension": "map", "type": "Tilemap", "compressed": true, "compression": "EvermoreResource" },
+  "Font": { "extension": "font", "type": "Bitmap" }
 }

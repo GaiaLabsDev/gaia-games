@@ -272,7 +272,7 @@
     "verified": "Event scripts: the effect scripts of actions and their helpers (241 labels). 85 of the 86 entries of event_script_jump_table point into these two parts (79 and 6), which event_action_effect_run ($1D:8B3A) calls by $13D2, byte 9 of the action record copied to $13C9; byte 9 is at most 77 in the item, spell and technique tables, and the items that use each entry fit what its script does (swords on entry 7, guard and the shields on the bare ev_return of entry $0C, にげる on the flee script). Seen in the emulator (claudia_O6_11): the record copy wrote $13D2 = 4 and the interpreter read entry 4 ($1D:97FD), whose script $1D:AEA0 is in the first part. The bytes parse as event scripts from start to end (byte-exact build); many labels run on into the next one.",
     "hash": "c990867cdc46"
   },
-  "event_script_0EB332": {
+  "event_party_hp_add": {
     "by": "mapping-agent",
     "kind": "agent",
     "date": "2026-12-27",

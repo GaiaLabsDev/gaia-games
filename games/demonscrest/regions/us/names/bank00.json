@@ -1,0 +1,13 @@
+{
+    "0": "BootInit",
+    "360": "CountHighNibbleBits",
+    "377": "SchedulerDispatch",
+    "480": "SchedulerInitSlot",
+    "510": "SchedulerEndTask",
+    "530": "SchedulerClearSlot",
+    "542": "SchedulerYield",
+    "594": "SchedulerWaitSlot",
+    "609": "SchedulerWakeSlot",
+    "6746": "ComputeWramChecksum",
+    "32655": "Reset"
+}

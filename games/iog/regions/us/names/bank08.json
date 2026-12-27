@@ -196,6 +196,7 @@
     "587420": "FireflyParticle",
     "587460": "FireflyParticleFrameLoop",
     "587475": "DarkSpaceRestoreControl",
+    "588266": "solid_arm_revive_warp",
     "589055": "idle_sprite_display",
     "589058": "IdleSpriteDisplayInit"
 }

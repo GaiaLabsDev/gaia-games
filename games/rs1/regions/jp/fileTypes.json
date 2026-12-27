@@ -6,7 +6,7 @@
     "AudioSamples": { "extension": "smp", "type": "Sound" },
     "SpcProgram": { "extension": "spc", "type": "SoundProgram" },
     "WorldMap": { "extension": "wmp", "type": "Tilemap", "compressed": true, "compression": "PlaneRLE" },
-    "MapStream": { "extension": "mst", "type": "Binary" },
+    "MapStream": { "extension": "mst", "type": "Tilemap" },
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },
     "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
     "Unknown": { "extension": "unk", "type": "Binary" },

@@ -1,6 +1,6 @@
 {
-    "cutscene_house_gfx": "Tiles of the cutscene house, 4 bpp, 4 KB: the first set of cutscene_house_room, sprite sheets +$0000 to +$0800 of DelayedShowObjectsObject, and +$0C00 the sheet of enemy ids $0E and $1C of enemy_graphics_03375E (the laser turrets).",
-    "hunchback_gfx": "Sprite tiles of the enemy hunchback, 4 bpp, 16 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $20, $2A, $40, $41, which SpawnHunchback, SpawnHunchback2, SpawnArenaHunchbackA, SpawnArenaHunchbackB pass to it.",
+    "cutscene_house_gfx": "Tiles of the cutscene house, 4 bpp, 4 KB: the first set of cutscene_house_room, sprite sheets +$0000 to +$0800 of DelayedShowObjectsObject, and +$0C00 the sheet of enemy ids $0E and $1C of enemy_sprite_gfx_table (the laser turrets).",
+    "hunchback_gfx": "Sprite tiles of the enemy hunchback, 4 bpp, 16 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy ids $20, $2A, $40, $41, which SpawnHunchback, SpawnHunchback2, SpawnArenaHunchbackA, SpawnArenaHunchbackB pass to it.",
     "ruins_rooms_gfx": "Room tiles, 4 bpp, 28 KB: the four 8 KB sets of the Abell Ruins rooms (ruins_1 to ruins_4, and the boss room the first two). +$6000 is also the fourth set of the Droog rooms and of worm_room. room_buffer_routines reads +$1180, and tile_upload records copy rows at +$4180-$6980 for animated tiles.",
-    "title_mode7_gfx": "Mode 7 tiles of the title screen, 16 KB, one byte a pixel (view mode7-tiles). mode7_screen_06578F names it with title_mode7_map; the title sequence (TitleSeqReloadAfterDemo and its start) loads that screen, and the debug menu lists it too."
+    "title_mode7_gfx": "Mode 7 tiles of the title screen, 16 KB, one byte a pixel (view mode7-tiles). title_mode7_screen names it with title_mode7_map; the title sequence (TitleSeqReloadAfterDemo and its start) loads that screen, and the debug menu lists it too."
 }

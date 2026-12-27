@@ -86,7 +86,7 @@ Record type byte → handler: tile triggers through the table at `$C5:1287`, loa
 | `1D` `29` `0E` `18` | event | Byte, `@Text` | a text; zero in most `0E` and `18` records |
 | `02` | trigger | Byte, `@Text` | a text (signs, books). 125 records |
 
-Player action `$0204` shows `text_it_is_locked` ("It is locked.") and `$0205` shows `text_chest_is_locked`: the high byte picks text table 2 of `text_tables_050007`, the low byte the entry (`MenuFieldTalkStart`).
+Player action `$0204` shows `text_it_is_locked` ("It is locked.") and `$0205` shows `text_chest_is_locked`: the high byte picks text table 2 of `action_text_tables`, the low byte the entry (`MenuFieldTalkStart`).
 
 Other types keep five raw bytes (`trigger_body`, `event_body`). Trigger type `2C` (20 records) has the empty handler in the trigger table.
 
@@ -108,13 +108,13 @@ Doors and the like open in steps. The argument of a record picks a list of words
 
 | Table | Entries | Read by |
 |---|---|---|
-| `tile_steps_table_0556F2` | 17 pointers | trigger `04` |
-| `tile_steps_table_055759` | 64 pointers | trigger and event `05`; the event shows the last step at once |
-| `tile_steps_table_055889`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
+| `open_door_steps` | 17 pointers | trigger `04` |
+| `block_step_lists` | 64 pointers | trigger and event `05`; the event shows the last step at once |
+| `proximity_block_raise_steps`, `0558B9`, `0558E9` | 8, 8, 2 pointers | `$C2:8A35`, `$C2:89C9`, `$C2:7889` |
 | `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
-| `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
+| `held_switch_tiles` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
 
-`tile_blocks_055DA7` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
+`tile_rotation_blocks` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
 
 ## Spawn lists
 
@@ -124,7 +124,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 |---|---|---|
 | +0 | tile X | compared with `$0152` / 16 |
 | +1 | tile Y | compared with `$0158` / 16 |
-| +2 | object type | index into the handler table `$C1:6E01` (`spawn_handlers_016E01`, 100 long code pointers); the code hangs on purpose for types from `$63` |
+| +2 | object type | index into the handler table `$C1:6E01` (`spawn_routines_by_type`, 100 long code pointers); the code hangs on purpose for types from `$63` |
 | +3 | drop | passed in `$7C`; for enemies the id of the drop (table `$C2:E78D`, 9 bytes each), for types `5A`–`5D` a delay (× 64 frames) |
 | +4 | flags | passed in `$7D`; bit 7: never spawn again once the record's flag is set; bit `$40`: stays active off-screen; bit `$20`: does not come back after death; bits 0–4: how many enemies of this kind may exist at once, 0 = any number (`EnemyLimit`) |
 | +5 | id | 0 = none; otherwise the record owns flag 700 + id |
@@ -160,7 +160,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 
 ## The first screen
 
-`Mode7ScreenLoad` loads a Mode 7 screen instead of a room. `mode7_screen_06578F` is the only record: a map of 64 × 64 cells (`title_mode7_map`), 16 KB of 8-bit graphics from `$CD:7000`, a palette list and the music word.
+`Mode7ScreenLoad` loads a Mode 7 screen instead of a room. `title_mode7_screen` is the only record: a map of 64 × 64 cells (`title_mode7_map`), 16 KB of 8-bit graphics from `$CD:7000`, a palette list and the music word.
 
 ## Uploads
 
@@ -177,15 +177,15 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 | `DmaCgramBuffer`, `DmaOamBuffer` | the palette and sprite buffers in RAM |
 | `UploadTextBlocks` | a list of blocks built at `$7E:3280` (length, video memory address, data) |
 
-`interface_gfx` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tiles_150000` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (`StatusDisplayTilesCopy`).
+`interface_gfx` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tilemap` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (`StatusDisplayTilesCopy`).
 
-Item icons are 2-bit, 16 × 16 pixels: 8 sheets `icongfx_070000`–`073000`, listed in `icon_gfx_table`. `icon_palette_table` lists their palette numbers (`icon_palette_numbers_082200`–`082500`, one byte per tile) in the same order. Bits 8–11 of an icon number pick the sheet, the low byte the icon (`IconsUpload`).
+Item icons are 2-bit, 16 × 16 pixels: 8 sheets `item_icons_gfx`–`073000`, listed in `icon_gfx_table`. `icon_palette_table` lists their palette numbers (`item_icon_palette_numbers`–`082500`, one byte per tile) in the same order. Bits 8–11 of an icon number pick the sheet, the low byte the icon (`IconsUpload`).
 
-`title_sequence_gfx` is 9 KB that `TitleSeqStartObject` sends in 9 blocks for the title sequence (`TitleSeqStart`). `staff_roll_100000` is the text of the staff roll, read by `StaffRollObject2` of load event `3A` (`cutscene_house`), plain ASCII with `.` at `[` and `,` at `\`; its font (`cutscene_house_gfx`, one character per 32 bytes, character = byte − `$40`) also has composite glyphs: `$5D` ©, `$5E` 1, `$5F` 9, `$7B` 4 (written `©¹⁹⁹⁴` in `StaffText`, so that they do not clash with the digits at `$30`).
+`title_sequence_gfx` is 9 KB that `TitleSeqStartObject` sends in 9 blocks for the title sequence (`TitleSeqStart`). `staff_roll_text` is the text of the staff roll, read by `StaffRollObject2` of load event `3A` (`cutscene_house`), plain ASCII with `.` at `[` and `,` at `\`; its font (`cutscene_house_gfx`, one character per 32 bytes, character = byte − `$40`) also has composite glyphs: `$5D` ©, `$5E` 1, `$5F` 9, `$7B` 4 (written `©¹⁹⁹⁴` in `StaffText`, so that they do not clash with the digits at `$30`).
 
 `debug_warp_list` lists 757 map entries for the debug menu's Warp (`DebugWarp`, number in `$01C6`).
 
-`item_graphics_0097DA` (16 records: address, two numbers for the upload, one stored in `$08B1`) is picked by `$08D5`. Its sheets show weapon effects and digits (`$C9:0000`) and shields and helmets (`$C8:2600`); what `$08D5` stands for is not confirmed.
+`weapon_graphics_loads` (16 records: address, two numbers for the upload, one stored in `$08B1`) is picked by `$08D5`. Its sheets show weapon effects and digits (`$C9:0000`) and shields and helmets (`$C8:2600`); what `$08D5` stands for is not confirmed.
 
 ## Tile sets
 
@@ -207,7 +207,7 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 
 `$7E:4180` holds 16 slots of 8 bytes, one per palette of the screen (0–7 background, 8–15 sprites): palette id, speed, threshold, change flag (bit 0), offset in the buffer at `$7E:2800`. `PaletteSet` fills a slot. While the flag is set, `PalettesUpdate` works on it:
 
-- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `bytes_01C403`.
+- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `palette_fade_steps`.
 - At the end (`PaletteCopy`), the palette is copied as it is. If `$D1` is not zero, all colors except those of slots 0 and 1 are inverted.
 
 `DmaCgramBuffer` sends the buffer to the screen. No other palette data was found; there are no tables for color cycling. `$C1:2000` and `$C1:4400` hold the same 1 KB list of rising tile numbers; nothing that reads it is known.
@@ -227,7 +227,7 @@ The 47 distinct room graphics pointers merge into 13 ranges, one or more per ban
 | `RoomLoad` | Loads the room of the map entry in this order: screen off and old lists cleared, the four graphics files, layer 2 unpacked and drawn, layer 1 unpacked, palettes, the init routine (+36), the animated tiles (+39), the second routine (+42), the cell timers, the load events, the spawn list, layer 1 drawn, the song |
 | `UploadRoomGraphics` | The four graphics files of 8 KB named at room header +18 |
 | `RoomDrawBg1`, `RoomDrawBg2` | Draw the 24 × 24 cells of layer 1 around the camera, and the 32 × 32 cells of layer 2 |
-| `RoomEventsRun` | Calls the handler of every load event of the room (`event_handlers_0511C4`); an event may replace parts of what was loaded |
+| `RoomEventsRun` | Calls the handler of every load event of the room (`room_record_handlers`); an event may replace parts of what was loaded |
 | `SpawnListLoad` | Copies the spawn list to `$7E:81D8`, inserting a run-time flag byte before each id |
 | `TileAnimStart`, `TileAnimRun` | Start the room's list of animated tiles and run it: one upload a frame, or a command |
 | `RoomBufferRoutinesStart` | Room header +48, used by no room: copies `$800` bytes to `$7E:9800` and starts an object with the rest of the record |

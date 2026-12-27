@@ -352,8 +352,8 @@
             "tile_block_7d": {"start":489984,"end":490496,"type":"Bitmap","chain":"tile_blocks_0e"},
             "tile_block_7e": {"start":490496,"end":491008,"type":"Bitmap","chain":"tile_blocks_0e"},
             "tile_block_7f": {"start":491008,"end":491520,"type":"Bitmap","chain":"tile_blocks_0e"},
-            "bank0a_field_tile_atlas": {"start":327680,"end":360448,"type":"Tilemap"},
-            "bank0b_field_tile_atlas": {"start":360448,"end":393216,"type":"Tilemap"},
+            "bank0a_field_tile_atlas": {"start":327680,"end":360448,"type":"Bitmap"},
+            "bank0b_field_tile_atlas": {"start":360448,"end":393216,"type":"Bitmap"},
             "map_stream_16_8B00": {"start":723712,"end":723803,"type":"MapStream","chain":"map_streams"},
             "map_stream_16_9E66": {"start":728678,"end":728771,"type":"MapStream","chain":"map_streams"},
             "map_stream_16_DAFF": {"start":744191,"end":744540,"type":"MapStream","chain":"map_streams"}
@@ -1337,6 +1337,9 @@
         },
         "world_jelton": {
             "world_map_jelton": {"start":827575,"end":828176,"type":"WorldMap"}
+        },
+        "world_tables": {
+            "world_map_zero_fill": {"start":819328,"end":819408,"type":"Filler"}
         }
     },
     "title": {

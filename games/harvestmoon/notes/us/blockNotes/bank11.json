@@ -1,0 +1,4 @@
+{
+    "mountain_map": "A map of 32 KiB, stored as it is: SceneLoadFromHeader copies it whole to $7E:2000 when bit 15 of the scene's flag word is set, for scenes $10, $11, $12 and $13. Scenes that list it without that bit redirect elsewhere and never load it.",
+    "town_map": "A map of 32 KiB, stored as it is: SceneLoadFromHeader copies it whole to $7E:2000 when bit 15 of the scene's flag word is set, for scenes $04, $05, $06, $07, $2D, $2E, $2F and $30. Scenes that list it without that bit redirect elsewhere and never load it."
+}

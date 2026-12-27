@@ -378,7 +378,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank15_tiles_f7c0` | 0x0AF7C0 |  | gfx_15_f7c0, open |
 | `bank16_tilemap_streams` | 0x0B0000 |  | map_XXXX, by map entry |
 | `bank17_tilemap_streams` | 0x0B8000 |  | map_XXXX, by map entry |
-| `bank18_pointer_table` | 0x0C0000 | `map_record_index` | map_stream_pointers |
+| `map_record_pointers` | 0x0C0000 | `map_record_index` | map_stream_pointers |
 | `bank18_records` | 0x0C0228 | `crystal_city_01_map` | map_records |
 | `bank18_lookup_table` | 0x0C7E00 | `map_lookup_table` | map_number_lookup |
 | `town_blocks` | 0x0C8040 | `world_map_tables` | world_map_place_names |
@@ -396,8 +396,8 @@ All 102 regions of the original. "=" means that the name stays.
 | `monster_names` | 0x0E6340 | `monster_name_table` | = |
 | `bank1c_name_table_2` | 0x0E6AC0 | `unread_name_table_2` | name_table_1c_eac0, open |
 | `area_names` | 0x0E6D40 | `area_name_table` | = |
-| `area_names_tail_data` | 0x0E70A0 | `area_name_table` | area_names_unused_slots |
-| `bank1c_tail_7540` | 0x0E7540 | `unread_name_tables_tail` | data_1c_f540, open |
+| `rank_stage_records` | 0x0E70A0 | `area_name_table` | area_names_unused_slots |
+| `bank1c_tail_7540` | 0x0E7540 | `rank_stage_table` | joined into rank_stage_records (r635) |
 | `bank1c_tail_padding` | 0x0E7F80 | `unread_name_tables_tail` | bank_1c_padding |
 | `event_script_table` | 0x0E8000 | `event_scripts` | = |
 | `event_script_secondary_table` | 0x0E801C | `event_scripts` | = |
@@ -407,16 +407,16 @@ All 102 regions of the original. "=" means that the name stays.
 | `spell_entry_table` | 0x0EE180 | `item_and_spell_tables` | spell_records |
 | `event_block_table` | 0x0EE540 | `item_and_spell_tables` | = |
 | `event_word_table` | 0x0EF140 | `item_and_spell_tables` | = |
-| `event_tail_flags_f340` | 0x0EF340 | `event_tail_tables` | = |
+| `status_chances_mind` | 0x0EF340 | `event_tail_tables` | = |
 | `event_tail_ramp_f450` | 0x0EF450 | `event_tail_tables` | = |
 | `event_tail_rows_f470` | 0x0EF470 | `event_tail_tables` | = |
 | `target_flags_f4b0` | 0x0EF4B0 | `event_tail_tables` | event_tail_padding_1 |
 | `target_flags_f550` | 0x0EF550 | `event_tail_tables` | = |
 | `target_flags_f650` | 0x0EF650 | `event_tail_tables` | = |
-| `event_tail_runs_f680` | 0x0EF680 | `event_tail_tables` | = |
-| `event_tail_arrays_f740` | 0x0EF740 | `event_tail_tables` | = |
+| `growth_base_chances` | 0x0EF680 | `event_tail_tables` | = |
+| `monster_money_bases` | 0x0EF740 | `event_tail_tables` | = |
 | `event_tail_records_fac0` | 0x0EFAC0 | `event_tail_tables` | = |
-| `event_tail_status_text` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
+| `battle_labels` | 0x0EFF30 | `event_tail_tables` | battle_status_words |
 | `event_tail_zero_ffed` | 0x0EFFED | `event_tail_tables` | event_tail_padding_2 |
 | `formation_roll_thresholds` | 0x0F0000 | `formation_tables` | = |
 | `formation_cell_tables` | 0x0F0408 | `monster_data` | data_1e_8408, open |

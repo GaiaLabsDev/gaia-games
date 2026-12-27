@@ -60,16 +60,16 @@ Names the game stores without dictionary words (characters, fairies, places, are
 | `$D2:0527`–`$D2:08AC` | menu texts (labels `word_…`, `ask_…` by their content), then the words of the dictionary |
 | `$D2:030D` and on, and the item texts | names and descriptions ([items.md](items.md)) |
 
-The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `text_177F27` and `text_178000`.
+The ranges of dialogue and menus hold nothing but texts, one after the other. `local/brainlord/scripts/find-texts.mjs` cuts them up and lists what points at each text (`--list`). The text at `$D7:7F27` crosses a 32 KB page and is therefore written as two parts, `barness_ok_if_everyones_here` and `text_178000`.
 
-Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `text_171040`, `text_17B8BC`): unused, or reached in a way it does not look for.
+Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its own `[END]`; nothing points at them. About 20 longer texts have no pointer that the script finds (for example `your_room_is_upstairs`, `this_village_has_a_good`): unused, or reached in a way it does not look for.
 
 ## Who points at a text
 
-- **People:** `text_table_050010`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `PersonEvent`) tests that flag first and can leave the person out, so the same line says when a person is there.
+- **People:** `person_first_texts`, 210 texts by person number. Load event `06` (`event_person`, 200 records) holds the number at +4. The same number selects the look ([object-types.md](object-types.md)). If the text starts with `[IF:flag,$C6:6E84]` or `[IFN:flag,$C6:6E84]`, the spawn code (`PersonSpawn`, `PersonEvent`) tests that flag first and can leave the person out, so the same line says when a person is there.
 - **Signs, books and plaques:** trigger `02` (125 records).
 - **Texts on entering a room:** events `1D` and `29`, and `0E` and `18` where the pointer is not zero.
-- **Fixed messages:** `text_table_000F86`, 35 texts.
+- **Fixed messages:** `action_texts`, 35 texts.
 - **Code:** `LDA #word` / `STA $03D4` and `LDA #bank` / `STA $03D6` (91 places). These are still plain numbers in the listing.
 - **Other texts:** the jumps `[IFN]`, `[IF]`, `[JMP]`.
 
@@ -84,7 +84,7 @@ Most single `[END]` texts follow a text that ends with `[JMP:…]` or has its ow
 | `menu_…` (`menu_N` for N lines) | bytes from one line to the next, address of the first line in the tilemap copy in bank `$7E`, then one text pointer per line; `$7E:43xx` is a line put together at run time |
 | `menu_…_handlers` | code for each line, where the menu has such a table (13 menus) |
 
-`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `window_defs` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tiles_02B4E5` is the tilemap of the dialogue box, 28 × 10.
+`MenuDrawItems` draws the lines, `MenuDrawCursor` the blinking cursor. The windows are in `window_defs` (30 records of 10 bytes: width, height, offset in the tilemap, address of the window in the tilemap copy, address where `WindowSaveBehind` saves the screen behind it). `dialogue_box_tilemap` is the tilemap of the dialogue box, 28 × 10.
 
 One menu (`debug_main_menu`: Warp, Escape, Flag, Items, Level, Slow, Time, Set, Task, Sound, Memory) looks like a debug menu. How to open it is not known.
 
@@ -136,7 +136,7 @@ Scenes are written as movement lists inside the texts. A list is started, filled
 
 The list of a person is built at `$7E:8058` and read in `PersonTalkStartStep`: bit 7 = move, bit 5 = the other length, bits 0–1 = direction. The list of the player is built at `$7E:8078` as pairs of buttons and frames, and is fed into the button reading (`PlayerStepsRun`, `$0172`). Read from the code, not checked in play.
 
-Example, from `text_17810C`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@text_178141]` makes person `$60` run up twice, turn right, and then goes on with `text_178141`.
+Example, from `rein_what_ramus`: `[PersonListNew][PersonRunUp][PersonRunUp][PersonFaceRight][PersonListRun:FC,60,@rein_do_you_know_ramus]` makes person `$60` run up twice, turn right, and then goes on with `rein_do_you_know_ramus`.
 
 ## See also
 

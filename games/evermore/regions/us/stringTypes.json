@@ -97,9 +97,9 @@
                     "x",
                     "y",
                     "z",
-                    "{",
+                    "“",
                     "|",
-                    "}",
+                    "”",
                     "~"
                 ]
             }
@@ -190,6 +190,22 @@
             },
             "Number8": {
                 "id": 168,
+                "types": []
+            },
+            "PrintSlow": {
+                "id": 150,
+                "types": []
+            },
+            "PrintFast": {
+                "id": 151,
+                "types": []
+            },
+            "ChoiceMark80": {
+                "id": 138,
+                "types": []
+            },
+            "ChoiceMark81": {
+                "id": 139,
                 "types": []
             }
         }
@@ -266,7 +282,7 @@
                     null,
                     "^",
                     "_",
-                    null,
+                    "‘",
                     "a",
                     "b",
                     "c",
@@ -293,9 +309,9 @@
                     "x",
                     "y",
                     "z",
-                    null,
+                    "“",
                     "|",
-                    null,
+                    "”",
                     "~"
                 ]
             }
@@ -386,6 +402,22 @@
             },
             "Number8": {
                 "id": 168,
+                "types": []
+            },
+            "PrintSlow": {
+                "id": 150,
+                "types": []
+            },
+            "PrintFast": {
+                "id": 151,
+                "types": []
+            },
+            "ChoiceMark80": {
+                "id": 138,
+                "types": []
+            },
+            "ChoiceMark81": {
+                "id": 139,
                 "types": []
             }
         }

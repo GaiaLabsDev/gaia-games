@@ -155,7 +155,7 @@
             "up_above_unnamed_10_bg_palette": {"start":655277,"end":655341,"type":"Palette"},
             "up_above_unnamed_10_sprite_frames_0D4F46": {"start":872262,"end":874318,"type":"Spritemap","compressed":true},
             "up_above_unnamed_10_mode7_map": {"start":882154,"end":884012,"type":"Tilemap","compressed":true},
-            "up_above_unnamed_10_sprite_frames_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true},
+            "up_above_unnamed_10_sprite_frames_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true,"view":{"codec":"sprite-frames","base":61440,"step":8,"count":2}},
             "up_above_unnamed_10_sprite_palette": {"start":1010255,"end":1010383,"type":"Palette"},
             "song_10": {"start":774757,"end":778528,"type":"Music"}
         },

@@ -2,7 +2,7 @@
 
 Part of [How the program works](README.md).
 
-A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names an object type. The type indexes the handler table `spawn_handlers_016E01` (`$C1:6E01`, 100 long pointers). For enemies the same number is also the enemy id that selects graphics, palette and stats.
+A spawn list record (see [room-loading.md](room-loading.md), Spawn lists) names an object type. The type indexes the handler table `spawn_routines_by_type` (`$C1:6E01`, 100 long pointers). For enemies the same number is also the enemy id that selects graphics, palette and stats.
 
 Evidence marks used below:
 
@@ -13,9 +13,9 @@ Evidence marks used below:
 
 ## Enemy setup
 
-`EnemyInit` (`$C3:36A4`, A = enemy id, 56 callers together with its variant `EnemyInitShared`) stores the id in object +`$34`, takes the graphics from `enemy_graphics_03375E` (`$C3:375E`, 72 long pointers), the palette id from `enemy_palette_ids` (`$C3:3836`, 72 bytes; sprite palettes, `$C1:2400` + id × 32), and calls `EnemyLoadStats` (`$C3:1B5D`).
+`EnemyInit` (`$C3:36A4`, A = enemy id, 56 callers together with its variant `EnemyInitShared`) stores the id in object +`$34`, takes the graphics from `enemy_sprite_gfx_table` (`$C3:375E`, 72 long pointers), the palette id from `enemy_palette_ids` (`$C3:3836`, 72 bytes; sprite palettes, `$C1:2400` + id × 32), and calls `EnemyLoadStats` (`$C3:1B5D`).
 
-Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler. Each record is named after the spawn handler of its id (`hunchback_stats` for `$20`) where that handler calls `EnemyInit` with the same id; the others are `enemy_<id>_stats`. Laser turret A (`$0E`) uses the stats of id `$1C`.
+Stat pointers: `enemy_stat_ptrs` (`$C6:0084`, 81 long pointers, entry 0 is not a stat record). Records: `enemy_stats`, 80 × 10 bytes from `$C1:7286`, ids `$01`–`$50`; ids from `$48` have no spawn handler. Each record is named after the spawn handler of its id (`hunchback_stats` for `$20`) where that handler calls `EnemyInit` with the same id; the others are `enemy_<id>_stats`. Laser turret A (`$0E`) uses the stats of id `$1C`.
 
 | Offset | Size | Meaning | Goes to |
 |---|---|---|---|
@@ -24,8 +24,8 @@ Stat pointers: `enemy_stat_table_060084` (`$C6:0084`, 81 long pointers, entry 0 
 | +2 | Word | gold, added by `GoldAdd` to the 24-bit total at `$0374` (cap 9,999,999) | read at death |
 | +4 | Byte | which cell properties stop it (`$D0`, `$10` or 0) | object +`$71` |
 | +5 | Byte | not known | object +`$7C` |
-| +6 | low nibble | hit sound, an index into `enemy_hit_sounds_032CA3` | object +`$3E`, high nibble |
-| +7 | low nibble | death sound, an index into `enemy_death_sounds_032C92` | object +`$3E`, low nibble |
+| +6 | low nibble | hit sound, an index into `enemy_hit_sounds` | object +`$3E`, high nibble |
+| +7 | low nibble | death sound, an index into `enemy_death_sounds` | object +`$3E`, low nibble |
 | +8 | Word | speed table in bank `$D4`: 16 directions × X and Y speed ([actor-system.md](actor-system.md)); 2 in unused records | object +`$7A` |
 
 `EnemyDie` (`$C2:F226`) plays the death (graphics `$D3:0400`), then the spawn record's drop byte decides: 0, or a drop whose flag 700 + id is already set, gives the gold only.
@@ -151,7 +151,7 @@ The game's own names of the twelve fighters, the matches and the payouts: [shops
 
 ## Looks of the people
 
-`character_looks_050B79`: 230 records (`character_look`, 7 bytes) of graphics address, animation set and sprite palette. An object of this kind keeps the number of its look, which is also the number of its text ([text.md](text.md)), in +`$5D` and its direction in +`$5C` (`PersonSpawnObject`). An animation set is 8 pointers, two groups of four directions in the order up, right, down, left (`PersonsAnimByDirection`): the first four animations have several steps (walking), the last four a single one (standing). There are 10 sets and 17 different combinations of graphics, set and palette. The looks drawn so far, at least one per set, are people with a shadow under them (drawn with `local/brainlord/scripts/render-look.mjs`), so the sets are named by their frame layout: *wide* sets draw the up and down views from four 16 × 16 pieces (32 pixels wide, the shadow included), *narrow* ones from two; *mirrored* sets draw the left view as the right one flipped, the others have their own left frames; *stand* sets have one held frame per direction, for people who never walk. Six sets walk alike (eight steps per walk): `character_anims_wide_mirrored` (80 looks), `character_anims_wide`, `character_anims_narrow_mirrored` (55), `character_anims_narrow_mirrored_alt` (the same views packed in other places of the sheets), `character_anims_narrow` and `character_anims_narrow_pose` (one look, `5E`, with the graphics of look `03`; standing to the right turns into a second pose after 9 frames). The three stand sets are `character_anims_stand_wide_mirrored`, `character_anims_stand_narrow` and `character_anims_stand_narrow_mirrored`; `character_anims_050B61` uses the animations of the boss child `2C`.
+`person_looks`: 230 records (`character_look`, 7 bytes) of graphics address, animation set and sprite palette. An object of this kind keeps the number of its look, which is also the number of its text ([text.md](text.md)), in +`$5D` and its direction in +`$5C` (`PersonSpawnObject`). An animation set is 8 pointers, two groups of four directions in the order up, right, down, left (`PersonsAnimByDirection`): the first four animations have several steps (walking), the last four a single one (standing). There are 10 sets and 17 different combinations of graphics, set and palette. The looks drawn so far, at least one per set, are people with a shadow under them (drawn with `local/brainlord/scripts/render-look.mjs`), so the sets are named by their frame layout: *wide* sets draw the up and down views from four 16 × 16 pieces (32 pixels wide, the shadow included), *narrow* ones from two; *mirrored* sets draw the left view as the right one flipped, the others have their own left frames; *stand* sets have one held frame per direction, for people who never walk. Six sets walk alike (eight steps per walk): `character_anims_wide_mirrored` (80 looks), `character_anims_wide`, `character_anims_narrow_mirrored` (55), `character_anims_narrow_mirrored_alt` (the same views packed in other places of the sheets), `character_anims_narrow` and `character_anims_narrow_pose` (one look, `5E`, with the graphics of look `03`; standing to the right turns into a second pose after 9 frames). The three stand sets are `character_anims_stand_wide_mirrored`, `character_anims_stand_narrow` and `character_anims_stand_narrow_mirrored`; `character_anims_horned_figure` uses the animations of the boss child `2C`.
 
 ## See also
 
