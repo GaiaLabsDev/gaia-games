@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { parseFeedback } from '@gaialabs/analysis';
 import { lastCommit } from './commit.mjs';
 import { localDir } from './local.mjs';
 import { openMessages } from './messages.mjs';
@@ -91,6 +92,32 @@ export function nextByNumbers(id, region, report) {
     return out;
 }
 
+const KIT_LINE = /^Kit \((\d{4}-\d{2}-\d{2}), ([^)]+)\)/;
+
+/**
+ * The Feedback block of a game: its open entries, and the answers of the tools (`Kit (<date>, <answer>)` lines) dated on or
+ * after `since` (the day of the game's last commit; every answer when it is null), also those that closed an entry
+ */
+export function feedbackLines(text, since) {
+    const fresh = line => { const m = KIT_LINE.exec(line); return m && (!since || m[1] >= since); };
+    return parseFeedback(text).flatMap(f => {
+        const answers = f.body.filter(fresh);
+        if (f.done && !answers.length) return [];
+        const head = `  ${f.short ?? '?'} ${f.done ? 'closed, ' : ''}${f.kind ?? '?'}${f.region && f.region !== 'all' ? ` ${f.region}` : ''}: ${f.title}`;
+        return [head, ...answers.map(a => `    ${a}`)];
+    });
+}
+
+/** The closing line of npm start <game>: commit after each step; feedback before you stop and after a take-back */
+export function closingLine(id, messages) {
+    return `${messages ? 'Do the messages above first. ' : ''}Then take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"
+Before you stop, and after you took back a change of your own: write feedback, one entry per topic (AGENTS.md, "Feedback"):
+  npm run feedback ${id} -- new <works|friction|pitfall|idea> "<title>" "<what happened, what it cost, what would have helped>"
+  npm run feedback ${id} -- note F<n> "<text>"     adds to an entry that is there
+A concern, something you think is wrong or risky and cannot settle yourself, goes there too, not only in chat:
+  npm run feedback ${id} -- new concern "<title>" "<what you saw, what you would do>"     and name its id in your answer`;
+}
+
 function games(root) {
     console.log('\nGames');
     for (const id of readdirSync(join(root, 'games'))) {
@@ -149,7 +176,10 @@ function state(root, id) {
     const planTexts = found.map(f => [f, readFileSync(join(root, f), 'utf-8')]);
     if (answered.length) console.log(`\nBuilt in the tools you run now: retest each with its Case, tick [x] in ${show(path)}, and unpark its plan item\n${answered.map(a => `  ${a.request.short} ${a.request.title}\n    ${a.change.heading}${parkedOn(planTexts, a.request.short).slice(0, 5).map(l => `\n    Parked on it: ${l}`).join('')}`).join('\n')}`);
     if (open.length) console.log(`\nParked, waiting for User or the tools (${show(path)})\n${open.map(r => `  ${r.short ? `${r.short} ` : ''}{${[r.status, ...r.words].join(' ')}} ${r.title}`).join('\n')}`);
-    console.log(`\n${messages.length ? 'Do the messages above first. ' : ''}Then take the next item of the plan. After each step: npm run commit ${id} -- "${id} <region>: <what changed>"`);
+    const feedbackPath = join(plans, 'feedback.md'), since = git(root, 'log', '-1', '--format=%ad', '--date=short', '--', `games/${id}`) || null;
+    const feedback = existsSync(feedbackPath) ? feedbackLines(readFileSync(feedbackPath, 'utf-8'), since) : [];
+    console.log(feedback.length ? `\nFeedback (${show(feedbackPath)}): your open entries, and the answers of the tools${since ? ` since ${since}` : ''}\n${feedback.join('\n')}` : `\nFeedback: no open entries${since ? `, no answers of the tools since ${since}` : ''} (${show(feedbackPath)})`);
+    console.log(`\n${closingLine(id, messages.length)}`);
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {

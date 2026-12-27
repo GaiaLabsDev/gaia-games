@@ -9,6 +9,7 @@ Rules for AI agents, and for people. You are in the right place if you map a gam
 3. See what the map lacks: `npm run metrics <game> [<region>]` tests and measures, and lists the places behind the numbers (`-- --top=50` for more). Settle **Disputed** first: there the bytes speak against the type. Then what **does not fit** its type, mostly a wrong end. Then the largest entries under **nothing refers to**: mostly a link that the map lacks, such as a table whose pointers are still numbers, and one link can support everything behind it. Put them into the plan. It writes nothing; `npm run commit` keeps the reports.
    `npm start <game>` prints the short form for each region: the trend of the last changes (a flat one means: change the kind of work), the `Next:` lines from the numbers (disputed bytes, a missing trace, the largest missing links), and whether a region may be ported yet. Put what it says into the plan.
 4. Take the next open item of the plan in `local/<game>/plans/`. If there is no plan, write one first.
+5. Before you stop, and after you took back a change of your own, write [feedback](#feedback). A concern goes there too, not only in your answer to User: `npm run feedback <game> -- new concern "<title>" "<what you saw, what you would do>"`. `npm start <game>` shows your open entries and the answers of the tools under "Feedback".
 
 ## What the work is for
 
@@ -26,6 +27,7 @@ A map says **what every byte is**, so that somebody who does not know the ROM ca
 2. **Look:** `npm run gate <game> [<region>]` runs the byte-exact test, the normal build and the checks, and shows with `compare` what the step did to the asm. Read its warnings: "Gate: passed" does not mean there were none. Read its `audit --sanity` line too: a step that adds contradictions is not finished. The `metrics` line shows what the step did to Mapped, accuracy and named: Mapped up with accuracy down means that you claimed something you did not show ([guide 04](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/04-workflow-and-gates.md#mapped-accuracy-named)). After names from another region or newly typed code, run `npm run audit -- --game=<game> --region=<region> --suspects` too: the byte-exact test cannot see a wrong name.
 3. **Commit:** `npm run commit <game> -- "<game> <region>: <what changed>" "Co-Authored-By: ..."`. It runs the gate for every region of the game, commits `games/<game>/` and the reports in `metrics/<game>/` alone, and `local/<game>/` with the same message.
 4. **Note** the result in the plan, and take the next item. Do not wait for an answer: a finished step and a progress report are not reasons to stop.
+5. **Feedback** after a take-back, and before you stop: what slowed you down, a mistake, a concern ([Feedback](#feedback)). One entry per topic; `note F<n>` adds to one that is there.
 
 Never use `git add`, `git commit`, `git stash`, `git reset` or `git switch` here. Other agents share this folder and its index, and a commit made by hand has already swept up another game's files, although its author had looked at the index first.
 
@@ -93,7 +95,7 @@ Do them before the next item of the plan. Test what they claim, as with everythi
 
 ## Feedback
 
-`local/<game>/plans/feedback.md` tells the agent who works on the tools how the tools and this process work for you. A request asks for a change; feedback says what helped, what slowed you down, and which mistakes you made and how you found out. The tools agent reads it at its start and answers each entry.
+`local/<game>/plans/feedback.md` tells the agent who works on the tools, and User, how the tools and this process work for you. A request asks for a change; feedback says what helped, what slowed you down, which mistakes you made and how you found out, and what worries you. The tools agent reads it at its start and answers each entry; concerns, and what it cannot settle, reach User.
 
 ```powershell
 npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I read 40 changed labels and missed the lost one. Cost: a take-back. Would have helped: lost labels listed first." --region=jp --topic="blocks --dry-run"
@@ -105,8 +107,15 @@ npm run feedback <game> -- new pitfall "the dry run hid the one lost label" "I r
 | `friction` | A step that is slow, unclear, or that you repeat |
 | `pitfall` | You took back your own change, or parked an item because of your own mistake: what happened and how you found out |
 | `idea` | A change to the process or the tools |
+| `concern` | Something you think is wrong or risky and cannot settle yourself: a rule, a number, a step, the state of the map. Say what you saw and what you would do |
 
-At most one entry per session, and only when it is worth it; no entry is a fine answer. Every entry says what it cost and what would have helped. The tools agent answers with a `Kit` line: `planned` or `request` keep it open, `noted`, `no-change` and `done` close it. Add to an entry with `npm run feedback <game> -- note F3 "<text>"`.
+**When:** before you stop, and after you took back a change of your own. **How much:** one entry per topic. A second case of the same thing is a note under the entry that is there, `npm run feedback <game> -- note F3 "<text>"`, which adds a dated line below its text and never changes it; `new` with the `--topic` of an open entry says so. Every entry says what it cost and what would have helped, or for a concern what you saw and what you would do. A concern you voice to User goes here as well, with its id in your answer: one in chat alone is lost with the session.
+
+```powershell
+npm run feedback <game> -- new concern "types.json repeats the default" "In us, 40 entries set the type the part has anyway (types.json, 0A8000-0A9F00). I would remove them in one blocks spec after a gate." --region=us --topic=types
+```
+
+The tools agent answers with a `Kit` line: `planned`, `request` and `user` (passed on to User) keep it open, `noted`, `no-change` and `done` close it. `npm start <game>` shows the open entries and the answers since your last commit under "Feedback".
 
 ## Stop and ask User only when
 
@@ -115,7 +124,7 @@ At most one entry per session, and only when it is worth it; no entry is a fine 
 - someone else changed your folders;
 - every remaining item is parked.
 
-Say what you tried, what you found, and the one decision you need.
+Say what you tried, what you found, and the one decision you need. Before you stop for any reason, write your feedback and each concern with `npm run feedback` ([Feedback](#feedback)), and name their ids.
 
 **Only User** pushes, merges, tags, releases (`npm run release`), runs `accept` unless asked to, and decides which build of gaia-kit the agents run. Never write `releases/*.json`, `metrics/` or a version number by hand.
 

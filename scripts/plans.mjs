@@ -16,28 +16,31 @@
 //   npm run message <game> -- done M2 "<what you did>"
 //   npm run message <game> [-- list]
 //
-//   npm run feedback <game> -- new <works|friction|pitfall|idea> "<title>" "<what happened, what it cost, what would have helped>"
-//                               [--region=<region>] [--topic=<command>]   for the tools agent: how the tools and the process work
-//   npm run feedback <game> -- note F3 "<text>"
-//   npm run feedback <game> -- kit F3 <planned|request|noted|no-change|done> "<text>"   the tools agent's answer; all but
-//                                                                 planned and request close the entry
+//   npm run feedback <game> -- new <works|friction|pitfall|idea|concern> "<title>" "<what happened, what it cost, what would have helped>"
+//                               [--region=<region>] [--topic=<command>]   for the tools agent: how the tools and the process work.
+//                               A concern: something you think is wrong or risky and cannot settle yourself; what you saw, what you would do
+//   npm run feedback <game> -- note F3 "<text>"                   adds to an entry, below its text: one entry per topic
+//   npm run feedback <game> -- kit F3 <planned|request|user|noted|no-change|done> "<text>"   the tools agent's answer; all but
+//                                                                 planned, request and user (passed on to User) close the entry
 //   npm run feedback <game> [-- list]
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import * as analysis from '@gaialabs/analysis';
 import { addLines, appendEntry, FEEDBACK_KINDS, nextId, parseFeedback, parseMessages, parseRequests, planRegressions, setDone, setStatus, statusProblem, today, updatePlanFile } from '@gaialabs/analysis';
 import { localDir } from './local.mjs';
 
 const FILES = { request: 'plans/requests.md', message: 'plans/messages.md', feedback: 'plans/feedback.md' };
 const PARSE = { request: parseRequests, message: parseMessages, feedback: parseFeedback }, LETTER = { request: 'R', message: 'M', feedback: 'F' };
-/** The answers of the tools agent to feedback; those that leave it open */
-const ANSWERS = ['planned', 'request', 'noted', 'no-change', 'done'], PENDING = ['planned', 'request'];
+/** The answers of the tools agent to feedback, and those that leave it open: from the tools, this list when they are older */
+const ANSWERS = analysis.FEEDBACK_ANSWERS ?? ['planned', 'request', 'user', 'noted', 'no-change', 'done'];
+const PENDING = analysis.FEEDBACK_OPEN_ANSWERS ?? ['planned', 'request', 'user'];
 const HEADINGS = {
     request: '# Requests\n\nTool gaps and misbehavior found while mapping. Change them with `npm run request`, never by hand.\n',
     message: '# Messages\n\nFor whoever works on this game next. Change them with `npm run message`, never by hand.\n',
-    feedback: '# Feedback\n\nFor the tools agent: what works, what slows you down, mistakes and ideas. Write it with `npm run feedback`, never by hand.\n',
+    feedback: '# Feedback\n\nFor the tools agent: what works, what slows you down, mistakes, ideas and concerns. Write it with `npm run feedback`, never by hand.\n',
 };
 /** Statuses the tools agent sets, and those the asker may leave to tick or reopen */
 const KIT = ['accepted', 'needs-user', 'declined', 'built', 'released'], ANSWERED = ['declined', 'released'];
@@ -73,13 +76,18 @@ export function planChange(kind, action, args, options, date = today()) {
                 need(3, `new <${FEEDBACK_KINDS.join('|')}> "<title>" "<what happened, what it cost, what would have helped>" [--region=<region>] [--topic=<command>]`);
                 const [what, title, ...body] = args;
                 if (!FEEDBACK_KINDS.includes(what)) throw new Error(`"${what}" is no kind of feedback: ${FEEDBACK_KINDS.join(', ')}`);
-                return {
+                const change = {
                     summary: id => `feedback ${id} (${what}): ${title}`,
+                    warnings: [],
                     edit(text) {
-                        const id = nextId(parse(text), letter);
+                        const entries = parse(text), id = nextId(entries, letter);
+                        // one entry per topic: an open one on the same command gets a note instead
+                        const same = options.topic ? entries.filter(e => !e.done && e.title.startsWith(`\`${options.topic}\`:`)) : [];
+                        for (const e of same) change.warnings.push(`${e.short} is open on the same topic (${options.topic}): add to it with note ${e.short} "<text>" instead of a new entry, unless this is another matter`);
                         return { id, text: appendEntry(text, `${id} (${date}, ${options.region ?? 'all'}, ${what}) ${options.topic ? `\`${options.topic}\`: ` : ''}${title}`, body) };
                     },
                 };
+                return change;
             }
             if (kind === 'request') {
                 need(1, 'new "<title>" --topic=<command> --case="..." --tested="..."');
@@ -118,7 +126,7 @@ export function planChange(kind, action, args, options, date = today()) {
         }
         case 'reopen':
         case 'withdraw': {
-            if (kind !== 'request') throw new Error(`a message has no ${action}`);
+            if (kind !== 'request') throw new Error(`${kind === 'feedback' ? 'feedback' : 'a message'} has no ${action}`);
             need(2, `${action} R<n> "<${action === 'reopen' ? 'what the retest saw' : 'why it is not needed'}>"`);
             return {
                 summary: () => `${args[0]} ${action === 'reopen' ? 'reopened' : 'withdrawn'}`,
@@ -161,7 +169,7 @@ export function planChange(kind, action, args, options, date = today()) {
                 },
             };
         }
-        default: throw new Error(`"${action}" is no action of ${kind}: new, note, done${kind === 'request' ? ', reopen, withdraw, kit' : ''}, list`);
+        default: throw new Error(`"${action}" is no action of ${kind}: ${{ request: 'new, note, done, reopen, withdraw, kit', message: 'new, note, done', feedback: 'new, note, kit' }[kind]}, list`);
     }
 }
 
@@ -211,7 +219,8 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         const local = localDir(root, id);
         if (action === 'list') list(local, kind);
         else {
-            const changed = applyChange(local, kind, planChange(kind, action, args, values));
+            const change = planChange(kind, action, args, values), changed = applyChange(local, kind, change);
+            for (const w of change.warnings ?? []) console.log(`Note: ${w}`);
             console.log(`${kind === 'message' ? changed : `${id}-${changed}`}: ${action === 'new' ? 'written' : 'changed'} in ${join(local, FILES[kind])}${existsSync(join(local, '.git')) ? ', and committed there' : ''}`);
         }
     } catch (error) {
