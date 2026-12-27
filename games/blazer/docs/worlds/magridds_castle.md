@@ -189,7 +189,7 @@ Progression items: **Platinum Card** / **VIP Card** (tower gates), **Mobile Key*
 | OQ-I039-7 | Dock intruder speaker attribution |
 | OQ-I039-10 | Dungeon/prison fairies omitted from FAQ prose |
 | OQ-I039-11 | Boss attack names vs script phases |
-| OQ-I039-12 | Orphan `asciistring_02706C` EXP line in return-prompt file |
+| OQ-I039-12 | Orphan `mc_unused_fairy_exp_gift_text` EXP line in return-prompt file |
 
 No new **OQ-I058-?** candidates beyond the rows above.
 

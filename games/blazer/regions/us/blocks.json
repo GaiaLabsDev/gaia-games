@@ -373,12 +373,12 @@
                 "gv_obj_elevator_platform": { "start": 110428, "end": 110589, "type": "Code" },
                 "gv_fx_hdma_gradient_castle": { "start": 111165, "end": 111182, "type": "Code" },
                 "gv_hdma_gradient_table_castle": { "start": 111182, "end": 111219, "type": "HdmaByteLine" },
-                "asciistring_01B2AB": { "start": 111275, "end": 111418, "type": "ASCIIString" }
+                "gv_unused_fairy_exp_gift_text": { "start": 111275, "end": 111418, "type": "ASCIIString" }
             }
         },
         "gv_unreferenced_string_stub_01A4F9": {
             "parts": {
-                "asciistring_01A4F9": { "start": 107769, "end": 107786, "type": "ASCIIString" }
+                "gv_unused_dreaming_text": { "start": 107769, "end": 107786, "type": "ASCIIString" }
             }
         },
         "gv_up_above_trial_room_and_lisa_turbo_actors": {
@@ -942,7 +942,7 @@
         },
         "mc_unreferenced_string_stub_02623C": {
             "parts": {
-                "asciistring_02623C": { "start": 156220, "end": 156224, "type": "ASCIIString" }
+                "mc_unused_empty_text": { "start": 156220, "end": 156224, "type": "ASCIIString" }
             }
         },
         "mc_castle_dungeon_actors": {
@@ -966,7 +966,7 @@
             "parts": {
                 "mc_fairy_chest_hint_then_prompt_text": { "start": 159218, "end": 159349, "type": "ASCIIString" },
                 "mc_fairy_chest_hint_then_prompt": { "start": 159349, "end": 159389, "type": "Code" },
-                "asciistring_02706C": { "start": 159852, "end": 159972, "type": "ASCIIString" }
+                "mc_unused_fairy_exp_gift_text": { "start": 159852, "end": 159972, "type": "ASCIIString" }
             }
         },
         "mc_castle_dungeon_enemies": {
