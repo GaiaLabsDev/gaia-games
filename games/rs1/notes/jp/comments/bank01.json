@@ -1598,5 +1598,22 @@
     "113173": "units $10-$1F",
     "113226": "60 frames of bounce",
     "113237": "the list cleared",
-    "113255": "the palettes back"
+    "113255": "the palettes back",
+    "113477": "data bank 0",
+    "113482": "direct page $1200",
+    "113486": "the popup palettes",
+    "113489": "attribute $3C for all",
+    "113500": "16 entries",
+    "113508": "$55: the unit records at $7F:6000",
+    "113513": "Y: unit 0's +$6E, its place",
+    "113523": "each label; a first byte 0, none",
+    "113532": "A: the unit's place",
+    "113534": "the label's sprites",
+    "113539": "6 characters a label",
+    "113545": "the next unit",
+    "113553": "units $10-$1F",
+    "113592": "60 frames of bounce",
+    "113603": "the list cleared, $C0 bytes",
+    "113616": "the status icons again",
+    "113619": "the palettes back"
 }
