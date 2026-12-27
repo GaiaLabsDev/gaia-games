@@ -31,6 +31,8 @@
     "CopSetAnimationRepeat": "COP [SetAnimationRepeat] ( #times, #anim ): stores the repeat count in $22,X, then goes on as SetAnimation with the second byte.",
     "CopSetEnemyData": "COP [SetEnemyData] ( #n ): gives the actor enemy n: $7F1022 gets entry n&$7F of EnemyDataPointers (the enemy_data address); when bit 7 is clear, $7F102A also gets the word at binary_0DBCC5+7 + (that address - $BCC3).",
     "CopSetHFlip": "COP [SetHFlip]: sets bit $4000 of the actor's $08 (the horizontal flip bit of a sprite's attribute byte). The motion code (code_00F280, $0D:AB81) negates the X steps of a motion while it is set, so the actor moves and faces mirrored.",
+    "CopSetMapTile": "COP [SetMapTile] ( #x, #y, #tile ): changes one tile of the map at tile x, y (bytes read by ScriptReadTileOffset, 16 pixels a tile). Bits 0-8 of the word are the tile, bit 9 picks the buffer (ScriptSetMapTile). Waits a frame (CopSetMapTileRetry) while the tile update queue $0910 is full ($80).",
+    "CopSetMapTileNear": "COP [SetMapTileNear] ( #dx, #dy, #tile ): as SetMapTile, at dx, dy tiles from the actor's position ($00 - 8, $02 - 16).",
     "CopSetMotion": "COP [SetMotion] ( #n ): selects entry n of the actor's motion table (SelectMotionEntry) without changing the animation.",
     "CopSetMotionTable": "COP [SetMotionTable] ( #n ) or ( #$FF, @table ): sets the actor's motion table ($7F0022/$7F0026, bank $7F0024). With $FF the long address follows; otherwise the table is at $4000 + n * $1000 of bank 0 (RAM). SelectMotionEntry and the motion code read it.",
     "CopSetResumeAt": "COP [SetResumeAt] ( @script ): the actor's next turn starts at the script (long address to $0A/$0C, wait $0E cleared); this turn goes on with the next command.",
@@ -48,5 +50,6 @@
     "CopWaitFrames": "COP [WaitFrames] ( #frames ): stores the count in $0E,X, makes the next command the resume point and ends the turn. The actor loop (loc_00C703) counts $0E down once a frame and resumes the script when it goes below 0.",
     "CopYield": "COP [Yield]: the next command becomes the resume point and the actor's turn ends; the script goes on there in the next frame.",
     "CopYieldAt": "COP [YieldAt] ( @script ): the actor's next turn starts at the script (long address to $0A/$0C, wait $0E cleared), and this turn ends here.",
+    "ScriptSetMapTile": "Reads the tile word of SetMapTile/SetMapTileNear: bit 9 clear calls MapTileSetA, set calls MapTileSetB, with the tile in bits 0-8 and the position in $1C/$22.",
     "SelectMotionEntry": "Selects entry A of the actor's motion table ($7F0022, bank $7F0024; set by COP [SetMotionTable]): 4 bytes an entry, two offsets that go to $7F0010/$7F0014 and $7F0012/$7F0016 (motion step pointers), counters $28/$2A cleared."
 }

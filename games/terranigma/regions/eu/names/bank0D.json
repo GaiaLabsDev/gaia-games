@@ -2,6 +2,8 @@
     "886109": "MapFlagPatches",
     "886520": "SceneChange",
     "886614": "SceneAreaFind",
+    "888312": "MapTileSetA",
+    "888534": "MapTileSetB",
     "889863": "ActorSpriteBanks",
     "896055": "actor_header_fb_0DAC37",
     "899338": "scene_change_table",

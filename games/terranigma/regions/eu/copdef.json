@@ -30,8 +30,6 @@
   "Cop40": {"id":64,"parts":["Byte","Byte","Byte"]},
   "Cop41": {"id":65,"parts":["Word","&Code"]},
   "Cop42": {"id":66,"parts":["Byte","Byte","Byte","Byte","&Code"]},
-  "Cop43": {"id":67,"parts":["Byte","Byte","Byte","Byte"]},
-  "Cop44": {"id":68,"parts":["Byte","Byte","Byte","Byte"]},
   "Cop45": {"id":69,"parts":[]},
   "Cop46": {"id":70,"parts":["Byte","Byte","Word","Word","Byte"]},
   "Cop47": {"id":71,"parts":[{"repeat":["Word"],"until":[{"mask":32768,"value":32768},{"mask":61440,"value":0}]}]},
@@ -245,5 +243,7 @@
   "SetMotionTable": {"id":176,"parts":["Byte"],"conditions":[
     {"offset":0,"value":255,"parts":["Byte","Address"]}
   ]},
-  "SetEnemyData": {"id":217,"parts":["Byte"]}
+  "SetEnemyData": {"id":217,"parts":["Byte"]},
+  "SetMapTile": {"id":67,"parts":["Byte","Byte","Word"]},
+  "SetMapTileNear": {"id":68,"parts":["Byte","Byte","Word"]}
 }
