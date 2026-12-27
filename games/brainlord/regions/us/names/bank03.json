@@ -237,6 +237,7 @@
     "210576": "EnemyDieKeepSlot",
     "210596": "EnemyInit",
     "210692": "EnemyInitShared",
+    "210782": "enemy_sprite_gfx_table",
     "210998": "enemy_palette_ids",
     "211070": "EnemyHitStep",
     "211086": "EnemyKnockback",

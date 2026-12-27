@@ -1024,7 +1024,7 @@
             "index": 3840,
             "parts": {
                 "EnemyInit": { "start": 210596, "end": 210782, "type": "Code" },
-                "enemy_graphics_03375E": { "start": 210782, "end": 210998, "type": "@Binary" },
+                "enemy_sprite_gfx_table": { "start": 210782, "end": 210998, "type": "@BitmapRaw" },
                 "enemy_palette_ids": { "start": 210998, "end": 211070, "type": "Byte" },
                 "EnemyHitStep": { "start": 211070, "end": 211254, "type": "Code" },
                 "enemy_nearby_box": { "start": 211254, "end": 211262, "type": "box" },

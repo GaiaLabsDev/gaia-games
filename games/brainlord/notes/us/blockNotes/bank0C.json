@@ -1,6 +1,6 @@
 {
     "arcs_gfx": "Room tiles of the Arcs area, 4 bpp, 24 KB: the first three 8 KB sets of arcs_room. +$5C00 is also the graphics of a character_look entry (people), and tile_upload records copy rows at +$4880 and +$4900 for animated tiles.",
-    "giant_beetle_gfx": "Sprite tiles of the enemy giant beetle, 4 bpp, 7 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $0C, which SpawnGiantBeetle passes to it. Other readers: +$1800 BossPlatinumShrineShotGfxAlloc (boss_platinum_shrine.asm).",
+    "giant_beetle_gfx": "Sprite tiles of the enemy giant beetle, 4 bpp, 7 KB. EnemyInit loads it through enemy_sprite_gfx_table for enemy id $0C, which SpawnGiantBeetle passes to it. Other readers: +$1800 BossPlatinumShrineShotGfxAlloc (boss_platinum_shrine.asm).",
     "platinum_boss_gfx": "Room tiles of the Platinum Shrine boss room, 4 bpp, 16 KB: its third and fourth 8 KB sets (+$0000, +$2000), next to the area tiles of platinum_gfx. Only platinum_boss_room names it.",
     "spritegfx_0C6000": "Graphics tiles, 15360 bytes, named by one reader: character_looks_050B79 (character_looks.asm) at +$0C00, +$1800, +$2C00. What the tiles show is not yet looked at in a rendering.",
     "spritegfx_0CF800": "Graphics tiles, 2048 bytes, named by 2 readers: StaffRollObjectsGfxShare (staff_roll_objects.asm) at +$0000; character_looks_050B79 (character_looks.asm) at +$0400. What the tiles show is not yet looked at in a rendering."

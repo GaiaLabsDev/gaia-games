@@ -2025,6 +2025,7 @@
     "door_list_06652F": "door_list_empty",
     "drops_02E78D": "drop_records",
     "enemy_1f": "knife_fighter",
+    "enemy_graphics_03375E": "enemy_sprite_gfx_table",
     "enemy_palettes_033836": "enemy_palette_ids",
     "enemy_stats_017286": "enemy_01_stats",
     "enemy_stats_017290": "mouse_stats",
