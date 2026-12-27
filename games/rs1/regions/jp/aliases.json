@@ -391,6 +391,7 @@
     "WaitCounterDelta": "TransferPendingCount",
     "WaitCounterDelta_Entry": "TransferPendingCount_Entry",
     "WaitCounterDelta_Far": "TransferPendingCount_Far",
+    "bank15_palette_b840": "field_bg_palettes",
     "bank1e_8408_data": "formation_cell_tables",
     "bank1e_be68_data": "backdrop_tile_sets",
     "code_000C97": "WindowHdmaTableClear",

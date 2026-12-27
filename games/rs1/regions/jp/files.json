@@ -10,7 +10,7 @@
             "bank1f_tiles_c000": {"start":1032192,"end":1046784,"type":"Bitmap"},
             "bank1f_tiles_f900": {"start":1046784,"end":1047680,"type":"Bitmap"},
             "bank1f_tiles_fc80": {"start":1047680,"end":1048512,"type":"Bitmap"},
-            "bank15_palette_b840": {"start":702528,"end":703040,"type":"Palette"},
+            "field_bg_palettes": {"start":702528,"end":703040,"type":"Palette"},
             "bank15_palette_b160": {"start":700768,"end":700800,"type":"Palette"},
             "bank15_palette_c940": {"start":706880,"end":707136,"type":"Palette"},
             "bank0c_tiles_8000": {"start":393216,"end":395264,"type":"Bitmap"},
