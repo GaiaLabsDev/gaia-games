@@ -571,6 +571,7 @@
     "event_script_0EAFBD": "event_effect_invisible_sword",
     "event_script_0EAFDF": "event_effect_cling",
     "event_script_0EB029": "event_effect_dream_bow",
+    "event_script_0EB035": "event_effect_attack_bonus",
     "event_script_0EB04A": "event_effect_miracle_water",
     "event_script_0EB31C": "event_field_effect_hp_restore",
     "event_script_0EB332": "event_party_hp_add",

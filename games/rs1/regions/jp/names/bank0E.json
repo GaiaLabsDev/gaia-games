@@ -246,6 +246,7 @@
     "962493": "event_effect_invisible_sword",
     "962527": "event_effect_cling",
     "962601": "event_effect_dream_bow",
+    "962613": "event_effect_attack_bonus",
     "962634": "event_effect_miracle_water",
     "963356": "event_field_effect_hp_restore",
     "963378": "event_party_hp_add",

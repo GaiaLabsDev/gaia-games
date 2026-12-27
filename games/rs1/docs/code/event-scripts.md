@@ -71,7 +71,7 @@ Battle actions run an effect script chosen by their record. event_action_record_
 | $10, $11 | event_effect_area_attack, event_effect_wall | group spells, walls |
 | $13-$2E | buff ($18), burn_up, elemental, weapon_enchant, poison_cure, rain_call, earth_heal, weapon_bless, armor_bless, javelin, simulacrum, light_darkness, mist, star_dark_sword, stat_raise ($23), holy_grail, animate, slow, earthquake, life_drain, death_hand, injury, phantom_warrior, dispel_illusion, quick | spells and items with these names (see each note) |
 | $2F-$43 | status_strike, leg_sweep, kings_sword, sweep_attack, pierce_attack, power_strike, petrify_sword, dream_sword, frenzy_slash, burst_sword, annihilate, ichimonji, frenzy_strike, shell_breaker, slayer; the others neutral | the weapon techniques (睡魔剣, 足ばらい, 王者の剣, 円舞剣, くしざし, 必殺衝, せきか剣 ...) |
-| $44-$4D | multi_attack, step_forward, step_back, sleep_paralysis, cling, invisible_sword, dream_bow, miracle_water | battle commands, monster attacks, techniques |
+| $44-$4D | multi_attack, step_forward, step_back, sleep_paralysis, cling, invisible_sword, dream_bow, attack_bonus, miracle_water | battle commands, monster attacks, techniques |
 | $4E-$54 | event_field_effect_hp_restore, status_cure, spell_points, stat_book, refresh, shelter, heal_spell | the field effects: event_field_use_effect_run (script 1 of event_script_table) calls entry $4E + byte 9 for the items and spells with bit 6 of byte 0 (event_field_use_check), whose byte 9 is always 0-6 |
 | $55 | event_effect_text_0188 | entry $4E + 7; no field-usable record has 7 |
 
