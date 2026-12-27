@@ -56,7 +56,7 @@
     "RoomColorMathAll": "Room routine of most rooms: color math on for layer 1 and the backdrop ($93), main screen layers 1, 2, 3 and sprites ($17), no subscreen and no scroll effect.",
     "RoomColorMathNoBg2": "Room routine of the castles and other rooms without layer 2: color math on for layer 1 and the backdrop ($93), main screen layers 1, 3 and sprites, no subscreen and no scroll effect, then RoomHandlerNone.",
     "RoomColorMathSubtract": "Room setup routine of house_field_map and field_3_map: colour math subtracts the sub screen (BG1 and sprites) from BG2 and BG3 on the main screen (CGWSEL 2, CGADSUB $82, TM 6, TS $11).",
-    "RoomDarkStart": "Room routine: dark_room on, layer 2 darkens the room.",
+    "RoomDarkStart": "Room routine for a dark room: sets dark_room and $D1 to $FF, layers 2 and 3 on the main screen, layer 1 and sprites on the sub screen, and color math that subtracts on layer 2, so that layer 2 darkens the room around the light.",
     "RoomDrawBg1": "Draws the 24 by 24 cells of BG1 around the camera.",
     "RoomDrawBg2": "Draws the 32 by 32 cells of BG2.",
     "RoomFrameMapScroll": "The room routine set in $03E4 by the room loading: MapScrollUpdate.",
