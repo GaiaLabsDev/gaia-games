@@ -1627,6 +1627,22 @@
     "unread_bc00": "city_warp_commands",
     "unread_tables_after_items": "event_tail_tables",
     "view_palette_index": "view_layout_index",
-    "vram_transfers": "mem_copy_chunked"
+    "vram_transfers": "mem_copy_chunked",
+    "window_shape_rows": "window_style_00_rows",
+    "word_01A258": "window_style_01_rows",
+    "word_01A2F0": "window_style_02_rows",
+    "word_01A304": "window_style_03_rows",
+    "word_01A318": "window_style_04_rows",
+    "word_01A32C": "window_style_05_rows",
+    "word_01A344": "window_style_06_rows",
+    "word_01A35C": "window_style_07_rows",
+    "word_01A380": "window_style_08_rows",
+    "word_01A3C8": "window_style_09_rows",
+    "word_01A3F8": "window_style_0A_rows",
+    "word_01A410": "window_style_0B_rows",
+    "word_01A428": "window_style_0C_rows",
+    "word_01A44C": "window_style_02_bottom",
+    "word_01A45C": "window_style_03_bottom",
+    "word_01A46C": "window_style_04_bottom"
   }
 }

@@ -47,7 +47,7 @@ The command pool text banks, their indexes, the name tables and their reader.
 | `flag_nibbles_and_names` | $00:C7A4-$00:C82E | 139 | 1 (1 code) | 4-bit flags, printing names. |
 | `system_stream_table` | $00:F000-$00:F0FF, $00:FF88-$00:FFAF | 296 | 3 | System text stream index (offsets from system_streams), 40 unused bytes, build stamp. |
 | `system_text_streams` | $00:F100-$00:FF87 | 3720 | 2 | The 107 system text streams (PoolString) and 255 unused bytes. |
-| `window_shape_data` | $03:9DF3-$03:AFFF | 4621 | 6 | Window data: window_shape_unwritten_tail (no reader found), balloon_styles (read by BalloonWindowOpen and BalloonWindowShape), unread_a110, the 13 window styles (window_shape_lists), their edge lists (window_shape_rows) and window_shape_unread_a480 (no reader found). |
+| `window_shape_data` | $03:9DF3-$03:AFFF | 4621 | 6 | Window data: window_shape_unwritten_tail (no reader found), balloon_styles (read by BalloonWindowOpen and BalloonWindowShape), unread_a110, the 13 window styles (window_shape_lists), their edge lists (window_style_00_rows) and window_shape_unread_a480 (no reader found). |
 | `command_pool_a` | $1A:8000-$1A:FFFF | 32768 | 1 | The text pool, first bank ($1A). Its streams are shared by many scenes. |
 | `command_pool_b` | $1B:8000-$1B:FFFF | 32768 | 1 | The text pool, second bank ($1B). |
 | `command_pool_c` | $1C:8000-$1C:A61F | 9760 | 3 | The text pool, third bank ($1C:8000-$A61F), with a gap and the boundary word. |
