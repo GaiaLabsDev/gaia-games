@@ -274,7 +274,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 Items that are also flags:
 
-- **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `gw_npc_deer_master_emblems_script_01C0C4` jumps to `gw_npc_deer_master_emblems_script_01C0CE` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
+- **The Master's Emblems.** Flag `$1A0n` is Emblem n (A = 0): `$1A00` (Grass Valley village), `$1A02` (the squirrel in GreenWood), `$1A04` (the snail of the Soul of Mountain House), `$1A05` (`ms_obj_master_emblem_f`, a place on an island), `$1A06` (Leo's Laboratory), `$1A07` (Magridd's Castle). Emblems B and D have no flag: they are chests, and their chest bit is the memory. In GreenWood `gw_npc_deer_master_emblems_fairy_gem_talk` jumps to `gw_npc_deer_master_emblems_fairy_gem_emblems` when the Bell is missing; that routine tests all eight (`Cop18` for `$2A-$31`), takes them with eight `Cop0B` and gives `$40` with `Cop0A`.
 - **The six stones.** Flag `$1B0n` and item `$3A + n` come as a pair: the script that calls `COP [0A] ( #3B )` for the Green Stone (`gw_npc_guardian_of_the_woods_script_01D51D`) sets `$1B01` on the next line. The Up Above walker and the path markers read `$1B00-$1B05` six times each (`COP 08` and `COP 07` in `gv_up_above_actors_and_name_entry`), so this settles OQ-I035-7 and the gates of OQ-I030-1: `$1B00` is only the first of six. `we_obj_master_shrine_stones_scene` removes all six stones with six `Cop0B` and no test, then sets `$1F04`; `$1F05` follows from the Up Above hub step, and the gate speech (`we_obj_master_shrine_gate_open_speech`) is said once, guarded by `$1F03`.
 - **The Red-Hot items.** The Mountain of Souls scripts take `$32`, `$33` and `$34` with three `Cop0B` for the Phoenix call (`ms_mountain_house_elders_actors`); flag `$0A00` follows, `$0A01` is cleared in the World of Evil. Who calls the Phoenix is OQ-I037-1.
 
@@ -313,7 +313,7 @@ Items that are also flags:
 
 | Claim | ROM | Result |
 |-------|-----|--------|
-| Eight Master's Emblems, exchanged for the Magic Bell (`sidequests.md`, `07-king-magridds-castle.md`) | `gw_npc_deer_master_emblems_script_01C0CE` tests `$2A-$31`, removes them, gives `$40` | agrees |
+| Eight Master's Emblems, exchanged for the Magic Bell (`sidequests.md`, `07-king-magridds-castle.md`) | `gw_npc_deer_master_emblems_fairy_gem_emblems` tests `$2A-$31`, removes them, gives `$40` | agrees |
 | Where each Emblem is (A Grass Valley, B castle dungeon, C squirrel, D St. Elles chest, E snail, F island, G Leo's chest of drawers, H castle exterior) | flags `$1A00`, `$1A02`, `$1A04-$1A07`, chests `$68` and `$2B` | agrees |
 | Four chests behind a lair: Emblem D, 80 Gems, nothing, Medical Herb (`04-st-elles.md`) | `ChestListLoc2B` | agrees |
 | Six stones open the barrier of the World of Evil (`02-grass-valley.md`, `08-world-of-evil.md`) | `$1B00-$1B05`, the stones scene takes all six and sets `$1F04` | agrees (the removal of the stones is not in the walkthrough) |

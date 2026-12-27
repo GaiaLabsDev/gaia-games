@@ -384,7 +384,7 @@
     "113216": "APUIO0 = 0: not the playing song 1, so the SPC keys off the music and freezes it; the later 1 restarts the tune (OQ-I035-3)",
     "114235": "item $18 is the Phoenix magic: once it is owned the Red-Hot Mirror (item $32) is not given again",
     "114599": "$2E is the loop counter of COP 03 (8 down to 1), added to the BG1 scroll: the screen shakes with the head-butt",
-    "114629": "spawns the fairy gem (code_01C08A) at pixel ($A0,$10); it waits 90 frames first (COP 1B)",
+    "114629": "spawns the fairy gem (gw_npc_deer_master_emblems_fairy_gem_falling) at pixel ($A0,$10); it waits 90 frames first (COP 1B)",
     "114938": "all eight Master's Emblems (items $2A-$31) are taken away ...",
     "114964": "... for the Magic Bell (item $40)",
     "115597": "area 4 scene 6: the Stump's Dream; COP 3C 4 set the transition type",
