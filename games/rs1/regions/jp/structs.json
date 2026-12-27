@@ -693,5 +693,7 @@
   "backdrop-block": { "types": [ "backdrop-row[8]" ] },
   "hit-display-row": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
   "status-icon": { "types": [ "Byte", "Byte" ] },
-  "icon-sprite": { "types": [ "Byte", "Byte", "Byte", "Byte" ] }
+  "icon-sprite": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
+  "rank-stage-row": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
+  "rank-stage-record": { "types": [ "rank-stage-row[6]" ] }
 }

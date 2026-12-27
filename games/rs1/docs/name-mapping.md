@@ -396,8 +396,8 @@ All 102 regions of the original. "=" means that the name stays.
 | `monster_names` | 0x0E6340 | `monster_name_table` | = |
 | `bank1c_name_table_2` | 0x0E6AC0 | `unread_name_table_2` | name_table_1c_eac0, open |
 | `area_names` | 0x0E6D40 | `area_name_table` | = |
-| `area_names_tail_data` | 0x0E70A0 | `area_name_table` | area_names_unused_slots |
-| `bank1c_tail_7540` | 0x0E7540 | `unread_name_tables_tail` | data_1c_f540, open |
+| `rank_stage_records` | 0x0E70A0 | `area_name_table` | area_names_unused_slots |
+| `bank1c_tail_7540` | 0x0E7540 | `rank_stage_table` | joined into rank_stage_records (r635) |
 | `bank1c_tail_padding` | 0x0E7F80 | `unread_name_tables_tail` | bank_1c_padding |
 | `event_script_table` | 0x0E8000 | `event_scripts` | = |
 | `event_script_secondary_table` | 0x0E801C | `event_scripts` | = |

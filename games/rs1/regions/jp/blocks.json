@@ -1347,14 +1347,18 @@
         "area_name_table": {
             "scene": "text",
             "parts": {
-                "area_names": { "start": 945472, "end": 946336, "type": "NameString(8)" },
-                "area_names_tail_data": { "start": 946336, "end": 947520, "type": "Byte" }
+                "area_names": { "start": 945472, "end": 946336, "type": "NameString(8)" }
+            }
+        },
+        "rank_stage_table": {
+            "scene": "text",
+            "parts": {
+                "rank_stage_records": { "start": 946336, "end": 947968, "type": "rank-stage-record" }
             }
         },
         "unread_name_tables_tail": {
             "scene": "text",
             "parts": {
-                "bank1c_tail_7540": { "start": 947520, "end": 947968, "type": "Byte" },
                 "shop_descriptions": { "start": 947968, "end": 950016, "type": "PoolString(20)" },
                 "growth_message_names": { "start": 950016, "end": 950136, "type": "Byte" },
                 "bank1c_tail_unused_f": { "start": 950136, "end": 950144, "type": "Byte" },

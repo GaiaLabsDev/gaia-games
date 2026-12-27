@@ -9,6 +9,7 @@
     "item_and_spell_tables": "Tables read by the item, equipment and spell code: event_record_table, event_aux_table, spell_entry_table, event_block_table and event_word_table (the event_ names are older guesses; renamed in phase 6).",
     "item_technique_name_table": "item_technique_names: 10-byte names read by ItemNamePointer and ItemTechLinePrint, then 80 bytes of $FF.",
     "monster_name_table": "monster_names: 10-byte names read by TextSys_MonsterName.",
+    "rank_stage_table": "The rank stage records: what each stage of the battle rank changes in the nibble array at $109D.",
     "technique_name_table": "technique_names_80: 10-byte names; no reader found yet.",
     "template_name_table": "template_names: the 8-byte names that MemberRecordFromTemplate copies into a party record.",
     "unread_name_table_1": "bank1c_name_table_1: no reader found yet.",
