@@ -145,7 +145,7 @@
     "EnixLogoFlash2": "After 2 frames starts the palette fade $02 and waits $30 frames.",
     "EnixLogoHold": "Enix logo after its flash (EnixLogoFlash2): draws the letters every frame until the timer +$60 runs out, then sets scene_reload so that the next scene loads (frame 303).",
     "EnixLogoTextAnim": "Draws the letters until their animation ends, then sets palette 9 and waits 3 frames (EnixLogoFlash1).",
-    "EnixLogoTextObject": "Object of the ENIX letters: starts their animation and palette, then EnixLogoTextAnim.",
+    "EnixLogoTextObject": "Object of the ENIX letters of the logo: VRAM slot 0 with the graphics at castle_droog_rooms_gfx+$BC00, sprite palette 8, enix_logo_text_anim, and then EnixLogoTextAnim.",
     "falling_object_5b_anim": "The object of type $5B, while it falls and where it landed.",
     "falling_object_5b_shadow_anim": "The shadow of type $5B (second animation) while it falls.",
     "falling_object_anim": "The object of types $5C and $5D (FallingObjectsGfxShare2 and 3).",

@@ -124,7 +124,7 @@
     "BossIceCastleDefeat": "At 0 HP: the explosions (BossIceCastleEndSpawn); when the owner's count +$6A is 1 (the last one), also the gold and the boss end music. Then BossIceCastleDefeatFlash.",
     "BossIceCastleDefeatFlash": "End object of the ice castle boss (from BossIceCastleEndSpawn): drawn with the flash for $60 frames, then lowers the count of its owner in +$6A by one and deletes itself.",
     "BossIceCastleDrawFlash": "Draws the object with the hit palette on every other frame of the hit timer.",
-    "BossIceCastleEndSpawn": "Plays the boss end sounds and spawns BossIceCastleEndSpawnObject at the object with arg_ptr1.",
+    "BossIceCastleEndSpawn": "Plays the end sounds of the ice castle boss and spawns BossIceCastleEndSpawnObject at the same place, with the record in arg_ptr1 in +$60/+$62 and the boss in +$64.",
     "BossIceCastleEndSpawnObject": "Object spawned by BossIceCastleEndSpawn.",
     "BossIceCastleEndSpawnObjectChild": "Object started by BossIceCastleEndSpawnObject after the ice castle boss: drawn without uploads at sort Y $0200, in front of everything, until its animation ends; then it deletes itself.",
     "BossIceCastleLayersSet": "Sets the color math (CGWSEL 2, CGADSUB 3) and the main and sub screens, with their shadows.",
