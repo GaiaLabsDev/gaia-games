@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "4ef923c1537ef88044e0656199415cb7a909468b",
+  "folder": "2be6e9967b11818258ce846487409806fade507e",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
@@ -12,8 +12,8 @@
   "verified": {"bytes":1018819,"byTrace":30173,"byReference":985760,"byCheck":100,"byReview":2786,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":3988,"of":6093},
-    "described": {"blocks":135,"ofBlocks":136,"routines":3266,"ofRoutines":3340},
+    "named": {"labels":4002,"of":6093},
+    "described": {"blocks":135,"ofBlocks":136,"routines":3280,"ofRoutines":3340},
     "reviewed": {"bytes":2786,"people":0,"agents":2786}
   },
   "agreement": null,
@@ -37,7 +37,7 @@
     "library": {"bytes":28986,"mapped":27473,"verified":27153,"named":637,"of":637,"noted":172,"routines":172,"reviewed":0,"parts":117,"unnamedRefs":11},
     "lostside_marsh": {"bytes":60291,"mapped":60291,"verified":60291,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":32,"unnamedRefs":0},
     "magridds_castle": {"bytes":16040,"mapped":16040,"verified":15972,"named":396,"of":525,"noted":415,"routines":420,"reviewed":0,"parts":65,"unnamedRefs":341},
-    "mountain_of_souls": {"bytes":13087,"mapped":13087,"verified":13078,"named":322,"of":422,"noted":304,"routines":337,"reviewed":0,"parts":58,"unnamedRefs":251},
+    "mountain_of_souls": {"bytes":13087,"mapped":13087,"verified":13078,"named":336,"of":422,"noted":318,"routines":337,"reviewed":0,"parts":58,"unnamedRefs":231},
     "mountain_of_souls_dungeon": {"bytes":27617,"mapped":27617,"verified":27617,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":19,"unnamedRefs":0},
     "seabed_of_st_elles": {"bytes":24956,"mapped":24956,"verified":24956,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":11,"unnamedRefs":0},
     "seabed_sanctuary": {"bytes":14855,"mapped":14855,"verified":14855,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":5,"unnamedRefs":0},
