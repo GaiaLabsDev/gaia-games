@@ -8,9 +8,6 @@
   "Cop17": {"id":23,"parts":["Byte","Word","Word"]},
   "Cop18": {"id":24,"parts":["Byte","Byte","Word","Word"]},
   "Cop19": {"id":25,"parts":["Word","Byte","Word","Word","Word","Byte","Word","Word"]},
-  "Cop22": {"id":34,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0+1"}],"conditions":[
-    {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
-  ]},
   "Cop24": {"id":36,"parts":["Byte","&Code"]},
   "Cop26": {"id":38,"parts":["Byte","Word","Byte"]},
   "Cop27": {"id":39,"parts":["Byte","Byte","Byte","Word","Byte"]},
@@ -45,7 +42,6 @@
   "Cop58": {"id":88,"parts":["Byte","&Code"]},
   "Cop59": {"id":89,"parts":["Byte"]},
   "Cop5C": {"id":92,"parts":["Word","Byte"]},
-  "Cop5E": {"id":94,"parts":["Byte","Byte","Byte","Byte","&Code"]},
   "Cop60": {"id":96,"parts":["Byte","Word","Byte"]},
   "Cop61": {"id":97,"parts":["Byte","Byte","Byte","Byte","&Code"]},
   "Cop62": {"id":98,"parts":["Byte"]},
@@ -111,7 +107,6 @@
   "CopD1": {"id":209,"parts":[]},
   "CopD2": {"id":210,"parts":["Byte","Byte","Byte","&Code"]},
   "CopD5": {"id":213,"parts":["Byte","Byte"]},
-  "CopD7": {"id":215,"parts":["&Code","&Code"],"halt":true},
   "CopDA": {"id":218,"parts":["Word"]},
   "CopDB": {"id":219,"parts":["&Code","Byte","Word","&Code"]},
   "CopDC": {"id":220,"parts":["Byte","Byte","Byte","Byte","Byte"]},
@@ -124,7 +119,6 @@
   "CopE2": {"id":226,"parts":[]},
   "CopE3": {"id":227,"parts":[]},
   "CopE5": {"id":229,"parts":[]},
-  "CopEB": {"id":235,"parts":[]},
   "CopEC": {"id":236,"parts":["Word","Byte","Word","Byte","Byte","Byte"]},
   "CopED": {"id":237,"parts":["Byte","Word","Word"]},
   "CopEE": {"id":238,"parts":["Byte"]},
@@ -245,5 +239,11 @@
   "SetVFlip": {"id":180,"parts":[]},
   "ClearVFlip": {"id":181,"parts":[]},
   "PlayPaletteAnim": {"id":138,"parts":["Byte"]},
-  "WaitPaletteAnimEnd": {"id":147,"parts":[]}
+  "WaitPaletteAnimEnd": {"id":147,"parts":[]},
+  "BranchOnPlayerAxis": {"id":215,"parts":["&Code","&Code"],"halt":true},
+  "BranchOnGems": {"id":94,"parts":["Byte","Byte","Byte","Byte","&Code"]},
+  "UnlinkFamily": {"id":235,"parts":[]},
+  "SwitchOnActor26": {"id":34,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0+1"}],"conditions":[
+    {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
+  ]}
 }
