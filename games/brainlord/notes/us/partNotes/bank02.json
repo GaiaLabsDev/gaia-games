@@ -403,7 +403,7 @@
     "ShopBuyTextEndLeave4": "Clears the text and goes on with MenuLeave4.",
     "ShopBuyToBack": "Goes on with MenuBack.",
     "ShopBuyTradeSellAnythingElse": "Equipment shop (buy, trade, sell) after a deal: shows text_trade_shop_anything_else, \"Anything else?\", and goes on in ShopBuyTradeSellAnythingElseText, which opens the shop menu again.",
-    "ShopBuyTradeSellAnythingElseText": "Runs \"Anything else?\".",
+    "ShopBuyTradeSellAnythingElseText": "Runs the shop's \"Anything else?\" text one step per frame; once the text has ended (bit 0 of text_state) it sets the menu answer to 0 and goes on to the shop menu at loc_022274.",
     "ShopBuyTradeSellBuyConfirm": "On yes: pays, adds the item to a free slot (or equips it in place of the one of its category); otherwise leaves.",
     "ShopBuyTradeSellBuyInput": "Input on the item grid after Buy was chosen; cancel closes it.",
     "ShopBuyTradeSellBuyIntroWait": "Shows the buy question until it has ended, then ShopBuyTradeSellBuyListOpen.",

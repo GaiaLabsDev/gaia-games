@@ -191,7 +191,7 @@
     "SpritePaletteFree": "Gives the sprite palette of object X back: counts one user less in sprite_palette_users and marks the palette free ($FF) when none is left. Objects with shared graphics (flag bit 7) keep it.",
     "SpritePalettesReset": "Empties the sprite palette table and the palette slots.",
     "SpriteSheetAlloc": "As SpriteSheetShare, never shares.",
-    "SpriteSheetFree": "Gives the place back.",
+    "SpriteSheetFree": "Gives back the place of the object's sprite sheet: unless its graphics are shared (flag $80), its entry in the table at $0130 has one user fewer, and with none left the entry is cleared, so that SpriteSheetAlloc can use it again.",
     "SpriteSheetShare": "Finds or shares a place in video memory for the graphics at $82 (+$1A, +$1D); carry set = none free.",
     "SpriteSheetsReset": "Empties the table of sprite sheet places: each of the 8 entries at $0132 gets $FFFF (no sheet) and its user count at L_sprite_sheet_users $FF00, so the next room or Mode 7 screen loads its sheets from scratch.",
     "SpriteUploadFull": "Carry set when two sprite sheets are already queued for upload in this frame (D_sheets_queued), so an object that needs a new sheet waits for the next frame.",
