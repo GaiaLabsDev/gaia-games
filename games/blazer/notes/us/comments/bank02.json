@@ -68,6 +68,7 @@
     "137985": "On her tiles; $16 bit $0008 cleared; the start talk until flag $0001",
     "138000": "flag $0001 is set by her 'Go!' handler ms_npc_girl_race_starter_talk_start; the three jockeys wait for it",
     "138004": "Tiles free; flipped $0B x2, $09 x4, $08; on her tiles, idle",
+    "138516": "Pad blocked; 2 frames; the player actors hidden; $3D frames",
     "138545": "flag $0707 = the old man's dream was seen; tested by the old man in the house",
     "138558": "area $0A scene $01 = A0AS01, the Soul of Mountain House",
     "138753": "slot 0 (the hero) at tile ($1C,$31) = the way out of the dream",
