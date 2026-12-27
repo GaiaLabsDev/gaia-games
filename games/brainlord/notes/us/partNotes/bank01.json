@@ -171,7 +171,7 @@
     "PalettesSetBgFrom2Speed7": "Not called. As PalettesSetBg from screen palette 2, fade speed 7.",
     "PalettesSetSprite": "Sets sprite palettes 8-15 from the list at [$82].",
     "PalettesSetSpriteFade": "As PalettesSetSprite, speed 4.",
-    "PalettesUpdate": "Works on all palette slots whose change flag is set.",
+    "PalettesUpdate": "Runs the palette changes once a frame: for each of the 8 background slots and the 8 sprite slots (8 bytes a slot) whose bit 0 says a change is running, clears the bit and runs the background or sprite update, which sets it again while the change goes on.",
     "PaletteUpdateBg": "Updates one background palette from bg_palettes ($C1:0000) through the code it shares with PaletteUpdateSprite; PalettesUpdate calls it for each slot whose change flag is set.",
     "PaletteUpdateSprite": "One sprite palette, from $C1:2400.",
     "PlayerAnimDraw": "Paired with AnimDrawFlash in the item use tables (draw_player_first, draw_player_second). After an equipment change uploads the weapon graphics and the stats, counts down +$5E, then draws the object (SpriteLayerAdd).",

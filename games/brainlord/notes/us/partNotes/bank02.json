@@ -280,7 +280,7 @@
     "MenuWindowRowsUpload": "Copies the menu window's tiles to the tilemap copy two rows at a time (WindowSaveRow) and queues each upload.",
     "MenuWindowsBlankPairDraw": "A = $1F (blank), then the tile writes of MenuWindowsDigitPairDraw2.",
     "MenuWindowsDigitPairDraw": "Writes two digit tiles, from the low bytes of $76 and $79 plus $2200 for palette and priority, to both D_arg_ptr3 and D_arg_ptr4, and moves both pointers past them.",
-    "MenuWindowsDigitPairDraw2": "As MenuWindowsDigitPairDraw, with tiles $D0 on and $1F kept as a blank.",
+    "MenuWindowsDigitPairDraw2": "As MenuWindowsDigitPairDraw, with the digit tiles from $D0 on: the two digits in the low bytes of $76 and $79 are written with palette bits $2200 into both tile maps, and the value $1F is drawn as a blank.",
     "MenuWindowsNothing": "Not called. RTL.",
     "MusicIfFlag": "Load event type $30: when the flag of byte 3 is set and the song of byte 4 is not already playing, the music stops and after $20 frames that song plays.",
     "MusicPlay": "Plays music track A: calls SoundDriverPlay with the track number in X (8-bit A, 16-bit index registers) and keeps the caller's X.",
