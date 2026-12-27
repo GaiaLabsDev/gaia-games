@@ -358,7 +358,7 @@
     "PigDrummer3AnimByDirection": "Starts the animation for the direction in +$60 (0-3) from the table at arg_ptr1.",
     "PigDrummer3Attack": "Plays the attack animation with the box pig_drummer_3_attack_box, then wanders again.",
     "PigDrummer3AttackStart": "Reached from PigDrummer3Wander (JML) when the player is in the attack reach box: starts pig_drummer_3_attack_anims for its direction and sets PigDrummer3Attack as the handler.",
-    "PigDrummer3HitCheck": "Sets its hit box; unless its hit timer runs, the attack, magic and shield checks, and hits the player when none of them hit it.",
+    "PigDrummer3HitCheck": "The pig drummer 3 enemy's hit check: puts pig_drummer_3_body_box around it; unless its hit timer runs, the attack, magic and shield checks, and it hits the player when none of them hit it.",
     "PigDrummer3HitCheckAt": "As PigDrummer3HitCheck with the box already in arg_ptr1.",
     "PigDrummer3Object": "Object spawned by PigDrummer3.",
     "PigDrummer3SpriteUpload": "On a new frame lowers sheets_queued (carry clear), otherwise uploads the sprite.",
