@@ -560,6 +560,7 @@
     "StatusIconsClearBuffer": "Clears the status icon sprite buffer at $7F:5350 ($C0 bytes, filled by MVN from its first 4 bytes: 0, $F0, 0, 0, so every entry is off screen at Y = $F0) and $16CE.",
     "StatusIconsDraw": "With the direct page at $1200 builds the status icons (StatusIconsBuild).",
     "StatusIconsInit": "Called when the battle scene starts (scene_launch): uploads the upper font as 4bpp at VRAM $6000, clears the status icon buffer, sets $16CD to 1 and writes $A0 words from bank15_tiles_efc0+$100 to VRAM $6000.",
+    "StatusIconsInit_Bank02": "Runs StatusIconsInit (through StatusIconsInit_Jump) from the display engine of bank $02, with data bank $7F and its own direct page, and keeps D, P and DB as they were.",
     "StatusIconsReset": "With the direct page at $1200 clears the status icon buffer and sets $16CD, so that OamShadowAlternate2 switches the icon sprites every 16 frames.",
     "StatusIconWrite": "Writes the 4 sprites of an icon into both buffers: $28-$2A is the long pointer to $7F:5350, then to $7F:53B0, at offset Y.",
     "StatusIconWriteSprites": "Writes 4 sprites from status_icon_sprites + $20 + X to [$28] + Y: x + $22, y + $23, tile + $25, attribute as it is. $2B counts the sprites.",
