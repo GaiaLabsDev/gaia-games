@@ -602,7 +602,7 @@
     "ll_boss_tin_doll_fire_left_then_down": "The hero below: animations $12, $1B, a fireball at (+8,-30); then the down walk.",
     "ll_boss_tin_doll_fire_left_then_left": "The hero still in line: animation $19, another fireball left.",
     "ll_boss_tin_doll_fire_left_then_up": "After the shot to the left, the hero above: animations $0C, $1A, a fireball upwards; then the up walk.",
-    "ll_boss_tin_doll_fire_right_then_down": "The hero below: animations $12, $1B, a fireball downwards.",
+    "ll_boss_tin_doll_fire_right_then_down": "The hero below: animations $12 and $1B, a fireball downwards from (+8,-30) with flags $0200; then on to the bottom (ll_boss_tin_doll_go_bottom).",
     "ll_boss_tin_doll_fire_right_then_right": "The hero still in line: animation $18, another fireball right.",
     "ll_boss_tin_doll_fire_right_then_up": "After the shot to the right, the hero above: animations $0F, $1A, a fireball upwards.",
     "ll_boss_tin_doll_fireball_down": "The fireball thrown down: as ll_boss_tin_doll_fireball_up with animation $01 and COP A3 first.\n\nWhen: spawned by the fire states at (8,-$1E), flags $0200.\nSees: sound BRK #$5D, COP A3, COP 97, animation $01, then the shared end.\nWhy: see there.\nIn: X = D = the fireball.\nOut: the shared body flies it and kills it.\nClobbers: A, Y.",
