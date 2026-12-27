@@ -116,6 +116,9 @@ test('the format is checked', () => {
     assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: "import { x } from './sound.mjs';\n" }), /may import only/);
     assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.2.0', files: ['regions'], dependencies: { '@gaialabs/core': '1.0.0' } } }), /version 0\.2\.0 differs[\s\S]*must not have dependencies/);
     assert.match(find({ [`${GAME}/regions/us/names/bank00.json`]: '{ "0x10": "A" }' }), /property name/);
+    // routines that take the table after their call: read by gaia-analysis, not by core (robotrek-R8)
+    assert.deepEqual(problemsOf({ [`${GAME}/notes/us/inlineTables.json`]: { JumpByMenuChoice: 'reads its return address and jumps through the &Code list after the JSR' } }), []);
+    assert.match(find({ [`${GAME}/notes/us/inlineTables.json`]: { JumpByMenuChoice: '' } }), /inlineTables\.json: \/JumpByMenuChoice/);
 });
 
 test('this repository is clean', () => {

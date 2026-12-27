@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/inlineTables",
+  "title": "notes/<region>/inlineTables.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "Routines that take the table after their JSR or JSL (they read their return address and never return there), each with how it reads the table. Written by hand; read by `gaia-analysis metrics` and `census`, not by core.",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^[A-Za-z_]\\w*$"
+  },
+  "additionalProperties": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400
+  }
+}
