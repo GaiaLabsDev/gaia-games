@@ -5,7 +5,7 @@
     "jade_move_arrive_box": "2 pixels on each side: JadeMoveStep counts the jade as arrived at its target when it is inside.",
     "jade_walk_speeds": "X and Y speed of a walking jade by direction (up, right, down, left): 1 pixel a frame.",
     "JadeClaimTest": "Carry set when the jade object in Y is active, free (+$32 = 0) and its level byte is below $13; then claims it (+$32 = X).",
-    "JadeMoveStep": "Movement of a jade around the player.",
+    "JadeMoveStep": "Movement of a jade around the player, each time its handler runs: it heads for its place beside the player in one of 16 directions, at speeds from JadeSpeedTable; when a wall stops it, it may follow one axis instead (+$66 = 2 for X, 1 for Y). A claimed jade (+$32) goes to JadeMoveToClaimed.",
     "JadeMoveToClaimed": "Moves toward the object in +$32, then frees it and sets bit 1 of +$35.",
     "JadeNearPlayerX": "Carry set when the object's x is within 1 of the player's.",
     "JadeNearPlayerY": "Carry set when the object's y is within 1 of the player's.",

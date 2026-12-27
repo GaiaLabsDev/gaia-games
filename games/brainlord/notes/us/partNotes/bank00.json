@@ -310,7 +310,7 @@
     "ObjectListsResetIdle": "Does nothing (RTL): the handler that ObjectListsReset puts in the end slot $0F80 of the list.",
     "ObjectListsResetStep": "Next step of ObjectListsReset.",
     "ObjectMoveXY": "Moves object X by both of its speeds, X (+$26) and Y (+$28), in 1/256 pixels, through ObjectAddX and ObjectAddY, without a wall test. The hero's control and knockback use it.",
-    "ObjectSlotsInit": "Empties the fixed object slots.",
+    "ObjectSlotsInit": "Gives the fixed object slots below the object lists their idle handlers: MenuIdle at $0000, $0880 and $0E80, the eight slots from $0480 their handlers from object_handlers_000F6C, JadeSlotEmpty at $0A00 and $0A80, PlayerShotSlotEmpty at $0B00 and $0B80, and MenuIdle in the five slots from $0C00.",
     "ObjectSpawn": "Takes a slot from the free ring at $7E:8000 (object_free_read/object_free_write), handler $72-$74, order byte $75 (+$03), clears the slot, returns it in Y.",
     "ObjectSpawnList2": "Same as ObjectSpawn for the second object list at $7E:2A00: takes a free slot from the ring at $7E:8038 (16 slots; ObjectSpawnList2Full when none is free), sets the handler from $72-$74, links the slot into the list by the priority in $75 and clears its fields.",
     "ObjectSpawnList2Full": "No free slot: Y = $3200, carry set.",
