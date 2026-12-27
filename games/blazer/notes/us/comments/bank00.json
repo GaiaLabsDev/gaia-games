@@ -521,7 +521,7 @@
     "28056": "Main block failed its checksum: copy the backup mirror (+$1000) over it, then check again",
     "28181": "Four slots at $400 steps ($0000, $0400, $0800, $0C00)",
     "28195": "No valid slot found: the last-used slot word is reset to 0",
-    "28200": "event flag $1F05: set by code_007279 at the end of the post-ending step",
+    "28200": "event flag $1F05: set by gv_obj_up_above_post_ending_finish at the end of the post-ending step",
     "28206": "event flag $1F04: set by we_obj_master_shrine_event in the World of Evil; the post-ending cut scene replaces the walker",
     "29365": "ending_page_flag = 0 (1 while a page is shown, $FFFF after the last)",
     "29745": "ending_page_flag = $FFFF: the curtain opens fully",
