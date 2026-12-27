@@ -105,24 +105,24 @@ Class `#68` directors repeatedly gosub into `extracted/credits/credit_functions.
 
 | Target | Role | Ends with |
 |--------|------|-----------|
-| `code_04CDFB` | Spawn credit UI actor, fade/setup, first string | `COP [01]` |
+| `CreditSceneIntro` | Spawn credit UI actor, fade/setup, first string | `COP [01]` |
 | `ShowNextCredit` | Emit next credit-table line + IRQ hook; `INC $20` | `COP [01]` |
-| `code_04CE2E` | Multi-frame **wait**: `STZ $20`, poll until `$20≠0`, else `RTL` | falls into CE37 / returns via its `[01]` |
-| `code_04CE89` | Same wait pattern, then explicit `COP [01]` | `COP [01]` |
+| `ShowNextCreditWhenReady` | Multi-frame **wait**: `STZ $20`, poll until `$20≠0`, else `RTL` | falls into CE37 / returns via its `[01]` |
+| `WaitCreditReady` | Same wait pattern, then explicit `COP [01]` | `COP [01]` |
 | `code_04CE94` | Short IRQ pulse helper | `COP [01]` |
 
 Example (`credits/credits_festival/actor_04C9A3.asm`):
 
 ```asm
-COP [00] ( &code_04CDFB )    ; gosub setup
+COP [00] ( &CreditSceneIntro )    ; gosub setup
 COP [68] ( #00, #00, #F0, #11 )
 COP [00] ( &ShowNextCredit )    ; gosub show one credit line
 COP [D0] ( #$00F0 )
 COP [05] ( #$0002 )
-COP [00] ( &code_04CE2E )    ; gosub wait (may span frames via RTL)
+COP [00] ( &ShowNextCreditWhenReady )    ; gosub wait (may span frames via RTL)
 COP [D0] ( #$0168 )
 COP [07]
-COP [00] ( &code_04CE89 )    ; gosub wait-then-return
+COP [00] ( &WaitCreditReady )    ; gosub wait-then-return
 ```
 
 This is why `[00]` exists: every credits scene shares the same helpers instead of inlining ~20–60 instructions.
@@ -186,10 +186,10 @@ Crystal Dream cutscene calls the same blink/hold routine five times (`hacker_for
 
 | Count | Target | Purpose |
 |------:|--------|---------|
-| 17 | `code_04CE89` | Credits wait+return |
+| 17 | `WaitCreditReady` | Credits wait+return |
 | 17 | `ShowNextCredit` | Credits line emit |
-| 17 | `code_04CE2E` | Credits wait |
-| 16 | `code_04CDFB` | Credits setup |
+| 17 | `ShowNextCreditWhenReady` | Credits wait |
+| 16 | `CreditSceneIntro` | Credits setup |
 | 6 | `code_0CED64` / `code_0B936E` / `code_06B67D` / `code_03F4B0` | Scene-local shared beats |
 | 5 | `code_06C35C` | Mansion shared FX |
 | 2 | `code_06A924` | Litho find beat |
@@ -616,10 +616,10 @@ Seen throughout cutscenes (`crystal_dream/actor_0CECF0.asm` `code_0CED68` / `0CE
 
 ```asm
 COP [05] ( #$0002 )          ; show/wait this beat twice
-COP [00] ( &code_04CE2E )    ; gosub wait helper
+COP [00] ( &ShowNextCreditWhenReady )    ; gosub wait helper
 COP [D0] ( #$0168 )
 COP [07]                     ; repeat_continue (no extra yield between iters)
-COP [00] ( &code_04CE89 )
+COP [00] ( &WaitCreditReady )
 ```
 
 Almost all `[07]` sites are credits directors (`credits_*`). Counts are usually `1`–`3`.
