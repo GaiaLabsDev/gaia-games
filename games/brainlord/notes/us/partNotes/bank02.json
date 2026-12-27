@@ -278,6 +278,8 @@
     "MusicStop": "Sends command $3B to the sound chip; the callers wait 32 frames, so it probably fades out.",
     "MusicStopIfChanged": "Reads the music word at +$15 of the map entry at D_arg_ptr3: $FFFF leaves the music alone; another song becomes music_next, and when it differs from music_current the music stops with MusicStop.",
     "MusicUnlessFlag": "Load event type $2F.",
+    "name_entry_menu": "Menu of the name entry screen (menu_5 at $7E:E136): its five rows of letters are text_120692 to text_1206F6. The name entry code loads it from +0 and from +4.",
+    "name_letter_kinds": "Kind of each of the 80 cells of the name entry grid, five rows of 16 (row * 16 + column), low four bits: 0 a letter, 1 a gap that left and right skip, 2 delete, 3 end, 4 no cell. NameLetterChoose and the cursor moves read it.",
     "NameEntryCursorUp": "Moves the cursor of the name entry grid, whose index is row * 16 + column in five rows: four entry points for up, down, left and right, each wrapping around. It skips cells of kind 4 in name_letter_kinds (left and right also kind 1), erases and redraws the cursor and plays sound 0.",
     "NameEntryGridInput": "The letter grid: Cancel deletes a letter, Enter acts on the letter under the cursor (NameLetterChoose); the end letter goes on to NameEntryNameConfirm.",
     "NameEntryInput": "Buttons in the letter grid.",
