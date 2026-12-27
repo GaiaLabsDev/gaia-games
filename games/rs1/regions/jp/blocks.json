@@ -1092,7 +1092,8 @@
                 "BattleStatusFarJump": { "start": 112640, "end": 112643, "type": "Code" },
                 "StatusIconsReset_Far": { "start": 112643, "end": 112701, "type": "Code" },
                 "StatusIconsClearBuffer": { "start": 112701, "end": 112928, "type": "Code" },
-                "status_icon_sprites": { "start": 112928, "end": 113024, "type": "Byte" },
+                "status_icon_sprites": { "start": 112928, "end": 112960, "type": "status-icon" },
+                "status_icon_layouts": { "start": 112960, "end": 113024, "type": "icon-sprite" },
                 "StatusIconsInit": { "start": 113024, "end": 113339, "type": "Code" },
                 "popup_bounce_offsets": { "start": 113339, "end": 113355, "type": "Byte" },
                 "NumberPopupAdd": { "start": 113355, "end": 113783, "type": "Code" }
@@ -1460,8 +1461,8 @@
                 "battle_conditions_by_15fd": { "start": 982317, "end": 982349, "type": "Byte" },
                 "battle_conditions_by_15fe": { "start": 982349, "end": 982365, "type": "Byte" },
                 "hit_display_by_item": { "start": 982365, "end": 982493, "type": "Byte" },
-                "hit_display_by_action": { "start": 982493, "end": 982572, "type": "Byte" },
-                "hit_display_by_item_use": { "start": 982572, "end": 982829, "type": "Byte" },
+                "hit_display_by_action": { "start": 982493, "end": 982573, "type": "Byte" },
+                "hit_display_by_item_use": { "start": 982573, "end": 982829, "type": "hit-display-row" },
                 "miss_label_text": { "start": 982829, "end": 982835, "type": "NameString(6)" },
                 "battle_labels": { "start": 982835, "end": 983021, "type": "NameString(6)" }
             }

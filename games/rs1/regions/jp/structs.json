@@ -690,5 +690,8 @@
   "city_warp_command": { "types": [ "Byte", "Word" ] },
   "glyph-tile": { "types": [ "Byte", "Byte" ] },
   "backdrop-row": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
-  "backdrop-block": { "types": [ "backdrop-row[8]" ] }
+  "backdrop-block": { "types": [ "backdrop-row[8]" ] },
+  "hit-display-row": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
+  "status-icon": { "types": [ "Byte", "Byte" ] },
+  "icon-sprite": { "types": [ "Byte", "Byte", "Byte", "Byte" ] }
 }

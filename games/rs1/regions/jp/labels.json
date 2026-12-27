@@ -344,7 +344,7 @@
     "971386": "&item_technique_names",
     "971405": "&item_technique_names+A00",
     "971424": "&item_technique_names+D20",
-    "971527": "$1D",
+    "971527": "&hit_display_by_item_use-1",
     "971544": "$1D",
     "971555": "$1D",
     "971724": "$1D",
