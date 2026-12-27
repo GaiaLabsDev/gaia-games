@@ -160,7 +160,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 
 ## The first screen
 
-`Mode7ScreenLoad` loads a Mode 7 screen instead of a room. `mode7_screen_06578F` is the only record: a map of 64 × 64 cells (`mode7map_15D61A`), 16 KB of 8-bit graphics from `$CD:7000`, a palette list and the music word.
+`Mode7ScreenLoad` loads a Mode 7 screen instead of a room. `mode7_screen_06578F` is the only record: a map of 64 × 64 cells (`title_mode7_map`), 16 KB of 8-bit graphics from `$CD:7000`, a palette list and the music word.
 
 ## Uploads
 
