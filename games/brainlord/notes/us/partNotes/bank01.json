@@ -210,7 +210,7 @@
     "StaffRollCharVram": "Vertical blank job of the staff roll: writes one tile word to VRAM, tile number $76 with the attribute byte $3D, at the layer 1 map word address in $74.",
     "StaffRollEnd": "After $20 frames starts the scene change cutscene_scene_changes+E, clears push flag bit 1, $08D2-$08D6 and player_condition, and deletes itself.",
     "StaffRollObject": "Object that StaffRoll spawns for the staff roll: sets a wait of $20 frames in +$60 and goes on with StaffRollStartWait, which sets up the screen of the roll when the wait is over.",
-    "StaffRollObject2": "Object spawned by StaffRoll.",
+    "StaffRollObject2": "Sets up the text layer of the staff roll, spawned by StaffRoll: one frame with the screen off, BG mode $29, VRAM $4000-$47FF cleared by a fixed-source DMA, the text staff_roll_100000, BG1 x scroll 0 and the tile animations paused, then StaffRollText.",
     "StaffRollObject3": "Object spawned by StaffRoll.",
     "StaffRollObject4": "Object spawned by StaffRoll.",
     "StaffRollObjectsFixedDraw": "Handler of a staff roll object that stays still: once the counter +$66 of its owner (+$40) reaches $600, draws it every frame at screen position $80, $6A with sort value $F0.",

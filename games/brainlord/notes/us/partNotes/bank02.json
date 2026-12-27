@@ -323,7 +323,7 @@
     "OnceSwitchDoorObject": "Door of the switches that stay down: adds the bit of each switch pressed (+$66) into +$68; when all are down ($FF), plays sounds $37 and $30 and puts the open door block (tile_words_055879) into the map and on the screen.",
     "OnceSwitchDoorTrigger": "Trigger type $23: on the cell ($80 = 0) the scene changes; otherwise the player takes action $0204.",
     "OnceSwitchFindDoor": "Object spawned by OnceSwitch.",
-    "OpenDoorTrigger": "Trigger type $04.",
+    "OpenDoorTrigger": "Trigger type $04, a door that opens: pauses the tile animations, sound $30, gives the handler object ($0F00) the door's block list from tile_steps_table_0556F2 (byte 3 of the trigger) and the trigger record, locks the joypad, and lets loc_027F0C move the door blocks and then change the scene.",
     "PersonListAdd": "Adds the byte $72 to the person list at $7E8058 (person_list_length, up to $1C).",
     "PlayerListAdd": "Adds an entry of two words ($72, $74) to the list of steps for the hero at $7E:8078 (player_list_length, at most $D8 bytes; a full list gets an end mark instead), then ends the text routine. Scenes move the hero with it.",
     "PlayerObjectFlagsSet2": "Clears bit 0 and sets bit 1 of player_object_flags, which marks the hero as busy with an object, for example a chest, a switch door or a talk.",
