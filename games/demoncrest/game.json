@@ -17,5 +17,11 @@
       }
     }
   },
-  "credits": []
+  "credits": [
+    {
+      "name": "Looper XT",
+      "role": "Demon's Crest FAQ and Walkthrough v1.0 (GameFAQs), (c) 2026: story, walkthrough, items, passwords, damage tables and technical notes, used as a reference",
+      "url": "https://gamefaqs.gamespot.com/snes/588275-demons-crest/faqs/82809"
+    }
+  ]
 }
