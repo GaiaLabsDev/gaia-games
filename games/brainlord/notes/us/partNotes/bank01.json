@@ -169,7 +169,7 @@
     "PalettesSetBgFrom2": "Not called. As PalettesSetBg from screen palette 2, fade speed 0.",
     "PalettesSetBgFrom2Speed5": "Not called. As PalettesSetBg from screen palette 2, fade speed 5.",
     "PalettesSetBgFrom2Speed7": "Not called. As PalettesSetBg from screen palette 2, fade speed 7.",
-    "PalettesSetSprite": "Sets sprite palettes 8-15 from the list at [$82].",
+    "PalettesSetSprite": "Sets sprite palettes 8 to 15 from a list of palette record numbers, one byte each, each with fade speed 0 (PaletteSet); the counterpart of PalettesSetBg for the background palettes.",
     "PalettesSetSpriteFade": "As PalettesSetSprite, speed 4.",
     "PalettesUpdate": "Runs the palette changes once a frame: for each of the 8 background slots and the 8 sprite slots (8 bytes a slot) whose bit 0 says a change is running, clears the bit and runs the background or sprite update, which sets it again while the change goes on.",
     "PaletteUpdateBg": "Updates one background palette from bg_palettes ($C1:0000) through the code it shares with PaletteUpdateSprite; PalettesUpdate calls it for each slot whose change flag is set.",
