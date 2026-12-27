@@ -325,7 +325,7 @@
     "gv_npc_water_mill_keeper_answer_no": "Answer No: an empty box; waits until the hero leaves the tile.",
     "gv_npc_water_mill_keeper_arrival": "Arrival line: 'A man's voice came from inside the water mill. DARN IT!...'; the actor ends.",
     "gv_npc_water_mill_keeper_at_wheel": "At the wheel (animation $00), joypad free; waits for the hero on tile ($26,$17).",
-    "gv_npc_water_mill_keeper_emblem_a": "Once (flag $1A00): 'This is the Master's Emblem A.' (item $2A, sound $5E).",
+    "gv_npc_water_mill_keeper_emblem_a": "Once (flag $1A00 clear): 'This is the Master's Emblem A.', sound $5E, item $2A given if not owned, the flag set; otherwise the wait.",
     "gv_npc_water_mill_keeper_released": "Entered through record $000E (COP 30): the voice in the mill. Wheel turned (flag $0404): at the wheel. Otherwise blocks the way until his talk (flag $0001), then steps to the wheel (animations $05, $04) with the joypad blocked, and waits for the hero on tile ($26,$17).",
     "gv_npc_water_mill_keeper_released_talk": "'Rotating this wheel will move the elevator in the Underground Castle...', flag $0001.",
     "gv_npc_water_mill_keeper_still_on_tile": "The hero is still on the tile: nothing this frame.",

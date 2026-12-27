@@ -947,7 +947,7 @@
     "se_npc_dolphin_dream_cave_talk_asleep": "Talk without the Dream Rod equipped: \"Zzzzz\".",
     "se_npc_dolphin_dream_cave_talk_awake": "Talk after flag $0506: didn't I meet you in my dream?",
     "se_npc_dolphin_four_statues": "A dolphin telling the story of the statues (switch $9B): 'There used to be 4 mermaid statues in this place. Those statues prevented all creatures from getting lost.'\n\nIn: X = D = slot.\nOut: RTL.\nClobbers: A.",
-    "se_npc_dolphin_four_statues_released": "Released: the appear puff, tiles blocked, the talk handler, animation $11.",
+    "se_npc_dolphin_four_statues_released": "Released: the appear puff, tiles blocked, the talk handler, re-entry set, then animation $11 each frame while it stays.",
     "se_npc_dolphin_four_statues_released_talk": "Talk: four mermaid statues stood here.",
     "se_npc_dolphin_lue": "Lue the dolphin (switch $8F).\n\nWhen: placement script; COP 14 until the lair $8F is released.\nSees: COP 30 spawns se_npc_dolphin_lue_released_script on the return trip; otherwise the puff and a loop of animation $0E four times, flipped and unflipped (the swimming in place); talk handler se_npc_dolphin_lue_released_talk.\nWhy: Lue's story explains the Blue Stone and gives the Thunder Ring (walkthrough: Seabed Sanctuary - The Thunder Ring).\nIn: X = D = slot.\nOut: RTL.\nClobbers: A.",
     "se_npc_dolphin_lue_call_done": "Switch $8C already set: the call ends.",
