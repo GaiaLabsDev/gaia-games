@@ -1,0 +1,14 @@
+{
+    "887934": "layer index above $7F: other path",
+    "887939": "column = probe X / 16, wrapped by the layer mask",
+    "887952": "row = probe Y / 16, wrapped",
+    "887966": "row times the map width in tiles",
+    "887980": "plus the column, then the tile mask",
+    "887985": "two bytes per tile: X = byte offset in the map",
+    "889489": "register (A low) as the index into the mode table",
+    "889496": "$8A: offset of the next free entry of the HDMA list",
+    "889503": "table address",
+    "889506": "table bank (A high)",
+    "889510": "enable the channel in the HDMAEN shadow, take the next channel bit",
+    "889516": "five bytes per entry"
+}

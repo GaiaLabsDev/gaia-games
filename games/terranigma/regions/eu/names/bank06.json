@@ -1,4 +1,5 @@
 {
+    "426416": "Multiply8x8",
     "426550": "RandomNext",
     "426942": "LzUnpack",
     "427193": "LzUnpackRamOrVram",
@@ -15,5 +16,8 @@
     "430085": "MapMetaReadByte",
     "430096": "MapMetaStart",
     "430124": "MapMetaGoto",
-    "430311": "MapMetaReadPointer"
+    "430311": "MapMetaReadPointer",
+    "452660": "DmaToVramModeF1",
+    "452702": "DmaToVramModeF3",
+    "452756": "CopyMemoryMvn"
 }

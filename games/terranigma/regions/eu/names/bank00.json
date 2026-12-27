@@ -269,6 +269,7 @@
     "50055": "ActorProbeEast",
     "50447": "ProbePlayerTile",
     "53455": "MoveActorWithCollision",
+    "53883": "NoHitMovingUp",
     "53909": "CollideMovingUp",
     "54246": "SlideRightOnUpHit",
     "54257": "SlideLeftOnUpHit",

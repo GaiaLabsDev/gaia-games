@@ -3,6 +3,6 @@
     "chunk_2D8000": "Not read yet. Its Binary parts, by how the bytes look:\nbinary_2D8000 (2894 bytes): a table of 3 word offsets from the part's start, then the records they lead to.\nbinary_2DE8FA (2280 bytes): a table of 13 word offsets from the part's start, then the records they lead to.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
     "filler_2D6A00": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it.",
     "map_palettes": "Palettes of the maps: the map metadata streams load rows from here with map_meta_palette commands (offsets such as +600, +840, +9C0 are shared by many maps).",
-    "palette_2D6951": "A palette of 16 colours (32 bytes) that code at $06:DFxx (after unpacking packed_2D30CD) copies to $7F:07E0, the last palette slot, through code_06E894.",
-    "palettes_2D6811": "Ten palettes of 16 colours (32 bytes each). Code of bank 06 (lz_unpack_map_meta, $06:B3xx-$06:BFxx) loads one at +0, +$20, ... +$120 to $7F:0600 through code_06E894, each with its own scene setup."
+    "palette_2D6951": "A palette of 16 colours (32 bytes) that code at $06:DFxx (after unpacking packed_2D30CD) copies to $7F:07E0, the last palette slot, through CopyMemoryMvn.",
+    "palettes_2D6811": "Ten palettes of 16 colours (32 bytes each). Code of bank 06 (lz_unpack_map_meta, $06:B3xx-$06:BFxx) loads one at +0, +$20, ... +$120 to $7F:0600 through CopyMemoryMvn, each with its own scene setup."
 }

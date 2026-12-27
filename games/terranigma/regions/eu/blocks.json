@@ -261,7 +261,7 @@
                 "MoveActorWithCollision": { "start": 53455, "end": 53719, "type": "Code" },
                 "code_00D1D7": { "start": 53719, "end": 53755, "type": "Code" },
                 "binary_00D1FB": { "start": 53755, "end": 53883, "type": "&Code" },
-                "code_00D27B": { "start": 53883, "end": 53885, "type": "Code" },
+                "NoHitMovingUp": { "start": 53883, "end": 53885, "type": "Code" },
                 "code_00D27D": { "start": 53885, "end": 53909, "type": "Code" },
                 "CollideMovingUp": { "start": 53909, "end": 53988, "type": "Code" },
                 "code_00D2E4": { "start": 53988, "end": 53991, "type": "Code" },
@@ -750,7 +750,7 @@
             "parts": {
                 "code_068000": { "start": 425984, "end": 426360, "type": "Code" },
                 "code_068178": { "start": 426360, "end": 426416, "type": "Code" },
-                "code_0681B0": { "start": 426416, "end": 426689, "type": "Code" },
+                "Multiply8x8": { "start": 426416, "end": 426689, "type": "Code" },
                 "word_0682C1": { "start": 426689, "end": 426731, "type": "Word" },
                 "code_0682EB": { "start": 426731, "end": 426822, "type": "Code" },
                 "code_068346": { "start": 426822, "end": 426839, "type": "Code" },
