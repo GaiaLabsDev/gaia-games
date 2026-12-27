@@ -169,7 +169,7 @@
     "1313716": "SaveSlotInput2: up and down between the empty lines (the target)",
     "1313726": "a file chosen: the cursor drawn once more (+$37 = 0) and the next menu started (MenuChildStart)",
     "1313762": "two lines: Copy and Quit",
-    "1313768": "in the window windows_140C98",
+    "1313768": "in the window copy_confirm_window",
     "1313781": "copy_confirm_menu",
     "1313794": "Copy: SaveCopyConfirmed, Quit: SaveCopyQuit",
     "1313809": "opened, drawn and uploaded",

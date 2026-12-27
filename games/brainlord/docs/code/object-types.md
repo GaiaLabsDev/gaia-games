@@ -24,8 +24,8 @@ Stat pointers: `enemy_stat_ptrs` (`$C6:0084`, 81 long pointers, entry 0 is not a
 | +2 | Word | gold, added by `GoldAdd` to the 24-bit total at `$0374` (cap 9,999,999) | read at death |
 | +4 | Byte | which cell properties stop it (`$D0`, `$10` or 0) | object +`$71` |
 | +5 | Byte | not known | object +`$7C` |
-| +6 | low nibble | hit sound, an index into `enemy_hit_sounds_032CA3` | object +`$3E`, high nibble |
-| +7 | low nibble | death sound, an index into `enemy_death_sounds_032C92` | object +`$3E`, low nibble |
+| +6 | low nibble | hit sound, an index into `enemy_hit_sounds` | object +`$3E`, high nibble |
+| +7 | low nibble | death sound, an index into `enemy_death_sounds` | object +`$3E`, low nibble |
 | +8 | Word | speed table in bank `$D4`: 16 directions × X and Y speed ([actor-system.md](actor-system.md)); 2 in unused records | object +`$7A` |
 
 `EnemyDie` (`$C2:F226`) plays the death (graphics `$D3:0400`), then the spawn record's drop byte decides: 0, or a drop whose flag 700 + id is already set, gives the gold only.
