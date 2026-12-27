@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "f1d925cead6570e34cfa9ced8a9d1545727a56df",
+  "folder": "240e308557e5a6dc9f198ab78275eadc79062dc0",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -24,8 +24,8 @@
     "ofUnits": 10833,
     "code": {"bytes":80067,"of":199027},
     "data": {"bytes":1185235,"of":1329336},
-    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":666},
-    "thin": 522,
+    "missing": {"name":2614,"note":3559,"thinNote":903,"comments":665},
+    "thin": 523,
     "onlyName": 40,
     "through": {"pieces":21,"leaves":1750,"records":1572,"texts":104},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
@@ -436,6 +436,7 @@
       {"name":"AttackSwordEndStep","at":32125,"bytes":161,"why":"the note has 10 word(s), the floor is 15","refs":2},
       {"name":"PlayerCellUnderTestSubObject","at":33093,"bytes":160,"why":"the note has 8 word(s), the floor is 15","refs":2},
       {"name":"BossIceCastleSpawnCopyObject","at":1350239,"bytes":160,"why":"the note has 4 word(s), the floor is 15","refs":2},
+      {"name":"ItemEffectsMapBitsBuild","at":47290,"bytes":159,"why":"the note has 14 word(s), the floor is 15","refs":1},
       {"name":"AttackBareHandsStep","at":29567,"bytes":157,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"BossIceCastleSpawnAtPlayerObject","at":1349981,"bytes":157,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"MenuInput","at":12916,"bytes":153,"why":"the note has 11 word(s), the floor is 15","refs":3},
@@ -506,8 +507,7 @@
       {"name":"SpellMagicMissileSpawnObject","at":252019,"bytes":91,"why":"the note has 4 word(s), the floor is 15","refs":2},
       {"name":"TextDrawChar","at":183644,"bytes":90,"why":"the note has 6 word(s), the floor is 15","refs":2},
       {"name":"ShowConnectedBlank","at":209059,"bytes":90,"why":"the note has 6 word(s), the floor is 15","refs":1},
-      {"name":"SaveDataNameEntryInput","at":1311153,"bytes":90,"why":"the note has 14 word(s), the floor is 15","refs":2},
-      {"name":"ItemPageWindowOpen","at":141973,"bytes":88,"why":"the note has 7 word(s), the floor is 15","refs":3}
+      {"name":"SaveDataNameEntryInput","at":1311153,"bytes":90,"why":"the note has 14 word(s), the floor is 15","refs":2}
     ],
     "onlyName": [
       {"name":"spritegfx_0FE000","at":1040384,"bytes":8192,"why":"no name of its own","refs":29},
