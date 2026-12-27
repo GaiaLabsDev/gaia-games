@@ -1048,15 +1048,13 @@
                 "code_11CC25": { "start": 1166373, "end": 1166892, "type": "Code" },
                 "text_11CE2C": { "start": 1166892, "end": 1166904, "type": "Text" },
                 "code_11CE38": { "start": 1166904, "end": 1167123, "type": "Code" },
-                "binary_11CF13": { "start": 1167123, "end": 1167360, "type": "Binary" },
                 "text_pointer_table": { "start": 1167360, "end": 1176366, "type": "TextRef" },
                 "text_pairs": { "start": 1176366, "end": 1176494, "type": "Binary" },
                 "text_chars": { "start": 1176494, "end": 1176558, "type": "Binary" },
                 "text_word_offsets": { "start": 1176558, "end": 1176684, "type": "Binary" },
                 "text_long_word_offsets": { "start": 1176684, "end": 1177196, "type": "Binary" },
                 "text_words": { "start": 1177196, "end": 1177557, "type": "Text" },
-                "text_long_words": { "start": 1177557, "end": 1179272, "type": "Text" },
-                "binary_11FE88": { "start": 1179272, "end": 1179648, "type": "Binary" }
+                "text_long_words": { "start": 1177557, "end": 1179272, "type": "Text" }
             }
         },
         "chunk_128000": {
@@ -1413,8 +1411,7 @@
         },
         "chunk_180000": {
             "parts": {
-                "binary_180000": { "start": 1572864, "end": 1591662, "type": "SmallSpriteTileRef" },
-                "binary_18496E": { "start": 1591662, "end": 1605632, "type": "Binary" }
+                "binary_180000": { "start": 1572864, "end": 1591659, "type": "SmallSpriteTileRef" }
             }
         },
         "chunk_188000": {

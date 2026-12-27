@@ -509,7 +509,10 @@
             "binary_2E4E60": {"start":3034720,"end":3047424,"type":"MapTilePieces"},
             "binary_2E8000": {"start":3047424,"end":3080192,"type":"MapTilePieces"},
             "binary_2F0000": {"start":3080192,"end":3112960,"type":"MapTilePieces"},
-            "binary_2F8000": {"start":3112960,"end":3145728,"type":"MapTilePieces"}
+            "binary_2F8000": {"start":3112960,"end":3145728,"type":"MapTilePieces"},
+            "binary_18496B": {"start":1591659,"end":1605632,"type":"MapTilePieces"},
+            "binary_11CF13": {"start":1167123,"end":1167360,"type":"MapTilePieces"},
+            "binary_11FE88": {"start":1179272,"end":1179648,"type":"MapTilePieces"}
         }
     }
 }
