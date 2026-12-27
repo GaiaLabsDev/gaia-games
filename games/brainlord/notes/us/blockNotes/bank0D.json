@@ -1,3 +1,4 @@
 {
+    "hunchback_gfx": "Sprite tiles of the enemy hunchback, 4 bpp, 16 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $20, $2A, $40, $41, which SpawnHunchback, SpawnHunchback2, SpawnArenaHunchbackA, SpawnArenaHunchbackB pass to it.",
     "ruins_rooms_gfx": "Room tiles, 4 bpp, 28 KB: the four 8 KB sets of the Abell Ruins rooms (ruins_1 to ruins_4, and the boss room the first two). +$6000 is also the fourth set of the Droog rooms and of worm_room. room_buffer_routines reads +$1180, and tile_upload records copy rows at +$4180-$6980 for animated tiles."
 }

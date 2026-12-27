@@ -1,3 +1,9 @@
 {
-    "enemy_death_smoke_gfx": "Sprite tiles of the smoke puff a dying enemy leaves (enemy_die_smoke_anim), one sheet of 1 KB, loaded by EnemyDie (enemy_drops.asm) and ObjectHelpersGfxAlloc."
+    "armored_giant_gfx": "Sprite tiles of the enemy armored giant, 4 bpp, 24 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $19, $30, $46, $47, which SpawnArmoredGiant, SpawnArmoredGiant2, SpawnArenaArmoredGiantA, SpawnArenaArmoredGiantB pass to it.",
+    "blue_bat_gfx": "Sprite tiles of the enemy blue bat, 4 bpp, 1 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $06, which SpawnBlueBat passes to it.",
+    "enemy_death_smoke_gfx": "Sprite tiles of the smoke puff a dying enemy leaves (enemy_die_smoke_anim), one sheet of 1 KB, loaded by EnemyDie (enemy_drops.asm) and ObjectHelpersGfxAlloc.",
+    "giant_skeleton_gfx": "Sprite tiles of the enemy giant skeleton, 4 bpp, 21 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $15, which SpawnGiantSkeleton passes to it.",
+    "knife_fighter_gfx": "Sprite tiles of the enemy knife fighter, 4 bpp, 6 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $1F, $3E, $3F, which SpawnKnifeFighter, SpawnArenaKnifeFighterA, SpawnArenaKnifeFighterB pass to it.",
+    "scorpion_gfx": "Sprite tiles of the enemy scorpion, 4 bpp, 9 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $08, $2D, which SpawnScorpion, SpawnScorpion2 pass to it. Other readers: +$2000 BossEndExplosionSpawner (boss_tower_of_light.asm).",
+    "tornado_gfx": "Sprite tiles of the enemy tornado, 4 bpp, 2 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $0D, which SpawnTornado passes to it."
 }

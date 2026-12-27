@@ -1,5 +1,8 @@
 {
     "ice_castle_boss_gfx": "Sprite tiles of the Ice Castle boss, 4 bpp, 5 KB: BossIceCastleObject loads the sheets +$0000 to +$0C00, and EyeUnusedObject (eye.asm, an object nothing spawns) names the last one, +$1000.",
+    "pig_drummer_gfx": "Sprite tiles of the enemy pig drummer, 4 bpp, 12 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $17, $22, $2E, $3C, $3D, which SpawnPigDrummer, SpawnPigDrummer2, SpawnPigDrummer3, SpawnArenaPigDrummerA, SpawnArenaPigDrummerB pass to it.",
+    "round_spinner_gfx": "Sprite tiles of the enemy round spinner, 4 bpp, 2 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $25, which SpawnRoundSpinner passes to it.",
+    "skeleton_gfx": "Sprite tiles of the enemy skeleton, 4 bpp, 11 KB. EnemyInit loads it through enemy_graphics_03375E for enemy ids $23, $31, which SpawnSkeleton, SpawnSkeleton2 pass to it.",
     "sound_tables": "Header, sets, instruments and sample table of the sound package.\n$C4:89A4-$C4:9BBD: 75 data parts.\n\nUsed from other blocks:\n- sound_header: sound_upload\n\nSee docs/code/sound.md.",
     "sound_upload": "Upload to the sound CPU.\n$C4:8000-$C4:89A3: 52 routines, 2 data parts.\n\nUsed from other blocks:\n- SoundCall: sound_manager\n\nSee docs/code/sound.md, docs/code/text.md."
 }

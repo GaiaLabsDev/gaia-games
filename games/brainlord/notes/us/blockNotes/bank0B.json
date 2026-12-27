@@ -1,3 +1,4 @@
 {
+    "harpy_gfx": "Sprite tiles of the enemy harpy, 4 bpp, 9 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $1B, which SpawnHarpy passes to it. Other readers: +$C00 character_looks_050B79 (character_looks.asm); +$1800 character_looks_050B79 (character_looks.asm).",
     "raw_0BD800": "Raw bytes, no reader known.\n$CB:D800-$CB:DBFF: 1 data part."
 }

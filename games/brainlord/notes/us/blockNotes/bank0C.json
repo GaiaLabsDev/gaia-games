@@ -1,0 +1,3 @@
+{
+    "giant_beetle_gfx": "Sprite tiles of the enemy giant beetle, 4 bpp, 7 KB. EnemyInit loads it through enemy_graphics_03375E for enemy id $0C, which SpawnGiantBeetle passes to it. Other readers: +$1800 BossPlatinumShrineShotGfxAlloc (boss_platinum_shrine.asm)."
+}
