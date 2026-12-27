@@ -295,7 +295,7 @@
     "mc_npc_maid_medical_herb_give": "'See? I have the ability to read peoples' minds...' and a Medical Herb (item $38, sound $5E).",
     "mc_npc_maid_medical_herb_released": "Waits for the hero on tile ($39,$2F), then the question; no puff, no talk handler.",
     "mc_npc_maid_medical_herb_still_on_tile": "The hero is still on the tile: nothing this frame.",
-    "mc_npc_maid_medical_herb_wait_off_tile": "After the question: waits until the hero leaves the tile.",
+    "mc_npc_maid_medical_herb_wait_off_tile": "After the maid's Medical Herb question, whatever the answer: while the hero still stands on tile ($39,$2F) COP 0D goes to ..._still_on_tile; once he leaves it, mc_npc_maid_medical_herb_released.",
     "mc_npc_maid_music_listener": "A maid who thinks about music (switch $17E).\n\nWhen: placement script (type $26, tile ($09,$2C)); COP 3B holds her until lair record $17E (2 Bronze Robots of location $6B, gate word $0167) is released.\nSees: puff, blocked tiles, talk: 'Music is really strange. The same music sometimes sounds very wonderful when I am happy and sad when I am depressed.'\nWhy: the walkthrough: 'The southern one has some more Red Knights while the northern one has some Bronze Robots. Respectively, you'll release Queen Magridd and a maid.'\nIn: X = D = slot $11.\nOut: RTL.\nClobbers: A.",
     "mc_npc_maid_music_listener_appear": "Released: Appears when its lair is free (puff, tiles blocked, talk handler) and stands.",
     "mc_npc_maid_music_listener_talk": "'Music is really strange. The same music sometimes sounds very wonderful...'",
