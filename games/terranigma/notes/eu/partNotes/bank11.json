@@ -1,12 +1,10 @@
 {
     "binary_117FE2": "The last 30 bytes before $11:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_11815C": "101 bytes of $00 between two routines: unused space.",
     "binary_119F62": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
     "binary_11D286": "1 bytes of $D4.",
     "binary_11E1CB": "1 bytes of $D4.",
     "binary_11E675": "1 bytes of $D4.",
     "binary_11F036": "1 bytes of $D4.",
-    "binary_11F198": "32 bytes of $FF between two routines: unused space.",
     "binary_11F514": "1 bytes of $D4.",
     "binary_11FA5D": "1 bytes of $D3.",
     "binary_11FAD9": "Script commands that nothing found calls, with data or dialog between them; decoded from its start it stops early (blob-split.mjs). Settle: what jumps into it, or a GaiaMesen trace of the scene it belongs to.",
