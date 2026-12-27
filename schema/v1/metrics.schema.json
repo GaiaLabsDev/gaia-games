@@ -386,7 +386,7 @@
           "minimum": 0
         },
         "through": {
-          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10)",
+          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10) or, with a name of their own, any documented unit refers to (blazer-R9), data with a generated name that only documented data units reach (parents, brainlord-F15; absent before 2026-12-27)",
           "type": "object",
           "properties": {
             "pieces": {
@@ -402,6 +402,10 @@
               "minimum": 0
             },
             "texts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "parents": {
               "type": "integer",
               "minimum": 0
             }
