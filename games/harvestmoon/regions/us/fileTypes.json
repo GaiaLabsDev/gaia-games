@@ -6,5 +6,6 @@
   "PackedMap": { "extension": "lzm", "type": "Tilemap", "compressed": true, "compression": "HarvestMoonLZSS" },
   "Map": { "extension": "map", "type": "Tilemap" },
   "Graphics2bpp": { "extension": "chr2", "type": "Bitmap", "view": { "codec": "snes-planar", "bpp": 2 } },
-  "Packed": { "extension": "lzb", "type": "Binary", "compressed": true, "compression": "HarvestMoonLZSS" }
+  "Packed": { "extension": "lzb", "type": "Binary", "compressed": true, "compression": "HarvestMoonLZSS" },
+  "Palette": { "extension": "pal", "type": "Palette", "view": { "codec": "bgr555" } }
 }
