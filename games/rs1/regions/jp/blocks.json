@@ -1348,7 +1348,7 @@
                 "event_script_2nd_0E": { "start": 953468, "end": 956405, "type": "event_script" },
                 "event_script_jump_table": { "start": 956405, "end": 956577, "type": "&event_script" },
                 "event_effect_weapon_attack": { "start": 956577, "end": 963378, "type": "event_script" },
-                "event_script_0EB332": { "start": 963378, "end": 963785, "type": "event_script" },
+                "event_party_hp_add": { "start": 963378, "end": 963785, "type": "event_script" },
                 "event_script_dungeon_beast_overlay": { "start": 963785, "end": 964027, "type": "event_script" },
                 "event_script_unreferenced_9": { "start": 964027, "end": 964123, "type": "event_script" },
                 "event_script_unreferenced_10": { "start": 964123, "end": 964281, "type": "event_script" },
