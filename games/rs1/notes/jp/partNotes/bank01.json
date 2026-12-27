@@ -327,7 +327,7 @@
     "MapBufferShiftLeft": "Moves the map in mapBuffer left by A columns: the whole buffer as one stream of words (MemCopy of $800 - A x 2 bytes), so each row takes the first words of the row below.",
     "MapBufferShiftRight": "Moves the map in mapBuffer right by A columns, the whole buffer as one stream of words (MemCopyBackward), so each row takes the last words of the row above.",
     "MapBufferShiftUp": "Moves the 32 x 32 map in mapBuffer up by A rows (MemCopy of $800 - A x $40 bytes). The rows that come free at the bottom keep their old words.",
-    "MapBufferUpload": "Queues the whole map buffer for VRAM: a transfer entry (AllocTransferEntry, kind 1) of $800 bytes from $7F:mapBuffer to VRAM word $4800 (CommitTransferEntry).",
+    "MapBufferUpload": "Queues the whole map buffer for VRAM: a transfer entry (AllocTransferEntry, kind 3, DMA mode 1) of $800 bytes from $7F:mapBuffer to VRAM word $4800 (CommitTransferEntry).",
     "MapFillTiles": "As MapPlaceTiles, but writes the same word A into every set cell, without the count and the priority bit.",
     "MapLayerFree": "Gives mapBuffer and windowViewSlots back to the heap.",
     "MapLayerInit": "Sets up the map layer: takes the map buffer ($800 bytes, mapBuffer) and windowViewSlots ($50 bytes) from the heap, cleared; queues two transfers of type 9 from data_02CBDE (VRAM $0000, $20 bytes, and VRAM $4800, $1000 bytes); takes palette 3 as mapLayerPalette, fills it from map_layer_palette_init and queues it; clears unknown820F.",
