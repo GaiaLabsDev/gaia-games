@@ -1,4 +1,6 @@
 {
+    "2876": "bit_masks",
+    "3161": "ScreenPresetApply",
     "10158": "SceneHeaderReadByte",
     "10182": "SceneLoadFromHeader",
     "10856": "scene_size_words_1A"

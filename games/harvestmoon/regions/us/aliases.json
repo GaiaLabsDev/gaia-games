@@ -141,6 +141,8 @@
     "binary_1310A6": "map_1310A6",
     "binary_1314EE": "map_1314EE",
     "binary_131996": "map_131996",
+    "byte_000B3C": "bit_masks",
+    "code_000C59": "ScreenPresetApply",
     "code_0027AE": "SceneHeaderReadByte",
     "code_0027C6": "SceneLoadFromHeader",
     "word_002A68": "scene_size_words_1A"
