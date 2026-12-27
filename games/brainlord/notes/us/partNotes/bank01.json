@@ -77,7 +77,7 @@
     "DebugMenuLevel": "Page Level.",
     "DebugMenuLevelCloseBack": "Debug menu, Level page: closes its window and goes back to the menu before it with MenuBack. Reached from DebugMenuLevelStep, on the cancel button.",
     "DebugMenuLevelStep": "Next step of DebugMenuLevel.",
-    "DebugMenuMemory": "Page Memory: shows memory from the address debug_memory_address.",
+    "DebugMenuMemory": "Page Memory of the debug menu: opens the window window_defs+$122 with the address line debug_address_menu; with an address in debug_memory_address it shows its line of 16 bytes and goes on in DebugMenuMemoryStep, without one DebugMenuMemoryObject runs in the object at $0800 to take it.",
     "DebugMenuMemoryCloseBack": "Clears the memory address, closes the memory window (window_defs+122) and goes back.",
     "DebugMenuMemoryCloseLeave2": "Leaves the memory viewer of the debug menu: closes its window (window_defs+122) and sets MenuLeave2 as the menu handler, which closes the menus below it.",
     "DebugMenuMemoryObject": "Object that DebugMenuMemory starts in slot $0800: opens the memory viewer's window (window_defs+118) and hands over to DebugMemoryDraw, which shows the memory bytes.",

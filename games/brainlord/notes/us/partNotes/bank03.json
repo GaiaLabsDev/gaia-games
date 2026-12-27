@@ -649,7 +649,7 @@
     "SpellIce": "Magic $0A.",
     "SpellIceObject": "Shot of magic $0A, spawned by SpellIce: takes its magic attack, its animation, speeds and start offsets by the hero's facing from ice_anims and the ice_spell tables, and sound $2E; then flies, changes the cells it passes (SpellIceCellChange), and ends at a wall, a hit or the screen edge with spell_second_anim.",
     "SpellImpulse": "Magic 6.",
-    "SpellImpulseObject": "Object spawned by SpellImpulse.",
+    "SpellImpulseObject": "Shot of magic 6, spawned by SpellImpulse: a speed from impulse_speeds and a start offset for its direction, then it spawns its other part (SpellSpawnD1B1) and waits; it is deleted once that part has set +$50 again.",
     "SpellLightning": "Magic 7 in spell_table_006D06: spawns SpellLightningObject and clears its +$37; the casting object deletes itself either way, also when no slot was free.",
     "SpellLightningObject": "Object spawned by SpellLightning.",
     "SpellMagicMissile": "Magic 8.",

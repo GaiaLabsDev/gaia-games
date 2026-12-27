@@ -252,7 +252,7 @@
     "chasing_boulder_push_steps": "As boulder_push_steps, but $10 pixels.",
     "ChasingBoulder": "Load event type $10: a boulder that slides towards the player. Spawns an object with the handler ChasingBoulderGfxShare in a slot from $80 on and sets it up from its record with ObjectSetFromRecord.",
     "ChasingBoulderDraw": "Draws the object.",
-    "ChasingBoulderGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
+    "ChasingBoulderGfxShare": "Start of a chasing boulder: shares the sheet boulder_gfx or deletes itself when there is no room, then palette $CE, flags $0104, push_block_anim, cell stop $D0, and waits in ChasingBoulderLineWait.",
     "ChasingBoulderLineWait": "A block that moves by itself: unless the joypad is locked, after +$64 frames, when the player is in line with it (ObjectInLine) and the spot that way is free, it slides towards the player (ChasingBoulderSlide).",
     "ChasingBoulderMoveEnd": "End of the chasing boulder's move: puts back the position from before the test move; a player within 8 pixels who is not hurt is pushed away from it (direction into +$30 of the player, player flags $22).",
     "ChasingBoulderSlide": "Slides while the spot ahead is free; when it stops, sound and push_block_anim, then waits again.",
