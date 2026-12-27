@@ -258,6 +258,7 @@
     "968485": "event_unit_byte1f_get",
     "968515": "event_unit_byte6a_get",
     "968931": "event_hit_status_clear",
+    "968979": "event_target_display_show",
     "969000": "event_unit_place_get",
     "969065": "event_unit_word68_get",
     "969080": "event_unit_cannot_move",

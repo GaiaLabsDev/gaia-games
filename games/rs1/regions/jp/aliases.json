@@ -578,6 +578,7 @@
     "event_script_0EC725": "event_unit_byte1f_get",
     "event_script_0EC743": "event_unit_byte6a_get",
     "event_script_0EC8E3": "event_hit_status_clear",
+    "event_script_0EC913": "event_target_display_show",
     "event_script_0EC928": "event_unit_place_get",
     "event_script_0EC969": "event_unit_word68_get",
     "event_script_0EC978": "event_unit_cannot_move",
