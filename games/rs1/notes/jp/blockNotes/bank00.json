@@ -3,7 +3,7 @@
     "battle_spell_menu": "The spell page of the battle menu: spell groups, the spells usable now with their uses left (SpellLinePrint), and the colours of targets while one is picked.",
     "battle_target_select": "Picks the target of an action in battle: a list of the party or the enemies in reach of the acting unit (PickPartyTarget, PickEnemyTarget).",
     "engine_boot": "Power-on and restart. Reset and SoftReset set up the CPU and the hardware, clear work RAM and the OAM shadow, set the default PPU registers and go to the title. Reset runs with the screen blanked.",
-    "engine_entry_jumps": "Jump table 1 of bank $00 at $00:8000-$8032, one JMP per entry. Then unwritten_008033 (205 bytes, use not known) up to $8100.",
+    "engine_entry_jumps": "Jump table 1 of bank $00 at $00:8000-$8032, one JMP per entry. Then entry_jumps_unwritten_tail (205 bytes, use not known) up to $8100.",
     "engine_far_jumps": "Jump stubs into bank $00 for code in other banks: text streams, popups, the map screen, the game start, fonts and windows.",
     "engine_frame_wait": "The frame wait of the main code: WaitFrame runs the per-frame services and waits for the NMI, WaitForButton waits for a key. Also the IRQ vector, which jumps to the display engine's IrqWrapper, and long entries for load, save and screen clearing.",
     "engine_joypad": "Joypads: ReadJoypads stores JOY1 and JOY2 each frame, and PadAutoRepeat makes the key repeat that menus and text read. SoftRestart, the L+R+Start+Select check, is never reached.",

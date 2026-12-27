@@ -79,7 +79,7 @@ monster_names (monster_name_table) holds the 10-byte enemy names that the text s
 - Where the battle runs: the code that reads the action at +$71-$74 and plays the turn.
 - What the four commands $7B-$7E are, and why $7B and $7C reuse the saved action at +$7B-$7D.
 - The meaning of the target kind bits beyond reach and side, and of the unit bytes +$0D and +$70 in full.
-- LabelPopupsShow reads its characters through a label printed as world_map_decoder.data_008E7F+181, which looks like a table that has no name of its own yet.
+- LabelPopupsShow reads its characters through a label printed as world_map_decoder.world_map_decoder_ff_fill+181, which looks like a table that has no name of its own yet.
 
 ## See also
 

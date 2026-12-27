@@ -9,7 +9,7 @@
                 "ClearOamShadow_FarJump": { "start": 36, "end": 45, "type": "Code" },
                 "LoadGame_FarJump": { "start": 45, "end": 48, "type": "Code" },
                 "SaveSlotChecksum_FarJump": { "start": 48, "end": 51, "type": "Code" },
-                "unwritten_008033": { "start": 51, "end": 256, "type": "Byte" }
+                "entry_jumps_unwritten_tail": { "start": 51, "end": 256, "type": "Byte" }
             }
         },
         "engine_boot": {
@@ -63,7 +63,7 @@
             "parts": {
                 "WaitForButton": { "start": 2232, "end": 2447, "type": "Code" },
                 "IrqHandler": { "start": 2447, "end": 2451, "type": "Code" },
-                "unwritten_008993": { "start": 2451, "end": 2816, "type": "Byte" }
+                "frame_wait_unwritten_tail": { "start": 2451, "end": 2816, "type": "Byte" }
             }
         },
         "window_hdma": {
@@ -78,7 +78,7 @@
             "direct": 4608,
             "parts": {
                 "WorldMapDecode": { "start": 3252, "end": 3711, "type": "Code" },
-                "data_008E7F": { "start": 3711, "end": 3840, "type": "Byte" },
+                "world_map_decoder_ff_fill": { "start": 3711, "end": 3840, "type": "Byte" },
                 "unread_page_8F00": { "start": 3840, "end": 4096, "type": "Byte" },
                 "fill_9280": { "start": 4736, "end": 4864, "type": "Byte" }
             }
@@ -101,7 +101,7 @@
             "direct": 4608,
             "parts": {
                 "FaceSlotsReset": { "start": 5334, "end": 5855, "type": "Code" },
-                "unwritten_0096DF": { "start": 5855, "end": 6144, "type": "Byte" }
+                "portraits_unwritten_tail": { "start": 5855, "end": 6144, "type": "Byte" }
             }
         },
         "engine_far_jumps": {
@@ -632,7 +632,7 @@
                 "MapTileAnim6": { "start": 62501, "end": 63966, "type": "Code" },
                 "MapTileAnimDmaA": { "start": 63966, "end": 64076, "type": "Code" },
                 "MapPaletteCycle": { "start": 64076, "end": 64178, "type": "Code" },
-                "unwritten_01FAB2": { "start": 64178, "end": 65216, "type": "Byte" },
+                "tile_animation_unwritten_tail": { "start": 64178, "end": 65216, "type": "Byte" },
                 "event_facing_from_party": { "start": 65216, "end": 65232, "type": "Byte" },
                 "event_facing_from_15f9": { "start": 65232, "end": 65248, "type": "Byte" },
                 "tile_anim_row_steps": { "start": 65248, "end": 65256, "type": "Byte" },
@@ -687,7 +687,7 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayObjectSoundCommand": { "start": 70674, "end": 70893, "type": "Code" },
-                "data_0294ED": { "start": 70893, "end": 70914, "type": "Byte" },
+                "display_colour_unread_tail": { "start": 70893, "end": 70914, "type": "Byte" },
                 "DisplayObjectOp_TimedSpawnLoop": { "start": 70914, "end": 71626, "type": "Code" }
             }
         },
@@ -885,7 +885,7 @@
         "window_tiles": {
             "scene": "display_objects",
             "parts": {
-                "data_02CBDE": { "start": 84958, "end": 84962, "type": "Word" },
+                "window_fill_zero_words": { "start": 84958, "end": 84962, "type": "Word" },
                 "MapLayerInit": { "start": 84994, "end": 85177, "type": "Code" },
                 "MapLayerFree": { "start": 85177, "end": 85212, "type": "Code" },
                 "BitReverse8_Alt": { "start": 85212, "end": 87481, "type": "Code" },
@@ -1012,7 +1012,7 @@
         "window_shape_data": {
             "scene": "text",
             "parts": {
-                "data_039DF3": { "start": 105971, "end": 106496, "type": "Byte" },
+                "window_shape_unwritten_tail": { "start": 105971, "end": 106496, "type": "Byte" },
                 "balloon_styles": { "start": 106496, "end": 106768, "type": "balloon-style" },
                 "unread_a110": { "start": 106768, "end": 107008, "type": "Byte" },
                 "window_shape_lists": { "start": 107008, "end": 107060, "type": "window_shape_style" },
@@ -1065,7 +1065,7 @@
         "ending_tiles": {
             "scene": "ending",
             "parts": {
-                "title_data_fde0": { "start": 130528, "end": 130976, "type": "Byte" }
+                "ending_bg_tile_bytes": { "start": 130528, "end": 130976, "type": "Byte" }
             }
         },
         "audio_service": {
@@ -1080,7 +1080,7 @@
         "audio_tables": {
             "scene": "audio",
             "parts": {
-                "data_04C74F": { "start": 149327, "end": 149504, "type": "Byte" },
+                "spc_upload_unwritten_tail": { "start": 149327, "end": 149504, "type": "Byte" },
                 "audio_sequence_pointers": { "start": 149504, "end": 149696, "type": "audio-pointer" },
                 "audio_sample_pointers": { "start": 149696, "end": 149888, "type": "audio-pointer" },
                 "song_sample_ids": { "start": 149888, "end": 151936, "type": "song_samples" },
@@ -1092,7 +1092,7 @@
         "sprite_frame_table": {
             "scene": "display_objects",
             "parts": {
-                "data_09A875": { "start": 305269, "end": 306176, "type": "Byte" },
+                "audio_end_unwritten_tail": { "start": 305269, "end": 306176, "type": "Byte" },
                 "service_texts": { "start": 306176, "end": 306944, "type": "service-texts" },
                 "shop_stock": { "start": 306944, "end": 307200, "type": "shop-stock" },
                 "sprite_frame_pointers": { "start": 307200, "end": 307410, "type": "&sprite_frame" },
@@ -1197,7 +1197,7 @@
             "scene": "display_objects",
             "parts": {
                 "BattleUnitsInit_Entry": { "start": 323406, "end": 324987, "type": "Code" },
-                "unwritten_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
+                "battle_units_unwritten_tail": { "start": 324987, "end": 326912, "type": "Byte" },
                 "sprite_layouts": { "start": 326912, "end": 327072, "type": "sprite-layout-3x3" },
                 "view_layout_index": { "start": 327072, "end": 327200, "type": "Byte" },
                 "view_sprite_layouts": { "start": 327200, "end": 327680, "type": "sprite-layout-3x3" }
@@ -1319,7 +1319,7 @@
                 "event_script_pool": { "start": 950352, "end": 953468, "type": "event_script" },
                 "event_script_2nd_0E": { "start": 953468, "end": 956405, "type": "event_script" },
                 "event_script_jump_table": { "start": 956405, "end": 956409, "type": "&event_script" },
-                "data_1D97F9": { "start": 956409, "end": 956577, "type": "&event_script" },
+                "event_script_list_1d": { "start": 956409, "end": 956577, "type": "&event_script" },
                 "event_script_0E98A1": { "start": 956577, "end": 963378, "type": "event_script" },
                 "event_script_0EB332": { "start": 963378, "end": 963785, "type": "event_script" },
                 "event_script_dungeon_beast_overlay": { "start": 963785, "end": 964027, "type": "event_script" },
@@ -1364,8 +1364,8 @@
                 "data_1DC509": { "start": 967945, "end": 967984, "type": "Byte" },
                 "event_script_0EC530": { "start": 967984, "end": 968011, "type": "event_script" },
                 "event_unit_status_get": { "start": 968011, "end": 968270, "type": "event_script" },
-                "data_1DC64E": { "start": 968270, "end": 968277, "type": "Byte" },
-                "event_script_0EC655": { "start": 968277, "end": 973049, "type": "event_script" },
+                "event_unread_bytes_c64e": { "start": 968270, "end": 968277, "type": "Byte" },
+                "event_unit_word71_get": { "start": 968277, "end": 973049, "type": "event_script" },
                 "data_1DD8F9": { "start": 973049, "end": 973056, "type": "Byte" }
             }
         },
@@ -1429,9 +1429,9 @@
                 "display_object_aux_views": { "start": 995848, "end": 996328, "type": "Byte" },
                 "battle_sprite_records_a": { "start": 996328, "end": 997032, "type": "battle_sprite_record" },
                 "battle_sprite_records_b": { "start": 997032, "end": 997732, "type": "battle_sprite_record_large" },
-                "data_1EB964": { "start": 997732, "end": 997736, "type": "Byte" },
+                "battle_sprite_records_zero_head": { "start": 997732, "end": 997736, "type": "Byte" },
                 "battle_sprite_records_c": { "start": 997736, "end": 998671, "type": "battle_sprite_record" },
-                "data_1EBD0F": { "start": 998671, "end": 998696, "type": "Byte" },
+                "battle_sprite_records_zero_gap": { "start": 998671, "end": 998696, "type": "Byte" },
                 "tile_masks_8x8": { "start": 998696, "end": 998888, "type": "tile-mask-8x8" }
             }
         },
