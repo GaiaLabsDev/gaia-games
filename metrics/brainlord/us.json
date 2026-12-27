@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "df6561993e74de804ad4d04dea187605f884d32c",
+  "folder": "c3b90bb7e005bc8433a405bb22858151265bb9bc",
   "core": {"version":"1.1.0","build":"692b5317"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
@@ -18,16 +18,16 @@
   "verified": {"bytes":1510499,"byTrace":73834,"byReference":1419367,"byCheck":5010,"byReview":12288,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1354119,
+    "bytes": 1355554,
     "of": 1528363,
-    "units": 7015,
+    "units": 7092,
     "ofUnits": 10833,
     "code": {"bytes":108459,"of":199027},
-    "data": {"bytes":1245660,"of":1329336},
-    "missing": {"name":2253,"note":3131,"thinNote":375,"comments":662},
+    "data": {"bytes":1247095,"of":1329336},
+    "missing": {"name":2198,"note":3054,"thinNote":375,"comments":662},
     "thin": 1,
     "onlyName": 8,
-    "through": {"pieces":30,"leaves":1892,"records":1775,"texts":124},
+    "through": {"pieces":30,"leaves":1892,"records":1806,"texts":124},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":7142,"of":10500},
     "described": {"blocks":172,"ofBlocks":172,"routines":2535,"ofRoutines":2538},
@@ -35,7 +35,7 @@
   },
   "agreement": null,
   "groups": {
-    "actors": {"bytes":30459,"mapped":30459,"verified":30030,"named":456,"of":920,"noted":194,"routines":194,"reviewed":0,"parts":203,"unnamedRefs":713,"documented":15492},
+    "actors": {"bytes":30459,"mapped":30459,"verified":30030,"named":456,"of":920,"noted":194,"routines":194,"reviewed":0,"parts":203,"unnamedRefs":713,"documented":16927},
     "arcs": {"bytes":29914,"mapped":29914,"verified":29914,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":29914},
     "castle": {"bytes":24952,"mapped":24937,"verified":24914,"named":150,"of":414,"noted":96,"routines":96,"reviewed":0,"parts":91,"unnamedRefs":287,"documented":15196},
     "droog": {"bytes":21862,"mapped":21862,"verified":21704,"named":109,"of":166,"noted":52,"routines":52,"reviewed":0,"parts":54,"unnamedRefs":97,"documented":17424},
@@ -369,7 +369,6 @@
       {"name":"frame_def_036AC6","at":223942,"bytes":26,"why":"no name of its own; no part note","refs":4},
       {"name":"frame_def_003439","at":13369,"bytes":21,"why":"no name of its own; no part note","refs":4},
       {"name":"frame_def_0039F3","at":14835,"bytes":21,"why":"no name of its own; no part note","refs":4},
-      {"name":"frame_def_034F6B","at":216939,"bytes":21,"why":"no name of its own; no part note","refs":4},
       {"name":"frame_def_039EE7","at":237287,"bytes":21,"why":"no name of its own; no part note","refs":4},
       {"name":"frame_def_039F56","at":237398,"bytes":21,"why":"no name of its own; no part note","refs":4},
       {"name":"frame_def_026260","at":156256,"bytes":16,"why":"no name of its own; no part note","refs":4},
@@ -405,7 +404,8 @@
       {"name":"frame_def_101178","at":1053048,"bytes":6,"why":"no name of its own; no part note","refs":4},
       {"name":"player_die_anim","at":23500,"bytes":5,"why":"no part note","refs":4},
       {"name":"mimic_chest_closed_anim","at":231736,"bytes":5,"why":"no part note","refs":4},
-      {"name":"stone_statue_anim","at":242736,"bytes":5,"why":"no part note","refs":4}
+      {"name":"stone_statue_anim","at":242736,"bytes":5,"why":"no part note","refs":4},
+      {"name":"word_free","at":1181045,"bytes":5,"why":"no part note","refs":4}
     ],
     "thinNotes": [
       {"name":"player_hit_box_by_direction","at":39926,"bytes":12,"why":"the note says little more than its label: 4 word(s) of its own, the floor is 5","refs":2}
