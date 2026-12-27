@@ -536,7 +536,7 @@
     "scorpion_shot_speeds": "X and Y speed of the scorpion's shot by direction (up, right, down, left): $1000 in 1/256 pixel.",
     "scorpion_shot_start_offsets": "X and Y offset from the scorpion at which its shot starts, by direction.",
     "ScorpionAnimByDirection": "Starts the animation of table $82 for the direction $60.",
-    "ScorpionFrame1": "Every frame: far away, jades, drawing, hits.",
+    "ScorpionFrame1": "The scorpion's frame handler: removed when far away, drawn, and on a hit it takes EnemyHitStep. On a new animation frame ScorpionStartIfPlayerInBox may start its attack; otherwise it wanders in four directions with a new animation on a turn. Then scorpion_body_box takes hits or hurts the player.",
     "ScorpionFrame2": "Every frame: far away, jades, drawing, hits.",
     "ScorpionHitTests": "Unless its hit timer runs: the magic, attack and shield checks, and hits the player when none of them hit it (the hit box is already set).",
     "ScorpionShotObject": "Object spawned by ScorpionSpawnShot: tile box scorpion_shot_tile_box, an animation by direction (+$60), moves unless a tile stops it, hits the player (scorpion_shot_hit_box) and is deleted off screen.",
