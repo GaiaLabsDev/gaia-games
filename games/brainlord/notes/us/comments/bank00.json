@@ -410,6 +410,7 @@
     "37309": "3-byte pointer by the direction from the table at D_arg_ptr2",
     "37333": "body animation",
     "37339": "no shield: PlayerNoShield",
+    "37346": "no shield animation",
     "37355": "else the shield animation from the table at D_arg_ptr3",
     "37391": "as third animation",
     "38254": "nothing happens to a hero with no HP left",
