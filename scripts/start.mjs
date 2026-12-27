@@ -16,6 +16,7 @@ import { metricsLine, readHistory, readReport } from './metrics.mjs';
 import { mustPass } from './results.mjs';
 import { answeredRequests, newChanges, parseRequests, toolChanges } from './requests.mjs';
 import { sanityLine } from './sanity.mjs';
+import { readRuns, slowerGateLine } from './timings.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
@@ -171,6 +172,7 @@ function state(root, id) {
     const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id), last = lastCommit(root, id);
     const show = path => relative(root, path).replaceAll('\\', '/');
     console.log(`\n${manifest.title}`);
+    const runs = readRuns(root, id);
     for (const region of Object.keys(manifest.regions)) {
         const report = readReport(root, id, region);
         const counts = last?.sanity?.[region];
@@ -181,6 +183,8 @@ function state(root, id) {
         if (layout) console.log(`       ${layout}`);
         const trend = trendLine(readHistory(root, id, region));
         if (trend) console.log(`       ${trend}`);
+        const slower = slowerGateLine(runs, id, region);
+        if (slower) console.log(`       ${slower}`);
         for (const line of nextByNumbers(id, region, report)) console.log(`       Next: ${line}`);
         const base = manifest.regions[region].extends, limits = portThresholds(readJson(join(root, 'metrics/settings.json')));
         if (base) {

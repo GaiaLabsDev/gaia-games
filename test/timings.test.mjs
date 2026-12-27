@@ -88,3 +88,12 @@ test('a child whose parent span is unknown goes below the root', () => {
     graft(root, [{ parent: '9-z.4', pid: 2, tree: span('node game.mjs', '2-b.0', 3, [span('test', '2-b.1', 5)]) }]);
     assert.deepEqual(names(root), ['node gate.mjs', ['gate'], ['node game.mjs', ['start-up'], ['test']]]);
 });
+
+test('npm start names a gate that took much longer than the ones before it', async () => {
+    const { slowerGateLine } = await import('../scripts/timings.mjs');
+    const gate = (s, region = 'us') => ({ command: 'gate', region, ok: true, tree: { wall: s * 1000 } });
+    assert.equal(slowerGateLine([gate(20), gate(22), gate(21)], 'iog', 'us'), null);
+    assert.match(slowerGateLine([gate(20), gate(22), gate(21), gate(40)], 'iog', 'us'), /last gate took 40 s, the ones before it 21 s/);
+    assert.equal(slowerGateLine([gate(2), gate(2), gate(2), gate(4)], 'iog', 'us'), null, '2 s more is noise');
+    assert.equal(slowerGateLine([gate(20), gate(22), gate(21), gate(40, 'jp')], 'iog', 'us'), null, 'another region');
+});

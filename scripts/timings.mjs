@@ -1,4 +1,5 @@
-// How long the steps of a command take: one JSON file per run in local/<game>/timings/, never committed.
+// How long the steps of a command take: one JSON file per run in local/<game>/timings/, never committed. These are
+// timings of the tools; the metrics (Mapped, accuracy, named, documented) are something else, in scripts/metrics.mjs.
 //
 //   npm run timings <game> [-- --runs=N] [--command=<gate|commit|test|snapshot>] [--region=<region>]
 //        the last N runs (3) of each command and region: the steps that take longest, their share of the run, CPU
@@ -257,6 +258,18 @@ export function readRuns(root, id) {
     return readdirSync(dir).filter(f => f.endsWith('.json')).sort().flatMap(f => {
         try { return [{ file: f, ...JSON.parse(readFileSync(join(dir, f), 'utf-8')) }]; } catch { return []; }
     });
+}
+
+/**
+ * For npm start: a line when the last gate of a region took much longer than the gates before it (half as long again,
+ * and 5 s more, than the median of the last five), or null
+ */
+export function slowerGateLine(runs, id, region) {
+    const gates = runs.filter(r => r.command === 'gate' && (r.region === region || r.region === 'all') && r.ok !== false);
+    if (gates.length < 3) return null;
+    const wall = r => r.tree.wall / 1000, last = gates.at(-1), before = median(gates.slice(-6, -1).map(wall));
+    if (!(wall(last) >= before * 1.5 && wall(last) - before >= 5)) return null;
+    return `Timings: the last gate took ${wall(last).toFixed(0)} s, the ones before it ${before.toFixed(0)} s. See where: npm run timings ${id} -- --command=gate. Slower tools: a friction entry with the slowest steps`;
 }
 
 /** The summary of the runs of one command and region: lines of text */
