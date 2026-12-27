@@ -362,5 +362,7 @@
     "126911": "digits A-F: tile = digit + $E8",
     "126920": "low nibble of the high byte to $77",
     "126933": "high nibble of the low byte to $76",
-    "126950": "low nibble of the low byte to $79"
+    "126950": "low nibble of the low byte to $79",
+    "126966": "first digit tile + $2200 into both maps",
+    "126987": "second digit the same"
 }
