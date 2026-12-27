@@ -78,7 +78,7 @@
     "DebugMenuLevelCloseBack": "Debug menu, Level page: closes its window and goes back to the menu before it with MenuBack. Reached from DebugMenuLevelStep, on the cancel button.",
     "DebugMenuLevelStep": "Input of the Level page of the debug menu: answers 4 and 2 close and leave (DebugMenuCloseLeave4_4, DebugMenuCloseLeave2_4), answer 1 waits, Cancel goes back (DebugMenuLevelCloseBack), and else the list input runs the chosen line.",
     "DebugMenuMemory": "Page Memory of the debug menu: opens the window window_defs+$122 with the address line debug_address_menu; with an address in debug_memory_address it shows its line of 16 bytes and goes on in DebugMenuMemoryStep, without one DebugMenuMemoryObject runs in the object at $0800 to take it.",
-    "DebugMenuMemoryCloseBack": "Clears the memory address, closes the memory window (window_defs+122) and goes back.",
+    "DebugMenuMemoryCloseBack": "Cancel on the memory page of the debug menu: clears the memory address, sets 1 line, closes the memory window (window_defs+$122), and goes back one level (MenuBack).",
     "DebugMenuMemoryCloseLeave2": "Leaves the memory viewer of the debug menu: closes its window (window_defs+122) and sets MenuLeave2 as the menu handler, which closes the menus below it.",
     "DebugMenuMemoryObject": "Object that DebugMenuMemory starts in slot $0800: opens the memory viewer's window (window_defs+118) and hands over to DebugMemoryDraw, which shows the memory bytes.",
     "DebugMenuMemoryStep": "Each frame of the memory page of the debug menu: cancel goes back, enter leaves; the cursor row picks an address $0600 plus $10 per row, which is kept in debug_memory_address, drawn as four hex digits, and the window is uploaded at once.",
