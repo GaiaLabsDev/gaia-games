@@ -1389,7 +1389,7 @@
                 "event_script_2nd_17": { "start": 967926, "end": 967935, "type": "event_script" },
                 "event_script_2nd_18": { "start": 967935, "end": 967945, "type": "event_script" },
                 "data_1DC509": { "start": 967945, "end": 967984, "type": "Byte" },
-                "event_script_0EC530": { "start": 967984, "end": 968011, "type": "event_script" },
+                "event_status_high_add_quiet": { "start": 967984, "end": 968011, "type": "event_script" },
                 "event_unit_status_get": { "start": 968011, "end": 968270, "type": "event_script" },
                 "event_unread_bytes_c64e": { "start": 968270, "end": 968277, "type": "Byte" },
                 "event_unit_word71_get": { "start": 968277, "end": 973049, "type": "event_script" },
