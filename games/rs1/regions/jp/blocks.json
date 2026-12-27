@@ -412,7 +412,10 @@
                 "FieldPadAXLR": { "start": 34500, "end": 34685, "type": "Code" },
                 "TileKindSpeedSet": { "start": 34685, "end": 34712, "type": "Code" },
                 "PadStepDownFirst": { "start": 34712, "end": 34797, "type": "Code" },
-                "PadStepUpFirst": { "start": 34797, "end": 35113, "type": "Code" },
+                "PadStepUpFirst": { "start": 34797, "end": 34882, "type": "Code" },
+                "PadStepUpDownRightLeft": { "start": 34882, "end": 34967, "type": "Code" },
+                "PadStepUpDownLeftRight": { "start": 34967, "end": 35052, "type": "Code" },
+                "TileKindStep": { "start": 35052, "end": 35113, "type": "Code" },
                 "PartyTryStepUp": { "start": 35113, "end": 36067, "type": "Code" }
             }
         },
@@ -481,14 +484,23 @@
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "MapRowBuildA": { "start": 43448, "end": 44597, "type": "Code" }
+                "MapRowBuildA": { "start": 43448, "end": 43499, "type": "Code" },
+                "MapRowBuildA0": { "start": 43499, "end": 43640, "type": "Code" },
+                "MapRowBuildA1": { "start": 43640, "end": 43782, "type": "Code" },
+                "MapRowBuildB0": { "start": 43782, "end": 43916, "type": "Code" },
+                "MapRowBuildB1": { "start": 43916, "end": 44054, "type": "Code" },
+                "MapColumnBuildA0": { "start": 44054, "end": 44192, "type": "Code" },
+                "MapColumnBuildA1": { "start": 44192, "end": 44331, "type": "Code" },
+                "MapColumnBuildB0": { "start": 44331, "end": 44462, "type": "Code" },
+                "MapColumnBuildB1": { "start": 44462, "end": 44597, "type": "Code" }
             }
         },
         "field_tile_upload": {
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "UploadBg2Row": { "start": 44597, "end": 45148, "type": "Code" },
+                "UploadBg2Row": { "start": 44597, "end": 44759, "type": "Code" },
+                "MapColumnDmaQueueB": { "start": 44759, "end": 45148, "type": "Code" },
                 "TileBlockOffset": { "start": 45148, "end": 45175, "type": "Code" },
                 "TileSheetOffset": { "start": 45175, "end": 45433, "type": "Code" },
                 "MapTileQueue1Pair": { "start": 45433, "end": 45551, "type": "Code" },
@@ -511,7 +523,8 @@
             "direct": 6144,
             "parts": {
                 "FieldScreenEffectsStep": { "start": 46390, "end": 46427, "type": "Code" },
-                "FieldScrollUp": { "start": 46427, "end": 46597, "type": "Code" },
+                "FieldScrollUp": { "start": 46427, "end": 46571, "type": "Code" },
+                "FieldScrollStepCount": { "start": 46571, "end": 46597, "type": "Code" },
                 "FieldScrollApply": { "start": 46597, "end": 46642, "type": "Code" },
                 "FieldScrollApplyH": { "start": 46642, "end": 46693, "type": "Code" },
                 "FieldFadeOutStep": { "start": 46693, "end": 46889, "type": "Code" },
@@ -637,7 +650,9 @@
                 "MapTileAnimGfxSet": { "start": 60757, "end": 61272, "type": "Code" },
                 "map_tile_anim_handlers": { "start": 61272, "end": 61304, "type": "&Code" },
                 "MapTileAnimNone": { "start": 61304, "end": 61305, "type": "Code" },
-                "MapTileScrollStep": { "start": 61305, "end": 62178, "type": "Code" },
+                "MapTileScrollStep": { "start": 61305, "end": 61835, "type": "Code" },
+                "TileAnimSlotScrollDown": { "start": 61835, "end": 61977, "type": "Code" },
+                "TileAnimSlotScrollUp": { "start": 61977, "end": 62178, "type": "Code" },
                 "MapTileAnimB4": { "start": 62178, "end": 62181, "type": "Code" },
                 "MapTileAnimB3": { "start": 62181, "end": 62501, "type": "Code" },
                 "MapTileAnim6": { "start": 62501, "end": 63966, "type": "Code" },
