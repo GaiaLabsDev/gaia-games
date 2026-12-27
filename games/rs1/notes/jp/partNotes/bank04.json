@@ -82,7 +82,7 @@
     "DrawTileBandReversed": "DrawTileBand with each row of the block written right to left (the tile order reversed, no flip bits).",
     "DrawTileBandsAlternate": "Fills tilePatternBuffer with bands of block X (size A), DrawTileBand and DrawTileBandReversed in turn.",
     "DrawTileBandsRepeat": "Fills tilePatternBuffer with bands of block X (size A): DrawTileBand every time.",
-    "DrawTileBandsTwoBlocks": "Fills tilePatternBuffer in two parts: first bands of block X, reversed and plain in turn, then bands of the next block (X + A * A), plain and reversed in turn.",
+    "DrawTileBandsTwoBlocks": "Fills tilePatternBuffer in two parts: first bands of block X, reversed and plain in turn, then bands of the next block (X + A * A), plain and reversed in turn. Of the n bands that fill 32 rows, about n / 8 pairs (rounded up three times) come from the first block and three times as many from the second.",
     "FieldSpriteSheetPointer": "Returns the address of sprite sheet A: X the address, A the bank. Sheets $00-$0F lie $800 bytes apart from $8000 in the bank of field_sprite_sheet_00, the next ones in the bank of field_sprite_sheet_10; a number with bit 7 set gives field_sprite_sheet_special.",
     "FindDisplayObject": "Returns in X the display object of displayObjectTable whose +$10 equals X (the word that the ops pass as the unit to BattleUnitPlaceAdd), or 0.",
     "FindFreeSpriteRecord": "Returns in X a free sprite record: first, from the last record down, one whose priority is A; else any free one, and then spriteRecordsDirty is set (its priority will change). X = 0 when all 128 are in use or there is no pool.",
