@@ -6,7 +6,7 @@
     "binary_066079": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
     "binary_0660FB": "A tile_anim_loop entry (word 0, command 1) after the tile_anim_end of the list before it: TileAnimRun ends the object at tile_anim_end, so this entry is never reached. See docs/code/room-loading.md, Animated tiles.",
     "dictionary_table_06045C": "Words of the text codes $88 and up, long pointers.",
-    "door_list_empty": "A door list with no door.",
+    "door_list_empty": "A door list with no door, only its end mark. The room headers of rooms without doors of this kind (towers, ruins, castles, fields and others) point at it.",
     "enemy_stat_table_060084": "Stats record by enemy id, 81 long pointers; entry 0 is not a stats record.",
     "helmets_table_0603C3": "Record by helmet id.",
     "items_table_060177": "Record by item id.",

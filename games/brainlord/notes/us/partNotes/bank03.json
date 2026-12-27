@@ -138,7 +138,7 @@
     "EnemyHitByAttack": "Tests the enemy against the first box list (weapon swings and shots of the player, filled by AttackBoxAdd) and takes the owner's +$48; carry set = hit.",
     "EnemyHitByAttackQuiet": "As EnemyHitByAttack, without the hit sound.",
     "EnemyHitByMagic": "Tests the enemy against the second list (magic and jades).",
-    "EnemyHitByMagicQuiet": "As EnemyHitByMagic, without the hit sound.",
+    "EnemyHitByMagicQuiet": "As EnemyHitByMagic, but with $82 = 1, so that the hit sound is left out: tests enemy X against the magic and jade boxes, applies their slow and stop effects and their damage. Used by statues and bosses.",
     "EnemyHitByMagicQuietSub": "Called only by EnemyHitByMagicQuiet.",
     "EnemyHitByShield": "Tests the enemy against the box of the raised shield: takes the player's +$4E (attack without weapon) and uses up one hit of the shield; carry set = hit.",
     "EnemyHitByShieldQuiet": "As EnemyHitByShield, without the hit sound.",
