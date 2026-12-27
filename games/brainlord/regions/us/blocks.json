@@ -1174,7 +1174,7 @@
         "inn_prices_and_text_tables": {
             "movable": true,
             "parts": {
-                "inn_prices_050000": { "start": 327680, "end": 327687, "type": "inn_prices" },
+                "inn_price_list": { "start": 327680, "end": 327687, "type": "inn_prices" },
                 "action_text_tables": { "start": 327687, "end": 327696, "type": "data_pointer" },
                 "person_first_texts": { "start": 327696, "end": 328326, "type": "@Text" }
             }
@@ -1424,7 +1424,7 @@
                 "castle_4_b_tile_anim": { "start": 417904, "end": 417913, "type": "tile_anim" },
                 "binary_066079": { "start": 417913, "end": 417916, "type": "Binary" },
                 "tile_upload_06607C": { "start": 417916, "end": 417926, "type": "tile_upload" },
-                "tile_anim_066086": { "start": 417926, "end": 417974, "type": "tile_anim" },
+                "castle_1_4_5_6_tile_anim": { "start": 417926, "end": 417974, "type": "tile_anim" },
                 "tile_upload_0660B6": { "start": 417974, "end": 418034, "type": "tile_upload" },
                 "castle_tile_anim": { "start": 418034, "end": 418043, "type": "tile_anim" },
                 "binary_0660FB": { "start": 418043, "end": 418046, "type": "Binary" },

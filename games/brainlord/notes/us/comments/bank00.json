@@ -220,7 +220,7 @@
     "4166": "Not in the arena entry",
     "4181": "Start held: sound 1, pause, MenuMainOpen",
     "4249": "the field paused",
-    "4254": "the high byte of the hero's action (bits 0-1) picks a text table in inn_prices_050000+4, 3 bytes each",
+    "4254": "the high byte of the hero's action (bits 0-1) picks a text table in inn_price_list+4, 3 bytes each",
     "4297": "its low byte picks the text in it, 3 bytes each",
     "4325": "the action cleared; 4 frames in +$11",
     "4335": "then every frame the step at loc_0010E3+$17:",

@@ -615,6 +615,7 @@
     "TitleSeqEnixLogoObject": "Object started by TitleSeqEnixLogo (in $menu_handler).",
     "TitleSeqMenuObject": "Object started by TitleSeqMenu (in $menu_handler).",
     "tornado_b_near_box": "Box of the tornado b near, in pixels from its position: left -32, right +32, top -32 and bottom +32, 64 wide and 64 high. Code in tornado_b loads it.",
+    "tornado_b_steer_speeds": "Speed tables for SteerToTargetBySpeedBoxes, one per box, all four the same: chase_speeds. The second tornado steers with them every +$62 frames towards its target.",
     "TornadoBApproach": "No caller found. While the player is outside tornado_b_near_box it steers on the +$62 timer (SteerToTargetBySpeedBoxes, tornado_b_steer_speeds); inside, it sets +$68 of the object in +$64 to $FFFF and goes on with TornadoBSteer.",
     "TornadoBOffScreen": "Carry set when the object is more than 16 pixels off screen.",
     "TornadoBOwnerIsEnemy": "Z clear while the owner object in +$50 still has the enemy flag $4000. The code after it places a tornado $200 pixels and a random amount off the player on both axes, and deletes it once its owner stops being an enemy.",
