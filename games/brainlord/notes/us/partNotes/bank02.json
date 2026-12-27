@@ -298,7 +298,7 @@
     "NewGameInit": "Sets the default keys, names, jade names and records, and fills the columns of the table at $7E420A.",
     "NewGamePlayerInit": "Sets the hero up for a new game: clears the hero's object at $0880 from +4 to +$180, then reads the first character record (data_directory+57): HP and most HP, power, guard, and the first weapon and shield, which are equipped.",
     "NumberDigits4": "Turns the word in $72 into four decimal digits in $74-$79: for each hexadecimal digit it adds the matching decimal value from decimal_digits tables (NumberDigits4AddBcd), then spreads the result into one digit per byte. Prices, gold and jades use it.",
-    "NumberDigits4AddBcd": "Adds the BCD value of digit $7A from the table into $76-$79.",
+    "NumberDigits4AddBcd": "Adds the BCD value for the digit $7A, 3 bytes from the table at arg_ptr1 (4 bytes a digit), to the decimal digits in $79, $76 and $77 with decimal mode; NumberDigits4 uses it for each place of a number.",
     "NumberDigits8": "Decimal digits of the 24-bit number $74 to $76-$7D.",
     "NumberDigits8AddBcd": "Adds the four BCD bytes of entry $7E (low 4 bits) of the table at D_arg_ptr1 to the eight-digit BCD number in $7C, $7D, $7A and $7B, in that order, with decimal mode on for each add and the carry passed on.",
     "NumberToText": "Turns the digits that NumberDigits4 left in $74-$79 into a text at $7E:4340, leaving out blank digits ($1F), and ends it with $F7. Prices, gold and jade counts are shown with it.",

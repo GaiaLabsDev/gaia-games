@@ -1,4 +1,9 @@
 {
+    "571611": "no interrupts meanwhile",
+    "571613": "the command X with bit 7",
+    "571616": "next place in the ring $1F84-$1F93",
+    "571628": "full: dropped",
+    "571638": "stored, the write place moves on",
     "573441": "screen off, all lists of the old room emptied",
     "573449": "no camera step left over from the old room",
     "573453": "sprite palettes and sprite sheets of the old room freed",

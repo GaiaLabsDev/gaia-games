@@ -473,6 +473,7 @@
     "sword_shield_anims": "Sword shield, one animation for each facing, from shield_sword_up_anim to shield_sword_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "title_copyright_anim": "The copyright lines and \"LICENSED BY NINTENDO\" (Mesen2, US), drawn at screen (128, 168) once +$50 is below $280.",
     "title_htime": "Horizontal position of the IRQ in the title sequence, written to htime_shadow by the four routines that set the Mode 7 split up.",
+    "title_logo_zoom_scales": "17 growing scale words (0, 2, 6, $0C, $14, $1E and on) that TitleSeqLogoZoom and TitleSeqPresentsZoom step through to zoom the title logo and the presents line in.",
     "title_ornament_left_anim": "The ornament left of \"Enix Presents\" (Mesen2, US), drawn at screen (80, 40); it shows once the palettes are set at +$50 = $360 and $340.",
     "title_ornament_right_anim": "The ornament right of \"Enix Presents\" (Mesen2, US), drawn at screen (176, 40).",
     "title_push_start_anim": "\"PUSH START\" (seen in Mesen2, US), drawn by TitleSequenceStep8Object at screen (128, 136) while bit 5 of its counter +$50 is set, so it blinks every 32 frames.",

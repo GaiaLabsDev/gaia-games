@@ -116,6 +116,7 @@
     "text_chest_is_locked": "Text of player action $0205 (text table 2, entry 5), shown when the player tries to open a chest that is locked.",
     "text_empty": "An empty text. Texts branch to it to say nothing ([IF:n,] in about 200 texts), and the text engine and persons compare a text pointer with it to mean no text.",
     "text_it_is_locked": "Player action $0204 (text table 2, entry 4).",
+    "text_name_ok": "Asks whether the entered name in the first text field is right, then a yes or no question; with flag 5 it shows text_17186C instead. NameEntryNameConfirm and SaveDataNameConfirm show it.",
     "text_person_unused": "A blank text: the person texts $C9-$CC point here.",
     "text_question_end": "An empty text: the yes/no questions of the item menu and the name entry end with [IF:0,] to it.",
     "title_mode7_palettes": "Palette list of title_mode7_screen: eight palette numbers, $F3 and then seven times $F2, read when the title screen loads.",
