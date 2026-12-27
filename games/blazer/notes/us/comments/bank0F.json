@@ -399,6 +399,7 @@
     "1043682": "flip state of the placement: none down, X up, Y or both delete (unused)",
     "1043736": "map index of the tile 16 px above the placement point",
     "1043759": "tile type of that tile: 0 deletes the turret (inferred: the wall has opened, OQ-I040-4)",
+    "1043769": "Shown; $2C, y + 8, the shot, $2D, y - 8, hidden",
     "1043816": "120 frames ($78), then the loop starts again",
     "1043854": "RTL jumps to cm_enemy_aimed_shot_body (shared projectile mover) with Y = $2E",
     "1043874": "$30 = running distance: the x offset and the sine index of the next flame (0, $10 ... $60)",
