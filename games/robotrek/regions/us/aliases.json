@@ -1,5 +1,6 @@
 {
   "unreleased": {
+    "actor_03E2ED": "battle_enemy_shoot_and_retreat",
     "actor_03E7B2": "battle_enemy_steps_2B",
     "actor_03E85B": "battle_enemy_steps_2C",
     "actor_03E916": "battle_enemy_shooter",
