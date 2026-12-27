@@ -403,7 +403,7 @@
         },
         "scene_areas": {
             "parts": {
-                "SceneAreaLists": { "start": 98304, "end": 100524, "type": "&Binary" },
+                "SceneAreaLists": { "start": 98304, "end": 100524, "type": "&scene_area" },
                 "scene_area_0188AC": { "start": 100524, "end": 126604, "type": "scene_area" },
                 "binary_01EE8C": { "start": 126604, "end": 128034, "type": "Binary" },
                 "sine_bytes": { "start": 128034, "end": 128354, "type": "Byte" },
@@ -418,13 +418,13 @@
         },
         "actor_spawn_lists_02": {
             "parts": {
-                "ActorSpawnLists02": { "start": 163840, "end": 166060, "type": "&Binary" },
+                "ActorSpawnLists02": { "start": 163840, "end": 166060, "type": "&spawn_list" },
                 "spawn_list_0288AC": { "start": 166060, "end": 196608, "type": "spawn_list" }
             }
         },
         "actor_spawn_lists_03": {
             "parts": {
-                "ActorSpawnLists03": { "start": 229376, "end": 231596, "type": "&Binary" },
+                "ActorSpawnLists03": { "start": 229376, "end": 231596, "type": "&spawn_list" },
                 "spawn_list_0388AC": { "start": 231596, "end": 262144, "type": "spawn_list" }
             }
         },
@@ -592,7 +592,7 @@
                 "code_04F2D0": { "start": 324304, "end": 324861, "type": "Code" },
                 "code_04F4FD": { "start": 324861, "end": 324931, "type": "Code" },
                 "code_04F543": { "start": 324931, "end": 325439, "type": "Code" },
-                "binary_04F73F": { "start": 325439, "end": 325567, "type": "&Binary" },
+                "binary_04F73F": { "start": 325439, "end": 325567, "type": "&Code" },
                 "code_04F7BF": { "start": 325567, "end": 325966, "type": "Code" },
                 "byte_04F94E": { "start": 325966, "end": 325981, "type": "Byte" },
                 "code_04F95D": { "start": 325981, "end": 327680, "type": "Code" }
@@ -3304,7 +3304,7 @@
                 "word_pair_0DBB5B": { "start": 899931, "end": 900187, "type": "word_pair" },
                 "word_0DBC5B": { "start": 900187, "end": 900291, "type": "Word" },
                 "EnemyDataPointers": { "start": 900291, "end": 900293, "type": "Word" },
-                "binary_0DBCC5": { "start": 900293, "end": 900489, "type": "&Binary" },
+                "binary_0DBCC5": { "start": 900293, "end": 900489, "type": "&enemy_data" },
                 "EnemyData": { "start": 900489, "end": 902909, "type": "enemy_data" },
                 "code_0DC6FD": { "start": 902909, "end": 902940, "type": "Code" },
                 "word_0DC71C": { "start": 902940, "end": 902962, "type": "Word" },
@@ -7626,7 +7626,7 @@
                 "SceneObjects": { "start": 1691174, "end": 1691725, "type": "scene_object" },
                 "object_tile_19D04D": { "start": 1691725, "end": 1692903, "type": "object_tile" },
                 "scene_list_entry_19D4E7": { "start": 1692903, "end": 1693785, "type": "scene_list_entry" },
-                "TileTriggerLists": { "start": 1693785, "end": 1696005, "type": "&Binary" },
+                "TileTriggerLists": { "start": 1693785, "end": 1696005, "type": "&tile_trigger" },
                 "tile_trigger_19E105": { "start": 1696005, "end": 1697031, "type": "tile_trigger" },
                 "scene_setup_ref_19E507": { "start": 1697031, "end": 1698017, "type": "scene_setup_ref" },
                 "scene_setup_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
@@ -7644,7 +7644,7 @@
         "map_flag_patches": {
             "origin": "map_flag_patches",
             "parts": {
-                "MapFlagPatchLists": { "start": 1703936, "end": 1704450, "type": "&Binary" },
+                "MapFlagPatchLists": { "start": 1703936, "end": 1704450, "type": "&scene_flag_entry" },
                 "scene_flag_entry_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
                 "binary_1A09E0": { "start": 1706464, "end": 1706976, "type": "Binary" },
                 "binary_1A5D06": { "start": 1727750, "end": 1728000, "type": "Binary" }
