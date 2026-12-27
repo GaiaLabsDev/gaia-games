@@ -468,7 +468,7 @@
     "ShopJadesMenuInput": "As ShopBuySellMenuInput, in the jade shop.",
     "ShopJadesOpen": "Opens the jade shops.",
     "ShopJadesPriceOffer": "\"Is this a X? I can give you Y G.\" for the chosen item.",
-    "ShopJadesSellConfirm": "On yes: takes the item and adds its price to the gold; otherwise leaves.",
+    "ShopJadesSellConfirm": "Selling a jade: after the offer text, on yes (bit 0 of event_flags) it pays half the jade's price, the word at +6 of its item record, with GoldAddAndShow and clears the jade's slot (+$39) in the list at $0880 + $A0; on no it leaves. Its first part waits for confirm or cancel after a text.",
     "ShopJadesSellIntro": "Runs the sell question, then opens the item page.",
     "ShopJadesSellIntroWait": "Shows the sell question until it has ended, then ShopJadesSellListOpen.",
     "ShopJadesSellListOpen": "Opens the list for the sell choice and goes on with its input.",

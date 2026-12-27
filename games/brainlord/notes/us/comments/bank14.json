@@ -141,5 +141,12 @@
     "1356665": "Hit timer, +$5E and HP kept",
     "1356677": "Hit tests, and the player hurt by it",
     "1356691": "HP, +$5E and hit timer back: no damage to it",
-    "1356701": "Back as before"
+    "1356701": "Back as before",
+    "1372405": "The camera follows it; drawn",
+    "1372413": "Hit: EnemyHitStep, sprites uploaded again first when needed",
+    "1372432": "Carry set by the upload: hit checks only",
+    "1372444": "+$4C counts down; at 0 the front box of its direction into +$50",
+    "1372482": "One arena move step; old direction kept in $72",
+    "1372494": "Move kind 2, 5 or 7: ArenaArmoredGiantAttackStart",
+    "1372506": "A new direction gets a new animation"
 }
