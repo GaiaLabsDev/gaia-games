@@ -52,29 +52,18 @@
             "lune_and_laynole_sprite_tiles": {"start":634609,"end":640574,"type":"Bitmap","compressed":true},
             "underground_castle_sprite_tiles": {"start":672619,"end":678279,"type":"Bitmap","compressed":true},
             "evil_world_bg_tiles_hi": {"start":678279,"end":683914,"type":"Bitmap","compressed":true},
-            "music_0A6F8A": {"start":683914,"end":687953,"type":"Music"},
             "st_elles_shared_bg_tiles_hi": {"start":710410,"end":715848,"type":"Bitmap","compressed":true},
-            "music_0AEC48": {"start":715848,"end":720849,"type":"Music"},
             "laboratory_sprite_tiles": {"start":726273,"end":731594,"type":"Bitmap","compressed":true},
-            "music_0B52E8": {"start":742120,"end":747290,"type":"Music"},
             "seabed_sanctuary_sprite_tiles": {"start":747290,"end":752245,"type":"Bitmap","compressed":true},
             "mountain_house_sprite_tiles": {"start":762656,"end":766948,"type":"Bitmap","compressed":true},
             "grass_valley_shared_bg_tiles_hi": {"start":778528,"end":782282,"type":"Bitmap","compressed":true},
             "laboratory_bg_tiles_hi": {"start":807045,"end":810180,"type":"Bitmap","compressed":true},
-            "music_0C73F8": {"start":816120,"end":818912,"type":"Music"},
-            "music_0CBCAF": {"start":834735,"end":837228,"type":"Music"},
-            "music_0CC66C": {"start":837228,"end":839721,"type":"Music"},
-            "music_0D46E4": {"start":870116,"end":872262,"type":"Music"},
-            "music_0D574E": {"start":874318,"end":876360,"type":"Music"},
-            "music_0D6E9C": {"start":880284,"end":882154,"type":"Music"},
             "spritemap_0D9C7F": {"start":892031,"end":893815,"type":"Spritemap","compressed":true},
             "spritemap_0DA377": {"start":893815,"end":895595,"type":"Spritemap","compressed":true},
-            "music_0DB13D": {"start":897341,"end":899084,"type":"Music"},
             "tileset_0DD20E": {"start":905742,"end":907375,"type":"Tileset","compressed":true},
             "tileset_0E7C3B": {"start":949307,"end":950254,"type":"Tileset","compressed":true},
             "tileset_0E8000": {"start":950272,"end":951571,"type":"Tileset","compressed":true},
             "tileset_0EDA28": {"start":973352,"end":974430,"type":"Tileset","compressed":true},
-            "music_0F6D31": {"start":1010993,"end":1011106,"type":"Music"},
             "palette_0F7472": {"start":1012850,"end":1012946,"type":"Palette"},
             "ItemPagePalette": {"start":323584,"end":323840,"type":"Palette"},
             "MenuBgPalette": {"start":323840,"end":324096,"type":"Palette"},
@@ -98,7 +87,18 @@
             "mountain_of_souls_and_snow_mountain_sprite_palette_0F72F2": {"start":1012466,"end":1012562,"type":"Palette"},
             "mountain_of_souls_and_snow_mountain_sprite_palette_0F7352": {"start":1012562,"end":1012658,"type":"Palette"},
             "leos_laboratory_and_laboratory_dungeon_sprite_palette": {"start":1012754,"end":1012850,"type":"Palette"},
-            "player_sprite_tiles": {"start":344064,"end":352665,"type":"Bitmap","compressed":true}
+            "player_sprite_tiles": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
+            "song_09": {"start":683914,"end":687953,"type":"Music"},
+            "song_11": {"start":715848,"end":720849,"type":"Music"},
+            "song_0D": {"start":742120,"end":747290,"type":"Music"},
+            "song_0B": {"start":816120,"end":818912,"type":"Music"},
+            "song_02": {"start":834735,"end":837228,"type":"Music"},
+            "song_04": {"start":837228,"end":839721,"type":"Music"},
+            "song_06": {"start":870116,"end":872262,"type":"Music"},
+            "song_07": {"start":874318,"end":876360,"type":"Music"},
+            "song_01": {"start":880284,"end":882154,"type":"Music"},
+            "song_13": {"start":897341,"end":899084,"type":"Music"},
+            "song_00": {"start":1010993,"end":1011106,"type":"Music"}
         }
     },
     "up_above": {
@@ -109,10 +109,10 @@
             "up_above_bg_metatiles": {"start":957915,"end":959168,"type":"Tileset","compressed":true}
         },
         "grass_valley_shrine": {
-            "music_0C6897": {"start":813207,"end":816120,"type":"Music"},
             "up_above_grass_valley_shrine_bg_palette": {"start":997323,"end":997547,"type":"Palette"},
             "up_above_bg1_map": {"start":1008955,"end":1009172,"type":"Tilemap","compressed":true},
-            "up_above_bg2_map": {"start":1010635,"end":1010758,"type":"Tilemap","compressed":true}
+            "up_above_bg2_map": {"start":1010635,"end":1010758,"type":"Tilemap","compressed":true},
+            "song_14": {"start":813207,"end":816120,"type":"Music"}
         },
         "greenwood_shrine": {
             "up_above_greenwood_shrine_bg_palette": {"start":998891,"end":999115,"type":"Palette"}
@@ -138,7 +138,6 @@
         },
         "unnamed_0f": {
             "up_above_hub_sprite_tiles": {"start":167938,"end":177772,"type":"Bitmap","compressed":true},
-            "music_02F66C": {"start":194156,"end":196577,"type":"Music"},
             "up_above_hub_bg_tiles_lo": {"start":467792,"end":475027,"type":"Bitmap","compressed":true},
             "up_above_hub_bg_tiles_hi": {"start":614966,"end":621071,"type":"Bitmap","compressed":true},
             "up_above_unnamed_0f_sprite_palette": {"start":818912,"end":819168,"type":"Palette"},
@@ -147,21 +146,21 @@
             "up_above_unnamed_0f_bg2_metatiles": {"start":965270,"end":966465,"type":"Tileset","compressed":true},
             "up_above_unnamed_0f_bg1_map": {"start":982090,"end":982847,"type":"Tilemap","compressed":true},
             "up_above_unnamed_0f_bg2_map": {"start":990536,"end":991059,"type":"Tilemap","compressed":true},
-            "up_above_unnamed_0f_bg_palette": {"start":998443,"end":998667,"type":"Palette"}
+            "up_above_unnamed_0f_bg_palette": {"start":998443,"end":998667,"type":"Palette"},
+            "song_0F": {"start":194156,"end":196577,"type":"Music"}
         },
         "unnamed_10": {
-            "music_0BD265": {"start":774757,"end":778528,"type":"Music"},
             "title_mode7_tiles": {"start":819200,"end":821885,"type":"Bitmap","compressed":true,"view":{"codec":"mode7-tiles"}},
             "title_sprite_tiles": {"start":854338,"end":856645,"type":"Bitmap","compressed":true},
             "up_above_unnamed_10_bg_palette": {"start":655277,"end":655341,"type":"Palette"},
             "up_above_unnamed_10_sprite_frames_0D4F46": {"start":872262,"end":874318,"type":"Spritemap","compressed":true},
             "up_above_unnamed_10_mode7_map": {"start":882154,"end":884012,"type":"Tilemap","compressed":true},
             "up_above_unnamed_10_sprite_frames_0F0CEE": {"start":986350,"end":986983,"type":"Spritemap","compressed":true},
-            "up_above_unnamed_10_sprite_palette": {"start":1010255,"end":1010383,"type":"Palette"}
+            "up_above_unnamed_10_sprite_palette": {"start":1010255,"end":1010383,"type":"Palette"},
+            "song_10": {"start":774757,"end":778528,"type":"Music"}
         },
         "unnamed_11": {
             "ending_bg_tiles_lo": {"start":512256,"end":519172,"type":"Bitmap","compressed":true},
-            "music_0C94E8": {"start":824552,"end":827141,"type":"Music"},
             "ending_sprite_tiles": {"start":832220,"end":834735,"type":"Bitmap","compressed":true},
             "ending_bg3_tiles": {"start":886569,"end":888399,"type":"Bitmap","compressed":true,"view":{"codec":"snes-planar","bpp":2}},
             "up_above_unnamed_11_bg_metatiles": {"start":306176,"end":307181,"type":"Tileset","compressed":true},
@@ -170,7 +169,8 @@
             "up_above_unnamed_11_bg_palette_0F3D0B": {"start":998667,"end":998891,"type":"Palette"},
             "up_above_unnamed_11_bg2_map": {"start":1008297,"end":1008518,"type":"Tilemap","compressed":true},
             "up_above_unnamed_11_bg1_map": {"start":1010511,"end":1010635,"type":"Tilemap","compressed":true},
-            "up_above_unnamed_11_sprite_palette": {"start":1011506,"end":1011602,"type":"Palette"}
+            "up_above_unnamed_11_sprite_palette": {"start":1011506,"end":1011602,"type":"Palette"},
+            "song_12": {"start":824552,"end":827141,"type":"Music"}
         },
         "unnamed_12": {
             "up_above_unnamed_12_bg_palette": {"start":1014087,"end":1014119,"type":"Palette"}
@@ -199,12 +199,12 @@
             "underground_castle_bg1_map": {"start":865750,"end":867936,"type":"Tilemap","compressed":true}
         },
         "west": {
-            "music_052CC8": {"start":339144,"end":343759,"type":"Music"},
             "underground_castle_bg_tiles_lo": {"start":532708,"end":539532,"type":"Bitmap","compressed":true},
             "underground_castle_bg1_metatiles": {"start":621071,"end":622570,"type":"Tileset","compressed":true},
             "underground_castle_west_bg1_map": {"start":652360,"end":655277,"type":"Tilemap","compressed":true},
             "underground_castle_bg2_map": {"start":991569,"end":992015,"type":"Tilemap","compressed":true},
-            "underground_castle_bg_palette": {"start":997771,"end":997995,"type":"Palette"}
+            "underground_castle_bg_palette": {"start":997771,"end":997995,"type":"Palette"},
+            "song_03": {"start":339144,"end":343759,"type":"Music"}
         }
     },
     "leos_paintings": {
@@ -276,10 +276,10 @@
         },
         "marsh": {
             "lostside_marsh_bg_tiles_lo": {"start":525824,"end":532708,"type":"Bitmap","compressed":true},
-            "music_0D2D18": {"start":863512,"end":865750,"type":"Music"},
             "lostside_marsh_bg1_map": {"start":849565,"end":851947,"type":"Tilemap","compressed":true},
             "lostside_marsh_bg1_metatiles": {"start":923713,"end":925241,"type":"Tileset","compressed":true},
-            "lostside_marsh_bg_palette": {"start":999787,"end":1000011,"type":"Palette"}
+            "lostside_marsh_bg_palette": {"start":999787,"end":1000011,"type":"Palette"},
+            "song_05": {"start":863512,"end":865750,"type":"Music"}
         },
         "water_shrine_1": {
             "lostside_marsh_water_shrine_1_bg1_map": {"start":985709,"end":986350,"type":"Tilemap","compressed":true},
@@ -356,11 +356,11 @@
         "southerta": {
             "st_elles_coast_bg_tiles_lo": {"start":214799,"end":222991,"type":"Bitmap"},
             "st_elles_coast_sprite_tiles": {"start":482222,"end":489161,"type":"Bitmap","compressed":true},
-            "music_08703D": {"start":553021,"end":556975,"type":"Music"},
             "st_elles_coast_southerta_bg1_map": {"start":797195,"end":800663,"type":"Tilemap","compressed":true},
             "st_elles_coast_sprite_frames": {"start":842189,"end":844651,"type":"Spritemap","compressed":true},
             "st_elles_coast_southerta_bg_palette": {"start":1001355,"end":1001579,"type":"Palette"},
-            "st_elles_coast_sprite_palette": {"start":1012178,"end":1012274,"type":"Palette"}
+            "st_elles_coast_sprite_palette": {"start":1012178,"end":1012274,"type":"Palette"},
+            "song_08": {"start":553021,"end":556975,"type":"Music"}
         },
         "rockbird_reef": {
             "st_elles_coast_rockbird_reef_bg1_map": {"start":827141,"end":829691,"type":"Tilemap","compressed":true},
@@ -470,13 +470,13 @@
         "basement_1": {
             "laboratory_dungeon_bg_tiles_lo": {"start":546285,"end":553021,"type":"Bitmap","compressed":true},
             "laboratory_dungeon_sprite_tiles": {"start":699386,"end":704964,"type":"Bitmap","compressed":true},
-            "music_0BB3E4": {"start":766948,"end":770853,"type":"Music"},
             "laboratory_dungeon_sprite_frames": {"start":904106,"end":905742,"type":"Spritemap","compressed":true},
             "laboratory_dungeon_basement_1_bg1_map": {"start":915436,"end":917034,"type":"Tilemap","compressed":true},
             "laboratory_dungeon_bg1_metatiles": {"start":926723,"end":928201,"type":"Tileset","compressed":true},
             "laboratory_dungeon_bg_palette": {"start":1004939,"end":1005163,"type":"Palette"},
             "laboratory_dungeon_basement_1_bg2_map": {"start":1008518,"end":1008737,"type":"Tilemap","compressed":true},
-            "laboratory_dungeon_sprite_palette": {"start":1012946,"end":1013042,"type":"Palette"}
+            "laboratory_dungeon_sprite_palette": {"start":1012946,"end":1013042,"type":"Palette"},
+            "song_0A": {"start":766948,"end":770853,"type":"Music"}
         },
         "power_plant": {
             "laboratory_dungeon_power_plant_bg1_map": {"start":489161,"end":491497,"type":"Tilemap","compressed":true},
@@ -594,11 +594,11 @@
         "world_of_evil_1": {
             "evil_world_sprite_tiles": {"start":387349,"end":393192,"type":"Bitmap","compressed":true},
             "evil_world_bg_tiles_lo": {"start":418056,"end":425374,"type":"Bitmap","compressed":true},
-            "music_0BEFCA": {"start":782282,"end":786033,"type":"Music"},
             "evil_world_sprite_frames": {"start":810180,"end":813207,"type":"Spritemap","compressed":true},
             "evil_world_bg1_metatiles": {"start":947984,"end":949307,"type":"Tileset","compressed":true},
             "evil_world_world_of_evil_1_bg1_map": {"start":966465,"end":967655,"type":"Tilemap","compressed":true},
-            "evil_world_sprite_palette": {"start":1013522,"end":1013618,"type":"Palette"}
+            "evil_world_sprite_palette": {"start":1013522,"end":1013618,"type":"Palette"},
+            "song_0C": {"start":782282,"end":786033,"type":"Music"}
         },
         "world_of_evil_2": {
             "evil_world_world_of_evil_2_bg1_map": {"start":981301,"end":982090,"type":"Tilemap","compressed":true}
@@ -621,9 +621,9 @@
             "deathtolls_shrine_bg2_map": {"start":1013905,"end":1013968,"type":"Tilemap","compressed":true}
         },
         "battle": {
-            "music_0C0000": {"start":786432,"end":790183,"type":"Music"},
             "deathtolls_shrine_battle_bg1_map": {"start":1009836,"end":1009981,"type":"Tilemap","compressed":true},
-            "deathtolls_shrine_battle_sprite_palette": {"start":1013714,"end":1013810,"type":"Palette"}
+            "deathtolls_shrine_battle_sprite_palette": {"start":1013714,"end":1013810,"type":"Palette"},
+            "song_0E": {"start":786432,"end":790183,"type":"Music"}
         }
     },
     "sfx": {
