@@ -82,6 +82,7 @@
     "708251": "sg55_viper_arena",
     "708464": "btF3_neo_viper",
     "708618": "sg55_viper",
+    "710604": "viper_revive_warp",
     "710881": "sg_bird_flight_patterns",
     "711111": "unused_window_config",
     "711124": "unused_follow_chain",
@@ -103,6 +104,7 @@
     "716836": "btF4_neo_female_vampire",
     "716927": "mu67_male_vampire",
     "718482": "mu67_female_vampire",
+    "719883": "vampires_revive_warp",
     "720689": "unused_random_position_noref",
     "720704": "RandomPlayerOffset"
 }
