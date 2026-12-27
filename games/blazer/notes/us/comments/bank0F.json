@@ -85,7 +85,7 @@
     "1031205": "$1A bit $0400 = metal immunity class (only the Zantetsu Sword hurts): set while the crab hides in its shell, cleared while it walks",
     "1031244": "COP 23 / 24 / 21 / 22 test the tile left / right / above / below; a blocked side falls through to the next direction",
     "1031530": "spawns the bolt at (-8,+8) with flags $0200",
-    "1031815": "$30 = the last HP seen; se_enemy_yellow_seahorse_script_0FBF13 compares it with the HP in $25",
+    "1031815": "$30 = the last HP seen; se_enemy_yellow_seahorse_script compares it with the HP in $25",
     "1031987": "COP 19 jumps back to the wait when item $24 (the Thunder Ring) is not equipped",
     "1032014": "$16 = $02A0: unhittable ($0200), hit source ($0080), projectile ($0020)",
     "1032020": "$30 = $FF: the damage of the bolt (the walkthrough: it kills metal enemies too; the reading of $30 as damage is inferred)",
