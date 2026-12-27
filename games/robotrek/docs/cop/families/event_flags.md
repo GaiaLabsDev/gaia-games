@@ -530,7 +530,7 @@ So Mode B **raises** `$0D` itself, then waits for something else to **clear** it
 After “you got X” dialog: publish reward id in `$05EE` for the engine/UI, set the corresponding collected-flag, and (Mode B) raise `$0D` then wait for the system to clear it as ack.
 
 ```asm
-COP [1D] ( &string_07B27A )   ; “got item” text
+COP [1D] ( &inventors_friend_read )   ; “got item” text
 STZ $30
 COP [0D] ( #$C001 )           ; give_reward id 1; raise $0D, wait clear-ack
 BRA idle
