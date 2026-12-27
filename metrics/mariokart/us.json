@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "game": "mariokart",
+  "region": "us",
+  "date": "2026-12-27",
+  "folder": "e97b3bb61147882e456c27c04d6879460b2da4bd",
+  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "rom": {"sha1":"47e103d8398cf5b7cbb42b95df3a3c270691163b","size":524288},
+  "stage": "setup",
+  "test": "pass",
+  "mapped": {"bytes":64,"of":524288,"binary":524208,"opaque":0,"arrays":0},
+  "rawBlocks": {
+    "min": 64,
+    "count": 16,
+    "bytes": 524208,
+    "inner": {"count":0,"bytes":0,"refs":0}
+  },
+  "verified": {"bytes":64,"byTrace":0,"byReference":0,"byCheck":64,"byReview":0,"byTwin":0,"disputed":0},
+  "twin": null,
+  "documented": {
+    "bytes": 0,
+    "of": 0,
+    "units": 0,
+    "ofUnits": 0,
+    "code": {"bytes":0,"of":0},
+    "data": {"bytes":0,"of":0},
+    "missing": {"name":0,"note":0,"thinNote":0,"comments":0},
+    "thin": 0,
+    "onlyName": 0,
+    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
+    "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
+    "named": {"labels":0,"of":16},
+    "described": {"blocks":0,"ofBlocks":16,"routines":0,"ofRoutines":0},
+    "reviewed": {"bytes":0,"people":0,"agents":0}
+  },
+  "agreement": null,
+  "groups": {
+    "system": {"bytes":524208,"mapped":0,"verified":0,"named":0,"of":16,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":0}
+  },
+  "lists": {
+    "disputed": [],
+    "unfit": [],
+    "conflicts": [],
+    "unreferencedData": [],
+    "unverified": [],
+    "rawBlocks": [
+      {"name":"binary_000000","at":0,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_010000","at":65536,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_018000","at":98304,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_020000","at":131072,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_028000","at":163840,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_030000","at":196608,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_038000","at":229376,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_040000","at":262144,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_048000","at":294912,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_050000","at":327680,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_058000","at":360448,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_060000","at":393216,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_068000","at":425984,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_070000","at":458752,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_078000","at":491520,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_008000","at":32768,"bytes":32688,"type":"Binary","kind":"binary"}
+    ],
+    "rawInner": [],
+    "mixedFillers": [],
+    "undocumented": [],
+    "thinNotes": [],
+    "onlyName": []
+  },
+  "unreferenced": {"places":0,"bytes":0},
+  "unverified": {"places":0,"bytes":0},
+  "traces": [],
+  "cells": [
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................"
+  ]
+}
