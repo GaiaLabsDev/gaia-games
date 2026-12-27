@@ -529,7 +529,7 @@
     "1332286": "Player pushed in the direction away from it: flags $22",
     "1332305": "A sword swing breaks it: BreakableIceBlockHit",
     "1332318": "cell stop $D0 while it slides",
-    "1332324": "its slide length from words_1456A3 by its direction, into +$64",
+    "1332324": "its slide length from ice_block_slide_times by its direction, into +$64",
     "1332351": "from the next frame on: the step at +$2E",
     "1332364": "drawn only while on the screen",
     "1332394": "the place is kept for the tests",

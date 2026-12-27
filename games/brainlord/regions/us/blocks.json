@@ -1992,7 +1992,7 @@
             "index": 3840,
             "parts": {
                 "BreakableIceBlock": { "start": 1331864, "end": 1332899, "type": "Code" },
-                "words_1456A3": { "start": 1332899, "end": 1332907, "type": "Word" },
+                "ice_block_slide_times": { "start": 1332899, "end": 1332907, "type": "Word" },
                 "breakable_ice_block_slide_speeds": { "start": 1332907, "end": 1332923, "type": "Word" },
                 "breakable_ice_block_cell_offsets": { "start": 1332923, "end": 1332939, "type": "Word" },
                 "frame_def_1456CB": { "start": 1332939, "end": 1332981, "type": "frame_def" },
@@ -2063,13 +2063,13 @@
                 "boss_platinum_shrine_change_tile_frames": { "start": 1351554, "end": 1351601, "type": "tile_frames" },
                 "binary_149FB1": { "start": 1351601, "end": 1351604, "type": "Binary" },
                 "platinum_boss_phase2_tiles": { "start": 1351604, "end": 1351783, "type": "tile_frames" },
-                "tile_frames_14A067": { "start": 1351783, "end": 1351802, "type": "tile_frames" },
+                "platinum_boss_phase2_defeat_tiles": { "start": 1351783, "end": 1351802, "type": "tile_frames" },
                 "binary_14A07A": { "start": 1351802, "end": 1351805, "type": "Binary" },
-                "tile_frames_14A07D": { "start": 1351805, "end": 1351960, "type": "tile_frames" },
-                "tile_frames_14A118": { "start": 1351960, "end": 1351987, "type": "tile_frames" },
+                "platinum_boss_left_burst_tiles_a": { "start": 1351805, "end": 1351960, "type": "tile_frames" },
+                "platinum_boss_left_burst_tiles_b": { "start": 1351960, "end": 1351987, "type": "tile_frames" },
                 "binary_14A133": { "start": 1351987, "end": 1351990, "type": "Binary" },
                 "platinum_boss_phase3_tiles": { "start": 1351990, "end": 1352081, "type": "tile_frames" },
-                "tile_frames_14A191": { "start": 1352081, "end": 1352172, "type": "tile_frames" },
+                "platinum_boss_right_burst_tiles": { "start": 1352081, "end": 1352172, "type": "tile_frames" },
                 "platinum_boss_defeat_tiles": { "start": 1352172, "end": 1352199, "type": "tile_frames" },
                 "binary_14A207": { "start": 1352199, "end": 1352202, "type": "Binary" },
                 "tile_pieces_14A20A": { "start": 1352202, "end": 1353778, "type": "tile_pieces" }
@@ -2083,9 +2083,9 @@
                 "enemy_54_anim": { "start": 1373464, "end": 1373481, "type": "anim_def" },
                 "enemy_54_child_anim": { "start": 1373481, "end": 1373486, "type": "anim_def" },
                 "SpawnType54": { "start": 1373486, "end": 1373972, "type": "Code" },
-                "box_14F714": { "start": 1373972, "end": 1373980, "type": "box" },
-                "box_14F71C": { "start": 1373980, "end": 1373988, "type": "box" },
-                "box_14F724": { "start": 1373988, "end": 1373996, "type": "box" }
+                "enemy_54_child_box": { "start": 1373972, "end": 1373980, "type": "box" },
+                "enemy_54_hit_box": { "start": 1373980, "end": 1373988, "type": "box" },
+                "enemy_54_wake_box": { "start": 1373988, "end": 1373996, "type": "box" }
             }
         }
     },
@@ -2281,7 +2281,7 @@
                 "SpawnPigDrummer": { "start": 223026, "end": 223697, "type": "Code" },
                 "pig_drummer_tile_box": { "start": 223697, "end": 223713, "type": "tile_box" },
                 "pig_drummer_body_box": { "start": 223713, "end": 223721, "type": "box" },
-                "box_0369E9": { "start": 223721, "end": 223729, "type": "box" },
+                "pig_drummer_attack_box": { "start": 223721, "end": 223729, "type": "box" },
                 "pig_drummer_anims": { "start": 223729, "end": 223737, "type": "&anim_def$C3" },
                 "pig_drummer_attack_anims": { "start": 223737, "end": 223745, "type": "&anim_def$C3" },
                 "pig_drummer_retreat_anims": { "start": 223745, "end": 223753, "type": "&anim_def$C3" },
@@ -2307,7 +2307,7 @@
                 "woodnor_start_column_box": { "start": 226096, "end": 226104, "type": "box" },
                 "woodnor_start_row_box": { "start": 226104, "end": 226112, "type": "box" },
                 "woodnor_shot_start_offsets": { "start": 226112, "end": 226128, "type": "vector" },
-                "box_037350": { "start": 226128, "end": 226160, "type": "box" }
+                "woodnor_shot_hit_boxes": { "start": 226128, "end": 226160, "type": "box" }
             }
         },
         "armored_giant": {
@@ -2334,7 +2334,7 @@
                 "enemy_1a_up_anim": { "start": 228508, "end": 228628, "type": "anim_def" },
                 "SpawnType1A": { "start": 228628, "end": 229088, "type": "Code" },
                 "enemy_1a_tile_box": { "start": 229088, "end": 229104, "type": "tile_box" },
-                "box_037EF0": { "start": 229104, "end": 229136, "type": "box" },
+                "enemy_1a_attack_boxes": { "start": 229104, "end": 229136, "type": "box" },
                 "enemy_1a_body_box": { "start": 229136, "end": 229144, "type": "box" },
                 "enemy_1a_anims": { "start": 229144, "end": 229152, "type": "&anim_def$C3" },
                 "enemy_1a_attack_anims": { "start": 229152, "end": 229160, "type": "&anim_def$C3" },
@@ -2431,9 +2431,9 @@
                 "SpawnStoneStatue": { "start": 242756, "end": 243692, "type": "Code" },
                 "stone_statue_tile_box": { "start": 243692, "end": 243708, "type": "tile_box" },
                 "stone_statue_body_box": { "start": 243708, "end": 243716, "type": "box" },
-                "box_03B804": { "start": 243716, "end": 243724, "type": "box" },
-                "words_03B80C": { "start": 243724, "end": 243740, "type": "Word" },
-                "words_03B81C": { "start": 243740, "end": 243746, "type": "Word" },
+                "stone_statue_reach_box": { "start": 243716, "end": 243724, "type": "box" },
+                "stone_statue_unused_speeds": { "start": 243724, "end": 243740, "type": "Word" },
+                "stone_statue_follow_steps": { "start": 243740, "end": 243746, "type": "Word" },
                 "stone_statue_shadow_anims": { "start": 243746, "end": 243752, "type": "&anim_def$C3" }
             }
         },
