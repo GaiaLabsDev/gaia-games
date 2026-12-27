@@ -108,7 +108,7 @@
     "SpellIceCellChange": "Called each frame by the Ice spell object; skipped when room_no_cell_timers1 is set. When the cell under the spell has the property 7 or $48, it becomes the cell that tile_swaps gives for it, with a timer in the grid at $7F:8000.",
     "SpellPhaserCellChange": "Called each frame by the Phaser spell object; skipped when room_no_cell_timers2 is set. When the cell under the spell is $C0 or has the property $4D, it becomes cell $C0 with the timer $20 + (+$50 / 2) in the grid at $7F:8000, and is drawn.",
     "TileAnimInit": "Object that steps them.",
-    "TileAnimInitSub": "Called only by TileAnimInit.",
+    "TileAnimInitSub": "Part of TileAnimInit: counts down +$62 when it is not 0; when it is 0 or reaches 0, +$60 moves on by 3 to the next entry.",
     "TileAnimRun": "Reads the list of animated tiles (tile_anim): one upload per frame, or a command; stands still while tile_anim_pause is set.",
     "TileAnimStart": "Starts the animated background tiles of the room.",
     "TileBitsRotateLeft": "Not called; one of the routines of room_buffer_routine_sets, which no room uses. As TileBitsRotateRight, to the left.",
