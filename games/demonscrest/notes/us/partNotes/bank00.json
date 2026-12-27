@@ -1,0 +1,17 @@
+{
+    "binary_0002C3": "Starts at file 0x02C3 with the scheduler's 17-word task table and 17 JML trampolines; the rest of this 6039-byte Binary part is unread and waits for P3.2.",
+    "binary_001A73": "Unread Binary gap from 0x1A73 to 0x7F8F (25884 bytes) between ComputeWramChecksum and Reset; it holds code and data still to read in P3.2-P3.4.",
+    "binary_007FA4": "Native vector stubs at $FFA4-$FFAF: JML $808329 (NMI), JML $808669 (IRQ) and the shared JML $8086BA trap; left Binary until the handlers are mapped.",
+    "BootInit": "Reset entry at $80:8000: copies the register init table from $81:8000, validates the WRAM signature and checksum, clears WRAM, sets up NMI/IRQ timers and the task slots, then enters SchedulerDispatch.",
+    "code_00029B": "Unnamed scheduler helper called from a task: stores the new task id from A in the current slot, sets state 8, reloads the initial stack pointer and returns to the scheduler scan.",
+    "ComputeWramChecksum": "Sums the bytes of WRAM $7E:1E45-$7E:1FFF into $7E:1E44. Called by BootInit after the signature check and preserves caller flags.",
+    "CountHighNibbleBits": "Counts the set bits in the high nibbles of both bytes of 16-bit A into X. BootInit calls it on five words and expects 1 each and 5 for their OR.",
+    "Reset": "Reset vector trampoline at $FF8F: disables NMI, DMA and HDMA, blanks the screen ($8F to INIDISP), switches to native mode with XCE and jumps to $80:8000 BootInit.",
+    "SchedulerClearSlot": "Clears the state byte and timer word of task slot X (writes 0 to slot+0 and slot+1), then returns with RTL.",
+    "SchedulerDispatch": "Scheduler loop: scans four task slots at $7E:0030 (16 bytes each), switches stacks to a runnable task, and enters new tasks through the 17-word task table at file 0x02C3.",
+    "SchedulerEndTask": "Restores the scheduler stack from $70, frees the current task slot (state 0) and returns to the slot scan in SchedulerDispatch.",
+    "SchedulerInitSlot": "Initializes task slot X: stores task id A in slot+6, sets state 8, and copies the initial stack pointer from slot+4 to slot+2.",
+    "SchedulerWaitSlot": "Sets bit 7 of the state byte of task slot X, marking it as waiting for an event; preserves caller flags and returns with RTL.",
+    "SchedulerWakeSlot": "Clears bit 7 of the state byte of task slot X to wake it; if the slot was not waiting (state below $80), it hangs in the BRA self loop at loc_000274.",
+    "SchedulerYield": "Suspends the current task: A holds the delay byte (0 waits for an event), saves its stack in slot+2 and returns to the scheduler scan."
+}

@@ -27,6 +27,6 @@
   "vectorFFF6": 65452,
   "emulationAbort": 65452,
   "emulationNmi": 65452,
-  "emulationReset": 65423,
+  "emulationReset": "Reset",
   "emulationBrk": 65452
 }

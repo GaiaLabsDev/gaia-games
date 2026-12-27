@@ -4,6 +4,7 @@
   "region": "us",
   "entries": [
     {"date":"2026-12-27","folder":"4f0cb83ef0f937c9b175ac799db0459b258dc799","stage":"setup","test":"pass","mapped":80,"of":2097152,"binary":2097072,"opaque":0,"arrays":0,"rawBlocks":64,"verified":80,"disputed":0,"named":0,"labels":64,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0},
-    {"date":"2026-12-27","folder":"e8a4aacb4a413c914f213933929859b2eae38e1c","stage":"started","test":"pass","mapped":833,"of":2097152,"binary":2096319,"opaque":0,"arrays":0,"rawBlocks":65,"verified":636,"disputed":0,"named":11,"labels":78,"noted":0,"routines":12,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":753}
+    {"date":"2026-12-27","folder":"e8a4aacb4a413c914f213933929859b2eae38e1c","stage":"started","test":"pass","mapped":833,"of":2097152,"binary":2096319,"opaque":0,"arrays":0,"rawBlocks":65,"verified":636,"disputed":0,"named":11,"labels":78,"noted":0,"routines":12,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":753},
+    {"date":"2026-12-27","folder":"62070461644ac6de6d88dcbdefad148b20efa41d","stage":"started","test":"pass","mapped":833,"of":2097152,"binary":2096319,"opaque":0,"arrays":0,"rawBlocks":65,"verified":636,"disputed":0,"named":11,"labels":78,"noted":12,"routines":12,"reviewedByPeople":0,"reviewedByAgents":0,"documented":713,"documentedOf":753}
   ]
 }

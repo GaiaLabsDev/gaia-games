@@ -3,7 +3,7 @@
   "game": "demonscrest",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "e8a4aacb4a413c914f213933929859b2eae38e1c",
+  "folder": "62070461644ac6de6d88dcbdefad148b20efa41d",
   "core": {"version":"1.1.1","build":"6347c4c1"},
   "rom": {"sha1":"743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5","size":2097152},
   "stage": "started",
@@ -18,24 +18,24 @@
   "verified": {"bytes":636,"byTrace":0,"byReference":556,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 0,
+    "bytes": 713,
     "of": 753,
-    "units": 0,
+    "units": 11,
     "ofUnits": 12,
-    "code": {"bytes":0,"of":753},
+    "code": {"bytes":713,"of":753},
     "data": {"bytes":0,"of":0},
-    "missing": {"name":1,"note":12,"thinNote":0,"comments":5},
+    "missing": {"name":1,"note":0,"thinNote":0,"comments":0},
     "thin": 0,
-    "onlyName": 0,
+    "onlyName": 1,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":11,"of":78},
-    "described": {"blocks":0,"ofBlocks":64,"routines":0,"ofRoutines":12},
+    "described": {"blocks":1,"ofBlocks":64,"routines":12,"ofRoutines":12},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":2097072,"mapped":753,"verified":556,"named":11,"of":78,"noted":0,"routines":12,"reviewed":0,"parts":70,"unnamedRefs":7,"documented":0}
+    "system": {"bytes":2097072,"mapped":753,"verified":556,"named":11,"of":78,"noted":12,"routines":12,"reviewed":0,"parts":70,"unnamedRefs":7,"documented":713}
   },
   "lists": {
     "disputed": [],
@@ -122,21 +122,12 @@
     ],
     "mixedFillers": [],
     "undocumented": [
-      {"name":"CountHighNibbleBits","at":360,"bytes":17,"why":"no part note","refs":6},
-      {"name":"SchedulerDispatch","at":377,"bytes":103,"why":"no part note; 0 of 53 instructions have a comment, the floor is 7","refs":5},
-      {"name":"BootInit","at":0,"bytes":360,"why":"no part note; 0 of 151 instructions have a comment (135 with each unrolled run as one copy), the floor is 17","refs":1},
-      {"name":"SchedulerInitSlot","at":480,"bytes":30,"why":"no part note","refs":1},
-      {"name":"ComputeWramChecksum","at":6746,"bytes":25,"why":"no part note","refs":1},
-      {"name":"SchedulerWakeSlot","at":609,"bytes":58,"why":"no part note; 0 of 32 instructions have a comment, the floor is 4","refs":0},
-      {"name":"SchedulerYield","at":542,"bytes":52,"why":"no part note; 0 of 29 instructions have a comment, the floor is 4","refs":0},
-      {"name":"code_00029B","at":667,"bytes":40,"why":"no name of its own; no part note; 0 of 20 instructions have a comment, the floor is 3","refs":0},
-      {"name":"Reset","at":32655,"bytes":21,"why":"no part note","refs":0},
-      {"name":"SchedulerEndTask","at":510,"bytes":20,"why":"no part note","refs":0},
-      {"name":"SchedulerWaitSlot","at":594,"bytes":15,"why":"no part note","refs":0},
-      {"name":"SchedulerClearSlot","at":530,"bytes":12,"why":"no part note","refs":0}
+      {"name":"code_00029B","at":667,"bytes":40,"why":"no name of its own","refs":0}
     ],
     "thinNotes": [],
-    "onlyName": []
+    "onlyName": [
+      {"name":"code_00029B","at":667,"bytes":40,"why":"no name of its own","refs":0}
+    ]
   },
   "unreferenced": {"places":0,"bytes":0},
   "unverified": {"places":6,"bytes":197},
