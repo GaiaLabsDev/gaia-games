@@ -188,7 +188,8 @@
             "battle_sprite_c79": {"start":620448,"end":620576,"type":"Bitmap"},
             "battle_sprite_b14": {"start":620576,"end":622592,"type":"Bitmap"},
             "battle_obj_tiles_c000": {"start":671744,"end":673024,"type":"Bitmap"},
-            "bank14_tiles_c500": {"start":673024,"end":688128,"type":"Bitmap"}
+            "sprite_sheet_tiles": {"start":673088,"end":688128,"type":"Bitmap","view":{"codec":"snes-planar","bpp":3}},
+            "bank14_gap_c500": {"start":673024,"end":673088,"type":"Bitmap"}
         },
         "field_sprites": {
             "field_sprite_sheet_00": {"start":622592,"end":624640,"type":"Bitmap","chain":"field_sprite_sheets_13"},

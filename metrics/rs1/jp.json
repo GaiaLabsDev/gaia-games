@@ -3,13 +3,13 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "a7511fffd075701bde3b62eb4d7fd59e532dbb5d",
+  "folder": "f2662c1a23ae1a4a42d7b178c5464a24c7e77905",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1048008,"of":1048576,"binary":552},
-  "verified": {"bytes":758625,"byTrace":60083,"byReference":698314,"byCheck":228,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":773665,"byTrace":60083,"byReference":713354,"byCheck":228,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "named": {"labels":4727,"of":6207},
@@ -73,7 +73,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":837,"named":20,"of":20,"noted":0,"routines":0,"reviewed":0,"parts":26,"unnamedRefs":0},
     "south_cave": {"bytes":409,"mapped":409,"verified":160,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":1656,"named":21,"of":21,"noted":0,"routines":0,"reviewed":0,"parts":27,"unnamedRefs":0},
-    "system": {"bytes":925903,"mapped":925351,"verified":667766,"named":3430,"of":4910,"noted":1600,"routines":1927,"reviewed":0,"parts":1279,"unnamedRefs":3422},
+    "system": {"bytes":925903,"mapped":925351,"verified":682806,"named":3430,"of":4910,"noted":1600,"routines":1927,"reviewed":0,"parts":1280,"unnamedRefs":3422},
     "taralian_village": {"bytes":634,"mapped":634,"verified":483,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":672,"named":10,"of":10,"noted":0,"routines":0,"reviewed":0,"parts":12,"unnamedRefs":0},
     "theodore": {"bytes":2180,"mapped":2180,"verified":1475,"named":26,"of":26,"noted":0,"routines":0,"reviewed":0,"parts":36,"unnamedRefs":0},
@@ -101,7 +101,6 @@
     ],
     "conflicts": [],
     "unreferencedData": [
-      {"name":"bank14_tiles_c500","at":673024,"bytes":15104},
       {"name":"bank11_tiles_f100","at":585984,"bytes":3840},
       {"name":"window_shape_unread_a480","at":107648,"bytes":2944},
       {"name":"bank1c_tail_7540","at":947520,"bytes":2624},
@@ -200,11 +199,12 @@
       {"name":"tile_block_43","at":460288,"bytes":512},
       {"name":"tile_block_44","at":460800,"bytes":512},
       {"name":"tile_block_45","at":461312,"bytes":512},
-      {"name":"tile_block_46","at":461824,"bytes":512}
+      {"name":"tile_block_46","at":461824,"bytes":512},
+      {"name":"tile_block_47","at":462336,"bytes":512}
     ],
     "mixedFillers": []
   },
-  "unreferenced": {"places":1300,"bytes":167520},
+  "unreferenced": {"places":1300,"bytes":152480},
   "traces": [
     "jp-albert-castle.json",
     "jp-attract.json",
@@ -223,7 +223,7 @@
     "vtttttttttttttttttttttttttvtttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvttttttttttttttv",
     "vvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttvtttttttttttttttttttttttttttttvvtttvvvvvvvvvvvvvvvvvvvvvvvttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
-    "ttttttttttttttttttttttttttttttttvvvtttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvtvtvvvvvvvvvvvvvvvvvvvvtttt",
+    "ttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvtvtvvvvvvvvvvvvvvvvvvvvtttt",
     "tvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     ".ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
