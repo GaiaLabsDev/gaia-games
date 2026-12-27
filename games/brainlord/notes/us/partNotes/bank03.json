@@ -198,7 +198,7 @@
     "EyeUnusedObject": "Object spawned by EyeSpawnUnused: sprite sheet ice_castle_boss_gfx+1000, palette $CB, eye_unused_anim; the handler goes on at loc_034425+15.",
     "EyeUnusedStep": "Step of the unused EyeUnusedObject: draws its animation, then deletes itself.",
     "fire_ball_anim": "Animation of the fire ball, 8 frames of 2 frames each, which FireBallObject starts for the ball that the fire ball enemy throws.",
-    "fire_ball_body_box": "Takes magic, attacks and the shield.",
+    "fire_ball_body_box": "Boxes of the fire ball body, in pixels from its position, which take magic, attacks and the shield: entry 0 from -8 to +8 on both axes (16 by 16), entry 1 from -48 to +48 (96 by 96). The fire ball code puts entry 0 into world coordinates with BoxToWorld.",
     "fire_ball_bounce_hit_box": "Hurts the player while FireBallBounce runs (FireBallPlayerNearGround first).",
     "fire_ball_flame_anim": "Animation of the fire ball's flame: three frames (frame_def_034C58, 034C5E, 034C64) of 4 frames each. The fire ball code loads it in two places.",
     "fire_ball_flame_still_anim": "The first frame of fire_ball_flame_anim held. fire_ball_flame_anim is the flicker of the small flames that FireBall spawns (FireBallSpawnWander).",
