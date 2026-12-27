@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-27",
-  "folder": "7861d8a53842890cf05dab326c622c03f195acdf",
+  "folder": "db4cdb32b701f61e549fa6f909afc1ec1140a3cc",
   "core": {"version":"1.0.23","build":"879a1208"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -12,23 +12,23 @@
   "verified": {"bytes":3704970,"byTrace":107107,"byReference":3597782,"byCheck":81,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 23408,
+    "bytes": 23465,
     "of": 3974673,
-    "units": 75,
+    "units": 77,
     "ofUnits": 26108,
-    "code": {"bytes":877,"of":368965},
+    "code": {"bytes":934,"of":368965},
     "data": {"bytes":22531,"of":3605708},
-    "missing": {"name":25691,"note":25836,"thinNote":40,"comments":2011},
-    "thin": 5,
+    "missing": {"name":25691,"note":25830,"thinNote":42,"comments":2011},
+    "thin": 7,
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":359,"of":24884},
-    "described": {"blocks":102,"ofBlocks":143,"routines":119,"ofRoutines":9276},
+    "described": {"blocks":102,"ofBlocks":143,"routines":125,"ofRoutines":9276},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974766,"mapped":958548,"verified":819308,"named":359,"of":24884,"noted":119,"routines":9276,"reviewed":0,"parts":7768,"unnamedRefs":40715,"documented":17189},
+    "system": {"bytes":974766,"mapped":958548,"verified":819308,"named":359,"of":24884,"noted":125,"routines":9276,"reviewed":0,"parts":7768,"unnamedRefs":40715,"documented":17246},
     "unsorted": {"bytes":3117770,"mapped":2914437,"verified":2783894,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":3220}
   },
   "lists": {
@@ -271,8 +271,10 @@
     ],
     "thinNotes": [
       {"name":"CopSetAnimationAndMotion","at":41438,"bytes":34,"why":"the note has 12 word(s), the floor is 15"},
+      {"name":"CopSetMenuTextFar","at":40517,"bytes":26,"why":"the note has 11 word(s), the floor is 15"},
       {"name":"Cop3CHandler","at":37652,"bytes":19,"why":"the note has 12 word(s), the floor is 15"},
       {"name":"CopMoveY","at":43479,"bytes":19,"why":"the note has 11 word(s), the floor is 15"},
+      {"name":"CopClearVFlip","at":43556,"bytes":15,"why":"the note has 9 word(s), the floor is 15"},
       {"name":"CopClearHFlip","at":43571,"bytes":15,"why":"the note has 12 word(s), the floor is 15"},
       {"name":"CopStepRandom","at":36403,"bytes":10,"why":"the note has 12 word(s), the floor is 15"}
     ]
