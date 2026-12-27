@@ -3,6 +3,7 @@
     "238407": "RunWeaponRoutine",
     "238457": "weapon_routines",
     "240800": "combo_step_routines",
+    "240992": "ActorScriptReturn",
     "241052": "AttackWithSlotItem",
     "248827": "spritemap_ptrs_03CBFB",
     "255922": "battle_enemy_steps_2B",

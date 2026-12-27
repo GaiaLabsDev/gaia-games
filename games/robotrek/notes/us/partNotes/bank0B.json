@@ -4,6 +4,7 @@
     "ClearMenuRowBuffer": "Clears $7ED000 + $0B74 up to the end of its 256-byte page, 8 bytes at a time.",
     "ClearMenuWindow": "Used by the menus before they draw a page (50 calls): clears $0B76 and $0B78, queues task $10 with $080C = 0 and $0810 = $0405, sets bit 0 of $0B72, clears the BG3 text buffer (ClearTextBuffer) and goes on into ClearMenuRowBuffer. What task $10 and $0B76/$0B78 do is open.",
     "ClearMenuWindowLong": "ClearMenuWindow for callers in other banks (JSL).",
+    "CursorCellToListOffset": "Turns the cursor cell at $0B7A,Y (row * 16 + column) into an offset into a list of words: (row - 3) * 12 + column - 2, doubled, plus 2; 0 for a cell before $32. The entry at code_0BD1B7 takes the cell in A. Used by 26 menu routines of bank 0B to find the item under the cursor.",
     "DispatchPadButton": "Yields one frame, then takes the buttons pressed and not masked ($padMapped without $padMask). For the first in the order of the bits $0080, $8000, $0040, $4000, $0800, $0400, $0200, $0100, $2000, $0020, $0010, $1000 (A, B, X, Y, the four directions, Select, L, R, Start, if padMapped keeps the joypad's bit order) it ORs them into $056A, keeps the pressed buttons of the profile in $056C, clears $padMapped and runs the handler of padHandlers (installed by InstallPadProfile) for that button, if there is one. The menus jump back here after each handler.",
     "DrillTileAhead": "Plays sound $17 and animation $0C, and sets the tile ahead to $FB.",
     "EndItemUse": "Clears $05D8 and goes back to the hero's tile check (PlayerCheckTile).",

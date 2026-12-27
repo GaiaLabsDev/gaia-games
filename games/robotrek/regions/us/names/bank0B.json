@@ -16,6 +16,7 @@
     "773465": "ClearMenuWindow",
     "773506": "ClearMenuRowBuffer",
     "773542": "ClearMenuWindowLong",
+    "774580": "CursorCellToListOffset",
     "775473": "GetItemDef",
     "776249": "JumpByMenuChoice",
     "776436": "player_actor",
