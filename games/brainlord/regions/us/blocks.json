@@ -1679,11 +1679,11 @@
                 "gate_form_anim": { "start": 157745, "end": 157782, "type": "anim_def" },
                 "gate_anim": { "start": 157782, "end": 157791, "type": "anim_def" },
                 "frame_def_02685F": { "start": 157791, "end": 158553, "type": "frame_def" },
-                "anim_def_026B59": { "start": 158553, "end": 158810, "type": "anim_def" },
-                "anim_def_026C5A": { "start": 158810, "end": 158851, "type": "anim_def" },
-                "anim_def_026C83": { "start": 158851, "end": 158884, "type": "anim_def" },
+                "warp_gate_build_anim_3": { "start": 158553, "end": 158810, "type": "anim_def" },
+                "warp_gate_build_anim_4": { "start": 158810, "end": 158851, "type": "anim_def" },
+                "warp_gate_build_anim_6": { "start": 158851, "end": 158884, "type": "anim_def" },
                 "warp_gate_use_anim": { "start": 158884, "end": 158893, "type": "anim_def" },
-                "anim_def_026CAD": { "start": 158893, "end": 158902, "type": "anim_def" },
+                "warp_gate_build_anim_1": { "start": 158893, "end": 158902, "type": "anim_def" },
                 "TextFn4EWarpGate": { "start": 158902, "end": 161683, "type": "Code" }
             }
         },
@@ -1970,10 +1970,10 @@
                 "SpawnPigDrummer2": { "start": 236675, "end": 237199, "type": "Code" },
                 "pig_drummer_2_tile_box": { "start": 237199, "end": 237215, "type": "tile_box" },
                 "pig_drummer_2_body_box": { "start": 237215, "end": 237223, "type": "box" },
-                "box_039EA7": { "start": 237223, "end": 237231, "type": "box" },
+                "pig_drummer_2_attack_box": { "start": 237223, "end": 237231, "type": "box" },
                 "pig_drummer_2_anims": { "start": 237231, "end": 237239, "type": "&anim_def$C3" },
                 "pig_drummer_2_move_anims": { "start": 237239, "end": 237263, "type": "&anim_def$C3" },
-                "box_039ECF": { "start": 237263, "end": 237279, "type": "box" },
+                "pig_drummer_2_unused_boxes": { "start": 237263, "end": 237279, "type": "box" },
                 "pig_drummer_2_near_box": { "start": 237279, "end": 237287, "type": "box" }
             }
         },
@@ -2117,7 +2117,7 @@
                 "stone_head_body_box": { "start": 244574, "end": 244582, "type": "box" },
                 "stone_head_shot_box": { "start": 244582, "end": 244590, "type": "box" },
                 "stone_head_anims": { "start": 244590, "end": 244606, "type": "&anim_def$C3" },
-                "words_03BB7E": { "start": 244606, "end": 244638, "type": "Word" }
+                "stone_head_shot_start_offsets": { "start": 244606, "end": 244638, "type": "Word" }
             }
         },
         "bomb_skull": {
@@ -2129,8 +2129,8 @@
                 "bomb_skull_anim": { "start": 245352, "end": 245377, "type": "anim_def" },
                 "bomb_skull_explode_anim": { "start": 245377, "end": 245422, "type": "anim_def" },
                 "SpawnBombSkull": { "start": 245422, "end": 246030, "type": "Code" },
-                "box_03C10E": { "start": 246030, "end": 246038, "type": "box" },
-                "box_03C116": { "start": 246038, "end": 246046, "type": "box" },
+                "bomb_skull_wide_box": { "start": 246030, "end": 246038, "type": "box" },
+                "bomb_skull_tall_box": { "start": 246038, "end": 246046, "type": "box" },
                 "bomb_skull_tile_box": { "start": 246046, "end": 246062, "type": "tile_box" },
                 "bomb_skull_body_box": { "start": 246062, "end": 246070, "type": "box" },
                 "bomb_skull_blast_box": { "start": 246070, "end": 246078, "type": "box" },
@@ -2710,7 +2710,7 @@
                 "sand_worm_sink_anim": { "start": 1339955, "end": 1339972, "type": "anim_def" },
                 "sand_worm_out_loop_anim": { "start": 1339972, "end": 1339989, "type": "anim_def" },
                 "SpawnSandWorm": { "start": 1339989, "end": 1340201, "type": "Code" },
-                "box_147329": { "start": 1340201, "end": 1340217, "type": "box" },
+                "sand_worm_hole_bits": { "start": 1340201, "end": 1340217, "type": "box" },
                 "sand_worm_part_offsets": { "start": 1340217, "end": 1340249, "type": "vector" },
                 "SandWormSpawnPart": { "start": 1340249, "end": 1340997, "type": "Code" },
                 "sand_worm_part_tile_box": { "start": 1340997, "end": 1341013, "type": "tile_box" },

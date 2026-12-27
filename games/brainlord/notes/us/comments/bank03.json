@@ -985,7 +985,7 @@
     "243423": "hurts the player on touch",
     "243435": "after the hop the step starts again with a new wait",
     "244339": "its tile box",
-    "244352": "its start offset for the direction +$60 from words_03BB7E, x and y",
+    "244352": "its start offset for the direction +$60 from stone_head_shot_start_offsets, x and y",
     "244388": "the animation of the level 19 crimson jade shot",
     "244405": "speed $200 in one of 8 directions",
     "244418": "from the next frame on: the step at +$5C",
