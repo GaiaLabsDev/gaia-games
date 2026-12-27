@@ -672,5 +672,19 @@
   "shop-stock": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
   "service-texts": { "types": [ "Word", "Word", "Word" ] },
   "window-layout": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
-  "window-shape": { "types": [ "Byte", "Byte", "Byte", "Byte" ] }
+  "window-shape": { "types": [ "Byte", "Byte", "Byte", "Byte" ] },
+  "color_script": { "discriminator": 0, "delimiter": 255, "types": [ "Byte", "Byte", "Byte" ] },
+  "color_objects_start": { "parent": "color_script", "discriminator": 250, "types": [] },
+  "color_math_bg1_obj": { "parent": "color_script", "discriminator": 251, "types": [] },
+  "color_math_bg1": { "parent": "color_script", "discriminator": 252, "types": [] },
+  "color_fade_run": { "parent": "color_script", "discriminator": 253, "types": [ "Byte", "Byte" ] },
+  "color_delay": { "parent": "color_script", "discriminator": 254, "types": [ "Byte" ] },
+  "opening_step": { "discriminator": 0, "types": [ "Byte" ] },
+  "opening_fade_start": { "parent": "opening_step", "discriminator": 255, "types": [] },
+  "opening_loop": { "parent": "opening_step", "discriminator": 254, "types": [] },
+  "opening_palette_to_10": { "parent": "opening_step", "discriminator": 251, "types": [] },
+  "opening_palette_to_40": { "parent": "opening_step", "discriminator": 252, "types": [] },
+  "opening_palette_to_30": { "parent": "opening_step", "discriminator": 253, "types": [] },
+  "opening_sprite_start": { "types": [ "Word", "Word" ] },
+  "opening_sprite_group": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] }
 }
