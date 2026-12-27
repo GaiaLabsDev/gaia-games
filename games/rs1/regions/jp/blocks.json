@@ -1355,7 +1355,7 @@
             "scene": "text",
             "parts": {
                 "bank1c_tail_7540": { "start": 947520, "end": 947968, "type": "Byte" },
-                "shop_descriptions": { "start": 947968, "end": 950016, "type": "NameString(20)" },
+                "shop_descriptions": { "start": 947968, "end": 950016, "type": "PoolString(20)" },
                 "growth_message_names": { "start": 950016, "end": 950136, "type": "Byte" },
                 "bank1c_tail_unused_f": { "start": 950136, "end": 950144, "type": "Byte" },
                 "bank1c_tail_padding": { "start": 950144, "end": 950272, "type": "Byte" }
