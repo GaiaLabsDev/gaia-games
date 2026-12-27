@@ -312,14 +312,14 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 | Step | Script | What happens |
 |------|--------|--------------|
-| 1 | `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BA6B` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
+| 1 | `COP [01] &gw_npc_dog_restaurant_menu_ask_text` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
 | 2 | `COP [1A] &ChoiceYesNoText, #02, &gw_npc_dog_restaurant_menu_declined` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `gw_npc_dog_restaurant_menu_declined` |
-| 3 | No: `COP [01] &gw_npc_dog_restaurant_text` | a second invitation continues in the open box, then `[JMP:&gw_npc_dog_restaurant_released_talk_text_01BA6B+M]` repeats the question from the marker, and the script loops to step 2 |
-| 4 | Yes: `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BAAA` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
+| 3 | No: `COP [01] &gw_npc_dog_restaurant_text` | a second invitation continues in the open box, then `[JMP:&gw_npc_dog_restaurant_menu_ask_text+M]` repeats the question from the marker, and the script loops to step 2 |
+| 4 | Yes: `COP [01] &gw_npc_dog_restaurant_special_text` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
 | 5 | `APUIO0` = 0, save `text_delay`, set it to 5 | the music handshake port is written around the punch line (OQ-I035-3) |
-| 6 | `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BAD8` | `[10]` starts a new page: "You!", `[0E:78]` pause |
-| 7 | restore `text_delay`, `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BAE1` | the dog admits the joke, `[FIN]` waits for a key |
-| 8 | `APUIO0` = 1, `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BB03` | `[0E:8]`, `[10]` new page: a line about the food and drinks, then `[JMP:&text_wait_and_close_01EC46]`: wait for a key, erase the box |
+| 6 | `COP [01] &gw_npc_dog_restaurant_you_text` | `[10]` starts a new page: "You!", `[0E:78]` pause |
+| 7 | restore `text_delay`, `COP [01] &gw_npc_dog_restaurant_kidding_text` | the dog admits the joke, `[FIN]` waits for a key |
+| 8 | `APUIO0` = 1, `COP [01] &gw_npc_dog_restaurant_famous_text` | `[0E:8]`, `[10]` new page: a line about the food and drinks, then `[JMP:&text_wait_and_close_01EC46]`: wait for a key, erase the box |
 
 Three of the machinery's rules show here: a string that starts with `[10]` clears the box and begins a new page, a string that does not carries on in the line after the last one, and the box is closed by the shared tail, not by the script. The first page has three lines (a fourth line would still fit); the "Great!" string then adds a fourth and the following `[N]` is the one that scrolls (derived, OQ-I052-1).
 
