@@ -1,5 +1,5 @@
 {
-    "131090": "flag $0000 is set by the talk handler ms_npc_grandpa_room_invite_released_talk_020052 (the welcome); only then does he walk to his seat",
+    "131090": "flag $0000 is set by the talk handler ms_npc_grandpa_room_invite_talk (the welcome); only then does he walk to his seat",
     "131450": "the hero's x is written directly: the magic moves him",
     "131951": "flag $0004 is set by the King (ms_npc_king_phoenix_released_02065C) when the call begins",
     "132008": "flag $0005 tells the King that the grandmas are done; only the east grandma sets it",
