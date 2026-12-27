@@ -80,9 +80,14 @@
     "296654": "the sample data",
     "296787": "$7E:FE00 = place in the set by effect number",
     "297046": "$7E:FD80 = place in the set by song number",
+    "297231": "command $0808 with the address $1C",
     "297243": "the number tables go to the sound chip, too: songs",
+    "297253": "$80 bytes each",
+    "297261": "command $080A",
     "297273": "effects",
+    "297291": "command $080C",
     "297303": "instruments",
+    "297321": "command $080E",
     "297333": "samples",
     "297351": "$74: mono or stereo"
 }
