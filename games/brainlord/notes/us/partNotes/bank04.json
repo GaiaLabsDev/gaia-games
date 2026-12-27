@@ -35,7 +35,7 @@
     "SoundSendAddressAndWord": "Sends the word at $64 to the sound CPU as an address with SoundSendAddress, then the word at $68 as data with SoundSendWord; keeps the processor flags.",
     "SoundSendBlock": "$68 bytes from $64 to the sound chip, 2 bytes per step; goes on in the next bank half.",
     "SoundSendBlockEnd": "End of a block sent to the sound chip: moves the sound address $1C on by the block size $68, rounded up to an even number; the code after it starts the next bank.",
-    "SoundSendData": "Sends the address in $1C, then the words at [$64] (count from $68), one by one.",
+    "SoundSendData": "Sends a block to the sound chip: first the target address in $1C, then the words at [$64] ($68 bytes, rounded up to words), one word per handshake; then $1C moves on by that length.",
     "SoundSendEffects": "Sends the effects of the set, a pointer table first.",
     "SoundSendEffectsSub": "Called only by SoundSendEffects.",
     "SoundSendInstruments": "Sends the instruments of the set and notes the samples they use.",

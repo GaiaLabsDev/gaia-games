@@ -40,7 +40,7 @@
     "MapRandomCells1": "Runs MapRandomCellAt for the 10 offsets of map_random_cells1_offsets.",
     "MapRandomCells2": "Runs MapRandomCellAt for the 10 offsets of map_random_cells2_offsets.",
     "MapRandomCells3": "Runs MapRandomCellAt for the 10 offsets of map_random_cells3_offsets.",
-    "MapRandomCells4": "Runs MapRandomCellAt for the 10 offsets of map_random_cells4_offsets.",
+    "MapRandomCells4": "Runs MapRandomCellAt ten times, Y from 0 to 9, with the offsets of map_random_cells4_offsets, keeping $74, $76 and the table pointer the same for each call.",
     "MapRead": "Next metatile of a WordRLE room map at D_arg_ptr1: a word with bits 9-15 clear is one metatile (bits 0-8); otherwise the next byte gives a run length, kept in $7E with the metatile in $80, and the following calls return it again until the run ends.",
     "MapRowDrawStep": "Object handler: draws two cells of a new row a frame, then deletes itself.",
     "MapScrollUpdate": "Scrolls the camera and draws the map edges that came into view (scroll_new_edges).",
