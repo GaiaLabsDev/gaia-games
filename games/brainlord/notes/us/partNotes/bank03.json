@@ -167,7 +167,7 @@
     "EnemyKnockback": "Pushes the enemy away from the hit.",
     "EnemyLimit": "Carry set = more of this kind exist than the spawn record allows.",
     "EnemyLoadStats": "Enemy id A: record from $C6:0084; HP -> +$42/+$44, attack -> +$48, record pointer -> +$18.",
-    "EnemyMoveYDie": "Not called. Adds the signed byte move_script+1 to y, then EnemyDie.",
+    "EnemyMoveYDie": "Not called from anywhere the map knows. Adds the signed byte move_script+1 to the object's Y, then jumps to EnemyDie, so the enemy dies a few pixels moved.",
     "EnemyNearby": "Carry clear = another enemy is within 32 pixels; the caller then stands still for 64 frames, so enemies do not walk into each other.",
     "EnemyNearbyNext": "Second entry of the loop of EnemyNearby: the next object with the enemy flag, skipping the ones whose turn is still to come ($8000).",
     "EnemySlowAnim": "Stretches the animation of an enemy while the slow bit (bit 1) of its status is set: on three of every four frames it adds 1 to its animation time, so each frame lasts longer.",

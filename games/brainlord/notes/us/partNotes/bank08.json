@@ -96,7 +96,7 @@
     "SoundDriverStop": "Calls the sound driver to stop.",
     "SoundMono": "Sound function $19 with Y = 1, then $3C into the command ring.",
     "SoundParamsSet": "Keeps A in $1FA7 and X in $1FA6.",
-    "SoundPortsRead": "Keeps port 2 in $1FB9 and port 1 in $1FBC, and clears $1FBE.",
+    "SoundPortsRead": "Reads the sound chip's answers: keeps the word of port 2 in $1FB9 and the byte of port 1 in $1FBC, and clears the word $1FBE; returns with RTS.",
     "SoundQueueRunSub2": "Called only by SoundQueueRun.",
     "SoundRingClear": "Empties the command ring at $1F84-$1F93 ($1F80 write, $1F82 read) and clears $1FA5-$1FA8.",
     "SoundRingInit": "Jump table entry: SoundRingClear.",
