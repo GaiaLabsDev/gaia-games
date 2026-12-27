@@ -458,7 +458,7 @@
     "MenuEndFD": "Ends the menu with $FD in $1614, sound $81.",
     "MenuEndFE": "Ends the menu with $FE in $1614 (Start, see MenuInput).",
     "MenuEndFF": "End the menu with result $FF, $FE, $FD or $FC in $1614 (MenuEndFE/FD/FC; FD and FC play sound $81). MenuCancel sets $1615 to $FF.",
-    "MenuEntryHighlight": "Recolors the tiles of the entry at X (and the mark row above) until a blank or control tile: attribute $24 for the cursor, $98 back to normal.",
+    "MenuEntryHighlight": "Recolors the tiles of the entry at X (and the mark row above) until a blank or control tile: a tile whose attribute is textTileAttribute (normal) gets $24, the cursor's, and any other gets textTileAttribute back, so each call toggles the entry. The tile above changes with it when it holds a high tile number or mark $F4/$F5. Then TextLayerUpload sends the layer.",
     "MenuInput": "Waits for input on the open menu, blinking the cursor (MenuCursorToggle) every 10 frames after a first wait of 20. On JOY1 low: A ends the menu with the current item (MenuEnd); L moves to the previous item (MenuCursorPrev), R to the next (MenuCursorNext). On JOY1 high: B cancels ($1615 = $FF) unless $1685 is set; Right, Left, Down and Up move the cursor; Start returns $FE when $1684 bit 1 is set.",
     "MenuNoOp": "Returns at once.",
     "MenuRowTarget": "$12CC = row A, plus $40 when it is not past the window row ($1608), that is when the 64-row layer wrapped: the row to scroll to.",
