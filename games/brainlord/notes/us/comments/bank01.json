@@ -1,4 +1,8 @@
 {
+    "110675": "Address steps after the high byte",
+    "110684": "Next row: 32 words down",
+    "110704": "The tile word",
+    "110714": "Count of rows",
     "114805": "slots 0-7, background; 8 bytes per slot",
     "114812": "bit 0 = a change is running; cleared here, set again while it goes on",
     "114834": "slots 8-15, sprites",

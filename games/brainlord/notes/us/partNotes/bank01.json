@@ -241,7 +241,7 @@
     "UploadSprites6000": "$74 tiles in two rows from [$82] to video memory $6000 + place $72, waits for the vertical blank.",
     "UploadSprites7000": "As UploadSprites6000, to the sprite tiles at video memory $7000: $74 rows of tiles from D_arg_ptr1 to the tile number in $72 (8 x 8 grid); nothing when $74 is 0.",
     "UploadTileBlock": "Sends the block of $0330-$033A.",
-    "VramFillColumn": "Value $72, $76 rows down from address $74.",
+    "VramFillColumn": "Writes the word in $72 to VRAM $76 times, from address $74 and one row of 32 words further down each time: a column of one tile in a tilemap. Sets VMAIN to $80.",
     "VramFillX": "Upload step of the scene lists (upload_steps_01AC9B): writes the word in $72 into video memory $76 times from the word address in $74, one word after another. VramFillY does the same with the count in Y.",
     "VramFillY": "Writes the word in $72 into video memory Y times from the word address in $74, one word after another, to clear or fill a tilemap. UploadListSceneScreenSetup1 and 2 use it; VramFillX takes the count from $76."
 }
