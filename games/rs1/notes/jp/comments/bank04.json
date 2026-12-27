@@ -562,5 +562,21 @@
     "323341": "$11: the number of 256-byte pieces",
     "323346": "return address for the RTS of the stub",
     "323350": "and the stub's address (the direct page) to RTS into",
-    "323363": "no interrupts during a piece"
+    "323363": "no interrupts during a piece",
+    "323948": "$01: the pair bits, moved to the top",
+    "323950": "$02: the unit",
+    "323955": "window id $FE or more: all $FF",
+    "323975": "+$26-+$43",
+    "323981": "the entries after the weapons",
+    "323990": "the levels from +$26",
+    "323996": "the pair's bit: it takes an entry",
+    "324004": "bit 7: the pair's second element",
+    "324008": "the first element's level",
+    "324015": "its spell mask, +$3A + 2k",
+    "324022": "the second element's level",
+    "324031": "its mask, +$3B + 2k",
+    "324036": "the next pair",
+    "324038": "until no bits are left",
+    "324056": "the levels +$26-+$2D",
+    "324063": "copied to the max levels +$30-+$37"
 }
