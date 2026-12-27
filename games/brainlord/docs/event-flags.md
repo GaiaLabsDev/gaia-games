@@ -115,7 +115,7 @@ The numbers without a row are "text seen once" flags or not worked out; the part
 | 46 (`$02E`) | `text_17DC1B` | `text_17DF5F` | `text_17DB13` |
 | 47 (`$02F`) | `text_17DB81` | `text_17DF5F` | `text_17DB13`, `text_17DBAB` |
 | 48 (`$030`) | `text_170214`, `text_17029F`, `text_174E09` | – | `text_170263`, `text_173C98` |
-| 49 (`$031`) | `event_list_051EDB`, `event_list_051F05` | – | `text_170C51`, `text_170C95`, `text_173943` |
+| 49 (`$031`) | `ruins_1_events`, `event_list_051F05` | – | `text_170C51`, `text_170C95`, `text_173943` |
 | 50 (`$032`) | `text_17B132` | – | `text_17B1CC`, `text_17B1FA`, `text_17BD01` |
 | 51 (`$033`) | `text_173D0C` | – | `text_173A66`, `text_173C98`, `text_173D94`, `text_1751CC` |
 | 52 (`$034`) | `text_173D0C` | `text_173D21` | `text_173AEA`, `text_173D21` |
