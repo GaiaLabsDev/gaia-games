@@ -455,6 +455,7 @@
     "do_script_0F7E8C": "flash_wait4_script",
     "event_script_0ECCFA": "event_unit_record_offset",
     "event_script_0ECD07": "event_dest_add_page",
+    "event_script_0ECE18": "event_number_popup_set",
     "event_script_0ED030": "event_formation_step",
     "event_script_0ED198": "event_random_below_100",
     "event_script_0ED364": "event_display_queue_run",

@@ -157,6 +157,7 @@
     "968270": "data_1DC64E",
     "969978": "event_unit_record_offset",
     "969991": "event_dest_add_page",
+    "970264": "event_number_popup_set",
     "970800": "event_formation_step",
     "971160": "event_random_below_100",
     "971620": "event_display_queue_run",
