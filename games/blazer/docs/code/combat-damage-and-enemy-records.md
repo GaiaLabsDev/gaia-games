@@ -242,7 +242,7 @@ The other armors act only through `GearStatTable` and through the hazard scripts
 | Hazard | Script | Damage | Protected by |
 |--------|--------|--------|--------------|
 | Hot coals of Durean | `se_obj_durean_hot_coals` | 4 per check | nothing (flag `$0503` removes the coals) |
-| Seabed of St. Elles, no air | `code_0FA697` (of `se_effect_underwater_breath`) | 1 every 64 frames | Bubble Armor |
+| Seabed of St. Elles, no air | `se_effect_underwater_breath_script_0FA697` (of `se_effect_underwater_breath`) | 1 every 64 frames | Bubble Armor |
 | Castle dungeon spikes | `mc_obj_floor_spikes` | 3 | Elemental Mail (`$0F`) |
 | Laboratory dungeon fire | `ll_obj_fire_pit` | 4 | Ice Armor (`$0A`) |
 | Fire Shrine bridges (Lostside) | `gw_effect_fire_bridge_heat` | 1 per hit while red | Ice Armor |

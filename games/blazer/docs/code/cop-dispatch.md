@@ -306,12 +306,12 @@ The script is `gv_obj_leos_painting` (meta type `$17`) and its labels in [`gv_vi
 | Label | Script line | What happens |
 |-------|-------------|--------------|
 | `gv_obj_leos_painting` | `COP [14] ( #$001A, &gv_obj_leos_painting_released_01947C )` then `RTL` | `Cop14_JumpIfSwitchSet`: registers the actor as owner of switch `$1A`, jumps when it is set, otherwise skips and the `RTL` yields; the resume pointer is unchanged, so the test repeats every frame |
-| `gv_obj_leos_painting_released_01947C` | `COP [30] ( #$001A, &code_019505, #03 )`, `COP [AC] ( @code_0194BE, ... #$2000 )` | `Cop30_SpawnIfEnteredViaRecord` spawns `code_019505` (shows the screaming text, then `Cop86_KillSelf`) only when the visit began at lair record `$1A`; `CopAC_SpawnBeforeAbsolute` spawns the hidden helper `code_0194BE` with flags `$2000` |
+| `gv_obj_leos_painting_released_01947C` | `COP [30] ( #$001A, &gv_obj_leos_painting_script_019505, #03 )`, `COP [AC] ( @gv_obj_leos_painting_script_0194BE, ... #$2000 )` | `Cop30_SpawnIfEnteredViaRecord` spawns `gv_obj_leos_painting_script_019505` (shows the screaming text, then `Cop86_KillSelf`) only when the visit began at lair record `$1A`; `CopAC_SpawnBeforeAbsolute` spawns the hidden helper `gv_obj_leos_painting_script_0194BE` with flags `$2000` |
 | `gv_obj_leos_painting_released_01947C` | `COP [14] ( #$0009, &gv_obj_leos_painting_released_0194B5 )`, `COP [17] ( &gv_obj_leos_painting_released_talk_0194FB )` | switch `$09` (the Chief's switch: the file's roster ties it to the Metal Mantis lair) set: jump to the "after" state; otherwise `Cop17_SetOwnParam` stores the talk text handler in `$30` |
 | `loc_019498` | `COP [80] ( #03 )`, `COP [82]`, `COP [87]`, `COP [81] ( #05, #02 )`, `COP [83]`, then the same with animation 4, `BRL loc_019498` | the animation loop: animation 3 and its wait pair, a flip, animation 5 twice (`Cop81` with `Cop83`), and round again; `BRL` is plain machine code inside a script |
 | `gv_obj_leos_painting_released_0194B5` | `COP [17]`, `COP [15]`, `COP [91]`, `RTL` | the "after" state: new talk text, solid tiles (`Cop15_BlockOwnTiles`), then `Cop91` and `RTL` park the actor for the rest of the scene |
-| `code_0194BE` | `COP [20] ( &code_0194C9 )`, `COP [0D] ( #00, #30, #04, &code_0194CE )` | helper: while the hero is between tiles (`Cop20_JumpIfPlayerOffGrid`) it goes to `code_0194C9`, which clears flag `$0006` with `Cop09_SetOrClearFlag` and ends with `RTL`; otherwise `Cop0D_JumpIfActorAtTile` asks whether slot 0 (the hero) stands on tile (`$30`, `$04`) in front of the painting |
-| `code_0194CE` | `COP [19] ( #1D, &code_0194E1 )`, `COP [01]`, `COP [10] ( #$0103, ... )`, `RTL` | `Cop19_JumpUnlessItemEquipped`: item `$1D` (Leo's Brush) not equipped jumps to `code_0194E1` (the "sad face" texts); equipped shows the text and `Cop10_SetNextScene` changes to area 3, scene 1 |
+| `gv_obj_leos_painting_script_0194BE` | `COP [20] ( &gv_obj_leos_painting_script_0194C9 )`, `COP [0D] ( #00, #30, #04, &gv_obj_leos_painting_script_0194CE )` | helper: while the hero is between tiles (`Cop20_JumpIfPlayerOffGrid`) it goes to `gv_obj_leos_painting_script_0194C9`, which clears flag `$0006` with `Cop09_SetOrClearFlag` and ends with `RTL`; otherwise `Cop0D_JumpIfActorAtTile` asks whether slot 0 (the hero) stands on tile (`$30`, `$04`) in front of the painting |
+| `gv_obj_leos_painting_script_0194CE` | `COP [19] ( #1D, &gv_obj_leos_painting_script_0194E1 )`, `COP [01]`, `COP [10] ( #$0103, ... )`, `RTL` | `Cop19_JumpUnlessItemEquipped`: item `$1D` (Leo's Brush) not equipped jumps to `gv_obj_leos_painting_script_0194E1` (the "sad face" texts); equipped shows the text and `Cop10_SetNextScene` changes to area 3, scene 1 |
 
 ---
 
@@ -319,7 +319,7 @@ The script is `gv_obj_leos_painting` (meta type `$17`) and its labels in [`gv_vi
 
 | Game term or fact | Walkthrough | ROM (label) | Result |
 |-------------------|-------------|-------------|--------|
-| Enter the painting with Leo's Brush | `02-grass-valley.md`: equip Leo's Brush and walk up to the painting | `code_0194CE`: `Cop19_JumpUnlessItemEquipped` with item `$1D`, then `Cop10_SetNextScene` | Consistent |
+| Enter the painting with Leo's Brush | `02-grass-valley.md`: equip Leo's Brush and walk up to the painting | `gv_obj_leos_painting_script_0194CE`: `Cop19_JumpUnlessItemEquipped` with item `$1D`, then `Cop10_SetNextScene` | Consistent |
 | Switch under a cleared lair | `02-grass-valley.md`: step on the northwestern switch where the lair was | `Cop14_JumpIfSwitchSet`, switch = lair record index | Consistent |
 | Magic Bell: no Gems for magic | `items.md`: spells cost no Gems | `Cop26_PayGemsOrJump`: `equipped_bracelet` = `$40` makes the cost 0 | Consistent |
 | Magic Armor halves Gem use | `items.md`: spells cost half the Gems; `magic.md`: 4 Gems, 2 with Magic Armor | `Cop26_PayGemsOrJump`: `equipped_armor` = `$0C` halves the cost, at least 1 | Consistent |

@@ -349,7 +349,7 @@ The handler writes the word 0 to `APUIO0` before the pauses and the word 1 after
 
 ### `UploadSpcDriver` in the boot scene
 
-*When:* once per start-up, from the second step of the boot actor `gv_obj_boot_loader` (the step `code_0066DE`), before the title is entered with `COP [10]`. *Sees:* the screen shows the boot scene's text meanwhile. *Why:* every later music change and every `BRK` assumes the engine and driver are in ARAM.
+*When:* once per start-up, from the second step of the boot actor `gv_obj_boot_loader` (the step `gv_obj_boot_loader_script_0066DE`), before the title is entered with `COP [10]`. *Sees:* the screen shows the boot scene's text meanwhile. *Why:* every later music change and every `BRK` assumes the engine and driver are in ARAM.
 
 The order is: boot actor prints its text, one frame, `UploadSpcDriver` (engine through the boot ROM, two vblanks, `$FF`, driver), the scene graphics are restored, the title scene `$0A` loads and its music record (track `$10`) goes through `UploadSceneMusic`. `BootGame` and the boot scene do not touch the ports before `UploadSpcDriver`: the files that name `APUIO0`-`APUIO3` are the ones in the source list above.
 

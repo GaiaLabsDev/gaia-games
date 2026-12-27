@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-27",
-  "folder": "8dba5f112a27a8e9c014def4053b95189e889152",
+  "folder": "d0ff6fd3cd6abfc749fcb76c76aea0873c730a1e",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
@@ -12,7 +12,7 @@
   "verified": {"bytes":1018653,"byTrace":30173,"byReference":985594,"byCheck":100,"byReview":2786,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":2446,"of":6092},
+    "named": {"labels":2447,"of":6092},
     "described": {"blocks":135,"ofBlocks":136,"routines":1314,"ofRoutines":3339},
     "reviewed": {"bytes":2786,"people":0,"agents":2786}
   },
@@ -27,7 +27,7 @@
     "deathtolls_shrine": {"bytes":22509,"mapped":22509,"verified":22509,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":11,"unnamedRefs":0},
     "evil_world": {"bytes":25871,"mapped":25871,"verified":25871,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "ghost_ship": {"bytes":18360,"mapped":18360,"verified":18360,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0},
-    "grass_valley": {"bytes":24284,"mapped":24198,"verified":24055,"named":190,"of":669,"noted":135,"routines":502,"reviewed":0,"parts":116,"unnamedRefs":719},
+    "grass_valley": {"bytes":24284,"mapped":24198,"verified":24055,"named":191,"of":669,"noted":135,"routines":502,"reviewed":0,"parts":116,"unnamedRefs":717},
     "grass_valley_village": {"bytes":16506,"mapped":16506,"verified":16506,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0},
     "greenwood": {"bytes":18277,"mapped":18277,"verified":18060,"named":146,"of":701,"noted":70,"routines":589,"reviewed":0,"parts":74,"unnamedRefs":1012},
     "laboratory_dungeon": {"bytes":35007,"mapped":35007,"verified":35007,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":17,"unnamedRefs":0},

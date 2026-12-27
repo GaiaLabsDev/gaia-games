@@ -294,7 +294,7 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 
 ### Speed: text_delay
 
-`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue` and then 5, 1, 5, 2 and 5 in `code_01B38A`, `code_01B3DD` and `code_01B438`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene`, `mc_dock_dr_leo_key_handover_talk`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
+`text_delay` is set to 3 once at boot by `InitFixedState` (called from `BootGame`). Speech scenes write other values with word stores while the renderer reads a byte (OQ-I010-1): `RunEnding` sets 6 (after Deathtoll), the Lisa epilogue writes 7 in `gv_npc_lisa_epilogue` and then 5, 1, 5, 2 and 5 in `gv_npc_lisa_epilogue_script_01B38A`, `gv_npc_lisa_epilogue_script_01B3DD` and `gv_npc_lisa_epilogue_script_01B438`, the dock scenes of Magridd's castle write 4 and then 3 (`mc_dock_dr_leo_hostage_scene`, `mc_dock_dr_leo_key_handover_talk`), and the restaurant dog saves the value, writes 5 and restores it (below). Which scenes run with 0 and whether the scenes restore the old value is OQ-I028-1.
 
 ---
 
@@ -313,7 +313,7 @@ A blank (`$20` or `$A0`) returns at once. Any other character sets `vram_upload_
 | Step | Script | What happens |
 |------|--------|--------------|
 | 1 | `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BA6B` | `[10]` opens the standard box; the dog says that this is a restaurant, `[N]`, the `[::]` marker, the question about the menu and `[END]` |
-| 2 | `COP [1A] &ChoiceYesNoText, #02, &code_01BA64` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `code_01BA64` |
+| 2 | `COP [1A] &ChoiceYesNoText, #02, &gw_npc_dog_restaurant_script_01BA64` | the Yes / No window is drawn above the speech box (rows 10-15, the box starts at row 16); Y or the answer No jumps to `gw_npc_dog_restaurant_script_01BA64` |
 | 3 | No: `COP [01] &asciistring_01BA8F` | a second invitation continues in the open box, then `[JMP:&gw_npc_dog_restaurant_released_talk_text_01BA6B+M]` repeats the question from the marker, and the script loops to step 2 |
 | 4 | Yes: `COP [01] &gw_npc_dog_restaurant_released_talk_text_01BAAA` | the announcement of the special of the day, then `[0E:78]` pauses 120 frames |
 | 5 | `APUIO0` = 0, save `text_delay`, set it to 5 | the music handshake port is written around the punch line (OQ-I035-3) |
@@ -327,7 +327,7 @@ Three of the machinery's rules show here: a string that starts with `[10]` clear
 
 **When** `Cop1A_ChoiceMenu`: 27 scripts (18 Yes / No, 6 Stay / Go back, one each of the other three). **What the player sees**: a small window with an arrow in front of one option; Up and Down move it, B confirms, Y cancels. **Why**: one command serves every question; the question itself is the `COP 01` speech before it.
 
-`Cop1A_ChoiceMenu` has three operands: `&string` (the option window), a byte option count and `&Code` (the target when the player cancels). It prints the window with `PrintTextString` (which returns X = the arrow cell of the first option), calls `RunChoiceMenu` with the count, erases the window at `text_last_window_origin` with `EraseWindowFrame`, sets `vram_upload_flags` bit 0, and either stores the chosen index in `choice_result` (`$03D0`) and skips the jump, or jumps. The script reads `choice_result` afterwards: in the example `LDA choice_result; BNE code_01BA64` treats 0 (Yes) as the fall-through.
+`Cop1A_ChoiceMenu` has three operands: `&string` (the option window), a byte option count and `&Code` (the target when the player cancels). It prints the window with `PrintTextString` (which returns X = the arrow cell of the first option), calls `RunChoiceMenu` with the count, erases the window at `text_last_window_origin` with `EraseWindowFrame`, sets `vram_upload_flags` bit 0, and either stores the chosen index in `choice_result` (`$03D0`) and skips the jump, or jumps. The script reads `choice_result` afterwards: in the example `LDA choice_result; BNE gw_npc_dog_restaurant_script_01BA64` treats 0 (Yes) as the fall-through.
 
 `RunChoiceMenu` takes A = the count (the high byte is the start index) and X = the arrow cell. `BlinkChoiceCursor` draws the arrow (tile `$2B`, 24 frames on, 8 off) or a blank into the cell and its upper half. B returns carry clear (sound `$18`), Y returns carry set (sound `$07`); the arrow stays on the answer when the menu closes.
 
