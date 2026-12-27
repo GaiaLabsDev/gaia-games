@@ -582,7 +582,7 @@
     "gw_npc_mole_monmo_walk_down": "Walks down (animation $09).",
     "gw_npc_mole_monmo_walk_left": "Walks left (flip X clear, animation $0B).",
     "gw_npc_mole_monmo_walk_right": "Walks right (flip X set, animation $0B).",
-    "gw_npc_mole_monmo_walk_up": "Walks up (animation $0A).",
+    "gw_npc_mole_monmo_walk_up": "Monmo walks up: animation $0A once (the move is in the animation), then the next follow step (gw_npc_mole_monmo_follow_step).",
     "gw_npc_mole_prankster": "The prankster mole who jumps out at two tiles of the mole hole and cries 'BOO!'.\n\nWhen: meta type $24, switch $5C (name $13 'a mole'; lair record $5C in the third Fire Shrine scene, Fire Men). Placed at tile ($04,$0D) of A04S02, flipped.\nSees: nothing until the hero walks on tile ($05,$0B) or ($05,$0F): the mole jumps out (COP 2A, animation $0B, then animation $07 or $06 for 16 repeats, chosen by COP 9B from the side the hero stands on) and says 'BOO! ... Come on! Aren't you surprised?'; afterwards 'Phew!'. The tiles ($0E,$0D) and ($0D,$12) only re-arm the check (COP 91); the walkthrough does not mention this mole.\nWhy: a joke without effect on the game.\nIn: actor script, X = own slot.\nOut: waits for the tiles; after the scare its talk handler says 'Phew!'.\nClobbers: A.",
     "gw_npc_mole_prankster_boo": "Blocks the tile 16 pixels to its right and pops up on the side of the hero (above or below, COP 9B).",
     "gw_npc_mole_prankster_boo_above": "Pops up facing up (animations $0B, $07).",
