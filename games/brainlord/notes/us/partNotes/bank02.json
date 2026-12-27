@@ -54,7 +54,7 @@
     "BaseFlagsSet": "Brings the flags that mirror the hero's state up to date before a text or menu reads them: clears flag 1, sets flag 2, then sets the jade flags (600+), magic flags (620+), illness flags (8, 9) and the bag-full flag (67).",
     "BehindTouchesObject": "Turns the direction in +$62 around, runs AheadTouchesObject, and puts the direction back.",
     "big_heart_drop_anim": "Drop $0A (Heart, the item that raises the HP meter): the big heart, tile $0A of $C9:E400. Drop 7 (Dragon Scale) uses it with $C9:EC00, where tile $0A is a round orb.",
-    "BlockCellBurst": "Load event type $2A: spawns BlockCellBurstObject, which picks the cells.",
+    "BlockCellBurst": "Load event type $2A: spawns BlockCellBurstObject, which picks the cells. Spawns an object with the handler BlockCellBurstObject in a slot from $80 on and sets it up from its record with ObjectSetFromRecord.",
     "BlockCellBurstDelay": "After $28 frames spawns the event $27 burst on that cell, then waits again (BlockCellBurstPickCellWait).",
     "BlockCellBurstObject": "Object that BlockCellBurst spawns: a counter of $80 frames in +$40, the list block_cell_burst_cell_offsets in its HP fields, then BlockCellBurstPickCellWait, which bursts the listed cells one after another.",
     "BlockCellBurstPickCellWait": "Every $20-$9F frames (random): tries up to 16 cells around the player from the offset list block_cell_burst_cell_offsets; on one with cell property 9 starts a block sequence there (block_cell_burst_sequence) and goes on with BlockCellBurstDelay.",
