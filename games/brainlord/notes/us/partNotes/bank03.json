@@ -754,5 +754,7 @@
     "WoodnorStart": "First handler of the woodnor after its spawn: sets flag $4000 and its tile box woodnor_tile_box, faces the player, starts the animation of woodnor_anims for that direction and, once that succeeds, goes on with WoodnorWander.",
     "WoodnorStartIfPlayerInBox": "When the player is in woodnor_start_column_box or woodnor_start_row_box: goes on to WoodnorShoot, facing the player.",
     "WoodnorWaitForPlayer": "The Woodnor2 kind: stands still, only hurting on touch, until the player comes into its boxes (WoodnorStart).",
-    "WoodnorWander": "Wanders in eight directions (EnemyWander8), turning its animation with the direction. When the player is in its boxes it shoots (WoodnorShoot)."
+    "WoodnorWander": "Wanders in eight directions (EnemyWander8), turning its animation with the direction. When the player is in its boxes it shoots (WoodnorShoot).",
+    "words_032489": "Probably unused: ten pairs of X and Y speeds, four directions at 1 pixel ($0100), one at 0, then four at 16 pixels ($1000). No code loads it; the only matches of $2489 in the ROM lie in samples and graphics (checked 2026-12-27).",
+    "words_038CBB": "Probably unused: 28 signed words after the mimic chest boxes, pairs such as -$30/$30 and -$38/$38 and speeds of $0100 and $00C0. No code loads it; $8CBB occurs only inside castle_droog_rooms_gfx (checked 2026-12-27)."
 }

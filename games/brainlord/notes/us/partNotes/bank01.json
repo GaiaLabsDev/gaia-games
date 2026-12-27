@@ -29,6 +29,7 @@
     "AnimTimeStep": "Counts down the frame time ($FE holds the frame) and clears the new frame and end flags.",
     "AnimTimeStepWait": "Waits one more frame (time 1, no new frame) while two sheets are queued.",
     "arena_match_king_bull_vs_iron_bear": "Each match is named after its two fighters (+0, +1) with the names of arena_fighter_names, in the order of the record.",
+    "arena_moves_017F0E_rest": "The last 59 bytes of arena_moves_bachoff, the move table that starts at $C1:7F0E: the file ends at the bank page border $C1:8000, so the tail stands alone. It ends with the mark $89, as the other tables end with $88.",
     "binary_01ADA9": "End of the upload list before it: UploadListSceneUploadSteps stops when the source word of a 9-byte record is 0, and reads no further, so these three zero bytes are the start of an end record.",
     "ClearVramDmaQueue": "Empties the VRAM DMA queues: zeroes the 24 bytes of the queue at $0300 and the 24 at $0318, and both counts, the sheets queued and $D0.",
     "ColorFade": "Moves one color one step toward the new one.",
