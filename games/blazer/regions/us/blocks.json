@@ -951,7 +951,7 @@
                 "mc_obj_harp_string_pickup": { "start": 158198, "end": 158286, "type": "Code" },
                 "mc_npc_fairy_dungeon_hint": { "start": 159389, "end": 159416, "type": "Code" },
                 "mc_npc_fairy_dungeon_hint_text_026EB8": { "start": 159416, "end": 159529, "type": "ASCIIString" },
-                "mc_npc_fairy_dungeon_hint_text_026F29": { "start": 159529, "end": 159536, "type": "Code" },
+                "mc_npc_fairy_dungeon_hint_released_text": { "start": 159529, "end": 159536, "type": "Code" },
                 "mc_obj_floor_spikes": { "start": 159536, "end": 159556, "type": "Code" }
             }
         },
@@ -964,7 +964,7 @@
         },
         "mc_return_prompt_and_chest_hint_texts": {
             "parts": {
-                "mc_fairy_chest_hint_then_prompt_text_026DF2": { "start": 159218, "end": 159349, "type": "ASCIIString" },
+                "mc_fairy_chest_hint_then_prompt_text": { "start": 159218, "end": 159349, "type": "ASCIIString" },
                 "mc_fairy_chest_hint_then_prompt": { "start": 159349, "end": 159389, "type": "Code" },
                 "asciistring_02706C": { "start": 159852, "end": 159972, "type": "ASCIIString" }
             }
