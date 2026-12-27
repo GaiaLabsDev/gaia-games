@@ -456,7 +456,7 @@
     "gw_npc_deer_master_emblems_follow_me_talk": "'Follow me.' and the deer steps aside.",
     "gw_npc_deer_master_emblems_follow_me_talk_again": "'Follow me.' while the deer walks.",
     "gw_npc_deer_master_emblems_headbutt": "The head-butt (animations $25, $26), sound $4A and eight steps of screen shake (BG1 y moved by the actor field $2E, joypad blocked); repeats once while flag $0002 is clear, then spawns the falling fairy gem.",
-    "gw_npc_deer_master_emblems_headbutt_again": "Second head-butt: sets flag $0002, then the head-butt.",
+    "gw_npc_deer_master_emblems_headbutt_again": "Second head-butt: sets flag $0002, then the head-butt: tiles free, $25, $26, sound $4A, pad blocked and eight frames of screen shake.",
     "gw_npc_deer_master_emblems_headbutt_done": "Back to standing (animations $12, $15), sets flag $0306 and the talk 'What did you think?'.",
     "gw_npc_deer_master_emblems_headbutt_shake": "One frame of the shake loop; at its end the joypad is free again and the fairy gem falls (code spawned at pixel ($A0,$10)).",
     "gw_npc_deer_master_emblems_released": "Appears when its lair is free and spawns the tree speaker; before the head-butt (flag $0306 clear) it waits by the river, after it the fairy gem is spawned at once (pixel ($A0,$B0)).",
