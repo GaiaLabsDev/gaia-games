@@ -17,6 +17,7 @@
     "773506": "ClearMenuRowBuffer",
     "773542": "ClearMenuWindowLong",
     "775473": "GetItemDef",
+    "776249": "JumpByMenuChoice",
     "776436": "player_actor",
     "776503": "PlayerCheckTile",
     "777440": "CurrentZonesTask",

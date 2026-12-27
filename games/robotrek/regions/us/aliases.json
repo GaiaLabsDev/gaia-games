@@ -385,6 +385,7 @@
     "code_0BCD82": "ClearMenuRowBuffer",
     "code_0BCDA6": "ClearMenuWindowLong",
     "code_0BD531": "GetItemDef",
+    "code_0BD839": "JumpByMenuChoice",
     "code_0BD937": "PlayerCheckTile",
     "code_0BDCE0": "CurrentZonesTask",
     "code_0BE86A": "UseItemButton",
