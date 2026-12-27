@@ -721,6 +721,14 @@
                   "null"
                 ],
                 "minimum": 1
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxItems": 16
               }
             },
             "required": [
@@ -731,9 +739,19 @@
               "kind",
               "refs",
               "offsets",
-              "stride"
+              "stride",
+              "fields"
             ],
             "additionalProperties": false
+          }
+        },
+        "explainedArrays": {
+          "type": "array",
+          "description": "Every bare array of rawBlocks.min bytes or more that counts as mapped: a name of its own, a note above the floor, nothing read inside it. Mapped needs it without the extract",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
           }
         },
         "mixedFillers": {
