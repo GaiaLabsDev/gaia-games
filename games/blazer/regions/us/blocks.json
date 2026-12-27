@@ -375,7 +375,7 @@
             "scene": "underground_castle",
             "parts": {
                 "gv_npc_lisa_dream_01A440": { "start": 107584, "end": 107769, "type": "Code" },
-                "asciistring_01A50A": { "start": 107786, "end": 108460, "type": "ASCIIString" },
+                "gv_npc_lisa_dream_released_talk_text_01A50A": { "start": 107786, "end": 108460, "type": "ASCIIString" },
                 "gv_npc_fairy_exp_30_01AC32": { "start": 109618, "end": 109851, "type": "Code" },
                 "ReturnToGrassValleyPrompt": { "start": 109851, "end": 109890, "type": "Code" },
                 "gv_npc_fairy_heart_of_castle_01ADF8": { "start": 110072, "end": 110233, "type": "Code" },
