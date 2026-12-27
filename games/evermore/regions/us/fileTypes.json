@@ -13,5 +13,7 @@
   "SpriteBundle16": { "extension": "sprb16", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle16", "view": { "codec": "snes-planar", "bpp": 4, "width": 2 } },
   "SpriteBundle8": { "extension": "sprb8", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
   "SoundUpload": { "extension": "spcd", "type": "SoundProgram" },
-  "MapTilePieces": { "extension": "mtp", "type": "Tilemap" }
+  "MapTilePieces": { "extension": "mtp", "type": "Bitmap" },
+  "MapTileList": { "extension": "mtl", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
+  "MapBlockSet": { "extension": "mbs", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" }
 }
