@@ -378,7 +378,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank15_tiles_f7c0` | 0x0AF7C0 |  | gfx_15_f7c0, open |
 | `bank16_tilemap_streams` | 0x0B0000 |  | map_XXXX, by map entry |
 | `bank17_tilemap_streams` | 0x0B8000 |  | map_XXXX, by map entry |
-| `bank18_pointer_table` | 0x0C0000 | `map_record_index` | map_stream_pointers |
+| `map_record_pointers` | 0x0C0000 | `map_record_index` | map_stream_pointers |
 | `bank18_records` | 0x0C0228 | `crystal_city_01_map` | map_records |
 | `bank18_lookup_table` | 0x0C7E00 | `map_lookup_table` | map_number_lookup |
 | `town_blocks` | 0x0C8040 | `world_map_tables` | world_map_place_names |

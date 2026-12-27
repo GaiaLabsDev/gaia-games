@@ -35,7 +35,7 @@ flowchart LR
 
 ## Entering a map
 
-FieldCmd_Map turns the screen off and, unless it returns to the saved place, saves the current map, position and facing ($111D, $111F/$1120). It reads the map's entry in map_entrances and its record through bank18_pointer_table: palettes, tiles, the two map streams, the NPCs. MapRecordLoad keeps an NPC entry only when the story flag nibble it names lies between the entry's low and high nibble, so NPCs come and go with the story. MapBuild runs the drawing commands of both streams (points, lines, rectangles, circles, fills, copies and blocks of tiles; map_build_ops) into the layers at $7E:6000 and $7E:2000; the streams sit in banks $16 and $17. FieldTileAtlasBuild then builds the map's 16x16 tile set with its attribute bits at $7E:A800.
+FieldCmd_Map turns the screen off and, unless it returns to the saved place, saves the current map, position and facing ($111D, $111F/$1120). It reads the map's entry in map_entrances and its record through map_record_pointers: palettes, tiles, the two map streams, the NPCs. MapRecordLoad keeps an NPC entry only when the story flag nibble it names lies between the entry's low and high nibble, so NPCs come and go with the story. MapBuild runs the drawing commands of both streams (points, lines, rectangles, circles, fills, copies and blocks of tiles; map_build_ops) into the layers at $7E:6000 and $7E:2000; the streams sit in banks $16 and $17. FieldTileAtlasBuild then builds the map's 16x16 tile set with its attribute bits at $7E:A800.
 
 ## One step
 

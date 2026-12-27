@@ -401,6 +401,7 @@
     "bank0c_tiles_8000": "backdrop_tiles",
     "bank14_tiles_c500": "sprite_sheet_tiles",
     "bank15_palette_b840": "field_bg_palettes",
+    "bank18_pointer_table": "map_record_pointers",
     "bank1e_8408_data": "formation_cell_tables",
     "bank1e_be68_data": "backdrop_tile_sets",
     "byte_0F1712": "monster_gear_list_01",

@@ -1251,7 +1251,7 @@
         "map_record_index": {
             "scene": "field",
             "parts": {
-                "bank18_pointer_table": { "start": 786432, "end": 786984, "type": "&Binary" }
+                "map_record_pointers": { "start": 786432, "end": 786984, "type": "&map-record" }
             }
         },
         "map_lookup_table": {
