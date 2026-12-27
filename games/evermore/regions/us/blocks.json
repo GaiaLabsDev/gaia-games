@@ -1002,7 +1002,7 @@
                 "binary_10D61D": { "start": 1103389, "end": 1103501, "type": "Word" },
                 "code_10D68D": { "start": 1103501, "end": 1104231, "type": "Code" },
                 "binary_10D967": { "start": 1104231, "end": 1104261, "type": "&Code" },
-                "code_10D985": { "start": 1104261, "end": 1104262, "type": "Code" },
+                "handler_list_halt": { "start": 1104261, "end": 1104262, "type": "Binary" },
                 "binary_10D986": { "start": 1104262, "end": 1104294, "type": "&Binary" },
                 "binary_10D9A6": { "start": 1104294, "end": 1104798, "type": "Binary" },
                 "code_10DB9E": { "start": 1104798, "end": 1105127, "type": "Code" },
