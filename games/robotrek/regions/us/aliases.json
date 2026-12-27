@@ -485,6 +485,8 @@
     "unk40_08F091": "item_ranges_08F091",
     "unk42_list_03ACA0": "combo_step_routines",
     "word_01B303": "map_flags",
+    "word_01CC89": "battle_slot_bits",
+    "word_01E88A": "console_constants",
     "word_08D7CA": "enemy_rare_drops",
     "word_08EA78": "item_icon_offsets"
   }

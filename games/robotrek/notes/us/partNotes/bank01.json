@@ -1,5 +1,7 @@
 {
+    "battle_slot_bits": "One bit per battle slot, read by slot index * 2: 0 for slot 0, then 1, 2, 4 for the next three and $100, $200, $400, $8000 for the last four. code_00FABA tests it against both bytes of $060E; code_00FB05 sets the slot's bit in $05C8 when an enemy slot starts.",
     "cant_use_item_here_text": "Message of ItemCantBeUsedHere: the name of the item set for the Use Item button ($0676, item_names) and 'can't be used here.'",
+    "console_constants": "Words 0-8 and $0D that console strings point at when a command needs an address holding a fixed value: [TBL:@party_names,&console_constants] prints party name 0, '+2' name 1, [FIL:n,&console_constants+12] fills with $0D.",
     "enemy_names": "Console strings of the enemy names shown in battle, by enemy id.",
     "item_descriptions": "Description of each item, by item number ($0B82 or $0B9E); entry 0 is \"There's nothing there.\"",
     "item_level_names": "Level suffixes \"Lv1\", \"Lv2\" ... printed after an item name, by $0BA0.",
