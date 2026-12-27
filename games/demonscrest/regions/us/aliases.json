@@ -1,0 +1,15 @@
+{
+  "unreleased": {
+    "binary_000000": "BootInit",
+    "binary_000179": "SchedulerDispatch",
+    "binary_001A5A": "ComputeWramChecksum",
+    "binary_007F8F": "Reset",
+    "code_000168": "CountHighNibbleBits",
+    "code_0001E0": "SchedulerInitSlot",
+    "code_0001FE": "SchedulerEndTask",
+    "code_000212": "SchedulerClearSlot",
+    "code_00021E": "SchedulerYield",
+    "code_000252": "SchedulerWaitSlot",
+    "code_000261": "SchedulerWakeSlot"
+  }
+}
