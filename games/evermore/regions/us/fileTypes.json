@@ -12,5 +12,6 @@
   "PackedSmallSpriteTile": { "extension": "pspr8", "type": "Bitmap", "compressed": true, "compression": "SpriteMask8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
   "SpriteBundle16": { "extension": "sprb16", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle16", "view": { "codec": "snes-planar", "bpp": 4, "width": 2 } },
   "SpriteBundle8": { "extension": "sprb8", "type": "Bitmap", "compressed": true, "compression": "SpriteBundle8", "view": { "codec": "snes-planar", "bpp": 4, "width": 1 } },
-  "SoundUpload": { "extension": "spcd", "type": "SoundProgram" }
+  "SoundUpload": { "extension": "spcd", "type": "SoundProgram" },
+  "MapTilePieces": { "extension": "mtp", "type": "Tilemap" }
 }

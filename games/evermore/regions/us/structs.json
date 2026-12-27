@@ -1,7 +1,7 @@
 {
     "ScriptRef": { "types": [ "ScriptPointer" ] },
-    "MapTileRefHigh": { "types": [ "PointerHigh" ] },
-    "MapTileRefLow": { "types": [ "PointerLow" ] },
+    "MapTileRefHigh": { "discriminator": 2, "discriminatorLogic": "&", "types": [ "PointerHigh" ] },
+    "MapTileRefLow": { "parent": "MapTileRefHigh", "discriminator": 64, "types": [ "PointerLow" ] },
     "MapDirEntry": { "types": [ "PointerHigh", "Byte" ] },
     "Character": { "types": [ "NamePointer", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Byte", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ] },
     "ExpTotal": { "types": [ "Number24" ] },
