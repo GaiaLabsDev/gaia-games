@@ -21,18 +21,18 @@ _What the BGM → MIDI + SF2 conversion models, what it approximates, and what i
 | Pitch | ✅ Complete | Freq table, octave shift, instrument pitch; rootKey/fineTune verified |
 | Tempo (`$E7`) | ✅ Complete | `µs/quarter = 12,288,000 / tempoByte` |
 | Velocity | ✅ Complete | Linear (`round(127 × raw / 255)`) |
-| Channel volume (`$ED`) + song volume (`$E5`) | ✅ Complete | One CC7 stream per channel: `127 × chanVol/255 × (param−$1E)/255`, song volume applied to all channels |
+| Channel volume (`$ED`) + song volume (`$E5`) | ✅ Complete | One CC7 stream per channel: `127 × chanVol/255 × (param−$1E)/255` (`param/255` in the Japanese version), song volume applied to all channels |
 | Pan (`$E1`) | ✅ Complete | Engine curve (0 = right), equal-power CC10 |
-| Fine tune (`$F4`) | ✅ Complete | Pitch bend ±2 semitones |
+| Fine tune (`$F4`) | ✅ Complete | Pitch bend |
 | Transposes (`$E9` global, `$EA` per channel) | ✅ Complete | Additive; global shared by all channels; persist across patterns and intro → loop |
 | Echo (`$F5`/`$F6`) | ⚠️ Partial | CC91 per channel from the voice mask and EVOL; off sets 0. Delay/feedback/FIR (`$F7`) are not modelled |
 | ADSR envelopes (SF2) | ✅ Complete | Sample-exact DSP simulation → attack, decay/sustain, `initialAttenuation`, release |
-| Vibrato (`$E3`/`$E4`) | ⚠️ Partial | CC1 depth only; no delay/rate |
-| Channel volume slide (`$EE`) | ❌ Not modelled | **224 uses** — fades and swells are missing |
-| Tempo slide (`$E8`) | ❌ Not modelled | 19 uses |
-| Pan slide (`$E2`) | ❌ Not modelled | 16 uses |
-| Song volume slide (`$E6`) | ❌ Not modelled | 2 uses |
-| Pitch envelope (`$F1`/`$F2`/`$F3`) | ❌ Not modelled | `$F1` 1 use, `$F2` 19, `$F3` 16 |
+| Vibrato (`$E3`/`$E4`) | ✅ Complete | Pitch bends with delay, rate and depth |
+| Channel volume slide (`$EE`) | ✅ Complete | CC7, 224 uses |
+| Tempo slide (`$E8`) | ✅ Complete | Tempo events, 19 uses |
+| Pan slide (`$E2`) | ✅ Complete | CC10, 16 uses |
+| Song volume slide (`$E6`) | ✅ Complete | CC7, 2 uses |
+| Pitch envelope (`$F1`/`$F2`/`$F3`) | ✅ Complete | Pitch bends; the range grows where a slide needs it |
 | Tremolo (`$EB`/`$EC`), vibrato fade (`$F0`), `$F9` pitch slide, `$F8` echo slide, `$FF` set ADSR | — | Not used by any music track |
 | `$EF` call subroutine | — | Unused in all 30 songs (disassembler skips its 3 parameters) |
 | `$FB`–`$FE` | ✅ N/A | Invalid handlers, unused |
@@ -66,8 +66,6 @@ The first conversion pass produced MIDI whose instruments and balance did not ma
 ## Known limitations
 
 - **Echo hardware**: the SNES echo is an ARAM delay line with an 8-tap FIR; MIDI only has a reverb send (CC91), so delay time, feedback and filter are lost.
-- **Fade commands** (`$EE`, `$E2`, `$E6`, `$E8`) are consumed but the intermediate values are not generated. `$EE` is the most audible gap.
-- **Pitch envelopes** (`$F1`–`$F3`) produce no glide.
 - **ADSR approximation**: SF2 cannot continue fading after the sustain level, so instruments with a non-zero sustain rate use a single fitted decay line (see [midi-sf2-pipeline.md](midi-sf2-pipeline.md)). The DSP release is linear and ≈ 8 ms; SF2 releases are dB-linear (≈ 10 ms used).
 - **Monophonic channels**: SNES voices are monophonic, MIDI is polyphonic; note-off-before-note-on ordering at equal ticks approximates this.
 - **Loop**: the MIDI contains the intro and one pass of the loop body.
@@ -78,11 +76,7 @@ The first conversion pass produced MIDI whose instruments and balance did not ma
 
 ## Priority recommendations
 
-1. **`$EE` channel volume slides** (224 uses): generate intermediate CC7 events over the fade time (`time` ticks from the current to the target volume).
-2. **`$E8` tempo slides, `$E2` pan slides, `$E6` song volume slides**: same technique.
-3. **Pitch envelopes** `$F1`/`$F2`: pitch-bend ramps.
-4. **Vibrato delay/rate**.
-5. **Echo parameters** `$F7`: map delay/feedback onto CC91 level and reverb parameters if a target synth supports it.
+1. **Echo parameters** `$F7`: map delay/feedback onto CC91 level and reverb parameters if a target synth supports it.
 
 ---
 
