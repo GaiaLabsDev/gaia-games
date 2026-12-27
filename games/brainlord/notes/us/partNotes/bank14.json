@@ -1,7 +1,7 @@
 {
     "abell_boss_enemy_box": "Box of the abell boss enemy, in pixels from its position: left -16, right +16, top -16 and bottom +16, 32 wide and 32 high. Code in boss_abell_ruins loads it.",
     "abell_boss_hit_box": "Box of the abell boss hit, in pixels from its position: left -32, right +32, top -32 and bottom +32, 64 wide and 64 high. Code in boss_abell_ruins loads it.",
-    "abell_part_explosions": "Record that BossAbellRuinsPartDeathWait passes to BossEndExplosionSpawnerSpawn when a part of the boss dies.",
+    "abell_part_explosions": "Explosion record that BossAbellRuinsPartDeathWait passes to BossEndExplosionSpawnerSpawn when a part of the Abell ruins boss dies: six words, laid out as a boss_explosions record (box $10 on each side, $40 frames, 4) but not typed as one.",
     "arena_armored_giant_anims": "Arena armored giant, one animation for each facing, from armored_giant_up_anim to armored_giant_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "arena_armored_giant_attack_anims": "Arena armored giant attack, one animation for each facing, from armored_giant_attack_up_anim to armored_giant_attack_left_anim: entry 0 is up, 1 right, 2 down and 3 left, so that the direction it faces picks the entry.",
     "arena_armored_giant_body_box": "Body box of the armored giant as an arena fighter: left -16, right +16, top -32, bottom +8 pixels from its position; set by its arena routines.",
@@ -402,7 +402,7 @@
     "platinum_boss_run_box": "Box of the platinum boss run, in pixels from its position: left -80, right +80, top -80 and bottom +80, 160 wide and 160 high. Code in boss_platinum_shrine loads it.",
     "platinum_boss_tile_box": "Tile box of the Platinum Shrine boss: cell offsets and pixel edges from -$30 to $40 across and -$24 to $44 down. The boss code loads it in two places.",
     "platinum_last_side_explosions": "boss_explosions record of the last left or right creature (its owner's count +$56 reaches 0): longer than platinum_side_explosions ($180 frames).",
-    "platinum_owner_explosions": "boss_explosions record of BossPlatinumShrineOwnerHp: a small box ($08 on each side).",
+    "platinum_owner_explosions": "boss_explosions record of BossPlatinumShrineOwnerHp: explosions in a small box ($08 on each side) for $C0 frames, with $0C as the last value.",
     "platinum_phase2_explosions": "boss_explosions record of the second phase of the platinum shrine boss (BossPlatinumShrinePhase2Defeat, BossPlatinumShrinePhase2LeftBurst): $40 frames, between platinum_side_explosions and the last.",
     "platinum_shot_explosion": "boss_explosions record with an empty box, for one explosion where a shot lands or a part spawns.",
     "platinum_side_explosions": "boss_explosions record of the left and right creatures of the platinum shrine boss when they fall (BossPlatinumShrineLeftReturn, BossPlatinumShrineRightChase): $60 frames, shorter than platinum_last_side_explosions.",
