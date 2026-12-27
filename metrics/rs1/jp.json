@@ -3,16 +3,16 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "02f36f53aa14e8ee29e7b0f2a7498f192cc161e6",
+  "folder": "4c490ce19f5c53073aa95699c4d42e44ed5a42ce",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1048008,"of":1048576,"binary":552},
-  "verified": {"bytes":860764,"byTrace":60083,"byReference":800453,"byCheck":228,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":861276,"byTrace":60083,"byReference":800965,"byCheck":228,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "named": {"labels":4742,"of":6216},
+    "named": {"labels":4742,"of":6238},
     "described": {"blocks":377,"ofBlocks":383,"routines":1613,"ofRoutines":1941},
     "reviewed": {"bytes":62,"people":0,"agents":62}
   },
@@ -73,7 +73,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":837,"named":20,"of":20,"noted":0,"routines":0,"reviewed":0,"parts":26,"unnamedRefs":0},
     "south_cave": {"bytes":409,"mapped":409,"verified":160,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":1656,"named":21,"of":21,"noted":0,"routines":0,"reviewed":0,"parts":27,"unnamedRefs":0},
-    "system": {"bytes":925903,"mapped":925351,"verified":769905,"named":3445,"of":4919,"noted":1600,"routines":1927,"reviewed":6,"parts":1275,"unnamedRefs":3055},
+    "system": {"bytes":925903,"mapped":925351,"verified":770417,"named":3445,"of":4941,"noted":1600,"routines":1927,"reviewed":6,"parts":1275,"unnamedRefs":3101},
     "taralian_village": {"bytes":634,"mapped":634,"verified":483,"named":9,"of":9,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":672,"named":10,"of":10,"noted":0,"routines":0,"reviewed":0,"parts":12,"unnamedRefs":0},
     "theodore": {"bytes":2180,"mapped":2180,"verified":1475,"named":26,"of":26,"noted":0,"routines":0,"reviewed":0,"parts":36,"unnamedRefs":0},
@@ -115,7 +115,6 @@
       {"name":"bank1c_name_table_2","at":944832,"bytes":640},
       {"name":"ending_oam_unread_b5ea","at":112106,"bytes":534},
       {"name":"data_039DF3","at":105971,"bytes":525},
-      {"name":"scene_sprite_frames","at":111497,"bytes":512},
       {"name":"bank15_tiles_cdc0","at":708032,"bytes":512},
       {"name":"monster_records_e0","at":989192,"bytes":512},
       {"name":"bank11_tiles_e760","at":583520,"bytes":416},
@@ -200,11 +199,12 @@
       {"name":"map_record_8913_objects","at":788776,"bytes":127},
       {"name":"map_record_89AD_objects","at":788930,"bytes":127},
       {"name":"map_record_AF5B_objects","at":798572,"bytes":127},
-      {"name":"map_record_C484_objects","at":803989,"bytes":127}
+      {"name":"map_record_C484_objects","at":803989,"bytes":127},
+      {"name":"map_record_D028_objects","at":806964,"bytes":127}
     ],
     "mixedFillers": []
   },
-  "unreferenced": {"places":1152,"bytes":60492},
+  "unreferenced": {"places":1151,"bytes":59980},
   "traces": [
     "jp-albert-castle.json",
     "jp-attract.json",
@@ -214,7 +214,7 @@
   ],
   "cells": [
     "vvvvvvvtvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvttv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvttttttvvttvvttvvvvvvvvvvvvvvvvvvvvvvvvttttvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvttttttvvvtvvttvvvvvvvvvvvvvvvvvvvvvvvvttttvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvv",
