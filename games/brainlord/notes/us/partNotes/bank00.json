@@ -482,6 +482,7 @@
     "TitleSeqAttractDemoStep": "Next step of TitleSeqAttractDemo.",
     "TitleSeqEmblemFadeWait": "After $80 frames fades the emblem around the text in and waits $60 frames.",
     "TitleSeqEnixLogo": "Active while the Enix logo shows (frames 83-359); waits for scene_reload.",
+    "TitleSeqFullTitle": "Shows the full title at once: sound 0, Mode 7 at 1:1, the IRQ timers and scroll of the title, its palettes, and spawns the title sprite object entering past its palette steps (TitleSequenceStep8Object at $340); then TitleSeqPushStart. code_000846 does the same with the whole object and the counters at $380.",
     "TitleSeqIntroStart": "Start of the title build-up (logo text reveal); the attract demo returns here.",
     "TitleSeqIntroStartStep": "Next step of TitleSeqIntroStart.",
     "TitleSeqLogoFadeWait": "After $20 frames starts the next palette fade (the text dims) and waits $80 frames.",
