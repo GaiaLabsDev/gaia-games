@@ -133,6 +133,8 @@ A report belongs to one state of its game folder, so a merge, or a commit made w
 
 It ends with a branch `snapshot/<date>-<commit>` and merges it into the local `dev`, so that `dev` and `main` have the same numbers. A report that somebody committed meanwhile is newer and stays. Then push both, and open a pull request from the snapshot branch to `main`, because `dev` may have moved on. Merge it with a merge commit, not a squash. When something fails, no branch stays: repair it on `dev` and run it again. If somebody is writing one of the reports, `dev` stays as it was, and the next snapshot brings it the numbers. `-- --no-merge` leaves `dev` alone.
 
+After a release of gaia-kit, pin the new versions in `package.json`, commit that on `dev`, and run `npm run snapshot -- --all`: it measures every game with them, also those whose report is up to date. `npm start` (without a game) says when the reports on `main` were measured with an older `@gaialabs/core` or `@gaialabs/analysis` than `package.json` pins. It reads `origin/main` as it was last fetched.
+
 ### See what a change does to the asm
 
 The asm is not in this repository, so a pull request shows changes to the map, not their effect. To see that, keep an accepted extract (the "truth") on your computer and compare with it:

@@ -1,7 +1,11 @@
 // What npm start <game> says to do next: the trend, the numbers, whether a region may be ported, what a request unparks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { closingLine, feedbackLines, layoutLine, nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { closingLine, feedbackLines, layoutLine, mainVersionsLine, nextByNumbers, parkedOn, portGaps, portThresholds, trendLine } from '../scripts/start.mjs';
 
 const entry = (date, mapped, verified, named) => ({ date, stage: 'started', mapped, of: 1000, verified, named, labels: 100 });
 const report = (more = {}) => ({ stage: 'started', mapped: { bytes: 960, of: 1000 }, verified: { bytes: 900, disputed: 0 }, traces: ['t.json'], lists: { unreferencedData: [] }, ...more });
@@ -59,4 +63,33 @@ test('the closing line asks for feedback before stopping, and for concerns with 
     assert.match(line, /npm run feedback iog -- new concern "<title>" "<what you saw, what you would do>"/);
     assert.match(line, /npm run feedback iog -- note F<n>/);
     assert.match(closingLine('iog', 2), /^Do the messages above first\./);
+});
+
+test('npm start names reports on main that are older than the packages of package.json, from the local ref only', t => {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-start-')), git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf-8' });
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const write = (path, value) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), JSON.stringify(value)); };
+    const pins = (core, analysis) => write('package.json', { devDependencies: { '@gaialabs/core': core, '@gaialabs/analysis': analysis } });
+    git('init', '--quiet', '-b', 'dev');
+    pins('1.0.23', '0.2.6');
+    assert.equal(mainVersionsLine(root), null, 'no repository content, no ref: no line and no error');
+    write('metrics/iog/us.json', { core: { version: '1.0.21', build: 'a' } });
+    write('metrics/iog/us.history.json', [{ core: { version: '1.0.1' } }]);
+    write('metrics/blazer/us.json', { core: { version: '1.0.23', build: 'b' } });
+    write('metrics/settings.json', { core: { version: '0.0.1' } });
+    git('add', '.');
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '--no-verify', '-m', 'main');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    assert.equal(mainVersionsLine(root), 'The reports on main were measured with @gaialabs/core 1.0.21, package.json pins 1.0.23: npm run snapshot -- --all, then a pull request to main (README, "Send dev to main while agents work")');
+    pins('1.0.21', '0.2.6');
+    assert.equal(mainVersionsLine(root), null, 'the same version: no line');
+    pins('1.0.3', '0.2.6');
+    assert.equal(mainVersionsLine(root), null, 'versions compare as numbers: 1.0.3 is older than 1.0.21');
+    write('metrics/iog/us.json', { core: { version: '1.0.23' }, analysis: { version: '0.2.5' } });
+    pins('1.0.23', '0.2.6');
+    git('add', '.');
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '--no-verify', '-m', 'dev only');
+    assert.match(mainVersionsLine(root), /with @gaialabs\/core 1\.0\.21, package\.json pins 1\.0\.23:/, 'what is committed on dev only does not count');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    assert.match(mainVersionsLine(root), /measured with @gaialabs\/analysis 0\.2\.5, package\.json pins 0\.2\.6: npm run snapshot -- --all/);
 });
