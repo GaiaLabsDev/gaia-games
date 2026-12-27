@@ -1,4 +1,4 @@
 {
-    "dictionary_word_unused": "Filler word of the dictionary codes that are not used (dictionary_table).",
+    "dictionary_word_unused": "Filler word of the dictionary codes that are not used (dictionary_table). The words after it (dictionary codes $10 to $4A) are a glyph and a voicing mark, left from the JP dictionary: か゛ is が, は゜ is ぱ. The US font draws the voicing marks ($1A, $1B) blank and line pieces at the kana slots, so the text map gives those slots the JP characters only to keep each byte unique (2026-12-27, User's choice).",
     "digit_cursor_text": "Read as single characters, not as a text: a space clears the mark under each digit, and the ▲ marks the digit being changed (arena bet, debug warp number). status_menu also lists it as its fourth text."
 }
