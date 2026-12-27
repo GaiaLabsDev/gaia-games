@@ -236,6 +236,90 @@
     "verified": "ObjectImageHeader reaches these records with no pointer: X = battle_sprite_records_a + $2C0 + 35 * (id AND $3F) when bit 6 of the battler sprite byte is set ($2C0 = the 64 records of 11 bytes of list a). 20 records of 35 bytes: a long pointer and 16 rows of 2-byte masks; the bit count of each mask equals the tile count of the file it points to.",
     "hash": "2b476136ea42"
   },
+  "field_sprite_sheet_00": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "f9a5507e443c"
+  },
+  "field_sprite_sheet_01": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "3a32ca53224a"
+  },
+  "field_sprite_sheet_02": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "315b6c215cbd"
+  },
+  "field_sprite_sheet_03": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "2f2b1830998f"
+  },
+  "field_sprite_sheet_04": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "993c18f52790"
+  },
+  "field_sprite_sheet_05": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "c6d7c386f49a"
+  },
+  "field_sprite_sheet_06": {
+    "by": "mapping-agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "FieldSpriteSheetPointer ($09:E204) computes the address of sheet n with no pointer: n * $800 + $8000 in the bank of field_sprite_sheet_00 for n $00-$0F, in the bank of field_sprite_sheet_10 for n $10-$17, so each sheet is $800 bytes at that place. Each renders as 64 4bpp tiles of field character sprites (npm run render).",
+    "hash": "f2cc321279cc"
+  },
   "field_sprite_sheet_07": {
     "by": "mapping-agent",
     "kind": "agent",
