@@ -9,7 +9,7 @@
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":2088151,"of":2097152,"binary":9001},
-  "verified": {"bytes":2019426,"byTrace":0,"byReference":1965213,"byCheck":54182,"byReview":0,"byTwin":31,"disputed":0},
+  "verified": {"bytes":2029090,"byTrace":30641,"byReference":1944237,"byCheck":54181,"byReview":0,"byTwin":31,"disputed":0},
   "twin": {"with":"us","bytes":31},
   "documented": {
     "bytes": 305516,
@@ -57,7 +57,7 @@
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":0},
     "sky_garden": {"bytes":70328,"mapped":69245,"verified":68954,"named":52,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":71,"unnamedRefs":968,"documented":1682},
     "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":149,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":321,"documented":10630},
-    "system": {"bytes":498478,"mapped":492659,"verified":428595,"named":6248,"of":6785,"noted":1140,"routines":1547,"reviewed":0,"parts":364,"unnamedRefs":6744,"documented":193604},
+    "system": {"bytes":498478,"mapped":492659,"verified":438259,"named":6248,"of":6785,"noted":1140,"routines":1547,"reviewed":0,"parts":364,"unnamedRefs":6744,"documented":193604},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":115},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":16,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":126},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":148,"of":301,"noted":0,"routines":153,"reviewed":0,"parts":51,"unnamedRefs":304,"documented":10076}
@@ -67,11 +67,11 @@
     "unfit": [],
     "conflicts": [],
     "unreferencedData": [
-      {"name":"kanji_font_1","at":131072,"bytes":16384},
-      {"name":"kanji_font_2","at":147456,"bytes":16384},
-      {"name":"kanji_font_3","at":196608,"bytes":10240},
-      {"name":"hiragana_font","at":65536,"bytes":8192},
-      {"name":"katakana_font","at":73728,"bytes":8192},
+      {"name":"kanji_font_2","at":147456,"bytes":15168},
+      {"name":"kanji_font_1","at":131072,"bytes":14080},
+      {"name":"kanji_font_3","at":196608,"bytes":9984},
+      {"name":"katakana_font","at":73728,"bytes":6336},
+      {"name":"hiragana_font","at":65536,"bytes":4160},
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512},
       {"name":"radar_icons_001C00","at":206848,"bytes":512},
       {"name":"cosine_table_16bit_tail","at":117117,"bytes":256},
@@ -461,12 +461,17 @@
     ],
     "onlyName": []
   },
-  "unreferenced": {"places":97,"bytes":62071},
-  "traces": [],
+  "unreferenced": {"places":97,"bytes":52407},
+  "traces": [
+    "jp-boot-school.json"
+  ],
+  "reads": [
+    {"trace":"jp-boot-school.json","counted":true,"bytes":9665,"why":"every byte it ran is code of the map"}
+  ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvv",
-    "ttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
-    "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvtttttvvvvvvtvttttttttvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
+    "ttttttttttttttttttvtttttttttttttttttttttttttttttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "ttttttttttttttttttttt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
