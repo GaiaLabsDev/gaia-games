@@ -17,5 +17,6 @@
   "MapTileList": { "extension": "mtl", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
   "MapBlockSet": { "extension": "mbs", "type": "Tileset", "compressed": true, "compression": "EvermoreResource" },
   "PackedBitmap": { "extension": "gfx", "type": "Bitmap", "compressed": true, "compression": "EvermoreResource" },
-  "PackedTilemap": { "extension": "map", "type": "Tilemap", "compressed": true, "compression": "EvermoreResource" }
+  "PackedTilemap": { "extension": "map", "type": "Tilemap", "compressed": true, "compression": "EvermoreResource" },
+  "Font": { "extension": "font", "type": "Bitmap" }
 }

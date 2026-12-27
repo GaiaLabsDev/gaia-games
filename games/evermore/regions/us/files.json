@@ -513,6 +513,10 @@
             "binary_18496B": {"start":1591659,"end":1605632,"type":"MapTilePieces"},
             "binary_11CF13": {"start":1167123,"end":1167360,"type":"MapTilePieces"},
             "binary_11FE88": {"start":1179272,"end":1179648,"type":"MapTilePieces"}
+        },
+        "text": {
+            "text_font_0": {"start":262144,"end":265346,"type":"Font"},
+            "text_font_1": {"start":265346,"end":268548,"type":"Font"}
         }
     }
 }

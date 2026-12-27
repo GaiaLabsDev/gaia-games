@@ -95,7 +95,7 @@
         },
         "chunk_040000": {
             "parts": {
-                "binary_040000": { "start": 262144, "end": 276596, "type": "Binary" },
+                "binary_041904": { "start": 268548, "end": 276596, "type": "Binary" },
                 "weapon_table": { "start": 276596, "end": 276628, "type": "WeaponRef" },
                 "armor_table": { "start": 276628, "end": 276710, "type": "ArmorRef" },
                 "weapon_data": { "start": 276710, "end": 277250, "type": "Weapon" },

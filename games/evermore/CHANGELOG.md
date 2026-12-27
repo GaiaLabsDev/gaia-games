@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Metrics us: documented 33.5 % -> 33.4 %, accuracy 86.1 % -> 86.0 %. The two text fonts at $C4:0000 and $C4:0C82 are files of type Font (read from code_0C9DAF and the glyph drawer code_0CA5A2) without notes yet; the second is picked by the offset $0C82 in binary_0CE6E6, a number until R14, so nothing refers to it yet. Mapped 94.1 -> 94.3 %.
 - Metrics us: documented 33.6 % -> 33.5 %. Three packed resources of the title sequence (code_00B406) now count as mapped files (PackedBitmap, PackedTilemap) and have no notes yet. Mapped 93.8 -> 94.1 %.
 - Metrics us: documented 33.8 % -> 33.6 %. Three more runs of map tile pieces became MapTilePieces files ($98:496B-$98:8000, $91:CF13-$91:D000, $91:FE88-$92:0000); the 166 labels inside them counted as documented records. Mapped 93.4 -> 93.8 %.
 - Metrics us: documented 37.3 % -> 33.8 %. The 254 packed resources of the map records now have file types that say what they hold (MapTileList, MapBlockSet), so they count as mapped units; they have no notes of their own yet. Mapped 84.4 -> 93.4 %. MapTilePieces is Bitmap: a piece unpacks to four 8x8 4bpp tiles of one 16x16 graphic.
