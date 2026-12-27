@@ -235,7 +235,7 @@
     "MenuItemsTextEndLeave2_2": "Clears the text and goes on with MenuLeave2.",
     "MenuItemsTextEndLeave2_3": "Clears the text and goes on with MenuLeave2.",
     "MenuItemsTextEndLeave4": "Clears the text and goes on with MenuLeave4.",
-    "MenuItemsTextWait": "Shows the text until it has ended, then goes on.",
+    "MenuItemsTextWait": "MenuItemsTextWaitStep follows once the text is shown in full: until then it runs TextStep each frame, and when bit 0 of text_state is set it makes MenuItemsTextWaitStep the menu handler.",
     "MenuItemsTextWaitStep": "Next step of MenuItemsTextWait.",
     "MenuItemSwap": "Changes two places of the item list.",
     "MenuItemsWindow": "Window and title of the item list.",
