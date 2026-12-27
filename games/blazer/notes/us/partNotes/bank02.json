@@ -288,7 +288,7 @@
     "mc_npc_maid_dormitory_dust_dormitory_talk": "'This is the soldiers' dormitory. I am taking care of them.'",
     "mc_npc_maid_dormitory_dust_released": "The dormitory maid: stands; once the soldier of switch $185 is released she stands beside him.",
     "mc_npc_maid_dormitory_dust_speck_talk": "'Oh, I was just removing a speck of dust from his eye.'",
-    "mc_npc_maid_dormitory_dust_turn": "Turns (animation $0E).",
+    "mc_npc_maid_dormitory_dust_turn": "Turns: an empty loop of five passes (COP 03/04), then unflipped animation $0E; re-entry set, so it shows $0E each frame.",
     "mc_npc_maid_medical_herb": "The maid who reads minds and gives a Medical Herb (switch $187).\n\nWhen: placement script (type $25, tile ($3B,$2F)); COP 14 returns until lair record $187 (4 Chess Knights of location $6D) is released.\nSees: the hero on tile ($39,$2F): 'You want Medical Herbs, don't you?' with the Yes / No menu; Yes and no herb ($38): 'See? I have the ability to read peoples' minds. Here I will give you one.' with BRK $5E and item $38; Yes with one owned: 'Hey, you already have one.'; No: 'Oh, I guess my ability is not perfect.'\nWhy: a free herb whenever the hero has none.\nIn: X = D = slot $10.\nOut: loops to the tile test (mc_npc_maid_medical_herb_wait_off_tile).\nClobbers: A.",
     "mc_npc_maid_medical_herb_answer_no": "Answer No: 'Oh, I guess my ability is not perfect.', then she waits for the hero to step off her tile.",
     "mc_npc_maid_medical_herb_ask": "'You want Medical Herbs don't you?' Yes: a herb when the hero has none, otherwise 'Hey, you already have one.'",
