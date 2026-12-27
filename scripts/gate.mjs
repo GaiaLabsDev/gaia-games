@@ -15,6 +15,8 @@
 // The steps after the byte-exact test read the extract it made. When that extraction failed or did not run (a region that
 // may fail its test hides why), they would read an older extract, with the file names and labels from before the change:
 // then the gate extracts the region afresh first, and names the extract when that fails too (robotrek-F3).
+// The compare takes over the extract and the builds of the test and the normal build when the map did not change between
+// them (scripts/reuse.mjs): it only diffs them with the accepted extract.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -130,11 +132,11 @@ function gate() { try {
         const required = must[region] = mustPass(root, id, region);
         console.log(`\n${id} ${region}${required ? '' : ' (never passed its test so far)'}`);
         const began = Date.now();
-        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
+        const tested = step('byte-exact test', ['scripts/game.mjs', 'test', id, region, '--keep-result'], { mayFail: out => /^MAY FAIL\s+\S+\s+\S+\s+(.*)$/m.exec(out)?.[1] ?? null });
         const passed = results[region] = { test: tested };
         freshExtract(region, began);
         if (!tested && required) ok = false;
-        ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
+        ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region, '--keep-result'], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
         ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
         ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
@@ -142,7 +144,7 @@ function gate() { try {
         ok = (passed.metrics = countMetrics(region, tested)) && ok;
         if (noCompare) continue;
         if (!existsSync(join(localDir(root, id), 'truth', region, '.git'))) { console.log(`      no accepted extract: User runs npm run accept ${id} ${region} on an unchanged map`); continue; }
-        ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region], {
+        ok = step('compare with the accepted extract', ['scripts/game.mjs', 'compare', id, region, '--reuse'], {
             // from what changed since the last commit when there is a base (brainlord-F5), else from the accepted extract
             show: out => { const i = [out.indexOf('since your last commit ('), out.indexOf('against the accepted extract')].find(n => n >= 0) ?? -1; return i < 0 ? null : out.slice(out.lastIndexOf('\n', i) + 1).trimEnd().split(/\r?\n/).map(l => `      ${l}`).join('\n'); },
         }) && ok;

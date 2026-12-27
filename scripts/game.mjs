@@ -10,6 +10,8 @@
 //                                       first what changed since the last `npm run commit`, when it kept a base
 //   npm run accept <game> <region>      make the compared extract the accepted one (-- --from=<commit>: that of an older map)
 //
+// The gate passes --keep-result to the test and the normal build of one region, and --reuse to its compare, which then
+// takes over their extract and builds when the map is the same (scripts/reuse.mjs).
 //
 // npm test also reads each file that has a `view` (core guide 10, "Views") and writes it back.
 // The ROM paths come from .env.local (TERRANIGMA_EU_ROM and so on).
@@ -21,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { mustPass, mustPassAt } from './results.mjs';
 import { BASE, baseOf, commitTruth, differences, filesAtCommit, hasTruth, inputHash, lastState, putResult, writeDiff } from './truth.mjs';
 import { span, timedRun } from './timings.mjs';
+import { BUILD_RESULT, TEST_RESULT, dropResult, keepResult, reusable } from './reuse.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -29,6 +32,7 @@ const resultsFile = process.argv.find(a => a.startsWith('--results='))?.slice('-
 const fromCommit = process.argv.find(a => a.startsWith('--from='))?.slice('--from='.length);
 const moveTestArg = process.argv.find(a => a === '--move-test' || a.startsWith('--move-test='));
 const fillArg = process.argv.find(a => a.startsWith('--fill='))?.slice('--fill='.length);
+const keep = process.argv.includes('--keep-result'), reuse = process.argv.includes('--reuse');   // for the gate
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 
 const core = await span('load core', () => import('@gaialabs/core')).catch(error => {
@@ -77,6 +81,8 @@ async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : un
         return moveTestBuild(game, { only, fill });
     }
     const out = join(game.rebuiltDir, `${game.manifest.id}-${game.region}.sfc`);
+    const record = command === 'rebuild', input = record && keep ? inputOf(game) : null;
+    if (record) dropResult(game.rebuiltDir, BUILD_RESULT);
     const folders = [game.extractedDir];
     if (game.patchesDir) {
         folders.push(game.patchesDir);
@@ -99,6 +105,7 @@ async function rebuild(game, moveTest = command === 'rebuild' ? moveTestArg : un
         'build.json': JSON.stringify(build, null, 2) + '\n',
     };
     span('write artifacts', () => { for (const [file, text] of Object.entries(artifacts)) writeFileSync(join(game.rebuiltDir, file), text); });
+    if (input) keepResult(game.rebuiltDir, BUILD_RESULT, game.extractedDir, input);
     console.log(`ROM: ${out}\nSHA-1: ${build.sha1}\nSize: ${build.size} bytes, checksum: ${build.checksum}`);
     return artifacts;
 }
@@ -177,7 +184,12 @@ function changesSince(dir, ref) {
 async function compare(game) {
     const dir = truthDir(game), name = `${game.manifest.id} ${game.region}`;
     if (!hasTruth(dir)) throw new Error(`${name} has no accepted extract yet. With an unchanged map: npm run accept ${name}. If you already changed it: npm run accept ${name} -- --from=<commit before the change>`);
-    await produce(game, dir);
+    const input = reuse ? inputOf(game) : null, kept = reuse ? reusable(game.rebuiltDir, game.extractedDir, input) : null;
+    if (kept && !kept.why) span('take over the test and the build', () => putResult(dir, game.extractedDir, kept.artifacts, { input, passed: kept.passed, mayFail: !mustPass(root, game.manifest.id, game.region) }));
+    else {
+        if (kept) console.log(`Extracts and builds once more: ${kept.why}`);
+        await produce(game, dir);
+    }
     const { passed, mayFail } = lastState(dir), base = baseOf(dir);
     // What this step did: since the build that `npm run commit` kept (brainlord-F5). The truth below stays User's checkpoint
     if (base) {
@@ -241,8 +253,11 @@ async function testAll() {
             const romPath = romOf(game);
             const failed = mustPass(root, name, region) ? 'FAIL' : 'MAY FAIL';   // it never passed so far
             try {
+                dropResult(game.rebuiltDir, TEST_RESULT);
+                const input = keep ? inputOf(game) : null;
                 await extract(game, romPath);
                 const result = await byteExactTest(game, romPath);
+                if (input) keepResult(game.rebuiltDir, TEST_RESULT, game.extractedDir, input, { passed: result.passed });
                 // a view never changes the build, but one that cannot give back its file would let an editor damage it
                 const views = span('check views', () => core.checkViews?.(game.module, new Uint8Array(readFileSync(romPath))));
                 if (views) {
