@@ -92,7 +92,7 @@
     "FreeDisplayObject": "Frees the display object at X and everything it holds: its palette slot (+$12), its two VRAM tile runs (+$3C, +$4C), its 8 sprite records (+$20-+$2E), then clears its $50 bytes (in use +0 = 0).",
     "FreeDisplayObjectPool": "Returns displayObjectTable to the heap.",
     "FreeSpritePoolBuffers": "Gives spriteRecords and oamBuildBuffer back to the heap.",
-    "FreeSpriteRecord": "HideSpriteRecord and marks the record free (+$0A = 0).",
+    "FreeSpriteRecord": "Hides sprite record X and frees it: y $F0, x 0 and the in-use byte (+$0A) 0; the OAM entry of its oamIndex in oamBuildBuffer gets y $F0 as well, so the sprite leaves the screen at the next OAM copy. As HideSpriteRecord, plus the free mark.",
     "FreeSpriteWindowBuffers": "Gives spriteWindowNodes and spriteWindowRecords back to the heap.",
     "FreeTransferEntry": "Frees transfer entry X: clears its kind byte +$0F, the byte AllocTransferEntry looks for 0 in. No caller of it or its _Far wrapper was found.",
     "FreeTransferQueueBuffers": "Gives transferEntryPool and transferQueue back to the heap.",
