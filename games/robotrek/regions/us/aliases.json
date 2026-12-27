@@ -421,6 +421,7 @@
     "string_list_01FD00": "enemy_names",
     "string_table_0FB654": "text_dictionary",
     "table_0183E8": "map_exit_lists",
+    "treasure_01BEE6": "no_treasures",
     "unk10_04A4A1": "reg_write_04A4A1",
     "unk13_list_0CEDA8": "bg_setups",
     "unk15_03A379": "weapon_routines",
