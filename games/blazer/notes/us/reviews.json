@@ -1,0 +1,38 @@
+{
+  "CopFillerTable_3D_7F": {
+    "by": "agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "One table with CopHandlerTable_00_3C: HandleCop (cop_dispatch, {22069}) does JMP (CopHandlerTable_00_3C,X) with X = command id * 2, so ids 3D-7F read these filler words and ids 80-B2 read CopHandlerTable_80_B2 at CopHandlerTable_00_3C + $100. Each entry of 80-B2 is a routine that starts with TYX; Cop80_SetAnimation ran in the us-warp-run trace.",
+    "hash": "fbee00fac4e4"
+  },
+  "CopHandlerTable_80_B2": {
+    "by": "agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "One table with CopHandlerTable_00_3C: HandleCop (cop_dispatch, {22069}) does JMP (CopHandlerTable_00_3C,X) with X = command id * 2, so ids 3D-7F read these filler words and ids 80-B2 read CopHandlerTable_80_B2 at CopHandlerTable_00_3C + $100. Each entry of 80-B2 is a routine that starts with TYX; Cop80_SetAnimation ran in the us-warp-run trace.",
+    "hash": "333d08bf20b7"
+  },
+  "WeaponOverlayAnims": {
+    "by": "agent",
+    "kind": "agent",
+    "date": "2026-12-27",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "verified": "Read at $8000 of the bank the actor holds in $24: RunWeaponLayer (player_spells_level_up, {8152}) clones the player and does INC $0024,X, so the blade plays bank $0C (this table) while the player plays bank $0B (PlayerAnims). Bank arithmetic, no pointer to label.",
+    "hash": "93e9d8619616"
+  }
+}
