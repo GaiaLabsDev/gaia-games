@@ -521,6 +521,7 @@
     "121309": "OamHighTableFirst",
     "121429": "OamHighTableRest",
     "121571": "UploadTileBlock",
+    "121824": "debug_menu_items",
     "121920": "DebugFrameInput",
     "122081": "debug_slow_frame_masks",
     "122085": "DebugTimeMeter",

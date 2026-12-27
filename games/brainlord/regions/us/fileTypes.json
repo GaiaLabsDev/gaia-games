@@ -20,5 +20,6 @@
     "Mode7Map": { "extension": "m7map", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 64 } },
     "Metatiles": { "extension": "mtl", "type": "Tileset" },
     "CellTiles": { "extension": "ctl", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } },
-    "CellProps": { "extension": "cpr", "type": "Binary" }
+    "CellProps": { "extension": "cpr", "type": "Binary" },
+    "TilemapRaw": { "extension": "raw.map", "type": "Tilemap", "view": { "codec": "snes-tilemap", "width": 32 } }
 }

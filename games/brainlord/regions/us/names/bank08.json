@@ -119,6 +119,7 @@
     "579577": "TileSwapAtObject",
     "579659": "RoomBufferRoutinesStart",
     "579747": "RoomBufferRoutinesObject",
+    "579944": "tile_word_move_pairs",
     "580216": "TileWordsReorder",
     "580261": "TileWordsReorderBack",
     "580306": "TileBitsRotateRight",

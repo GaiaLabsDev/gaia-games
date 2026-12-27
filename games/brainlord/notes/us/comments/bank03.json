@@ -634,7 +634,7 @@
     "257028": "Blocked: the opposite direction",
     "257051": "Blocked again: the other side",
     "257082": "No way out: deleted",
-    "257089": "Step of direction +$52, 4 bytes each, at +$40",
+    "257089": "Step of direction +$52, 4 bytes each",
     "257102": "Position kept over the test",
     "257113": "Step X, then step Y",
     "257131": "A wall at the step: carry set, position back",

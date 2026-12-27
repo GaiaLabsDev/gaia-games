@@ -258,6 +258,10 @@
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},
             "cutscene_house_map_layer2": {"start":1427492,"end":1427604,"type":"RoomMap"}
+        },
+        "engine": {
+            "dialogue_box_tilemap": {"start":177381,"end":177941,"type":"TilemapRaw","view":{"codec":"snes-tilemap","width":28}},
+            "status_display_tilemap": {"start":1376256,"end":1376512,"type":"TilemapRaw"}
         }
     },
     "fields": {

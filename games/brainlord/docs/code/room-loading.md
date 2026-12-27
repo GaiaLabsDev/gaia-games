@@ -177,7 +177,7 @@ The two inns set record 0 (Arcs, 100 gold, `$C5:0000`) and 12 (Toronto, 200 gold
 | `DmaCgramBuffer`, `DmaOamBuffer` | the palette and sprite buffers in RAM |
 | `UploadTextBlocks` | a list of blocks built at `$7E:3280` (length, video memory address, data) |
 
-`interface_gfx` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tiles_150000` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (`StatusDisplayTilesCopy`).
+`interface_gfx` starts with the small 8 × 8 font of menus and status display (same order as the text codes, so a menu text is written to the screen as it is), then the ornaments of the status display and icons. `status_display_tilemap` ($D5:0000) is the frame of the status display, 4 rows of 32 tiles for `$5F80` (`StatusDisplayTilesCopy`).
 
 Item icons are 2-bit, 16 × 16 pixels: 8 sheets `icongfx_070000`–`073000`, listed in `icon_gfx_table`. `icon_palette_table` lists their palette numbers (`icon_palette_numbers_082200`–`082500`, one byte per tile) in the same order. Bits 8–11 of an icon number pick the sheet, the low byte the icon (`IconsUpload`).
 
