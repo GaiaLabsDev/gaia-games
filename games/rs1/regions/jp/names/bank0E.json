@@ -154,13 +154,18 @@
     "965837": "data_1DBCCD",
     "966324": "data_1DBEB4",
     "967945": "data_1DC509",
+    "968110": "event_var_bb_clear",
     "968270": "data_1DC64E",
     "969978": "event_unit_record_offset",
     "969991": "event_dest_add_page",
     "970264": "event_number_popup_set",
     "970800": "event_formation_step",
     "971160": "event_random_below_100",
+    "971457": "event_fill_7f_range",
     "971620": "event_display_queue_run",
+    "971664": "event_song_start",
+    "972569": "event_var_10bc_clear",
     "972576": "event_script_run_text",
+    "973043": "event_var96_add2",
     "973049": "data_1DD8F9"
 }
