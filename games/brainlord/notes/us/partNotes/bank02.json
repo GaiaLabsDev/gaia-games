@@ -669,7 +669,7 @@
     "TextFn6DPersonLookDown": "Movement list: turns, 64 frames.",
     "TextFn6EPersonLookLeft": "Movement list: turns, 64 frames.",
     "TextFn6FSpawnPerson": "Text code $F6, number $6F.",
-    "TextFn70PlayerVanish": "Text code $F6, number $70: adds entry $000C for one frame to the movement list of the player (PlayerListAdd); the name takes it as the player vanishing, not yet checked in a run.",
+    "TextFn70PlayerVanish": "Text code $F6, number $70: adds entry $000C for one frame to the movement list of the player (PlayerListAdd); PlayerStepsRun then sets bit 11 of player_condition, and the player vanishes.",
     "TextFn71PlayerWait64": "Text code $F6, number $71: adds entry $000F for 64 frames to the movement list of the player (PlayerListAdd), a pause with no button held.",
     "TextFn72PlayerRunUp": "Movement list of the player: runs: holds the direction for 32 frames at double speed (dir_speeds_0100).",
     "TextFn73PlayerRunRight": "Movement list of the player: runs: holds the direction for 32 frames at double speed (dir_speeds_0100).",
