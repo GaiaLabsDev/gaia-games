@@ -39,6 +39,18 @@
         "minItems": 2,
         "maxItems": 2
       }
+    },
+    "read": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
     }
   },
   "required": [
