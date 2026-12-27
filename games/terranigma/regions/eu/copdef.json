@@ -25,9 +25,6 @@
   "Cop36": {"id":54,"parts":["Byte"]},
   "Cop37": {"id":55,"parts":["Byte"]},
   "Cop38": {"id":56,"parts":["Word"]},
-  "Cop3E": {"id":62,"parts":["Byte","Byte","Byte"]},
-  "Cop3F": {"id":63,"parts":["Byte","Byte","Byte"]},
-  "Cop40": {"id":64,"parts":["Byte","Byte","Byte"]},
   "Cop41": {"id":65,"parts":["Word","&Code"]},
   "Cop42": {"id":66,"parts":["Byte","Byte","Byte","Byte","&Code"]},
   "Cop45": {"id":69,"parts":[]},
@@ -245,5 +242,8 @@
   ]},
   "SetEnemyData": {"id":217,"parts":["Byte"]},
   "SetMapTile": {"id":67,"parts":["Byte","Byte","Word"]},
-  "SetMapTileNear": {"id":68,"parts":["Byte","Byte","Word"]}
+  "SetMapTileNear": {"id":68,"parts":["Byte","Byte","Word"]},
+  "UnmarkTilesAt": {"id":62,"parts":["Byte","Byte","Byte"]},
+  "SetTileAttrAt": {"id":63,"parts":["Byte","Byte","Byte"]},
+  "ClearTileAttrAt": {"id":64,"parts":["Byte","Byte","Byte"]}
 }
