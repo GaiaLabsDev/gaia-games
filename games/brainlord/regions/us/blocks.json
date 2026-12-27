@@ -1340,7 +1340,7 @@
         },
         "spawn_list_data": {
             "parts": {
-                "spawn_list_05603B": { "start": 352315, "end": 359335, "type": "spawn_list" },
+                "tower_1_spawns_skulls_and_skeletons": { "start": 352315, "end": 359335, "type": "spawn_list" },
                 "spawn_list_057BA7": { "start": 359335, "end": 359353, "type": "spawn_list" },
                 "spawn_list_057BB9": { "start": 359353, "end": 359707, "type": "spawn_list" }
             }
