@@ -15,10 +15,12 @@
     "999016": "backdrop_tile_sets",
     "1004416": "data_1ED380",
     "1004510": "data_1ED3DE",
+    "1004605": "shake_x8_script",
     "1006503": "data_1EDBA7",
     "1010471": "data_1EEB27",
     "1011759": "data_1EF02F",
     "1012748": "data_1EF40C",
+    "1012817": "wait8_end_script",
     "1013148": "data_1EF59C",
     "1013921": "data_1EF8A1",
     "1013938": "data_1EF8B2",
@@ -27,5 +29,8 @@
     "1014537": "data_1EFB09",
     "1014713": "data_1EFBB9",
     "1014725": "data_1EFBC5",
+    "1015250": "hop_up_9_script",
+    "1015431": "flash_or_pose0_script",
+    "1015436": "flash_wait4_script",
     "1015808": "bank1f_tiles_8000"
 }
