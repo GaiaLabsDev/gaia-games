@@ -1,0 +1,3 @@
+{
+    "actor_02FBA0": "An actor header (the same five bytes 00 00 42 24 00 as actor_02F8C2) and its code: STX $0A0E, then the idle loop of player_idle / wait_anim_done, and an unreferenced branch that plays an animation at speed 3. It was decoded as code (BRK, WDM) before. No spawn list, pointer or COP operand in the map names it yet: an unused actor, or one reached through a link the map lacks."
+}

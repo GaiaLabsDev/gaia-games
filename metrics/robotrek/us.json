@@ -2,18 +2,18 @@
   "format": 1,
   "game": "robotrek",
   "region": "us",
-  "date": "2026-12-26",
-  "folder": "0d9e965d178a9bd1e2ec729b1ba568492ca356f1",
+  "date": "2026-12-27",
+  "folder": "3d548b095453e1ee21b92df69e9b726d55867d88",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
   "test": "pass",
   "mapped": {"bytes":1569648,"of":1572864,"binary":3216},
-  "verified": {"bytes":1446944,"byTrace":0,"byReference":1386730,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":22},
+  "verified": {"bytes":1446944,"byTrace":0,"byReference":1386730,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "named": {"labels":875,"of":12298},
-    "described": {"blocks":71,"ofBlocks":896,"routines":66,"ofRoutines":4679},
+    "described": {"blocks":71,"ofBlocks":896,"routines":66,"ofRoutines":4678},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
@@ -44,15 +44,13 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90},
-    "system": {"bytes":1001937,"mapped":998773,"verified":900218,"named":870,"of":7763,"noted":64,"routines":2435,"reviewed":0,"parts":890,"unnamedRefs":14925},
+    "system": {"bytes":1001937,"mapped":998773,"verified":900218,"named":870,"of":7763,"noted":64,"routines":2434,"reviewed":0,"parts":890,"unnamedRefs":14925},
     "unorganized": {"bytes":143872,"mapped":143872,"verified":138435,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":161,"unnamedRefs":643},
     "volcano_base": {"bytes":45107,"mapped":45107,"verified":43452,"named":0,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":677},
     "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":0,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":35}
   },
   "lists": {
-    "disputed": [
-      {"name":"code_02FBA0","at":195488,"bytes":22,"why":"has a WDM, which no game runs"}
-    ],
+    "disputed": [],
     "unfit": [
       {"name":"spritemap_007F04","at":32516,"bytes":252,"why":"Spritemap: the packed data ends 15 bytes before the end of the file"},
       {"name":"tilemap_017E91","at":97937,"bytes":367,"why":"Tilemap: the packed data ends 8 bytes before the end of the file"},
@@ -96,12 +94,12 @@
     ],
     "mixedFillers": []
   },
-  "unreferenced": {"places":115,"bytes":10670},
+  "unreferenced": {"places":116,"bytes":10675},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvtvvvvvvvvvvvvvttvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttdvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttvttvvvtttvvvvtttttttttttttttttttttvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......vvtvvvvvvvvvvvvvtvvvvvvttvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
