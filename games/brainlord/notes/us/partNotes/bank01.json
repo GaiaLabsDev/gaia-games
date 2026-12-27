@@ -189,7 +189,7 @@
     "SpritePaletteAlloc": "Finds or shares a sprite palette for palette id A (+$1E, +$1F); carry set = none free.",
     "SpritePaletteAllocNew": "As SpritePaletteAlloc, but never shares a palette that is already loaded: takes a free one of the sprite palettes, counts one user, keeps the slot in +$1A and loads palette A into it (PaletteSet); slot 0 when none is free.",
     "SpritePaletteFree": "Gives the sprite palette of object X back: counts one user less in sprite_palette_users and marks the palette free ($FF) when none is left. Objects with shared graphics (flag bit 7) keep it.",
-    "SpritePalettesReset": "Empties the sprite palette table and the palette slots.",
+    "SpritePalettesReset": "Empties the sprite palette table: all eight words of sprite_palette_ids become $00FF, no palette, and PaletteSlotsReset frees the palette slots; X is kept.",
     "SpriteSheetAlloc": "As SpriteSheetShare, never shares.",
     "SpriteSheetFree": "Gives back the place of the object's sprite sheet: unless its graphics are shared (flag $80), its entry in the table at $0130 has one user fewer, and with none left the entry is cleared, so that SpriteSheetAlloc can use it again.",
     "SpriteSheetShare": "Finds or shares a place in video memory for the graphics at $82 (+$1A, +$1D); carry set = none free.",
