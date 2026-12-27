@@ -104,8 +104,11 @@
                 "DispatchSouthMove": { "start": 188350, "end": 189220, "type": "Code" },
                 "DispatchEastMove": { "start": 189220, "end": 189576, "type": "Code" },
                 "EastRampDown": { "start": 189576, "end": 190226, "type": "Code" },
-                "AutoAlignNS_East": { "start": 190226, "end": 191812, "type": "Code" },
-                "CombinedProbe_Unused": { "start": 191812, "end": 195704, "type": "Code" },
+                "AutoAlignNS_East": { "start": 190226, "end": 190405, "type": "Code" },
+                "DispatchWestMove": { "start": 190405, "end": 191812, "type": "Code" },
+                "CombinedProbe_Unused": { "start": 191812, "end": 192472, "type": "Code" },
+                "InventoryMenuDef": { "start": 192472, "end": 194884, "type": "actor-def" },
+                "OpenInventoryScreen": { "start": 194884, "end": 195704, "type": "Code" },
                 "ShowDialogueFrame": { "start": 195704, "end": 195738, "type": "Code" },
                 "ClearBg3TilemapBuffer_PreserveHud": { "start": 195738, "end": 195821, "type": "Code" }
             }
@@ -1501,7 +1504,13 @@
         },
         "ApplyPlayerHitstun": { "start": 50399, "end": 50528, "type": "Code" },
         "FlickerParentActor": { "start": 51519, "end": 51531, "type": "Code" },
-        "EscortFollowPathTracker": { "start": 51531, "end": 51968, "type": "Code" },
+        "EscortFollowPathTracker": {
+            "parts": {
+                "EscortFollowPathTracker": { "start": 51531, "end": 51880, "type": "Code" },
+                "large_ramp_booster": { "start": 51880, "end": 51923, "type": "actor-def" },
+                "code_00CAD3": { "start": 51923, "end": 51968, "type": "Code" }
+            }
+        },
         "SpawnDebrisBurst": {
             "parts": {
                 "SpawnDebrisBurst": { "start": 51968, "end": 52035, "type": "Code" },
@@ -1528,7 +1537,13 @@
             }
         },
         "ActorDisplayModeSwap": { "start": 440235, "end": 440258, "type": "Code" },
-        "SetPlayerIgnoreContactFlag": { "start": 697009, "end": 697066, "type": "Code" },
+        "SetPlayerIgnoreContactFlag": {
+            "parts": {
+                "SetPlayerIgnoreContactFlag": { "start": 697009, "end": 697022, "type": "Code" },
+                "code_0AA2BE": { "start": 697022, "end": 697044, "type": "Code" },
+                "code_0AA2D4": { "start": 697044, "end": 697066, "type": "Code" }
+            }
+        },
         "EnemyPositionSnap": { "start": 697066, "end": 697152, "type": "Code" },
         "EnemyInitBasic": { "start": 697152, "end": 697183, "type": "Code" },
         "ActorMidpointCalc": { "start": 697183, "end": 697218, "type": "Code" },
@@ -1565,7 +1580,9 @@
                 "SpawnItemSparkleEffect": { "start": 56866, "end": 56954, "type": "Code" },
                 "EnemyGemDropRouter": { "start": 56954, "end": 57105, "type": "Code" },
                 "SpawnFieldRevealEffect": { "start": 57105, "end": 57396, "type": "Code" },
-                "EnemyDeathFlash": { "start": 57396, "end": 57932, "type": "Code" },
+                "EnemyDeathFlash": { "start": 57396, "end": 57416, "type": "Code" },
+                "SpawnDropGem1": { "start": 57416, "end": 57676, "type": "Code" },
+                "e_hp_increase": { "start": 57676, "end": 57932, "type": "Code" },
                 "collect_handler_gem": { "start": 57932, "end": 58834, "type": "Code" },
                 "smooth_follow_child": { "start": 58834, "end": 59212, "type": "Code" },
                 "InitSmoothFollowChase_unused": { "start": 59212, "end": 59258, "type": "Code" },
@@ -1634,7 +1651,8 @@
             "parts": {
                 "sg55_mystic_statue": { "start": 707840, "end": 708224, "type": "actor-def" },
                 "sg55_falling_tile": { "start": 708224, "end": 708251, "type": "actor-def" },
-                "sg55_viper_arena": { "start": 708251, "end": 708618, "type": "Code" },
+                "sg55_viper_arena": { "start": 708251, "end": 708464, "type": "Code" },
+                "btF3_neo_viper": { "start": 708464, "end": 708618, "type": "actor-def" },
                 "sg55_viper": { "start": 708618, "end": 710753, "type": "actor-def" },
                 "code_0AD861": { "start": 710753, "end": 710881, "type": "Code" },
                 "sg_bird_flight_patterns": { "start": 710881, "end": 711111, "type": "Code" },
@@ -2027,7 +2045,8 @@
             "scene": "native_village",
             "parts": {
                 "nvAC_kara": { "start": 557133, "end": 557467, "type": "actor-def" },
-                "nv_village_event_sprite": { "start": 557467, "end": 558322, "type": "Code" }
+                "nv_village_event_sprite": { "start": 557467, "end": 557492, "type": "Code" },
+                "code_0881B4": { "start": 557492, "end": 558322, "type": "Code" }
             }
         },
         "nvAC_erik": {
