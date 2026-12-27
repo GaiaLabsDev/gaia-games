@@ -460,7 +460,7 @@
     "ShopBuyTradeSellTradeOffer": "For the item to trade: the price difference, \"The first one is more expensive. I'll pay X G.\", then ShopBuyTradeSellTradeConfirm.",
     "ShopBuyTradeSellTradeReplyWait": "Shows the shopkeeper reply after the choice until it has ended and a button is pressed, then goes on.",
     "ShopEquipmentOpen": "Text routine of the weapon and armor shops: stops the typing sound, brings the hero's flags up to date, builds the shop's list (ShopListBuild) and starts ShopEquipmentOpenObject in menu slot $0600, with buy, trade in and sell.",
-    "ShopEquipmentOpenObject": "Object started by ShopEquipmentOpen (in $0600).",
+    "ShopEquipmentOpenObject": "Object started by ShopEquipmentOpen in $0600 for the equipment shop: opens the gold window and the four-line menu shop_buy_trade_sell_menu (buy, trade, sell, leave), then each frame reads the list input, opens the page of the line chosen, and on leave or cancel closes both windows with text_trade_shop_goodbye.",
     "ShopItemsOpen": "Opens an item shop, buy and sell: stops the typing sound, sets the base flags with BaseFlagsSet, builds the list of its goods with ShopListBuild and puts loc_023436 into the handler at $0600, which runs the shop from the next frame.",
     "ShopJadesAnythingElse": "Jade shop after a deal: shows text_jade_shop_anything_else, \"Anything else?\", and goes back to ShopJadesMenuInput, the shop menu.",
     "ShopJadesBuyConfirm": "On yes: pays and adds the item to a free slot; otherwise leaves.",
