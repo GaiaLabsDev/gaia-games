@@ -1392,7 +1392,7 @@
                 "event_script_2nd_06": { "start": 966229, "end": 966292, "type": "event_script" },
                 "event_script_2nd_07": { "start": 966292, "end": 966324, "type": "event_script" },
                 "event_servants_f8_battles": { "start": 966324, "end": 966444, "type": "event_script" },
-                "event_script_0EBF2C": { "start": 966444, "end": 966762, "type": "event_script" },
+                "event_town_two_battles": { "start": 966444, "end": 966762, "type": "event_script" },
                 "event_script_2nd_08": { "start": 966762, "end": 966826, "type": "event_script" },
                 "event_script_2nd_09": { "start": 966826, "end": 966853, "type": "event_script" },
                 "event_script_2nd_0A": { "start": 966853, "end": 966901, "type": "event_script" },
