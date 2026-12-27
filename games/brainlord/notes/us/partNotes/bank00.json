@@ -49,6 +49,7 @@
     "ButtonsFromKeys": "Button masks from the key menu.",
     "cape_herb_dot_frame": "One sprite piece, tile $5A at -4,-4; at the end of cape_herb_anim it alternates with cape_herb_row_frame for 5, 4, 3, 2 and 1 frames, a flicker that speeds up.",
     "cape_herb_row_frame": "A row of six sprite pieces, five of tile $B0 and one of $BB flipped, 34 pixels above the player; cape_herb_anim alternates it with cape_herb_dot_frame, faster each time, at its end.",
+    "cell_ahead_offsets": "X and Y offset of the block ahead, by direction up, right, down, left: one 2x2 cell block of 32 pixels that way. The breakable ice block code is one of its readers.",
     "ClearLayer3": "Clears video memory, fills the text layer with blanks and its copy at $7E:A000.",
     "config_menu": "Config: Message (speed) and Key (buttons). JP has a third line, Sound (stereo or mono, MenuSoundModeOpen), between them; in US that routine is left without a line.",
     "DebugMenuListInput": "Input of the debug list: answers 4 and 2 close and leave, cancel closes (MenuSoundModeCloseBack), otherwise the list input (MenuListInputDebug) and opens the chosen child menu.",

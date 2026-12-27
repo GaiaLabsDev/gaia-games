@@ -376,6 +376,7 @@
     "PlayerDieStepObject": "Object started by PlayerDieFlash (in $obj_handler).",
     "PlayerReturn": "Halves the gold and enters the last return point.",
     "push_block_anim": "Animation of a push block or boulder at rest: one step that shows frame_def_143CDA and never ends. Boulder and the block drop event both start it.",
+    "push_block_shake_horizontal_anim": "The push block shaking sideways while it is pushed left or right: frame_def_143D18 alternates with the resting frame_def_143CDA, 6 frames in all; started by the boulder code.",
     "push_block_shake_vertical_anim": "The push block shaking by one pixel up and down, when pushed up or down; push_block_shake_horizontal_anim shakes it left and right, when pushed sideways. Both alternate with frame_def_143CDA, the block of push_block_anim. The Abell Ruins boss parts and events $10, $11 and $13 use the same animations.",
     "push_brick_pillar_anim": "Looks 1 and 4-6: a pillar of bricks with a carved stone top, 32x64 (8 pieces of path_platform_gfx+400). Seen in Mesen2 2026-12-26 in tower_2 (map_entry_060827), where it matches the wall behind it.",
     "push_object_probe_offsets": "X and Y offset by direction (up, right, down, left) of the spot tested before the block of events 07/31 slides: 32 pixels.",
