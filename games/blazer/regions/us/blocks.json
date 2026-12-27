@@ -973,7 +973,7 @@
             "scene": "castle_dungeon",
             "parts": {
                 "mc_obj_wall_spear": { "start": 1039944, "end": 1039985, "type": "Code" },
-                "mc_obj_statue_shooter_0FDE71": { "start": 1039985, "end": 1040320, "type": "Code" },
+                "mc_obj_dungeon_statue_shooter": { "start": 1039985, "end": 1040320, "type": "Code" },
                 "mc_enemy_bouncing_ball": { "start": 1040323, "end": 1040453, "type": "Code" },
                 "mc_enemy_wraithe": { "start": 1040453, "end": 1040718, "type": "Code" },
                 "mc_enemy_green_snake": { "start": 1040718, "end": 1040940, "type": "Code" },
@@ -987,7 +987,7 @@
                 "mc_enemy_purple_knight": { "start": 1041427, "end": 1041650, "type": "Code" },
                 "mc_enemy_red_knight": { "start": 1041650, "end": 1041936, "type": "Code" },
                 "mc_obj_static_prop": { "start": 1041936, "end": 1041946, "type": "Code" },
-                "mc_obj_statue_shooter_0FE61A": { "start": 1041946, "end": 1042281, "type": "Code" },
+                "mc_obj_tower_statue_shooter": { "start": 1041946, "end": 1042281, "type": "Code" },
                 "mc_enemy_mimic": { "start": 1042284, "end": 1042494, "type": "Code" },
                 "mc_enemy_bronze_robot": { "start": 1042494, "end": 1042574, "type": "Code" },
                 "mc_enemy_chess_knight": { "start": 1042574, "end": 1042973, "type": "Code" }

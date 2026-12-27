@@ -237,7 +237,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 
 ### Giving an item to someone
 
-*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_released_talk_0245CB`), the pass (`gv_npc_boy_secret_passage_released_talk`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk`) and the Delicious Seeds (`gw_npc_squirrel_exchanger_exchange`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
+*What:* almost every hand-over tests `Cop19`, not `Cop18`: the item must be **equipped in the Item cell**, and the same script then removes it with `Cop0B`. The Harp String (`mc_npc_singer_theater_harp_string_talk`), the pass (`gv_npc_boy_secret_passage_released_talk`), the Mole's Ribbon (`gw_npc_mole_ghost_ribbon_released_talk`) and the Delicious Seeds (`gw_npc_squirrel_exchanger_exchange`) all do this, and the walkthrough says the same: the Platinum Card, the Harp String, the Dream Rod, and the Actinidia Leaves have to be equipped. Goat's Food (`$19`) is the exception: `Cop18` twice, `Cop19` never.
 
 *When:* `CheckPlayerDeath` runs every frame. With `player_hp` and `heal_pending` both 0 it tests the equipped Medical Herb (`$38`: `heal_pending = player_max_hp`, `Cop0B`, the player lives), then `TryStrangeBottle` (`$39`: removed, the player dies and keeps the Gems), then `TryMagicBell` (`$40`: not removed, the player dies and keeps the Gems), else `ZeroGemsAndDie`. The Bell test is OQ-I006-1.
 
@@ -248,7 +248,7 @@ The lair rows (bit numbers `$0200` to `$03A2`) open a room after a lair was clea
 | Id | ROM name | `0A` | Chest location | `0B` | `18` | `19` | Notes |
 |----|----------|------|----------------|------|------|------|-------|
 | `$19` | Goat s Food | 1 | - | 1 | 2 | 0 | goat |
-| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `mc_npc_singer_theater_harp_released_talk_0245CB` |
+| `$1A` | Harp string | 1 | - | 1 | 0 | 1 | singer, `mc_npc_singer_theater_harp_string_talk` |
 | `$1B` | a pass | 1 | - | 1 | 1 | 1 | boy, flag `$0200` |
 | `$1C` | Dream Rod | 0 | `$05` | 0 | 1 | 10 | equipped to speak to sleepers |
 | `$1D` | Leo s brush | 0 | `$06` | 0 | 1 | 1 | painting |
