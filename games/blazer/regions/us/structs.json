@@ -103,16 +103,7 @@
             "Byte"
         ]
     },
-    "PaletteAnimStep": {
-        "delimiter": 0,
-        "types": [
-            "Byte",
-            "&Binary",
-            "Byte",
-            "Byte",
-            "Byte"
-        ]
-    },
+    "PaletteAnimStep": {"delimiter":0,"discriminator":3,"types":["Byte","&Word","Byte","Byte","Byte"]},
     "FlagMapPatch": {
         "delimiter": 255,
         "types": [
@@ -184,6 +175,17 @@
             "Byte",
             "Byte",
             "SpritePiece[@6]"
+        ]
+    },
+    "ColdataAnimStep": {
+        "parent": "PaletteAnimStep",
+        "discriminator": 0,
+        "types": [
+            "Byte",
+            "&Binary",
+            "Byte",
+            "Byte",
+            "Byte"
         ]
     }
 }
