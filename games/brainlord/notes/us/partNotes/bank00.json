@@ -437,7 +437,7 @@
     "PlayerShieldBoxSet": "Box +$38 at the player's position to $14-$1A, owner to $1C; EnemyHitByShield tests it.",
     "PlayerShieldByDirection8": "Starts the shield animation (Anim3Start) for the direction (0-7) from jump_shield_anims, or PlayerNoShield.",
     "PlayerShieldHold": "Holding the shield: does not move, the shield box is set, and the floor cells under the player can still make it fall (PlayerFall).",
-    "PlayerShieldKnockback": "As PlayerKnockback, with the shield pose (from PlayerHitShielded).",
+    "PlayerShieldKnockback": "Knockback of the hero while the shield is up (from PlayerHitShielded): pushes the hero backwards, against its facing, with knockback_speeds unless an object is behind, shows pose 4 with player_draw_order_shield for $0A frames, takes off a weapon that is no longer in the item list, then tests death, a pit cell under the hero (PlayerFall) and goes back to the shield.",
     "PlayerShieldPose": "Starts the shield animation (third animation) for the player's direction, 0-7, from player_shield_anims, or from player_shield_locked_anims while joy_lock_timer runs; no shield: PlayerNoShield.",
     "PlayerShieldRaise": "Sets the shield direction, animation and boxes, and +$5F to $20.",
     "PlayerShieldTest": "Shield against a hit: when the hero holds a shield and faces the side the hit came from, the hit is undone (flag cleared, HP put back), the hero is pushed back a little and raises the shield; otherwise the hit's sound plays and the knockback goes on.",
