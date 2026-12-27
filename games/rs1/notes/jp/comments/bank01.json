@@ -2280,5 +2280,18 @@
     "113592": "60 frames of bounce",
     "113603": "the list cleared, $C0 bytes",
     "113616": "the status icons again",
-    "113619": "the palettes back"
+    "113619": "the palettes back",
+    "113628": "the cell",
+    "113631": "x 8: pixels",
+    "113642": "x - $20",
+    "113649": "y - 8",
+    "113653": "six characters",
+    "113657": "0: the end",
+    "113672": "its mark",
+    "113679": "as tile $73 + mark",
+    "113687": "8 pixels above",
+    "113693": "a sprite",
+    "113699": "the character's tile",
+    "113705": "a sprite",
+    "113713": "8 pixels on"
 }
