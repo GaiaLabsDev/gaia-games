@@ -96,7 +96,7 @@
     "BoxTouches": "Box Y of the first list against $64-$6A.",
     "BoxTouchesShield": "Compares the box in $64-$6A with the shield box $14-$1A.",
     "DirectionTo16": "Direction (0-15, 0 up, 4 right, 8 down, 12 left) from object X to object Y: straight when the other is within a few pixels of the same row or column, the steps in between from the ratio of the distances (DirectionTo16Sub).",
-    "DirectionTo16Sub": "Called only by DirectionTo16.",
+    "DirectionTo16Sub": "Part of DirectionTo16 for one quarter: compares the x and y distances; within $10 of each other the direction is the diagonal 8, else by how far one outruns the other the directions 5, 6, 7 on one side or 9, $0A, $0B on the other ($18 and $20 apart).",
     "DirectionTo4": "Direction (0 up, 1 right, 2 down, 3 left) from object X to object Y: the larger of the two distances decides whether it is vertical or horizontal, the signs which way. Enemies, pushed blocks and bosses use it to face or chase the hero.",
     "DirectionTo8": "Direction (0-7, 0 up, 2 right, 4 down, 6 left) from object X to object Y: straight when the other is within 12 pixels of the same row or 16 of the same column, a diagonal otherwise (DirectionTo8Sub).",
     "DirectionTo8Sub": "For DirectionTo8, when the vertical distance decides: compares the X positions in $7A and $7E with a margin of 16 pixels and gives 4 when they are within it, else 3 or 5 for the side.",

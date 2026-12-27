@@ -302,7 +302,7 @@
     "fixed_slide_boulder_push_steps": "As boulder_push_steps, but $10 pixels.",
     "FixedSlideBoulder": "Load event type $11: a pushed boulder that slides for a set number of frames.",
     "FixedSlideBoulderDraw": "Draws the object.",
-    "FixedSlideBoulderGfxShare": "Loads its sprite sheet, or deletes itself when there is no room.",
+    "FixedSlideBoulderGfxShare": "Start of a boulder that slides a fixed way: shares the sheet boulder_gfx or deletes itself when there is no room, then palette $CD, flags $0164, push_block_anim, cell stop $D0, and waits in FixedSlideBoulderPushWait.",
     "FixedSlideBoulderMoveEnd": "End of the fixed slide boulder's move: puts back the position from before the test move; a player within 10 pixels who is not hurt is pushed away from it (direction into +$30 of the player, player flags $22).",
     "FixedSlideBoulderPushWait": "A block the player can push, as BoulderPushWait.",
     "FixedSlideBoulderSlide": "Slides along the step list fixed_slide_boulder_frames ($FFFF ends it) while the spot ahead is free; when it stops, push_block_anim and waits again.",
