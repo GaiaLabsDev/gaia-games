@@ -1722,6 +1722,8 @@
     "code_00FB5A": "ActorUnpackSecond",
     "code_00FCD2": "ActorUploadVram",
     "code_04A12E": "StartActorInit",
+    "code_04A33F": "PoseLoopsSpriteSet1",
+    "code_04DED7": "PoseLoopsSpriteSet6",
     "code_04E448": "PlayerAnimLoopsByFacing",
     "code_0681B0": "Multiply8x8",
     "code_068236": "RandomNext",
