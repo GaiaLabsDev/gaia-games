@@ -525,6 +525,7 @@
     "unknown12EF": "textUnreadToggle",
     "unknown12FA": "menuScrollLock",
     "unknown81A4": "windowPriorityAllowed",
+    "unread_bc00": "event_tables_09bc00",
     "view_palette_index": "view_layout_index",
     "vram_transfers": "mem_copy_chunked"
   }
