@@ -116,7 +116,7 @@ so a stat used often grows, and a high one grows more slowly; the base stat stop
 ## Open
 
 - What each script does in the game. The scripts of event_script_table carry neutral names (`event_script_*_overlay`, `event_script_unreferenced_*`), listed in `local/rs1/plans/revisit.md`; reading them is phase 7.
-- Field commands $09xx and $0Axx start scripts 9 and $0A, so the names `event_script_unreferenced_9` and `_10` are wrong in their word "unreferenced" (inferred from FieldCmd_Event; whether maps use these commands is open).
+- Field commands $09xx and $0Axx start scripts 9 and $0A, so the names `event_field_item_award` and `_10` are wrong in their word "unreferenced" (inferred from FieldCmd_Event; whether maps use these commands is open).
 
 ## See also
 
