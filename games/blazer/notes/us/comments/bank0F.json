@@ -33,7 +33,7 @@
     "1022749": "item $1C = Dream Rod, it must be equipped",
     "1022761": "A07S04 at pixel ($50,$200): the dream",
     "1022901": "item $24 = Thunder Ring: missing, Lue tells his story and gives it",
-    "1023447": "flag $0000 clear = Lue has not called yet; set by se_npc_dolphin_lue_friend_script_0F9E32 on the return trip of lair $8C",
+    "1023447": "flag $0000 clear = Lue has not called yet; set by se_npc_dolphin_lue_friend_return_trip on the return trip of lair $8C",
     "1023459": "flag $0601 = the wall of Lue's alcove is open (walkthrough); the flag is bit number $31 of a FlagMapPatchTable row at location $2C that ApplyFlagMapPatches reads at scene load",
     "1023700": "flag $0406 is set by this gate when the passage was used; the Rockbird statue reads the same flag",
     "1023710": "the hero on tile ($5B,$24) starts the return to the Sanctuary",

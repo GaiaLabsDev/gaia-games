@@ -106,7 +106,7 @@ Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, a
 | `$01:FB2F` | `GaugeColorLadder` | 13 gauge colours by tens of HP. |
 | `$04:F258` | `AnimatedStripVramDests` | The four slots of the animated strip. |
 | `$00:EA86`, `$00:EA8B` | `gv_hdma_title_bgmode`, `gv_hdma_title_tm` | Title split tables. |
-| `$03:B284`, `$03:B24E` | `gv_hdma_gradient_table_01B284`, `gv_hdma_gradient_table_01B24E` | Fixed-colour gradient tables. |
+| `$03:B284`, `$03:B24E` | `gv_hdma_gradient_table_painting`, `gv_hdma_gradient_table_castle` | Fixed-colour gradient tables. |
 | `$04:A471` | `ms_hdma_coldata_table` | Mountain of Souls gradient table. |
 | `$05:8000` | `SceneAssetLists` | The asset records; VRAM pages and palette destinations are operands. |
 
@@ -283,8 +283,8 @@ Two table shapes occur. A **direct** table is `[line count][data bytes]` groups 
 | `ms_effect_hdma_bg2_shear` | `$0F` (1) | direct, `$7E:7800` | Mountain of Souls (`A0BS01`): BG2 unmoved in the top 143 lines, sheared below by a ramp that follows the scroll |
 | `ms_effect_hdma_bg2_wave` | `$10` (1) | indirect | Mountain of Souls vertical ripple |
 | `ms_effect_hdma_coldata_gradient` | `$32` `COLDATA` (1) | direct, ROM | Mountain of Souls backdrop gradient |
-| `gv_fx_hdma_gradient_01B273` | `$32` `COLDATA` (1) | direct, ROM | Leo's Paintings: fixed-colour gradient top to bottom |
-| `gv_fx_hdma_gradient_01B23D` | `$32` `COLDATA` (1) | direct, ROM | Underground Castle: fixed-colour gradient over the lower part of the screen |
+| `gv_fx_hdma_gradient_painting` | `$32` `COLDATA` (1) | direct, ROM | Leo's Paintings: fixed-colour gradient top to bottom |
+| `gv_fx_hdma_gradient_castle` | `$32` `COLDATA` (1) | direct, ROM | Underground Castle: fixed-colour gradient over the lower part of the screen |
 
 The second column lists PPU *registers* (`$0D` BG1HOFS, `$0E` BG1VOFS, `$0F` BG2HOFS, `$10` BG2VOFS), not DMA channels; the channels are the ones the queue hands out. The notes of the seabed and sanctuary actors say "channels `$0D` and `$0E`" and "channel `$0F`"; they are corrected in I051 (`plans/extracted-audit/edits/I051.json`). Which layer a wave moves depends on the scene: `bg_scroll_swap` exchanges the BG1 and BG2 scroll pairs in `WriteScrollRegisters`, and the Woods actor `gw_effect_wave_hdma` adds the BG2 scroll words (`scroll_bg2_x`, `scroll_bg2_y`) into tables for `$0D` and `$0E` (OQ-I051-7).
 

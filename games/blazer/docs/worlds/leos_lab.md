@@ -87,7 +87,7 @@ Laboratory NPCs wait on **lair record** releases (COP 14 switch roots in `ll_lab
 | Herb-storage drawers | `ll_npc_drawers_herb_storage` | `0D/03` | Stores one Medical Herb (flag `$0807`) | Boss Preparations |
 | Marie (doll) | `ll_npc_marie_purple_stone` | `0D/03` | Purple Stone (`$3E`, flag `$1B04`) after boss | Conclusion |
 | Town model 1 / 2 | `ll_obj_model_town_1`, `ll_obj_model_town_2` | `0D/02` | Warp to `0F/01` / `0F/02` | Town models |
-| Fairy Gem (300 EXP) | `ll_npc_fairy_exp_300_023DD3`, `ll_npc_fairy_exp_300_023E27`, `ll_npc_fairy_exp_300_023E57` | `0E/02`, `0F/01`, `0E/03` | 300 EXP once each (flags `$1D01`–`$1D03`) | Parts 2, 3, 6 |
+| Fairy Gem (300 EXP) | `ll_npc_fairy_exp_300_flag_1d01`, `ll_npc_fairy_exp_300_flag_1d02`, `ll_npc_fairy_exp_300_flag_1d03` | `0E/02`, `0F/01`, `0E/03` | 300 EXP once each (flags `$1D01`–`$1D03`) | Parts 2, 3, 6 |
 | Master | `cm_npc_master_shrine_menu` | `00/05` | Heal, save, warp hub | Throughout ch. 06 |
 
 **Chests and fixed pickups** ([`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm); walkthrough crosswalk §4):

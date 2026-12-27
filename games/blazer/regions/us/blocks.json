@@ -257,10 +257,10 @@
                 "code_0070DB": { "start": 28891, "end": 28897, "type": "Code" },
                 "code_0070E1": { "start": 28897, "end": 28898, "type": "Code" },
                 "code_0070E2": { "start": 28898, "end": 28899, "type": "Code" },
-                "gv_obj_up_above_boss_marker_0070E3": { "start": 28899, "end": 28916, "type": "Code" },
-                "gv_obj_up_above_boss_marker_0070F4": { "start": 28916, "end": 28931, "type": "Code" },
+                "gv_obj_up_above_boss_marker_switch_b6": { "start": 28899, "end": 28916, "type": "Code" },
+                "gv_obj_up_above_boss_marker_metal_mantis": { "start": 28916, "end": 28931, "type": "Code" },
                 "code_007103": { "start": 28931, "end": 28932, "type": "Code" },
-                "gv_obj_up_above_boss_marker_007104": { "start": 28932, "end": 28949, "type": "Code" },
+                "gv_obj_up_above_boss_marker_switch_12f": { "start": 28932, "end": 28949, "type": "Code" },
                 "code_007115": { "start": 28949, "end": 28955, "type": "Code" },
                 "code_00711B": { "start": 28955, "end": 28961, "type": "Code" },
                 "code_007121": { "start": 28961, "end": 28967, "type": "Code" },
@@ -356,9 +356,9 @@
             "parts": {
                 "gv_npc_tulip_dream": { "start": 107440, "end": 107584, "type": "Code" },
                 "gv_npc_fairy_metal_hint": { "start": 109890, "end": 110072, "type": "Code" },
-                "gv_obj_bg2_scroll_drift_01B21A": { "start": 111130, "end": 111165, "type": "Code" },
-                "gv_fx_hdma_gradient_01B273": { "start": 111219, "end": 111236, "type": "Code" },
-                "gv_hdma_gradient_table_01B284": { "start": 111236, "end": 111275, "type": "HdmaByteLine" }
+                "gv_obj_bg2_scroll_drift_fast": { "start": 111130, "end": 111165, "type": "Code" },
+                "gv_fx_hdma_gradient_painting": { "start": 111219, "end": 111236, "type": "Code" },
+                "gv_hdma_gradient_table_painting": { "start": 111236, "end": 111275, "type": "HdmaByteLine" }
             }
         },
         "gv_underground_castle_actors": {
@@ -371,8 +371,8 @@
                 "gv_npc_fairy_heart_of_castle": { "start": 110072, "end": 110233, "type": "Code" },
                 "gv_obj_elevator": { "start": 110233, "end": 110428, "type": "Code" },
                 "gv_obj_elevator_platform": { "start": 110428, "end": 110589, "type": "Code" },
-                "gv_fx_hdma_gradient_01B23D": { "start": 111165, "end": 111182, "type": "Code" },
-                "gv_hdma_gradient_table_01B24E": { "start": 111182, "end": 111219, "type": "HdmaByteLine" },
+                "gv_fx_hdma_gradient_castle": { "start": 111165, "end": 111182, "type": "Code" },
+                "gv_hdma_gradient_table_castle": { "start": 111182, "end": 111219, "type": "HdmaByteLine" },
                 "asciistring_01B2AB": { "start": 111275, "end": 111418, "type": "ASCIIString" }
             }
         },
@@ -399,7 +399,7 @@
             "parts": {
                 "gv_obj_push_zone_setup": { "start": 110589, "end": 110658, "type": "Code" },
                 "gv_push_zones_underground_west": { "start": 110658, "end": 110945, "type": "PushZone" },
-                "gv_obj_bg2_scroll_drift_01B1F7": { "start": 111095, "end": 111130, "type": "Code" }
+                "gv_obj_bg2_scroll_drift_slow": { "start": 111095, "end": 111130, "type": "Code" }
             }
         },
         "gv_enemy_green_humanoid": {
@@ -453,8 +453,8 @@
                 "gw_npc_bird_stump_hint": { "start": 116900, "end": 117130, "type": "Code" },
                 "gw_npc_bird_turbo_grave": { "start": 117130, "end": 117857, "type": "Code" },
                 "gw_npc_crocodile_walk_over": { "start": 117857, "end": 118077, "type": "Code" },
-                "gw_npc_crocodile_bridge_01CD3D": { "start": 118077, "end": 118101, "type": "Code" },
-                "gw_npc_crocodile_bridge_01CD55": { "start": 118101, "end": 118125, "type": "Code" },
+                "gw_npc_crocodile_bridge_switch_5b": { "start": 118077, "end": 118101, "type": "Code" },
+                "gw_npc_crocodile_bridge_switch_6f": { "start": 118101, "end": 118125, "type": "Code" },
                 "gw_npc_dog_smell": { "start": 118125, "end": 118593, "type": "Code" },
                 "gw_npc_squirrel_restaurant": { "start": 118593, "end": 118853, "type": "Code" }
             }
@@ -807,7 +807,7 @@
             "scene": "leos_laboratory",
             "parts": {
                 "ll_npc_drawers_exercise": { "start": 140579, "end": 140740, "type": "Code" },
-                "ll_npc_door_silent_0225C4": { "start": 140740, "end": 140813, "type": "Code" },
+                "ll_npc_door_silent_switch_112": { "start": 140740, "end": 140813, "type": "Code" },
                 "ll_npc_door_locked_key": { "start": 140813, "end": 140992, "type": "Code" },
                 "ll_npc_mouse_cats_scared": { "start": 140992, "end": 141204, "type": "Code" },
                 "ll_npc_cat_follower_a": { "start": 141204, "end": 141446, "type": "Code" },
@@ -818,7 +818,7 @@
                 "ll_npc_plant_medical_herb": { "start": 142208, "end": 142460, "type": "Code" },
                 "ll_npc_plant_models_story": { "start": 142460, "end": 142597, "type": "Code" },
                 "ll_npc_mouse_purify": { "start": 142597, "end": 142790, "type": "Code" },
-                "ll_npc_door_silent_022DC6": { "start": 142790, "end": 142864, "type": "Code" },
+                "ll_npc_door_silent_switch_120": { "start": 142790, "end": 142864, "type": "Code" },
                 "ll_npc_door_soul_of_detection": { "start": 142864, "end": 143208, "type": "Code" },
                 "ll_npc_cat_dream_key": { "start": 143208, "end": 143663, "type": "Code" },
                 "ll_npc_mouse_magic_hint": { "start": 143663, "end": 143743, "type": "Code" },
@@ -841,16 +841,16 @@
         "ll_laboratory_dungeon_actors": {
             "scene": "laboratory_dungeon",
             "parts": {
-                "ll_npc_fairy_exp_300_023DD3": { "start": 146899, "end": 146944, "type": "Code" },
+                "ll_npc_fairy_exp_300_flag_1d01": { "start": 146899, "end": 146944, "type": "Code" },
                 "ll_fairy_return_prompt": { "start": 146944, "end": 146983, "type": "Code" },
-                "ll_npc_fairy_exp_300_023E57": { "start": 147031, "end": 147079, "type": "Code" },
+                "ll_npc_fairy_exp_300_flag_1d03": { "start": 147031, "end": 147079, "type": "Code" },
                 "ll_obj_fire_pit": { "start": 147223, "end": 147251, "type": "Code" }
             }
         },
         "ll_town_models_actors": {
             "scene": "town_models",
             "parts": {
-                "ll_npc_fairy_exp_300_023E27": { "start": 146983, "end": 147031, "type": "Code" },
+                "ll_npc_fairy_exp_300_flag_1d02": { "start": 146983, "end": 147031, "type": "Code" },
                 "ll_effect_model_release": { "start": 147079, "end": 147223, "type": "Code" }
             }
         },
@@ -1441,14 +1441,14 @@
         "shared_actor_helpers_bank3": {
             "parts": {
                 "cm_npc_fairy_gem_setup": { "start": 110945, "end": 110972, "type": "Code" },
-                "cm_npc_fairy_gem_idle_01B17C": { "start": 110972, "end": 110993, "type": "Code" },
+                "cm_npc_fairy_gem_idle_bank3": { "start": 110972, "end": 110993, "type": "Code" },
                 "cm_npc_captive_plea_01B191": { "start": 110993, "end": 111095, "type": "Code" },
                 "text_wait_and_close_01B988": { "start": 113032, "end": 113037, "type": "ASCIIString" }
             }
         },
         "shared_actor_helpers_bank4": {
             "parts": {
-                "cm_npc_fairy_gem_idle_022289": { "start": 139913, "end": 140042, "type": "Code" },
+                "cm_npc_fairy_gem_idle_bank4": { "start": 139913, "end": 140042, "type": "Code" },
                 "asciistring_02249A": { "start": 140442, "end": 140579, "type": "ASCIIString" }
             }
         }
