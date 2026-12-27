@@ -80,16 +80,31 @@
                 "WorldMapDecode": { "start": 3252, "end": 3711, "type": "Code" },
                 "data_008E7F": { "start": 3711, "end": 3840, "type": "Byte" },
                 "unread_page_8F00": { "start": 3840, "end": 4096, "type": "Byte" },
-                "glyph_tile_marks": { "start": 4096, "end": 4608, "type": "Word" },
-                "target_colours": { "start": 4608, "end": 4736, "type": "Word" },
                 "fill_9280": { "start": 4736, "end": 4864, "type": "Byte" }
+            }
+        },
+        "glyph_tile_marks": {
+            "scene": "text",
+            "parts": {
+                "glyph_tile_marks": { "start": 4096, "end": 4608, "type": "Word" }
+            }
+        },
+        "target_colours": {
+            "scene": "battle",
+            "parts": {
+                "target_colours": { "start": 4608, "end": 4736, "type": "Word" }
             }
         },
         "scene_launch": {
             "scene": "engine",
             "direct": 4608,
             "parts": {
-                "GameStartContinue": { "start": 4864, "end": 5206, "type": "Code" },
+                "GameStartContinue": { "start": 4864, "end": 5206, "type": "Code" }
+            }
+        },
+        "menu_palette": {
+            "scene": "menus",
+            "parts": {
                 "menu_palette": { "start": 5206, "end": 5334, "type": "Byte" }
             }
         },
@@ -295,8 +310,18 @@
             "parts": {
                 "RecordsClearAll": { "start": 23744, "end": 23857, "type": "Code" },
                 "PlaySound80Twice": { "start": 23857, "end": 23860, "type": "Code" },
-                "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" },
-                "placeholder_name": { "start": 23904, "end": 23914, "type": "Byte" },
+                "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" }
+            }
+        },
+        "placeholder_name": {
+            "scene": "text",
+            "parts": {
+                "placeholder_name": { "start": 23904, "end": 23914, "type": "Byte" }
+            }
+        },
+        "formation_cell_positions": {
+            "scene": "menus",
+            "parts": {
                 "formation_cell_positions": { "start": 23914, "end": 23932, "type": "text-xy" }
             }
         },
@@ -331,9 +356,14 @@
             "direct": 4608,
             "parts": {
                 "WriteCountryString": { "start": 27658, "end": 28207, "type": "Code" },
-                "map_side_panel_tiles": { "start": 28207, "end": 28288, "type": "Byte" },
                 "map_border_row_tiles": { "start": 28288, "end": 28314, "type": "Byte" },
                 "map_screen_unread_ee9a": { "start": 28314, "end": 28672, "type": "Byte" }
+            }
+        },
+        "map_side_panel_tiles": {
+            "scene": "world_map",
+            "parts": {
+                "map_side_panel_tiles": { "start": 28207, "end": 28288, "type": "Byte" }
             }
         },
         "system_stream_table": {
@@ -496,14 +526,14 @@
             "scene": "field",
             "direct": 6144,
             "parts": {
-                "FieldCmd_Map": { "start": 47830, "end": 48780, "type": "Code" },
-                "field_command_kinds": { "start": 48780, "end": 48812, "type": "&Code" }
+                "FieldCmd_Map": { "start": 47830, "end": 48780, "type": "Code" }
             }
         },
         "field_commands": {
             "scene": "field",
             "direct": 6144,
             "parts": {
+                "field_command_kinds": { "start": 48780, "end": 48812, "type": "&Code" },
                 "FieldCommandDispatch": { "start": 48812, "end": 48844, "type": "Code" },
                 "FieldCmd_WorldBrowser": { "start": 48844, "end": 49238, "type": "Code" },
                 "FieldSub_Vehicle": { "start": 49238, "end": 49322, "type": "Code" },
@@ -815,14 +845,14 @@
                 "MemCopyFar_AfterMove": { "start": 84285, "end": 84314, "type": "Code" },
                 "MemCopyFar_Done": { "start": 84314, "end": 84364, "type": "Code" },
                 "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
-                "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" },
-                "data_02CBDE": { "start": 84958, "end": 84962, "type": "Word" },
-                "map_layer_palette_init": { "start": 84962, "end": 84994, "type": "Word" }
+                "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" }
             }
         },
         "window_tiles": {
             "scene": "display_objects",
             "parts": {
+                "data_02CBDE": { "start": 84958, "end": 84962, "type": "Word" },
+                "map_layer_palette_init": { "start": 84962, "end": 84994, "type": "Word" },
                 "MapLayerInit": { "start": 84994, "end": 85177, "type": "Code" },
                 "MapLayerFree": { "start": 85177, "end": 85212, "type": "Code" },
                 "BitReverse8_Alt": { "start": 85212, "end": 87481, "type": "Code" },
@@ -875,13 +905,13 @@
         "sprite_descriptors": {
             "scene": "display_objects",
             "parts": {
-                "DisplayNop": { "start": 94615, "end": 95061, "type": "Code" },
-                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" }
+                "DisplayNop": { "start": 94615, "end": 95061, "type": "Code" }
             }
         },
         "object_movement": {
             "scene": "display_objects",
             "parts": {
+                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" },
                 "TrigMultiply": { "start": 95129, "end": 95370, "type": "Code" },
                 "ObjectSpriteFree": { "start": 95370, "end": 96106, "type": "Code" },
                 "ObjectSetXAddY": { "start": 96106, "end": 97440, "type": "Code" },

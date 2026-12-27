@@ -3,7 +3,7 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-27",
-  "folder": "6a7120ef5e024e88c0b7a497041c7c9f03820f16",
+  "folder": "ff0e6769aafc50eea81a755852c8923c42806305",
   "core": {"version":"1.0.22","build":"b22f37dd"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
@@ -13,7 +13,7 @@
   "twin": null,
   "documented": {
     "named": {"labels":4727,"of":6207},
-    "described": {"blocks":377,"ofBlocks":377,"routines":1613,"ofRoutines":1941},
+    "described": {"blocks":377,"ofBlocks":383,"routines":1613,"ofRoutines":1941},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
