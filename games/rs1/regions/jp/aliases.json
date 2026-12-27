@@ -646,6 +646,8 @@
     "event_script_0EC82A": "event_buff_hit_invisible",
     "event_script_0EC841": "event_buff_hit_dream",
     "event_script_0EC858": "event_buff_hit_wind_barrier",
+    "event_script_0EC8B7": "event_target_hiding_buff_end",
+    "event_script_0EC8CF": "event_target_buff_clear",
     "event_script_0EC8E3": "event_hit_status_clear",
     "event_script_0EC913": "event_target_display_show",
     "event_script_0EC928": "event_unit_place_get",
