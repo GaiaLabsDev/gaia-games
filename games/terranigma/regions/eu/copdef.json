@@ -65,13 +65,11 @@
   "Cop88": {"id":136,"parts":["Byte","Byte","Byte"]},
   "Cop89": {"id":137,"parts":["Byte","Byte","Byte","Byte"]},
   "Cop8B": {"id":139,"parts":["Byte","Byte"]},
-  "Cop8C": {"id":140,"parts":["Byte"]},
   "Cop8D": {"id":141,"parts":["Byte","Byte"]},
   "Cop90": {"id":144,"parts":[]},
   "Cop91": {"id":145,"parts":[]},
   "Cop92": {"id":146,"parts":[]},
   "Cop94": {"id":148,"parts":[]},
-  "Cop95": {"id":149,"parts":[]},
   "Cop96": {"id":150,"parts":[]},
   "Cop97": {"id":151,"parts":["Word","Byte","Word","Word","Byte"]},
   "Cop98": {"id":152,"parts":["Word","Word","Word","Word","Word"]},
@@ -245,5 +243,7 @@
     {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
   ]},
   "BranchOnMapTileAt": {"id":66,"parts":["Byte","Byte","Word","&Code"]},
-  "BranchIfHasItem": {"id":87,"parts":["Byte","&Code"]}
+  "BranchIfHasItem": {"id":87,"parts":["Byte","&Code"]},
+  "PlayTileAnim": {"id":140,"parts":["Byte"]},
+  "WaitTileAnimEnd": {"id":149,"parts":[]}
 }
