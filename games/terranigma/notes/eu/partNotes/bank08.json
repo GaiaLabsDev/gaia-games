@@ -7,7 +7,7 @@
     "binary_08C8E4": "1 bytes of $6B.",
     "binary_08E48D": "19 bytes of $FF: unused space.",
     "code_088CCB": "Script commands (COP $89, $8F, $CB, $84, $BC, RTL) cut off from the script before them; the pop-up texts text_088CDC and text_088CF1 follow. A pop-up text is a dialog that starts with [CmdC2:...] or with E0 xx FF C0 FF 00, then 4C 08 C6 nn C7 FF, a word (Zzzz, Yummy!, Tasty!, Clang!) and [CmdDF] with two bytes; scripts/analysis/popup-text.mjs finds them. Settle: the script these bytes belong to.",
-    "code_08DECA": "Actor script: COP [SetTalkScript] stores loc_08DEDB (a call of code_078590) as the talk script, then a COP [Cop23] / COP [SetAnimation] / COP [PlayAnimation] loop. Was a Binary blob until the text pointers below were read.",
+    "code_08DECA": "Actor script: COP [SetTalkScript] stores loc_08DEDB (a call of code_078590) as the talk script, then a COP [TurnToPlayerWhenFaced] / COP [SetAnimation] / COP [PlayAnimation] loop. Was a Binary blob until the text pointers below were read.",
     "code_08DEED": "Actor script after the texts: a COP [SetAnimationRepeat] / COP [PlayAnimationRepeat] sequence, then text_08DF1F.",
     "text_08DEE1": "Three texts: text_08DEE1 is a lone [EndNow], which 25 COP [OpenTextLongWhenFree] calls in many banks open (an empty text that closes the window); text_08DEE2 a lone [EndWait]; text_08DEE3 says Ouch!"
 }

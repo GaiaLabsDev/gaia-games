@@ -165,7 +165,7 @@
                 "code_00ACC4": { "start": 44228, "end": 44242, "type": "Code" },
                 "code_00ACD2": { "start": 44242, "end": 44345, "type": "Code" },
                 "CopCAHandler": { "start": 44345, "end": 44477, "type": "Code" },
-                "CopCBHandler": { "start": 44477, "end": 44705, "type": "Code" },
+                "CopGiveScript": { "start": 44477, "end": 44705, "type": "Code" },
                 "code_00AEA1": { "start": 44705, "end": 44728, "type": "Code" },
                 "code_00AEB8": { "start": 44728, "end": 45042, "type": "Code" },
                 "code_00AFF2": { "start": 45042, "end": 45067, "type": "Code" },

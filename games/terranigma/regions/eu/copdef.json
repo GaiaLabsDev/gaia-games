@@ -11,7 +11,6 @@
   "Cop22": {"id":34,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0+1"}],"conditions":[
     {"offset":15,"value":43432,"parts":["Byte","Byte",{"repeat":["&Code"],"count":"@1-@0"}]}
   ]},
-  "Cop23": {"id":35,"parts":["&Code"]},
   "Cop24": {"id":36,"parts":["Byte","&Code"]},
   "Cop26": {"id":38,"parts":["Byte","Word","Byte"]},
   "Cop27": {"id":39,"parts":["Byte","Byte","Byte","Word","Byte"]},
@@ -119,7 +118,6 @@
   "CopCA": {"id":202,"parts":["&Code"],"conditions":[
     {"offset":2,"value":32768,"logic":"&","parts":["&Code","&Code","&Code","&Code"]}
   ]},
-  "CopCB": {"id":203,"parts":["Byte","Word","Byte"]},
   "CopCC": {"id":204,"parts":["Byte","Byte","Byte","Byte","Byte"]},
   "CopCD": {"id":205,"parts":[]},
   "CopCE": {"id":206,"parts":["Word","Word","Word","Byte","Word"]},
@@ -245,5 +243,7 @@
   "BranchOnTileNorth": {"id":194,"parts":["&Code"]},
   "BranchOnTileSouth": {"id":195,"parts":["&Code"]},
   "BranchOnTileWest": {"id":196,"parts":["&Code"]},
-  "BranchOnTileEast": {"id":197,"parts":["&Code"]}
+  "BranchOnTileEast": {"id":197,"parts":["&Code"]},
+  "TurnToPlayerWhenFaced": {"id":35,"parts":["&Code"]},
+  "GiveScript": {"id":203,"parts":["Byte","Word","Byte"]}
 }
