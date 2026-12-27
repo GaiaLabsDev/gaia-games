@@ -1304,7 +1304,7 @@
     "33232": "the wait counts down; at 0 the next entry, 3 bytes on",
     "33259": "not while the hit timer runs",
     "33264": "nor with an object ahead",
-    "33273": "bit 1 of $03B1 clear: PlayerCellUnderTestSubObject with tile_anim_066387, sound $33",
+    "33273": "bit 1 of $03B1 clear: PlayerCellUnderTestSubObject with floor_trap_tile_anim, sound $33",
     "33327": "floor_trap_on: the floor hurts",
     "33335": "player_no_damage: HP kept",
     "33343": "0 HP: nothing",

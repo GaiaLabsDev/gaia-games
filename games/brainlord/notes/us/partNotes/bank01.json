@@ -43,6 +43,7 @@
     "debug_menu_items": "Item words that the Items page of the debug menu gives the player, ended by 0: DebugMenuItemsStep hands each to ItemListAdd through DebugMenuItemsAdd. The six bytes after the end are code (DebugTimeClearUnused).",
     "debug_slow_frame_masks": "Mask by debug_slow (0-3): $00, $01, $03, $07. DebugFrameInput ANDs it with nmi_counter and, while the result is not 0, waits for the next frame (code_01DC7B), so the game runs every frame, or 1 in 2, 4 or 8.",
     "debug_sound_play_routines": "The two actions of the Sound page of the debug menu: play the music number or the sound number.",
+    "debug_warp_list": "Warp list of the debug menu: 757 long pointers to map entries, chosen by debug_warp minus 1 (DebugWarp); entry 0 is the start entry map_entry_list+$17.",
     "DebugEscapeOff": "The Off choice of the Escape page of the debug menu (debug_escape_handlers): clears debug_escape and leaves the menu with MenuLeave2. What the flag changes in the game is not settled.",
     "DebugEscapeOn": "The On choice of the Escape page of the debug menu (debug_escape_handlers): sets debug_escape to $FF and leaves the menu with MenuLeave2. What the flag changes in the game is not settled.",
     "DebugFlagToggle": "Debug menu entry that toggles the flag whose number is in debug_flag: FlagTest, then FlagClear when it was set or FlagSet when it was clear, and back to the menu with MenuBack.",

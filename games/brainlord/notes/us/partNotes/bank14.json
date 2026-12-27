@@ -629,6 +629,7 @@
     "speeds_0180": "Speed $0180, 1.5 pixels per frame, in sixteen X and Y pairs, one per direction clockwise from straight up, stored twice: the second sixteen pairs repeat the first exactly. Used by the ice castle and platinum shrine bosses.",
     "speeds_01C0": "Speeds of $1C0 (1.75 pixels per frame) in 16 directions, given twice: the 32 vectors repeat the same 16; used by the jades away from the hero, tornado B and arena knife fighter B.",
     "speeds_0200": "Speed $0200, 2 pixels per frame, in sixteen X and Y pairs, one per direction clockwise from straight up, as DirectionTo16 numbers them; used in boss_platinum_shrine, enemy_records, jade_objects, stone_head and 1 more.",
+    "speeds_0300": "Eight speed tables of 16 directions, from $300 (3 pixels per frame) up to $3E0 in steps of $20; only the first is referenced, by the shot of SpellBoundSpawnObject and by mouse_stats.",
     "speeds_0800": "Speed $0800, 8 pixels per frame, in sixteen X and Y pairs, one per direction clockwise from straight up, as DirectionTo16 numbers them; used in enemy_records.",
     "speeds_1000": "Speed $1000, 16 pixels per frame, in sixteen X and Y pairs, one per direction clockwise from straight up, as DirectionTo16 numbers them; used in tetsujin.",
     "speeds_2px_by_direction": "X and Y speed, 2 pixels a frame, for the directions up, right, down, left (one vector each). Read whole by events 07/31; the stone statue reads it as two tables, X from the label and Y from speeds_2px_by_direction+2.",
