@@ -296,7 +296,7 @@
     "HunchbackHitCheckAt": "As HunchbackHitCheck with the box already in arg_ptr1.",
     "HunchbackPlayerInBoxes": "Carry set when the player is in hunchback_column_box or hunchback_row_box.",
     "HunchbackSpriteUpload": "Sprite upload of the hunchback for its frame routines (HunchbackFrame, HunchbackTurnUpload): with anim_new_frame 0 it uploads the whole sprite (SpriteUploadFull); otherwise it lowers sheets_queued and returns with carry clear.",
-    "HunchbackStart": "Object spawned by SpawnHunchback.",
+    "HunchbackStart": "Start of the hunchback, spawned by SpawnHunchback: an enemy (flag $4000) with the tile box hunchback_tile_box, it faces the hero and takes its animation by direction from hunchback_anims, then goes on in HunchbackFrame.",
     "HunchbackTurnUpload": "After a turn: waits for the sprite upload, starts the walk animation for the new direction and goes on with HunchbackFrame.",
     "HunchbackWaitForPlayer": "Waits, uploading its sprite, until the player is in its boxes (HunchbackPlayerInBoxes), then HunchbackStart. Its box hunchback_body_box hurts the player meanwhile.",
     "impulse_hit_anim": "Started by SpellSpawnD2D7Object, which a piece of the Impulse spell spawns when bit 0 of its +$37 (a hit) is set; it stands on the object that was hit (+$30) while that one lives.",
