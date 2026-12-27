@@ -441,6 +441,8 @@
     "display_object_records": "backdrop_records",
     "display_unread_data": "monster_data",
     "do_script_011CA0": "sprite_window_close_script",
+    "do_script_013114": "actor_row1_script",
+    "do_script_01311B": "actor_row2_script",
     "event_script_0ED720": "event_script_run_text",
     "face_sprite_mask": "sprite_layouts",
     "field1800": "temp1800",

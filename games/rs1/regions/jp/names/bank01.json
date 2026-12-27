@@ -261,6 +261,8 @@
     "77908": "ActorsAdvanceRow",
     "78042": "ActorSlotIndex",
     "78093": "actor_row_scripts",
+    "78100": "actor_row1_script",
+    "78107": "actor_row2_script",
     "78131": "ActorRowScriptStart",
     "78267": "ActorSlotRowScript",
     "78375": "ActorsCloseRanks",

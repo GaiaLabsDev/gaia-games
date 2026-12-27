@@ -735,7 +735,9 @@
                 "ActorGridCell": { "start": 76963, "end": 77731, "type": "Code" },
                 "actor_advance_scripts": { "start": 77731, "end": 77771, "type": "Word" },
                 "ActorsPlayAdvance": { "start": 77771, "end": 78093, "type": "Code" },
-                "actor_row_scripts": { "start": 78093, "end": 78131, "type": "Word" },
+                "actor_row_scripts": { "start": 78093, "end": 78123, "type": "do_script" },
+                "actor_row_script_pointers": { "start": 78123, "end": 78129, "type": "&do_script" },
+                "actor_row_script_no_actor": { "start": 78129, "end": 78131, "type": "do_script" },
                 "ActorRowScriptStart": { "start": 78131, "end": 78587, "type": "Code" }
             }
         },
