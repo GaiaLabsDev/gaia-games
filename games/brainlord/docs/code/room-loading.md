@@ -114,7 +114,7 @@ Doors and the like open in steps. The argument of a record picks a list of words
 | `flag_tile_steps` + `tile_step_sequences` | 8 pairs (flag, list), 10 pointers | trigger and event `19` |
 | `tile_words_055839` – `055879` | 5 × 8 single words | `055879`: `$C2:882B`, `$C2:891A` |
 
-`tile_blocks_055DA7` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
+`tile_rotation_blocks` (4 records: address, video memory address) is for moving tiles: `TileGfxRotate4` and `TileGfxRotate2` copy 64 tiles out of a room graphics file to `$7E:3980`, shift their bits a little each time and send them to video memory.
 
 ## Spawn lists
 

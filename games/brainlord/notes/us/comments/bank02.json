@@ -114,7 +114,7 @@
     "137464": "the id moves one byte on, byte +5 becomes the state",
     "137475": "more than $700 bytes: stops the game on purpose",
     "137482": "end mark",
-    "137489": "two more records for the end from spawn_records_016F39",
+    "137489": "two more records for the end from spawn_list_end_records",
     "137566": "endless loop, a check for the makers",
     "137571": "camera in tiles of 16 pixels",
     "137578": "$78 = camera X in tiles",

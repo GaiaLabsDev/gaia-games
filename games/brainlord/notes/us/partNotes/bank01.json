@@ -176,6 +176,7 @@
     "shop_magic_1_list": "The magic shop of Arcs (goods and prices match the walkthrough, shops-and-arena.md).",
     "shop_magic_2_list": "The magic shop of Toronto (shops-and-arena.md): 16 shop_entry records of an item word (category and id, items.md) and a flag number. TextFn25ShopMagic2 opens it.",
     "spawn_handlers_016E01": "Spawn routine by object type, 100 long pointers; type and record come from the spawn list.",
+    "spawn_list_end_records": "Two 6-byte spawn records that SpawnListLoad writes to $7E:88D8 after the copy of the room's list. All bytes are 0 except +$0A, which is $40, in the flags byte of the second record.",
     "SpawnNothing": "Empty spawn handler (only RTL) of the object types that the game does not use, so that every number of spawn_handlers_016E01 has a routine.",
     "SpawnType5ATileChange": "Spawn handler of object type $5A: spawns Type5ATileChangeObject in the boss list ($80) and gives it the place and values of the spawn record.",
     "SpawnType5BFallingObject": "Spawn handler of object type $5B: spawns FallingObjectsGfxShare1 in the boss list ($80) and gives it the place and values of the spawn record; a falling object of the shrine.",

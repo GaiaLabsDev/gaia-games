@@ -1055,7 +1055,7 @@
                 "SpawnNothing": { "start": 93696, "end": 93697, "type": "Code" },
                 "spawn_handlers_016E01": { "start": 93697, "end": 93997, "type": "@Code" },
                 "spawn_list_016F2D": { "start": 93997, "end": 94009, "type": "spawn_list" },
-                "spawn_records_016F39": { "start": 94009, "end": 94021, "type": "Byte" }
+                "spawn_list_end_records": { "start": 94009, "end": 94021, "type": "Byte" }
             }
         },
         "character_records": {
@@ -1327,7 +1327,7 @@
                 "random_cell_pairs": { "start": 351601, "end": 351609, "type": "Word" },
                 "words_055D79": { "start": 351609, "end": 351617, "type": "Word" },
                 "block_cell_burst_sequence": { "start": 351617, "end": 351655, "type": "Word" },
-                "tile_blocks_055DA7": { "start": 351655, "end": 351675, "type": "tile_block" },
+                "tile_rotation_blocks": { "start": 351655, "end": 351675, "type": "tile_block" },
                 "door_drop_ids": { "start": 351675, "end": 351739, "type": "Byte" },
                 "tile_swap_spawn_words": { "start": 351739, "end": 351751, "type": "Word" },
                 "tile_swaps": { "start": 351751, "end": 351872, "type": "tile_swap" },
@@ -1384,7 +1384,7 @@
                 "castle_1_room": { "start": 412957, "end": 413507, "type": "room_header" },
                 "castle_4_b_palettes": { "start": 413507, "end": 413515, "type": "palette_list" },
                 "castle_4_room": { "start": 413515, "end": 413845, "type": "room_header" },
-                "palette_list_065095": { "start": 413845, "end": 413853, "type": "palette_list" },
+                "droog_palettes": { "start": 413845, "end": 413853, "type": "palette_list" },
                 "droog_2_room": { "start": 413853, "end": 414293, "type": "room_header" },
                 "dragon_palettes": { "start": 414293, "end": 414317, "type": "palette_list" },
                 "platinum_1_room": { "start": 414317, "end": 414647, "type": "room_header" },
@@ -1418,7 +1418,7 @@
                 "tile_upload_065D10": { "start": 417040, "end": 417050, "type": "tile_upload" },
                 "tile_anim_065D1A": { "start": 417050, "end": 417155, "type": "tile_anim" },
                 "tile_upload_065D83": { "start": 417155, "end": 417215, "type": "tile_upload" },
-                "tile_anim_065DBF": { "start": 417215, "end": 417260, "type": "tile_anim" },
+                "ruins_tile_anim": { "start": 417215, "end": 417260, "type": "tile_anim" },
                 "tile_upload_065DEC": { "start": 417260, "end": 417315, "type": "tile_upload" },
                 "tile_anim_065E23": { "start": 417315, "end": 417429, "type": "tile_anim" },
                 "tile_upload_065E95": { "start": 417429, "end": 417479, "type": "tile_upload" },
