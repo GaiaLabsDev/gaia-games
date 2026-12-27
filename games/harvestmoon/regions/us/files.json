@@ -1,7 +1,6 @@
 {
     "system": {
         "": {
-            "gfx2bpp_090000": {"start":589824,"end":590539,"type":"PackedGraphics2bpp"},
             "gfx_0902CB": {"start":590539,"end":597264,"type":"PackedGraphics"},
             "gfx_091D10": {"start":597264,"end":604931,"type":"PackedGraphics"},
             "gfx_093B03": {"start":604931,"end":611243,"type":"PackedGraphics"},
@@ -22,7 +21,6 @@
             "gfx_0B5C6D": {"start":744557,"end":750939,"type":"PackedGraphics"},
             "gfx_0B8000": {"start":753664,"end":760456,"type":"PackedGraphics"},
             "gfx_0B9A88": {"start":760456,"end":766234,"type":"PackedGraphics"},
-            "gfx2bpp_0BB11A": {"start":766234,"end":767071,"type":"PackedGraphics2bpp"},
             "gfx_0BB45F": {"start":767071,"end":773408,"type":"PackedGraphics"},
             "gfx_0BCD20": {"start":773408,"end":780194,"type":"PackedGraphics"},
             "gfx_0BE7A2": {"start":780194,"end":785456,"type":"PackedGraphics"},
@@ -42,10 +40,8 @@
             "gfx_0D3F97": {"start":868247,"end":869513,"type":"PackedGraphics"},
             "gfx_0D4489": {"start":869513,"end":871233,"type":"PackedGraphics"},
             "gfx_0D4B41": {"start":871233,"end":873303,"type":"PackedGraphics"},
-            "gfx2bpp_0D5357": {"start":873303,"end":876589,"type":"PackedGraphics2bpp"},
             "gfx_0D602D": {"start":876589,"end":882403,"type":"PackedGraphics"},
             "gfx_0D8000": {"start":884736,"end":885825,"type":"PackedGraphics"},
-            "gfx2bpp_0D8441": {"start":885825,"end":886445,"type":"PackedGraphics2bpp"},
             "gfx_0D86AD": {"start":886445,"end":892755,"type":"PackedGraphics"},
             "gfx_0D9F53": {"start":892755,"end":898925,"type":"PackedGraphics"},
             "gfx_0DB76D": {"start":898925,"end":905103,"type":"PackedGraphics"},
@@ -61,7 +57,6 @@
             "gfx_0ECE31": {"start":970289,"end":976846,"type":"PackedGraphics"},
             "gfx_0EE7CE": {"start":976846,"end":982952,"type":"PackedGraphics"},
             "gfx_0F0000": {"start":983040,"end":990317,"type":"PackedGraphics"},
-            "gfx2bpp_0F1C6D": {"start":990317,"end":990940,"type":"PackedGraphics2bpp"},
             "gfx_0F1EDC": {"start":990940,"end":997213,"type":"PackedGraphics"},
             "gfx_0F375D": {"start":997213,"end":1004040,"type":"PackedGraphics"},
             "gfx_0F5208": {"start":1004040,"end":1010493,"type":"PackedGraphics"},
@@ -69,14 +64,9 @@
             "gfx_0F8000": {"start":1015808,"end":1021036,"type":"PackedGraphics"},
             "gfx_0F946C": {"start":1021036,"end":1026677,"type":"PackedGraphics"},
             "gfx_0FAA75": {"start":1026677,"end":1032268,"type":"PackedGraphics"},
-            "gfx2bpp_0FC04C": {"start":1032268,"end":1037530,"type":"PackedGraphics2bpp"},
             "gfx_0FEF97": {"start":1044375,"end":1046506,"type":"PackedGraphics"},
             "gfx_100000": {"start":1048576,"end":1050857,"type":"PackedGraphics"},
             "gfx_1008E9": {"start":1050857,"end":1053234,"type":"PackedGraphics"},
-            "gfx2bpp_101232": {"start":1053234,"end":1059614,"type":"PackedGraphics2bpp"},
-            "gfx2bpp_102B1E": {"start":1059614,"end":1067695,"type":"PackedGraphics2bpp"},
-            "gfx2bpp_104AAF": {"start":1067695,"end":1074818,"type":"PackedGraphics2bpp"},
-            "gfx2bpp_106682": {"start":1074818,"end":1080521,"type":"PackedGraphics2bpp"},
             "map_108000": {"start":1081344,"end":1114112,"type":"Map"},
             "map_110000": {"start":1114112,"end":1146880,"type":"Map"},
             "map_118000": {"start":1146880,"end":1179648,"type":"Map"},
@@ -141,7 +131,17 @@
             "map_131996": {"start":1251734,"end":1253526,"type":"PackedMap"},
             "map_12CB05": {"start":1231621,"end":1232264,"type":"PackedMap"},
             "gfx2bpp_0E3BA3": {"start":932771,"end":936867,"type":"Graphics2bpp"},
-            "packed_0FD4DA": {"start":1037530,"end":1044375,"type":"Packed"}
+            "packed_0FD4DA": {"start":1037530,"end":1044375,"type":"Packed"},
+            "packed_090000": {"start":589824,"end":590539,"type":"Packed"},
+            "packed_0BB11A": {"start":766234,"end":767071,"type":"Packed"},
+            "gfx_0D5357": {"start":873303,"end":876589,"type":"PackedGraphics"},
+            "packed_0D8441": {"start":885825,"end":886445,"type":"Packed"},
+            "packed_0F1C6D": {"start":990317,"end":990940,"type":"Packed"},
+            "gfx_0FC04C": {"start":1032268,"end":1037530,"type":"PackedGraphics"},
+            "gfx_101232": {"start":1053234,"end":1059614,"type":"PackedGraphics"},
+            "gfx_102B1E": {"start":1059614,"end":1067695,"type":"PackedGraphics"},
+            "gfx_104AAF": {"start":1067695,"end":1074818,"type":"PackedGraphics"},
+            "gfx_106682": {"start":1074818,"end":1080521,"type":"PackedGraphics"}
         }
     }
 }

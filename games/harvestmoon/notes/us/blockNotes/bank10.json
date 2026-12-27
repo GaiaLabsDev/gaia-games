@@ -1,0 +1,9 @@
+{
+    "gfx_100000": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $4B, $4C, $4D, $4E, $4F, $50, $51, $52, $53, $54, $55 and $56 to $3000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3.",
+    "gfx_1008E9": "Packed 4bpp background tiles, $2000 bytes unpacked. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM at the word address its record gives: scenes $4B, $4C, $4D, $4E, $4F, $50, $51, $52, $53, $54, $55 and $56 to $4000. In mode 1, $2000-$4FFF hold the tiles of BG1 and BG2, $5000 those of BG3.",
+    "gfx_101232": "Packed 4bpp background tiles, $2000 bytes unpacked, the last of four loads that fill VRAM $2000-$5FFF: scenes $4B, $4C, $4D, $4E and $52 to $5000. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM there.",
+    "gfx_102B1E": "Packed 4bpp background tiles, $2000 bytes unpacked, the last of four loads that fill VRAM $2000-$5FFF: scene $51 to $5000. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM there.",
+    "gfx_104AAF": "Packed 4bpp background tiles, $2000 bytes unpacked, the last of four loads that fill VRAM $2000-$5FFF: scene $56 to $5000. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM there.",
+    "gfx_106682": "Packed 4bpp background tiles, $2000 bytes unpacked, the last of four loads that fill VRAM $2000-$5FFF: scene $50 to $5000. SceneLoadFromHeader unpacks them to $7E:2000 and copies them to VRAM there.",
+    "map_108000": "A map of 32 KiB, stored as it is: SceneLoadFromHeader copies it whole to $7E:2000 when bit 15 of the scene's flag word is set, for scenes $00, $01, $02 and $03. Scenes that list it without that bit redirect elsewhere and never load it."
+}
