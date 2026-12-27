@@ -125,7 +125,7 @@
     "Field_MosaicOut": "Mosaic on BG1 and BG2 from size 0 up to 15, one step a frame.",
     "Field_RunPartyPath": "Runs the party path at $7E:A300 until it ends, frame by frame: scroll, counters, tile animation, VRAM queue, then one path byte (PartyPathStep) when the last step is done (fieldFlags bit 7), and NPCs, leader and NPC paths. Byte 0 of the path must not be 0 (nothing runs then); the loop also ends when $1887, counted at the end of each walk frame, reaches byte 0. Sets fieldRunFlags bits 3-4 while it runs and returns to field frame mode 0.",
     "Field_TintAddFadeIn": "Field command TINT_ADD_IN: the added tint fades in over $40 steps of two frames each: tintLevelRed/Green/Blue count up from 0 toward the parts of tintColor, written to COLDATA each frame. Field_TintSubFadeIn after it does the same with subtraction (CGADSUB $83).",
-    "Field_TintAddFadeOut": "Field command TINT_ADD_OUT: the added tint fades out over $40 frames, each part of tintColor counted down to 0 and written to COLDATA. Field_TintSubFadeOut after it does the same with subtraction.",
+    "Field_TintAddFadeOut": "Field command TINT_ADD_OUT: the added tint fades out over $40 steps of two frames each, each part of tintColor counted down to 0 and written to COLDATA. Field_TintSubFadeOut after it does the same with subtraction.",
     "Field_TintOff": "Ends a tint: after a frame, COLDATA = $E0 (no colour) and fieldTintColor = 0.",
     "Field_TintSubNow": "Field command TINT_SUB: as FieldFixedColorSet with CGADSUB = $83, so the tint is subtracted.",
     "FieldBgModeSet": "BG mode 1 with 16x16 tiles on BG1 and BG2 (BGMODE $31); the BG2 tilemap at VRAM $4400, 32x32 (BG2SC $44).",
