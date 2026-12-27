@@ -59,7 +59,7 @@ Cleared to zero by `code_009B47` (system reset routine, chunk_008000.asm:3619).
 - **Operand 2 of `[73]`** encodes a story flag with `#$C0xx` pattern (high bit set = flag id). When the battle is won, the flag is set via `WriteEventFlagLong`. On subsequent visits, `TestEventFlagLong` tests the flag and skips the encounter.
 - **`$7E3E98,X = #$FFFF`** signals the actor should self-destruct (used for encounters that permanently remove the NPC).
 - All 31 call sites for `[72]` use operand `#08` except two (`#00` in `actor_0BF948.asm` and `#01` in `actor_0BFA86.asm`). The byte is consumed to advance the script pointer but not directly used by the handler.
-- `actor_0BF77D` is the **battle result writer** — it stores `#$0001` into `$7E3ED4,X` to signal completion to `[72]`.
+- `enemy_opens_tile` is the **battle result writer** — it stores `#$0001` into `$7E3ED4,X` to signal completion to `[72]`.
 
 ## Usage statistics
 
@@ -193,7 +193,7 @@ Placed inside the enemy actor's idle/patrol loop, `[72]` yields execution each f
     BRA loop
 ```
 
-The battle result writer (`actor_0BF77D`) stores `#$0001` into `$7E3ED4,X` when the battle concludes, unblocking `[72]`.
+The battle result writer (`enemy_opens_tile`) stores `#$0001` into `$7E3ED4,X` when the battle concludes, unblocking `[72]`.
 
 ---
 
@@ -303,7 +303,7 @@ Operand 1 = `#$8200` (non-zero param used by battle init), flag `#$C17B`, but no
 [72] combat_result_poll
   ├─ $7E3ED4,X != 0 → continue script (battle done)
   └─ $7E3ED4,X == 0 + busy → halt, retry next frame
-      ↑ actor_0BF77D writes $7E3ED4,X = 1
+      ↑ enemy_opens_tile writes $7E3ED4,X = 1
 
 [71] combat_solid_gate
   ├─ $06 bit #$4000 clear → continue (no combat)

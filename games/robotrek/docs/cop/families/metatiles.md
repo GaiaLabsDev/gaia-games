@@ -127,7 +127,7 @@ Top tile ids (11 sites): `#F9` (4), `#FD` (2), `#FB`/`#FC`/`#03`/`#E9`/`#EA` (1 
   - `prinkys_mansion/mansion_exterior/actor_06CFF1.asm:12` — `#F9`
   - `seaside_cave/actor_0689AB.asm:21` — `#FB`
   - `system/actor_04BADE.asm:34-36` — `#03`/`#E9`/`#EA`
-  - `system/actor_0BF77D.asm:36,42` — `#FC`/`#FD`
+  - `system/enemy_opens_tile.asm:36,42` — `#FC`/`#FD`
   - `volcano_base/base_secret_lab/actor_09A3CB.asm:51` — `#FD`
 
 #### COP [4B] — `branch_if_tile_at` (branch if tile id at offset matches)
