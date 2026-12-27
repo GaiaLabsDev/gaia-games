@@ -3,6 +3,7 @@
   "game": "harvestmoon",
   "region": "us",
   "entries": [
-    {"date":"2026-12-27","folder":"74478605a48f6f5203a0ee1e0c2b8a18b7f06c6d","stage":"setup","test":"pass","mapped":80,"of":2097152,"binary":2097072,"verified":80,"disputed":0,"named":0,"labels":64,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0}
+    {"date":"2026-12-27","folder":"74478605a48f6f5203a0ee1e0c2b8a18b7f06c6d","stage":"setup","test":"pass","mapped":80,"of":2097152,"binary":2097072,"verified":80,"disputed":0,"named":0,"labels":64,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0},
+    {"date":"2026-12-27","folder":"eda6b16d10f035165c18c6aef9824022c7a39e4c","stage":"started","test":"pass","mapped":68847,"of":2097152,"binary":2028305,"verified":57461,"disputed":0,"named":0,"labels":8189,"noted":0,"routines":578,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":68767}
   ]
 }
