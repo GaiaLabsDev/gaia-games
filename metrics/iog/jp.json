@@ -2,9 +2,9 @@
   "format": 2,
   "game": "iog",
   "region": "jp",
-  "date": "2026-12-27",
-  "folder": "91086ec4389478c2e56d9e6124d7f9f8a456de47",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "12d5b349d8b7fc24c6169d25a9d6ecb66564a308",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,7 @@
     "bytes": 9922,
     "inner": {"count":11,"bytes":7792,"refs":209}
   },
-  "verified": {"bytes":2035718,"byTrace":66992,"byReference":1914059,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2077766,"byTrace":49648,"byReference":1973451,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
   "twin": {"with":"us","bytes":0},
   "documented": {
     "bytes": 304693,
@@ -63,7 +63,7 @@
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":0},
     "sky_garden": {"bytes":70328,"mapped":70328,"verified":70036,"named":53,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":83,"unnamedRefs":964,"documented":1697},
     "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":149,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":321,"documented":10634},
-    "system": {"bytes":498478,"mapped":491293,"verified":444608,"named":6248,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":369,"unnamedRefs":6742,"documented":193382},
+    "system": {"bytes":498478,"mapped":491293,"verified":486656,"named":6248,"of":6784,"noted":1139,"routines":1546,"reviewed":0,"parts":369,"unnamedRefs":6742,"documented":193382},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":115},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":16,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":126},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":143,"of":302,"noted":0,"routines":154,"reviewed":0,"parts":52,"unnamedRefs":304,"documented":9812}
@@ -167,11 +167,6 @@
       {"name":"palette_bundle_16D04A","at":1495114,"bytes":1}
     ],
     "unverified": [
-      {"name":"kanji_font_2","at":147456,"bytes":12992,"kind":"not-followed","by":"kanji_font_1","why":"kanji_font_1 refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
-      {"name":"kanji_font_1","at":131072,"bytes":10688,"kind":"not-followed","by":"code_02807E","why":"code_02807E is reached and refers to it, but by a bank byte, which alone says where, not what"},
-      {"name":"kanji_font_3","at":196608,"bytes":9920,"kind":"not-followed","by":"kanji_font_1","why":"kanji_font_1 refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
-      {"name":"katakana_font","at":73728,"bytes":4992,"kind":"not-followed","by":"hiragana_font","why":"hiragana_font refers to it, but is verified only by a trace's reads, not reached: what it points at is not followed"},
-      {"name":"hiragana_font","at":65536,"bytes":3456,"kind":"not-followed","by":"code_0280A5","why":"code_0280A5 is reached and refers to it, but by a bank byte, which alone says where, not what"},
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"radar_icons_001C00","at":206848,"bytes":512,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"DiaryMenuVBlankHandler","at":781912,"bytes":334,"kind":"unverified","by":"DiaryAwaitButtonRelease_noref","why":"only unverified units refer to it: DiaryAwaitButtonRelease_noref; DiaryAwaitButtonRelease_noref: nothing refers to it"},
@@ -266,7 +261,12 @@
       {"name":"dialogstring_058886","at":362630,"bytes":31,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_09A22E","at":631342,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
       {"name":"code_09A2A2","at":631458,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
-      {"name":"code_09A339","at":631609,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"}
+      {"name":"code_09A339","at":631609,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
+      {"name":"code_09A3E0","at":631776,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
+      {"name":"code_09A468","at":631912,"bytes":31,"kind":"unverified","by":"code_09A166","why":"only unverified units refer to it: code_09A166; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
+      {"name":"dialogstring_09A0AA","at":630954,"bytes":30,"kind":"unverified","by":"code_099F29","why":"only unverified units refer to it: code_099F29; the chain begins at hint_npc1: nothing refers to it","root":"hint_npc1"},
+      {"name":"code_07B31C","at":504604,"bytes":28,"kind":"not-followed","by":"gw82_necklace_stone","why":"gw82_necklace_stone is reached and refers to it, but by an operand that names code without a jump to it or a push of it"},
+      {"name":"DS_AuraTileWait","at":579020,"bytes":28,"kind":"unverified","by":"DS_AuraItemRoom","why":"only unverified units refer to it: DS_AuraItemRoom; the chain begins at DS_AuraTalkGaia: a loop of units that only refer to each other","root":"DS_AuraTalkGaia"}
     ],
     "rawBlocks": [
       {"name":"parallax_scroll_table","at":117745,"bytes":2054,"type":"&Binary","kind":"binary"},
@@ -561,7 +561,7 @@
     "onlyName": []
   },
   "unreferenced": {"places":90,"bytes":2674},
-  "unverified": {"places":329,"bytes":51347},
+  "unverified": {"places":324,"bytes":9299},
   "traces": [
     "jp-boot-school.json",
     "jp-scene-tour-1.json",
@@ -570,17 +570,17 @@
     "jp-scene-tour-4.json"
   ],
   "reads": [
-    {"trace":"jp-boot-school.json","counted":true,"bytes":9536,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-1.json","counted":true,"bytes":1216,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-2.json","counted":true,"bytes":1729,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-3.json","counted":true,"bytes":2177,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-scene-tour-4.json","counted":true,"bytes":2691,"why":"every byte it ran is code of the map"}
+    {"trace":"jp-boot-school.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-1.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-2.json","counted":true,"bytes":1,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-3.json","counted":true,"bytes":1,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-scene-tour-4.json","counted":true,"bytes":3,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvv",
-    "vvttvttvvvvvvtvttttvtttvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
-    "vvtvtvtttvvvvttttvvtttttttvttttttttvtttttttttttttttvvtttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "ttttttttttttttttttttt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -609,5 +609,20 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "port",
+    "reached": "M0",
+    "next": "P1",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"P1","ok":false,"now":"us is at M6 Linked, 1 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
+      {"id":"M7","ok":false,"now":"named 68.2 % (8,315 of 12,188 labels)"},
+      {"id":"M8","ok":false,"now":"documented 14.6 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {}
+  }
 }
