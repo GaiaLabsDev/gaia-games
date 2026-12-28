@@ -405,7 +405,7 @@
     "binary_0E2708": "packed_0E2708",
     "binary_0E280A": "packed_0E280A",
     "binary_0E290B": "packed_0E290B",
-    "binary_0E2A0C": "palette_0E2A0C",
+    "binary_0E2A0C": "actor_palettes",
     "binary_0E620A": "packed_0E620A",
     "binary_0E62FD": "packed_0E62FD",
     "binary_0E63F0": "packed_0E63F0",

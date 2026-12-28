@@ -2,9 +2,9 @@
   "format": 2,
   "game": "terranigma",
   "region": "eu",
-  "date": "2026-12-27",
-  "folder": "84d7a9a7a8fcb2e71a3b29afba972eb96e7af592",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "ee098793e3600e8b503fea1f918fce4f01b6a685",
+  "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
@@ -18,15 +18,15 @@
   "verified": {"bytes":3447539,"byTrace":106028,"byReference":3138097,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 217577,
+    "bytes": 231657,
     "of": 3704659,
-    "units": 4761,
+    "units": 4762,
     "ofUnits": 24642,
     "code": {"bytes":2629,"of":366983},
-    "data": {"bytes":214948,"of":3337676},
-    "missing": {"name":19550,"note":19670,"thinNote":58,"comments":1969},
+    "data": {"bytes":229028,"of":3337676},
+    "missing": {"name":19549,"note":19670,"thinNote":58,"comments":1969},
     "thin": 0,
-    "onlyName": 89,
+    "onlyName": 88,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":1225,"of":24935},
@@ -37,7 +37,7 @@
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
     "system": {"bytes":974766,"mapped":932865,"verified":792689,"named":1225,"of":24935,"noted":168,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":37038,"documented":136542},
-    "unsorted": {"bytes":3117770,"mapped":2670106,"verified":2553082,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":78036}
+    "unsorted": {"bytes":3117770,"mapped":2670106,"verified":2553082,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
     "disputed": [],
@@ -424,7 +424,6 @@
     "undocumented": [
       {"name":"code_0487C1","at":296897,"bytes":13,"why":"no name of its own; no part note","refs":427},
       {"name":"binary_24C000","at":2408448,"bytes":140,"why":"no name of its own; no part note","refs":288},
-      {"name":"palette_0E2A0C","at":928268,"bytes":14080,"why":"no name of its own","refs":245},
       {"name":"sprite_frame_2A8802","at":2787330,"bytes":24,"why":"no name of its own; no part note","refs":126},
       {"name":"actor_gfx_02F96D","at":194925,"bytes":11,"why":"no name of its own; no part note","refs":75},
       {"name":"actor_header_04DD38","at":318776,"bytes":5,"why":"no name of its own; no part note","refs":75},
@@ -521,11 +520,11 @@
       {"name":"code_04BD83","at":310659,"bytes":56,"why":"no name of its own; no part note; 0 of 21 instructions have a comment, the floor is 3","refs":21},
       {"name":"scene_setup_19E968","at":1698152,"bytes":15,"why":"no name of its own; no part note","refs":21},
       {"name":"code_068135","at":426293,"bytes":13,"why":"no name of its own; no part note","refs":21},
-      {"name":"code_0D8D3D","at":888125,"bytes":24,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":20}
+      {"name":"code_0D8D3D","at":888125,"bytes":24,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":20},
+      {"name":"code_0E803B","at":950331,"bytes":20,"why":"no name of its own; no part note","refs":20}
     ],
     "thinNotes": [],
     "onlyName": [
-      {"name":"palette_0E2A0C","at":928268,"bytes":14080,"why":"no name of its own","refs":245},
       {"name":"tilemap_0D2CF5","at":863477,"bytes":704,"why":"no name of its own","refs":22},
       {"name":"palettes_2D6811","at":2975761,"bytes":320,"why":"no name of its own","refs":22},
       {"name":"word_17E226","at":1565222,"bytes":30,"why":"no name of its own","refs":7},
@@ -693,5 +692,24 @@
     "v.vvvvvvvvvvvvvvvvvvvvvvvv.v...v.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M3",
+    "next": "M4",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},
+      {"id":"M2","ok":true,"now":"recorded 2026-12-28: Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"},
+      {"id":"M3","ok":true,"now":"3 trace(s), 106,028 bytes verified by a trace"},
+      {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
+      {"id":"M5","ok":false,"now":"Mapped 88.3 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":false,"now":"accuracy 82.5 %"},
+      {"id":"M7","ok":false,"now":"named 4.9 % (1,225 of 24,935 labels)"},
+      {"id":"M8","ok":false,"now":"documented 6.3 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},"researched":{"date":"2026-12-28","evidence":"Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"}}
+  }
 }
