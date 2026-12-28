@@ -1,5 +1,6 @@
 {
     "426416": "Multiply8x8",
+    "426464": "BinaryToBcd",
     "426550": "RandomNext",
     "426942": "LzUnpack",
     "427193": "LzUnpackRamOrVram",

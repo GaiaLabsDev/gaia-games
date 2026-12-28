@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "8ce99764f165f4f90ddef8fba4534501fcca09e4",
+  "folder": "ff6ef4c7a845b92af0e250be7db1192f61e3cafa",
   "core": {"version":"1.1.1","build":"613b35d9"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,25 +18,25 @@
   "verified": {"bytes":3891595,"byTrace":106073,"byReference":3577170,"byCheck":208352,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 232566,
+    "bytes": 232572,
     "of": 4155181,
-    "units": 4769,
+    "units": 4770,
     "ofUnits": 26014,
-    "code": {"bytes":2816,"of":367068},
+    "code": {"bytes":2822,"of":367068},
     "data": {"bytes":229750,"of":3788113},
-    "missing": {"name":20909,"note":21009,"thinNote":62,"comments":1969},
+    "missing": {"name":20907,"note":21007,"thinNote":62,"comments":1969},
     "thin": 0,
     "onlyName": 104,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1296,"of":24929},
-    "described": {"blocks":102,"ofBlocks":143,"routines":177,"ofRoutines":9323},
+    "named": {"labels":1298,"of":24929},
+    "described": {"blocks":102,"ofBlocks":143,"routines":179,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":968378,"mapped":953341,"verified":813120,"named":1296,"of":24929,"noted":177,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36412,"documented":137451},
+    "system": {"bytes":968378,"mapped":953341,"verified":813120,"named":1298,"of":24929,"noted":179,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36279,"documented":137457},
     "unsorted": {"bytes":3124158,"mapped":3100152,"verified":2976707,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
@@ -462,7 +462,6 @@
       {"name":"code_0D8CE1","at":888033,"bytes":47,"why":"no name of its own; no part note; 0 of 29 instructions have a comment, the floor is 4","refs":31},
       {"name":"code_00D7DE","at":55262,"bytes":43,"why":"no name of its own; no part note; 0 of 20 instructions have a comment, the floor is 3","refs":31},
       {"name":"actor_header_179727","at":1546023,"bytes":5,"why":"no name of its own; no part note","refs":31},
-      {"name":"code_00BBC7","at":48071,"bytes":6,"why":"no name of its own; no part note","refs":30},
       {"name":"code_0488AC","at":297132,"bytes":104,"why":"no name of its own; no part note; 0 of 25 instructions have a comment, the floor is 4","refs":29},
       {"name":"LzUnpackVram","at":427233,"bytes":73,"why":"no part note; 0 of 34 instructions have a comment, the floor is 5","refs":29},
       {"name":"code_00D701","at":55041,"bytes":43,"why":"no name of its own; no part note; 0 of 23 instructions have a comment, the floor is 3","refs":28},
@@ -480,7 +479,7 @@
       {"name":"code_05E313","at":385811,"bytes":216,"why":"no name of its own; no part note; 0 of 81 instructions have a comment, the floor is 11","refs":26},
       {"name":"code_0FC558","at":1033560,"bytes":54,"why":"no name of its own; no part note; 0 of 19 instructions have a comment, the floor is 3","refs":26},
       {"name":"code_0586BB","at":362171,"bytes":13,"why":"no name of its own; no part note","refs":26},
-      {"name":"code_0681E0","at":426464,"bytes":65,"why":"no name of its own; no part note; 0 of 39 instructions have a comment, the floor is 5","refs":25},
+      {"name":"BinaryToBcd","at":426464,"bytes":65,"why":"0 of 39 instructions have a comment, the floor is 5","refs":25},
       {"name":"code_008150","at":33104,"bytes":63,"why":"no name of its own; no part note; 0 of 27 instructions have a comment, the floor is 4","refs":25},
       {"name":"code_05918A","at":364938,"bytes":45,"why":"no name of its own; no part note; 0 of 22 instructions have a comment, the floor is 3","refs":25},
       {"name":"code_00D7B4","at":55220,"bytes":13,"why":"no name of its own; no part note","refs":25},
@@ -520,7 +519,8 @@
       {"name":"code_0D8D3D","at":888125,"bytes":24,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":20},
       {"name":"code_0E803B","at":950331,"bytes":20,"why":"no name of its own; no part note","refs":20},
       {"name":"palette_34909B","at":3444891,"bytes":192,"why":"no name of its own; no part note","refs":19},
-      {"name":"code_04F4FD","at":324861,"bytes":70,"why":"no name of its own; no part note; 0 of 26 instructions have a comment, the floor is 4","refs":19}
+      {"name":"code_04F4FD","at":324861,"bytes":70,"why":"no name of its own; no part note; 0 of 26 instructions have a comment, the floor is 4","refs":19},
+      {"name":"scene_setup_19E9C2","at":1698242,"bytes":15,"why":"no name of its own; no part note","refs":19}
     ],
     "thinNotes": [],
     "onlyName": [
@@ -717,7 +717,7 @@
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
       {"id":"M5","ok":true,"now":"Mapped 99.1 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 92.9 %"},
-      {"id":"M7","ok":false,"now":"named 5.2 % (1,296 of 24,929 labels)"},
+      {"id":"M7","ok":false,"now":"named 5.2 % (1,298 of 24,929 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

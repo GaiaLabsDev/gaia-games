@@ -253,6 +253,7 @@
     "47962": "SetSpawnRoot",
     "47991": "StoryFlagWrite",
     "48038": "StoryFlagTest",
+    "48071": "StoryFlagTestLong",
     "48077": "StoryFlagWriteLong",
     "48083": "BitMasks",
     "48091": "SelectMotionEntry",

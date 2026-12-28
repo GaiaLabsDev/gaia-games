@@ -16,6 +16,7 @@
     "900489": "EnemyData",
     "902940": "item_message_scripts",
     "902962": "ItemUseEnd",
+    "902965": "PlayerActionEnd",
     "903073": "item_use_handlers",
     "903329": "ItemUseNoEffect",
     "907472": "text_0DD8D0",
