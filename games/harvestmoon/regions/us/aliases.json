@@ -260,6 +260,8 @@
     "binary_14E800": "palette_74",
     "byte_000B3C": "bit_masks",
     "byte_0038CD": "values_by_0118",
+    "code_00067B": "NmiHandler",
+    "code_000698": "InterruptReturn",
     "code_000C59": "ScreenPresetApply",
     "code_0027AE": "SceneHeaderReadByte",
     "code_0027C6": "SceneLoadFromHeader",
