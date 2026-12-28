@@ -3,6 +3,7 @@
   "game": "dkc",
   "region": "us",
   "entries": [
-    {"date":"2026-12-28","folder":"b6017c277e5324dfb45cdb07cb48ca428c34f8a6","stage":"setup","test":"pass","mapped":80,"of":4194304,"binary":4194224,"opaque":0,"arrays":0,"rawBlocks":128,"verified":80,"disputed":0,"named":0,"labels":128,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0}
+    {"date":"2026-12-28","folder":"b6017c277e5324dfb45cdb07cb48ca428c34f8a6","stage":"setup","test":"pass","mapped":80,"of":4194304,"binary":4194224,"opaque":0,"arrays":0,"rawBlocks":128,"verified":80,"disputed":0,"named":0,"labels":128,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0},
+    {"date":"2026-12-28","folder":"ecdc5d41fd12a1fb5dc86dc728eed56197c4760d","stage":"started","test":"pass","mapped":69247,"of":4194304,"binary":4125057,"opaque":0,"arrays":0,"rawBlocks":338,"verified":60297,"disputed":0,"named":0,"labels":1602,"noted":0,"routines":1058,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":69167}
   ]
 }
