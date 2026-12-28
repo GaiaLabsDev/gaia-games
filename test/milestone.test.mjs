@@ -167,7 +167,7 @@ test('npm start shows the milestone, its exit check with the number now, the ste
     const m = analysis.milestoneOf(facts, { date: '2026-12-28' });
     const lines = milestoneBlock('mariokart', 'us', m, report({ traces: ['t'], verified: { bytes: 1, disputed: 5 }, lists: { unreferencedData: [{ name: 'table_a', bytes: 900 }] } }), null);
     assert.equal(lines[0], 'Milestone: M3 Traced (since 2026-12-28) -> next: M4 Code reached');
-    assert.equal(lines[1], 'Exit check: 0 executed bytes outside Code, the vectors in config.json are labels, audit --sanity called-hex 0. Now: 48,210 executed bytes outside Code, in 1 part(s) (binary_008000 48,210)');
+    assert.equal(lines[1], 'Exit check: 0 executed bytes outside Code, the vectors in config.json that the CPU takes are labels, audit --sanity called-hex 0. Now: 48,210 executed bytes outside Code, in 1 part(s) (binary_008000 48,210)');
     assert.equal(lines[2], 'Next steps:');
     assert.match(lines[3], /^ {2}1\. npm run census -- <log\.cdl> --game=mariokart --region=us/);
     assert.match(lines.find(l => l.startsWith('Tools for this milestone')), /load_gaia_db, get_gaia_asm, trace_code, get_run_facts/);

@@ -40,6 +40,14 @@
         "maxItems": 2
       }
     },
+    "entered": {
+      "description": "File offsets where the log saw a call or an interrupt enter code (its entry point flag). Since 2026-12-28; milestone M4 reads it to know which vectors the game takes",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
     "read": {
       "type": "array",
       "items": {
