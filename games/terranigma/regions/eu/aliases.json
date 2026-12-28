@@ -755,6 +755,7 @@
     "binary_19F046": "SceneRecordPointers",
     "binary_19F082": "scene_record_19F082",
     "binary_1A0000": "MapFlagPatchLists",
+    "binary_1A09E0": "map_flag_patch_bytes",
     "binary_1A0D4D": "packed_1A0D4D",
     "binary_1A0EB8": "packed_1A0EB8",
     "binary_1A1022": "packed_1A1022",

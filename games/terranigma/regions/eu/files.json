@@ -1518,7 +1518,8 @@
             "grey_palette_0F": {"start":1019349,"end":1019381,"type":"Palette"},
             "white_palette_11": {"start":1175960,"end":1175992,"type":"Palette"},
             "white_palette_13": {"start":1281246,"end":1281278,"type":"Palette"},
-            "actor_palettes": {"start":928268,"end":942348,"type":"Palette"}
+            "actor_palettes": {"start":928268,"end":942348,"type":"Palette"},
+            "binary_1A0B29": {"start":1706793,"end":1706976,"type":"Filler"}
         }
     },
     "sound": {
