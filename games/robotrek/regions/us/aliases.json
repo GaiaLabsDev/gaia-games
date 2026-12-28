@@ -1,5 +1,5 @@
 {
-  "unreleased": {
+  "1.1.0": {
     "actor_03CF16": "battle_enemy_keep_distance",
     "actor_03CFD2": "battle_enemy_lob_shot",
     "actor_03D200": "battle_enemy_hit_and_back_off",

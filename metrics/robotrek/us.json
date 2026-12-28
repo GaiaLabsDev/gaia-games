@@ -3,8 +3,8 @@
   "game": "robotrek",
   "region": "us",
   "date": "2026-12-28",
-  "folder": "d42384bca644d8b4845039b55a84eb213c734797",
-  "core": {"version":"1.1.1","build":"3ce80807"},
+  "folder": "888229b164ed408b0f784424de55b6d70c48c617",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
   "test": "pass",
@@ -562,13 +562,17 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: Normal build robotrek-us.sfc (SHA-1 4946c481) boots in GaiaMesen to the title screen with PUSH START at frame 1126: local/robotrek/mesen/raw/screenshots/normal-build-boot_1126.png. Trace us-boot-intro runs the original from power-on to the first house room."},
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/robotrek/walkthrough/: README.md and 9 chapter notes, systems.md, inventing.md, combinations.md, equipment.md, monsters.md with their sources; every map id has a named scene in groups.json (131 named from exits, music and text, reports/scene-clues-us.txt)."},
-      {"id":"M3","ok":true,"now":"5 trace(s), 61,199 bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 99.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M3","ok":true,"now":"5 trace(s), 52,892 code bytes ran, 61,199 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 99.6 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":true,"now":"accuracy 96.4 %"},
       {"id":"M7","ok":false,"now":"named 36.4 % (4,480 of 12,299 labels)"},
       {"id":"M8","ok":false,"now":"documented 8.3 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"Normal build robotrek-us.sfc (SHA-1 4946c481) boots in GaiaMesen to the title screen with PUSH START at frame 1126: local/robotrek/mesen/raw/screenshots/normal-build-boot_1126.png. Trace us-boot-intro runs the original from power-on to the first house room."},"researched":{"date":"2026-12-28","evidence":"local/robotrek/walkthrough/: README.md and 9 chapter notes, systems.md, inventing.md, combinations.md, equipment.md, monsters.md with their sources; every map id has a named scene in groups.json (131 named from exits, music and text, reports/scene-clues-us.txt)."}}
   }
