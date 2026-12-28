@@ -1,6 +1,7 @@
 {
     "131072": "Map area 1 setup",
     "146804": "Reset the map area state and restart the area",
+    "147358": "Map area 2 update: dispatch the grid selection or dialog handler",
     "163847": "Load block 4 from descriptor $8A2D",
     "163882": "Fill the $7FF000 buffer and set the effect parameters",
     "164022": "Clamp $0E95 to 2..$C0 and compute row endpoints",

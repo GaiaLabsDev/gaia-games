@@ -51,6 +51,19 @@
     "code_023AB8": "MixMapAreaState",
     "code_023D74": "ResetMapAreaState",
     "code_023E00": "MapArea2Init",
+    "code_023F9E": "MapArea2Update",
+    "code_023FB1": "MapArea2SelectUpdate",
+    "code_023FB7": "MapArea2DialogUpdate",
+    "code_023FC1": "MapArea2DialogTimer",
+    "code_023FFE": "MapArea2DialogInput",
+    "code_024004": "MapArea2ToggleChoice",
+    "code_02402B": "MapArea2DialogConfirm",
+    "code_024074": "MapArea2InputDispatch",
+    "code_024096": "MapArea2EditGridCell",
+    "code_0240E3": "MapArea2SubmitGrid",
+    "code_024200": "MapArea2ResetDialog",
+    "code_024237": "MapArea2Exit",
+    "code_024261": "MapArea2MoveCursor",
     "code_028000": "Mode7EffectInit",
     "code_0280B3": "Mode7EffectBuild",
     "code_029B51": "QueueAreaVramDma",
@@ -90,6 +103,9 @@
     "word_00366A": "MapAreaUpdateHookTable",
     "word_0180A3": "MapArea18HandlerTable",
     "word_018146": "MapArea32HandlerTable",
-    "word_02006F": "MapArea1HandlerTable"
+    "word_02006F": "MapArea1HandlerTable",
+    "word_023FAD": "MapArea2UpdateHandlerTable",
+    "word_023FBD": "MapArea2DialogHandlerTable",
+    "word_02408A": "MapArea2InputHandlerTable"
   }
 }
