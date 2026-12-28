@@ -30,5 +30,19 @@
     "238": "m7dShadow",
     "249": "areaId",
     "1280": "vramDmaList1",
-    "1536": "vramDmaList2"
+    "1536": "vramDmaList2",
+    "7504": "mapArea2State",
+    "7505": "mapAreaCursorColumn",
+    "7506": "mapAreaCursorRow",
+    "7507": "mapAreaDialogChoice",
+    "7508": "mapAreaDialogState",
+    "7509": "mapAreaDialogTimer",
+    "7536": "mapAreaGridCells",
+    "7600": "controllerConnected",
+    "7602": "controllerAcceptedInput",
+    "7604": "controllerInput",
+    "7610": "controllerButtonsCurrent",
+    "7612": "controllerButtonsChange",
+    "7614": "controllerButtonsPrevious",
+    "7616": "controllerNewConnection"
 }
