@@ -2,7 +2,6 @@
     "system": {
         "": {
             "graphics_04B000": {"start":307200,"end":315392,"type":"Bitmap"},
-            "graphics_04D000": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
             "graphics_054000": {"start":344064,"end":352665,"type":"Bitmap","compressed":true},
             "graphics_05C000": {"start":376832,"end":379489,"type":"Bitmap","compressed":true},
             "spritemap_07A462": {"start":500834,"end":503764,"type":"Spritemap","compressed":true},
@@ -19,7 +18,6 @@
             "music_0C74E2": {"start":816354,"end":819146,"type":"Music"},
             "spritemap_0D0000": {"start":851968,"end":854421,"type":"Spritemap","compressed":true},
             "tileset_0EDDE2": {"start":974306,"end":975253,"type":"Tileset","compressed":true},
-            "palette_07D000": {"start":512000,"end":512256,"type":"Palette"},
             "lune_and_laynole_sprite_tiles": {"start":634609,"end":640574,"type":"Bitmap","compressed":true},
             "underground_castle_sprite_tiles": {"start":666828,"end":672488,"type":"Bitmap","compressed":true},
             "music_0AEC04": {"start":715780,"end":720781,"type":"Music"},
@@ -56,7 +54,9 @@
             "palette_0F7766": {"start":1013606,"end":1013702,"type":"Palette"},
             "seabed_sanctuary_sprite_tiles": {"start":747290,"end":752246,"type":"Bitmap","compressed":true},
             "tilemap_0EFFD4": {"start":982996,"end":983030,"type":"Tilemap","compressed":true},
-            "castle_dungeon_and_dock_bg_tiles": {"start":352665,"end":360175,"type":"Bitmap","compressed":true}
+            "castle_dungeon_and_dock_bg_tiles": {"start":352665,"end":360175,"type":"Bitmap","compressed":true},
+            "shared_sprite_tiles": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
+            "magic_effect_palettes": {"start":512000,"end":512256,"type":"Palette"}
         },
         "filler": {
             "filler_007F9D": {"start":32669,"end":32704,"type":"Filler"},
