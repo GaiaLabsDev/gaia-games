@@ -1,0 +1,11 @@
+{
+    "system": {
+        "prefix": "sy",
+        "scenes": {
+            "boot_logo": { "id": 0, "description": "Power-on and Capcom logo" },
+            "title_screen": { "id": 1, "description": "Title screen" },
+            "start_menu": { "id": 2, "description": "Start menu" },
+            "stage_0_coliseum": { "id": 3, "description": "New game opening in Stage 0" }
+        }
+    }
+}

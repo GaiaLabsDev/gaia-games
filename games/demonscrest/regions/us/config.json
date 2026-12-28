@@ -3,6 +3,7 @@
   "uncompress": false,
   "keepPacked": true,
   "pinnedLayout": true,
+  "binaryCallTargets": "label",
   "memoryMode": "Lo",
   "cpuMode": "Fast",
   "chipset": 0,
