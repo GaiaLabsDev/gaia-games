@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-28)
 
 - The European version is no longer a skeleton: most of its ROM is now split into code, scripts, texts, tables and files. Most labels still have neutral names, and naming them has begun
 - About 2,300 texts can be read as text: dialogs, item names and descriptions, shops, menus and the staff credits
