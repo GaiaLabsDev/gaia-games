@@ -29,6 +29,7 @@ const allowed = [
     new RegExp(`^${GAME}/patches/(LICENSE|README\\.md|${REGION}/([\\w-]+/)*[\\w-]+(\\.[\\w-]+)*(\\.asm|\\.delta\\.json))$`),
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
     new RegExp(`^${GAME}/notes/${REGION}/(reviews|inlineTables)\\.json$`),
+    /^mapping\/index\.json$/,
     /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
@@ -173,6 +174,7 @@ const compile = root => {
 
 export function schemaOf(path) {
     if (/^local\/[^/]+\/timings\/[^/]+\.json$/.test(path)) return 'timings';   // never committed: for the test of the format
+    if (path === 'mapping/index.json') return 'mapping-index';
     if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;

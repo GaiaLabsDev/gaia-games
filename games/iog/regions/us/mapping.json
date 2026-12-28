@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "version": 1,
+  "settleFrames": 2,
+  "segments": [
+    { "id": "scene", "label": "sceneCurrent", "ram": "0x0644", "size": 2, "values": {} },
+    { "id": "menu", "label": "menuModeFlag", "ram": "0x00EE", "size": 1 }
+  ],
+  "events": [
+    { "id": "hit", "label": "playerHp", "ram": "0x0ACE", "size": 2, "when": "decrease", "cooldown": 30 },
+    { "id": "heal", "label": "playerHp", "ram": "0x0ACE", "size": 2, "when": "increase", "cooldown": 60 },
+    { "id": "maxHp", "label": "playerMaxHp", "ram": "0x0ACA", "size": 2, "when": "increase", "cooldown": 0 },
+    { "id": "str", "label": "playerStr", "ram": "0x0ADE", "size": 2, "when": "increase", "cooldown": 0 },
+    { "id": "def", "label": "playerDef", "ram": "0x0ADC", "size": 2, "when": "increase", "cooldown": 0 },
+    { "id": "death", "label": "deathFlag", "ram": "0x0200", "size": 1, "when": "nonzero", "cooldown": 120 },
+    { "id": "gems", "label": "gemCount", "ram": "0x0AD6", "size": 2, "when": "change", "cooldown": 30 },
+    { "id": "jewel", "label": "jewelsCollected", "ram": "0x0AB0", "size": 2, "when": "increase", "cooldown": 0 },
+    { "id": "form", "label": "characterForm", "ram": "0x0AD4", "size": 2, "when": "change", "cooldown": 0 },
+    { "id": "item", "label": "inventoryEquippedIndex", "ram": "0x0AC4", "size": 2, "when": "change", "cooldown": 30 },
+    { "id": "cleared", "label": "enemiesRemaining", "ram": "0x0AEC", "size": 2, "when": "zero", "cooldown": 60 },
+    { "id": "sceneNext", "label": "sceneNext", "ram": "0x0642", "size": 2, "when": "change", "cooldown": 0 }
+  ],
+  "watches": [
+    { "id": "eventFlags", "label": "eventFlags", "ram": "0x0A00", "length": 128 },
+    { "id": "inventory", "label": "inventorySlots", "ram": "0x0AB4", "length": 16 },
+    { "id": "abilities", "label": "abilityBitmask", "ram": "0x0AA2", "length": 2 },
+    { "id": "stats", "label": "playerMaxHp", "ram": "0x0ACA", "length": 24 }
+  ]
+}

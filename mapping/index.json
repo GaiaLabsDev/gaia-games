@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "packs": {
+    "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3": {
+      "game": "iog",
+      "region": "us",
+      "path": "games/iog/regions/us/mapping.json",
+      "version": 1
+    }
+  }
+}

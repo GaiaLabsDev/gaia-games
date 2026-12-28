@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node scripts/start.mjs",
     "check": "node scripts/check.mjs",
+    "mapping:index": "node scripts/mapping.mjs",
     "test:check": "node --test \"test/*.test.mjs\"",
     "new": "node scripts/new.mjs",
     "extract": "node scripts/game.mjs extract",

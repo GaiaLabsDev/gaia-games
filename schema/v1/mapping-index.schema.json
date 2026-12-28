@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/mapping-index",
+  "title": "mapping/index.json",
+  "$comment": "DRAFT of format version 1. Written by `npm run mapping:index`, never by hand.",
+  "description": "Which mapping pack GaiaMesen downloads for a ROM, by the ROM's SHA-1.",
+  "type": "object",
+  "required": ["format", "packs"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": 1 },
+    "packs": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9a-f]{40}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["game", "region", "path", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "game": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "region": { "$ref": "gaia-games:v1/common#/$defs/region" },
+          "path": { "type": "string", "pattern": "^games/[a-z0-9-]+/regions/[a-z0-9-]+/mapping\\.json$" },
+          "version": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
