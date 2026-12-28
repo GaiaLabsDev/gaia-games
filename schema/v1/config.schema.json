@@ -88,6 +88,13 @@
     "pinnedLayout": {
       "type": "boolean"
     },
+    "binaryCallTargets": {
+      "description": "label: a call target inside a Binary part keeps its label and stays Binary (set for a game new to mapping).",
+      "enum": [
+        "decode",
+        "label"
+      ]
+    },
     "allowCrossBank": {
       "type": "array",
       "items": {
