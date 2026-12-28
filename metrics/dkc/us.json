@@ -3,7 +3,7 @@
   "game": "dkc",
   "region": "us",
   "date": "2026-12-28",
-  "folder": "ecdc5d41fd12a1fb5dc86dc728eed56197c4760d",
+  "folder": "f9ee33ca248884a0fa319ddbc1f448ee9cde3bd9",
   "core": {"version":"1.1.1","build":"6347c4c1"},
   "rom": {"sha1":"cd606e77ab2034438e06891cd2d067dad69b4d1a","size":4194304},
   "stage": "started",
@@ -11,9 +11,9 @@
   "mapped": {"bytes":69247,"of":4194304,"binary":4125057,"opaque":0,"arrays":0},
   "rawBlocks": {
     "min": 64,
-    "count": 338,
-    "bytes": 4121403,
-    "inner": {"count":70,"bytes":137555,"refs":731}
+    "count": 308,
+    "bytes": 4121664,
+    "inner": {"count":70,"bytes":143480,"refs":731}
   },
   "verified": {"bytes":60297,"byTrace":26756,"byReference":33461,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
@@ -29,13 +29,13 @@
     "onlyName": 0,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":0,"of":1602},
+    "named": {"labels":0,"of":1560},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1058},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":4194224,"mapped":69167,"verified":60217,"named":0,"of":1602,"noted":0,"routines":1058,"reviewed":0,"parts":632,"unnamedRefs":3936,"documented":0}
+    "system": {"bytes":4194224,"mapped":69167,"verified":60217,"named":0,"of":1560,"noted":0,"routines":1058,"reviewed":0,"parts":632,"unnamedRefs":3936,"documented":0}
   },
   "lists": {
     "disputed": [],
@@ -148,6 +148,7 @@
       {"name":"binary_000000","at":0,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_010000","at":65536,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_020000","at":131072,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_028000","at":163840,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_030000","at":196608,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_038000","at":229376,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_040000","at":262144,"bytes":32768,"type":"Binary","kind":"binary"},
@@ -201,6 +202,7 @@
       {"name":"binary_1F0000","at":2031616,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_1F8000","at":2064384,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_200000","at":2097152,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_208000","at":2129920,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_210000","at":2162688,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_218000","at":2195456,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_220000","at":2228224,"bytes":32768,"type":"Binary","kind":"binary"},
@@ -242,9 +244,7 @@
       {"name":"binary_350000","at":3473408,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_360000","at":3538944,"bytes":32768,"type":"Binary","kind":"binary"},
       {"name":"binary_370000","at":3604480,"bytes":32768,"type":"Binary","kind":"binary"},
-      {"name":"binary_390000","at":3735552,"bytes":32768,"type":"Binary","kind":"binary"},
-      {"name":"binary_3A0000","at":3801088,"bytes":32768,"type":"Binary","kind":"binary"},
-      {"name":"binary_3B0000","at":3866624,"bytes":32768,"type":"Binary","kind":"binary"}
+      {"name":"binary_378000","at":3637248,"bytes":32768,"type":"Binary","kind":"binary"}
     ],
     "rawInner": [
       {"name":"398901","at":3770625,"bytes":1586,"type":"Binary","kind":"binary","refs":283,"offsets":33,"fields":[],"stride":null},
@@ -262,7 +262,7 @@
       {"name":"3CF529","at":3994921,"bytes":581,"type":"Binary","kind":"binary","refs":8,"offsets":2,"fields":[82,338],"stride":null},
       {"name":"binary_3BAA40","at":3910208,"bytes":132,"type":"Binary","kind":"binary","refs":8,"offsets":1,"fields":[4],"stride":null},
       {"name":"38C0E0","at":3719392,"bytes":302,"type":"Binary","kind":"binary","refs":7,"offsets":3,"fields":[42,299,301],"stride":null},
-      {"name":"3BCC72","at":3918962,"bytes":12849,"type":"Binary","kind":"binary","refs":6,"offsets":2,"fields":[42,44],"stride":null},
+      {"name":"3BCC72","at":3918962,"bytes":13198,"type":"Binary","kind":"binary","refs":6,"offsets":2,"fields":[42,44],"stride":null},
       {"name":"01E000","at":122880,"bytes":1412,"type":"Binary","kind":"binary","refs":6,"offsets":5,"fields":[62,65,68,316,368],"stride":null},
       {"name":"binary_39A994","at":3778964,"bytes":899,"type":"Binary","kind":"binary","refs":6,"offsets":4,"fields":[1,3,4,5],"stride":null},
       {"name":"01CEA5","at":118437,"bytes":250,"type":"Binary","kind":"binary","refs":6,"offsets":5,"fields":[16,47,93,218,234],"stride":null},
@@ -272,7 +272,7 @@
       {"name":"389256","at":3707478,"bytes":215,"type":"Binary","kind":"binary","refs":4,"offsets":4,"fields":[183,185,187,189],"stride":null},
       {"name":"3CF474","at":3994740,"bytes":181,"type":"Binary","kind":"binary","refs":4,"offsets":1,"fields":[7],"stride":null},
       {"name":"binary_00E13C","at":57660,"bytes":130,"type":"Binary","kind":"binary","refs":4,"offsets":3,"fields":[2,54,104],"stride":null},
-      {"name":"3CC2A6","at":3981990,"bytes":7515,"type":"Binary","kind":"binary","refs":3,"offsets":1,"fields":[18],"stride":null},
+      {"name":"3CC2A6","at":3981990,"bytes":7798,"type":"Binary","kind":"binary","refs":3,"offsets":1,"fields":[18],"stride":null},
       {"name":"binary_3E852C","at":4097324,"bytes":4356,"type":"Binary","kind":"binary","refs":3,"offsets":1,"fields":[70],"stride":null},
       {"name":"3C81E7","at":3965415,"bytes":3369,"type":"Binary","kind":"binary","refs":3,"offsets":1,"fields":[1],"stride":null},
       {"name":"binary_3F817C","at":4161916,"bytes":516,"type":"Binary","kind":"binary","refs":3,"offsets":2,"fields":[1,2],"stride":null},
@@ -280,7 +280,7 @@
       {"name":"binary_389986","at":3709318,"bytes":251,"type":"Binary","kind":"binary","refs":3,"offsets":3,"fields":[1,2],"stride":null},
       {"name":"3FBE30","at":4177456,"bytes":222,"type":"Binary","kind":"binary","refs":3,"offsets":3,"fields":[],"stride":null},
       {"name":"binary_3FB216","at":4174358,"bytes":82,"type":"Binary","kind":"binary","refs":3,"offsets":1,"fields":[],"stride":null},
-      {"name":"39D789","at":3790729,"bytes":8312,"type":"Binary","kind":"binary","refs":2,"offsets":2,"fields":[37,38],"stride":null},
+      {"name":"39D789","at":3790729,"bytes":10359,"type":"Binary","kind":"binary","refs":2,"offsets":2,"fields":[37,38],"stride":null},
       {"name":"3CBD53","at":3980627,"bytes":1363,"type":"Binary","kind":"binary","refs":2,"offsets":2,"fields":[461,463],"stride":null},
       {"name":"399470","at":3773552,"bytes":1099,"type":"Binary","kind":"binary","refs":2,"offsets":2,"fields":[488,630],"stride":null},
       {"name":"01C3DB","at":115675,"bytes":1065,"type":"Binary","kind":"binary","refs":2,"offsets":1,"fields":[2],"stride":null},
@@ -296,10 +296,11 @@
       {"name":"binary_3CBA77","at":3979895,"bytes":70,"type":"Binary","kind":"binary","refs":2,"offsets":2,"fields":[1,2],"stride":null},
       {"name":"018404","at":99332,"bytes":68,"type":"Binary","kind":"binary","refs":2,"offsets":1,"fields":[5],"stride":null},
       {"name":"2E963A","at":3053114,"bytes":27078,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[17],"stride":null},
-      {"name":"3C8F10","at":3968784,"bytes":7279,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[52],"stride":null},
+      {"name":"3C8F10","at":3968784,"bytes":8513,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[52],"stride":null},
       {"name":"31EA09","at":3271177,"bytes":5623,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[214],"stride":null},
       {"name":"0AA325","at":697125,"bytes":3528,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[29],"stride":null},
       {"name":"binary_00D574","at":54644,"bytes":2493,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
+      {"name":"01E651","at":124497,"bytes":2158,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[31],"stride":null},
       {"name":"binary_38A19C","at":3711388,"bytes":1901,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[256],"stride":null},
       {"name":"01F004","at":126980,"bytes":1024,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[854],"stride":null},
       {"name":"binary_00C56C","at":50540,"bytes":920,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
@@ -311,7 +312,6 @@
       {"name":"3998BB","at":3774651,"bytes":242,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[47],"stride":null},
       {"name":"3882C7","at":3703495,"bytes":148,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
       {"name":"binary_3F8410","at":4162576,"bytes":148,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
-      {"name":"01E651","at":124497,"bytes":146,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[31],"stride":null},
       {"name":"398F33","at":3772211,"bytes":136,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
       {"name":"3CF400","at":3994624,"bytes":116,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[18],"stride":null},
       {"name":"binary_0AB15E","at":700766,"bytes":81,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null},
