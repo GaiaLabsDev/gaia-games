@@ -2,9 +2,9 @@
   "format": 2,
   "game": "harvestmoon",
   "region": "us",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "folder": "9b52c3b9c4513c850981e60e11dc9fc1a1a57b04",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"a64a5634429a4f5341868a40c220d7be89fda70a","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -459,5 +459,24 @@
     "................................................................................................................................",
     "................................................................................................................................",
     "................................................................................................................................"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M3",
+    "next": "M4",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"},
+      {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M3","ok":true,"now":"4 trace(s), 82,770 bytes verified by a trace"},
+      {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: nativeCop, nativeBrk, nativeAbort, nativeNmi, nativeIrq, emulationCop, emulationAbort, emulationNmi, emulationBrk"},
+      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":true,"now":"accuracy 97.3 %"},
+      {"id":"M7","ok":false,"now":"named 2.8 % (132 of 4,743 labels)"},
+      {"id":"M8","ok":false,"now":"documented 14.1 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"}}
+  }
 }
