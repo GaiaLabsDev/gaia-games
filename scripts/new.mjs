@@ -4,13 +4,22 @@
 //
 //   npm run new <game> <region> [-- --extends=<region>]    the ROM path comes from .env.local (<GAME>_<REGION>_ROM)
 //   npm run new <game> <region> -- --facts                 only writes the facts of the ROM of a region that is here
+//   npm run new <game> -- --plan                           moves the plan of a game that is here to local/<game>/plans/mapping-plan.md,
+//                                                          in the milestone template, with the old text word for word below it
+//
+// A new game also gets local/<game>/plans/mapping-plan.md from the template (core guide 04, "The plan"), empty
+// requests.md, feedback.md and messages.md, and mesen/lib and mesen/raw for its Mesen server.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { canonicalText } from '@gaialabs/analysis';
-import { initLocal } from './local.mjs';
+import { initLocal, localDir } from './local.mjs';
+import { migratePlan, PLAN, planState, portSection, writeNewPlans } from './plan.mjs';
+import { HEADINGS } from './plans.mjs';
+import { firmwareHint, headerOf, SERVER_CHECK, serverEntry } from './setup.mjs';
+import * as analysis from '@gaialabs/analysis';
 import { testAndMeasure, writeReport } from './metrics.mjs';
 
 const PAGE = 0x8000;
@@ -150,10 +159,19 @@ export function newGame(root, id, region, rom) {
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), args = process.argv.slice(2), [id = '', region = ''] = args.filter(a => !a.startsWith('--'));
-    const base = args.find(a => a.startsWith('--extends='))?.slice('--extends='.length), unknown = args.find(a => a.startsWith('--') && a !== '--facts' && !a.startsWith('--extends='));
+    const settings = existsSync(join(root, 'metrics/settings.json')) ? JSON.parse(readFileSync(join(root, 'metrics/settings.json'), 'utf-8')) : null, thresholds = analysis.thresholdsOf?.(settings);
+    const base = args.find(a => a.startsWith('--extends='))?.slice('--extends='.length), unknown = args.find(a => a.startsWith('--') && a !== '--facts' && a !== '--plan' && !a.startsWith('--extends='));
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
         if (unknown) throw new Error(`unknown option ${unknown}`);
+        if (args.includes('--plan')) {
+            if (!existsSync(join(root, 'games', id, 'game.json'))) throw new Error(`there is no games/${id}: npm run new ${id} <region> writes the plan with the game`);
+            const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id);
+            const moved = migratePlan(local, { id, title: manifest.title, regions: manifest.regions, thresholds });
+            if (!moved.length) console.log(`local/${id}/${PLAN} is in the milestone template already, and there is no older plan file`);
+            else console.log(`Wrote local/${id}/${PLAN} in the milestone template, with the old text under "## Earlier plan". Moved to plans/archive/:\n${moved.map(([from, to]) => `  ${from} -> ${to}`).join('\n')}\nNext: sort the open items under the milestones, set the lines "Milestone <region>:" to what npm start ${id} says, then npm run commit ${id} -- "${id}: plan in the milestone template"`);
+            process.exit(0);
+        }
         checkNames(id, region);
         const variable = `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase(), path = process.env[variable];
         if (!path) throw new Error(`set ${variable} in .env.local to the path of your ROM`);
@@ -163,10 +181,18 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
             if (!known && base !== undefined) throw new Error(`there is no games/${id} yet, so ${region} cannot extend ${base}`);
             const { title, header, lost } = known ? newRegion(root, id, region, rom, base) : newGame(root, id, region, rom);
             const local = initLocal(root, id) ? `\nlocal/${id}/ is a Git repository of its own for your plans and scripts (no remote).` : '';
+            const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), plans = localDir(root, id);
+            const wrote = writeNewPlans(plans, { id, title, regions: manifest.regions, thresholds, headings: Object.fromEntries(Object.entries(HEADINGS).map(([k, v]) => [`plans/${k === 'request' ? 'requests' : k === 'message' ? 'messages' : 'feedback'}.md`, v])) });
+            const plan = planState(plans);
+            if (known && base !== undefined && plan.template) { writeFileSync(plan.path, `${readFileSync(plan.path, 'utf-8').trimEnd()}\n${portSection(id, region, base, thresholds).join('\n').trimEnd()}\n`); wrote.push(`${PLAN} (Port section of ${region})`); }
             console.log(`Created ${known ? `games/${id}/regions/${region}` : `games/${id}`}.${local}`);
             const [report] = testAndMeasure(root, id, region, { quiet: true });
             writeReport(root, report);
             console.log(`Byte-exact test: ${report.test}. Metrics: set up, mapping not started. Next:\n  Replace "${title}", the title in the ROM, with the proper one in game.json${known ? '' : ', package.json, README.md and NOTICE.md'}\n  npm run commit ${id} -- "${id} ${region}: set up"${known ? '' : `\nThe table of games in the README.md at the root is not yours: leave it as it is. npm run commit takes only games/${id}/ and local/${id}/, so User, or whoever merges, adds the line there`}`);
+            if (wrote.length) console.log(`Wrote in local/${id}/: ${wrote.join(', ')}`);
+            const hint = firmwareHint(headerOf(rom));
+            console.log(`\nThe Mesen server for ${id}: ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:\n${serverEntry(root, id).map(l => `  ${l}`).join('\n')}\n${SERVER_CHECK}${hint ? `\n${hint}` : ''}`);
+            console.log(`\nThen read: npm start ${id} (your milestone and its next steps), AGENTS.md, the guide (README, 01, 03, 04), and your plan local/${id}/${PLAN}`);
             if (lost) console.log(`\nNote: gaia-core cannot keep the 16 bytes before the header of this ROM yet (at ${header}): it writes zeros. The test differs in them and in the checksum. It may fail until it has passed once.`);
         }
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }

@@ -19,6 +19,9 @@ import { answeredRequests, newChanges, parseRequests, toolChanges } from './requ
 import { sanityLine } from './sanity.mjs';
 import { readRuns, slowerGateLine } from './timings.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
+import { PLAN, planMilestones, planState } from './plan.mjs';
+import { milestoneFor } from './milestone.mjs';
+import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, serverEntry, versions } from './setup.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
 const variable = (id, region) => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
@@ -29,7 +32,7 @@ export const openRequests = text => parseRequests(text).filter(r => !r.done).map
 
 /** [{ ok, text, fix }] of the setup, for one game or for all */
 export function setupChecks(root, ids, env = process.env) {
-    const checks = [], add = (ok, text, fix) => checks.push({ ok, text, fix });
+    const checks = [], add = (ok, text, fix) => checks.push({ ok, text, fix }), info = (text, more = []) => checks.push({ ok: true, info: true, text, more });
     const [major, minor] = process.versions.node.split('.').map(Number);
     add(major > 22 || (major === 22 && minor >= 18), `Node ${process.versions.node}`, 'install Node 22.18 or later');
     const tools = toolState(root);
@@ -41,9 +44,21 @@ export function setupChecks(root, ids, env = process.env) {
         for (const [region, r] of Object.entries(JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')).regions)) {
             const name = variable(id, region), path = env[name];
             if (!path || !existsSync(path)) add(false, `ROM of ${id} ${region}: ${path ? 'file not found' : `${name} is not set`}`, `ask User for the ROM, and set ${name}=<path> in .env.local`);
-            else add(createHash('sha1').update(readFileSync(path)).digest('hex') === r.sha1, `ROM of ${id} ${region}`, `${name} is another ROM than game.json names (SHA-1): ask User`);
+            else {
+                const rom = readFileSync(path), header = headerOf(rom), sha1 = createHash('sha1').update(rom).digest('hex');
+                add(sha1 === r.sha1, `ROM of ${id} ${region}${header && !header.copier ? `: ${header.map}, chipset ${header.chipset}${header.coprocessor ? ` (${header.coprocessor})` : ''}` : ''}`, `${name} is another ROM than game.json names: SHA-1 ${sha1}, game.json has ${r.sha1}${r.rom?.size ? ` (${r.rom.size} bytes, CRC32 ${r.rom.crc32})` : ''}. Ask User for that dump`);
+                const hint = firmwareHint(header);
+                if (hint) info(`${hint}`);
+            }
         }
-        add(existsSync(join(localDir(root, id, env), '.git')), `History for local/${id}`, `npm run local ${id} -- --init`);
+        const local = localDir(root, id, env), show = p => relative(root, p).replaceAll('\\', '/');
+        add(existsSync(join(local, '.git')), `History for local/${id}`, `npm run local ${id} -- --init`);
+        const dirs = mesenDirs(root, id, env);
+        add(existsSync(dirs.lib) && existsSync(dirs.raw), `Mesen folders ${show(dirs.lib)} and raw`, `npm run local ${id} -- --init   (makes them; core guide 03, "Configure it, one server per game")`);
+        const plan = planState(local), others = plan.old.filter(p => p !== plan.path).map(show).join(', ');
+        add(plan.template && !plan.old.length, `Plan ${show(plan.path)}${plan.template ? '' : plan.exists ? ' is not in the milestone template' : ' is missing'}${others ? `; older plan files: ${others}` : ''}`,
+            `npm run new ${id} -- --plan   writes the template at ${show(plan.path)}, keeps the old text word for word below it under "Earlier plan", and moves the old files to plans/archive/. Then sort the open items under the milestones (core guide 04, "The plan")`);
+        info(`GaiaMesen: npm start does not read the MCP client config. The server entry for ${id}, to ask User for when this session has no tools of it (core guide 03):`, [...serverEntry(root, id, env), SERVER_CHECK]);
     }
     return checks;
 }
@@ -148,6 +163,79 @@ export function mainVersionsLine(root, ref = 'origin/main') {
     return `The reports on ${ref.replace(/^origin\//, '')} were measured with ${old.map(name => `@gaialabs/${name} ${oldest[name]}`).join(' and ')}, package.json pins ${old.map(name => deps[`@gaialabs/${name}`]).join(' and ')}: npm run snapshot -- --all, then a pull request to main (README, "Send dev to main while agents work")`;
 }
 
+/** The lines of the setup checks: ok, FIX with its command, or -- for what the command only says */
+export function checkLines(checks) {
+    return checks.flatMap(c => [
+        `  ${c.info ? '--  ' : c.ok ? 'ok  ' : 'FIX '} ${c.text}`,
+        ...(c.more ?? []).map(l => `         ${l}`),
+        ...(c.ok ? [] : [`         -> ${c.fix}`]),
+    ]);
+}
+
+/**
+ * M0 for an id with no games/<id>: the environment, the ROM candidates next to the other ROMs, the Mesen server entry,
+ * and the steps to make the game. Writes nothing
+ */
+export function newGameSetup(root, id, env = process.env) {
+    const out = [`Setup for a new game: ${id} (there is no games/${id} yet)`], checks = setupChecks(root, [], env);
+    const add = (ok, text, fix, more) => checks.push({ ok, text, fix, more }), info = (text, more) => checks.push({ ok: true, info: true, text, more });
+    checks[0] = { ...checks[0], text: versions(env) };
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) add(false, `"${id}" is no id: small letters, digits and - only`, `choose another id, such as ${id.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
+    const set = Object.entries(env).filter(([key, value]) => key.startsWith(`${romVariable(id, '')}`) && value);
+    let candidate = null;
+    if (set.length) for (const [key, value] of set) {
+        if (!existsSync(value)) { add(false, `${key}: file not found`, `correct the path in .env.local`); continue; }
+        const rom = readFileSync(value), header = headerOf(rom);
+        add(!!header && !header.copier, `${key}=${value}: ${rom.length.toLocaleString('en-US')} bytes, SHA-1 ${createHash('sha1').update(rom).digest('hex')}${header && !header.copier ? `, "${header.title}", ${header.map}, chipset ${header.chipset}` : ''}`, header?.copier ? 'remove the 512-byte copier header first' : 'no SNES header found: is it the ROM of this game?');
+        candidate ??= { path: value, region: key.slice(romVariable(id, '').length).replace(/_ROM$/, '').toLowerCase(), header };
+        const hint = firmwareHint(header);
+        if (hint) info(hint);
+    } else {
+        const found = romCandidates(id, env);
+        candidate = found.find(c => c.matches) ?? null;
+        add(false, `No ${romVariable(id, '<REGION>')} in .env.local. ${found.length ? `ROM files found next to the other ROMs${found.some(c => c.matches) ? '' : ' (none has the id in its name or title)'}:` : 'No ROM file next to the ROMs that .env.local names.'}`,
+            candidate ? `add this line to .env.local (region ${candidate.region}):  ${romVariable(id, candidate.region)}=${candidate.path}` : `ask User for the ROM, then add ${romVariable(id, '<region>')}=<path> to .env.local`,
+            found.map(candidateLine));
+        const hint = firmwareHint(candidate?.header);
+        if (hint) info(hint);
+    }
+    info(`GaiaMesen: npm start does not read the MCP client config. Ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:`, [...serverEntry(root, id, env), SERVER_CHECK]);
+    out.push(...checkLines(checks), '', 'Make the game, in this order', ...newGameSteps(id, candidate).map(l => `  ${l}`));
+    out.push(`Then read: AGENTS.md, then the guide: README, 01 (setup), 03 (emulator), 04 (milestones), and your plan local/${id}/${PLAN}`);
+    return out;
+}
+
+/** Which rung a line of nextByNumbers serves: disputed bytes M5 (P1 in a port), a missing trace M3, missing links M6 */
+const servesRung = (line, ladder) => /disputed/.test(line) ? (ladder === 'port' ? 'P1' : 'M5') : /^No trace/.test(line) ? 'M3' : 'M6';
+
+/** The milestone block of a region in npm start: the milestone, the next exit check with its number, the steps and tools */
+export function milestoneBlock(id, region, m, report, settings) {
+    if (!m) return nextByNumbers(id, region, report).map(l => `Next: ${l}`);
+    const fill = text => text.replaceAll('<game>', id).replaceAll('<region>', region), title = analysis.milestoneTitle;
+    const out = [`Milestone: ${title(m.reached)}${m.since ? ` (since ${m.since})` : ''}${m.next ? ` -> next: ${title(m.next)}` : ', the ladder is done'}${m.estimated ? '. Estimated from a report older than the milestones: the next npm run commit measures it' : ''}`];
+    if (m.unknown?.length) out.push(`  Not known in this report, counted as passed: ${m.unknown.join(', ')}`);
+    const numbers = nextByNumbers(id, region, report).map(text => ({ text, rung: servesRung(text, m.ladder) }));
+    if (m.next) {
+        const rung = m.rungs.find(r => r.id === m.next);
+        out.push(`Exit check: ${analysis.milestoneCheck(m.next, analysis.thresholdsOf(settings))}. Now: ${fill(rung.now)}`);
+        const steps = [...numbers.filter(n => n.rung === m.next).map(n => n.text), ...analysis.milestoneSteps(m.next, id, region)];
+        out.push('Next steps:', ...steps.map((s, i) => `  ${i + 1}. ${s}`));
+        out.push(`Tools for this milestone: ${analysis.MILESTONES[m.next].tools.join(', ')} (core guide 03, "Which tool at which milestone")`);
+    }
+    const later = numbers.filter(n => n.rung !== m.next);
+    for (const n of later) out.push(`Also, for ${n.rung}: ${n.text}`);
+    const implied = m.rungs.filter(r => r.implied);
+    if (implied.length) out.push(`${implied.map(r => r.id).join(' and ')} not recorded, counted because ${implied[0].implied}`);
+    return out;
+}
+
+/** "Plan: local/x/plans/mapping-plan.md says us M3, the numbers say us M3" */
+export function planLine(path, said, numbers) {
+    const regions = Object.keys(numbers), differ = regions.filter(r => (said[r] ?? null) !== (numbers[r] ?? null));
+    const list = values => regions.map(r => `${r} ${values[r] ?? '-'}`).join(', ');
+    return `Plan: ${path} says ${list(said)}, the numbers say ${list(numbers)}${differ.length ? `. Correct the line "Milestone <region>:" of the plan where they differ (${differ.join(', ')}), or reach what the plan says` : ''}`;
+}
+
 function games(root) {
     console.log('\nGames');
     for (const id of readdirSync(join(root, 'games'))) {
@@ -175,7 +263,7 @@ function state(root, id) {
     const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), local = localDir(root, id), last = lastCommit(root, id);
     const show = path => relative(root, path).replaceAll('\\', '/');
     console.log(`\n${manifest.title}`);
-    const runs = readRuns(root, id);
+    const runs = readRuns(root, id), regionMilestones = {};
     for (const region of Object.keys(manifest.regions)) {
         const report = readReport(root, id, region);
         const counts = last?.sanity?.[region];
@@ -188,13 +276,18 @@ function state(root, id) {
         if (trend) console.log(`       ${trend}`);
         const slower = slowerGateLine(runs, id, region);
         if (slower) console.log(`       ${slower}`);
-        for (const line of nextByNumbers(id, region, report)) console.log(`       Next: ${line}`);
+        const m = milestoneFor(root, id, region, manifest, counts);
+        regionMilestones[region] = m?.reached ?? null;
+        for (const line of milestoneBlock(id, region, m, report, readJson(join(root, 'metrics/settings.json')))) console.log(`       ${line}`);
         const base = manifest.regions[region].extends, limits = portThresholds(readJson(join(root, 'metrics/settings.json')));
         if (base) {
             const gaps = portGaps(readReport(root, id, base), last?.sanity?.[base], limits);
             console.log(`       ${gaps.length ? `Port only: ${base} is not ready (${gaps.join(', ')}). Work on ${base} first; here only what ${base} cannot have` : `${base} is ready to port: npm run port -- --game=${id} --region=${region} (guide 04, "Second region")`}`);
         } else if (Object.values(manifest.regions).some(r => r.extends === region) && !portGaps(report, counts, limits).length) console.log(`       Ready to port: write "ready to port" in the plan with today's numbers, then port the regions that extend ${region}`);
     }
+    const plan = planState(local);
+    if (plan.template) console.log(`  ${planLine(show(plan.path), planMilestones(readFileSync(plan.path, 'utf-8')), regionMilestones)}`);
+    else console.log(`  Plan: ${plan.exists ? 'not in the milestone template yet' : `none at ${show(plan.path)}`}: see the Plan line of the setup`);
     const messages = openMessages(local);
     if (messages.length) console.log(`\nMESSAGES for whoever works on this game (${show(join(local, 'plans/messages.md'))}). Do these before the next item of the plan, and tick [x] with a line on what you did\n${messages.map(m => `  ${m.title}\n${m.body.split('\n').map(l => `    ${l}`.trimEnd()).join('\n')}`).join('\n')}\n`);
     console.log(`  Last commit: ${git(root, 'log', '-1', '--format=%h %ad %s', '--date=short', '--', `games/${id}`) || 'none'}`);
@@ -213,9 +306,10 @@ function state(root, id) {
     const guide = 'node_modules/@gaialabs/core/docs/rom-mapping/';   // the npm package has no docs
     console.log(`  ${(existsSync(join(root, guide)) ? guide : 'https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/').padEnd(52)} README.md, then 04, 15 and the page of your topic`);
     const plans = join(local, 'plans');
-    const found = existsSync(plans) ? readdirSync(plans, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && /plan\.md$|^revisit\.md$/.test(f.name)).map(f => show(join(f.parentPath, f.name))).sort() : [];
+    // the plan at its one path, the older plan files that are not moved yet, and revisit.md; not those in plans/archive/
+    const found = [...new Set([plan.path, ...plan.old, join(plans, 'revisit.md')])].filter(existsSync).map(show);
     for (const f of found) console.log(`  ${f.padEnd(52)} plan and state of the work`);
-    if (!found.length) console.log(`  No plan yet: start ${show(plans)}/mapping-action-plan.md with the order of work of guide 04`);
+    if (!plan.exists) console.log(`  No plan yet at ${show(plan.path)}: npm run new ${id} -- --plan writes it from the template`);
     const path = join(plans, 'requests.md'), requests = existsSync(path) ? parseRequests(readFileSync(path, 'utf-8')) : [];
     const answered = answeredRequests(requests, changes, id), open = requests.filter(r => !r.done && !answered.some(a => a.request === r));
     const planTexts = found.map(f => [f, readFileSync(join(root, f), 'utf-8')]);
@@ -230,10 +324,10 @@ function state(root, id) {
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), id = process.argv[2];
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
-    if (id && !existsSync(join(root, 'games', id, 'game.json'))) { console.error(`Error: there is no games/${id}. npm start lists the games`); process.exit(1); }
+    if (id && !existsSync(join(root, 'games', id, 'game.json'))) { console.log(newGameSetup(root, id).join('\n')); process.exit(0); }
     const checks = setupChecks(root, id ? [id] : []);
     console.log('Setup');
-    for (const c of checks) console.log(`  ${c.ok ? 'ok  ' : 'FIX '} ${c.text}${c.ok ? '' : `\n         -> ${c.fix}`}`);
+    for (const line of checkLines(checks)) console.log(line);
     if (id) state(root, id); else games(root);
     if (checks.some(c => !c.ok)) { console.log('\nThe setup is not complete: do each FIX above before you start.'); process.exitCode = 1; }
 }
