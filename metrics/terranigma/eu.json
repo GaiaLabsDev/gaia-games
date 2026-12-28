@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "cc3bcea0e57458e8d614391899eb6e7c44894cb8",
+  "folder": "2ec6038ec483b1adb83d2a92fbe20d03930418e4",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,25 +18,25 @@
   "verified": {"bytes":3885125,"byTrace":106028,"byReference":3575500,"byCheck":203597,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 231721,
+    "bytes": 231734,
     "of": 4148162,
-    "units": 4763,
+    "units": 4764,
     "ofUnits": 25995,
-    "code": {"bytes":2629,"of":366983},
+    "code": {"bytes":2642,"of":366983},
     "data": {"bytes":229092,"of":3781179},
-    "missing": {"name":20901,"note":21016,"thinNote":62,"comments":1969},
+    "missing": {"name":20900,"note":21015,"thinNote":62,"comments":1969},
     "thin": 0,
     "onlyName": 90,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1285,"of":24936},
-    "described": {"blocks":102,"ofBlocks":143,"routines":168,"ofRoutines":9323},
+    "named": {"labels":1286,"of":24936},
+    "described": {"blocks":102,"ofBlocks":143,"routines":169,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974583,"mapped":952527,"verified":812343,"named":1285,"of":24936,"noted":168,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":37032,"documented":136606},
+    "system": {"bytes":974583,"mapped":952527,"verified":812343,"named":1286,"of":24936,"noted":169,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36605,"documented":136619},
     "unsorted": {"bytes":3117953,"mapped":3093947,"verified":2971014,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1513,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
@@ -418,7 +418,6 @@
       {"name":"filler_3F0000","bytes":32768,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"}
     ],
     "undocumented": [
-      {"name":"code_0487C1","at":296897,"bytes":13,"why":"no name of its own; no part note","refs":427},
       {"name":"binary_24C000","at":2408448,"bytes":140,"why":"no name of its own; no part note","refs":288},
       {"name":"sprite_frame_2A8802","at":2787330,"bytes":24,"why":"no name of its own; no part note","refs":126},
       {"name":"actor_gfx_02F96D","at":194925,"bytes":11,"why":"no name of its own; no part note","refs":75},
@@ -517,7 +516,8 @@
       {"name":"scene_setup_19E968","at":1698152,"bytes":15,"why":"no name of its own; no part note","refs":21},
       {"name":"code_068135","at":426293,"bytes":13,"why":"no name of its own; no part note","refs":21},
       {"name":"code_0D8D3D","at":888125,"bytes":24,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":20},
-      {"name":"code_0E803B","at":950331,"bytes":20,"why":"no name of its own; no part note","refs":20}
+      {"name":"code_0E803B","at":950331,"bytes":20,"why":"no name of its own; no part note","refs":20},
+      {"name":"palette_34909B","at":3444891,"bytes":192,"why":"no name of its own; no part note","refs":19}
     ],
     "thinNotes": [],
     "onlyName": [
@@ -704,7 +704,7 @@
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
       {"id":"M5","ok":true,"now":"Mapped 98.9 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 92.9 %"},
-      {"id":"M7","ok":false,"now":"named 5.2 % (1,285 of 24,936 labels)"},
+      {"id":"M7","ok":false,"now":"named 5.2 % (1,286 of 24,936 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

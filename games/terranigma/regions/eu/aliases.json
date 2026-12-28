@@ -1722,6 +1722,7 @@
     "code_00FA65": "ActorUnpackFirst",
     "code_00FB5A": "ActorUnpackSecond",
     "code_00FCD2": "ActorUploadVram",
+    "code_0487C1": "ResumePlayerControl",
     "code_04A12E": "StartActorInit",
     "code_04A33F": "PoseLoopsSpriteSet1",
     "code_04DED7": "PoseLoopsSpriteSet6",
