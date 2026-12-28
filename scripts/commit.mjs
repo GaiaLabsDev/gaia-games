@@ -4,6 +4,7 @@
 //   npm run commit <game> -- --file=<message.txt>
 //   npm run commit <game> -- "<message>" --change="<text>"        what people who use the map notice: for the changelog of the next release and the news
 //   npm run commit <game> -- "<message>" --accept-wrong="<why>"   commit although a wrong count of audit --sanity went up
+//   npm run commit <game> -- "<message>" --renamed-from=<old id>   after a rename of the game id: also commits the deletion of games/<old id>/ and metrics/<old id>/
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
 //    Every step must pass. In a region that never passed its byte-exact test, a step may fail only if it also failed at
@@ -140,12 +141,29 @@ function fingerprint(root, path) {
     return hash.digest('hex');
 }
 
-/** The folders of a game that are committed together */
-const pathsOf = (root, id) => [`games/${id}`, `metrics/${id}`].filter(path => existsSync(join(root, path)) || git(root, ['ls-files', '--', path]).trim());
+/** The folders of a game that are committed together; with the id it had before a rename, its folders too, which must be gone (demonscrest-F2) */
+const pathsOf = (root, id, renamedFrom = null) => [`games/${id}`, `metrics/${id}`, ...(renamedFrom ? [`games/${renamedFrom}`, `metrics/${renamedFrom}`] : [])]
+    .filter(path => existsSync(join(root, path)) || git(root, ['ls-files', '--', path]).trim());
 
-/** Commits games/<id>/ and metrics/<id>/, and nothing else. Returns the commit, or null when nothing changed. */
-export function commitGame(root, id, message, { tries = 240 } = {}) {
-    const paths = pathsOf(root, id);
+/**
+ * The problems of --renamed-from=<old>: it must be another id, tracked in Git, and all of its files must be gone from the
+ * disk, so that the commit only deletes them. Returns the problems, empty when the rename may be committed.
+ */
+export function renameProblems(root, id, old) {
+    if (old === id) return [`--renamed-from names the game itself (${id})`];
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(old)) return [`--renamed-from=${old} is no game id`];
+    const olds = [`games/${old}`, `metrics/${old}`];
+    if (!git(root, ['ls-files', '--', ...olds]).trim()) return [`Git has no files in games/${old}/ or metrics/${old}/: nothing to delete`];
+    const left = git(root, ['status', '--porcelain', '--untracked-files=all', '--', ...olds]).split('\n').filter(Boolean).filter(line => !/^( D|D |R |AD)/.test(line));
+    const kept = git(root, ['ls-files', '-z', '--', ...olds]).split('\0').filter(f => f && existsSync(join(root, f)));
+    const files = [...new Set([...left.map(line => line.slice(3)), ...kept])];
+    return files.length ? [`${files.length} file(s) of the old id are still there, such as ${files[0]}: move them to games/${id}/ and metrics/${id}/ first`] : [];
+}
+
+/** Commits games/<id>/ and metrics/<id>/, and nothing else (with `renamedFrom`, also the deletion of the folders of that id). Returns the commit, or null when nothing changed. */
+export function commitGame(root, id, message, { tries = 240, renamedFrom = null } = {}) {
+    if (renamedFrom) { const problems = renameProblems(root, id, renamedFrom); if (problems.length) throw new Error(`nothing committed: ${problems.join('; ')}`); }
+    const paths = pathsOf(root, id, renamedFrom);
     if (!git(root, ['status', '--porcelain', '--', ...paths]).trim()) return null;
     try {
         git(root, ['add', '--all', '--', ...paths], { tries });   // for new files: `commit --only` knows only what the index knows
@@ -169,9 +187,10 @@ function runGate(root, id) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [] } = {}) {
+export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [], renamedFrom = null } = {}) {
+    if (renamedFrom) { const problems = renameProblems(root, id, renamedFrom); if (problems.length) throw new Error(`nothing committed: ${problems.join('; ')}`); }
     if (changes.length) message = withParagraph(message, changes.map(text => `Change-${id}: ${text.replace(/\s*\n\s*/g, ' ')}`).join('\n'));
-    const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id)]).trim();
+    const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id, renamedFrom)]).trim();
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
     const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
@@ -198,14 +217,15 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
         span('write reports', () => { for (const report of Object.values(result.metrics ?? {})) writeReport(root, report); });
-        made = span('git commit', () => commitGame(root, id, message));
+        made = span('git commit', () => commitGame(root, id, message, { renamedFrom }));
     }
     // Only a report was different, and measuring gave the committed one again: nothing is left to commit
     if (made) {
         mkdirSync(local, { recursive: true });
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
-        log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
+        log(`\nCommitted ${path}${renamedFrom ? ` and the deletion of games/${renamedFrom} and metrics/${renamedFrom}` : ''}: ${made.slice(0, 7)} on ${branch}`);
+        if (renamedFrom && existsSync(localDir(root, renamedFrom))) log(`local/${renamedFrom} is a repository of its own and stays as it is: move what you need from it to local/${id} by hand, or tell User`);
         span('keep bases', () => keepBases(root, id, result, made, log));
     } else log(`${path}: nothing to commit${changes.length ? '. The text of --change is not in a commit: give it again with the next one' : ''}`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) span('git commit local', () => {
@@ -222,15 +242,17 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..');
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change='));
+        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change=') && !a.startsWith('--renamed-from='));
         const acceptWrong = args.find(a => a.startsWith('--accept-wrong='))?.slice('--accept-wrong='.length).trim();
         if (acceptWrong === '') throw new Error('--accept-wrong needs the reason: --accept-wrong="<why the contradictions stay>"');
+        const renamedFrom = args.find(a => a.startsWith('--renamed-from='))?.slice('--renamed-from='.length).trim();
+        if (renamedFrom === '') throw new Error('--renamed-from needs the old id: --renamed-from=<old id>');
         const changes = args.filter(a => a.startsWith('--change=')).map(a => a.slice('--change='.length).trim());
         if (changes.includes('')) throw new Error('--change needs a text: --change="<what people who use the map notice>"');
         const [id, ...texts] = args.filter(a => !a.startsWith('--'));
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes }));
+        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes, renamedFrom: renamedFrom ?? null }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }
