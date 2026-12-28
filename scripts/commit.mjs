@@ -33,7 +33,9 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { extractedDir } from './extracts.mjs';
 import { localDir } from './local.mjs';
+import * as analysis from '@gaialabs/analysis';
 import { explained, readReport, setbacks, writeReport } from './metrics.mjs';
+import { milestoneFor } from './milestone.mjs';
 import { planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
 import { sanityLine, wrongGrowth } from './sanity.mjs';
@@ -143,6 +145,24 @@ function fingerprint(root, path) {
 /** The folders of a game that are committed together */
 const pathsOf = (root, id) => [`games/${id}`, `metrics/${id}`].filter(path => existsSync(join(root, path)) || git(root, ['ls-files', '--', path]).trim());
 
+/**
+ * "us: milestone M4 reached: Code reached" for each region whose report climbs a rung since the report on disk. A report
+ * from before the milestones gets one computed from its numbers (with the counts of audit --sanity of the last commit),
+ * so that the first commit with these tools does not announce every rung. It only reports: no step is refused for it
+ */
+export function milestoneNews(root, id, reports, last = null) {
+    if (!analysis.milestoneReached) return [];
+    const news = [];
+    for (const report of reports) {
+        if (!report.milestone) continue;
+        const before = readReport(root, id, report.region);
+        const was = before ? milestoneFor(root, id, report.region, undefined, last?.sanity?.[report.region] ?? null) : null;
+        const line = analysis.milestoneReached(was, report.milestone);
+        if (line) news.push(`${report.region}: ${line}`);
+    }
+    return news;
+}
+
 /** Commits games/<id>/ and metrics/<id>/, and nothing else. Returns the commit, or null when nothing changed. */
 export function commitGame(root, id, message, { tries = 240 } = {}) {
     const paths = pathsOf(root, id);
@@ -177,7 +197,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
     const local = localDir(root, id), versioned = existsSync(join(local, '.git'));
     const plan = planProblems(local);
     if (plan.length) throw new Error(`nothing committed: a change to the plan files of local/${id} goes backwards, as when an older copy of the whole file was written back:\n  ${plan.join('\n  ')}\nPut back what is gone (git -C ${local} diff), and change requests and messages with npm run request and npm run message only`);
-    let made = null, last, tools, result;
+    let made = null, last, tools, result, news = [];
     if (changed()) {
         const before = fingerprint(root, path);
         last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id);
@@ -197,6 +217,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         else if (wrong.length) problems.push(...wrong.map(w => `${w}. Your step added contradictions to the map (npm run audit -- --sanity --game=${id} --region=${w.split(':')[0]} lists them): settle them in this step. Only if they must stay, commit with --accept-wrong="<why>"`));
         if (problems.length) throw new Error(`nothing committed:\n  ${problems.join('\n  ')}`);
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
+        news = milestoneNews(root, id, Object.values(result.metrics ?? {}), last);
         span('write reports', () => { for (const report of Object.values(result.metrics ?? {})) writeReport(root, report); });
         made = span('git commit', () => commitGame(root, id, message));
     }
@@ -206,6 +227,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         // A region that was not tested this time (no ROM) keeps what is known about it
         writeFileSync(join(local, STATE), JSON.stringify({ commit: made, tools, changes: toolChanges(root)[0]?.heading ?? null, regions: { ...last?.regions, ...result.regions }, sanity: { ...last?.sanity, ...result.sanity } }, null, 2) + '\n');
         log(`\nCommitted ${path}: ${made.slice(0, 7)} on ${branch}`);
+        for (const line of news) log(`${line}`);
         span('keep bases', () => keepBases(root, id, result, made, log));
     } else log(`${path}: nothing to commit${changes.length ? '. The text of --change is not in a commit: give it again with the next one' : ''}`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) span('git commit local', () => {

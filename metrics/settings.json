@@ -3,5 +3,6 @@
   "guards": { "main": "fail", "dev": "warn" },
   "stale": { "main": "fail", "dev": "warn" },
   "failFrom": "2027-01-03",
-  "port": { "mapped": 95, "accuracy": 90, "disputed": 0, "wrong": 0 }
+  "port": { "mapped": 95, "accuracy": 90, "disputed": 0, "wrong": 0 },
+  "milestones": { "named": 90, "documented": 90 }
 }

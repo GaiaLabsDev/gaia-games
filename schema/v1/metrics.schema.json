@@ -1112,6 +1112,207 @@
         "bytes"
       ],
       "additionalProperties": false
+    },
+    "milestone": {
+      "type": "object",
+      "description": "The rung of the milestone ladder (core guide 04, \"Order of work\") the region stands on, each rung checked, and the evidence that npm run milestone recorded. Since 2026-12-28",
+      "properties": {
+        "ladder": {
+          "enum": [
+            "base",
+            "port"
+          ]
+        },
+        "reached": {
+          "enum": [
+            "M0",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8",
+            "M9",
+            "P1",
+            "P2",
+            null
+          ]
+        },
+        "next": {
+          "enum": [
+            "M0",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8",
+            "M9",
+            "P1",
+            "P2",
+            null
+          ]
+        },
+        "since": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+        },
+        "rungs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "M0",
+                  "M1",
+                  "M2",
+                  "M3",
+                  "M4",
+                  "M5",
+                  "M6",
+                  "M7",
+                  "M8",
+                  "M9",
+                  "P1",
+                  "P2"
+                ]
+              },
+              "ok": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "now": {
+                "type": "string"
+              },
+              "implied": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "ok",
+              "now"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "M0",
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "P1",
+              "P2"
+            ]
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "boots": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "date",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "researched": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "date",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "differences": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "date",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "finished": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "date",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ladder",
+        "reached",
+        "next",
+        "since",
+        "rungs",
+        "evidence"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

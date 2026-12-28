@@ -22,6 +22,7 @@
     "timings": "node scripts/timings.mjs",
     "gate": "node scripts/gate.mjs",
     "commit": "node scripts/commit.mjs",
+    "milestone": "node scripts/milestone.mjs",
     "request": "node scripts/plans.mjs request",
     "message": "node scripts/plans.mjs message",
     "feedback": "node scripts/plans.mjs feedback",
