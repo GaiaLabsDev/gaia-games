@@ -3,39 +3,39 @@
   "game": "dkc",
   "region": "us",
   "date": "2026-12-28",
-  "folder": "fbeb4c027dafcdc1c378f0ece11e29baa6b2ff1d",
+  "folder": "e09e63c73b4f5d85eff76a892009f59b3b53a2c6",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"cd606e77ab2034438e06891cd2d067dad69b4d1a","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":73387,"of":4194304,"binary":4120917,"opaque":0,"arrays":0},
+  "mapped": {"bytes":75619,"of":4194304,"binary":4118685,"opaque":0,"arrays":0},
   "rawBlocks": {
     "min": 64,
-    "count": 293,
-    "bytes": 4117572,
-    "inner": {"count":59,"bytes":140436,"refs":686}
+    "count": 291,
+    "bytes": 4115338,
+    "inner": {"count":56,"bytes":137742,"refs":592}
   },
-  "verified": {"bytes":62570,"byTrace":26946,"byReference":35544,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":64889,"byTrace":26946,"byReference":37863,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 0,
-    "of": 73307,
+    "of": 75539,
     "units": 0,
-    "ofUnits": 1065,
-    "code": {"bytes":0,"of":72831},
-    "data": {"bytes":0,"of":476},
-    "missing": {"name":1065,"note":1065,"thinNote":0,"comments":466},
+    "ofUnits": 1083,
+    "code": {"bytes":0,"of":73219},
+    "data": {"bytes":0,"of":2320},
+    "missing": {"name":1083,"note":1083,"thinNote":0,"comments":470},
     "thin": 0,
     "onlyName": 0,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":0,"of":1585},
-    "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1057},
+    "named": {"labels":0,"of":1588},
+    "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1066},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":4194224,"mapped":73307,"verified":62490,"named":0,"of":1585,"noted":0,"routines":1057,"reviewed":0,"parts":665,"unnamedRefs":3911,"documented":0}
+    "system": {"bytes":4194224,"mapped":75539,"verified":64809,"named":0,"of":1588,"noted":0,"routines":1066,"reviewed":0,"parts":681,"unnamedRefs":3921,"documented":0}
   },
   "lists": {
     "disputed": [],
@@ -97,7 +97,6 @@
       {"name":"code_3FC55A","at":4179290,"bytes":75,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_00812F","at":33071,"bytes":74,"kind":"unverified","by":"code_3884B6","why":"only unverified units refer to it: code_3884B6; the chain begins at code_3F928B: nothing refers to it","root":"code_3F928B"},
       {"name":"code_389A38","at":3709496,"bytes":73,"kind":"unverified","by":"code_38948C","why":"only unverified units refer to it: code_38948C; the chain begins at code_3F928B: nothing refers to it","root":"code_3F928B"},
-      {"name":"code_3FAC8E","at":4172942,"bytes":71,"kind":"unverified","by":"code_3F9044","why":"only unverified units refer to it: code_3F9044; the chain begins at code_3F901F: nothing refers to it","root":"code_3F901F"},
       {"name":"code_3FC650","at":4179536,"bytes":71,"kind":"unverified","by":"code_3FC613","why":"only unverified units refer to it: code_3FC613; code_3FC613: nothing refers to it"},
       {"name":"code_3F9E95","at":4169365,"bytes":70,"kind":"unverified","by":"code_3F9E76","why":"only unverified units refer to it: code_3F9E76; code_3F9E76: nothing refers to it"},
       {"name":"code_3F9FA7","at":4169639,"bytes":68,"kind":"unreferenced","why":"nothing refers to it"},
@@ -144,7 +143,8 @@
       {"name":"code_3F9188","at":4166024,"bytes":32,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"code_3F92D9","at":4166361,"bytes":32,"kind":"unverified","by":"code_3F920F","why":"only unverified units refer to it: code_3F920F and 2 more; the chain begins at code_3F91E5: nothing refers to it","root":"code_3F91E5"},
       {"name":"code_0198B9","at":104633,"bytes":31,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"code_3F9054","at":4165716,"bytes":31,"kind":"unreferenced","why":"nothing refers to it"}
+      {"name":"code_3F9054","at":4165716,"bytes":31,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"code_3F9E76","at":4169334,"bytes":31,"kind":"unreferenced","why":"nothing refers to it"}
     ],
     "rawBlocks": [
       {"name":"binary_000000","at":0,"bytes":32768,"type":"Binary","kind":"binary"},
@@ -250,14 +250,12 @@
     ],
     "rawInner": [
       {"name":"binary_39877B","at":3770235,"bytes":1966,"type":"Binary","kind":"binary","refs":317,"offsets":29,"fields":[],"stride":null},
-      {"name":"binary_39801E","at":3768350,"bytes":1394,"type":"Binary","kind":"binary","refs":84,"offsets":4,"fields":[],"stride":460},
       {"name":"3C806F","at":3965039,"bytes":376,"type":"Binary","kind":"binary","refs":61,"offsets":14,"fields":[349,351,353,355,357,359,361,363,365,367,369,371,373,375],"stride":null},
       {"name":"binary_38BE04","at":3718660,"bytes":732,"type":"Binary","kind":"binary","refs":18,"offsets":7,"fields":[34,66,98,132,196,262,518],"stride":null},
       {"name":"12A87F","at":1222783,"bytes":22401,"type":"Binary","kind":"binary","refs":17,"offsets":16,"fields":[255,257,259,261,263,265,267,269,271,273,275,277,279,281,283,285],"stride":null},
       {"name":"01A141","at":106817,"bytes":2755,"type":"Binary","kind":"binary","refs":15,"offsets":5,"fields":[59,60,61,187,443],"stride":null},
       {"name":"binary_018B94","at":101268,"bytes":210,"type":"Binary","kind":"binary","refs":13,"offsets":11,"fields":[2,40,42,44,84,104,112,114,120,154,182],"stride":null},
       {"name":"12A53A","at":1221946,"bytes":837,"type":"Binary","kind":"binary","refs":10,"offsets":10,"fields":[156,160,164,168,172,176,184,192,196,200],"stride":null},
-      {"name":"binary_3FC216","at":4178454,"bytes":380,"type":"Binary","kind":"binary","refs":9,"offsets":9,"fields":[],"stride":38},
       {"name":"01F73F","at":128831,"bytes":2241,"type":"Binary","kind":"binary","refs":8,"offsets":4,"fields":[211,227,237,253],"stride":null},
       {"name":"3CF529","at":3994921,"bytes":581,"type":"Binary","kind":"binary","refs":8,"offsets":2,"fields":[82,338],"stride":null},
       {"name":"binary_3BAA40","at":3910208,"bytes":132,"type":"Binary","kind":"binary","refs":8,"offsets":1,"fields":[4],"stride":null},
@@ -299,7 +297,6 @@
       {"name":"01E651","at":124497,"bytes":2158,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[31],"stride":null},
       {"name":"binary_38A19C","at":3711388,"bytes":1901,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[256],"stride":null},
       {"name":"01F004","at":126980,"bytes":1024,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[854],"stride":null},
-      {"name":"binary_00C56C","at":50540,"bytes":920,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
       {"name":"binary_3FFDAF","at":4193711,"bytes":593,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[25],"stride":null},
       {"name":"38B521","at":3716385,"bytes":270,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[40],"stride":null},
       {"name":"binary_01844B","at":99403,"bytes":256,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[126],"stride":null},
@@ -312,7 +309,8 @@
     "mixedFillers": [],
     "undocumented": [
       {"name":"code_3FBA82","at":4176514,"bytes":54,"why":"no name of its own; no part note; 0 of 20 instructions have a comment, the floor is 3","refs":100},
-      {"name":"code_3E80A4","at":4096164,"bytes":11,"why":"no name of its own; no part note","refs":66},
+      {"name":"code_398582","at":3769730,"bytes":7,"why":"no name of its own; no part note","refs":75},
+      {"name":"code_3E80A4","at":4096164,"bytes":11,"why":"no name of its own; no part note","refs":68},
       {"name":"code_3999AD","at":3774893,"bytes":4,"why":"no name of its own; no part note","refs":57},
       {"name":"code_009766","at":38758,"bytes":51,"why":"no name of its own; no part note","refs":45},
       {"name":"code_008E48","at":36424,"bytes":232,"why":"no name of its own; no part note; 0 of 94 instructions have a comment, the floor is 12","refs":43},
@@ -367,6 +365,7 @@
       {"name":"code_388391","at":3703697,"bytes":7,"why":"no name of its own; no part note","refs":13},
       {"name":"code_3BA4C8","at":3908808,"bytes":108,"why":"no name of its own; no part note; 0 of 56 instructions have a comment, the floor is 7","refs":12},
       {"name":"code_00CC47","at":52295,"bytes":29,"why":"no name of its own; no part note","refs":12},
+      {"name":"code_399036","at":3772470,"bytes":19,"why":"no name of its own; no part note","refs":12},
       {"name":"code_3DF210","at":4059664,"bytes":4,"why":"no name of its own; no part note","refs":12},
       {"name":"code_0098A5","at":39077,"bytes":50,"why":"no name of its own; no part note","refs":11},
       {"name":"code_3FB012","at":4173842,"bytes":46,"why":"no name of its own; no part note; 0 of 22 instructions have a comment, the floor is 3","refs":11},
@@ -375,7 +374,6 @@
       {"name":"code_35806A","at":3506282,"bytes":2,"why":"no name of its own; no part note","refs":11},
       {"name":"code_3FAFE4","at":4173796,"bytes":46,"why":"no name of its own; no part note; 0 of 22 instructions have a comment, the floor is 3","refs":10},
       {"name":"code_00E1BE","at":57790,"bytes":45,"why":"no name of its own; no part note; 0 of 17 instructions have a comment, the floor is 3","refs":10},
-      {"name":"code_399036","at":3772470,"bytes":19,"why":"no name of its own; no part note","refs":10},
       {"name":"code_3FF1E9","at":4190697,"bytes":4,"why":"no name of its own; no part note","refs":10},
       {"name":"code_3FB940","at":4176192,"bytes":322,"why":"no name of its own; no part note; 0 of 125 instructions have a comment, the floor is 16","refs":9},
       {"name":"code_3FAB2B","at":4172587,"bytes":286,"why":"no name of its own; no part note; 0 of 146 instructions have a comment, the floor is 19","refs":9},
@@ -409,14 +407,13 @@
       {"name":"code_3FFB1C","at":4193052,"bytes":52,"why":"no name of its own; no part note; 0 of 21 instructions have a comment, the floor is 3","refs":8},
       {"name":"code_00987A","at":39034,"bytes":43,"why":"no name of its own; no part note","refs":8},
       {"name":"code_3E80AF","at":4096175,"bytes":35,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":8},
-      {"name":"code_01D877","at":120951,"bytes":29,"why":"no name of its own; no part note","refs":8},
-      {"name":"code_3FFB93","at":4193171,"bytes":15,"why":"no name of its own; no part note","refs":8}
+      {"name":"code_01D877","at":120951,"bytes":29,"why":"no name of its own; no part note","refs":8}
     ],
     "thinNotes": [],
     "onlyName": []
   },
   "unreferenced": {"places":1,"bytes":8},
-  "unverified": {"places":223,"bytes":10817},
+  "unverified": {"places":221,"bytes":10730},
   "traces": [
     "us-boot-jungle.json"
   ],
@@ -424,7 +421,7 @@
     {"trace":"us-boot-jungle.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
-    "................................................................vvvv.vvvvvvvvvvvvvv.vvvtvvvvvvvvvvv..vvvvvv....tvvvvvvv..vvvvvv.",
+    "................................................................vvvv.vvvvvvvvvvvvvv.vvvtvvvvvvvvvvvvvvvvvvv....tvvvvvvv..vvvvvv.",
     "................................................................vv.vvvvv.vvvvt.........................vv.vvv..........v........",
     "................................................................................................................................",
     "................................................................................................................................",
@@ -481,13 +478,13 @@
     "....................................................................................v...vvvvv...................................",
     "................................................................................................................................",
     "................................................................vvtv......vvvv..v..........vvvv.................................",
-    "........................................................................tt......................................................",
+    ".................................................................vv.....tt......................................................",
     "................................................................................................................................",
     "..................................................................................v.vvvvv.......................................",
     "............................................................................................v...........................vv......",
     ".........................................................................................................................vvv...v",
     "................................................................vv..............................................................",
-    "................................................................v..vvtttttt....ttvvvvvvtvvvtvvvvv.tt.......v.................vv."
+    "................................................................v..vvtttttt....ttvvvvvvtvvvtvvvvvvtt.......v.................vv."
   ],
   "milestone": {
     "ladder": "base",
@@ -500,9 +497,9 @@
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"1 trace(s), 26,946 bytes verified by a trace"},
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":false,"now":"Mapped 1.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
-      {"id":"M6","ok":false,"now":"accuracy 85.3 %"},
-      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 1,585 labels)"},
+      {"id":"M5","ok":false,"now":"Mapped 1.8 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":false,"now":"accuracy 85.8 %"},
+      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 1,588 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
