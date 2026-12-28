@@ -1524,7 +1524,8 @@
             "filler_02F978": {"start":194936,"end":196608,"type":"Filler"},
             "filler_03F942": {"start":260418,"end":262144,"type":"Filler"},
             "filler_06FDF2": {"start":458226,"end":458752,"type":"Filler"},
-            "filler_0DFF64": {"start":917348,"end":917504,"type":"Filler"}
+            "filler_0DFF64": {"start":917348,"end":917504,"type":"Filler"},
+            "filler_04FF80": {"start":327552,"end":327680,"type":"Filler"}
         }
     },
     "sound": {

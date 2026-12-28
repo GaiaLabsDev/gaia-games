@@ -617,7 +617,7 @@
                 "binary_04F73F": { "start": 325439, "end": 325567, "type": "&Code" },
                 "code_04F7BF": { "start": 325567, "end": 325966, "type": "Code" },
                 "byte_04F94E": { "start": 325966, "end": 325981, "type": "Byte" },
-                "code_04F95D": { "start": 325981, "end": 327680, "type": "Code" }
+                "code_04F95D": { "start": 325981, "end": 327552, "type": "Code" }
             }
         },
         "chunk_050000": {
