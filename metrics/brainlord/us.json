@@ -2,9 +2,9 @@
   "format": 2,
   "game": "brainlord",
   "region": "us",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "folder": "cfb625e72c64110d4f644db04eaf9236bd29fded",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"1398a08d66980f8a9f73e0ae20ed5c518b3859e8","size":1572864},
   "stage": "started",
   "test": "pass",
@@ -443,5 +443,24 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.....",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M6",
+    "next": "M7",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: Rebuilt us ROM (local/brainlord/rebuilt/us/brainlord-us.sfc, byte-exact) booted in GaiaMesen to the Enix Presents / Brain Lord title at frame 902; screenshot local/brainlord/mesen/raw/m1-boots-us.png"},
+      {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/brainlord/walkthrough/research.md: GameFAQs and pixelguides sources, walkthrough and crosswalk; 64 scenes in 10 groups in groups.json; traces us-attract and us-warp-sweep"},
+      {"id":"M3","ok":true,"now":"2 trace(s), 73,834 bytes verified by a trace"},
+      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
+      {"id":"M5","ok":true,"now":"Mapped 97.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":true,"now":"accuracy 98.3 %"},
+      {"id":"M7","ok":false,"now":"named 72.2 % (7,582 of 10,500 labels)"},
+      {"id":"M8","ok":true,"now":"documented 93.1 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"Rebuilt us ROM (local/brainlord/rebuilt/us/brainlord-us.sfc, byte-exact) booted in GaiaMesen to the Enix Presents / Brain Lord title at frame 902; screenshot local/brainlord/mesen/raw/m1-boots-us.png"},"researched":{"date":"2026-12-28","evidence":"local/brainlord/walkthrough/research.md: GameFAQs and pixelguides sources, walkthrough and crosswalk; 64 scenes in 10 groups in groups.json; traces us-attract and us-warp-sweep"}}
+  }
 }
