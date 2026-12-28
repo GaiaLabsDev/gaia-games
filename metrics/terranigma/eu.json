@@ -3,40 +3,40 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "2ec6038ec483b1adb83d2a92fbe20d03930418e4",
+  "folder": "1f964558397a261d8887d3e97152bc3cabbd277c",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":4148242,"of":4194304,"binary":12801,"opaque":24006,"arrays":9255},
+  "mapped": {"bytes":4148353,"of":4194304,"binary":12801,"opaque":24006,"arrays":9144},
   "rawBlocks": {
     "min": 64,
-    "count": 147,
-    "bytes": 43806,
-    "inner": {"count":29,"bytes":8861,"refs":429}
+    "count": 146,
+    "bytes": 43695,
+    "inner": {"count":28,"bytes":8750,"refs":390}
   },
-  "verified": {"bytes":3885125,"byTrace":106028,"byReference":3575500,"byCheck":203597,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":3885200,"byTrace":106073,"byReference":3575530,"byCheck":203597,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 231734,
-    "of": 4148162,
-    "units": 4764,
-    "ofUnits": 25995,
-    "code": {"bytes":2642,"of":366983},
-    "data": {"bytes":229092,"of":3781179},
-    "missing": {"name":20900,"note":21015,"thinNote":62,"comments":1969},
+    "bytes": 231749,
+    "of": 4148273,
+    "units": 4765,
+    "ofUnits": 25997,
+    "code": {"bytes":2657,"of":367068},
+    "data": {"bytes":229092,"of":3781205},
+    "missing": {"name":20900,"note":21015,"thinNote":62,"comments":1970},
     "thin": 0,
     "onlyName": 90,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1286,"of":24936},
-    "described": {"blocks":102,"ofBlocks":143,"routines":169,"ofRoutines":9323},
+    "named": {"labels":1288,"of":24936},
+    "described": {"blocks":102,"ofBlocks":143,"routines":171,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974583,"mapped":952527,"verified":812343,"named":1286,"of":24936,"noted":169,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36605,"documented":136619},
+    "system": {"bytes":974583,"mapped":952638,"verified":812418,"named":1288,"of":24936,"noted":171,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36536,"documented":136634},
     "unsorted": {"bytes":3117953,"mapped":3093947,"verified":2971014,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1513,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
@@ -353,7 +353,6 @@
     ],
     "rawInner": [
       {"name":"map_flag_patch_bytes","at":1706464,"bytes":329,"type":"Binary","kind":"binary","refs":186,"offsets":58,"fields":[],"stride":null},
-      {"name":"07DE45","at":515653,"bytes":111,"type":"Word","kind":"array","refs":39,"offsets":7,"fields":[],"stride":null},
       {"name":"05C65C","at":378460,"bytes":912,"type":"Binary","kind":"binary","refs":38,"offsets":20,"fields":[],"stride":null},
       {"name":"0D9E01","at":892417,"bytes":592,"type":"Byte","kind":"array","refs":28,"offsets":10,"fields":[5],"stride":null},
       {"name":"0485D0","at":296400,"bytes":497,"type":"Byte","kind":"array","refs":26,"offsets":12,"fields":[],"stride":null},
@@ -425,7 +424,6 @@
       {"name":"sprite_frame_309BB4","at":3185588,"bytes":311,"why":"no name of its own; no part note","refs":73},
       {"name":"graphics_1D86E0","at":1935072,"bytes":8192,"why":"no name of its own; no part note","refs":64},
       {"name":"tiles_1EB064","at":2011236,"bytes":4096,"why":"no name of its own; no part note","refs":64},
-      {"name":"code_04D6C1","at":317121,"bytes":15,"why":"no name of its own; no part note","refs":62},
       {"name":"palette_0F1A7F","at":989823,"bytes":544,"why":"no name of its own; no part note","refs":56},
       {"name":"graphics_31E571","at":3270001,"bytes":4096,"why":"no name of its own; no part note","refs":53},
       {"name":"text_1280AF","at":1212591,"bytes":1,"why":"no name of its own; no part note","refs":52},
@@ -435,6 +433,7 @@
       {"name":"DmaToVramModeF3","at":452702,"bytes":52,"why":"0 of 22 instructions have a comment, the floor is 3","refs":43},
       {"name":"palette_3D1AD5","at":4004565,"bytes":5568,"why":"no name of its own; no part note","refs":41},
       {"name":"actor_header_12E2F7","at":1237751,"bytes":5,"why":"no name of its own; no part note","refs":41},
+      {"name":"PoseLoopsAsActor0DEE","at":515679,"bytes":85,"why":"0 of 33 instructions have a comment, the floor is 5","refs":39},
       {"name":"code_0DDE3D","at":908861,"bytes":182,"why":"no name of its own; no part note; 0 of 61 instructions have a comment, the floor is 8","refs":38},
       {"name":"code_00ED75","at":60789,"bytes":159,"why":"no name of its own; no part note; 0 of 77 instructions have a comment, the floor is 10","refs":37},
       {"name":"sprite_frame_32A81B","at":3319835,"bytes":24,"why":"no name of its own; no part note","refs":37},
@@ -613,8 +612,8 @@
       {"name":"word_349163","at":3445091,"bytes":2,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":2198,"bytes":109378},
-  "unverified": {"places":5175,"bytes":263117},
+  "unreferenced": {"places":2199,"bytes":109404},
+  "unverified": {"places":5177,"bytes":263153},
   "traces": [
     "eu-boot-newgame.json",
     "eu-full-play.json",
@@ -622,8 +621,8 @@
   ],
   "reads": [
     {"trace":"eu-boot-newgame.json","counted":false,"bytes":0,"why":"it ran 96 bytes that the map does not have as code, the first at offset 887241"},
-    {"trace":"eu-full-play.json","counted":false,"bytes":0,"why":"it ran 1037 bytes that the map does not have as code, the first at offset 296558"},
-    {"trace":"eu-warp-play.json","counted":false,"bytes":0,"why":"it ran 1037 bytes that the map does not have as code, the first at offset 296558"}
+    {"trace":"eu-full-play.json","counted":false,"bytes":0,"why":"it ran 998 bytes that the map does not have as code, the first at offset 296558"},
+    {"trace":"eu-warp-play.json","counted":false,"bytes":0,"why":"it ran 998 bytes that the map does not have as code, the first at offset 296558"}
   ],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -700,11 +699,11 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"},
-      {"id":"M3","ok":true,"now":"3 trace(s), 106,028 bytes verified by a trace"},
+      {"id":"M3","ok":true,"now":"3 trace(s), 106,073 bytes verified by a trace"},
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
       {"id":"M5","ok":true,"now":"Mapped 98.9 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 92.9 %"},
-      {"id":"M7","ok":false,"now":"named 5.2 % (1,286 of 24,936 labels)"},
+      {"id":"M7","ok":false,"now":"named 5.2 % (1,288 of 24,936 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

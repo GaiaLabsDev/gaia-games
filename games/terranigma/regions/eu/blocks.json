@@ -558,7 +558,7 @@
                 "code_04D530": { "start": 316720, "end": 316934, "type": "Code" },
                 "code_04D606": { "start": 316934, "end": 317066, "type": "Code" },
                 "code_04D68A": { "start": 317066, "end": 317121, "type": "Code" },
-                "code_04D6C1": { "start": 317121, "end": 317433, "type": "Code" },
+                "SetScriptOfActor0DF4": { "start": 317121, "end": 317433, "type": "Code" },
                 "code_04D7F9": { "start": 317433, "end": 317487, "type": "Code" },
                 "code_04D82F": { "start": 317487, "end": 317518, "type": "Code" },
                 "code_04D84E": { "start": 317518, "end": 318570, "type": "Code" },
