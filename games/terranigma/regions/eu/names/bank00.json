@@ -285,6 +285,7 @@
     "57073": "SlideUpOnRightHit",
     "59330": "SubTileXCompareHalf",
     "59339": "SubTileYCompareHalf",
+    "60789": "AnimationNextFrame",
     "62449": "ActorsSpawnMap",
     "62636": "ActorSpawnListTail",
     "62698": "ActorSpawnRecord",

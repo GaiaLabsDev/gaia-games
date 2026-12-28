@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "1f964558397a261d8887d3e97152bc3cabbd277c",
+  "folder": "ae5892d1ee0bcaf9ff5f5fc2c94e3fc21a898c47",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,25 +18,25 @@
   "verified": {"bytes":3885200,"byTrace":106073,"byReference":3575530,"byCheck":203597,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 231749,
+    "bytes": 231908,
     "of": 4148273,
-    "units": 4765,
+    "units": 4766,
     "ofUnits": 25997,
-    "code": {"bytes":2657,"of":367068},
+    "code": {"bytes":2816,"of":367068},
     "data": {"bytes":229092,"of":3781205},
-    "missing": {"name":20900,"note":21015,"thinNote":62,"comments":1970},
+    "missing": {"name":20898,"note":21013,"thinNote":62,"comments":1969},
     "thin": 0,
     "onlyName": 90,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1288,"of":24936},
-    "described": {"blocks":102,"ofBlocks":143,"routines":171,"ofRoutines":9323},
+    "named": {"labels":1290,"of":24936},
+    "described": {"blocks":102,"ofBlocks":143,"routines":173,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974583,"mapped":952638,"verified":812418,"named":1288,"of":24936,"noted":171,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36536,"documented":136634},
+    "system": {"bytes":974583,"mapped":952638,"verified":812418,"named":1290,"of":24936,"noted":173,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":36493,"documented":136793},
     "unsorted": {"bytes":3117953,"mapped":3093947,"verified":2971014,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1513,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
@@ -434,8 +434,7 @@
       {"name":"palette_3D1AD5","at":4004565,"bytes":5568,"why":"no name of its own; no part note","refs":41},
       {"name":"actor_header_12E2F7","at":1237751,"bytes":5,"why":"no name of its own; no part note","refs":41},
       {"name":"PoseLoopsAsActor0DEE","at":515679,"bytes":85,"why":"0 of 33 instructions have a comment, the floor is 5","refs":39},
-      {"name":"code_0DDE3D","at":908861,"bytes":182,"why":"no name of its own; no part note; 0 of 61 instructions have a comment, the floor is 8","refs":38},
-      {"name":"code_00ED75","at":60789,"bytes":159,"why":"no name of its own; no part note; 0 of 77 instructions have a comment, the floor is 10","refs":37},
+      {"name":"ActorPoseByPlayerFacing","at":908861,"bytes":182,"why":"0 of 61 instructions have a comment, the floor is 8","refs":38},
       {"name":"sprite_frame_32A81B","at":3319835,"bytes":24,"why":"no name of its own; no part note","refs":37},
       {"name":"tiles_1ECDFA","at":2018810,"bytes":1376,"why":"no name of its own; no part note","refs":36},
       {"name":"sprite_frame_309CEB","at":3185899,"bytes":325,"why":"no name of its own; no part note","refs":36},
@@ -516,7 +515,8 @@
       {"name":"code_068135","at":426293,"bytes":13,"why":"no name of its own; no part note","refs":21},
       {"name":"code_0D8D3D","at":888125,"bytes":24,"why":"no name of its own; no part note; 0 of 18 instructions have a comment, the floor is 3","refs":20},
       {"name":"code_0E803B","at":950331,"bytes":20,"why":"no name of its own; no part note","refs":20},
-      {"name":"palette_34909B","at":3444891,"bytes":192,"why":"no name of its own; no part note","refs":19}
+      {"name":"palette_34909B","at":3444891,"bytes":192,"why":"no name of its own; no part note","refs":19},
+      {"name":"code_04F4FD","at":324861,"bytes":70,"why":"no name of its own; no part note; 0 of 26 instructions have a comment, the floor is 4","refs":19}
     ],
     "thinNotes": [],
     "onlyName": [
@@ -703,7 +703,7 @@
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
       {"id":"M5","ok":true,"now":"Mapped 98.9 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 92.9 %"},
-      {"id":"M7","ok":false,"now":"named 5.2 % (1,288 of 24,936 labels)"},
+      {"id":"M7","ok":false,"now":"named 5.2 % (1,290 of 24,936 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

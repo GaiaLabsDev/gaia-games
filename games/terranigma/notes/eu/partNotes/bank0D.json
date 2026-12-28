@@ -1,5 +1,6 @@
 {
     "actor_header_fb_0DAC37": "An actor script that does nothing: this header, then code_0DAC3A (COP [CopAE] and RTL), the shape every script of this bank ends with. No pointer to $0D:AC37 or $0D:AC3A was found in the ROM, so no spawn list uses it.",
+    "ActorPoseByPlayerFacing": "An actor script that sets bit 5 of its $0004, copies the player's facing $0956 to $7E4532 and takes a pose by it: facing down plays animation 9 once and loops 0A, up 0B then 0C, left 0D with the horizontal flip then 0E, right 0D then 0E without it.",
     "ActorSpriteBanks": "The two banks of actor sprite data, $9D:8000 and $9E:8000; $0D:93D8 takes the second for an actor kind whose word at $9D:8000 has bit 15 set, and stores the address in $7F0104/$7F0106.",
     "binary_0D7A98": "512 bytes, mostly $FF with $C0 and $1F patterns: looks like a 1-bit mask or font. No reader found.",
     "binary_0D7FF9": "The last 7 bytes before $0D:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
