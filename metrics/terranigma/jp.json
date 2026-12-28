@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "jp",
   "date": "2026-12-28",
-  "folder": "34f580d7c6296ab018fdeb737c90a4d46a22ad4e",
+  "folder": "7341a08d6bb69f0990f1062c45b20ceb0150ac28",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",

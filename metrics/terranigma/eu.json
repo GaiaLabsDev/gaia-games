@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "34f580d7c6296ab018fdeb737c90a4d46a22ad4e",
+  "folder": "7341a08d6bb69f0990f1062c45b20ceb0150ac28",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,25 +18,25 @@
   "verified": {"bytes":3836928,"byTrace":106028,"byReference":3527486,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 231657,
+    "bytes": 231721,
     "of": 4099957,
-    "units": 4762,
-    "ofUnits": 24873,
+    "units": 4763,
+    "ofUnits": 24874,
     "code": {"bytes":2629,"of":366983},
-    "data": {"bytes":229028,"of":3732974},
+    "data": {"bytes":229092,"of":3732974},
     "missing": {"name":19780,"note":19901,"thinNote":58,"comments":1969},
     "thin": 0,
     "onlyName": 88,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1225,"of":24935},
+    "named": {"labels":1226,"of":24936},
     "described": {"blocks":102,"ofBlocks":143,"routines":168,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":974766,"mapped":932865,"verified":792689,"named":1225,"of":24935,"noted":168,"routines":9323,"reviewed":0,"parts":7776,"unnamedRefs":37038,"documented":136542},
+    "system": {"bytes":974766,"mapped":932865,"verified":792689,"named":1226,"of":24936,"noted":168,"routines":9323,"reviewed":0,"parts":7797,"unnamedRefs":37037,"documented":136606},
     "unsorted": {"bytes":3117770,"mapped":3065404,"verified":2942471,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
@@ -390,7 +390,8 @@
     "explainedArrays": [
       "circle_half_widths",
       "curve_words_after_sine",
-      "rising_curve_bytes"
+      "rising_curve_bytes",
+      "tile_shape_table"
     ],
     "mixedFillers": [],
     "fillerChecks": [
@@ -706,7 +707,7 @@
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
       {"id":"M5","ok":true,"now":"Mapped 97.8 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 91.8 %"},
-      {"id":"M7","ok":false,"now":"named 4.9 % (1,225 of 24,935 labels)"},
+      {"id":"M7","ok":false,"now":"named 4.9 % (1,226 of 24,936 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.7 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
