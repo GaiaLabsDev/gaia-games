@@ -6,5 +6,9 @@
     "1696005": "tile_triggers_none",
     "1698422": "scene_record_index",
     "1699910": "SceneRecordPointers",
-    "1699970": "scene_record_19F082"
+    "1699970": "scene_record_19F082",
+    "1703162": "auto_walk_lists",
+    "1703168": "auto_walk_19FD00",
+    "1703182": "auto_walk_19FD0E",
+    "1703196": "auto_walk_19FD1C"
 }

@@ -1519,7 +1519,10 @@
             "white_palette_11": {"start":1175960,"end":1175992,"type":"Palette"},
             "white_palette_13": {"start":1281246,"end":1281278,"type":"Palette"},
             "actor_palettes": {"start":928268,"end":942348,"type":"Palette"},
-            "binary_1A0B29": {"start":1706793,"end":1706976,"type":"Filler"}
+            "binary_1A0B29": {"start":1706793,"end":1706976,"type":"Filler"},
+            "filler_19FDDD": {"start":1703389,"end":1703936,"type":"Filler"},
+            "filler_02F978": {"start":194936,"end":196608,"type":"Filler"},
+            "filler_03F941": {"start":260417,"end":262144,"type":"Filler"}
         }
     },
     "sound": {

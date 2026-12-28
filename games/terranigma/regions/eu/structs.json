@@ -106,5 +106,6 @@
   "hdma_entry_4": { "delimiter": 0, "types": [ "Byte", "Byte", "Byte", "Byte", "Byte" ] },
   "cursor_node": { "types": [ "Word", "Word", "&cursor_node", "&cursor_node", "&cursor_node", "&cursor_node" ] },
   "cursor_node_small": { "types": [ "Byte", "Byte", "&cursor_node_small", "&cursor_node_small", "&cursor_node_small", "&cursor_node_small" ] },
-  "map_area": { "types": [ "&Text", "Word", "Word", "Word", "Word", "Word", "&map_area" ] }
+  "map_area": { "types": [ "&Text", "Word", "Word", "Word", "Word", "Word", "&map_area" ] },
+  "walk_target": { "types": [ "Word", "Word", "Word", "Byte", "Byte", "Word", "Word" ] }
 }
