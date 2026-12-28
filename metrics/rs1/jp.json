@@ -2,9 +2,9 @@
   "format": 2,
   "game": "rs1",
   "region": "jp",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "folder": "ccfb47bb49f2ad75eb54a9eb15942abafd9c9149",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,7 @@
     "bytes": 480,
     "inner": {"count":1,"bytes":480,"refs":1}
   },
-  "verified": {"bytes":1007362,"byTrace":122348,"byReference":812486,"byCheck":644,"byReview":71884,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1007399,"byTrace":115409,"byReference":862054,"byCheck":644,"byReview":29292,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 1038187,
@@ -90,7 +90,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":925423,"verified":886849,"named":5025,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":897,"documented":917498},
+    "system": {"bytes":925903,"mapped":925423,"verified":886886,"named":5025,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":897,"documented":917498},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -571,7 +571,7 @@
     ]
   },
   "unreferenced": {"places":66,"bytes":24233},
-  "unverified": {"places":513,"bytes":40718},
+  "unverified": {"places":512,"bytes":40681},
   "traces": [
     "jp-albert-castle.json",
     "jp-albert-menus-battle.json",
@@ -585,15 +585,15 @@
     "jp-warp-sweep.json"
   ],
   "reads": [
-    {"trace":"jp-albert-castle.json","counted":true,"bytes":1375,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-albert-menus-battle.json","counted":true,"bytes":7668,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-albert-castle.json","counted":true,"bytes":351,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-albert-menus-battle.json","counted":true,"bytes":4756,"why":"every byte it ran is code of the map"},
     {"trace":"jp-attract.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-claudia-battle-0e01.json","counted":true,"bytes":1513,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-claudia-mazewood.json","counted":true,"bytes":1155,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-event-sweep.json","counted":true,"bytes":30047,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-claudia-battle-0e01.json","counted":true,"bytes":425,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-claudia-mazewood.json","counted":true,"bytes":387,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-event-sweep.json","counted":true,"bytes":29279,"why":"every byte it ran is code of the map"},
     {"trace":"jp-shops.json","counted":true,"bytes":360,"why":"every byte it ran is code of the map"},
     {"trace":"jp-start.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
-    {"trace":"jp-town-sweep.json","counted":true,"bytes":3003,"why":"every byte it ran is code of the map"},
+    {"trace":"jp-town-sweep.json","counted":true,"bytes":2624,"why":"every byte it ran is code of the map"},
     {"trace":"jp-warp-sweep.json","counted":true,"bytes":388,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
@@ -613,5 +613,28 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvtttttttvvvvvvttvvvtvvvvvvvvvvvvvvvvvvvvtvtvvtvvvvvvvvvvvvvvvvvvvvttvvvt",
     "vvvvvvvvvvvvtvvvtvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M8",
+    "next": "M9",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M3","ok":true,"now":"10 trace(s), 76,840 code bytes ran, 115,409 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 100.0 %, 0 bytes disputed, wrong not counted"},
+      {"id":"M6","ok":true,"now":"accuracy 96.1 %"},
+      {"id":"M7","ok":true,"now":"named 99.8 % (5,306 of 5,314 labels)"},
+      {"id":"M8","ok":true,"now":"documented 99.1 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
+    ],
+    "evidence": {}
+  }
 }

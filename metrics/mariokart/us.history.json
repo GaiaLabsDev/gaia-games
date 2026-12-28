@@ -5,6 +5,7 @@
   "entries": [
     {"date":"2026-12-27","folder":"21167aac5ce9c9c0a9b611b38c2cd0baa59facea","stage":"setup","test":"pass","mapped":64,"of":524288,"binary":524208,"opaque":0,"arrays":0,"rawBlocks":16,"verified":64,"disputed":0,"named":0,"labels":16,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0},
     {"date":"2026-12-28","folder":"e97b3bb61147882e456c27c04d6879460b2da4bd","stage":"setup","test":"pass","mapped":64,"of":524288,"binary":524208,"opaque":0,"arrays":0,"rawBlocks":16,"verified":64,"disputed":0,"named":0,"labels":16,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0,"milestone":"M1"},
-    {"date":"2026-12-28","folder":"e97b3bb61147882e456c27c04d6879460b2da4bd","stage":"setup","test":"pass","mapped":64,"of":524288,"binary":524208,"opaque":0,"arrays":0,"rawBlocks":16,"verified":64,"disputed":0,"named":0,"labels":16,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0,"milestone":"M2"}
+    {"date":"2026-12-28","folder":"e97b3bb61147882e456c27c04d6879460b2da4bd","stage":"setup","test":"pass","mapped":64,"of":524288,"binary":524208,"opaque":0,"arrays":0,"rawBlocks":16,"verified":64,"disputed":0,"named":0,"labels":16,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0,"milestone":"M2"},
+    {"date":"2026-12-28","folder":"cbff44d90298b2038be252ae9bee2ded10d960ac","stage":"setup","test":"pass","mapped":64,"of":524288,"binary":524208,"opaque":0,"arrays":0,"rawBlocks":16,"verified":64,"disputed":0,"named":0,"labels":16,"noted":0,"routines":0,"reviewedByPeople":0,"reviewedByAgents":0,"documented":0,"documentedOf":0,"milestone":"M3"}
   ]
 }

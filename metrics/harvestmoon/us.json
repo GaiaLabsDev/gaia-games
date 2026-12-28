@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2026-12-28",
   "folder": "5d41d9089ab3aaf49dd50765d6bdbd6560f99b9d",
-  "core": {"version":"1.1.1","build":"3ce80807"},
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"a64a5634429a4f5341868a40c220d7be89fda70a","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -469,13 +469,16 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
-      {"id":"M3","ok":true,"now":"4 trace(s), 82,770 bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M3","ok":true,"now":"4 trace(s), 40,633 code bytes ran, 82,770 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":true,"now":"accuracy 97.3 %"},
       {"id":"M7","ok":false,"now":"named 2.9 % (136 of 4,745 labels)"},
       {"id":"M8","ok":false,"now":"documented 14.1 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"}}
   }
