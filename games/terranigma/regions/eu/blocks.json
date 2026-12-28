@@ -875,7 +875,7 @@
                 "hdma_screens_078FD7": { "start": 495575, "end": 495582, "type": "hdma_entry_2" },
                 "code_078FDE": { "start": 495582, "end": 495968, "type": "Code" },
                 "code_079160": { "start": 495968, "end": 496025, "type": "Code" },
-                "code_079199": { "start": 496025, "end": 496317, "type": "Code" },
+                "PlayerActionCheck": { "start": 496025, "end": 496317, "type": "Code" },
                 "code_0792BD": { "start": 496317, "end": 496403, "type": "Code" },
                 "code_079313": { "start": 496403, "end": 496542, "type": "Code" },
                 "code_07939E": { "start": 496542, "end": 497829, "type": "Code" },

@@ -1,5 +1,6 @@
 {
     "495568": "hdma_screens_078FD0",
+    "496025": "PlayerActionCheck",
     "497788": "pal_anim_loop_header",
     "497791": "PalAnimLoopActor",
     "497829": "tile_anim_loop_header",
@@ -10,5 +11,6 @@
     "504796": "hdma_window_07B3DC",
     "505892": "distance_scale_steps",
     "506048": "rising_curve_bytes",
+    "509760": "FindActorAtPoints",
     "515679": "PoseLoopsAsActor0DEE"
 }
