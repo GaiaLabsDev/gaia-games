@@ -7,7 +7,8 @@
 //                                            GAIA_LOCAL_DIR  local/<game>, or <GAIA_LOCAL>/<game>
 //                                          A script that builds its paths from them follows GAIA_LOCAL.
 //   npm run local <game> -- --init         makes local/<game>/ a Git repository of its own (no remote), which
-//                                          `git clean -fdx` here leaves alone. `npm run new` does it for a new game.
+//                                          `git clean -fdx` here leaves alone, and the folders of its Mesen server
+//                                          (mesen/lib, mesen/raw). `npm run new` does both for a new game.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, relative, resolve, sep } from 'node:path';
@@ -51,6 +52,8 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         const dir = localDir(root, id);
         if (script === '--init') {
             console.log(initLocal(root, id) ? `${dir} is now a Git repository of its own (no remote): commit there after each step` : `${dir} is already a Git repository`);
+            // the folders of the game's Mesen server (core guide 03)
+            for (const sub of ['mesen/lib', 'mesen/raw']) if (!existsSync(join(dir, sub))) { mkdirSync(join(dir, sub), { recursive: true }); console.log(`Made ${join(dir, sub)}`); }
         } else {
             if (!script) throw new Error('name the script, such as import/copdef.mjs');
             const path = [join(dir, 'scripts', script), join(dir, script)].find(existsSync);

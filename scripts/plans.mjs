@@ -37,7 +37,7 @@ const PARSE = { request: parseRequests, message: parseMessages, feedback: parseF
 /** The answers of the tools agent to feedback, and those that leave it open: from the tools, this list when they are older */
 const ANSWERS = analysis.FEEDBACK_ANSWERS ?? ['planned', 'request', 'user', 'noted', 'no-change', 'done'];
 const PENDING = analysis.FEEDBACK_OPEN_ANSWERS ?? ['planned', 'request', 'user'];
-const HEADINGS = {
+export const HEADINGS = {
     request: '# Requests\n\nTool gaps and misbehavior found while mapping. Change them with `npm run request`, never by hand.\n',
     message: '# Messages\n\nFor whoever works on this game next. Change them with `npm run message`, never by hand.\n',
     feedback: '# Feedback\n\nFor the tools agent: what works, what slows you down, mistakes, ideas and concerns. Write it with `npm run feedback`, never by hand.\n',
