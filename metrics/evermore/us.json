@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2026-12-28",
   "folder": "1aa8f5bf7ec921dd164e53c7929ebb14cd73e0fd",
-  "core": {"version":"1.1.1","build":"3ce80807"},
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"79e7738630fff5699217ef58ecc421bc8fcbcd89","size":3145728},
   "stage": "started",
   "test": "pass",
@@ -581,13 +581,17 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
-      {"id":"M3","ok":true,"now":"1 trace(s), 609,697 bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 95.5 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M3","ok":true,"now":"1 trace(s), 59,376 code bytes ran, 609,697 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 95.5 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":false,"now":"accuracy 88.1 %"},
       {"id":"M7","ok":false,"now":"named 3.0 % (930 of 31,265 labels)"},
       {"id":"M8","ok":false,"now":"documented 40.8 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
     ],
     "evidence": {}
   }
