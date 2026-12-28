@@ -156,8 +156,8 @@ function noteBankOnly(stdout) {
 function settleWarnings(regions) {
     const passed = region => Object.entries(results[region] ?? {}).every(([name, ok]) => ok || (name === 'test' && must[region] === false));
     const accept = acceptancesOf(process.argv.slice(2)), tools = toolBuilds(toolState(root)), today = new Date().toISOString().slice(0, 10), failed = [];
-    // a warning of npm run check belongs to the region it names, else to the first one
-    for (const w of found.game ?? []) merge(found[regions.includes(w.region) ? w.region : regions[0]] ??= [], [w]);
+    // a warning of npm run check belongs to the region it names (when that one is gated now), else to the first one
+    for (const w of found.game ?? []) if (!w.region || regions.includes(w.region)) merge(found[w.region ?? regions[0]] ??= [], [w]);
     const used = new Set();
     for (const region of regions) {
         const baseline = readBaseline(root, id, region), toolsChanged = toolsChangedSince(baseline, tools);
