@@ -19,5 +19,6 @@
     "Mode7Map": { "extension": "m7m", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 256 } },
     "Mode7Map64": { "extension": "m7s", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 64 } },
     "Sample": { "extension": "brr", "type": "Sound", "header": -2, "view": { "codec": "snes-brr" } },
-    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" }
+    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" },
+    "PackedRoomCells": { "extension": "lzr", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ" }
 }

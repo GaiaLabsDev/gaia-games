@@ -3,28 +3,28 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "94489121c62728bd90445f50e3031d2a0737367d",
+  "folder": "30ffdadea3f18756e39b61d4672053ee88413d7a",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":4119699,"of":4194304,"binary":12984,"opaque":52366,"arrays":9255},
+  "mapped": {"bytes":4138905,"of":4194304,"binary":12984,"opaque":33160,"arrays":9255},
   "rawBlocks": {
     "min": 64,
-    "count": 154,
-    "bytes": 72307,
+    "count": 152,
+    "bytes": 53101,
     "inner": {"count":29,"bytes":9044,"refs":429}
   },
-  "verified": {"bytes":3856582,"byTrace":106028,"byReference":3547140,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":3875788,"byTrace":106028,"byReference":3566346,"byCheck":203414,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 231721,
-    "of": 4119619,
+    "of": 4138825,
     "units": 4763,
-    "ofUnits": 25986,
+    "ofUnits": 25988,
     "code": {"bytes":2629,"of":366983},
-    "data": {"bytes":229092,"of":3752636},
-    "missing": {"name":20892,"note":21008,"thinNote":62,"comments":1969},
+    "data": {"bytes":229092,"of":3771842},
+    "missing": {"name":20894,"note":21010,"thinNote":62,"comments":1969},
     "thin": 0,
     "onlyName": 89,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
@@ -37,7 +37,7 @@
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
     "system": {"bytes":974766,"mapped":952527,"verified":812343,"named":1226,"of":24936,"noted":168,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":37037,"documented":136606},
-    "unsorted": {"bytes":3117770,"mapped":3065404,"verified":2942471,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":92116}
+    "unsorted": {"bytes":3117770,"mapped":3084610,"verified":2961677,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1512,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
     "disputed": [],
@@ -250,8 +250,6 @@
       {"name":"text_0CB72E","at":833326,"bytes":194,"kind":"unverified","by":"code_0CB4B3","why":"only unverified units refer to it: code_0CB4B3; code_0CB4B3: nothing refers to it"}
     ],
     "rawBlocks": [
-      {"name":"packed_2F46C0","at":3098304,"bytes":9682,"type":"Packed","kind":"opaque"},
-      {"name":"packed_360000","at":3538944,"bytes":9524,"type":"Packed","kind":"opaque"},
       {"name":"packed_288000","at":2654208,"bytes":7280,"type":"Packed","kind":"opaque"},
       {"name":"packed_0662A6","at":418470,"bytes":4306,"type":"Packed","kind":"opaque"},
       {"name":"packed_2E8000","at":3047424,"bytes":2240,"type":"Packed","kind":"opaque"},
@@ -349,7 +347,9 @@
       {"name":"packed_0F116A","at":987498,"bytes":129,"type":"PackedActorTable","kind":"opaque"},
       {"name":"04FF80","at":327552,"bytes":128,"type":"Binary","kind":"binary"},
       {"name":"word_07A003","at":499715,"bytes":128,"type":"Word","kind":"array"},
-      {"name":"word_07A0FC","at":499964,"bytes":128,"type":"Word","kind":"array"}
+      {"name":"word_07A0FC","at":499964,"bytes":128,"type":"Word","kind":"array"},
+      {"name":"word_07B0B6","at":503990,"bytes":128,"type":"Word","kind":"array"},
+      {"name":"word_07B4BF","at":505023,"bytes":128,"type":"Word","kind":"array"}
     ],
     "rawInner": [
       {"name":"binary_1A09E0","at":1706464,"bytes":512,"type":"Binary","kind":"binary","refs":186,"offsets":58,"fields":[],"stride":null},
@@ -672,14 +672,14 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvtvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv...................vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvv.tvvvvtvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvtvvvvtvv.vvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "...................vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -701,8 +701,8 @@
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"},
       {"id":"M3","ok":true,"now":"3 trace(s), 106,028 bytes verified by a trace"},
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
-      {"id":"M5","ok":true,"now":"Mapped 98.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
-      {"id":"M6","ok":true,"now":"accuracy 92.2 %"},
+      {"id":"M5","ok":true,"now":"Mapped 98.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":true,"now":"accuracy 92.7 %"},
       {"id":"M7","ok":false,"now":"named 4.9 % (1,226 of 24,936 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
