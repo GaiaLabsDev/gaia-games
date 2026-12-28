@@ -1,4 +1,4 @@
-// Prepares a release of one game on a computer with its ROMs, and checks and stages it on GitHub, which has none.
+// Prepares a release of one game on a computer with its ROMs, and checks and publishes it on GitHub, which has none.
 //
 //   npm run release <game> [patch|minor|major|x.y.z]   test every region, write the report, commit (-- --dry-run: change nothing)
 //   npm run release:notes [<game>]                     what the changelog of the next release would say, and which commits have no note
@@ -6,8 +6,11 @@
 //
 // `release.mjs due` lists the games whose next release is due: npm start here and in gaia-kit show it.
 //
-// On GitHub: `release.mjs stage` also sends what is ready to npm's staging area, where User approves it.
-// `release.mjs tag [--wait=<minutes>]` adds the Git tag and GitHub release of versions that are on npm.
+// On GitHub: `release.mjs publish` publishes what is ready on npm, after User approved the run in the environment `npm`.
+// `release.mjs stage` is the fallback: it sends what is ready to npm's staging area, where User approves it on npmjs.com.
+// The first version of a new game is published by hand, by User: npm trusts no workflow for a package it does not know.
+// `release.mjs tag [--wait=<minutes>] [--published=<name>@<version>,...]` adds the Git tag and GitHub release of versions
+// that are on npm; `--published` names those that this run just published, which npm may not show for a moment.
 //
 // The changelog is for people who use the map. It comes from the notes that `npm run commit -- --change` put into the commit
 // messages since the last release, or from `## Unreleased` when that is written by hand. Without either, a release stops,
@@ -26,7 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { historyPath, measure, readReport, reportPath as metricsPath, writeReport } from './metrics.mjs';
 import { folderId, passedRelease } from './results.mjs';
 
-const CORE = '@gaialabs/core';
+const CORE = '@gaialabs/core', REPO = 'GaiaLabsDev/gaia-games';
 const readJson = path => JSON.parse(readFileSync(path, 'utf-8'));
 const git = (root, args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } }).trim();
 /** npm is a script on Windows and needs a shell there, so nothing with spaces or quotes may go in */
@@ -119,40 +122,56 @@ export async function releaseStates(root, { versionsOf = npmVersions, coreProble
             state.state = !state.notes.length ? 'ready' : existsSync(join(root, reportPath(id))) ? 'blocked' : 'waiting';
             const failing = state.state === 'ready' ? Object.entries(readJson(join(root, reportPath(id))).regions).filter(([, r]) => r.result !== 'pass').map(([r]) => r) : [];
             if (failing.length) state.notes.push(`${failing.join(', ')} does not pass the byte-exact test yet`);
-            if (state.state === 'ready' && state.isNew) state.notes.push('not on npm yet: User publishes the first version by hand');
+            if (state.state === 'ready' && state.isNew) state.notes.push(`not on npm yet: User publishes the first version by hand (npm publish --access public in games/${id}), and right before its next release runs npm trust github ${name} --file publish.yml --repo ${REPO} --env npm --allow-publish --allow-stage-publish: npm drops a connection that publishes nothing within 48 hours`);
         }
         states.push(state);
     }
     return states;
 }
 
-/** npm's own reason, for people who cannot see the log, and what to do about the usual one */
-export function refusal(output, name) {
+/**
+ * npm's own reason, for people who cannot see the log, and what to do about the usual one. A package has one trusted
+ * publisher on npm: one that allows only `npm stage publish` must be replaced (npm trust list, npm trust revoke).
+ */
+export function refusal(output, name, command = 'publish') {
     const reason = output.split('\n').filter(l => /^npm (error|ERR!)/.test(l) && !/complete log|^npm (error|ERR!)\s*$/.test(l)).slice(0, 4).map(l => l.replace(/^npm (error|ERR!) /, '').trim()).join(' ');
-    const login = /ENEEDAUTH|E401|E403|E404|OIDC|trusted/i.test(output) ? `. If npm does not trust this repository yet: npm trust github ${name} --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish` : '';
+    const allow = command === 'stage' ? 'stage publish' : 'publish', flags = command === 'stage' ? '--allow-stage-publish' : '--allow-publish --allow-stage-publish';
+    const login = /ENEEDAUTH|E401|E403|E404|OIDC|trusted/i.test(output) ? `. If npm does not trust this repository to ${allow} yet: npm trust github ${name} --file publish.yml --repo ${REPO} --env npm ${flags} (first npm trust list ${name}, and npm trust revoke ${name} --id=<id> for the one it has)` : '';
     return `npm refused it: ${reason || 'see the log'}${login}`;
 }
 
-async function check(root, stage) {
+export const WORDS = { published: 'on npm', ready: 'READY', sent: 'PUBLISHED', staged: 'STAGED', blocked: 'NOT READY', waiting: 'no release', failed: 'FAILED' };
+
+/**
+ * Sends each ready game to npm, except a new one (isNew), whose first version User publishes by hand. `publish` makes it
+ * public at once (with provenance: npm shows that this workflow built it), `stage` puts it into npm's staging area,
+ * where User approves it on npmjs.com. The games do not depend on each other: a refusal holds back none of the others.
+ */
+export function send(root, states, command, { run = npm, say = console.log } = {}) {
+    const args = command === 'stage' ? ['stage', 'publish', '--access', 'public', '--ignore-scripts'] : ['publish', '--access', 'public', '--provenance', '--ignore-scripts'];
+    for (const state of states) {
+        if (state.state !== 'ready' || state.isNew) continue;
+        const out = run(args, { cwd: join(root, 'games', state.id) });
+        say(out.stdout + out.stderr);
+        if (out.status === 0) state.state = command === 'stage' ? 'staged' : 'sent';
+        else { state.state = 'failed'; state.notes.push(refusal(out.stdout + out.stderr, state.name, command)); say(`::error title=${state.name}::${state.notes.at(-1)}`); }
+    }
+    return states;
+}
+
+/** `check` lists, `publish` or `stage` also sends. On GitHub it tells the workflow what is ready and what was published */
+async function check(root, command) {
     const cache = new Map();
-    let failed = false;
     try {
         const states = await releaseStates(root, { base: process.env.RELEASE_BASE || undefined, coreProblem: report => checkCore(root, report, cache) });
-        for (const state of states) {
-            if (stage && state.state === 'ready' && !state.isNew) {
-                const run = npm(['stage', 'publish', '--access', 'public', '--ignore-scripts'], { cwd: join(root, 'games', state.id) });
-                console.log(run.stdout + run.stderr);
-                if (run.status === 0) state.state = 'staged';
-                else { state.state = 'failed'; state.notes.push(refusal(run.stdout + run.stderr, state.name)); console.log(`::error title=${state.name}::${state.notes.at(-1)}`); }
-            }
-            if (['blocked', 'failed'].includes(state.state)) failed = true;
-        }
-        const words = { published: 'on npm', ready: 'READY', staged: 'STAGED', blocked: 'NOT READY', waiting: 'no release', failed: 'FAILED' };
-        for (const s of states) console.log(`${words[s.state].padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
+        if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `ready=${states.filter(s => s.state === 'ready' && !s.isNew).map(s => s.id).join(' ')}\n`);
+        if (command !== 'check') send(root, states, command);
+        if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `published=${states.filter(s => s.state === 'sent').map(s => `${s.name}@${s.version}`).join(',')}\n`);
+        for (const s of states) console.log(`${WORDS[s.state].padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
         if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${words[s.state]} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
+            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${WORDS[s.state]} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
+        return !states.some(s => ['blocked', 'failed'].includes(s.state));
     } finally { for (const folder of cache.get('folders') ?? []) rmSync(folder, { recursive: true, force: true }); }
-    return !failed;
 }
 
 /** The notes for a game in a commit message: `Change-iog: <text>`, and indented lines that go on with it. `npm run commit` writes
@@ -344,7 +363,7 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
         git(root, ['add', '--', `games/${id}`, `metrics/${id}`, reportPath(id)]);
         git(root, ['commit', '-m', `Release ${id} ${version}`]);
         done = true;
-        say(`Committed: Release ${id} ${version}\nNext: push dev, then open a pull request from dev to main. Merging it stages the package on npm.`);
+        say(`Committed: Release ${id} ${version}\nNext: push dev, then open a pull request from dev to main. Merging it publishes the package on npm, once User approves the run.`);
         return true;
     } finally {
         if (!done) {
@@ -370,11 +389,13 @@ const gh = (root, args) => execFileSync('gh', args, { cwd: root, encoding: 'utf-
 
 /**
  * Tag and GitHub release for every version that is on npm and has none, not only the newest: two versions can be released
- * before this runs. npm shows a version only once User approved it, and tells nobody, so `wait` looks again every minute
- * for that many minutes while the newest one is missing. GitHub refuses a new tag on a commit whose workflow files differ
+ * before this runs. `published` lists the `<name>@<version>` that this workflow has just published: they count as on npm
+ * even when npm does not show them yet. A staged version appears only once User approved it on npmjs.com, and npm tells
+ * nobody, so `wait` looks again every minute for that many minutes while the newest one is missing. GitHub refuses a new tag on a commit whose workflow files differ
  * from those of main; then the error says how to push the tag by hand, and the next run adds the release to it.
  */
-export async function tag(root, { wait = 0, versionsOf = npmVersions, github = gh, pause = 60_000, log: say = console.log } = {}) {
+export async function tag(root, { wait = 0, published = [], versionsOf: npmHas = npmVersions, github = gh, pause = 60_000, log: say = console.log } = {}) {
+    const versionsOf = name => [...npmHas(name), ...published.filter(p => p.startsWith(`${name}@`)).map(p => p.slice(name.length + 1))];
     const ids = gamesIn(root).filter(id => existsSync(join(root, reportPath(id)))), refused = new Set();
     for (let minute = 0; ; minute++) {
         const tags = new Set(git(root, ['tag', '--list']).split('\n')), releases = new Set(JSON.parse(github(root, ['release', 'list', '--limit', '1000', '--json', 'tagName'])).map(r => r.tagName)), missing = [];
@@ -399,15 +420,16 @@ export async function tag(root, { wait = 0, versionsOf = npmVersions, github = g
             if (missing.length) say(`Not on npm yet: ${missing.join(', ')}`);
             return !refused.size;
         }
-        if (!minute) say(`Waiting up to ${wait} minutes for the approval on npmjs.com: ${missing.join(', ')}`);
+        if (!minute) say(`Waiting up to ${wait} minutes for npm to show: ${missing.join(', ')}`);
         await sleep(pause);
     }
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..'), [command, id, step] = process.argv.slice(2).filter(a => !a.startsWith('--'));
+    const option = key => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3);
     try {
-        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run'), { internal: process.argv.includes('--internal') }), notes: () => { if (id && !gamesIn(root).includes(id)) throw new Error(`there is no game '${id}' (there is ${gamesIn(root).join(', ')})`); showNotes(root, id ? [id] : gamesIn(root)); return true; }, due: () => { for (const line of dueLines(root, gamesIn(root))) console.log(line); return true; }, check: () => check(root, false), stage: () => check(root, true), tag: () => tag(root, { wait: Number(process.argv.find(a => a.startsWith('--wait='))?.slice(7) ?? 0) }) }[command];
+        const run = { prepare: () => release(root, id, step, process.argv.includes('--dry-run'), { internal: process.argv.includes('--internal') }), notes: () => { if (id && !gamesIn(root).includes(id)) throw new Error(`there is no game '${id}' (there is ${gamesIn(root).join(', ')})`); showNotes(root, id ? [id] : gamesIn(root)); return true; }, due: () => { for (const line of dueLines(root, gamesIn(root))) console.log(line); return true; }, check: () => check(root, 'check'), publish: () => check(root, 'publish'), stage: () => check(root, 'stage'), tag: () => tag(root, { wait: Number(option('wait') ?? 0), published: (option('published') ?? '').split(',').filter(Boolean) }) }[command];
         if (!run) throw new Error('usage: npm run release <game> [patch|minor|major|x.y.z], npm run release:notes, npm run release:check');
         if (!await run()) process.exitCode = 1;
     } catch (error) {
