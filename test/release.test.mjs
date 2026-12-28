@@ -168,7 +168,7 @@ test('change notes come from the commits since the last release of the game', t 
     const { notes, silent } = notesSince(root, 'demo'), said = [];
     assert.deepEqual([notes, silent.length], [['The menu has names'], 12]);
     showNotes(root, ['demo'], text => said.push(text));
-    assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}12 commits without a note:/);
+    assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}Version: 1\.1\.0 → 1\.1\.1 \(patch: change notes\)\n\n {2}12 commits without a note:/);
 });
 
 test('a release is due for a region that passes at last, enough notes, an old note or a text that is ready', t => {
@@ -181,7 +181,7 @@ test('a release is due for a region that passes at last, enough notes, an old no
     commit('a\n\nChange-demo: One'); assert.equal(releaseDue(root, 'demo'), null);
     assert.match(releaseDue(root, 'demo', Date.now() + 15 * day).join(), /^a change note from \d{4}-\d\d-\d\d$/);
     for (const n of ['Two', 'Three', 'Four', 'Five']) commit(`b\n\nChange-demo: ${n}`);
-    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0: release due (5 change notes)']);
+    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0 → 1.1.1: release due (5 change notes); patch: change notes']);
     write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Metrics us: a table was no table\n');
     assert.deepEqual(releaseDue(root, 'demo'), ['5 change notes'], 'the reasons for metrics are no text');
     write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Text\n');
