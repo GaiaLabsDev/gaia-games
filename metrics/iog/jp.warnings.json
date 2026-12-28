@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "game": "iog",
+  "region": "jp",
+  "tools": null,
+  "warnings": [
+    {"kind":"untyped-jump-table","key":"008595","text":"JMP (abs,X) at 008592 reads a table at 008595 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"038431","text":"JMP (abs,X) at 03841E reads a table at 038431 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"03D1B6","text":"JMP (abs,X) at 03D11F reads a table at 03D1B6 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"03D365","text":"JMP (abs,X) at 03D2D8 reads a table at 03D365 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"03DF83","text":"JSR (abs,X) at 03DF52 reads a table at 03DF83 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"09D1FE","text":"JSR (abs,X) at 09D1F5 reads a table at 09D1FE that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
+  ]
+}

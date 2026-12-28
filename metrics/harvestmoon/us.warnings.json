@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "game": "harvestmoon",
+  "region": "us",
+  "tools": null,
+  "warnings": [
+    {"kind":"untyped-jump-table","key":"003EEC","text":"JSR (abs,X) at 0015AF reads a table at 003EEC that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"00A58B","text":"JSR (abs,X) at 00A444 reads a table at 00A58B that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"01258B","text":"JSR (abs,X) at 0110C8 reads a table at 01258B that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"0125C3","text":"JSR (abs,X) at 01126C reads a table at 0125C3 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
+  ]
+}

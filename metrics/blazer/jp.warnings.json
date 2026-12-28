@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "game": "blazer",
+  "region": "jp",
+  "tools": null,
+  "warnings": [
+    {"kind":"string-null-slot","key":"ASCIIString@01ABD8","text":"ASCIIString byte 1A at 01ABD8 has a null slot in its map; written as [1A]","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"string-null-slot","key":"ASCIIString@0F8F5B","text":"ASCIIString byte FF at 0F8F5B has a null slot in its map; written as [FF]","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
+    {"kind":"untyped-jump-table","key":"005543","text":"JMP (abs,X) at 005540 reads a table at 005543 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
+  ]
+}
