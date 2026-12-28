@@ -446,7 +446,8 @@
         "actor_spawn_lists_03": {
             "parts": {
                 "ActorSpawnLists03": { "start": 229376, "end": 231596, "type": "&spawn_list" },
-                "spawn_list_0388AC": { "start": 231596, "end": 260417, "type": "spawn_list" }
+                "spawn_list_0388AC": { "start": 231596, "end": 260417, "type": "spawn_list" },
+                "byte_03F941": { "start": 260417, "end": 260418, "type": "Byte" }
             }
         },
         "actor_scripts_common": {

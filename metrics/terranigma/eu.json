@@ -3,41 +3,41 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-28",
-  "folder": "3ce7db57dd3abf2c4e79118236b2d18b82430891",
+  "folder": "eed7c6e4ee70976efa5a6e8ab7d449451ab8ff8e",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":4150730,"of":4194304,"binary":10424,"opaque":24006,"arrays":9144},
+  "mapped": {"bytes":4152457,"of":4194304,"binary":8697,"opaque":24006,"arrays":9144},
   "rawBlocks": {
     "min": 64,
-    "count": 145,
-    "bytes": 41324,
+    "count": 144,
+    "bytes": 39597,
     "inner": {"count":27,"bytes":7982,"refs":377}
   },
-  "verified": {"bytes":3887577,"byTrace":106073,"byReference":3575688,"byCheck":205816,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":3889303,"byTrace":106073,"byReference":3575688,"byCheck":207542,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 232022,
-    "of": 4150650,
+    "of": 4152377,
     "units": 4768,
-    "ofUnits": 26004,
+    "ofUnits": 26006,
     "code": {"bytes":2816,"of":367068},
-    "data": {"bytes":229206,"of":3783582},
-    "missing": {"name":20901,"note":21011,"thinNote":62,"comments":1969},
+    "data": {"bytes":229206,"of":3785309},
+    "missing": {"name":20903,"note":21011,"thinNote":62,"comments":1969},
     "thin": 0,
-    "onlyName": 95,
+    "onlyName": 97,
     "through": {"pieces":12,"leaves":821,"records":2008,"texts":0,"parents":1782},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":1294,"of":24936},
+    "named": {"labels":1294,"of":24937},
     "described": {"blocks":102,"ofBlocks":143,"routines":175,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":970637,"mapped":952796,"verified":812576,"named":1294,"of":24936,"noted":175,"routines":9323,"reviewed":0,"parts":7806,"unnamedRefs":36433,"documented":136907},
-    "unsorted": {"bytes":3121899,"mapped":3096166,"verified":2973233,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1516,"unnamedRefs":0,"documented":92116}
+    "system": {"bytes":970638,"mapped":952797,"verified":812576,"named":1294,"of":24937,"noted":175,"routines":9323,"reviewed":0,"parts":7807,"unnamedRefs":36433,"documented":136907},
+    "unsorted": {"bytes":3121898,"mapped":3097892,"verified":2974959,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1516,"unnamedRefs":0,"documented":92116}
   },
   "lists": {
     "disputed": [],
@@ -252,7 +252,6 @@
     "rawBlocks": [
       {"name":"packed_0662A6","at":418470,"bytes":4306,"type":"Packed","kind":"opaque"},
       {"name":"packed_2E8000","at":3047424,"bytes":2240,"type":"Packed","kind":"opaque"},
-      {"name":"filler_03F941","at":260417,"bytes":1727,"type":"Filler","kind":"binary"},
       {"name":"binary_01EE8C","at":126604,"bytes":1430,"type":"Binary","kind":"binary"},
       {"name":"packed_3A4C0B","at":3820555,"bytes":1409,"type":"Packed","kind":"opaque"},
       {"name":"sine_words","at":128354,"bytes":1280,"type":"Word","kind":"array"},
@@ -349,7 +348,8 @@
       {"name":"byte_0DAF26","at":896806,"bytes":123,"type":"Byte","kind":"array"},
       {"name":"packed_3D383D","at":4012093,"bytes":115,"type":"PackedActorTable","kind":"opaque"},
       {"name":"05F94E","at":391502,"bytes":111,"type":"Byte","kind":"array"},
-      {"name":"packed_087F8C","at":556940,"bytes":111,"type":"PackedActorTable","kind":"opaque"}
+      {"name":"packed_087F8C","at":556940,"bytes":111,"type":"PackedActorTable","kind":"opaque"},
+      {"name":"packed_0F13D7","at":988119,"bytes":108,"type":"PackedActorTable","kind":"opaque"}
     ],
     "rawInner": [
       {"name":"map_flag_patch_bytes","at":1706464,"bytes":329,"type":"Binary","kind":"binary","refs":186,"offsets":58,"fields":[],"stride":null},
@@ -386,13 +386,11 @@
       "rising_curve_bytes",
       "tile_shape_table"
     ],
-    "mixedFillers": [
-      "filler_03F941"
-    ],
+    "mixedFillers": [],
     "fillerChecks": [
       {"name":"filler_00FF0E","bytes":162,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
       {"name":"filler_02F978","bytes":1672,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
-      {"name":"filler_03F941","bytes":1727,"counted":false,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"eu-full-play.json read it at 03F941; eu-warp-play.json read it at 03F941"},
+      {"name":"filler_03F942","bytes":1726,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
       {"name":"filler_05FE12","bytes":494,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
       {"name":"filler_07F7E3","bytes":2077,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
       {"name":"filler_08E4A0","bytes":7008,"counted":true,"traces":["eu-full-play.json","eu-warp-play.json","eu-boot-newgame.json"],"why":"no run and no read in eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json"},
@@ -582,6 +580,7 @@
       {"name":"hdma_m7sel_079959","at":498009,"bytes":5,"why":"no name of its own","refs":1},
       {"name":"actor_header_0F8DF5","at":1019381,"bytes":5,"why":"no name of its own","refs":1},
       {"name":"actor_header_1680A6","at":1474726,"bytes":5,"why":"no name of its own","refs":1},
+      {"name":"filler_03F942","at":260418,"bytes":1726,"why":"no name of its own","refs":0},
       {"name":"filler_02F978","at":194936,"bytes":1672,"why":"no name of its own","refs":0},
       {"name":"motion_steps_32EC69","at":3337321,"bytes":600,"why":"no name of its own","refs":0},
       {"name":"line_offset_steps_32E2A2","at":3334818,"bytes":592,"why":"no name of its own","refs":0},
@@ -618,11 +617,12 @@
       {"name":"word_34891E","at":3442974,"bytes":2,"why":"no name of its own","refs":0},
       {"name":"word_348B5A","at":3443546,"bytes":2,"why":"no name of its own","refs":0},
       {"name":"word_348EC9","at":3444425,"bytes":2,"why":"no name of its own","refs":0},
-      {"name":"word_349163","at":3445091,"bytes":2,"why":"no name of its own","refs":0}
+      {"name":"word_349163","at":3445091,"bytes":2,"why":"no name of its own","refs":0},
+      {"name":"byte_03F941","at":260417,"bytes":1,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":2199,"bytes":109404},
-  "unverified": {"places":5177,"bytes":263153},
+  "unreferenced": {"places":2200,"bytes":109405},
+  "unverified": {"places":5178,"bytes":263154},
   "traces": [
     "eu-boot-newgame.json",
     "eu-full-play.json",
@@ -637,7 +637,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......ttt",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvv...",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvttvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvtttttttttttttttttt..tttvvvvtvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvvvvvvvtvvvvvvvvvvv.",
@@ -712,7 +712,7 @@
       {"id":"M4","ok":false,"now":"0 executed bytes outside Code; vectors still numbers: emulationCop"},
       {"id":"M5","ok":true,"now":"Mapped 99.0 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 92.9 %"},
-      {"id":"M7","ok":false,"now":"named 5.2 % (1,294 of 24,936 labels)"},
+      {"id":"M7","ok":false,"now":"named 5.2 % (1,294 of 24,937 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
