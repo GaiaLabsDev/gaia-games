@@ -133,7 +133,7 @@ The tools agent answers with a `Kit` line: `planned`, `request` and `user` (pass
 
 Say what you tried, what you found, and the one decision you need. Before you stop for any reason, write your feedback and each concern with `npm run feedback` ([Feedback](#feedback)), and name their ids.
 
-**Only User** pushes, merges, tags, releases (`npm run release`), runs `accept` unless asked to, and decides which build of gaia-kit the agents run. Never write `releases/*.json`, `metrics/` or a version number by hand.
+**Only User** pushes, merges, tags, runs `accept` unless asked to, and decides which build of gaia-kit the agents run. A release (`npm run release`) is made by the tools agent of gaia-kit, never by you. Never write `releases/*.json`, `metrics/` or a version number by hand.
 
 ## Rules for the map
 

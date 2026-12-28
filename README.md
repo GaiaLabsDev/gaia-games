@@ -177,7 +177,7 @@ local/terranigma/
 
 ## Release a game
 
-A tool agent of gaia-kit can write the text and propose the version: ask it to follow "Prepare a release" in [its AGENTS.md](https://github.com/GaiaLabsDev/gaia-kit/blob/main/AGENTS.md#prepare-a-release). `npm start` lists the games that are due: a region passes the byte-exact test for the first time, 5 change notes, a note older than 14 days, or a text that is ready under `## Unreleased`.
+The tools agent of gaia-kit prepares a release and runs steps 1 to 3 in a worktree of its own ("Prepare a release" in [its AGENTS.md](https://github.com/GaiaLabsDev/gaia-kit/blob/main/AGENTS.md#prepare-a-release)): `npm run release` rewrites files of the game and of the kit while it runs, also with `-- --dry-run`. User merges and approves (step 4). Mapping agents never release. `npm start` lists the games that are due: a region passes the byte-exact test for the first time, 5 change notes, a note older than 14 days, or a text that is ready under `## Unreleased`.
 
 Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
 
