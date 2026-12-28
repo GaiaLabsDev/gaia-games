@@ -840,8 +840,7 @@
                 "code_06FBA1": { "start": 457633, "end": 458059, "type": "Code" },
                 "code_06FD4B": { "start": 458059, "end": 458109, "type": "Code" },
                 "actor_header_06FD7D": { "start": 458109, "end": 458114, "type": "actor_header" },
-                "code_06FD82": { "start": 458114, "end": 458226, "type": "Code" },
-                "binary_06FDF2": { "start": 458226, "end": 458752, "type": "Binary" }
+                "code_06FD82": { "start": 458114, "end": 458226, "type": "Code" }
             }
         },
         "chunk_070000": {
@@ -3461,8 +3460,7 @@
                 "motion_entry_order_0DFD6C": { "start": 916844, "end": 916860, "type": "Byte" },
                 "motion_entry_ids_0DFD7C": { "start": 916860, "end": 916892, "type": "Word" },
                 "code_0DFD9C": { "start": 916892, "end": 917308, "type": "Code" },
-                "PlayerPoseScripts": { "start": 917308, "end": 917348, "type": "Code" },
-                "binary_0DFF64": { "start": 917348, "end": 917504, "type": "Binary" }
+                "PlayerPoseScripts": { "start": 917308, "end": 917348, "type": "Code" }
             }
         },
         "chunk_0E0000": {
