@@ -277,7 +277,7 @@
     "160199": "$4000 bytes to $7F:3000",
     "160203": "animated_tile_strips: $2000 bytes, the same way",
     "160240": "$2000 bytes to $7F:1000 (animated tile strips)",
-    "160244": "graphics_04D000: $2000 bytes, the same way",
+    "160244": "shared_sprite_tiles: $2000 bytes, the same way",
     "160281": "$2000 bytes to $7F:C000",
     "160285": "The sort buckets start empty",
     "160298": "locations $0F-$12 are skipped (location_id - $0F below 4)",

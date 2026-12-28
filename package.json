@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node scripts/start.mjs",
     "check": "node scripts/check.mjs",
+    "mapping:index": "node scripts/mapping.mjs",
     "test:check": "node --test \"test/*.test.mjs\"",
     "new": "node scripts/new.mjs",
     "extract": "node scripts/game.mjs extract",
@@ -22,11 +23,13 @@
     "timings": "node scripts/timings.mjs",
     "gate": "node scripts/gate.mjs",
     "commit": "node scripts/commit.mjs",
+    "milestone": "node scripts/milestone.mjs",
     "request": "node scripts/plans.mjs request",
     "message": "node scripts/plans.mjs message",
     "feedback": "node scripts/plans.mjs feedback",
     "local": "node scripts/local.mjs",
     "release": "node scripts/release.mjs prepare",
+    "release:notes": "node scripts/release.mjs notes",
     "release:check": "node scripts/release.mjs check",
     "audit": "node node_modules/@gaialabs/analysis/dist/cli.mjs audit",
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
@@ -36,13 +39,14 @@
     "json": "node node_modules/@gaialabs/analysis/dist/cli.mjs json",
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
+    "bundles": "node node_modules/@gaialabs/analysis/dist/cli.mjs bundles",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
     "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.3.1",
-    "@gaialabs/core": "1.1.1",
+    "@gaialabs/analysis": "0.4.0",
+    "@gaialabs/core": "1.2.0",
     "ajv": "8.20.0"
   }
 }

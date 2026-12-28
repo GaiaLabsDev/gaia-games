@@ -2,9 +2,9 @@
   "format": 2,
   "game": "blazer",
   "region": "jp",
-  "date": "2026-12-27",
-  "folder": "2072e73fe38e099af3111636f7d8f7baf2dd9006",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "291c0428a9e342c2ee1c6a963e837364818fd2e9",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -18,13 +18,13 @@
   "verified": {"bytes":1015458,"byTrace":0,"byReference":1008973,"byCheck":319,"byReview":0,"byTwin":6166,"disputed":0},
   "twin": {"with":"us","bytes":6166},
   "documented": {
-    "bytes": 468360,
+    "bytes": 472427,
     "of": 1024211,
-    "units": 1741,
+    "units": 1743,
     "ofUnits": 6261,
     "code": {"bytes":4691,"of":91337},
-    "data": {"bytes":463669,"of":932874},
-    "missing": {"name":4232,"note":4278,"thinNote":1,"comments":405},
+    "data": {"bytes":467736,"of":932874},
+    "missing": {"name":4230,"note":4276,"thinNote":1,"comments":405},
     "thin": 0,
     "onlyName": 12,
     "through": {"pieces":1,"leaves":1416,"records":0,"texts":5,"parents":0},
@@ -63,7 +63,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":8192},
     "st_elles": {"bytes":12031,"mapped":12031,"verified":11521,"named":0,"of":415,"noted":0,"routines":350,"reviewed":0,"parts":89,"unnamedRefs":572,"documented":0},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":15131},
-    "system": {"bytes":331089,"mapped":311648,"verified":304675,"named":1903,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5640,"documented":140457},
+    "system": {"bytes":331089,"mapped":311648,"verified":304675,"named":1903,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5640,"documented":144524},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":11827},
     "underground_castle": {"bytes":18721,"mapped":18721,"verified":18721,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":6834},
     "up_above": {"bytes":83463,"mapped":83463,"verified":83463,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":46,"unnamedRefs":0,"documented":51216},
@@ -384,7 +384,6 @@
       {"name":"mc_enemy_skeleton_soldier_slash_hit_anim_3B_0FE4C5","at":1041605,"bytes":8,"why":"no part note","refs":9},
       {"name":"graphics_07B000","at":503808,"bytes":8192,"why":"no name of its own; no part note","refs":8},
       {"name":"music_0D8000","at":884736,"bytes":1870,"why":"no name of its own; no part note","refs":8},
-      {"name":"palette_07D000","at":512000,"bytes":256,"why":"no name of its own; no part note","refs":8},
       {"name":"ChooseFromEquipmentList","at":73087,"bytes":161,"why":"0 of 74 instructions have a comment, the floor is 10","refs":8},
       {"name":"DecompressQuintetLz","at":78119,"bytes":112,"why":"0 of 64 instructions have a comment, the floor is 8","refs":8},
       {"name":"ms_enemy_ice_crystal_shard_0FD17E","at":1036670,"bytes":87,"why":"no name of its own; no part note; 0 of 34 instructions have a comment, the floor is 5","refs":8},
@@ -426,7 +425,8 @@
       {"name":"ll_enemy_catapult_0FDCB5","at":1039541,"bytes":27,"why":"no name of its own; no part note","refs":7},
       {"name":"gv_enemy_yellow_knight_0FADE4","at":1027556,"bytes":24,"why":"no name of its own; no part note","refs":7},
       {"name":"ll_enemy_toy_soldier_0FD9FE","at":1038846,"bytes":24,"why":"no name of its own; no part note","refs":7},
-      {"name":"ll_boss_tin_doll_go_top_0046F1","at":18161,"bytes":23,"why":"no name of its own; no part note","refs":7}
+      {"name":"ll_boss_tin_doll_go_top_0046F1","at":18161,"bytes":23,"why":"no name of its own; no part note","refs":7},
+      {"name":"code_0FBAD2","at":1030866,"bytes":20,"why":"no name of its own; no part note","refs":7}
     ],
     "thinNotes": [],
     "onlyName": [
@@ -464,5 +464,20 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv......."
-  ]
+  ],
+  "milestone": {
+    "ladder": "port",
+    "reached": "P1",
+    "next": "P2",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
+      {"id":"M7","ok":false,"now":"named 34.6 % (2,182 of 6,311 labels)"},
+      {"id":"M8","ok":false,"now":"documented 46.1 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {}
+  }
 }

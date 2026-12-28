@@ -24,5 +24,21 @@
     "56204": "probe X in the right half of its tile?",
     "56209": "then stop at the start of the next tile, less the probe offset",
     "56222": "carry set: A holds the corrected X",
-    "56223": "else undo the move: X - probe offset - speed"
+    "56223": "else undo the move: X - probe offset - speed",
+    "60792": "data bank = bank of the sprite sheet",
+    "60799": "animation number",
+    "60803": "negative: no animation",
+    "60807": "the word of the sheet table for this animation",
+    "60811": "step counter times 4: the step",
+    "60828": "a negative word ends the animation",
+    "60832": "first byte of the step: frame time",
+    "60836": "second byte of the step",
+    "60845": "the step word leads to the frame",
+    "60853": "frame + 4 for the sprite pieces",
+    "60865": "bit 15 of 0008 set: swap the two bytes",
+    "60898": "signed offset into 0018",
+    "60911": "signed offset into 001C",
+    "60919": "first step of the animation only",
+    "60923": "next step",
+    "60936": "bit 14 of 0008 set: a second byte of 3 becomes 2"
 }

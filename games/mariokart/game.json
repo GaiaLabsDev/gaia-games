@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "mariokart",
+  "title": "Super Mario Kart",
+  "version": "0.1.0",
+  "minCore": "1.0.16",
+  "regions": {
+    "us": {
+      "title": "Super Mario Kart",
+      "sha1": "47e103d8398cf5b7cbb42b95df3a3c270691163b",
+      "rom": {
+        "size": 524288,
+        "crc32": "cd80db86",
+        "checksum": "eb44",
+        "complement": "14bb",
+        "checksumMatches": true
+      }
+    }
+  },
+  "credits": []
+}

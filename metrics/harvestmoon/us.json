@@ -2,40 +2,40 @@
   "format": 2,
   "game": "harvestmoon",
   "region": "us",
-  "date": "2026-12-27",
-  "folder": "9b52c3b9c4513c850981e60e11dc9fc1a1a57b04",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "5d41d9089ab3aaf49dd50765d6bdbd6560f99b9d",
+  "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"a64a5634429a4f5341868a40c220d7be89fda70a","size":2097152},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":727994,"of":2097152,"binary":1359518,"opaque":9640,"arrays":0},
+  "mapped": {"bytes":727995,"of":2097152,"binary":1359517,"opaque":9640,"arrays":0},
   "rawBlocks": {
     "min": 64,
     "count": 2102,
     "bytes": 1328768,
     "inner": {"count":26,"bytes":86070,"refs":143}
   },
-  "verified": {"bytes":717410,"byTrace":82770,"byReference":634560,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":717411,"byTrace":82770,"byReference":634561,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 102283,
-    "of": 727914,
-    "units": 119,
-    "ofUnits": 1151,
-    "code": {"bytes":24,"of":85734},
+    "bytes": 102307,
+    "of": 727915,
+    "units": 120,
+    "ofUnits": 1153,
+    "code": {"bytes":48,"of":85735},
     "data": {"bytes":102259,"of":642180},
-    "missing": {"name":889,"note":872,"thinNote":153,"comments":427},
+    "missing": {"name":887,"note":871,"thinNote":153,"comments":427},
     "thin": 24,
     "onlyName": 5,
     "through": {"pieces":0,"leaves":94,"records":11,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":132,"of":4743},
-    "described": {"blocks":0,"ofBlocks":60,"routines":3,"ofRoutines":762},
+    "named": {"labels":136,"of":4745},
+    "described": {"blocks":0,"ofBlocks":60,"routines":6,"ofRoutines":764},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":2097072,"mapped":727914,"verified":717330,"named":132,"of":4743,"noted":3,"routines":762,"reviewed":0,"parts":675,"unnamedRefs":2827,"documented":102283}
+    "system": {"bytes":2097072,"mapped":727915,"verified":717331,"named":136,"of":4745,"noted":6,"routines":764,"reviewed":0,"parts":677,"unnamedRefs":2827,"documented":102307}
   },
   "lists": {
     "disputed": [],
@@ -459,5 +459,24 @@
     "................................................................................................................................",
     "................................................................................................................................",
     "................................................................................................................................"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M4",
+    "next": "M5",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"},
+      {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M3","ok":true,"now":"4 trace(s), 82,770 bytes verified by a trace"},
+      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
+      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":true,"now":"accuracy 97.3 %"},
+      {"id":"M7","ok":false,"now":"named 2.9 % (136 of 4,745 labels)"},
+      {"id":"M8","ok":false,"now":"documented 14.1 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"}}
+  }
 }

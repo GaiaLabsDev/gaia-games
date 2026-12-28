@@ -1,5 +1,5 @@
 {
-  "unreleased": {
+  "1.1.0": {
     "actor_def_00C403": "boss_clear_reward_handler",
     "actor_def_00C735": "town_door",
     "actor_def_00C76F": "freejia_street_prop",

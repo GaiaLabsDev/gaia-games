@@ -88,6 +88,45 @@
       },
       "additionalProperties": false,
       "description": "When npm start calls a region that others extend ready to port: these numbers or better. Missing ones take 95, 90, 0 and 0"
+    },
+    "milestones": {
+      "type": "object",
+      "properties": {
+        "mapped": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "M5: Mapped, in percent"
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "M6: accuracy, in percent"
+        },
+        "disputed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wrong": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "named": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "M7: Named, in percent"
+        },
+        "documented": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "M8: Documented, in percent"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The thresholds of the milestones (core guide 04, \"Order of work\"). M5 and M6 take those of port, unless set here; missing ones take 90 for named and documented"
     }
   },
   "required": [

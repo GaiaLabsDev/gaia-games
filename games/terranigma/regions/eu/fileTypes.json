@@ -10,8 +10,7 @@
     "PackedGraphics": { "extension": "lzg", "type": "Bitmap", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "snes-planar", "bpp": 4 } },
     "Music": { "extension": "bgm", "type": "Music" },
     "PackedBlocks": { "extension": "lzk", "type": "Tileset", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "snes-tilemap", "width": 32, "block": [ 2, 2 ] } },
-    "PackedActor": { "extension": "lza", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" },
-    "PackedActorTable": { "extension": "lzt", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" },
+    "PackedActor": { "extension": "lza", "type": "Spritemap", "compressed": true, "compression": "TerranigmaLZ" },
     "PackedTilemap": { "extension": "lzs", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "snes-tilemap", "width": 32 } },
     "PackedMode7Map": { "extension": "lz7m", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "mode7-map" } },
     "PackedMode7Tiles": { "extension": "lz7t", "type": "Bitmap", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "mode7-tiles" } },
@@ -19,5 +18,7 @@
     "Mode7Map": { "extension": "m7m", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 256 } },
     "Mode7Map64": { "extension": "m7s", "type": "Tilemap", "view": { "codec": "mode7-map", "width": 64 } },
     "Sample": { "extension": "brr", "type": "Sound", "header": -2, "view": { "codec": "snes-brr" } },
-    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" }
+    "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" },
+    "PackedRoomCells": { "extension": "lzr", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ" },
+    "PackedMotionTable": { "extension": "lzt", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" }
 }

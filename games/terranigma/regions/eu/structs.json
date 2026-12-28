@@ -67,7 +67,7 @@
   "map_meta_control": { "parent": "map_meta_cmd", "discriminator": 8, "types": [ "Byte", "map_meta_ctrl[1]" ] },
   "map_meta_cmd04": { "parent": "map_meta_cmd", "discriminator": 4, "types": [ "Byte", "MapMetaPointer", "map_meta_04[1]" ] },
   "map_meta_music": { "parent": "map_meta_cmd", "discriminator": 2, "types": [ "Byte", "Byte", "Byte", "MapMetaPointer" ] },
-  "map_meta_cmd01": { "parent": "map_meta_cmd", "discriminator": 1, "types": [ "Byte", "Byte", "Byte", "Byte", "Word", "Byte" ] },
+  "map_meta_cmd01": { "parent": "map_meta_cmd", "discriminator": 1, "types": [ "Byte", "Byte", "Byte", "Byte", "MapMetaPointer" ] },
   "map_meta_04": { "discriminator": 0, "types": [ "Byte", "Byte" ] },
   "map_meta_04_end": { "parent": "map_meta_04", "discriminator": 0, "types": [] },
   "map_meta_ctrl": { "discriminator": 0, "types": [ "Byte", "Word" ] },
@@ -106,5 +106,7 @@
   "hdma_entry_4": { "delimiter": 0, "types": [ "Byte", "Byte", "Byte", "Byte", "Byte" ] },
   "cursor_node": { "types": [ "Word", "Word", "&cursor_node", "&cursor_node", "&cursor_node", "&cursor_node" ] },
   "cursor_node_small": { "types": [ "Byte", "Byte", "&cursor_node_small", "&cursor_node_small", "&cursor_node_small", "&cursor_node_small" ] },
-  "map_area": { "types": [ "&Text", "Word", "Word", "Word", "Word", "Word", "&map_area" ] }
+  "map_area": { "types": [ "&Text", "Word", "Word", "Word", "Word", "Word", "&map_area" ] },
+  "walk_target": { "types": [ "Word", "Word", "Word", "Byte", "Byte", "Word", "Word" ] },
+  "step_pattern": { "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ] }
 }

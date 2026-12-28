@@ -1,0 +1,9 @@
+{
+    "scheduler-task-table": { "types": [ "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code" ] },
+    "irq-mode-table": { "types": [ "&Code", "&Code" ] },
+    "irq-handler-table": { "types": [ "&Code", "&Code", "&Code", "&Code" ] },
+    "area-hook-table": { "types": [ "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code" ] },
+    "map-area-hook-table": { "types": [ "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code", "&Code" ] },
+    "stage-record-entry": { "types": [ "Byte", "Byte", "Word", "Word" ] },
+    "stage-record": { "types": [ "Byte", "stage-record-entry[@0]" ] }
+}

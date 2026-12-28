@@ -1,4 +1,6 @@
 {
+    "1659": "NmiHandler",
+    "1688": "InterruptReturn",
     "2876": "bit_masks",
     "3161": "ScreenPresetApply",
     "10158": "SceneHeaderReadByte",

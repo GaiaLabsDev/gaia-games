@@ -282,7 +282,12 @@
                 "code_00D440": { "start": 54336, "end": 54406, "type": "Code" },
                 "code_00D486": { "start": 54406, "end": 54408, "type": "Code" },
                 "code_00D488": { "start": 54408, "end": 54432, "type": "Code" },
-                "code_00D4A0": { "start": 54432, "end": 54914, "type": "Code" },
+                "code_00D4A0": { "start": 54432, "end": 54594, "type": "Code" },
+                "code_list_00D542": { "start": 54594, "end": 54658, "type": "&Code" },
+                "code_list_00D582": { "start": 54658, "end": 54722, "type": "&Code" },
+                "code_list_00D5C2": { "start": 54722, "end": 54786, "type": "&Code" },
+                "code_list_00D602": { "start": 54786, "end": 54850, "type": "&Code" },
+                "code_list_00D642": { "start": 54850, "end": 54914, "type": "&Code" },
                 "CollideMovingDown": { "start": 54914, "end": 55001, "type": "Code" },
                 "code_00D6D9": { "start": 55001, "end": 55004, "type": "Code" },
                 "code_00D6DC": { "start": 55004, "end": 55014, "type": "Code" },
@@ -299,7 +304,12 @@
                 "code_00D827": { "start": 55335, "end": 55400, "type": "Code" },
                 "code_00D868": { "start": 55400, "end": 55402, "type": "Code" },
                 "code_00D86A": { "start": 55402, "end": 55426, "type": "Code" },
-                "code_00D882": { "start": 55426, "end": 55848, "type": "Code" },
+                "code_00D882": { "start": 55426, "end": 55528, "type": "Code" },
+                "code_list_00D8E8": { "start": 55528, "end": 55592, "type": "&Code" },
+                "code_list_00D928": { "start": 55592, "end": 55656, "type": "&Code" },
+                "code_list_00D968": { "start": 55656, "end": 55720, "type": "&Code" },
+                "code_list_00D9A8": { "start": 55720, "end": 55784, "type": "&Code" },
+                "code_list_00D9E8": { "start": 55784, "end": 55848, "type": "&Code" },
                 "code_00DA28": { "start": 55848, "end": 55990, "type": "Code" },
                 "code_00DAB6": { "start": 55990, "end": 55997, "type": "Code" },
                 "code_00DABD": { "start": 55997, "end": 56002, "type": "Code" },
@@ -316,7 +326,12 @@
                 "code_00DBC9": { "start": 56265, "end": 56312, "type": "Code" },
                 "code_00DBF8": { "start": 56312, "end": 56314, "type": "Code" },
                 "code_00DBFA": { "start": 56314, "end": 56338, "type": "Code" },
-                "code_00DC12": { "start": 56338, "end": 56736, "type": "Code" },
+                "code_00DC12": { "start": 56338, "end": 56416, "type": "Code" },
+                "code_list_00DC60": { "start": 56416, "end": 56480, "type": "&Code" },
+                "code_list_00DCA0": { "start": 56480, "end": 56544, "type": "&Code" },
+                "code_list_00DCE0": { "start": 56544, "end": 56608, "type": "&Code" },
+                "code_list_00DD20": { "start": 56608, "end": 56672, "type": "&Code" },
+                "code_list_00DD60": { "start": 56672, "end": 56736, "type": "&Code" },
                 "CollideMovingRight": { "start": 56736, "end": 56877, "type": "Code" },
                 "code_00DE2D": { "start": 56877, "end": 56884, "type": "Code" },
                 "code_00DE34": { "start": 56884, "end": 56889, "type": "Code" },
@@ -333,7 +348,13 @@
                 "code_00DF29": { "start": 57129, "end": 57157, "type": "Code" },
                 "code_00DF45": { "start": 57157, "end": 57206, "type": "Code" },
                 "code_00DF76": { "start": 57206, "end": 57230, "type": "Code" },
-                "code_00DF8E": { "start": 57230, "end": 57692, "type": "Code" },
+                "code_00DF8E": { "start": 57230, "end": 57308, "type": "Code" },
+                "code_list_00DFDC": { "start": 57308, "end": 57372, "type": "&Code" },
+                "code_list_00E01C": { "start": 57372, "end": 57436, "type": "&Code" },
+                "code_list_00E05C": { "start": 57436, "end": 57500, "type": "&Code" },
+                "code_list_00E09C": { "start": 57500, "end": 57564, "type": "&Code" },
+                "code_list_00E0DC": { "start": 57564, "end": 57628, "type": "&Code" },
+                "tile_shape_table": { "start": 57628, "end": 57692, "type": "Word" },
                 "code_00E15C": { "start": 57692, "end": 57768, "type": "Code" },
                 "code_00E1A8": { "start": 57768, "end": 57788, "type": "Code" },
                 "code_00E1BC": { "start": 57788, "end": 57840, "type": "Code" },
@@ -419,13 +440,14 @@
         "actor_spawn_lists_02": {
             "parts": {
                 "ActorSpawnLists02": { "start": 163840, "end": 166060, "type": "&spawn_list" },
-                "spawn_list_0288AC": { "start": 166060, "end": 196608, "type": "spawn_list" }
+                "spawn_list_0288AC": { "start": 166060, "end": 194936, "type": "spawn_list" }
             }
         },
         "actor_spawn_lists_03": {
             "parts": {
                 "ActorSpawnLists03": { "start": 229376, "end": 231596, "type": "&spawn_list" },
-                "spawn_list_0388AC": { "start": 231596, "end": 262144, "type": "spawn_list" }
+                "spawn_list_0388AC": { "start": 231596, "end": 260417, "type": "spawn_list" },
+                "byte_03F941": { "start": 260417, "end": 260418, "type": "Byte" }
             }
         },
         "actor_scripts_common": {
@@ -439,7 +461,7 @@
                 "code_04850F": { "start": 296207, "end": 296275, "type": "Code" },
                 "code_048553": { "start": 296275, "end": 296332, "type": "Code" },
                 "code_04858C": { "start": 296332, "end": 296897, "type": "Code" },
-                "code_0487C1": { "start": 296897, "end": 296958, "type": "Code" },
+                "ResumePlayerControl": { "start": 296897, "end": 296958, "type": "Code" },
                 "binary_0487FE": { "start": 296958, "end": 296988, "type": "&Code" },
                 "code_04881C": { "start": 296988, "end": 297132, "type": "Code" },
                 "code_0488AC": { "start": 297132, "end": 297425, "type": "Code" },
@@ -537,7 +559,7 @@
                 "code_04D530": { "start": 316720, "end": 316934, "type": "Code" },
                 "code_04D606": { "start": 316934, "end": 317066, "type": "Code" },
                 "code_04D68A": { "start": 317066, "end": 317121, "type": "Code" },
-                "code_04D6C1": { "start": 317121, "end": 317433, "type": "Code" },
+                "SetScriptOfActor0DF4": { "start": 317121, "end": 317433, "type": "Code" },
                 "code_04D7F9": { "start": 317433, "end": 317487, "type": "Code" },
                 "code_04D82F": { "start": 317487, "end": 317518, "type": "Code" },
                 "code_04D84E": { "start": 317518, "end": 318570, "type": "Code" },
@@ -595,7 +617,7 @@
                 "binary_04F73F": { "start": 325439, "end": 325567, "type": "&Code" },
                 "code_04F7BF": { "start": 325567, "end": 325966, "type": "Code" },
                 "byte_04F94E": { "start": 325966, "end": 325981, "type": "Byte" },
-                "code_04F95D": { "start": 325981, "end": 327680, "type": "Code" }
+                "code_04F95D": { "start": 325981, "end": 327552, "type": "Code" }
             }
         },
         "chunk_050000": {
@@ -818,8 +840,7 @@
                 "code_06FBA1": { "start": 457633, "end": 458059, "type": "Code" },
                 "code_06FD4B": { "start": 458059, "end": 458109, "type": "Code" },
                 "actor_header_06FD7D": { "start": 458109, "end": 458114, "type": "actor_header" },
-                "code_06FD82": { "start": 458114, "end": 458226, "type": "Code" },
-                "binary_06FDF2": { "start": 458226, "end": 458752, "type": "Binary" }
+                "code_06FD82": { "start": 458114, "end": 458226, "type": "Code" }
             }
         },
         "chunk_070000": {
@@ -854,7 +875,7 @@
                 "hdma_screens_078FD7": { "start": 495575, "end": 495582, "type": "hdma_entry_2" },
                 "code_078FDE": { "start": 495582, "end": 495968, "type": "Code" },
                 "code_079160": { "start": 495968, "end": 496025, "type": "Code" },
-                "code_079199": { "start": 496025, "end": 496317, "type": "Code" },
+                "PlayerActionCheck": { "start": 496025, "end": 496317, "type": "Code" },
                 "code_0792BD": { "start": 496317, "end": 496403, "type": "Code" },
                 "code_079313": { "start": 496403, "end": 496542, "type": "Code" },
                 "code_07939E": { "start": 496542, "end": 497829, "type": "Code" },
@@ -1302,7 +1323,7 @@
                 "text_08E04B": { "start": 581707, "end": 581765, "type": "Text" },
                 "code_08E085": { "start": 581765, "end": 581827, "type": "Code" },
                 "text_08E0C3": { "start": 581827, "end": 581857, "type": "Text" },
-                "code_08E0E1": { "start": 581857, "end": 581975, "type": "Code" },
+                "IdleWithSharedTalk": { "start": 581857, "end": 581975, "type": "Code" },
                 "code_08E157": { "start": 581975, "end": 582077, "type": "Code" },
                 "code_08E1BD": { "start": 582077, "end": 582084, "type": "Code" },
                 "text_08E1C4": { "start": 582084, "end": 582123, "type": "Text" },
@@ -3439,8 +3460,7 @@
                 "motion_entry_order_0DFD6C": { "start": 916844, "end": 916860, "type": "Byte" },
                 "motion_entry_ids_0DFD7C": { "start": 916860, "end": 916892, "type": "Word" },
                 "code_0DFD9C": { "start": 916892, "end": 917308, "type": "Code" },
-                "PlayerPoseScripts": { "start": 917308, "end": 917348, "type": "Code" },
-                "binary_0DFF64": { "start": 917348, "end": 917504, "type": "Binary" }
+                "PlayerPoseScripts": { "start": 917308, "end": 917348, "type": "Code" }
             }
         },
         "chunk_0E0000": {
@@ -3887,7 +3907,8 @@
         },
         "chunk_100000": {
             "parts": {
-                "word_100000": { "start": 1048576, "end": 1051390, "type": "Word" },
+                "word_100000": { "start": 1048576, "end": 1048578, "type": "Word" },
+                "map_meta_cmd_100002": { "start": 1048578, "end": 1051390, "type": "map_meta_cmd" },
                 "binary_100AFE": { "start": 1051390, "end": 1051393, "type": "Binary" },
                 "binary_107FFF": { "start": 1081343, "end": 1081344, "type": "Binary" }
             }
@@ -7644,8 +7665,12 @@
                 "song_table": { "start": 1702382, "end": 1702618, "type": "song_entry" },
                 "tile_boxes": { "start": 1702618, "end": 1702643, "type": "tile_box" },
                 "button_boxes": { "start": 1702643, "end": 1703162, "type": "button_box" },
-                "binary_19FCFA": { "start": 1703162, "end": 1703168, "type": "&Binary" },
-                "binary_19FD00": { "start": 1703168, "end": 1703936, "type": "Binary" }
+                "auto_walk_lists": { "start": 1703162, "end": 1703168, "type": "&Byte" },
+                "auto_walk_19FD00": { "start": 1703168, "end": 1703182, "type": "Byte" },
+                "auto_walk_19FD0E": { "start": 1703182, "end": 1703196, "type": "Byte" },
+                "auto_walk_19FD1C": { "start": 1703196, "end": 1703212, "type": "Byte" },
+                "walk_targets": { "start": 1703212, "end": 1703320, "type": "walk_target" },
+                "binary_19FD98": { "start": 1703320, "end": 1703389, "type": "Binary" }
             }
         },
         "map_flag_patches": {
@@ -7653,13 +7678,14 @@
             "parts": {
                 "MapFlagPatchLists": { "start": 1703936, "end": 1704450, "type": "&scene_flag_entry" },
                 "scene_flag_entry_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
-                "binary_1A09E0": { "start": 1706464, "end": 1706976, "type": "Binary" },
+                "map_flag_patch_bytes": { "start": 1706464, "end": 1706793, "type": "Binary" },
                 "binary_1A5D06": { "start": 1727750, "end": 1728000, "type": "Binary" }
             }
         },
         "chunk_1A8000": {
             "parts": {
-                "word_1A8000": { "start": 1736704, "end": 1741253, "type": "Word" },
+                "word_1A8000": { "start": 1736704, "end": 1736706, "type": "Word" },
+                "map_meta_cmd_1A8002": { "start": 1736706, "end": 1741253, "type": "map_meta_cmd" },
                 "binary_1A91C5": { "start": 1741253, "end": 1741256, "type": "Binary" },
                 "binary_1AFFF7": { "start": 1769463, "end": 1769472, "type": "Binary" }
             }
@@ -7682,7 +7708,8 @@
         },
         "chunk_1B0000": {
             "parts": {
-                "word_1B0000": { "start": 1769472, "end": 1774537, "type": "Word" },
+                "word_1B0000": { "start": 1769472, "end": 1769474, "type": "Word" },
+                "map_meta_cmd_1B0002": { "start": 1769474, "end": 1774537, "type": "map_meta_cmd" },
                 "binary_1B13C9": { "start": 1774537, "end": 1774540, "type": "Binary" },
                 "binary_1B7FF8": { "start": 1802232, "end": 1802240, "type": "Binary" }
             }
@@ -8039,7 +8066,8 @@
         },
         "chunk_2E0000": {
             "parts": {
-                "word_2E0000": { "start": 3014656, "end": 3017796, "type": "Word" },
+                "word_2E0000": { "start": 3014656, "end": 3014658, "type": "Word" },
+                "map_meta_cmd_2E0002": { "start": 3014658, "end": 3017796, "type": "map_meta_cmd" },
                 "binary_2E0C44": { "start": 3017796, "end": 3017799, "type": "Binary" },
                 "binary_2E7F75": { "start": 3047285, "end": 3047424, "type": "Binary" }
             }
@@ -8206,7 +8234,6 @@
         },
         "chunk_328000": {
             "parts": {
-                "binary_32DFE0": { "start": 3334112, "end": 3334764, "type": "Binary" },
                 "line_offset_table": { "start": 3334764, "end": 3334816, "type": "motion_entry" },
                 "word_32E2A0": { "start": 3334816, "end": 3334818, "type": "Word" },
                 "line_offset_steps_32E2A2": { "start": 3334818, "end": 3335410, "type": "motion_step" },
@@ -8285,7 +8312,6 @@
                 "word_33D122": { "start": 3395874, "end": 3395876, "type": "Word" },
                 "motion_steps_33D124": { "start": 3395876, "end": 3396100, "type": "motion_step" },
                 "word_33D204": { "start": 3396100, "end": 3396102, "type": "Word" },
-                "binary_33DEB2": { "start": 3399346, "end": 3399858, "type": "Binary" },
                 "motion_table_33EA22": { "start": 3402274, "end": 3402306, "type": "motion_entry" },
                 "word_33EA42": { "start": 3402306, "end": 3402308, "type": "Word" },
                 "motion_steps_33EA44": { "start": 3402308, "end": 3402468, "type": "motion_step" },
@@ -8303,7 +8329,6 @@
         },
         "chunk_348000": {
             "parts": {
-                "binary_3487F0": { "start": 3442672, "end": 3442958, "type": "Binary" },
                 "motion_table_34890E": { "start": 3442958, "end": 3442974, "type": "motion_entry" },
                 "word_34891E": { "start": 3442974, "end": 3442976, "type": "Word" },
                 "motion_steps_348920": { "start": 3442976, "end": 3443096, "type": "motion_step" },
@@ -8333,7 +8358,8 @@
         },
         "chunk_358000": {
             "parts": {
-                "word_358000": { "start": 3506176, "end": 3510270, "type": "Word" },
+                "word_358000": { "start": 3506176, "end": 3506178, "type": "Word" },
+                "map_meta_cmd_358002": { "start": 3506178, "end": 3510270, "type": "map_meta_cmd" },
                 "binary_358FFE": { "start": 3510270, "end": 3510273, "type": "Binary" },
                 "binary_35FFFF": { "start": 3538943, "end": 3538944, "type": "Binary" }
             }

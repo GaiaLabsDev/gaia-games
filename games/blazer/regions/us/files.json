@@ -38,12 +38,10 @@
         },
         "": {
             "menu_bg2_tiles": {"start":307200,"end":315392,"type":"Bitmap"},
-            "graphics_04D000": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
             "castle_dungeon_and_dock_bg_tiles": {"start":352665,"end":360156,"type":"Bitmap","compressed":true},
             "greenwood_and_marsh_bg_tiles_hi": {"start":373482,"end":376773,"type":"Bitmap","compressed":true},
             "animated_tile_strips": {"start":376832,"end":379489,"type":"Bitmap","compressed":true},
             "magic_effect_tiles": {"start":503808,"end":512000,"type":"Bitmap"},
-            "palette_07D000": {"start":512000,"end":512256,"type":"Palette"},
             "mountain_and_snow_sprite_tiles": {"start":563706,"end":570330,"type":"Bitmap","compressed":true},
             "mountain_snow_and_dock_corridor_bg_tiles_hi": {"start":589824,"end":596318,"type":"Bitmap","compressed":true},
             "castle_and_dreams_sprite_tiles": {"start":596318,"end":602570,"type":"Bitmap","compressed":true},
@@ -98,7 +96,9 @@
             "north_slope_and_summit_sprite_frames": {"start":500834,"end":503764,"type":"Spritemap","compressed":true},
             "lune_and_ice_field_sprite_frames": {"start":876360,"end":878381,"type":"Spritemap","compressed":true},
             "north_slope_and_summit_sprite_palette": {"start":1012466,"end":1012562,"type":"Palette"},
-            "lune_and_ice_field_sprite_palette": {"start":1012562,"end":1012658,"type":"Palette"}
+            "lune_and_ice_field_sprite_palette": {"start":1012562,"end":1012658,"type":"Palette"},
+            "shared_sprite_tiles": {"start":315392,"end":319203,"type":"Bitmap","compressed":true},
+            "magic_effect_palettes": {"start":512000,"end":512256,"type":"Palette"}
         }
     },
     "up_above": {

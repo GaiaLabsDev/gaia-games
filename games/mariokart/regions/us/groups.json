@@ -1,0 +1,21 @@
+{
+  "system": {
+    "prefix": "sy",
+    "description": "Boot, title and shared menus",
+    "scenes": {
+      "boot_logos": { "id": 1, "description": "Boot logo (Nintendo)" },
+      "title_screen": { "id": 2, "description": "Title screen: SUPER MARIO KART, PUSH B, © 1992 Nintendo" },
+      "mode_select": { "id": 3, "description": "1P GAME / 2P GAME menu" },
+      "game_select": { "id": 4, "description": "MARIO KART GP / TIME TRIAL menu" },
+      "class_select": { "id": 5, "description": "50cc CLASS / 100cc CLASS menu" },
+      "driver_select": { "id": 6, "description": "CHOOSE YOUR DRIVER screen (8 drivers)" }
+    }
+  },
+  "race": {
+    "prefix": "ra",
+    "description": "Race scenes",
+    "scenes": {
+      "mario_circuit": { "id": 7, "description": "Mario Circuit race, entered through 1P GP, 50cc, Mario" }
+    }
+  }
+}

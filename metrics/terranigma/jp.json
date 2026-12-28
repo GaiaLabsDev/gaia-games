@@ -2,9 +2,9 @@
   "format": 2,
   "game": "terranigma",
   "region": "jp",
-  "date": "2026-12-27",
-  "folder": "84d7a9a7a8fcb2e71a3b29afba972eb96e7af592",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "be9278905ea46e54f42d28e6a125835ae69e8e4f",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",
   "test": "pass",
@@ -219,5 +219,20 @@
     "................................................................................................................................",
     "................................................................................................................................",
     "................................................................................................................................"
-  ]
+  ],
+  "milestone": {
+    "ladder": "port",
+    "reached": "P1",
+    "next": "P2",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"P1","ok":true,"now":"eu is at M6 Linked, 0 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
+      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 133 labels)"},
+      {"id":"M8","ok":false,"now":"documented 0.0 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {}
+  }
 }

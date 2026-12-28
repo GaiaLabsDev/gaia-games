@@ -10,7 +10,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | HiROM FastROM, 2 MiB | HiROM FastROM, 2 MiB |
 | SHA-1 | `38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3` | `01bd54e220d5208433ecfdf0b9fa1a08b2260a89` |
 
-**State:** `us` passes the byte-exact test and is mapped, named and documented in full. `jp` passes the test too; its mapping is still in progress.
+**State:** both regions pass the byte-exact test, and nearly all of both is mapped. In `us` about three quarters of the labels have names; the documentation covers every code bank, but many routines still have no note of their own. In `jp` about two thirds of the labels have names, most of them those of `us`. What differs is in [docs/us-jp-differences.md](docs/us-jp-differences.md).
 
 `patches/us/` holds the shared changes a normal build applies (options menu, run button, equipment icons, new game plus and more), with their graphics as `.delta.json`.
 

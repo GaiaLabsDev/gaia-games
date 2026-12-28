@@ -1,3 +1,4 @@
 {
-    "actor_scripts_common": "Actor scripts that most scenes use: the spawn lists place actors with scripts in this bank in about 900 of the 1,110 scenes (local/terranigma/reports/scene-banks.txt). About half of the code lines here are COP commands, the rest plain 65816 that the scripts call.\nBinary parts left: scripts nothing typed points at yet."
+    "actor_scripts_common": "Actor scripts that most scenes use: the spawn lists place actors with scripts in this bank in about 900 of the 1,110 scenes (local/terranigma/reports/scene-banks.txt). About half of the code lines here are COP commands, the rest plain 65816 that the scripts call.\nBinary parts left: scripts nothing typed points at yet.",
+    "filler_04FF80": "128 bytes from binary_04FF71 to the end of bank 04: zeros with a few scattered bytes, and 16 mixed bytes at 04:FFF0 (10 30 00 49 00 80 62 48 ...), noise like the other bank ends. Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it; no label or long address in the code points into 04:FF80-FFFF."
 }

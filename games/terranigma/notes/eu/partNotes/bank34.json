@@ -1,5 +1,4 @@
 {
-    "binary_3487F0": "286 bytes of short records (01 02 00 00 04 E8 BD 00 FF F0 ...), the form of binary_32DFE0; the motion table motion_table_34890E follows. Not read by anything found.",
     "binary_3491C3": "BGR555 colours ($1CEF $7BDE $0428 ...) and $FF bytes, after the COP B0 tables. No reader found.",
     "motion_steps_348920": "Steps of the motion tracks of the table before: a frame count and a signed delta (motion_step). A track offset points at the word before its first step, so each track starts right after the end of the one before. A negative count ends a track; the word after it is the offset of the step to go on from, unless bit 7 of $0006 of the actor is set, which stops the track instead (code_00F31B).",
     "motion_steps_348B5C": "Steps of the motion tracks of the table before: a frame count and a signed delta (motion_step). A track offset points at the word before its first step, so each track starts right after the end of the one before. A negative count ends a track; the word after it is the offset of the step to go on from, unless bit 7 of $0006 of the actor is set, which stops the track instead (code_00F31B).",

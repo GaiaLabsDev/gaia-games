@@ -2,9 +2,9 @@
   "format": 2,
   "game": "robotrek",
   "region": "jp",
-  "date": "2026-12-27",
-  "folder": "906b0067de85afb53def553599d67ff7811ce0ee",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "888229b164ed408b0f784424de55b6d70c48c617",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",
@@ -440,5 +440,20 @@
     "vvvvvvvvvvvttvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
     "vvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvtvvvvttttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvdvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "port",
+    "reached": null,
+    "next": "M0",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":false,"now":"the byte-exact test fails"},
+      {"id":"P1","ok":false,"now":"us is at M6 Linked, 0 name(s) mean something else in the base, 314 bytes disputed"},
+      {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
+      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 11,848 labels)"},
+      {"id":"M8","ok":false,"now":"documented 0.0 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {}
+  }
 }

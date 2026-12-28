@@ -6,7 +6,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, ut
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
-import { commit, commitGame, gateProblems, keepBases, lastCommit, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
+import { commit, commitGame, gateProblems, keepBases, lastCommit, renameProblems, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
 import { BASE, baseOf, commitTruth, putResult } from '../scripts/truth.mjs';
 import { folderId, mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
@@ -165,6 +165,15 @@ test('a report that only differed by hand is measured again, and nothing is comm
     assert.deepEqual([git('status', '--porcelain'), lastCommit(root, 'one').commit], ['', made]);
 }));
 
+test('--change becomes a line of the commit message, before the trailers', () => repository(({ root, write, git }) => {
+    write('games/one/a.json', '2');
+    const said = [], options = { log: text => said.push(text), gate: () => passed, changes: ['The menu\n has names', 'Two'] };
+    assert.ok(commit(root, 'one', 'one us: m\n\nCo-Authored-By: X <x@example.invalid>', options));
+    assert.equal(git('log', '-1', '--format=%B').trim(), 'one us: m\n\nChange-one: The menu has names\nChange-one: Two\n\nCo-Authored-By: X <x@example.invalid>');
+    assert.equal(commit(root, 'one', 'again', options), null);
+    assert.match(said.join('\n'), /--change is not in a commit/);
+}));
+
 test('a metrics setback is refused until the changelog says why', () => repository(({ root, write, git }) => {
     const grouped = (verified) => ({ ...report(), verified: { bytes: verified, disputed: 0 }, groups: { system: { mapped: 5, verified } }, lists: { disputed: [] } });
     const log = () => {};
@@ -235,3 +244,22 @@ test('a paragraph goes before the trailers of a message', () => {
     assert.equal(withParagraph('a\n\nbody text', 'p'), 'a\n\nbody text\n\np');
     assert.equal(withParagraph('a', 'p'), 'a\n\np');
 });
+
+test('--renamed-from commits the deletion of the old id\'s folders with the new ones, and only once they are gone (demonscrest-F2)', () => repository(({ root, git, write }) => {
+    write('metrics/one/us.json', '{}'); git('add', 'metrics'); git('commit', '-qm', 'metrics');
+    const said = [], options = { log: text => said.push(text), gate: () => passed, renamedFrom: 'one' };
+    write('games/three/game.json', JSON.stringify({ id: 'three', regions: { us: { sha1: '0' } } })); write('games/three/a.json', '1');
+    assert.throws(() => commit(root, 'three', 'm', options), /file\(s\) of the old id are still there, such as games\/one\/a\.json/);
+    for (const f of ['games/one/game.json', 'games/one/a.json', 'metrics/one/us.json']) rmSync(join(root, f));
+    write('games/one/stray.json', 'x');
+    assert.throws(() => commit(root, 'three', 'm', options), /such as games\/one\/stray\.json/, 'a new file under the old id is no deletion');
+    rmSync(join(root, 'games/one'), { recursive: true });
+    assert.deepEqual(renameProblems(root, 'three', 'three'), ['--renamed-from names the game itself (three)']);
+    assert.match(renameProblems(root, 'three', 'nine')[0], /nothing to delete/);
+    write('games/two/a.json', '2');
+    const made = commit(root, 'three', 'three: renamed from one', options);
+    assert.deepEqual(git('show', '--no-renames', '--format=', '--name-only', made).trim().split('\n').sort(), ['games/one/a.json', 'games/one/game.json', 'games/three/a.json', 'games/three/game.json', 'metrics/one/us.json']);
+    assert.equal(git('ls-files', 'games/one', 'metrics/one').trim(), '');
+    assert.match(git('status', '--porcelain'), /games\/two\/a\.json/, 'another game stays out');
+    assert.match(said.join('\n'), /and the deletion of games\/one and metrics\/one/);
+}));

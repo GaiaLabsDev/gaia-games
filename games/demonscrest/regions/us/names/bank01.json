@@ -1,0 +1,15 @@
+{
+    "98304": "MapArea18Init",
+    "98424": "MapArea32Init",
+    "98461": "MapArea18Update",
+    "98467": "MapArea18HandlerTable",
+    "98601": "MapArea32Update",
+    "98630": "MapArea32HandlerTable",
+    "101833": "Call828777Wrapper",
+    "101955": "AreaObjectStateTable",
+    "101963": "AreaObjectStateHandlers",
+    "102125": "AreaObjectSubStateTable",
+    "102129": "AreaObjectSubStateHandlers",
+    "102258": "AreaObjectFinishTable",
+    "102260": "AreaObjectFinishHandler"
+}

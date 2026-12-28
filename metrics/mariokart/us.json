@@ -1,0 +1,109 @@
+{
+  "format": 2,
+  "game": "mariokart",
+  "region": "us",
+  "date": "2026-12-28",
+  "folder": "cbff44d90298b2038be252ae9bee2ded10d960ac",
+  "core": {"version":"1.1.1","build":"3ce80807"},
+  "rom": {"sha1":"47e103d8398cf5b7cbb42b95df3a3c270691163b","size":524288},
+  "stage": "setup",
+  "test": "pass",
+  "mapped": {"bytes":64,"of":524288,"binary":524208,"opaque":0,"arrays":0},
+  "rawBlocks": {
+    "min": 64,
+    "count": 16,
+    "bytes": 524208,
+    "inner": {"count":0,"bytes":0,"refs":0}
+  },
+  "verified": {"bytes":64,"byTrace":0,"byReference":0,"byCheck":64,"byReview":0,"byTwin":0,"disputed":0},
+  "twin": null,
+  "documented": {
+    "bytes": 0,
+    "of": 0,
+    "units": 0,
+    "ofUnits": 0,
+    "code": {"bytes":0,"of":0},
+    "data": {"bytes":0,"of":0},
+    "missing": {"name":0,"note":0,"thinNote":0,"comments":0},
+    "thin": 0,
+    "onlyName": 0,
+    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
+    "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
+    "named": {"labels":0,"of":16},
+    "described": {"blocks":0,"ofBlocks":16,"routines":0,"ofRoutines":0},
+    "reviewed": {"bytes":0,"people":0,"agents":0}
+  },
+  "agreement": null,
+  "groups": {
+    "system": {"bytes":524208,"mapped":0,"verified":0,"named":0,"of":16,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":0}
+  },
+  "lists": {
+    "disputed": [],
+    "unfit": [],
+    "conflicts": [],
+    "unreferencedData": [],
+    "unverified": [],
+    "rawBlocks": [
+      {"name":"binary_000000","at":0,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_010000","at":65536,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_018000","at":98304,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_020000","at":131072,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_028000","at":163840,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_030000","at":196608,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_038000","at":229376,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_040000","at":262144,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_048000","at":294912,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_050000","at":327680,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_058000","at":360448,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_060000","at":393216,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_068000","at":425984,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_070000","at":458752,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_078000","at":491520,"bytes":32768,"type":"Binary","kind":"binary"},
+      {"name":"binary_008000","at":32768,"bytes":32688,"type":"Binary","kind":"binary"}
+    ],
+    "rawInner": [],
+    "mixedFillers": [],
+    "undocumented": [],
+    "thinNotes": [],
+    "onlyName": []
+  },
+  "unreferenced": {"places":0,"bytes":0},
+  "unverified": {"places":0,"bytes":0},
+  "traces": [
+    "us-boot-race.json",
+    "us-boot-title.json"
+  ],
+  "reads": [
+    {"trace":"us-boot-race.json","counted":false,"bytes":0,"why":"it ran 26965 bytes that the map does not have as code, the first at offset 32768"},
+    {"trace":"us-boot-title.json","counted":false,"bytes":0,"why":"it ran 5941 bytes that the map does not have as code, the first at offset 32768"}
+  ],
+  "cells": [
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................",
+    "................................................................................................................................"
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M2",
+    "next": "M3",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: Original ROM reaches the title screen (SUPER MARIO KART, PUSH B, © 1992 Nintendo) at frame ~900; the rebuilt ROM (local/mariokart/rebuilt/us/mariokart-us.sfc, SHA-1 47e103d8... equal to the ROM) reaches the same title at frame 1246. Screenshots: local/mariokart/mesen/raw/screenshots/after_fw_fix_title.png, boot_title_f900.png, rebuilt_boot_title.png. Mesen server 0.9.0 with DSP-1B firmware; R1 withdrawn."},
+      {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/mariokart/walkthrough/research.md: sources (Data Crystal, superfamicom.org, SMK doc) and ROM checks (text encoding, strings, item table); games/mariokart/regions/us/groups.json: 7 scenes seen from power-on through the first Mario Circuit race (boot_logos, title_screen, mode_select, game_select, class_select, driver_select, mario_circuit), screenshots in local/mariokart/mesen/raw/screenshots/ and log boot_race.cdl."},
+      {"id":"M3","ok":false,"now":"2 trace(s), 0 bytes verified by a trace"},
+      {"id":"M4","ok":false,"now":"no trace yet; 26,965 executed bytes outside Code, in 5 part(s) (binary_008000 10,602, binary_018000 9,195, binary_058000 4,049); vectors still numbers: nativeNmi, nativeIrq, emulationCop"},
+      {"id":"M5","ok":false,"now":"Mapped 0.0 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M6","ok":true,"now":"accuracy 100.0 %"},
+      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 16 labels)"},
+      {"id":"M8","ok":false,"now":"documented 0.0 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"Original ROM reaches the title screen (SUPER MARIO KART, PUSH B, © 1992 Nintendo) at frame ~900; the rebuilt ROM (local/mariokart/rebuilt/us/mariokart-us.sfc, SHA-1 47e103d8... equal to the ROM) reaches the same title at frame 1246. Screenshots: local/mariokart/mesen/raw/screenshots/after_fw_fix_title.png, boot_title_f900.png, rebuilt_boot_title.png. Mesen server 0.9.0 with DSP-1B firmware; R1 withdrawn."},"researched":{"date":"2026-12-28","evidence":"local/mariokart/walkthrough/research.md: sources (Data Crystal, superfamicom.org, SMK doc) and ROM checks (text encoding, strings, item table); games/mariokart/regions/us/groups.json: 7 scenes seen from power-on through the first Mario Circuit race (boot_logos, title_screen, mode_select, game_select, class_select, driver_select, mario_circuit), screenshots in local/mariokart/mesen/raw/screenshots/ and log boot_race.cdl."}}
+  }
+}

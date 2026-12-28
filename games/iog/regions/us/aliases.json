@@ -1,5 +1,5 @@
 {
-  "unreleased": {
+  "1.1.0": {
     "DeinterleavePlanarTiles": "LoadMode7Pixels",
     "InterleaveTilesPriority": "ConvertTilesToMode7Pixels",
     "Load4bppPage": "DmaToVramHighBytes",

@@ -1,0 +1,84 @@
+{
+    "system": {
+        "chunk_000000": {
+            "parts": {
+                "binary_000000": { "start": 0, "end": 32768, "type": "Binary" }
+            }
+        },
+        "chunk_008000": {
+            "parts": {
+                "binary_008000": { "start": 32768, "end": 65456, "type": "Binary" }
+            }
+        },
+        "chunk_010000": {
+            "parts": {
+                "binary_010000": { "start": 65536, "end": 98304, "type": "Binary" }
+            }
+        },
+        "chunk_018000": {
+            "parts": {
+                "binary_018000": { "start": 98304, "end": 131072, "type": "Binary" }
+            }
+        },
+        "chunk_020000": {
+            "parts": {
+                "binary_020000": { "start": 131072, "end": 163840, "type": "Binary" }
+            }
+        },
+        "chunk_028000": {
+            "parts": {
+                "binary_028000": { "start": 163840, "end": 196608, "type": "Binary" }
+            }
+        },
+        "chunk_030000": {
+            "parts": {
+                "binary_030000": { "start": 196608, "end": 229376, "type": "Binary" }
+            }
+        },
+        "chunk_038000": {
+            "parts": {
+                "binary_038000": { "start": 229376, "end": 262144, "type": "Binary" }
+            }
+        },
+        "chunk_040000": {
+            "parts": {
+                "binary_040000": { "start": 262144, "end": 294912, "type": "Binary" }
+            }
+        },
+        "chunk_048000": {
+            "parts": {
+                "binary_048000": { "start": 294912, "end": 327680, "type": "Binary" }
+            }
+        },
+        "chunk_050000": {
+            "parts": {
+                "binary_050000": { "start": 327680, "end": 360448, "type": "Binary" }
+            }
+        },
+        "chunk_058000": {
+            "parts": {
+                "binary_058000": { "start": 360448, "end": 393216, "type": "Binary" }
+            }
+        },
+        "chunk_060000": {
+            "parts": {
+                "binary_060000": { "start": 393216, "end": 425984, "type": "Binary" }
+            }
+        },
+        "chunk_068000": {
+            "parts": {
+                "binary_068000": { "start": 425984, "end": 458752, "type": "Binary" }
+            }
+        },
+        "chunk_070000": {
+            "parts": {
+                "binary_070000": { "start": 458752, "end": 491520, "type": "Binary" }
+            }
+        },
+        "chunk_078000": {
+            "parts": {
+                "binary_078000": { "start": 491520, "end": 524288, "type": "Binary" }
+            }
+        }
+    }
+}

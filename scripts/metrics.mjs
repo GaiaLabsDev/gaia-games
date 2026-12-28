@@ -18,7 +18,9 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readd
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import * as api from '@gaialabs/analysis';
 import { folderId, mustPass } from './results.mjs';
+import { localDir } from './local.mjs';
 import { toolState } from './tools.mjs';
 import { childEnv, span } from './timings.mjs';
 
@@ -38,6 +40,8 @@ export const numbersOf = r => ({
     reviewedByPeople: r.documented.reviewed.people, reviewedByAgents: r.documented.reviewed.agents,
     // format 2: bytes in documented units, of the mapped bytes without the header
     documented: r.documented.bytes, documentedOf: r.documented.of,
+    // since 2026-12-28: the milestone reached (core guide 04, "Order of work"); not in reports from before
+    ...(r.milestone ? { milestone: r.milestone.reached } : {}),
 });
 
 /** A share in percent. Never 100.0 or 0.0 for what is only close to it */
@@ -114,7 +118,8 @@ const jsonLines = value => `{\n${Object.entries(value).map(([key, v]) => {
 }).join(',\n')}\n}\n`;
 
 /** Writes the report, and an entry of the history when a number changed */
-export function writeReport(root, report) {
+export function writeReport(root, report, { drop = null } = {}) {
+    report = withKeptEvidence(readReport(root, report.game, report.region), report, drop);
     const { game, region } = report, entries = readHistory(root, game, region), numbers = numbersOf(report);
     const { date: _d, folder: _f, ...last } = entries.at(-1) ?? {};
     mkdirSync(join(root, 'metrics', game), { recursive: true });
@@ -124,16 +129,32 @@ export function writeReport(root, report) {
     writeFileSync(join(root, historyPath(game, region)), jsonLines({ format: 1, game, region, entries }));
 }
 
+/**
+ * The report with the evidence of `npm run milestone` that the report before it holds and it does not: gaia-analysis
+ * carries it over itself, from the report on disk; this keeps it also when the report was measured elsewhere
+ */
+export function withKeptEvidence(before, report, drop = null) {
+    const kept = before?.milestone?.evidence, m = report.milestone;
+    if (!kept || !m || !api.withEvidence) return report;
+    let now = m;
+    for (const [kind, e] of Object.entries(kept)) if (kind !== drop && !now.evidence?.[kind]) now = api.withEvidence(now, kind, e, report.date);
+    if (now === m) return report;
+    // since the report before, while the milestone is the same
+    return { ...report, milestone: { ...now, since: before.milestone.reached === now.reached ? before.milestone.since : now.since } };
+}
+
 const analysis = root => join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 
 /**
  * Measures the extract that `npm test` just made. { report, out } or { report: null, why, out }. `tools`: the repository
  * whose node_modules has the tools, when `root` is another one (a made-up game of a test)
  */
-export function measure(root, id, region, { test, top, tools = root } = {}) {
-    const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), json = join(dir, 'report.json');
+export function measure(root, id, region, { test, top, tools = root, sanity = null } = {}) {
+    const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), json = join(dir, 'report.json'), counts = join(dir, 'sanity.json');
+    // the counts of audit --sanity settle M4 and M5 of the milestone; tools without milestones do not know the option
+    const withSanity = sanity && api.sanityFacts ? (writeFileSync(counts, JSON.stringify(sanity)), [`--sanity=${counts}`]) : [];
     try {
-        const run = span('analysis metrics', () => spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : [])], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
+        const run = span('analysis metrics', () => spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : []), ...withSanity], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
         const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
         if (run.status !== 0 || !existsSync(json)) return { report: null, out, why: /Unknown command|Cannot find module/i.test(out) ? 'these tools do not have it yet' : /is missing|is incomplete|no \.asm files/.test(out) ? 'no complete extract' : null };
         const { core } = span('tool state', () => toolState(tools));
@@ -164,7 +185,8 @@ export function testAndMeasure(root, id, only, { top, quiet = false, json = null
             const file = join(dir, `${region}.json`), run = span('byte-exact test', () => spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, region, `--results=${file}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
-            const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top });
+            // the counts of audit --sanity of the last commit: npm run metrics does not count them again
+            const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top, sanity: lastSanity(root, id, region) });
             if (!report) throw new Error(`${id} ${region}: ${out.trim()}${state === 'PASS' ? '' : `\nThe byte-exact test before it: ${`${run.stdout}${run.stderr}`.trim().split('\n').at(-1)}`}`);
             if (!quiet) console.log(`${out.trimEnd()}\n  Byte-exact test: ${state}`);
             if (json) {
@@ -178,6 +200,11 @@ export function testAndMeasure(root, id, only, { top, quiet = false, json = null
     } finally { rmSync(dir, { recursive: true, force: true }); }
     if (!reports.length) throw new Error(only ? `${only} is not a region of ${id}` : `no ROM of ${id} is set in .env.local`);
     return reports;
+}
+
+/** What the last `npm run commit` kept of the counts of audit --sanity of a region, or null */
+export function lastSanity(root, id, region) {
+    try { return JSON.parse(readFileSync(join(localDir(root, id), 'last-commit.json'), 'utf-8')).sanity?.[region] ?? null; } catch { return null; }
 }
 
 export const gamesIn = root => readdirSync(join(root, 'games')).filter(id => existsSync(join(root, 'games', id, 'game.json'))).sort();

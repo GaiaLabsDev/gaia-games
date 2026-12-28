@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { changelogWith, folderId, nextVersion, refusal, release, releasedAliases, releaseStates, reportProblems, tag } from '../scripts/release.mjs';
+import { explained } from '../scripts/metrics.mjs';
+import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, showNotes, tag, unreleased } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -72,7 +73,8 @@ test('a release tests, measures and commits; a region that passed once must pass
     const measureRegion = (_root, game, region, { test: result }) => ({ report: {
         game, region, date: '2026-12-26', folder: folderId(root, 'demo'), stage: 'started', test: result, rom: { sha1: ROM }, mapped: {}, verified: {}, documented: { named: {}, described: {}, reviewed: {} },
     } });
-    const run = (step, us, jp, dryRun = false) => release(root, 'demo', step, dryRun, { ...tools, measureRegion, test: () => [{ region: 'us', state: us }, { region: 'jp', state: jp }] });
+    let internal = false;
+    const run = (step, us, jp, dryRun = false) => release(root, 'demo', step, dryRun, { ...tools, internal, measureRegion, test: () => [{ region: 'us', state: us }, { region: 'jp', state: jp }] });
 
     const clean = () => { assert.equal(git('status', '--porcelain'), ''); assert.equal(git('diff', '--cached', '--name-only'), ''); };
     await run('minor', 'PASS', 'MAY FAIL', true);
@@ -84,6 +86,8 @@ test('a release tests, measures and commits; a region that passed once must pass
     assert.equal(json('metrics/demo/us.json').folder, folderId(root, 'demo'), 'the metrics name the released folder');
     assert.deepEqual(await reportProblems(root, 'demo'), []);
 
+    await assert.rejects(run('minor', 'PASS', 'PASS'), /nothing says what changes in demo/);
+    clean(); internal = true;
     await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did at an earlier commit/);
     clean();
     await run('minor', 'PASS', 'PASS');
@@ -104,12 +108,59 @@ test('a refusal of npm says why', () => {
 test('versions and changelog', () => {
     assert.deepEqual(['patch', 'minor', 'major', '2.5.0', undefined].map(s => nextVersion('1.2.3', s)), ['1.2.4', '1.3.0', '2.0.0', '2.5.0', '1.2.3']);
     assert.throws(() => nextVersion('1.2.3', 'big'), /not patch/);
-    const first = changelogWith(undefined, '1.0.0', '2026-12-24', [], ['jp']);
+    const first = changelogWith(undefined, '1.0.0', '2026-12-24', ['First release'], ['jp']);
     assert.match(first, /^# Changelog\n\n## 1\.0\.0 \(2026-12-24\)\n\nThe byte-exact test does not pass yet: jp\..*\n\n- First release/);
     const second = changelogWith(first, '1.1.0', '2027-01-02', ['Name the menu'], []);
     assert.match(second, /^# Changelog\n\n## 1\.1\.0 \(2027-01-02\)\n\n- Name the menu\n\n## 1\.0\.0/);
-    assert.equal(changelogWith(second, '1.1.0', '2027-01-03', ['x'], []), second);
+    assert.equal(changelogWith(second, '1.1.0', '2027-01-03', [], []), second);
+    assert.match(changelogWith(second, '1.1.0', '2027-01-03', ['x'], []), /\n\n- Name the menu\n- x\n\n## 1\.0\.0/);   // released again before npm had it
     assert.match(changelogWith('# Changelog\n\n## Unreleased\n\n- By hand\n', '1.2.0', '2027-02-01', ['x'], []), /## 1\.2\.0 \(2027-02-01\)\n\n- By hand\n$/);
+});
+
+test('the reasons for metrics stay in the changelog, but not in the text of a version', () => {
+    const log = '# Changelog\n\n## Unreleased\n\n- Metrics us: the font was typed as code\n  by mistake\n- Metrics jp: a table was no table\n\n## 1.0.0 (2026-12-24)\n\n- Start\n';
+    assert.equal(unreleased(log).text, '');
+    assert.throws(() => notesFor('demo', '1.1.0', log, { first: false, notes: [], silent: [] }), /nothing says/);
+    const first = changelogWith(log, '1.1.0', '2027-01-02', ['Named'], []);
+    assert.equal(first, '# Changelog\n\n## 1.1.0 (2027-01-02)\n\n- Named\n\n## 1.0.0 (2026-12-24)\n\n- Start\n\n## Metrics\n\n### 1.1.0\n\n- Metrics us: the font was typed as code\n  by mistake\n- Metrics jp: a table was no table\n');
+    assert.ok(explained(first, '# Changelog\n', 'us') && explained(first, '# Changelog\n', 'jp'), 'a pull request to main still finds them');
+    const second = changelogWith(first.replace('## 1.1.0', '## Unreleased\n\n- By hand\n- Metrics us: one more wrong table\n\n## 1.1.0'), '1.2.0', '2027-02-01', ['not used'], []);
+    assert.match(second, /^# Changelog\n\n## 1\.2\.0 \(2027-02-01\)\n\n- By hand\n\n## 1\.1\.0[\s\S]*## Metrics\n\n### 1\.2\.0\n\n- Metrics us: one more wrong table\n\n### 1\.1\.0\n/);
+    assert.ok(!second.includes('not used'));
+});
+
+test('change notes come from the commits since the last release of the game', t => {
+    assert.deepEqual(changeNotes('m\n\nChange-demo: One\n  goes on\nChange-other: Two\n\nCo-Authored-By: A <a@x>', 'demo'), ['One goes on']);
+    const { root, write, git } = repository(t);
+    const commit = (path, message) => { write(path, message); git('add', '.'); git('commit', '-qm', message); };
+    commit('games/demo/a.json', 'old\n\nChange-demo: Old');
+    assert.equal(notesSince(root, 'demo').first, true);
+    commit('releases/demo.json', 'Release demo 1.0.0');
+    for (let i = 0; i < 12; i++) commit('games/demo/a.json', `quiet ${i}`);
+    assert.throws(() => notesFor('demo', '1.1.0', '', notesSince(root, 'demo')), /12 commits, none with a note:\n {4}\w+ quiet 11[\s\S]*and 2 more[\s\S]*--internal/);
+    commit('games/demo/a.json', 'step\n\nChange-demo: The menu has names');
+    const { notes, silent } = notesSince(root, 'demo'), said = [];
+    assert.deepEqual([notes, silent.length], [['The menu has names'], 12]);
+    showNotes(root, ['demo'], text => said.push(text));
+    assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}12 commits without a note:/);
+});
+
+test('a release is due for a region that passes at last, enough notes, an old note or a text that is ready', t => {
+    const { root, write, git, report } = repository(t), day = 86_400_000;
+    const commit = message => { git('add', '.'); git('commit', '-qm', message, '--allow-empty'); };
+    commit('start');
+    assert.equal(releaseDue(root, 'demo'), null, 'the first release is by hand');
+    report(); commit('Release demo 1.1.0');
+    commit('quiet'); assert.equal(releaseDue(root, 'demo'), null);
+    commit('a\n\nChange-demo: One'); assert.equal(releaseDue(root, 'demo'), null);
+    assert.match(releaseDue(root, 'demo', Date.now() + 15 * day).join(), /^a change note from \d{4}-\d\d-\d\d$/);
+    for (const n of ['Two', 'Three', 'Four', 'Five']) commit(`b\n\nChange-demo: ${n}`);
+    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0: release due (5 change notes)']);
+    write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Metrics us: a table was no table\n');
+    assert.deepEqual(releaseDue(root, 'demo'), ['5 change notes'], 'the reasons for metrics are no text');
+    write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Text\n');
+    for (const region of ['us', 'jp']) write(`metrics/demo/${region}.json`, { format: 1, game: 'demo', region, test: 'pass' });
+    assert.deepEqual(releaseDue(root, 'demo'), ['jp passes the byte-exact test for the first time', 'its text is ready', '5 change notes']);
 });
 
 test('a release puts the renames since the last one under its version', () => {

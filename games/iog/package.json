@@ -1,6 +1,6 @@
 {
   "name": "@gaialabs/iog-baserom",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Map of Illusion of Gaia and Gaia Gensouki for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",
   "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],

@@ -1,5 +1,5 @@
 {
     "actor_gfx_records_2": "Actor graphics records of the second spawn table, the same layout as actor_gfx_records. Up to $03:F941.",
     "ActorSpawnLists03": "1110 pointers by scene index to the actor spawn lists in this bank, used when the entry in ActorSpawnLists02 is 0. Same list format.",
-    "binary_03F941": "10 bytes that repeat the tail of the last record (CE 04 02 08 30 30 10 5B 1E C7), then 1,717 bytes up to the end of the bank, 99 of them not zero, scattered. Noise like the other bank ends; no reader."
+    "byte_03F941": "One byte after the last actor_gfx record of bank 03 (actor_gfx_03F92C). eu-full-play.json and eu-warp-play.json read it along with that record (their reads run 03:F882-F941), most likely as the high half of a 16-bit read of the last byte of the record; its value CE is the first of 10 bytes that repeat the tail of that record."
 }

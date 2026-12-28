@@ -1,9 +1,12 @@
 {
+    "296897": "ResumePlayerControl",
     "303401": "start_actor_header",
     "303406": "StartActorInit",
     "303935": "PoseLoopsSpriteSet1",
+    "317121": "SetScriptOfActor0DF4",
     "319107": "text_04DE83",
     "319191": "PoseLoopsSpriteSet6",
     "320584": "PlayerAnimLoopsByFacing",
+    "324659": "StopAfter16Frames",
     "326726": "player_anim_loop_by_facing"
 }

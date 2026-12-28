@@ -2,9 +2,9 @@
   "format": 2,
   "game": "blazer",
   "region": "us",
-  "date": "2026-12-27",
-  "folder": "2072e73fe38e099af3111636f7d8f7baf2dd9006",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "291c0428a9e342c2ee1c6a963e837364818fd2e9",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -18,15 +18,15 @@
   "verified": {"bytes":1037216,"byTrace":31754,"byReference":988882,"byCheck":11959,"byReview":4621,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1031348,
+    "bytes": 1035415,
     "of": 1039063,
-    "units": 6104,
+    "units": 6106,
     "ofUnits": 6130,
     "code": {"bytes":89535,"of":89556},
-    "data": {"bytes":941813,"of":949507},
-    "missing": {"name":16,"note":18,"thinNote":2,"comments":0},
+    "data": {"bytes":945880,"of":949507},
+    "missing": {"name":14,"note":18,"thinNote":2,"comments":0},
     "thin": 2,
-    "onlyName": 6,
+    "onlyName": 4,
     "through": {"pieces":712,"leaves":1085,"records":490,"texts":595,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":6062,"of":6100},
@@ -63,7 +63,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":15166},
     "st_elles": {"bytes":15023,"mapped":14959,"verified":14959,"named":534,"of":543,"noted":452,"routines":452,"reviewed":0,"parts":78,"unnamedRefs":117,"documented":14939},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":36689},
-    "system": {"bytes":275334,"mapped":268726,"verified":267956,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":11,"parts":184,"unnamedRefs":1835,"documented":264623},
+    "system": {"bytes":275334,"mapped":268726,"verified":267956,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":11,"parts":184,"unnamedRefs":1835,"documented":268690},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":19727},
     "underground_castle": {"bytes":18711,"mapped":18711,"verified":18711,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":18711},
     "up_above": {"bytes":80998,"mapped":80998,"verified":80998,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":47,"unnamedRefs":0,"documented":78053},
@@ -254,8 +254,6 @@
       {"name":"filler_bank1F_end","bytes":867,"counted":true,"traces":["us-play.json","us-warp-run.json","us-warp-run-410.json"],"why":"no run and no read in us-play.json, us-warp-run.json, us-warp-run-410.json"}
     ],
     "undocumented": [
-      {"name":"palette_07D000","at":512000,"bytes":256,"why":"no name of its own","refs":8},
-      {"name":"graphics_04D000","at":315392,"bytes":3811,"why":"no name of its own","refs":2},
       {"name":"mc_npc_singer_theater_harp_text_024676","at":149110,"bytes":296,"why":"no name of its own; no part note","refs":2},
       {"name":"se_obj_worm_burst","at":16968,"bytes":20,"why":"the note holds a placeholder (\"not known\")","refs":2},
       {"name":"gw_npc_deer_master_emblems_text_01C043","at":114755,"bytes":15,"why":"no name of its own; no part note","refs":2},
@@ -286,8 +284,6 @@
       {"name":"we_enemy_static_hazard","at":1044133,"bytes":1,"why":"the note holds a placeholder (\"not clear\")","refs":1}
     ],
     "onlyName": [
-      {"name":"palette_07D000","at":512000,"bytes":256,"why":"no name of its own","refs":8},
-      {"name":"graphics_04D000","at":315392,"bytes":3811,"why":"no name of its own","refs":2},
       {"name":"up_above_unnamed_10_sprite_frames_0D4F46","at":872262,"bytes":2056,"why":"no name of its own","refs":1},
       {"name":"up_above_unnamed_10_sprite_frames_0F0CEE","at":986350,"bytes":633,"why":"no name of its own","refs":1},
       {"name":"up_above_unnamed_11_bg_palette_0F3D0B","at":998667,"bytes":224,"why":"no name of its own","refs":1},
@@ -323,5 +319,28 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M8",
+    "next": "M9",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-26/27: the rebuilt US ROM (byte-exact) and the free build boot in GaiaMesen to the title, file select, name entry and the Trial Room; the free build follows the original warp run scene for scene (67 scenes to frame 60500, local/blazer/reports/warp-runs/seq-orig-us.txt), and the move test (34 blocks moved) too."},
+      {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/blazer/walkthrough/research.md: the GameFAQs guide by KeyBlade999 (cited, converted in local/blazer/walkthrough), the crosswalk to ROM labels, games/blazer/docs/areas-and-scenes.md; groups.json has all 97 scenes with ids (area << 8 | scene), the boot scenes in up_above and the Grass Valley front end."},
+      {"id":"M3","ok":true,"now":"3 trace(s), 26,877 code bytes ran, 31,754 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 99.1 %, 0 bytes disputed, wrong not counted"},
+      {"id":"M6","ok":true,"now":"accuracy 99.7 %"},
+      {"id":"M7","ok":true,"now":"named 99.4 % (6,062 of 6,100 labels)"},
+      {"id":"M8","ok":true,"now":"documented 99.6 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
+    ],
+    "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-26/27: the rebuilt US ROM (byte-exact) and the free build boot in GaiaMesen to the title, file select, name entry and the Trial Room; the free build follows the original warp run scene for scene (67 scenes to frame 60500, local/blazer/reports/warp-runs/seq-orig-us.txt), and the move test (34 blocks moved) too."},"researched":{"date":"2026-12-28","evidence":"local/blazer/walkthrough/research.md: the GameFAQs guide by KeyBlade999 (cited, converted in local/blazer/walkthrough), the crosswalk to ROM labels, games/blazer/docs/areas-and-scenes.md; groups.json has all 97 scenes with ids (area << 8 | scene), the boot scenes in up_above and the Grass Valley front end."}}
+  }
 }

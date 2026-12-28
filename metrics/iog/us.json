@@ -2,9 +2,9 @@
   "format": 2,
   "game": "iog",
   "region": "us",
-  "date": "2026-12-27",
-  "folder": "91086ec4389478c2e56d9e6124d7f9f8a456de47",
-  "core": {"version":"1.1.1","build":"6347c4c1"},
+  "date": "2026-12-28",
+  "folder": "12d5b349d8b7fc24c6169d25a9d6ecb66564a308",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -617,5 +617,28 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
-  ]
+  ],
+  "milestone": {
+    "ladder": "base",
+    "reached": "M6",
+    "next": "M7",
+    "since": "2026-12-28",
+    "rungs": [
+      {"id":"M0","ok":true,"now":"the byte-exact test passes"},
+      {"id":"M1","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
+      {"id":"M3","ok":true,"now":"3 trace(s), 43,617 code bytes ran, 50,331 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 99.5 %, 0 bytes disputed, wrong not counted"},
+      {"id":"M6","ok":true,"now":"accuracy 99.3 %"},
+      {"id":"M7","ok":false,"now":"named 72.6 % (9,680 of 13,325 labels)"},
+      {"id":"M8","ok":false,"now":"documented 18.0 %"},
+      {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
+    ],
+    "evidence": {}
+  }
 }
