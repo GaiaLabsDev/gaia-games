@@ -1525,7 +1525,11 @@
             "filler_03F942": {"start":260418,"end":262144,"type":"Filler"},
             "filler_06FDF2": {"start":458226,"end":458752,"type":"Filler"},
             "filler_0DFF64": {"start":917348,"end":917504,"type":"Filler"},
-            "filler_04FF80": {"start":327552,"end":327680,"type":"Filler"}
+            "filler_04FF80": {"start":327552,"end":327680,"type":"Filler"},
+            "packed_32DFE0": {"start":3334112,"end":3334764,"type":"PackedMap"},
+            "packed_33DEB2": {"start":3399346,"end":3399858,"type":"PackedMap"},
+            "packed_3487F0": {"start":3442672,"end":3442816,"type":"PackedMap"},
+            "packed_348880": {"start":3442816,"end":3442958,"type":"PackedMap"}
         }
     },
     "sound": {

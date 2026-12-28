@@ -8234,7 +8234,6 @@
         },
         "chunk_328000": {
             "parts": {
-                "binary_32DFE0": { "start": 3334112, "end": 3334764, "type": "Binary" },
                 "line_offset_table": { "start": 3334764, "end": 3334816, "type": "motion_entry" },
                 "word_32E2A0": { "start": 3334816, "end": 3334818, "type": "Word" },
                 "line_offset_steps_32E2A2": { "start": 3334818, "end": 3335410, "type": "motion_step" },
@@ -8313,7 +8312,6 @@
                 "word_33D122": { "start": 3395874, "end": 3395876, "type": "Word" },
                 "motion_steps_33D124": { "start": 3395876, "end": 3396100, "type": "motion_step" },
                 "word_33D204": { "start": 3396100, "end": 3396102, "type": "Word" },
-                "binary_33DEB2": { "start": 3399346, "end": 3399858, "type": "Binary" },
                 "motion_table_33EA22": { "start": 3402274, "end": 3402306, "type": "motion_entry" },
                 "word_33EA42": { "start": 3402306, "end": 3402308, "type": "Word" },
                 "motion_steps_33EA44": { "start": 3402308, "end": 3402468, "type": "motion_step" },
@@ -8331,7 +8329,6 @@
         },
         "chunk_348000": {
             "parts": {
-                "binary_3487F0": { "start": 3442672, "end": 3442958, "type": "Binary" },
                 "motion_table_34890E": { "start": 3442958, "end": 3442974, "type": "motion_entry" },
                 "word_34891E": { "start": 3442974, "end": 3442976, "type": "Word" },
                 "motion_steps_348920": { "start": 3442976, "end": 3443096, "type": "motion_step" },

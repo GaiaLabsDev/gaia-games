@@ -1,6 +1,5 @@
 {
     "binary_337FFE": "2 bytes of $00.",
-    "binary_33DEB2": "512 bytes of short records (03 02 00 00 0C 00 7E FF F8 ...), the form of binary_32DFE0.",
     "binary_33FFE6": "The last 26 bytes before $34:0000, after the last item of the half bank, ending in 00 00 00 0C. Nothing found reads them; leftovers of an earlier build or padding.",
     "motion_steps_33C45A": "Steps of the motion tracks of the table before: a frame count and a signed delta (motion_step). A track offset points at the word before its first step, so each track starts right after the end of the one before. A negative count ends a track; the word after it is the offset of the step to go on from, unless bit 7 of $0006 of the actor is set, which stops the track instead (code_00F31B).",
     "motion_steps_33CE6C": "Steps of the motion tracks of the table before: a frame count and a signed delta (motion_step). A track offset points at the word before its first step, so each track starts right after the end of the one before. A negative count ends a track; the word after it is the offset of the step to go on from, unless bit 7 of $0006 of the actor is set, which stops the track instead (code_00F31B).",
