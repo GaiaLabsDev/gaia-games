@@ -1,0 +1,8 @@
+{
+    "98304": "MapArea18Init",
+    "98424": "MapArea32Init",
+    "98461": "MapArea18Update",
+    "98467": "MapArea18HandlerTable",
+    "98601": "MapArea32Update",
+    "98630": "MapArea32HandlerTable"
+}

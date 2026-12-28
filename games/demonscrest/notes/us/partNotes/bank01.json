@@ -1,0 +1,6 @@
+{
+    "MapArea18Init": "Map area 18 setup: switches NMI and the screen off, resets through $808AD9 with Y=$00 and Y=$14, calls $80A494 and $808918, restores D, turns NMI back on with $B1, sets camera $00C4=$002C and $00C6=$00B5, sets cgadsubShadow=$91, sets the red/green/blue color components to 6 or 3 when $0EB9 is 8, reads a pointer from $97D0,Y and copies 32 bytes from $99A900,X into $0340.",
+    "MapArea18Update": "Map area 18 per-frame hook: calls the handler selected by DP $00 through MapArea18HandlerTable and returns. Handlers adjust a timer and $00, fade the three color components, change cgadsubShadow/cgwselShadow, set $0087=$04 and tmShadow, call $84BD74 and $BE86B5, and set $0EA9 when the brightness reaches zero.",
+    "MapArea32Init": "Map area 32 setup: sets camera X $00C4 and $00C0 to $0008, DP $03=$1F, color components $1F, cgadsubShadow=$81 and tmShadow=$01.",
+    "MapArea32Update": "Map area 32 per-frame hook: calls the handler selected by DP $00 through MapArea32HandlerTable, then loads $0000/$0002/$0004 from DP $03, sets X=$1000 and jumps to code_00218D. Handlers count down timers, fade color components, set tmShadow/tsShadow and cgwselShadow, call $BE86C5, and jump to $BE8211 when the screen brightness low nibble is zero."
+}

@@ -28,6 +28,8 @@
     "12551": "AreaUpdateDefaultStub",
     "12556": "AreaUpdateArea11Stub",
     "12561": "AreaUpdateArea1EStub",
+    "13774": "MapAreaInitHookTable",
+    "13930": "MapAreaUpdateHookTable",
     "14753": "FadeBrightnessIn1",
     "14773": "FadeBrightnessIn2",
     "14799": "FadeBrightnessIn5",

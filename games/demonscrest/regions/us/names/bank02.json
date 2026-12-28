@@ -1,4 +1,13 @@
 {
+    "131072": "MapArea1Init",
+    "131150": "LoadMapPalette",
+    "131164": "MapArea1Update",
+    "131183": "MapArea1HandlerTable",
+    "131185": "MapArea1UpdateHandler",
+    "131472": "UpdateMapAreaRow",
+    "146104": "MixMapAreaState",
+    "146804": "ResetMapAreaState",
+    "146944": "MapArea2Init",
     "163840": "Mode7EffectInit",
     "164019": "Mode7EffectBuild",
     "170833": "QueueAreaVramDma",
