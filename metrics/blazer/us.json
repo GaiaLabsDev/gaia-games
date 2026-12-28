@@ -3,8 +3,8 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-28",
-  "folder": "8bc4a864c193026dfb390537372712ec89969bc7",
-  "core": {"version":"1.1.1","build":"3ce80807"},
+  "folder": "291c0428a9e342c2ee1c6a963e837364818fd2e9",
+  "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -329,13 +329,17 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-26/27: the rebuilt US ROM (byte-exact) and the free build boot in GaiaMesen to the title, file select, name entry and the Trial Room; the free build follows the original warp run scene for scene (67 scenes to frame 60500, local/blazer/reports/warp-runs/seq-orig-us.txt), and the move test (34 blocks moved) too."},
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/blazer/walkthrough/research.md: the GameFAQs guide by KeyBlade999 (cited, converted in local/blazer/walkthrough), the crosswalk to ROM labels, games/blazer/docs/areas-and-scenes.md; groups.json has all 97 scenes with ids (area << 8 | scene), the boot scenes in up_above and the Grass Valley front end."},
-      {"id":"M3","ok":true,"now":"3 trace(s), 31,754 bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 99.1 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M3","ok":true,"now":"3 trace(s), 26,877 code bytes ran, 31,754 mapped bytes verified by a trace"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 99.1 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":true,"now":"accuracy 99.7 %"},
       {"id":"M7","ok":true,"now":"named 99.4 % (6,062 of 6,100 labels)"},
       {"id":"M8","ok":true,"now":"documented 99.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-26/27: the rebuilt US ROM (byte-exact) and the free build boot in GaiaMesen to the title, file select, name entry and the Trial Room; the free build follows the original warp run scene for scene (67 scenes to frame 60500, local/blazer/reports/warp-runs/seq-orig-us.txt), and the move test (34 blocks moved) too."},"researched":{"date":"2026-12-28","evidence":"local/blazer/walkthrough/research.md: the GameFAQs guide by KeyBlade999 (cited, converted in local/blazer/walkthrough), the crosswalk to ROM labels, games/blazer/docs/areas-and-scenes.md; groups.json has all 97 scenes with ids (area << 8 | scene), the boot scenes in up_above and the Grass Valley front end."}}
   }

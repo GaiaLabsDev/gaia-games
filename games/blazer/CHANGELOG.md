@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-28)
 
 - The US version is documented from end to end: nearly every routine, table, text and asset file has a name of its own and a note that says what it does, and longer routines have comments
 - The Japanese version, Soul Blader, now rebuilds to the exact original ROM. Its code is sorted into the same blocks as the US version, and about a third of its labels have names
