@@ -5,6 +5,7 @@
 //   npm run commit <game> -- "<message>" --change="<text>"        what people who use the map notice: for the changelog of the next release and the news
 //   npm run commit <game> -- "<message>" --accept-wrong="<why>"   commit although a wrong count of audit --sanity went up
 //   npm run commit <game> -- "<message>" --renamed-from=<old id>   after a rename of the game id: also commits the deletion of games/<old id>/ and metrics/<old id>/
+//   npm run commit <game> -- "<message>" --accept-warning=<kind>:<key> "<reason>"   commit although the gate found a new warning (scripts/warnings.mjs)
 //
 // 1. Runs the gate for every region of the game whose ROM is set (without `compare`: `npm run gate` shows that).
 //    Every step must pass. In a region that never passed its byte-exact test, a step may fail only if it also failed at
@@ -12,7 +13,10 @@
 //    (fewer bytes verified, more disputed, more Binary) is refused too, unless a new line "- Metrics <region>: <why>" of
 //    games/<game>/CHANGELOG.md says why; when the tools changed since the last commit here, it only warns. So is a count of
 //    level `wrong` of `audit --sanity` that went up since the last commit (terranigma-F4), unless --accept-wrong="<why>"
-//    gives the reason, which then goes into the commit message as "Accepted wrong: <why>".
+//    gives the reason, which then goes into the commit message as "Accepted wrong: <why>". A new warning fails the gate,
+//    and so the commit, unless --accept-warning names it with a reason, or the tools changed since its baseline.
+//    The baselines of the warnings (metrics/<game>/<region>.warnings.json) are written with the tools of this commit, and
+//    the message gets a line "Warnings: <count per kind> (<change since the last commit>)".
 // 2. Writes what the gate measured to metrics/<game>/, and commits games/<game>/ and metrics/<game>/ alone. Several agents share this folder and its index, so what others staged must stay out,
 //    and what they stage while the pre-commit check runs as well. `git commit --only` builds the commit from HEAD and
 //    these paths, and holds the lock of the index meanwhile. When another agent holds it, this waits.
@@ -42,6 +46,7 @@ import { toolChanges } from './requests.mjs';
 import { sanityLine, wrongGrowth } from './sanity.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
 import { keepBase } from './truth.mjs';
+import { acceptancesOf, baselinePath, countsLine, countsOf, unsettled, withoutReasons, writeBaseline } from './warnings.mjs';
 import { childEnv, span, timedRun } from './timings.mjs';
 
 const STATE = 'last-commit.json';
@@ -68,6 +73,7 @@ export function lastCommit(root, id) {
 /** Why this gate result must not be committed: [] when it may. `gate.must` names the regions that passed their test before */
 export function gateProblems(gate, before) {
     const problems = gate.check ? [] : ['npm run check fails'];
+    for (const w of gate.warningsFailed ?? []) problems.push(w.startsWith('--') ? w : `a new warning: ${w}. Repair it, or say why it stays: --accept-warning=${w.replace(/^[\w-]+: /, '')} "<why>"`);
     if (!Object.keys(gate.regions).length) problems.push('no region was tested');
     for (const [region, steps] of Object.entries(gate.regions)) for (const [step, passed] of Object.entries(steps)) {
         if (passed) continue;
@@ -95,6 +101,30 @@ export function wrongSetbacks(gate, before) {
         if (grew.length) found.push(`${region}: ${grew.map(g => `${g.id} ${g.before} -> ${g.after}`).join(', ')} (wrong at the last commit: ${wrong(old)}; now: ${wrong(now)})`);
     }
     return found;
+}
+
+/**
+ * Writes the baselines of the warnings that the gate settled, with the tools of this commit, and says what changed:
+ * { line: "Warnings: 2 untyped-jump-table (-1)", lines: [per kind, for the console] }, or null when the gate had none
+ */
+export function keepWarnings(root, id, gate, tools, { atHead = () => null } = {}) {
+    const regions = Object.entries(gate.warnings ?? {});
+    if (!regions.length) return null;
+    const all = [], before = [], lines = [], accepted = [];
+    for (const [region, s] of regions) {
+        const next = { ...s.next, tools: { core: tools.core, analysis: tools.analysis } };
+        let old = null;
+        try { old = JSON.parse(atHead(baselinePath(id, region)) ?? 'null'); } catch { /* not there */ }
+        writeBaseline(root, next);
+        all.push(...next.warnings); before.push(...(old?.warnings ?? []));
+        const was = new Set((old?.warnings ?? []).filter(w => w.status === 'accepted').map(w => `${w.kind}:${w.key}`));
+        for (const w of next.warnings) if (w.status === 'accepted' && !was.has(`${w.kind}:${w.key}`)) accepted.push(`${region} ${w.kind}:${w.key}: ${w.reason}`);
+        const open = unsettled(next).length;
+        lines.push(`${region}: ${countsLine(countsOf(next.warnings), old ? countsOf(old.warnings) : null)}${open ? `, ${open} not settled` : ''}`);
+    }
+    const now = countsOf(all), was = countsOf(before), kinds = [...new Set([...Object.keys(now), ...Object.keys(was)])].sort();
+    const perKind = kinds.map(k => `${k} ${now[k] ?? 0}${(now[k] ?? 0) !== (was[k] ?? 0) ? ` (${(now[k] ?? 0) > (was[k] ?? 0) ? '+' : ''}${(now[k] ?? 0) - (was[k] ?? 0)})` : ''}`);
+    return { line: `Warnings: ${countsLine(now, was)}${accepted.map(a => `\nAccepted warning: ${a}`).join('')}`, lines: [...lines, ...(perKind.length ? [`by kind: ${perKind.join(', ')}`] : [])] };
 }
 
 /** A paragraph added to a commit message, before its closing trailers (Co-Authored-By: ...) so that Git still sees them */
@@ -198,16 +228,16 @@ export function commitGame(root, id, message, { tries = 240, renamedFrom = null 
     return commit;
 }
 
-function runGate(root, id) {
+function runGate(root, id, extra = []) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-gate-')), json = join(dir, 'gate.json');
     try {
-        span('gate', () => spawnSync(process.execPath, [join(root, 'scripts/gate.mjs'), id, '--no-compare', `--json=${json}`], { cwd: root, stdio: 'inherit', env: childEnv() }));
+        span('gate', () => spawnSync(process.execPath, [join(root, 'scripts/gate.mjs'), id, '--no-compare', `--json=${json}`, ...extra], { cwd: root, stdio: 'inherit', env: childEnv() }));
         if (!existsSync(json)) throw new Error('the gate did not finish');
         return JSON.parse(readFileSync(json, 'utf-8'));
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [], renamedFrom = null } = {}) {
+export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [], renamedFrom = null, acceptWarnings = [] } = {}) {
     if (renamedFrom) { const problems = renameProblems(root, id, renamedFrom); if (problems.length) throw new Error(`nothing committed: ${problems.join('; ')}`); }
     if (changes.length) message = withParagraph(message, changes.map(text => `Change-${id}: ${text.replace(/\s*\n\s*/g, ' ')}`).join('\n'));
     const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id, renamedFrom)]).trim();
@@ -219,7 +249,7 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
     let made = null, last, tools, result, news = [];
     if (changed()) {
         const before = fingerprint(root, path);
-        last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id);
+        last = lastCommit(root, id); tools = toolBuilds(toolState(root)); result = gate(root, id, acceptWarnings);
         const problems = gateProblems(result, last);
         // a number that went down is refused unless the changelog says why; after a change of the tools it only warns
         const file = `games/${id}/CHANGELOG.md`, changelog = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '';
@@ -238,6 +268,8 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         if (fingerprint(root, path) !== before) throw new Error(`nothing committed: ${path} changed while the gate ran. If that was not you, someone else works on this game: tell User`);
         news = milestoneNews(root, id, Object.values(result.metrics ?? {}), last);
         span('write reports', () => { for (const report of Object.values(result.metrics ?? {})) writeReport(root, report); });
+        const kept = keepWarnings(root, id, result, tools, { atHead: path => { try { return git(root, ['show', `HEAD:${path}`]); } catch { return null; } } });
+        if (kept) { log(`\n${kept.line}\n  ${kept.lines.join('\n  ')}`); message = withParagraph(message, kept.line); }
         made = span('git commit', () => commitGame(root, id, message, { renamedFrom }));
     }
     // Only a report was different, and measuring gave the committed one again: nothing is left to commit
@@ -264,7 +296,8 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..');
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const args = process.argv.slice(2), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change=') && !a.startsWith('--renamed-from='));
+        const argv = process.argv.slice(2), accepted = acceptancesOf(argv), args = withoutReasons(argv), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change=') && !a.startsWith('--renamed-from=') && !a.startsWith('--accept-warning='));
+        const acceptWarnings = [...accepted].flatMap(([key, reason]) => [`--accept-warning=${key}`, reason]);
         const acceptWrong = args.find(a => a.startsWith('--accept-wrong='))?.slice('--accept-wrong='.length).trim();
         if (acceptWrong === '') throw new Error('--accept-wrong needs the reason: --accept-wrong="<why the contradictions stay>"');
         const renamedFrom = args.find(a => a.startsWith('--renamed-from='))?.slice('--renamed-from='.length).trim();
@@ -275,6 +308,6 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes, renamedFrom: renamedFrom ?? null }));
+        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes, renamedFrom: renamedFrom ?? null, acceptWarnings }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }
