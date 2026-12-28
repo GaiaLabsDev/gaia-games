@@ -1323,7 +1323,7 @@
                 "text_08E04B": { "start": 581707, "end": 581765, "type": "Text" },
                 "code_08E085": { "start": 581765, "end": 581827, "type": "Code" },
                 "text_08E0C3": { "start": 581827, "end": 581857, "type": "Text" },
-                "code_08E0E1": { "start": 581857, "end": 581975, "type": "Code" },
+                "IdleWithSharedTalk": { "start": 581857, "end": 581975, "type": "Code" },
                 "code_08E157": { "start": 581975, "end": 582077, "type": "Code" },
                 "code_08E1BD": { "start": 582077, "end": 582084, "type": "Code" },
                 "text_08E1C4": { "start": 582084, "end": 582123, "type": "Text" },
