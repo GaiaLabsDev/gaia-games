@@ -19,13 +19,13 @@
   "nativeCop": 8281,
   "nativeBrk": 28675,
   "nativeNmi": "code_00A976",
-  "nativeIrq": 43422,
+  "nativeIrq": "code_00A99E",
   "vectorFFF0": 20292,
   "vectorFFF2": 19278,
   "emulationCop": 22853,
   "vectorFFF6": 20299,
   "emulationAbort": 18254,
   "emulationNmi": "code_00F800",
-  "emulationReset": 32768,
+  "emulationReset": "code_008000",
   "emulationBrk": 28672
 }

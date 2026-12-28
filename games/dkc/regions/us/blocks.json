@@ -7,8 +7,7 @@
         },
         "chunk_008000": {
             "parts": {
-                "binary_008000": { "start": 32768, "end": 32769, "type": "Binary" },
-                "code_008001": { "start": 32769, "end": 33014, "type": "Code" },
+                "code_008000": { "start": 32768, "end": 33014, "type": "Code" },
                 "binary_0080F6": { "start": 33014, "end": 33016, "type": "Binary" },
                 "code_0080F8": { "start": 33016, "end": 33065, "type": "Code" },
                 "code_008129": { "start": 33065, "end": 33145, "type": "Code" },
@@ -51,9 +50,11 @@
                 "code_00A8C2": { "start": 43202, "end": 43295, "type": "Code" },
                 "binary_00A91F": { "start": 43295, "end": 43296, "type": "Binary" },
                 "code_00A920": { "start": 43296, "end": 43370, "type": "Code" },
-                "binary_00A96A": { "start": 43370, "end": 43382, "type": "Binary" },
+                "code_00A96A": { "start": 43370, "end": 43382, "type": "Code" },
                 "code_00A976": { "start": 43382, "end": 43406, "type": "Code" },
-                "binary_00A98E": { "start": 43406, "end": 43501, "type": "Binary" },
+                "code_00A98E": { "start": 43406, "end": 43422, "type": "Code" },
+                "code_00A99E": { "start": 43422, "end": 43424, "type": "Code" },
+                "code_00A9A0": { "start": 43424, "end": 43501, "type": "Code" },
                 "code_00A9ED": { "start": 43501, "end": 43600, "type": "Code" },
                 "code_00AA50": { "start": 43600, "end": 43783, "type": "Code" },
                 "code_00AB07": { "start": 43783, "end": 44464, "type": "Code" },

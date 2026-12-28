@@ -3,39 +3,39 @@
   "game": "dkc",
   "region": "us",
   "date": "2026-12-28",
-  "folder": "e09e63c73b4f5d85eff76a892009f59b3b53a2c6",
+  "folder": "f67ec802b6f0565cab7d6ad78f1b5b2be66bca97",
   "core": {"version":"1.1.1","build":"3ce80807"},
   "rom": {"sha1":"cd606e77ab2034438e06891cd2d067dad69b4d1a","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":75619,"of":4194304,"binary":4118685,"opaque":0,"arrays":0},
+  "mapped": {"bytes":75650,"of":4194304,"binary":4118654,"opaque":0,"arrays":0},
   "rawBlocks": {
     "min": 64,
     "count": 291,
     "bytes": 4115338,
     "inner": {"count":56,"bytes":137742,"refs":592}
   },
-  "verified": {"bytes":64889,"byTrace":26946,"byReference":37863,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":64892,"byTrace":26946,"byReference":37866,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 0,
-    "of": 75539,
+    "of": 75570,
     "units": 0,
-    "ofUnits": 1083,
-    "code": {"bytes":0,"of":73219},
+    "ofUnits": 1087,
+    "code": {"bytes":0,"of":73250},
     "data": {"bytes":0,"of":2320},
-    "missing": {"name":1083,"note":1083,"thinNote":0,"comments":470},
+    "missing": {"name":1087,"note":1087,"thinNote":0,"comments":471},
     "thin": 0,
     "onlyName": 0,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":0,"of":1588},
-    "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1066},
+    "named": {"labels":0,"of":1589},
+    "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1070},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":4194224,"mapped":75539,"verified":64809,"named":0,"of":1588,"noted":0,"routines":1066,"reviewed":0,"parts":681,"unnamedRefs":3921,"documented":0}
+    "system": {"bytes":4194224,"mapped":75570,"verified":64812,"named":0,"of":1589,"noted":0,"routines":1070,"reviewed":0,"parts":682,"unnamedRefs":3922,"documented":0}
   },
   "lists": {
     "disputed": [],
@@ -413,7 +413,7 @@
     "onlyName": []
   },
   "unreferenced": {"places":1,"bytes":8},
-  "unverified": {"places":221,"bytes":10730},
+  "unverified": {"places":224,"bytes":10758},
   "traces": [
     "us-boot-jungle.json"
   ],
@@ -499,7 +499,7 @@
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
       {"id":"M5","ok":false,"now":"Mapped 1.8 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":false,"now":"accuracy 85.8 %"},
-      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 1,588 labels)"},
+      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 1,589 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
