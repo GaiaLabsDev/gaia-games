@@ -150,10 +150,11 @@ function noteBankOnly(stdout) {
 
 /**
  * Compares the warnings of each region with its baseline and prints them. Returns the new ones that fail the gate:
- * ["us: note-bank:FadeIn ..."]. Writes the baselines only for --accept-warning or --record-warnings, and only when no
- * step failed: a step that did not run would make its warnings look fixed
+ * ["us: note-bank:FadeIn ..."]. Writes the baselines only for --accept-warning or --record-warnings, and only of a region
+ * whose steps passed (its test may fail when it never passed): a step that failed would make its warnings look fixed
  */
-function settleWarnings(regions, passed) {
+function settleWarnings(regions) {
+    const passed = region => Object.entries(results[region] ?? {}).every(([name, ok]) => ok || (name === 'test' && must[region] === false));
     const accept = acceptancesOf(process.argv.slice(2)), tools = toolBuilds(toolState(root)), today = new Date().toISOString().slice(0, 10), failed = [];
     // a warning of npm run check belongs to the region it names, else to the first one
     for (const w of found.game ?? []) merge(found[regions.includes(w.region) ? w.region : regions[0]] ??= [], [w]);
@@ -181,7 +182,9 @@ function settleWarnings(regions, passed) {
     }
     const unknown = [...accept.keys()].filter(key => !used.has(key));
     if (unknown.length) { failed.push(...unknown.map(key => `--accept-warning=${key}: no such warning`)); console.log(`\n--accept-warning names no warning of this gate: ${unknown.join(', ')}. Copy kind and key from the NEW line`); }
-    if ((accept.size || record) && passed && !unknown.length) for (const region of regions) if (warnings[region].accepted.length || warnings[region].recorded.length) {
+    if ((accept.size || record) && !unknown.length) for (const region of regions) {
+        if (!(warnings[region].accepted.length || (record && (warnings[region].recorded.length || !readBaseline(root, id, region))))) continue;
+        if (!passed(region)) { console.log(`Not written: metrics/${id}/${region}.warnings.json, because a step of ${region} failed and its warnings are not all known`); continue; }
         writeBaseline(root, warnings[region].next);
         console.log(`Written: metrics/${id}/${region}.warnings.json. npm run commit keeps it`);
     }
@@ -225,7 +228,7 @@ function gate() { try {
     region = null;
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
-    const fresh = settleWarnings(regions, ok);
+    const fresh = settleWarnings(regions);
     ok = !fresh.length && ok;
     if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must, extracts, warnings, warningsFailed: fresh }));
     if (ok) console.log('\nThe gate proves the bytes, not the meaning: see the audit --sanity lines for that.');
