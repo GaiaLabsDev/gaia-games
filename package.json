@@ -41,6 +41,7 @@
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
     "bundles": "node node_modules/@gaialabs/analysis/dist/cli.mjs bundles",
+    "bundles:fetch": "node scripts/bundles-fetch.mjs",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
     "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
