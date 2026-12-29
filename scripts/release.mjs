@@ -435,6 +435,9 @@ export function unknownWarnings(root, id, results) {
     return out;
 }
 
+/** A release of the version that this branch released last, with nothing new to say (## Unreleased is empty): its changelog has the section already */
+export const sameVersionAgain = (changelog, version, chosen) => version === chosen.current && !chosen.step && !unreleased(changelog ?? '').text && new RegExp(`^## ${version.replaceAll('.', '\\.')} \\(`, 'm').test(changelog ?? '');
+
 /** The last parameter is for tests, which have no ROM and no npm */
 export async function release(root, id, step, dryRun, { versionsOf = npmVersions, coreHere = localCore, publishedBuild = (version, into) => buildOf(installCore(version, into)), test = runTests, measureRegion = measure, internal = false, log: say = console.log } = {}) {
     if (!id || !gamesIn(root).includes(id)) throw new Error(`there is no game '${id ?? ''}' (there is ${gamesIn(root).join(', ')})`);
@@ -449,8 +452,13 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
     if (onNpm.includes(version)) throw new Error(`${name} ${version} is on npm already: npm run release ${id} patch (or minor, major)`);
     if (ahead.length) throw new Error(`${name} has ${ahead.join(', ')} on npm, newer than ${version}: name a newer version (npm run release ${id} x.y.z)`);
     // Before the tests, which take minutes
-    const log = join(folder, 'CHANGELOG.md'), changelog = existsSync(log) ? readFileSync(log, 'utf-8') : undefined, notes = notesFor(id, version, changelog, notesSince(root, id), internal);
-    const wording = planWordsError(id, changelog, notes);
+    const log = join(folder, 'CHANGELOG.md'), changelog = existsSync(log) ? readFileSync(log, 'utf-8') : undefined;
+    // The same version again, while npm does not have it: the folder changed after its release (such as its package.json),
+    // so it is tested again, and its text in the changelog stays as it is
+    const again = sameVersionAgain(changelog, version, chosen);
+    if (again) say(`${name} ${version} is not on npm yet: tested again, with its text in CHANGELOG.md as it is`);
+    const notes = again ? [] : notesFor(id, version, changelog, notesSince(root, id), internal);
+    const wording = again ? null : planWordsError(id, changelog, notes);
     if (wording) throw new Error(`no release: ${wording}`);
 
     // Everybody must be able to use the gaia-core that the game was tested with
@@ -494,7 +502,7 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
         if (missing.length) throw new Error(`no release: ${missing.map(([region, r]) => `${region} ${r.result === 'not tested' ? 'was not tested or has no ROM' : `does not pass, and did in ${r.passedSince}`}`).join(', ')}`);
 
         const firstLine = [chosen.fresh && chosen.was ? `The first version as ${name}. Before, the map was published as ${chosen.was.split(' ')[0]}.` : '', headline(chosen.reached)].filter(Boolean).join(' ');
-        writeFileSync(log, changelogWith(changelog, version, date, notes, Object.keys(regions).filter(r => regions[r].result !== 'pass'), firstLine));
+        if (!again) writeFileSync(log, changelogWith(changelog, version, date, notes, Object.keys(regions).filter(r => regions[r].result !== 'pass'), firstLine));
         // The version and the changelog are part of the folder: the metrics of the last commit no longer name this one
         for (const region of Object.keys(regions)) {
             const { report, out } = measureRegion(root, id, region, { test: regions[region].result });

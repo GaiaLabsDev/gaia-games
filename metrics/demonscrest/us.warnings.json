@@ -2,16 +2,6 @@
   "format": 1,
   "game": "demonscrest",
   "region": "us",
-  "tools": null,
-  "warnings": [
-    {"kind":"untyped-jump-table","key":"0074E2","text":"JSR (abs,X) at 0074A5 reads a table at 0074E2 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"029DDC","text":"JMP (abs,X) at 029DD9 reads a table at 029DDC that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"02ADAB","text":"JSR (abs,X) at 02ADA4 reads a table at 02ADAB that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F0217","text":"JMP (abs,X) at 1F0214 reads a table at 1F0217 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F022D","text":"JMP (abs,X) at 1F022A reads a table at 1F022D that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F02CC","text":"JMP (abs,X) at 1F02C9 reads a table at 1F02CC that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F0398","text":"JMP (abs,X) at 1F0395 reads a table at 1F0398 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F0477","text":"JMP (abs,X) at 1F0474 reads a table at 1F0477 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"},
-    {"kind":"untyped-jump-table","key":"1F05E7","text":"JMP (abs,X) at 1F05E4 reads a table at 1F05E7 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
-  ]
+  "tools": {"core":"faa8ccd1","analysis":"a5583018"},
+  "warnings": []
 }
