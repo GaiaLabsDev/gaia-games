@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-29)
+
+Reached M4 Code reached in us.
 
 - The US ROM still rebuilds from the map to the exact original
 - The code that ran from power-on through the title screen into a race is mapped as code, 494 parts, with the tables of pointers that lead to it
