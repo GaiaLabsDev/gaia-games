@@ -7,6 +7,11 @@
 //
 // A version never goes down: the largest of these wins. The milestones are those of metrics/<game>/<region>.json, measured
 // by npm run commit, and of the same reports in the commit of the last release, which measured them again.
+// Versions belong to a package name. A name that no release of this branch used starts from 0.0.0, whatever game.json says:
+// the games were renamed from @gaialabs/<game>-baserom to @gaialabs/<game> on 2026-12-29 (User decision), and their versions
+// start again from their milestones (blazer at M8: 0.8.0). "Never down" compares only versions released under the current
+// name, in releases/<game>.json (`package`) and on npm; release.mjs (versionFor) decides which name a release had. Once a
+// game is released under its name, the rules above apply, the "from 1.0.0" ones too.
 // `npm run release <game>` takes the computed version; an explicit step still works and only warns when it differs.
 // gaia-kit has the same for its packages in its own scripts/versions.mjs, where the change notes decide.
 import { execFileSync } from 'node:child_process';
