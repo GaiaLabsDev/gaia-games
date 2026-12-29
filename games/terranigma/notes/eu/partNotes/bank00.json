@@ -1,4 +1,5 @@
 {
+    "actor_shared_tile_sources_00FDA4": "Long pointers to packed tile graphics that several actors share. ActorLoadGraphics indexes this table when bit 7 is set in the VRAM destination byte of a graphics record, instead of reading an address there.",
     "actor_sprite_sources": "Ten pairs of long pointers, read by CopSetAnimationMotionSprites with the third operand of COP 84 times 6: a sprite set (table of animation sequences and frames, struct anim_seq / sprite_frame) and the graphics its frames use. Pair 8 is $00:0000 with $7F:E000 (graphics already in work RAM).",
     "ActorSpawnListTail": "Called at the $FF that ends a spawn list: stores the address of the bytes after it in $7F0806 and starts an actor running $05:8008, which shows them as the scene title (Text, ended by [End]).",
     "ActorSpawnRecord": "Reads one record of a spawn list at [$6E]: $FE, $FD, $FB, $FA and $F0 are special records (spawn_mode7 for $F0: map size, M7SEL and a long pointer to the Mode 7 map, stored to $0826/$082A/$0882/$0884); any other first byte starts an actor.",

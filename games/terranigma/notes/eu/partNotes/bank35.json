@@ -1,5 +1,6 @@
 {
     "binary_358FFE": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
     "binary_35FFFF": "1 bytes of $00.",
+    "scene_map_scripts_358002": "Map scripts of bank $35, numbered from $0004: the MapMetaRun command lists that set up a scene, naming its music, graphics, palettes, blocks and room maps, with map_meta_control records that wait, branch or jump.",
     "word_358000": "Map metadata scripts, as first_map_script_number_1A8000."
 }
