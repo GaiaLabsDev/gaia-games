@@ -1,11 +1,21 @@
 {
     "632156": "actor_wakes_the_hero_09A55C",
     "635830": "choice_table_09B3B6",
+    "636292": "fa_sand_storm_09B584",
     "637175": "choice_table_09B8F7",
     "637181": "choice_table_09B8FD",
     "638940": "actor_melon_seller_09BFDC",
     "640200": "actor_was_given_a_seal_09C4C8",
     "640335": "choice_table_09C54F",
+    "642419": "cr_box_explore_yourself_09CD73",
+    "642444": "cr_box_item_room_guide_09CD8C",
+    "644131": "cr_box_spirit_takes_liking_09D423",
+    "644213": "cr_box_silent_09D475",
+    "644231": "cr_box_dulled_by_peace_09D487",
+    "644249": "cr_box_item_obtained_09D499",
+    "645233": "fa_elle_vision_09D871",
+    "645302": "fa_dead_village_returns_09D8B6",
+    "645826": "fa_dream_of_the_dead_09DAC2",
     "649350": "actor_voice_of_infant_world_09E886",
     "651084": "actor_duty_finished_speech_09EF4C"
 }

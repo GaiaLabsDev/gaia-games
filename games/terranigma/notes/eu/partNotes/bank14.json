@@ -15,12 +15,12 @@
     "binary_14F824": "1 bytes of $6B.",
     "binary_14F859": "1 bytes of $6B.",
     "binary_14FC4D": "Spaces, then town names in the text encoding with no separator (Loire, Litz, Freedom ...), then an actor header? No reader found.",
-    "choice_table_1485C4": "Targets of COP [ChoiceJump] in code_1485AC: three entries.",
-    "choice_table_1485D6": "Targets of COP [ChoiceJump] in code_1485CA: three entries.",
+    "choice_table_1485C4": "Targets of COP [ChoiceJump] in lc_asks_groom_candidate_1485AC: three entries.",
+    "choice_table_1485D6": "Targets of COP [ChoiceJump] in lc_asks_anything_else_1485CA: three entries.",
     "code_14859B": "Actor script code; it ends with a JMP to code_148524; COP [SetTalkScript] stores code_148631 as the talk script. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
-    "code_1485AC": "Actor script code; COP [SetTalkScript] in code_1484F8 stores it as the talk script ($7F0020). It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
     "code_1491C8": "Actor script code; its first BRA jumps back into the routine before; COP [SetTalkScript] stores loc_1491CA as the talk script. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
     "code_14EF51": "Actor script code; its first BRA jumps back into the routine before; COP [SetTalkScript] stores loc_14EF5E as the talk script. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
     "follow_anims_14CE56": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
-    "follow_anims_14EC39": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group."
+    "follow_anims_14EC39": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
+    "lc_asks_groom_candidate_1485AC": "Actor script code; COP [SetTalkScript] in code_1484F8 stores it as the talk script ($7F0020). It was a Binary blob until the COP [SetTalkScript] operands were read as labels."
 }
