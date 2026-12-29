@@ -18,7 +18,7 @@ import { canonicalText } from '@gaialabs/analysis';
 import { initLocal, localDir } from './local.mjs';
 import { migratePlan, PLAN, planState, portSection, writeNewPlans } from './plan.mjs';
 import { HEADINGS } from './plans.mjs';
-import { firmwareHint, headerOf, SERVER_CHECK, serverEntry } from './setup.mjs';
+import { firmwareHint, headerOf, SERVER_CHECK, SERVER_DOWNLOAD, serverEntry } from './setup.mjs';
 import * as analysis from '@gaialabs/analysis';
 import { nameClash, npmHas, packageName } from './packages.mjs';
 import { testAndMeasure, writeReport } from './metrics.mjs';
@@ -200,7 +200,7 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
             console.log(`Byte-exact test: ${report.test}. Metrics: set up, mapping not started. Next:\n  Replace "${title}", the title in the ROM, with the proper one in game.json${known ? '' : ', package.json, README.md and NOTICE.md'}\n  npm run commit ${id} -- "${id} ${region}: set up"${known ? '' : `\nThe table of games in the README.md at the root is not yours: leave it as it is. npm run commit takes only games/${id}/ and local/${id}/, so User, or whoever merges, adds the line there`}`);
             if (wrote.length) console.log(`Wrote in local/${id}/: ${wrote.join(', ')}`);
             const hint = firmwareHint(headerOf(rom));
-            console.log(`\nThe Mesen server for ${id}: ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:\n${serverEntry(root, id).map(l => `  ${l}`).join('\n')}\n${SERVER_CHECK}${hint ? `\n${hint}` : ''}`);
+            console.log(`\nThe Mesen server for ${id}: ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:\n${serverEntry(root, id).map(l => `  ${l}`).join('\n')}\n${SERVER_CHECK}\n${SERVER_DOWNLOAD}${hint ? `\n${hint}` : ''}`);
             console.log(`\nThen read: npm start ${id} (your milestone and its next steps), AGENTS.md, the guide (README, 01, 03, 04), and your plan local/${id}/${PLAN}`);
             if (lost) console.log(`\nNote: gaia-core cannot keep the 16 bytes before the header of this ROM yet (at ${header}): it writes zeros. The test differs in them and in the checksum. It may fail until it has passed once.`);
         }

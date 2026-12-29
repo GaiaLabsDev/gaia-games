@@ -23,7 +23,7 @@ import { describeTool, toolBuilds, toolState } from './tools.mjs';
 import { PLAN, planMilestones, planState } from './plan.mjs';
 import { nameClash, packageName } from './packages.mjs';
 import { milestoneFor } from './milestone.mjs';
-import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, serverEntry, versions } from './setup.mjs';
+import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, SERVER_DOWNLOAD, serverEntry, versions } from './setup.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
 const variable = (id, region) => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
@@ -60,7 +60,7 @@ export function setupChecks(root, ids, env = process.env) {
         const plan = planState(local), others = plan.old.filter(p => p !== plan.path).map(show).join(', ');
         add(plan.template && !plan.old.length, `Plan ${show(plan.path)}${plan.template ? '' : plan.exists ? ' is not in the milestone template' : ' is missing'}${others ? `; older plan files: ${others}` : ''}`,
             `npm run new ${id} -- --plan   writes the template at ${show(plan.path)}, keeps the old text word for word below it under "Earlier plan", and moves the old files to plans/archive/. Then sort the open items under the milestones (core guide 04, "The plan")`);
-        info(`GaiaMesen: npm start does not read the MCP client config. The server entry for ${id}, to ask User for when this session has no tools of it (core guide 03):`, [...serverEntry(root, id, env), SERVER_CHECK]);
+        info(`GaiaMesen: npm start does not read the MCP client config. The server entry for ${id}, to ask User for when this session has no tools of it (core guide 03):`, [...serverEntry(root, id, env), SERVER_CHECK, SERVER_DOWNLOAD]);
     }
     return checks;
 }
@@ -216,7 +216,7 @@ export function newGameSetup(root, id, env = process.env, { lookup } = {}) {
         const hint = firmwareHint(candidate?.header);
         if (hint) info(hint);
     }
-    info(`GaiaMesen: npm start does not read the MCP client config. Ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:`, [...serverEntry(root, id, env), SERVER_CHECK]);
+    info(`GaiaMesen: npm start does not read the MCP client config. Ask User for this entry (core guide 03, "Configure it, one server per game"), then start a new session:`, [...serverEntry(root, id, env), SERVER_CHECK, SERVER_DOWNLOAD]);
     out.push(...checkLines(checks), '', 'Make the game, in this order', ...newGameSteps(id, candidate).map(l => `  ${l}`));
     out.push(`Then read: AGENTS.md, then the guide: README, 01 (setup), 03 (emulator), 04 (milestones), and your plan local/${id}/${PLAN}`);
     return out;
