@@ -1,4 +1,12 @@
 {
+  "unreleased": {
+    "filler_02FFFF": "filler_bank05_end",
+    "filler_05BFF9": "filler_bank0B_to_C000",
+    "filler_07AFFF": "filler_bank0F_to_B000",
+    "filler_0A7FFF": "filler_bank14_end",
+    "filler_0CFFEB": "filler_bank19_end",
+    "filler_0D7FFB": "filler_bank1A_end"
+  },
   "1.1.0": {
     "asciistring_004EF8": "we_boss_deathtoll_mage_intro_text",
     "asciistring_004FB6": "we_boss_deathtoll_mage_speech_text",
