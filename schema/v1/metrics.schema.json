@@ -326,6 +326,72 @@
           ],
           "additionalProperties": false
         },
+        "parts": {
+          "description": "D1: the documented bytes in three parts, code, data without the files, and the files of files.json (2026-12-29; absent before)",
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "object",
+              "properties": {
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "of": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "bytes",
+                "of"
+              ],
+              "additionalProperties": false
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "of": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "bytes",
+                "of"
+              ],
+              "additionalProperties": false
+            },
+            "files": {
+              "type": "object",
+              "properties": {
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "of": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "bytes",
+                "of"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "data",
+            "files"
+          ],
+          "additionalProperties": false
+        },
         "missing": {
           "type": "object",
           "properties": {
@@ -386,7 +452,7 @@
           "minimum": 0
         },
         "through": {
-          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10) or, with a name of their own, any documented unit refers to (blazer-R9), data with a generated name that only documented data units reach (parents, brainlord-F15; absent before 2026-12-27)",
+          "description": "Units that fail their own test and count as documented through a parent, by rule: code pieces (blazer-F5), leaves of an explained table (blazer-F4), records that only one explained table refers to (terranigma-F6), texts a documented routine shows (blazer-F10) or, with a name of their own, any documented unit refers to (blazer-R9), data with a generated name that only documented data units reach (parents, brainlord-F15; absent before 2026-12-27), files of a documented file type (fileTypes, D2), routines of a second region the same as a routine of the base documented on its own (base, D3; both absent before 2026-12-29)",
           "type": "object",
           "properties": {
             "pieces": {
@@ -406,6 +472,14 @@
               "minimum": 0
             },
             "parents": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fileTypes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "base": {
               "type": "integer",
               "minimum": 0
             }
@@ -798,6 +872,40 @@
               "offsets",
               "stride",
               "fields"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "extractTypes": {
+          "type": "array",
+          "description": "Every range the extract reads with another type than blocks.json and types.json give: a routine inside a data entry of types.json, the target of a member type inside Binary. It counts as a types.json entry of that type. Mapped needs it without the extract",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "end",
+              "type"
             ],
             "additionalProperties": false
           }

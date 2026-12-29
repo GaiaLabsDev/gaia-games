@@ -212,7 +212,13 @@
         "WorldMapSplitEffect": { "start": 239678, "end": 239936, "type": "Code", "scene": "world_map", "movable": true },
         "world_map_route_table": { "start": 241015, "end": 242132, "type": "&route-step", "scene": "world_map", "movable": true },
         "world_map_scene_names": { "start": 242132, "end": 242689, "type": "map-label", "scene": "world_map" },
-        "world_map_options": { "start": 242689, "end": 244449, "type": "&Code", "scene": "world_map" },
+        "world_map_options": {
+            "scene": "world_map",
+            "parts": {
+                "world_map_options": { "start": 242689, "end": 242767, "type": "&Code" },
+                "WorldMapMenu_00": { "start": 242767, "end": 244449, "type": "Code" }
+            }
+        },
         "sE6_gaia": {
             "scene": "dark_space",
             "movable": true,
@@ -776,7 +782,8 @@
                 "sF7_credits": { "start": 644685, "end": 645991, "type": "actor-def" },
                 "code_09E62F": { "start": 648751, "end": 648779, "type": "Code" },
                 "code_09E919": { "start": 649497, "end": 650356, "type": "Code" },
-                "table_09EC74": { "start": 650356, "end": 650431, "type": "&Code" },
+                "table_09EC74": { "start": 650356, "end": 650388, "type": "&Code" },
+                "code_09EC94": { "start": 650388, "end": 650431, "type": "Code" },
                 "dialogstring_09ECBF": { "start": 650431, "end": 652080, "type": "DialogString!" },
                 "code_09F4AA": { "start": 652458, "end": 652560, "type": "Code" },
                 "func_09F69F": { "start": 652959, "end": 652966, "type": "Code" }
@@ -1497,7 +1504,7 @@
             "movable": true,
             "parts": {
                 "dm_func_0ADB6B": { "start": 711531, "end": 711765, "type": "Code" },
-                "dm_sub_0ADD27": { "start": 711975, "end": 712025, "type": "Code" }
+                "ActorCellChanged": { "start": 711975, "end": 712025, "type": "Code" }
             }
         }
     },
@@ -1673,7 +1680,7 @@
             "parts": {
                 "btEA_conveyor_controller": { "start": 711765, "end": 711934, "type": "actor-def" },
                 "sc_ix_0ADCFE": { "start": 711934, "end": 711941, "type": "conveyor-index" },
-                "sc_data_0ADD05": { "start": 711941, "end": 711966, "type": "conveyor-zone" }
+                "conveyor_zone_lists": { "start": 711941, "end": 711966, "type": "conveyor-zone" }
             }
         }
     }

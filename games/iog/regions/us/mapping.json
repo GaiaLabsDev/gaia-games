@@ -3,7 +3,13 @@
   "version": 1,
   "settleFrames": 2,
   "segments": [
-    { "id": "scene", "label": "sceneCurrent", "ram": "0x0644", "size": 2, "values": {} },
+    {
+      "id": "scene",
+      "label": "sceneCurrent",
+      "ram": "0x0644",
+      "size": 2,
+      "values": {}
+    },
     { "id": "menu", "label": "menuModeFlag", "ram": "0x00EE", "size": 1 }
   ],
   "events": [

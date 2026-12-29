@@ -1,4 +1,10 @@
 {
+  "unreleased": {
+    "dm41_actor_0AA4F5": "dm41_minecart_down",
+    "dm41_actor_0AA50C": "dm41_minecart_right",
+    "dm_sub_0ADD27": "ActorCellChanged",
+    "sc_data_0ADD05": "conveyor_zone_lists"
+  },
   "1.1.0": {
     "DeinterleavePlanarTiles": "LoadMode7Pixels",
     "InterleaveTilesPriority": "ConvertTilesToMode7Pixels",

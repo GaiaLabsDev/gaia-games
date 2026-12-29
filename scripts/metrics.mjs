@@ -58,7 +58,10 @@ export const accuracyBase = r => r.mapped.bytes + (r.mapped.opaque ?? 0) + (r.ma
 const shares = r => ({ Mapped: [r.mapped.bytes, r.mapped.of], accuracy: [r.verified.bytes, accuracyBase(r)], named: [r.documented.named.labels, r.documented.named.of],
     ...(typeof r.documented.of === 'number' ? { documented: [r.documented.bytes, r.documented.of] } : {}) });
 
-/** One line: the three numbers, each with its change since the report `before` */
+/** Documented in its three parts (D1), from reports that have them: ` (code 1.0 %, data 2.0 %, files -)` */
+const parts = r => { const p = r.documented?.parts; return p ? ` (${['code', 'data', 'files'].map(k => `${k} ${percent(p[k].bytes, p[k].of)}`).join(', ')})` : ''; };
+
+/** One line: the numbers, each with its change since the report `before`; Documented also by part */
 export function metricsLine(now, before = null) {
     if (now.stage === 'setup') return 'Set up, mapping not started';
     const old = before && before.stage !== 'setup' ? shares(before) : null, points = ([part, of]) => of ? 100 * part / of : 0;
@@ -67,7 +70,7 @@ export function metricsLine(now, before = null) {
         return Math.abs(by) >= 0.05 ? ` (${by > 0 ? '+' : ''}${by.toFixed(1)})` : '';
     };
     const disputed = now.verified.disputed, was = before?.verified.disputed ?? disputed;
-    return Object.entries(shares(now)).map(([name, share]) => `${name} ${percent(...share)}${change(name)}`).join(', ')
+    return Object.entries(shares(now)).map(([name, share]) => `${name} ${percent(...share)}${change(name)}${name === 'documented' ? parts(now) : ''}`).join(', ')
         + (disputed || was ? `, ${disputed} bytes disputed${disputed === was ? '' : ` (${disputed > was ? '+' : ''}${disputed - was})`}` : '');
 }
 

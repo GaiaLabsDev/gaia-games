@@ -4,7 +4,7 @@
   "region": "jp",
   "date": "2026-12-29",
   "folder": "71d523372aecea59a19765d3155847bceac95239",
-  "core": {"version":"1.3.0","build":"6c828136"},
+  "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",
@@ -24,19 +24,20 @@
     "ofUnits": 11564,
     "code": {"bytes":0,"of":137404},
     "data": {"bytes":0,"of":1389857},
-    "missing": {"name":11512,"note":11564,"thinNote":0,"comments":728},
+    "parts": {"code":{"bytes":0,"of":137404},"data":{"bytes":0,"of":252832},"files":{"bytes":0,"of":1137025}},
+    "missing": {"name":11505,"note":11564,"thinNote":0,"comments":728},
     "thin": 0,
     "onlyName": 0,
-    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
+    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":0,"of":11848},
+    "named": {"labels":750,"of":11848},
     "described": {"blocks":0,"ofBlocks":18,"routines":0,"ofRoutines":4981},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": {"with":"us","shared":0,"conflicts":0},
   "groups": {
     "sfx": {"bytes":162626,"mapped":162626,"verified":139398,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":52,"unnamedRefs":0,"documented":0},
-    "system": {"bytes":1401962,"mapped":1364635,"verified":820746,"named":0,"of":11848,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21496,"documented":0}
+    "system": {"bytes":1401962,"mapped":1364635,"verified":820746,"named":750,"of":11848,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21488,"documented":0}
   },
   "lists": {
     "disputed": [
@@ -450,7 +451,7 @@
       {"id":"M0","ok":false,"now":"the byte-exact test fails"},
       {"id":"P1","ok":false,"now":"us is at M6 Linked, 0 name(s) mean something else in the base, 314 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
-      {"id":"M7","ok":false,"now":"named 0.0 % (0 of 11,848 labels)"},
+      {"id":"M7","ok":false,"now":"named 6.3 % (750 of 11,848 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

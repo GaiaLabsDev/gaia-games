@@ -121,9 +121,9 @@
 | `$0ADB6B` | `$0ADC55` | 234 | `dm_dm_follower_behavior` / `dm_dm_follower_behavior` | Code | Diamond Mine |
 | `$0ADC55` | `$0ADCFE` | 169 | `btEA_actor_0ADC55` / `btEA_actor_0ADC55` | actor-def | Babel Tower |
 | `$0ADCFE` | `$0ADD05` | 7 | `btEA_actor_0ADC55` / `sc_ix_0ADCFE` | conveyor-index | Babel Tower |
-| `$0ADD05` | `$0ADD1E` | 25 | `btEA_actor_0ADC55` / `sc_data_0ADD05` | conveyor-zone | Babel Tower |
+| `$0ADD05` | `$0ADD1E` | 25 | `btEA_actor_0ADC55` / `conveyor_zone_lists` | conveyor-zone | Babel Tower |
 | `$0ADD1E` | `$0ADD27` | 9 | `sg4D_cyber` / `sub_0ADD1E` | Code | Sky Garden |
-| `$0ADD27` | `$0ADD59` | 50 | `dm_dm_follower_behavior` / `dm_sub_0ADD27` | Code | Diamond Mine |
+| `$0ADD27` | `$0ADD59` | 50 | `dm_dm_follower_behavior` / `ActorCellChanged` | Code | Diamond Mine |
 | `$0ADD59` | `$0ADD66` | 13 | `sg4D_knight_armor` / `sub_0ADD59` | Code | Sky Garden |
 | `$0ADD66` | `$0ADD9E` | 56 | `dm3D_eye_stalker` / `code_0ADD66` | Code | Diamond Mine |
 | `$0ADD9E` | `$0AE26E` | 1,232 | `mu5F_cyclops` | actor-def | Mu |
@@ -525,7 +525,7 @@ with Sky Garden's Viper Lair (scene `$55`).
 |------|------|------|-------------|
 | `btEA_actor_0ADC55` | 169 | actor-def | **Conveyor Belt Zone** — Background physics actor (not visible). Actor flag `#20` (non-solid effect). Indexes `sc_ix_0ADCFE` for scenes `#55` and `#EA`; dies if scene not found. Each frame: builds 2×2 tile AABB around player position, tests against `conveyor-zone` records (6 bytes: min/max tile bounds + X/Y velocity deltas). On match: adds signed velocity to `$extVelocityX`/`$extVelocityY`. |
 | `sc_ix_0ADCFE` | 7 | conveyor-index | Scene → conveyor data index lookup. |
-| `sc_data_0ADD05` | 25 | conveyor-zone | 3 conveyor zones for scene `$EA`: zone 1 = tiles `(3,7)–(8,8)`, push `(0, +4)`; zone 2 = tiles `(7,6)–(8,8)`, push `(0, −4)` (reverse); zone 3 = tiles `(11,7)–(12,9)`, push `(0, +4)`. Data-driven conveyor system — no sprites or COP beyond wait-and-scan. |
+| `conveyor_zone_lists` | 25 | conveyor-zone | 3 conveyor zones for scene `$EA`: zone 1 = tiles `(3,7)–(8,8)`, push `(0, +4)`; zone 2 = tiles `(7,6)–(8,8)`, push `(0, −4)` (reverse); zone 3 = tiles `(11,7)–(12,9)`, push `(0, +4)`. Data-driven conveyor system — no sprites or COP beyond wait-and-scan. |
 
 ---
 

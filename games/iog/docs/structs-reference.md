@@ -1394,7 +1394,7 @@ Scene-indexed conveyor belt zone system. Only used for the Solid Arm boss lair.
 
 **Files:** `btEA_actor_0ADC55.asm` (2 scenes, 4 zones)
 
-**blocks.json:** `sc_ix_0ADCFE` + `sc_data_0ADD05`
+**blocks.json:** `sc_ix_0ADCFE` + `conveyor_zone_lists`
 
 ---
 

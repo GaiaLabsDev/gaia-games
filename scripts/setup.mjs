@@ -116,7 +116,10 @@ export function serverEntry(root, id, env = process.env, dll = mesenDll()) {
 }
 
 /** How to see in a session that the server works */
-export const SERVER_CHECK = 'Check it in the session: get_capabilities (serverVersion 0.9.0 or later, resultsDir the raw folder above), then load_rom, load_gaia_db and self_test';
+export const SERVER_CHECK = 'Check it in the session: get_capabilities (serverVersion 0.10.0 or later, resultsDir the raw folder above), then load_rom, load_gaia_db and self_test';
+
+/** Where the server comes from, and what to do when the session runs an older one (core guide 03, "Get the server", "Check it") */
+export const SERVER_DOWNLOAD = 'The server: GaiaMesen-MCP-<version>-win-x64.zip of https://github.com/GaiaLabsDev/GaiaMesen/releases/latest (all versions: https://github.com/GaiaLabsDev/GaiaMesen/releases); an older serverVersion than the latest tag: tell User';
 
 /** Node and npm, from this process and from what npm says about itself */
 export function versions(env = process.env) {

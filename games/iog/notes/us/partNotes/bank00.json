@@ -234,6 +234,7 @@
     "FadeBackdropIn1B": "Thinker body: PaletteStart bundle $1B then PaletteStep runs the slow backdrop fixed-color ramp black toward near-white, then KillThinker and RTL.",
     "FadeBackdropOut1C": "Thinker body: PaletteStart bundle $1C then PaletteStep runs the backdrop white-to-black fade counterpart to bundle $1B, then KillThinker and RTL.",
     "FadeBackdropOutFast40": "Thinker body: PaletteStart bundle $40 then PaletteStep runs the fast backdrop COLDATA fade (white to black), then KillThinker and RTL.",
+    "FadePalette15In1F": "Thinker body: PaletteStart bundle $1F then PaletteStep fades 16 grey colors into CGRAM palette 15 at $F0, then KillThinker and RTL.",
     "FadeThenStartMusic": "COP #05 with one byte operand (music bundle ID). Same allocation, $12/$10 flag handling and chatPtr as StartMusic, but the thinker's entry is SpcFadeOutHandshake: it sends $F1 on APUIO0 (the SPC engine's CmdFadeOut, performed inside the SPC), waits for the echo, sends $01, and falls into SpcTransferMusicData when the SPC answers zero. The fade is audible: the engine's master volume steps from $53 to 0 over about 335 frames, and the thinker sends $F0 only after the SPC answers 0 at the end of the fade.",
     "field_reveal_flash": "Flash: SFX $06 on both channels, frame $25 once, Die. Spawned once at the arrival point by SpawnFieldRevealEffect and also the tail of every scatter sparkle.",
     "field_reveal_gem_cases": "SwitchCase table on the stat-table byte & 3: 0 -> FieldRevealDieEmpty, 1 / 2 / 3 -> the gem pickup A / B / C.",
