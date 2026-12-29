@@ -481,7 +481,8 @@
     "us-play-warp2.json"
   ],
   "reads": [
-    {"trace":"us-play-farm1.json","counted":true,"bytes":42137,"why":"every byte it ran is code of the map"},
+    {"trace":"us-intro-newgame.json","counted":true,"bytes":42134,"why":"every byte it ran is code of the map"},
+    {"trace":"us-play-farm1.json","counted":true,"bytes":3,"why":"every byte it ran is code of the map"},
     {"trace":"us-play-warp1.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"},
     {"trace":"us-play-warp2.json","counted":true,"bytes":0,"why":"every byte it ran is code of the map"}
   ],
@@ -529,15 +530,12 @@
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"4 trace(s), 40,633 code bytes ran, 82,770 mapped bytes verified by a trace"},
-      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
-      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, wrong not counted"},
+      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
+      {"id":"M5","ok":false,"now":"Mapped 34.7 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 97.3 %"},
       {"id":"M7","ok":false,"now":"named 3.1 % (145 of 4,745 labels)"},
       {"id":"M8","ok":false,"now":"documented 70.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "M4"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"2026-12-27: the rebuilt ROM (SHA-1 as the original) ran in GaiaMesen to the opening scene after 600 frames, the player on a dirt road between fences; screenshot local/harvestmoon/mesen/raw/screenshots/boot_600_600.png"}}
   }
