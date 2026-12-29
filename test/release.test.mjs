@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { explained } from '../scripts/metrics.mjs';
-import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, send, showNotes, tag, unreleased, WORDS } from '../scripts/release.mjs';
+import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, send, showNotes, tag, unreleased, WORDS, reportName } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -20,7 +20,7 @@ function repository(t) {
     write('games/demo/game.json', manifest);
     write('games/demo/package.json', { name: '@x/demo', version: '1.1.0' });
     write('games/demo/regions/us/a.json', '{}\n');
-    const report = change => write('releases/demo.json', { format: 1, game: 'demo', version: '1.1.0', folder: folderId(root, 'demo'), core: { version: '1.0.16', build: 'x' }, regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'fail' } }, ...change });
+    const report = change => write('releases/demo.json', { format: 1, game: 'demo', package: '@x/demo', version: '1.1.0', folder: folderId(root, 'demo'), core: { version: '1.0.16', build: 'x' }, regions: { us: { rom: ROM, result: 'pass' }, jp: { rom: ROM, result: 'fail' } }, ...change });
     const state = async (versions = ['1.0.0'], options = {}) => (await releaseStates(root, { versionsOf: () => versions, ...options }))[0];
     return { root, write, git, manifest, report, state };
 }
@@ -28,11 +28,11 @@ function repository(t) {
 test('a report counts only for the folder, version and ROMs it was made with', async t => {
     const { root, write, git, manifest, report, state } = repository(t);
     assert.equal((await state()).state, 'waiting');
-    assert.match((await state([])).notes.at(-1), /^npm has no @x\/demo yet, and trusts no workflow for it\. Its first version, once released, User publishes by hand/);
+    assert.match((await state([])).notes.at(-1), /^npm has no such package yet: its first version is published by hand \(see the end\)$/);
     report();
     assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp does not pass the byte-exact test yet']]);
     assert.equal((await state(['1.0.0', '1.1.0'])).state, 'published');
-    assert.match((await state([])).notes.join(), /^jp does not pass the byte-exact test yet,skipped by Publish: npm has no @x\/demo yet, and trusts no workflow for it\. User publishes this version by hand: npm publish --access public in games\/demo of main\. Right before the release after that: npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
+    assert.deepEqual((await state([])).notes, ['jp does not pass the byte-exact test yet', 'skipped by Publish: npm has no such package yet, User publishes this version by hand (see the end)']);
     assert.equal((await state(['1.0.0'], { coreProblem: async () => 'other build' })).state, 'blocked');
 
     // The ID is the one that Git gives the folder in a commit, and the user's index is left alone
@@ -246,7 +246,7 @@ test('every version on npm gets a tag and a release, also one that was replaced 
     assert.ok(said[0].includes(`HTTP 403\n  To add the tag by hand: git push origin ${commits[0]}:refs/tags/core-v1.0.0`));
 });
 
-import { planWords, planWordsError, unknownWarnings } from '../scripts/release.mjs';
+import { planWords, planWordsError, unknownWarnings} from '../scripts/release.mjs';
 
 test('the news may not carry words of the mapping work', () => {
     assert.deepEqual(planWords('- M4 us: typed the targets; audit `wrong` is 0').map(f => f.word), ['M4, audit, `wrong`']);
@@ -265,4 +265,9 @@ test('a release stops on a warning that the baseline of the region does not have
         assert.deepEqual(unknownWarnings(root, 'demo', [{ region: 'us', state: 'PASS', warnings: [w('untyped-jump-table', '008485'), w('raw-cop', '01ABCD'), w('metrics', 'setback')] }, { region: 'jp', state: 'PASS', warnings: [w('note-bank', 'A')] }, { region: 'eu', state: 'PASS' }]),
             ['us raw-cop:01ABCD: raw-cop 01ABCD', 'jp note-bank:A: note-bank A']);
     } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('a report without its package name, in a checkout without history (GitHub), is of the former -baserom name', () => {
+    assert.equal(reportName('.', 'blazer', { version: '1.1.0' }, ''), '@gaialabs/blazer-baserom');
+    assert.equal(reportName('.', 'blazer', { version: '0.8.0', package: '@gaialabs/blazer' }, ''), '@gaialabs/blazer');
 });
