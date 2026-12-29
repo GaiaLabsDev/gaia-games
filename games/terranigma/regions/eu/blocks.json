@@ -440,13 +440,13 @@
         "actor_spawn_lists_02": {
             "parts": {
                 "ActorSpawnLists02": { "start": 163840, "end": 166060, "type": "&spawn_list" },
-                "spawn_list_0288AC": { "start": 166060, "end": 194936, "type": "spawn_list" }
+                "scene_spawn_records_02_0288AC": { "start": 166060, "end": 194936, "type": "spawn_list" }
             }
         },
         "actor_spawn_lists_03": {
             "parts": {
                 "ActorSpawnLists03": { "start": 229376, "end": 231596, "type": "&spawn_list" },
-                "spawn_list_0388AC": { "start": 231596, "end": 260417, "type": "spawn_list" },
+                "scene_spawn_records_03_0388AC": { "start": 231596, "end": 260417, "type": "spawn_list" },
                 "byte_03F941": { "start": 260417, "end": 260418, "type": "Byte" }
             }
         },
@@ -7693,17 +7693,17 @@
         "sprite_set_1A91C8": {
             "origin": "sprite_set_1A91C8",
             "parts": {
-                "binary_1A91C8": { "start": 1741256, "end": 1741272, "type": "&anim_seq" },
+                "sprite_anim_table_1A91C8": { "start": 1741256, "end": 1741272, "type": "&anim_seq" },
                 "frames_1A91D8": { "start": 1741272, "end": 1741274, "type": "&sprite_frame" },
-                "anim_1A91DA": { "start": 1741274, "end": 1762917, "type": "anim_seq" }
+                "sprite_anim_steps_1A91DA": { "start": 1741274, "end": 1762917, "type": "anim_seq" }
             }
         },
         "sprite_set_1AFE65": {
             "origin": "sprite_set_1AFE65",
             "parts": {
-                "binary_1AFE65": { "start": 1769061, "end": 1769071, "type": "&anim_seq" },
+                "sprite_anim_table_1AFE65": { "start": 1769061, "end": 1769071, "type": "&anim_seq" },
                 "frames_1AFE6F": { "start": 1769071, "end": 1769073, "type": "&sprite_frame" },
-                "anim_1AFE71": { "start": 1769073, "end": 1769463, "type": "anim_seq" }
+                "sprite_anim_steps_1AFE71": { "start": 1769073, "end": 1769463, "type": "anim_seq" }
             }
         },
         "chunk_1B0000": {
@@ -7729,17 +7729,17 @@
         "sprite_set_1CD000": {
             "origin": "sprite_set_1CD000",
             "parts": {
-                "binary_1CD000": { "start": 1888256, "end": 1888262, "type": "&anim_seq" },
+                "sprite_anim_table_1CD000": { "start": 1888256, "end": 1888262, "type": "&anim_seq" },
                 "frames_1CD006": { "start": 1888262, "end": 1888264, "type": "&sprite_frame" },
-                "anim_1CD008": { "start": 1888264, "end": 1888356, "type": "anim_seq" }
+                "sprite_anim_steps_1CD008": { "start": 1888264, "end": 1888356, "type": "anim_seq" }
             }
         },
         "sprite_set_1CD064": {
             "origin": "sprite_set_1CD064",
             "parts": {
-                "binary_1CD064": { "start": 1888356, "end": 1888450, "type": "&anim_seq" },
+                "sprite_anim_table_1CD064": { "start": 1888356, "end": 1888450, "type": "&anim_seq" },
                 "frames_1CD0C2": { "start": 1888450, "end": 1888452, "type": "&sprite_frame" },
-                "anim_1CD0C4": { "start": 1888452, "end": 1899956, "type": "anim_seq" }
+                "sprite_anim_steps_1CD0C4": { "start": 1888452, "end": 1899956, "type": "anim_seq" }
             }
         },
         "chunk_1D0000": {
@@ -7876,9 +7876,9 @@
         "sprite_set_24C000": {
             "origin": "sprite_set_24C000",
             "parts": {
-                "binary_24C000": { "start": 2408448, "end": 2408588, "type": "&anim_seq" },
+                "sprite_anim_table_24C000": { "start": 2408448, "end": 2408588, "type": "&anim_seq" },
                 "frames_24C08C": { "start": 2408588, "end": 2408590, "type": "&sprite_frame" },
-                "anim_24C08E": { "start": 2408590, "end": 2423164, "type": "anim_seq" }
+                "sprite_anim_steps_24C08E": { "start": 2408590, "end": 2423164, "type": "anim_seq" }
             }
         },
         "chunk_248000": {
@@ -7903,9 +7903,9 @@
         "sprite_set_26A1E4": {
             "origin": "sprite_set_26A1E4",
             "parts": {
-                "binary_26A1E4": { "start": 2531812, "end": 2531898, "type": "&anim_seq" },
+                "sprite_anim_table_26A1E4": { "start": 2531812, "end": 2531898, "type": "&anim_seq" },
                 "frames_26A23A": { "start": 2531898, "end": 2531900, "type": "&sprite_frame" },
-                "anim_26A23C": { "start": 2531900, "end": 2540152, "type": "anim_seq" }
+                "sprite_anim_steps_26A23C": { "start": 2531900, "end": 2540152, "type": "anim_seq" }
             }
         },
         "chunk_268000": {
@@ -7921,17 +7921,17 @@
         "sprite_set_27A000": {
             "origin": "sprite_set_27A000",
             "parts": {
-                "binary_27A000": { "start": 2596864, "end": 2596922, "type": "&anim_seq" },
+                "sprite_anim_table_27A000": { "start": 2596864, "end": 2596922, "type": "&anim_seq" },
                 "frames_27A03A": { "start": 2596922, "end": 2596924, "type": "&sprite_frame" },
-                "anim_27A03C": { "start": 2596924, "end": 2604743, "type": "anim_seq" }
+                "sprite_anim_steps_27A03C": { "start": 2596924, "end": 2604743, "type": "anim_seq" }
             }
         },
         "sprite_set_27DCA6": {
             "origin": "sprite_set_27DCA6",
             "parts": {
-                "binary_27DCA6": { "start": 2612390, "end": 2612462, "type": "&anim_seq" },
+                "sprite_anim_table_27DCA6": { "start": 2612390, "end": 2612462, "type": "&anim_seq" },
                 "frames_27DCEE": { "start": 2612462, "end": 2612464, "type": "&sprite_frame" },
-                "anim_27DCF0": { "start": 2612464, "end": 2619847, "type": "anim_seq" }
+                "sprite_anim_steps_27DCF0": { "start": 2612464, "end": 2619847, "type": "anim_seq" }
             }
         },
         "chunk_278000": {
@@ -7947,17 +7947,17 @@
         "sprite_set_289C70": {
             "origin": "sprite_set_289C70",
             "parts": {
-                "binary_289C70": { "start": 2661488, "end": 2661616, "type": "&anim_seq" },
+                "sprite_anim_table_289C70": { "start": 2661488, "end": 2661616, "type": "&anim_seq" },
                 "frames_289CF0": { "start": 2661616, "end": 2661618, "type": "&sprite_frame" },
-                "anim_289CF2": { "start": 2661618, "end": 2668725, "type": "anim_seq" }
+                "sprite_anim_steps_289CF2": { "start": 2661618, "end": 2668725, "type": "anim_seq" }
             }
         },
         "sprite_set_28B8B5": {
             "origin": "sprite_set_28B8B5",
             "parts": {
-                "binary_28B8B5": { "start": 2668725, "end": 2668801, "type": "&anim_seq" },
+                "sprite_anim_table_28B8B5": { "start": 2668725, "end": 2668801, "type": "&anim_seq" },
                 "frames_28B901": { "start": 2668801, "end": 2668803, "type": "&sprite_frame" },
-                "anim_28B903": { "start": 2668803, "end": 2675783, "type": "anim_seq" }
+                "sprite_anim_steps_28B903": { "start": 2668803, "end": 2675783, "type": "anim_seq" }
             }
         },
         "chunk_288000": {
@@ -7973,17 +7973,17 @@
         "sprite_set_29972B": {
             "origin": "sprite_set_29972B",
             "parts": {
-                "binary_29972B": { "start": 2725675, "end": 2725679, "type": "&anim_seq" },
+                "sprite_anim_table_29972B": { "start": 2725675, "end": 2725679, "type": "&anim_seq" },
                 "frames_29972F": { "start": 2725679, "end": 2725681, "type": "&sprite_frame" },
-                "anim_299731": { "start": 2725681, "end": 2731330, "type": "anim_seq" }
+                "sprite_anim_steps_299731": { "start": 2725681, "end": 2731330, "type": "anim_seq" }
             }
         },
         "sprite_set_29C2F4": {
             "origin": "sprite_set_29C2F4",
             "parts": {
-                "binary_29C2F4": { "start": 2736884, "end": 2736932, "type": "&anim_seq" },
+                "sprite_anim_table_29C2F4": { "start": 2736884, "end": 2736932, "type": "&anim_seq" },
                 "frames_29C324": { "start": 2736932, "end": 2736934, "type": "&sprite_frame" },
-                "anim_29C326": { "start": 2736934, "end": 2742192, "type": "anim_seq" }
+                "sprite_anim_steps_29C326": { "start": 2736934, "end": 2742192, "type": "anim_seq" }
             }
         },
         "chunk_298000": {
@@ -7999,9 +7999,9 @@
         "sprite_set_2A8000": {
             "origin": "sprite_set_2A8000",
             "parts": {
-                "binary_2A8000": { "start": 2785280, "end": 2785792, "type": "&anim_seq" },
+                "sprite_anim_table_2A8000": { "start": 2785280, "end": 2785792, "type": "&anim_seq" },
                 "frames_2A8200": { "start": 2785792, "end": 2785794, "type": "&sprite_frame" },
-                "anim_2A8202": { "start": 2785794, "end": 2790404, "type": "anim_seq" }
+                "sprite_anim_steps_2A8202": { "start": 2785794, "end": 2790404, "type": "anim_seq" }
             }
         },
         "chunk_2A8000": {
@@ -8027,9 +8027,9 @@
         "sprite_set_2CE409": {
             "origin": "sprite_set_2CE409",
             "parts": {
-                "binary_2CE409": { "start": 2941961, "end": 2942001, "type": "&anim_seq" },
+                "sprite_anim_table_2CE409": { "start": 2941961, "end": 2942001, "type": "&anim_seq" },
                 "frames_2CE431": { "start": 2942001, "end": 2942003, "type": "&sprite_frame" },
-                "anim_2CE433": { "start": 2942003, "end": 2944548, "type": "anim_seq" }
+                "sprite_anim_steps_2CE433": { "start": 2942003, "end": 2944548, "type": "anim_seq" }
             }
         },
         "chunk_2C8000": {
@@ -8046,17 +8046,17 @@
         "sprite_set_2D8000": {
             "origin": "sprite_set_2D8000",
             "parts": {
-                "binary_2D8000": { "start": 2981888, "end": 2981892, "type": "&anim_seq" },
+                "sprite_anim_table_2D8000": { "start": 2981888, "end": 2981892, "type": "&anim_seq" },
                 "frames_2D8004": { "start": 2981892, "end": 2981894, "type": "&sprite_frame" },
-                "anim_2D8006": { "start": 2981894, "end": 2982222, "type": "anim_seq" }
+                "sprite_anim_steps_2D8006": { "start": 2981894, "end": 2982222, "type": "anim_seq" }
             }
         },
         "sprite_set_2DE8FA": {
             "origin": "sprite_set_2DE8FA",
             "parts": {
-                "binary_2DE8FA": { "start": 3008762, "end": 3008786, "type": "&anim_seq" },
+                "sprite_anim_table_2DE8FA": { "start": 3008762, "end": 3008786, "type": "&anim_seq" },
                 "frames_2DE912": { "start": 3008786, "end": 3008788, "type": "&sprite_frame" },
-                "anim_2DE914": { "start": 3008788, "end": 3011042, "type": "anim_seq" }
+                "sprite_anim_steps_2DE914": { "start": 3008788, "end": 3011042, "type": "anim_seq" }
             }
         },
         "chunk_2D8000": {
@@ -8075,9 +8075,9 @@
         "sprite_set_2EAAC7": {
             "origin": "sprite_set_2EAAC7",
             "parts": {
-                "binary_2EAAC7": { "start": 3058375, "end": 3058415, "type": "&anim_seq" },
+                "sprite_anim_table_2EAAC7": { "start": 3058375, "end": 3058415, "type": "&anim_seq" },
                 "frames_2EAAEF": { "start": 3058415, "end": 3058417, "type": "&sprite_frame" },
-                "anim_2EAAF1": { "start": 3058417, "end": 3060426, "type": "anim_seq" }
+                "sprite_anim_steps_2EAAF1": { "start": 3058417, "end": 3060426, "type": "anim_seq" }
             }
         },
         "chunk_2E8000": {
@@ -8103,17 +8103,17 @@
         "sprite_set_30996A": {
             "origin": "sprite_set_30996A",
             "parts": {
-                "binary_30996A": { "start": 3185002, "end": 3185006, "type": "&anim_seq" },
+                "sprite_anim_table_30996A": { "start": 3185002, "end": 3185006, "type": "&anim_seq" },
                 "frames_30996E": { "start": 3185006, "end": 3185008, "type": "&sprite_frame" },
-                "anim_309970": { "start": 3185008, "end": 3186551, "type": "anim_seq" }
+                "sprite_anim_steps_309970": { "start": 3185008, "end": 3186551, "type": "anim_seq" }
             }
         },
         "sprite_set_30FCA8": {
             "origin": "sprite_set_30FCA8",
             "parts": {
-                "binary_30FCA8": { "start": 3210408, "end": 3210414, "type": "&anim_seq" },
+                "sprite_anim_table_30FCA8": { "start": 3210408, "end": 3210414, "type": "&anim_seq" },
                 "frames_30FCAE": { "start": 3210414, "end": 3210416, "type": "&sprite_frame" },
-                "anim_30FCB0": { "start": 3210416, "end": 3211243, "type": "anim_seq" }
+                "sprite_anim_steps_30FCB0": { "start": 3210416, "end": 3211243, "type": "anim_seq" }
             }
         },
         "chunk_308000": {
@@ -8129,33 +8129,33 @@
         "sprite_set_318546": {
             "origin": "sprite_set_318546",
             "parts": {
-                "binary_318546": { "start": 3245382, "end": 3245398, "type": "&anim_seq" },
+                "sprite_anim_table_318546": { "start": 3245382, "end": 3245398, "type": "&anim_seq" },
                 "frames_318556": { "start": 3245398, "end": 3245400, "type": "&sprite_frame" },
-                "anim_318558": { "start": 3245400, "end": 3246698, "type": "anim_seq" }
+                "sprite_anim_steps_318558": { "start": 3245400, "end": 3246698, "type": "anim_seq" }
             }
         },
         "sprite_set_31C855": {
             "origin": "sprite_set_31C855",
             "parts": {
-                "binary_31C855": { "start": 3262549, "end": 3262555, "type": "&anim_seq" },
+                "sprite_anim_table_31C855": { "start": 3262549, "end": 3262555, "type": "&anim_seq" },
                 "frames_31C85B": { "start": 3262555, "end": 3262557, "type": "&sprite_frame" },
-                "anim_31C85D": { "start": 3262557, "end": 3263662, "type": "anim_seq" }
+                "sprite_anim_steps_31C85D": { "start": 3262557, "end": 3263662, "type": "anim_seq" }
             }
         },
         "sprite_set_31D527": {
             "origin": "sprite_set_31D527",
             "parts": {
-                "binary_31D527": { "start": 3265831, "end": 3265833, "type": "&anim_seq" },
+                "sprite_anim_table_31D527": { "start": 3265831, "end": 3265833, "type": "&anim_seq" },
                 "frames_31D529": { "start": 3265833, "end": 3265835, "type": "&sprite_frame" },
-                "anim_31D52B": { "start": 3265835, "end": 3266897, "type": "anim_seq" }
+                "sprite_anim_steps_31D52B": { "start": 3265835, "end": 3266897, "type": "anim_seq" }
             }
         },
         "sprite_set_31FD59": {
             "origin": "sprite_set_31FD59",
             "parts": {
-                "binary_31FD59": { "start": 3276121, "end": 3276131, "type": "&anim_seq" },
+                "sprite_anim_table_31FD59": { "start": 3276121, "end": 3276131, "type": "&anim_seq" },
                 "frames_31FD63": { "start": 3276131, "end": 3276133, "type": "&sprite_frame" },
-                "anim_31FD65": { "start": 3276133, "end": 3276789, "type": "anim_seq" }
+                "sprite_anim_steps_31FD65": { "start": 3276133, "end": 3276789, "type": "anim_seq" }
             }
         },
         "chunk_318000": {
@@ -8171,65 +8171,65 @@
         "sprite_set_328000": {
             "origin": "sprite_set_328000",
             "parts": {
-                "binary_328000": { "start": 3309568, "end": 3309574, "type": "&anim_seq" },
+                "sprite_anim_table_328000": { "start": 3309568, "end": 3309574, "type": "&anim_seq" },
                 "frames_328006": { "start": 3309574, "end": 3309576, "type": "&sprite_frame" },
-                "anim_328008": { "start": 3309576, "end": 3310575, "type": "anim_seq" }
+                "sprite_anim_steps_328008": { "start": 3309576, "end": 3310575, "type": "anim_seq" }
             }
         },
         "sprite_set_3287D9": {
             "origin": "sprite_set_3287D9",
             "parts": {
-                "binary_3287D9": { "start": 3311577, "end": 3311639, "type": "&anim_seq" },
+                "sprite_anim_table_3287D9": { "start": 3311577, "end": 3311639, "type": "&anim_seq" },
                 "frames_328817": { "start": 3311639, "end": 3311641, "type": "&sprite_frame" },
-                "anim_328819": { "start": 3311641, "end": 3312573, "type": "anim_seq" }
+                "sprite_anim_steps_328819": { "start": 3311641, "end": 3312573, "type": "anim_seq" }
             }
         },
         "sprite_set_32A535": {
             "origin": "sprite_set_32A535",
             "parts": {
-                "binary_32A535": { "start": 3319093, "end": 3319103, "type": "&anim_seq" },
+                "sprite_anim_table_32A535": { "start": 3319093, "end": 3319103, "type": "&anim_seq" },
                 "frames_32A53F": { "start": 3319103, "end": 3319105, "type": "&sprite_frame" },
-                "anim_32A541": { "start": 3319105, "end": 3319957, "type": "anim_seq" }
+                "sprite_anim_steps_32A541": { "start": 3319105, "end": 3319957, "type": "anim_seq" }
             }
         },
         "sprite_set_32B849": {
             "origin": "sprite_set_32B849",
             "parts": {
-                "binary_32B849": { "start": 3323977, "end": 3323983, "type": "&anim_seq" },
+                "sprite_anim_table_32B849": { "start": 3323977, "end": 3323983, "type": "&anim_seq" },
                 "frames_32B84F": { "start": 3323983, "end": 3323985, "type": "&sprite_frame" },
-                "anim_32B851": { "start": 3323985, "end": 3324755, "type": "anim_seq" }
+                "sprite_anim_steps_32B851": { "start": 3323985, "end": 3324755, "type": "anim_seq" }
             }
         },
         "sprite_set_32BB53": {
             "origin": "sprite_set_32BB53",
             "parts": {
-                "binary_32BB53": { "start": 3324755, "end": 3324763, "type": "&anim_seq" },
+                "sprite_anim_table_32BB53": { "start": 3324755, "end": 3324763, "type": "&anim_seq" },
                 "frames_32BB5B": { "start": 3324763, "end": 3324765, "type": "&sprite_frame" },
-                "anim_32BB5D": { "start": 3324765, "end": 3325531, "type": "anim_seq" }
+                "sprite_anim_steps_32BB5D": { "start": 3324765, "end": 3325531, "type": "anim_seq" }
             }
         },
         "sprite_set_32C159": {
             "origin": "sprite_set_32C159",
             "parts": {
-                "binary_32C159": { "start": 3326297, "end": 3326313, "type": "&anim_seq" },
+                "sprite_anim_table_32C159": { "start": 3326297, "end": 3326313, "type": "&anim_seq" },
                 "frames_32C169": { "start": 3326313, "end": 3326315, "type": "&sprite_frame" },
-                "anim_32C16B": { "start": 3326315, "end": 3327061, "type": "anim_seq" }
+                "sprite_anim_steps_32C16B": { "start": 3326315, "end": 3327061, "type": "anim_seq" }
             }
         },
         "sprite_set_32CD04": {
             "origin": "sprite_set_32CD04",
             "parts": {
-                "binary_32CD04": { "start": 3329284, "end": 3329292, "type": "&anim_seq" },
+                "sprite_anim_table_32CD04": { "start": 3329284, "end": 3329292, "type": "&anim_seq" },
                 "frames_32CD0C": { "start": 3329292, "end": 3329294, "type": "&sprite_frame" },
-                "anim_32CD0E": { "start": 3329294, "end": 3330016, "type": "anim_seq" }
+                "sprite_anim_steps_32CD0E": { "start": 3329294, "end": 3330016, "type": "anim_seq" }
             }
         },
         "sprite_set_32D564": {
             "origin": "sprite_set_32D564",
             "parts": {
-                "binary_32D564": { "start": 3331428, "end": 3331444, "type": "&anim_seq" },
+                "sprite_anim_table_32D564": { "start": 3331428, "end": 3331444, "type": "&anim_seq" },
                 "frames_32D574": { "start": 3331444, "end": 3331446, "type": "&sprite_frame" },
-                "anim_32D576": { "start": 3331446, "end": 3332121, "type": "anim_seq" }
+                "sprite_anim_steps_32D576": { "start": 3331446, "end": 3332121, "type": "anim_seq" }
             }
         },
         "chunk_328000": {
@@ -8248,9 +8248,9 @@
         "sprite_set_32F83B": {
             "origin": "sprite_set_32F83B",
             "parts": {
-                "binary_32F83B": { "start": 3340347, "end": 3340351, "type": "&anim_seq" },
+                "sprite_anim_table_32F83B": { "start": 3340347, "end": 3340351, "type": "&anim_seq" },
                 "frames_32F83F": { "start": 3340351, "end": 3340353, "type": "&sprite_frame" },
-                "anim_32F841": { "start": 3340353, "end": 3340947, "type": "anim_seq" }
+                "sprite_anim_steps_32F841": { "start": 3340353, "end": 3340947, "type": "anim_seq" }
             }
         },
         "chunk_330000": {
@@ -8261,41 +8261,41 @@
         "sprite_set_338896": {
             "origin": "sprite_set_338896",
             "parts": {
-                "binary_338896": { "start": 3377302, "end": 3377314, "type": "&anim_seq" },
+                "sprite_anim_table_338896": { "start": 3377302, "end": 3377314, "type": "&anim_seq" },
                 "frames_3388A2": { "start": 3377314, "end": 3377316, "type": "&sprite_frame" },
-                "anim_3388A4": { "start": 3377316, "end": 3377830, "type": "anim_seq" }
+                "sprite_anim_steps_3388A4": { "start": 3377316, "end": 3377830, "type": "anim_seq" }
             }
         },
         "sprite_set_339CC8": {
             "origin": "sprite_set_339CC8",
             "parts": {
-                "binary_339CC8": { "start": 3382472, "end": 3382474, "type": "&anim_seq" },
+                "sprite_anim_table_339CC8": { "start": 3382472, "end": 3382474, "type": "&anim_seq" },
                 "frames_339CCA": { "start": 3382474, "end": 3382476, "type": "&sprite_frame" },
-                "anim_339CCC": { "start": 3382476, "end": 3382963, "type": "anim_seq" }
+                "sprite_anim_steps_339CCC": { "start": 3382476, "end": 3382963, "type": "anim_seq" }
             }
         },
         "sprite_set_33A287": {
             "origin": "sprite_set_33A287",
             "parts": {
-                "binary_33A287": { "start": 3383943, "end": 3383951, "type": "&anim_seq" },
+                "sprite_anim_table_33A287": { "start": 3383943, "end": 3383951, "type": "&anim_seq" },
                 "frames_33A28F": { "start": 3383951, "end": 3383953, "type": "&sprite_frame" },
-                "anim_33A291": { "start": 3383953, "end": 3384432, "type": "anim_seq" }
+                "sprite_anim_steps_33A291": { "start": 3383953, "end": 3384432, "type": "anim_seq" }
             }
         },
         "sprite_set_33BFDE": {
             "origin": "sprite_set_33BFDE",
             "parts": {
-                "binary_33BFDE": { "start": 3391454, "end": 3391456, "type": "&anim_seq" },
+                "sprite_anim_table_33BFDE": { "start": 3391454, "end": 3391456, "type": "&anim_seq" },
                 "frames_33BFE0": { "start": 3391456, "end": 3391458, "type": "&sprite_frame" },
-                "anim_33BFE2": { "start": 3391458, "end": 3391812, "type": "anim_seq" }
+                "sprite_anim_steps_33BFE2": { "start": 3391458, "end": 3391812, "type": "anim_seq" }
             }
         },
         "sprite_set_33C144": {
             "origin": "sprite_set_33C144",
             "parts": {
-                "binary_33C144": { "start": 3391812, "end": 3391814, "type": "&anim_seq" },
+                "sprite_anim_table_33C144": { "start": 3391812, "end": 3391814, "type": "&anim_seq" },
                 "frames_33C146": { "start": 3391814, "end": 3391816, "type": "&sprite_frame" },
-                "anim_33C148": { "start": 3391816, "end": 3392170, "type": "anim_seq" }
+                "sprite_anim_steps_33C148": { "start": 3391816, "end": 3392170, "type": "anim_seq" }
             }
         },
         "chunk_338000": {
@@ -8322,9 +8322,9 @@
         "sprite_set_33DBAF": {
             "origin": "sprite_set_33DBAF",
             "parts": {
-                "binary_33DBAF": { "start": 3398575, "end": 3398579, "type": "&anim_seq" },
+                "sprite_anim_table_33DBAF": { "start": 3398575, "end": 3398579, "type": "&anim_seq" },
                 "frames_33DBB3": { "start": 3398579, "end": 3398581, "type": "&sprite_frame" },
-                "anim_33DBB5": { "start": 3398581, "end": 3398833, "type": "anim_seq" }
+                "sprite_anim_steps_33DBB5": { "start": 3398581, "end": 3398833, "type": "anim_seq" }
             }
         },
         "chunk_348000": {
@@ -8351,9 +8351,9 @@
         "sprite_set_348AB0": {
             "origin": "sprite_set_348AB0",
             "parts": {
-                "binary_348AB0": { "start": 3443376, "end": 3443378, "type": "&anim_seq" },
+                "sprite_anim_table_348AB0": { "start": 3443376, "end": 3443378, "type": "&anim_seq" },
                 "frames_348AB2": { "start": 3443378, "end": 3443380, "type": "&sprite_frame" },
-                "anim_348AB4": { "start": 3443380, "end": 3443514, "type": "anim_seq" }
+                "sprite_anim_steps_348AB4": { "start": 3443380, "end": 3443514, "type": "anim_seq" }
             }
         },
         "chunk_358000": {

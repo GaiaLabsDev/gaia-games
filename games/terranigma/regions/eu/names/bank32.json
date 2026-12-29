@@ -1,4 +1,22 @@
 {
+    "3309568": "sprite_anim_table_328000",
+    "3309576": "sprite_anim_steps_328008",
+    "3311577": "sprite_anim_table_3287D9",
+    "3311641": "sprite_anim_steps_328819",
+    "3319093": "sprite_anim_table_32A535",
+    "3319105": "sprite_anim_steps_32A541",
+    "3323977": "sprite_anim_table_32B849",
+    "3323985": "sprite_anim_steps_32B851",
+    "3324755": "sprite_anim_table_32BB53",
+    "3324765": "sprite_anim_steps_32BB5D",
+    "3326297": "sprite_anim_table_32C159",
+    "3326315": "sprite_anim_steps_32C16B",
+    "3329284": "sprite_anim_table_32CD04",
+    "3329294": "sprite_anim_steps_32CD0E",
+    "3331428": "sprite_anim_table_32D564",
+    "3331446": "sprite_anim_steps_32D576",
     "3334764": "line_offset_table",
-    "3337299": "motion_table_32EC53"
+    "3337299": "motion_table_32EC53",
+    "3340347": "sprite_anim_table_32F83B",
+    "3340353": "sprite_anim_steps_32F841"
 }

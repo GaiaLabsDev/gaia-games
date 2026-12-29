@@ -1,4 +1,8 @@
 {
     "1703936": "MapFlagPatchLists",
-    "1706464": "map_flag_patch_bytes"
+    "1706464": "map_flag_patch_bytes",
+    "1741256": "sprite_anim_table_1A91C8",
+    "1741274": "sprite_anim_steps_1A91DA",
+    "1769061": "sprite_anim_table_1AFE65",
+    "1769073": "sprite_anim_steps_1AFE71"
 }

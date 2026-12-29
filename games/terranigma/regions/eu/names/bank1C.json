@@ -1,3 +1,7 @@
 {
-    "1867776": "pal_anim_step_list_pointers"
+    "1867776": "pal_anim_step_list_pointers",
+    "1888256": "sprite_anim_table_1CD000",
+    "1888264": "sprite_anim_steps_1CD008",
+    "1888356": "sprite_anim_table_1CD064",
+    "1888452": "sprite_anim_steps_1CD0C4"
 }
