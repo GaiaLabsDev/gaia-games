@@ -1,6 +1,6 @@
 # Illusion of Gaia
 
-Map of **Illusion of Gaia** (USA) and **Gaia Gensouki** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/iog-baserom`.
+Map of **Illusion of Gaia** (USA) and **Gaia Gensouki** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/iog`.
 
 You need your own ROM, without a 512-byte copier header.
 

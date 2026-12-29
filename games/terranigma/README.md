@@ -1,6 +1,6 @@
 # Terranigma
 
-Map of **Terranigma** (Europe, English) and **Tenchi Souzou** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/terranigma-baserom`.
+Map of **Terranigma** (Europe, English) and **Tenchi Souzou** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/terranigma`.
 
 You need your own ROM, without a 512-byte copier header.
 

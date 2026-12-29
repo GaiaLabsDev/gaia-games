@@ -28,7 +28,7 @@ A game is data only, in format version 1. The format is a **draft**: it can stil
 ```text
 games/<id>/
   game.json          format, version, SHA-1 of each ROM, credits
-  package.json       the npm package, with the same version
+  package.json       the npm package @gaialabs/<id>, with the same version
   NOTICE.md          what the license covers and what belongs to the rights holders
   regions/<region>/  the map: config, blocks, files, types, ... and names/bankNN.json
   notes/<region>/    blockNotes, partNotes, comments
@@ -76,7 +76,7 @@ Needs Node 22.18 or later.
 
 `npm start <game>` then says whether the setup is complete.
 
-To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
+To start a new game, set its ROM and run `npm run new <game> <region>`. The id is also the name of its npm package, `@gaialabs/<game>`: `npm start <game>` and `npm run new` refuse one that something else has there, the packages of gaia-kit (`core`, `view`, `analysis`, listed in `scripts/packages.mjs`) or any other package that npm has under `@gaialabs`. Offline, they only warn. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
 
 | Command | What it does |
 |---|---|
@@ -200,9 +200,11 @@ The version of a game follows its milestones, measured by `npm run commit` into 
 | below 1.0.0 | 0.<n>.0, where n is the milestone of the base region (the one that extends no other): M3 Traced → 0.3.0, M5 Typed → 0.5.0. **1.0.0** at M9 Finished. Renamed labels: minor. Anything else with change notes: patch |
 | 1.0.0 or later (1.x means "byte-exact and usable") | **minor** for a milestone reached in any region since the last release, P1 Ported and P2 Differences of a port included, and for a new region; **major** for renamed labels (`aliases.json` lists them under `unreleased`); **patch** for anything else with change notes |
 
+**A new package name starts again.** Versions belong to a package name: a name that was never released from here starts from its milestones, whatever `game.json` says. The games were renamed from `@gaialabs/<game>-baserom` to `@gaialabs/<game>` (User decision 2026-12-29), so blazer, iog, robotrek and terranigma, which were at 1.1.0 and 0.3.0 under the old names, start again below 1.0.0 (blazer at M8: 0.8.0). A release report says which package it was made for (`package` in `releases/<game>.json`; one without it, from before the rename, the `package.json` of its commit), and only those of the current name count for the version. What passed the byte-exact test under the old name must still pass. The first changelog entry under the new name says what the package was called before.
+
 The milestones of the last release are those of the reports in its commit. A version never goes down: a game that is ahead of its milestone (0.7.0 at M6) goes on with patches until the milestone passes it. The largest step wins. When a release reached a milestone, the first line of its changelog says which, generated: "Reached M5 Typed in us."
 
-**Once per package** (maintainers): publish the first version by hand with `npm publish --access public` in `games/<game>/`: npm trusts no workflow for a package it does not know, so Publish leaves a new game out. Then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --env npm --allow-publish --allow-stage-publish`. npm drops a connection that has published nothing within 48 hours, so do it right before the next release of that game, which must then be published within 48 hours. A package has one trusted publisher: if it has one already, `npm trust list <name>` shows its id, and `npm trust revoke <name> --id=<id>` removes it first.
+**Once per package** (maintainers): npm trusts a workflow only for a package that exists (`npm help trust`: "Package must exist"), so Publish skips a game whose `@gaialabs/<game>` npm does not have yet, and its run says so (`BY HAND`). Since the rename of 2026-12-29 that is every game. After the merge of its first release, publish that version by hand: `npm publish --access public` in `games/<game>/` of a checkout of `main`. Then, right before the next release of that game, connect it: `npm trust github @gaialabs/<game> --file publish.yml --repo GaiaLabsDev/gaia-games --env npm --allow-publish --allow-stage-publish`. npm drops a connection that has published nothing within 48 hours, so that release must then be published within 48 hours. A package has one trusted publisher: if it has one already, `npm trust list <name>` shows its id, and `npm trust revoke <name> --id=<id>` removes it first. The old packages `@gaialabs/<game>-baserom` are deprecated with a pointer to the new name, and get no versions any more.
 
 **Once per repository:** Settings, Environments, New environment `npm`: required reviewers User, deployment branches "Selected branches" with `main` only.
 

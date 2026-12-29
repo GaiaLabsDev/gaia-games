@@ -143,7 +143,7 @@ test('npm start <new game>: the environment, the ROM candidates next to the othe
     const env = { OTHER_US_ROM: join(roms, 'Other Game (USA).sfc'), npm_config_user_agent: 'npm/11.6.0 node/v24.21.0' };
     const found = romCandidates('zelda', env);
     assert.deepEqual(found.map(c => c.path.split('/').pop()), ['Legend of Zelda, The (USA).sfc', 'Zelda (J).smc']);
-    const out = newGameSetup(root, 'zelda', env).join('\n');
+    const out = newGameSetup(root, 'zelda', env, { lookup: () => 'free' }).join('\n');
     assert.match(out, /^Setup for a new game: zelda \(there is no games\/zelda yet\)/);
     assert.match(out, /ok {3}Node \d+\.\d+\.\d+, npm 11\.6\.0/);
     assert.match(out, /FIX  No ZELDA_<REGION>_ROM in \.env\.local\. ROM files found next to the other ROMs:\n {9}.*Legend of Zelda, The \(USA\)\.sfc {3}524,288 bytes {2}SHA-1 [0-9a-f]{10}\.\.\. {2}"THE LEGEND OF ZELDA", LoROM, chipset 5 \(DSP\)\n {9}.*Zelda \(J\)\.smc .*a 512-byte copier header/);
@@ -157,7 +157,7 @@ test('npm start <new game>: the environment, the ROM candidates next to the othe
     assert.match(out, / {2}6\. npm run commit zelda -- "zelda us: set up"/);
     assert.match(out, /Then read: AGENTS\.md, .* local\/zelda\/plans\/mapping-plan\.md$/);
     assert.ok(!existsSync(join(root, 'games')) && !existsSync(join(root, 'local')), 'it writes nothing');
-    assert.match(newGameSetup(root, 'Zelda!', env).join('\n'), /"Zelda!" is no id/);
+    assert.match(newGameSetup(root, 'Zelda!', env, { lookup: () => 'free' }).join('\n'), /"Zelda!" is no id/);
     assert.deepEqual(serverEntry(root, 'super-metroid', {}, 'X.dll')[0], '"GaiaMesen-MCP-SuperMetroid": { "command": "dotnet",');
 });
 

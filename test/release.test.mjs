@@ -28,10 +28,11 @@ function repository(t) {
 test('a report counts only for the folder, version and ROMs it was made with', async t => {
     const { root, write, git, manifest, report, state } = repository(t);
     assert.equal((await state()).state, 'waiting');
+    assert.match((await state([])).notes.at(-1), /^npm has no @x\/demo yet, and trusts no workflow for it\. Its first version, once released, User publishes by hand/);
     report();
     assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp does not pass the byte-exact test yet']]);
     assert.equal((await state(['1.0.0', '1.1.0'])).state, 'published');
-    assert.match((await state([])).notes.join(), /first version by hand .*npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
+    assert.match((await state([])).notes.join(), /^jp does not pass the byte-exact test yet,skipped by Publish: npm has no @x\/demo yet, and trusts no workflow for it\. User publishes this version by hand: npm publish --access public in games\/demo of main\. Right before the release after that: npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
     assert.equal((await state(['1.0.0'], { coreProblem: async () => 'other build' })).state, 'blocked');
 
     // The ID is the one that Git gives the folder in a commit, and the user's index is left alone
@@ -81,7 +82,9 @@ test('a release tests, measures and commits; a region that passed once must pass
     clean(); assert.equal(existsSync(join(root, 'releases/demo.json')), false);
     await run('minor', 'PASS', 'MAY FAIL');
     clean();
-    assert.deepEqual(json('releases/demo.json').regions, { us: { rom: ROM, result: 'pass', passedSince: '1.2.0' }, jp: { rom: ROM, result: 'fail' } });
+    // Never released as @x/demo: its versions start from 0.0.0, whatever game.json says (1.1.0)
+    assert.deepEqual(json('releases/demo.json').regions, { us: { rom: ROM, result: 'pass', passedSince: '0.1.0' }, jp: { rom: ROM, result: 'fail' } });
+    assert.equal(json('releases/demo.json').package, '@x/demo');
     assert.match(readFileSync(join(root, 'games/demo/CHANGELOG.md'), 'utf-8'), /does not pass yet: jp/);
     assert.equal(json('metrics/demo/us.json').folder, folderId(root, 'demo'), 'the metrics name the released folder');
     assert.deepEqual(await reportProblems(root, 'demo'), []);
@@ -91,12 +94,12 @@ test('a release tests, measures and commits; a region that passed once must pass
     await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did at an earlier commit/);
     clean();
     await run('minor', 'PASS', 'PASS');
-    assert.equal(json('releases/demo.json').regions.us.passedSince, '1.2.0');
-    assert.equal(json('releases/demo.json').regions.jp.passedSince, '1.3.0');
-    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did in 1\.3\.0/);
+    assert.equal(json('releases/demo.json').regions.us.passedSince, '0.1.0');
+    assert.equal(json('releases/demo.json').regions.jp.passedSince, '0.2.0');
+    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did in 0\.2\.0/);
     clean();
     await assert.rejects(run('minor', 'PASS', 'NOT TESTED'), /jp was not tested/);
-    clean(); assert.equal(json('games/demo/game.json').version, '1.3.0');
+    clean(); assert.equal(json('games/demo/game.json').version, '0.2.0');
 });
 
 test('a refusal of npm says why', () => {
@@ -161,7 +164,7 @@ test('change notes come from the commits since the last release of the game', t 
     const commit = (path, message) => { write(path, message); git('add', '.'); git('commit', '-qm', message); };
     commit('games/demo/a.json', 'old\n\nChange-demo: Old');
     assert.equal(notesSince(root, 'demo').first, true);
-    commit('releases/demo.json', 'Release demo 1.0.0');
+    write('releases/demo.json', JSON.stringify({ version: '1.1.0' })); git('add', '.'); git('commit', '-qm', 'Release demo 1.1.0');
     for (let i = 0; i < 12; i++) commit('games/demo/a.json', `quiet ${i}`);
     assert.throws(() => notesFor('demo', '1.1.0', '', notesSince(root, 'demo')), /12 commits, none with a note:\n {4}\w+ quiet 11[\s\S]*and 2 more[\s\S]*--internal/);
     commit('games/demo/a.json', 'step\n\nChange-demo: The menu has names');

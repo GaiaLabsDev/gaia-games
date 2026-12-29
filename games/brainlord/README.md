@@ -1,6 +1,6 @@
 # Brain Lord
 
-Map of **Brain Lord** (USA) and its Japanese original for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/brainlord-baserom`.
+Map of **Brain Lord** (USA) and its Japanese original for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/brainlord`.
 
 You need your own ROM, without a 512-byte copier header.
 

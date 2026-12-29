@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { changelogWith, chooseVersion, dueLines, folderId, release, versionFor, versionLines } from '../scripts/release.mjs';
+import { changelogWith, chooseVersion, dueLines, folderId, release, releaseStates, tag, versionFor, versionLines } from '../scripts/release.mjs';
 import { gameVersion, headline, overruled, reachedSince, stepBetween } from '../scripts/versions.mjs';
 
 const base = reached => ({ base: true, ladder: 'base', reached }), port = reached => ({ base: false, ladder: 'port', reached });
@@ -90,4 +90,53 @@ test('a game gets its version from the reports of its last release and those of 
     assert.equal(JSON.parse(readFileSync(join(root, 'games/demo/game.json'), 'utf-8')).version, '1.2.0');
     assert.match(readFileSync(join(root, 'games/demo/CHANGELOG.md'), 'utf-8'), /## 1\.2\.0 \(\d{4}-\d\d-\d\d\)\n\nReached P2 Differences in jp\.\n\n- A page of the differences between the regions\n/);
     assert.deepEqual(versionLines(root, ['demo']), ['demo 1.2.0: no change notes, no milestone reached, no release']);
+});
+
+test('a package name that was never released starts again from its milestones, and its releases leave the old name alone', async t => {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-versions-renamed-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const write = (path, data) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), typeof data === 'string' ? data : JSON.stringify(data, null, 2)); };
+    const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@localhost', '-c', 'commit.gpgsign=false', ...args], { cwd: root, stdio: 'pipe', encoding: 'utf-8' }).trim();
+    const commit = message => { git('add', '.'); git('commit', '-qm', message); return git('rev-parse', 'HEAD'); };
+    const metrics = (region, ladder, reached) => write(`metrics/demo/${region}.json`, { format: 1, game: 'demo', region, date: '2026-12-26', stage: 'started', test: 'pass', rom: { sha1: 'a'.repeat(40) }, mapped: {}, verified: {}, documented: { named: {}, described: {}, reviewed: {} }, milestone: { ladder, reached } });
+    const ROM = 'a'.repeat(40);
+    git('init', '-q'); git('config', 'user.name', 't'); git('config', 'user.email', 't@localhost'); git('config', 'commit.gpgsign', 'false');
+    write('games/demo/game.json', { id: 'demo', version: '1.1.0', regions: { us: { sha1: ROM }, jp: { sha1: ROM, extends: 'us' } } });
+    write('games/demo/package.json', { name: '@x/demo-baserom', version: '1.1.0' });
+    write('games/demo/CHANGELOG.md', '# Changelog\n\n## 1.1.0 (2026-12-28)\n\n- Old\n');
+    metrics('us', 'base', 'M8'); metrics('jp', 'port', 'P2');
+    // A report from before 2026-12-29 has no `package`: the package.json of its commit names it
+    write('releases/demo.json', { format: 1, game: 'demo', version: '1.1.0', regions: { us: { rom: ROM, result: 'pass', passedSince: '1.0.0' }, jp: { rom: ROM, result: 'pass', passedSince: '1.1.0' } } });
+    const old = commit('Release demo 1.1.0');
+    git('tag', 'demo-v0.8.0', old);   // as if the old package had had that version too
+    assert.deepEqual(versionLines(root, ['demo']), ['demo 1.1.0: no change notes, no milestone reached, no release']);
+
+    write('games/demo/package.json', { name: '@x/demo', version: '1.1.0' });
+    commit('Name the package @x/demo');
+    assert.deepEqual(versionLines(root, ['demo']), ['demo (first version of @x/demo; before: @x/demo-baserom 1.1.0) → 0.8.0: us is at M8 Documented']);
+    const [state] = await releaseStates(root, { versionsOf: () => [] });
+    assert.equal(state.state, 'waiting', 'the report of the old name is no release of the new one, and does not block Publish');
+    assert.match(state.notes.join(), /was released as @x\/demo-baserom 1\.1\.0, and has no release as @x\/demo yet/);
+
+    const tools = { log: () => {}, coreHere: () => ({ version: '1.0.20', build: 'x' }), publishedBuild: () => 'x', internal: true };
+    const measureRegion = (_root, game, region, { test: result }) => ({ report: { ...JSON.parse(readFileSync(join(root, `metrics/demo/${region}.json`), 'utf-8')), folder: folderId(root, 'demo'), test: result } });
+    const run = (versionsOf, us = 'PASS') => release(root, 'demo', undefined, false, { ...tools, versionsOf, measureRegion, test: () => [{ region: 'us', state: us }, { region: 'jp', state: 'PASS' }] });
+    await assert.rejects(run(() => ['0.9.0']), /@x\/demo has 0\.9\.0 on npm, newer than 0\.8\.0/);
+    await assert.rejects(run(() => [], 'FAIL'), /us does not pass, and did in 1\.0\.0/, 'what passed under the old name must still pass');
+    await run(() => []);
+    const report = JSON.parse(readFileSync(join(root, 'releases/demo.json'), 'utf-8'));
+    assert.deepEqual([report.package, report.version, report.regions.us.passedSince, report.regions.jp.passedSince], ['@x/demo', '0.8.0', '0.8.0', '0.8.0']);
+    assert.equal(JSON.parse(readFileSync(join(root, 'games/demo/package.json'), 'utf-8')).version, '0.8.0');
+    assert.match(readFileSync(join(root, 'games/demo/CHANGELOG.md'), 'utf-8'), /## 0\.8\.0 \(\d{4}-\d\d-\d\d\)\n\nThe first version as @x\/demo\. Before, the map was published as @x\/demo-baserom\.\n/);
+    assert.deepEqual(versionLines(root, ['demo']), ['demo 0.8.0: no change notes, no milestone reached, no release']);
+    assert.equal((await releaseStates(root, { versionsOf: () => [], coreProblem: async () => null }))[0].state, 'ready');
+
+    // Tags: only the versions of @x/demo, and none on a tag that an older package of the game holds
+    const calls = [], said = [], github = (_root, args) => { if (args[1] === 'list') return '[]'; calls.push(args[2]); };
+    assert.equal(await tag(root, { versionsOf: name => (name === '@x/demo' ? ['0.8.0'] : ['1.1.0']), github, log: text => said.push(text) }), false);
+    assert.deepEqual(calls, []);
+    assert.match(said.join('\n'), /The tag demo-v0\.8\.0 is there already, on another commit than the release of @x\/demo 0\.8\.0/);
+    git('tag', '-d', 'demo-v0.8.0');
+    assert.equal(await tag(root, { versionsOf: name => (name === '@x/demo' ? ['0.8.0'] : ['1.1.0']), github, log: text => said.push(text) }), true);
+    assert.deepEqual(calls, ['demo-v0.8.0']);
 });

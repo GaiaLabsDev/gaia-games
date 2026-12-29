@@ -1,6 +1,6 @@
 # Romancing SaGa
 
-Map of **Romancing SaGa** (Super Famicom, Japan, Rev 1) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/rs1-baserom`.
+Map of **Romancing SaGa** (Super Famicom, Japan, Rev 1) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/rs1`.
 
 You need your own ROM, without a 512-byte copier header.
 

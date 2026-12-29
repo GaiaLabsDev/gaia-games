@@ -7,8 +7,9 @@
 #   tag      adds the Git tag and GitHub release of what was just published (tag.yml's schedule finds anything else).
 #
 # There is no npm token: npm trusts this file by its name, the repository and the environment `npm` (trusted publishing,
-# OIDC), and each game's trusted publisher must allow `npm publish`. The first version of a new game is not published
-# here: npm trusts no workflow for a package it does not know, so User publishes it by hand. Fallback: Actions, Publish,
+# OIDC), and each game's trusted publisher must allow `npm publish`. The first version of a package that npm does not have
+# yet is not published here ("BY HAND" in the summary): npm trusts no workflow for a package that does not exist, so User
+# publishes it by hand. Since the rename to @gaialabs/<game> (2026-12-29) that holds for every game. Fallback: Actions, Publish,
 # Run workflow with `stage` sends the ready games to npm's staging area instead, where User approves them on npmjs.com.
 name: Publish
 on:
