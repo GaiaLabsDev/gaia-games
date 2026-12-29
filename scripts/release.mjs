@@ -28,6 +28,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { historyPath, measure, readReport, reportPath as metricsPath, writeReport } from './metrics.mjs';
 import { folderId, passedRelease } from './results.mjs';
+import { RULED, collect, countsOf, idOf, merge, readBaseline, warningsOf } from './warnings.mjs';
 
 const CORE = '@gaialabs/core', REPO = 'GaiaLabsDev/gaia-games';
 const readJson = path => JSON.parse(readFileSync(path, 'utf-8'));
@@ -236,6 +237,26 @@ const MOST = 10;
 /** A list of commits without a note, not all of them: a game has hundreds */
 const listed = (silent, indent) => silent.slice(0, MOST).map(s => `\n${indent}${s}`).join('') + (silent.length > MOST ? `\n${indent}and ${silent.length - MOST} more` : '');
 
+/** Words of the mapping work that the public news must not carry: [{ line, word }]. Milestone ids, audit counts, requests, feedback, the gate */
+const PLAN_WORDS = [/\b[MP]\d\b/, /\baudit\b/i, /\bsanity\b/i, /`wrong`|\bwrong (?:is|was|count|counts) \d/i, /\brequest R\d+|\b[a-z]+-[RF]\d+\b|\bR\d+\b/, /\bF\d+\b/, /\bgate\b/i];
+export function planWords(text) {
+    const found = [];
+    for (const line of (text ?? '').split(/\r?\n/)) {
+        const hits = PLAN_WORDS.map(re => re.exec(line)?.[0]).filter(Boolean);
+        if (hits.length) found.push({ line: line.trim(), word: hits.join(', ') });
+    }
+    return found;
+}
+
+/** The text that goes out as news: ## Unreleased, or else the change notes */
+const newsText = (changelog, notes) => unreleased(changelog).text || notes.map(n => `- ${n}`).join('\n');
+
+/** The error for plan words in the news, or null */
+export function planWordsError(id, changelog, notes) {
+    const found = planWords(newsText(changelog, notes));
+    return found.length ? `the news of ${id} has words of the mapping work, which readers of the website do not know (milestones, audit, requests, feedback, the gate). Say what people can do or read now instead:\n${found.map(f => `  ${f.word}: ${f.line}`).join('\n')}` : null;
+}
+
 /** The notes of a release, or an error that says what to do when there are none */
 export function notesFor(id, version, text, { first, notes, silent }, internal) {
     if (notes.length || unreleased(text).text || (text ?? '').includes(`\n## ${version} (`)) return notes;
@@ -276,6 +297,8 @@ export function showNotes(root, ids, say = console.log) {
         if (text && list) say(`\n  Not used, because ## Unreleased is there. Notes of the commits:\n${list.replace(/^/gm, '    ')}`);
         if (metrics.length) say(`\n  ${metrics.filter(l => l.startsWith('- ')).length} "- Metrics" lines go to ## Metrics, not into the news`);
         if (silent.length) say(`\n  ${silent.length} commits without a note:${listed(silent, '    ')}`);
+        const wording = planWordsError(id, existsSync(path) ? readFileSync(path, 'utf-8') : '', notes);
+        if (wording) { say(`\n  ERROR: ${wording.replace(/\n/g, '\n  ')}`); process.exitCode = 1; }
     }
 }
 
@@ -291,10 +314,31 @@ export function releasedAliases(text, version) {
     return text.includes('\r\n') ? out.replaceAll('\n', '\r\n') : out;
 }
 
-/** Tests every region of a game with its ROMs. A list of { region, state } */
-function runTests(root, id, file) {
-    spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, `--results=${file}`], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
-    return existsSync(file) ? readJson(file) : [];
+/**
+ * Tests every region of a game with its ROMs, one at a time. A list of { region, state, warnings }: the warnings of the
+ * extraction and the test, as data; the output itself is not passed through, only a summary by kind
+ */
+function runTests(root, id, file, say = console.log) {
+    const results = [];
+    for (const region of Object.keys(readJson(join(root, 'games', id, 'game.json')).regions)) {
+        const one = `${file}.${region}.json`, run = spawnSync(process.execPath, [join(root, 'scripts/game.mjs'), 'test', id, region, `--results=${one}`], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28 });
+        const found = existsSync(one) ? readJson(one) : [];
+        if (!found.length) { say(`${id} ${region}: the test did not run\n${`${run.stdout ?? ''}${run.stderr ?? ''}`.trim().split(/\r?\n/).slice(-10).join('\n')}`); continue; }
+        const warnings = collect(warningsOf(run.stdout ?? '', run.stderr ?? ''), 'byte-exact test');
+        for (const r of found) results.push({ ...r, warnings });
+        say(`${found.map(r => `${r.state.padEnd(9)} ${id} ${r.region}`).join('\n')}${warnings.length ? `  warnings: ${Object.entries(countsOf(warnings)).map(([k, n]) => `${n} ${k}`).join(', ')}` : ''}`);
+    }
+    return results;
+}
+
+/** The warnings of the tests that are neither in the baseline of their region nor accepted: ["us untyped-jump-table:008485"] */
+export function unknownWarnings(root, id, results) {
+    const out = [];
+    for (const { region, warnings = [] } of results) {
+        const known = new Set((readBaseline(root, id, region)?.warnings ?? []).map(idOf));
+        for (const w of merge([], warnings)) if (!RULED.has(w.kind) && !known.has(idOf(w))) out.push(`${region} ${idOf(w)}: ${w.text}`);
+    }
+    return out;
 }
 
 /** The last parameter is for tests, which have no ROM and no npm */
@@ -309,6 +353,8 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
     if (versionsOf(name).includes(version)) throw new Error(`${name} ${version} is on npm already: npm run release ${id} patch (or minor, major)`);
     // Before the tests, which take minutes
     const log = join(folder, 'CHANGELOG.md'), changelog = existsSync(log) ? readFileSync(log, 'utf-8') : undefined, notes = notesFor(id, version, changelog, notesSince(root, id), internal);
+    const wording = planWordsError(id, changelog, notes);
+    if (wording) throw new Error(`no release: ${wording}`);
 
     // Everybody must be able to use the gaia-core that the game was tested with
     const core = coreHere();
@@ -334,6 +380,8 @@ export async function release(root, id, step, dryRun, { versionsOf = npmVersions
         }
 
         const results = test(root, id, join(temp, 'results.json'));
+        const strange = unknownWarnings(root, id, results);
+        if (strange.length) throw new Error(`no release: ${strange.length} warning(s) that the last commit of the game did not have and nobody accepted:\n  ${strange.join('\n  ')}\nThe mapping agent of the game repairs them, or accepts each with npm run gate ${id} <region> -- --accept-warning=<kind>:<key> "<why>", and commits`);
         const regions = Object.fromEntries(Object.entries(manifest.regions).map(([region, { sha1 }]) => {
             const state = results.find(r => r.region === region)?.state;
             const result = { PASS: 'pass', 'MAY FAIL': 'fail', FAIL: 'fail' }[state] ?? 'not tested', passedSince = passedRelease(previous, region, sha1) ?? (result === 'pass' ? version : null);

@@ -7,7 +7,15 @@
 // the game: `npm run check <game>`. The compare shows first what changed since the last `npm run commit` (brainlord-F5).
 // `audit --sanity` then counts where the map contradicts itself, which no other step sees
 // (a ROM that is one Binary part passes them all): a count that grew since the last commit is a warning, and `npm run commit` refuses a wrong one. Prints one line per step, the output of a step when it fails, all its warnings when
-// it passes (each only once), and the compare report. Exits with 1 when a step fails; warnings do not fail the gate.
+// it passes (each only once), and the compare report. Exits with 1 when a step fails.
+// Warnings (scripts/warnings.mjs): each has a kind and a key. At the end of each region the gate compares them with the
+// baseline of the last commit, metrics/<game>/<region>.warnings.json: a new one FAILS the gate, unless it is accepted
+// with -- --accept-warning=<kind>:<key> "<reason>" (written into the baseline with the date; npm run commit takes the
+// same), or the tools changed since the baseline was recorded: then it shows as "new since the tools change" and is
+// recorded by the next commit. One that is gone leaves the baseline, shown as fixed. -- --record-warnings="<reason>"
+// records every new one as known (the switch to baselines, by a tools agent on User's request).
+// `merge --check` exits 1 on a part note in another bank file: when those are all its errors, they count as warnings
+// of kind note-bank here, under the same baseline.
 // `metrics` then says how much is mapped, supported, named and documented, with the change since the last report, and names the largest
 // data that nothing refers to. What main refuses without a reason in the changelog is a warning here.
 // A region that never passed its test may fail it: the line says "fail ... (it never passed so far: allowed)".
@@ -28,11 +36,12 @@ import { measure, metricsLine, readReport, setbackWarning } from './metrics.mjs'
 import { mustPass } from './results.mjs';
 import { sanityGrowth, sanityLine, sanityOf } from './sanity.mjs';
 import { childEnv, span, timedRun } from './timings.mjs';
-import { warningsOf } from './warnings.mjs';
+import { toolBuilds, toolState } from './tools.mjs';
+import { acceptancesOf, classify, collect, countsOf, countsLine, idOf, merge, readBaseline, settle, toolsChangedSince, unsettled, warningsOf, withoutReasons, writeBaseline } from './warnings.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
-const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const args = withoutReasons(process.argv.slice(2)).filter(a => !a.startsWith('--'));
 const [id, only] = args;
 const noCompare = process.argv.includes('--no-compare');
 const jsonFile = process.argv.find(a => a.startsWith('--json='))?.slice(7);
@@ -41,17 +50,22 @@ const sanity = {};    // region -> counts of audit --sanity
 const metrics = {};   // region -> report of gaia-analysis metrics
 const must = {};      // region -> it passed before, so it must pass
 const extracts = {};  // region -> why its extract is not the one of this map, after one more try
+const found = {};     // region -> the warnings of its steps, each once; 'game' for npm run check
+const warnings = {};  // region -> what settle() made of them, for --json
+const record = process.argv.find(a => a.startsWith('--record-warnings='))?.slice('--record-warnings='.length).trim() || null;
 let region = null;    // the region of the step that runs, for its timings
 
 const analysis = join(root, 'node_modules/@gaialabs/analysis/dist/cli.mjs');
 let warned = false;
 let lastRun = null;   // { ok, out } of the last step, for the note on a stale extract
 const shown = new Set();   // compare extracts and builds again, with the same warnings
-function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
+function step(label, argv, { show = null, skip = null, mayFail = null, governed = null } = {}) {
     const started = Date.now();
     const run = span(label, () => spawnSync(process.execPath, argv, { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), region ? { region } : undefined);
     const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
-    const ok = run.status === 0;
+    // a check that failed only on what the baseline governs (merge --check: part notes in another bank) passes with those as warnings
+    const own = run.status !== 0 && governed ? governed(run.stdout ?? '') : null;
+    const ok = run.status === 0 || !!own;
     lastRun = { ok, out };
     const why = !ok && skip ? skip(out) : null;
     if (why) { console.log(`skip  ${label.padEnd(34)} ${why}`); return true; }
@@ -61,11 +75,13 @@ function step(label, argv, { show = null, skip = null, mayFail = null } = {}) {
     console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label.padEnd(34)} ${((Date.now() - started) / 1000).toFixed(1).padStart(6)} s`);
     if (!ok) console.log(out.split(/\r?\n/).filter(l => l.trim() && !/^Page [0-9A-F]+ matched|^\s+[0-9A-F]{6}: /.test(l)).slice(-25).map(l => `      ${l}`).join('\n'));
     else {
-        const warnings = warningsOf(run.stdout ?? '', run.stderr ?? ''), fresh = warnings.filter(w => !shown.has(w));
-        for (const w of fresh) shown.add(w);
-        warned ||= warnings.length > 0;
-        if (fresh.length) console.log(`      Warnings:\n${fresh.map(w => `      ${w}`).join('\n')}`);
-        if (fresh.length < warnings.length) console.log(`      ${fresh.length ? 'Other warnings' : 'Warnings'}: the same as above`);
+        const lines = [...warningsOf(run.stdout ?? '', run.stderr ?? ''), ...(own ?? [])], list = collect(lines, label);
+        const mine = found[region ?? 'game'] ??= [], fresh = list.filter(w => !shown.has(idOf(w)));
+        for (const w of fresh) shown.add(idOf(w));
+        merge(mine, list);
+        warned ||= list.length > 0;
+        if (fresh.length) console.log(`      ${fresh.length} warning(s): ${Object.entries(countsOf(fresh)).map(([k, n]) => `${n} ${k}`).join(', ')}, listed at the end of ${region ?? 'the gate'}`);
+        if (fresh.length < list.length) console.log(`      ${list.length - fresh.length} warning(s) the same as above`);
         const report = show?.(run.stdout ?? '');
         if (report) console.log(report);
     }
@@ -94,7 +110,15 @@ function countSanity(region) {
         const now = sanity[region] = sanityOf(JSON.parse(readFileSync(json, 'utf-8'))), grew = sanityGrowth(lastCommit(root, id)?.sanity?.[region], now);
         console.log(`      ${sanityLine(now)}`);
         if (Object.entries(now.counts).some(([check, n]) => n && now.levels[check] === 'wrong')) console.log(`      Reasons, places and what to do: npm run audit -- --sanity --game=${id} --region=${region}`);
-        if (grew.length) { warned = true; console.log(`      Warnings:\n      ! your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step: npm run commit refuses it, unless -- --accept-wrong="<why>" says why they stay`); }
+        if (grew.length) {
+            warned = true;
+            const last = lastCommit(root, id), now = toolBuilds(toolState(root)), changed = !!last?.tools && (last.tools.core !== now.core || last.tools.analysis !== now.analysis);
+            const text = changed
+                ? `contradictions grew since the last commit, and the tools changed since then (core ${last.tools.core} -> ${now.core}, analysis ${last.tools.analysis} -> ${now.analysis}): ${grew.join(', ')}. They may come from the tools, not from a step of yours: npm run commit only warns this time. Settle them as an item near the top of the plan`
+                : `your step added contradictions to the map: ${grew.join(', ')}. Settle them in this step: npm run commit refuses it, unless -- --accept-wrong="<why>" says why they stay`;
+            merge(found[region] ??= [], [classify(text, 'audit --sanity')]);
+            console.log(`      Warnings:\n      ! ${text}`);
+        }
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -114,8 +138,57 @@ function countMetrics(region, tested) {
     if (disputed.length || lost.length) console.log(`      All of them, with reasons: npm run metrics ${id} ${region}`);
     const file = `games/${id}/CHANGELOG.md`, atHead = () => { try { return execFileSync('git', ['show', `HEAD:${file}`], { cwd: root, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
     const warnings = [...out.split(/\r?\n/).filter(l => l.startsWith('Warning: ')).map(l => l.slice(9)), setbackWarning(before, report, existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf-8') : '', atHead())].filter(Boolean);
-    if (warnings.length) { warned = true; console.log(`      Warnings:\n${warnings.map(w => `      ! ${w}`).join('\n')}`); }
+    if (warnings.length) { warned = true; console.log(`      Warnings:\n${warnings.map(w => `      ! ${w}`).join('\n')}`); merge(found[region] ??= [], warnings.map(w => classify(w, 'metrics'))); }
     return true;
+}
+
+/** The lines of a failed merge --check when every error is a part note in another bank file, else null */
+function noteBankOnly(stdout) {
+    const errors = stdout.split(/\r?\n/).filter(l => /^\s+X /.test(l)).map(l => l.trim().slice(2));
+    return errors.length && errors.every(e => classify(e).kind === 'note-bank') ? errors.map(e => `  ! ${e}`) : null;
+}
+
+/**
+ * Compares the warnings of each region with its baseline and prints them. Returns the new ones that fail the gate:
+ * ["us: note-bank:FadeIn ..."]. Writes the baselines only for --accept-warning or --record-warnings, and only of a region
+ * whose steps passed (its test may fail when it never passed): a step that failed would make its warnings look fixed
+ */
+function settleWarnings(regions) {
+    const passed = region => Object.entries(results[region] ?? {}).every(([name, ok]) => ok || (name === 'test' && must[region] === false));
+    const accept = acceptancesOf(process.argv.slice(2)), tools = toolBuilds(toolState(root)), today = new Date().toISOString().slice(0, 10), failed = [];
+    // a warning of npm run check belongs to the region it names (when that one is gated now), else to the first one
+    for (const w of found.game ?? []) if (!w.region || regions.includes(w.region)) merge(found[w.region ?? regions[0]] ??= [], [w]);
+    const used = new Set();
+    for (const region of regions) {
+        const baseline = readBaseline(root, id, region), toolsChanged = toolsChangedSince(baseline, tools);
+        const mine = new Map([...accept].filter(([key]) => (found[region] ?? []).some(w => idOf(w) === key)));
+        for (const key of mine.keys()) used.add(key);
+        const s = warnings[region] = { ...settle({ id, region, baseline, found: found[region] ?? [], accept: mine, record, toolsChanged, today }), toolsChanged };
+        const line = w => `${idOf(w)}  ${w.text.length > 160 ? `${w.text.slice(0, 157)}...` : w.text}`;
+        const open = unsettled(s.next).length, counts = countsOf(s.next.warnings), was = baseline ? countsOf(baseline.warnings) : null;
+        console.log(`\n${id} ${region} warnings: ${countsLine(counts, was)}${open ? `, ${open} not settled` : ''}${baseline ? '' : ' (no baseline yet)'}`);
+        for (const w of s.fresh) {
+            console.log(`  NEW    ${line(w)}\n         Repair it, or: npm run gate ${id} ${region} -- --accept-warning=${idOf(w)} "<why it stays>"`);
+            failed.push(`${region}: ${idOf(w)}`);
+        }
+        for (const w of s.afterTools) console.log(`  new since the tools change  ${line(w)}`);
+        for (const w of s.recorded) console.log(`  recorded  ${line(w)}`);
+        for (const w of s.accepted) console.log(`  accepted  ${line(w)}`);
+        for (const w of s.known.filter(w => w.status !== 'accepted')) console.log(`  known since ${w.since}, not settled  ${line(w)}`);
+        const settled = s.known.filter(w => w.status === 'accepted').length;
+        if (settled) console.log(`  ${settled} accepted with a reason before (${join('metrics', id, `${region}.warnings.json`).replaceAll('\\', '/')})`);
+        for (const w of s.fixed) console.log(`  fixed  ${line(w)}`);
+        if (s.afterTools.length) console.log(`  The tools changed since these were recorded: the new ones do not fail the gate this time, and npm run commit records them. Settle them as items of the plan`);
+    }
+    const unknown = [...accept.keys()].filter(key => !used.has(key));
+    if (unknown.length) { failed.push(...unknown.map(key => `--accept-warning=${key}: no such warning`)); console.log(`\n--accept-warning names no warning of this gate: ${unknown.join(', ')}. Copy kind and key from the NEW line`); }
+    if ((accept.size || record) && !unknown.length) for (const region of regions) {
+        if (!(warnings[region].accepted.length || (record && (warnings[region].recorded.length || !readBaseline(root, id, region))))) continue;
+        if (!passed(region)) { console.log(`Not written: metrics/${id}/${region}.warnings.json, because a step of ${region} failed and its warnings are not all known`); continue; }
+        writeBaseline(root, warnings[region].next);
+        console.log(`Written: metrics/${id}/${region}.warnings.json. npm run commit keeps it`);
+    }
+    return failed;
 }
 
 await timedRun(root, { command: 'gate', game: id && existsSync(join(root, 'games', id, 'game.json')) ? id : 'all', region: only ?? 'all' }, gate);
@@ -140,7 +213,7 @@ function gate() { try {
         if (!tested && required) ok = false;
         ok = (passed.build = step('normal build', ['scripts/game.mjs', 'rebuild', id, region, '--keep-result'], { show: out => out.match(/^SHA-1: .*$/m)?.[0].replace(/^/, '      ') })) && ok;
         // a region with no code yet has no address tags: nothing to check
-        ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null })) && ok;
+        ok = (passed.merge = step('merge --check', [analysis, 'merge', '--check', `--game=${id}`, `--region=${region}`], { skip: out => tested && /has no address tags/.test(out) ? 'no code with address tags yet' : null, governed: noteBankOnly })) && ok;
         ok = (passed.names = step('names --check', [analysis, 'names', '--check', `--game=${id}`, `--region=${region}`])) && ok;
         countSanity(region);
         ok = (passed.metrics = countMetrics(region, tested)) && ok;
@@ -155,9 +228,11 @@ function gate() { try {
     region = null;
     const checked = step(`npm run check ${id}`, ['scripts/check.mjs', id], { show: out => out.match(/^Check: .*$/m)?.[0].replace(/^/, '      ') });
     ok = checked && ok;
-    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must, extracts }));
+    const fresh = settleWarnings(regions);
+    ok = !fresh.length && ok;
+    if (jsonFile) writeFileSync(jsonFile, JSON.stringify({ check: checked, regions: results, sanity, metrics, must, extracts, warnings, warningsFailed: fresh }));
     if (ok) console.log('\nThe gate proves the bytes, not the meaning: see the audit --sanity lines for that.');
-    console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : '\nGate: FAILED');
+    console.log(ok ? `\nGate: passed${warned ? ', with warnings: see above' : ''}` : `\nGate: FAILED${fresh.length ? ` (${fresh.length} new warning(s): repair them, or accept each with a reason)` : ''}`);
     if (!ok) process.exitCode = 1;
 } catch (error) {
     console.error(`Error: ${error.message}`);

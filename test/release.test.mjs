@@ -242,3 +242,24 @@ test('every version on npm gets a tag and a release, also one that was replaced 
     assert.deepEqual(done, ['core-v1.1.0', 'core-v1.2.0', 'core-v1.3.0']);
     assert.ok(said[0].includes(`HTTP 403\n  To add the tag by hand: git push origin ${commits[0]}:refs/tags/core-v1.0.0`));
 });
+
+import { planWords, planWordsError, unknownWarnings } from '../scripts/release.mjs';
+
+test('the news may not carry words of the mapping work', () => {
+    assert.deepEqual(planWords('- M4 us: typed the targets; audit `wrong` is 0').map(f => f.word), ['M4, audit, `wrong`']);
+    assert.deepEqual(planWords('- Answers iog-R3 and request R4\n- After F12, the gate passes'), [{ line: '- Answers iog-R3 and request R4', word: 'iog-R3' }, { line: '- After F12, the gate passes', word: 'F12, gate' }]);
+    assert.deepEqual(planWords('- The item table has named fields for price, icon and effect\n- A wrong type that broke a rebuild is repaired\n- All 57 sound samples, and the M7 chip'), [{ line: '- All 57 sound samples, and the M7 chip', word: 'M7' }]);
+    assert.equal(planWordsError('demo', '# Changelog\n\n## Unreleased\n\n- Named the menus\n- Metrics us: M4 reached\n', []), null, '"- Metrics" lines are not news');
+    assert.match(planWordsError('demo', '', ['Reached M5 on us']), /^the news of demo has words .*\n  M5: - Reached M5 on us$/);
+});
+
+test('a release stops on a warning that the baseline of the region does not have', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-release-warn-'));
+    try {
+        mkdirSync(join(root, 'metrics/demo'), { recursive: true });
+        writeFileSync(join(root, 'metrics/demo/us.warnings.json'), JSON.stringify({ format: 1, game: 'demo', region: 'us', tools: null, warnings: [{ kind: 'untyped-jump-table', key: '008485', text: 't', status: 'known', reason: 'r', since: '2026-12-28' }] }));
+        const w = (kind, key) => ({ kind, key, text: `${kind} ${key}`, step: 'byte-exact test' });
+        assert.deepEqual(unknownWarnings(root, 'demo', [{ region: 'us', state: 'PASS', warnings: [w('untyped-jump-table', '008485'), w('raw-cop', '01ABCD'), w('metrics', 'setback')] }, { region: 'jp', state: 'PASS', warnings: [w('note-bank', 'A')] }, { region: 'eu', state: 'PASS' }]),
+            ['us raw-cop:01ABCD: raw-cop 01ABCD', 'jp note-bank:A: note-bank A']);
+    } finally { rmSync(root, { recursive: true, force: true }); }
+});

@@ -30,7 +30,7 @@ const allowed = [
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
     new RegExp(`^${GAME}/notes/${REGION}/(reviews|inlineTables)\\.json$`),
     /^mapping\/index\.json$/,
-    /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
+    /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history|\\.warnings)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
 
@@ -175,7 +175,7 @@ const compile = root => {
 export function schemaOf(path) {
     if (/^local\/[^/]+\/timings\/[^/]+\.json$/.test(path)) return 'timings';   // never committed: for the test of the format
     if (path === 'mapping/index.json') return 'mapping-index';
-    if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
+    if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : path.endsWith('.warnings.json') ? 'metrics-warnings' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
@@ -299,7 +299,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         if (!id) continue;
         let regions = [];
         try { regions = Object.keys(JSON.parse(text(`games/${id}/game.json`)).regions); } catch { /* there is no such game */ }
-        const known = name.startsWith('traces/') ? regions.some(r => name.startsWith(`traces/${r}-`)) : regions.includes(name.replace(/\.history$/, ''));
+        const known = name.startsWith('traces/') ? regions.some(r => name.startsWith(`traces/${r}-`)) : regions.includes(name.replace(/\.(history|warnings)$/, ''));
         if (!known) problems.push(`${path}: is about a region that games/${id} does not have`);
     }
     const warnings = games.flatMap(game => gameWarnings(game, text, paths));

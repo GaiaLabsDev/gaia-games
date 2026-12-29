@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gaia-games:v1/metrics-warnings",
+  "title": "metrics/<game>/<region>.warnings.json",
+  "$comment": "DRAFT of format version 1. It may change without a new number until it is frozen.",
+  "description": "The warnings of the tools in a region at the last commit, each known, accepted with a reason, or new since a change of the tools. The gate fails on a warning that is not in it. Written by `npm run commit` and by `npm run gate -- --accept-warning`, never by hand.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "game": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "region": {
+      "$ref": "gaia-games:v1/common#/$defs/region"
+    },
+    "tools": {
+      "description": "The builds of gaia-core and gaia-analysis that the last commit ran; null when not recorded yet, which counts as a change of the tools",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "core": { "type": ["string", "null"], "pattern": "^[0-9a-f]{8}$" },
+            "analysis": { "type": ["string", "null"], "pattern": "^[0-9a-f]{8}$" }
+          },
+          "required": ["core", "analysis"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$",
+            "description": "untyped-jump-table, string-null-slot, note-bank, raw-cop, read-width, direct-page, string-codec, moved, check or other (scripts/warnings.mjs)"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What stays the same from run to run: an address, a label, a file, or a hash of the text"
+          },
+          "text": { "type": "string", "minLength": 1 },
+          "step": { "type": ["string", "null"], "description": "The step of the gate that printed it first" },
+          "status": {
+            "enum": ["known", "tools", "accepted"],
+            "description": "known: recorded before it was settled; tools: new with a change of the tools; accepted: settled with a reason"
+          },
+          "reason": { "type": "string", "minLength": 1 },
+          "since": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\d$" }
+        },
+        "required": ["kind", "key", "text", "status", "reason", "since"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["format", "game", "region", "tools", "warnings"],
+  "additionalProperties": false
+}
