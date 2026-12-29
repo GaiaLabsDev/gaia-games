@@ -30,5 +30,6 @@
     "ColdataAnimStep": { "parent": "PaletteAnimStep", "discriminator": 0, "types": [ "Byte", "&FixedColor", "Byte", "Byte", "Byte" ] },
     "HdmaByteLine": { "delimiter": 0, "types": [ "Byte", "Byte" ] },
     "HdmaWordLine": { "delimiter": 0, "types": [ "Byte", "Word" ] },
-    "FixedColor": { "types": [ "Byte", "Byte", "Byte" ] }
+    "FixedColor": { "types": [ "Byte", "Byte", "Byte" ] },
+    "SceneProfile": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] }
 }

@@ -1357,7 +1357,7 @@
         "lib_scene_profile_data": {
             "order": -1,
             "parts": {
-                "SceneProfileList": { "start": 92321, "end": 93741, "type": "&Binary" }
+                "SceneProfileList": { "start": 92321, "end": 93741, "type": "&SceneProfile" }
             }
         },
         "lib_save_system": {
