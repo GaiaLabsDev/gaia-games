@@ -1,11 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-29)
+
+Reached M5 Typed in us.
 
 - The US ROM rebuilds from the map to the exact original, and nearly all of it is mapped: code, event and object scripts, texts, map data, sprites, fonts, palettes and sound data
 - Each of the 127 maps has its layers, block sets and tile lists as files of their own, and `docs/scenes.md` names the place of each scene
 - Weapons, armor, characters, experience and stat curves and alchemy formulas are tables with named fields
 - Most labels still have neutral names. `docs/sources.md` lists the pages and tools used as a reference
+
+## Metrics
+
+### 0.5.0
 
 - Metrics us: documented 33.5 % -> 33.2 %. Bank $82's sound uploads are the file sound_uploads_82 (R15 fixed in the tools), chained with $81 and $83-$8A; the 45 labels inside counted as documented records. Mapped 94.5 -> 95.5 %.
 - Metrics us: documented 33.5 % -> 33.4 %, accuracy 86.1 % -> 86.0 %. The two text fonts at $C4:0000 and $C4:0C82 are files of type Font (read from code_0C9DAF and the glyph drawer code_0CA5A2) without notes yet; the second is picked by the offset $0C82 in binary_0CE6E6, a number until R14, so nothing refers to it yet. Mapped 94.1 -> 94.3 %.

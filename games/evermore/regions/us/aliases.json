@@ -1,5 +1,5 @@
 {
-  "unreleased": {
+  "0.5.0": {
     "binary_008000": "dma_zero_fill",
     "binary_008523": "SetIrqTimer",
     "binary_0085ED": "ScreenBrightnessFull",
