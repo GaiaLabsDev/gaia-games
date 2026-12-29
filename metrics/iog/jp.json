@@ -3,7 +3,7 @@
   "game": "iog",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "313fa610c84d755d3e2a03174b3ccc90af848b7e",
+  "folder": "f60bc778de7b84cdba21103a34741df915b5113e",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
@@ -18,17 +18,17 @@
   "verified": {"bytes":2081243,"byTrace":49648,"byReference":1976928,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
   "twin": {"with":"us","bytes":0},
   "documented": {
-    "bytes": 1654696,
+    "bytes": 1654808,
     "of": 2090647,
-    "units": 8296,
+    "units": 8297,
     "ofUnits": 12964,
-    "code": {"bytes":45434,"of":161950},
+    "code": {"bytes":45546,"of":161950},
     "data": {"bytes":1609262,"of":1928697},
-    "parts": {"code":{"bytes":45434,"of":161950},"data":{"bytes":286594,"of":320363},"files":{"bytes":1322668,"of":1608334}},
-    "missing": {"name":3825,"note":4163,"thinNote":288,"comments":708},
+    "parts": {"code":{"bytes":45546,"of":161950},"data":{"bytes":286594,"of":320363},"files":{"bytes":1322668,"of":1608334}},
+    "missing": {"name":3825,"note":4163,"thinNote":288,"comments":707},
     "thin": 261,
     "onlyName": 43,
-    "through": {"pieces":81,"leaves":4669,"records":1124,"texts":91,"parents":9,"fileTypes":706,"base":380},
+    "through": {"pieces":81,"leaves":4669,"records":1124,"texts":91,"parents":9,"fileTypes":706,"base":381},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":10193,"of":12190},
     "described": {"blocks":605,"ofBlocks":619,"routines":1363,"ofRoutines":4891},
@@ -64,7 +64,7 @@
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":64421},
     "sky_garden": {"bytes":70328,"mapped":70328,"verified":70036,"named":113,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":85,"unnamedRefs":956,"documented":55023},
     "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":311,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":319,"documented":59353},
-    "system": {"bytes":498478,"mapped":493990,"verified":489184,"named":6503,"of":6786,"noted":1139,"routines":1546,"reviewed":0,"parts":372,"unnamedRefs":6742,"documented":329132},
+    "system": {"bytes":498478,"mapped":493990,"verified":489184,"named":6503,"of":6786,"noted":1139,"routines":1546,"reviewed":0,"parts":372,"unnamedRefs":6742,"documented":329244},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":337},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":18,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":419},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":293,"of":302,"noted":0,"routines":154,"reviewed":0,"parts":52,"unnamedRefs":304,"documented":48012}
@@ -487,7 +487,6 @@
       {"name":"Transform_ShadowToWill","at":584862,"bytes":57,"why":"0 of 21 instructions have a comment, the floor is 3","refs":14},
       {"name":"awB0_zip_fly","at":765746,"bytes":34,"why":"no part note","refs":14},
       {"name":"awB0_shrubber2","at":766394,"bytes":18,"why":"no part note","refs":14},
-      {"name":"FormatBcdNumber","at":781709,"bytes":112,"why":"0 of 59 instructions have a comment, the floor is 8","refs":13},
       {"name":"SnapYSouthCollision","at":188479,"bytes":87,"why":"0 of 39 instructions have a comment, the floor is 5","refs":13},
       {"name":"code_0A9819","at":694297,"bytes":77,"why":"no name of its own; no part note; 0 of 31 instructions have a comment, the floor is 4","refs":13},
       {"name":"gw82_archer3","at":758115,"bytes":20,"why":"no part note","refs":13},
@@ -529,7 +528,8 @@
       {"name":"code_0A81A9","at":688553,"bytes":87,"why":"no name of its own; no part note; 0 of 26 instructions have a comment, the floor is 4","refs":8},
       {"name":"UpdateFrameRender","at":33153,"bytes":76,"why":"the note has 12 word(s), the floor is 15; 0 of 35 instructions have a comment, the floor is 5","refs":8},
       {"name":"code_0BB0BD","at":766141,"bytes":64,"why":"no name of its own; no part note; 0 of 24 instructions have a comment, the floor is 3","refs":8},
-      {"name":"code_069A22","at":432674,"bytes":58,"why":"no name of its own; no part note; 0 of 22 instructions have a comment, the floor is 3","refs":8}
+      {"name":"code_069A22","at":432674,"bytes":58,"why":"no name of its own; no part note; 0 of 22 instructions have a comment, the floor is 3","refs":8},
+      {"name":"SnapXEastCollision","at":189352,"bytes":56,"why":"the note has 12 word(s), the floor is 15; 0 of 27 instructions have a comment, the floor is 4","refs":8}
     ],
     "thinNotes": [
       {"name":"transform_pose_04","at":1033086,"bytes":342,"why":"the note has 8 word(s), the floor is 15","refs":1},
@@ -739,7 +739,7 @@
       {"id":"P1","ok":false,"now":"us is at M7 Named, 1 name(s) mean something else in the base, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 83.6 % (10,193 of 12,190 labels)"},
-      {"id":"M8","ok":false,"now":"documented 79.1 %"},
+      {"id":"M8","ok":false,"now":"documented 79.2 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
     "evidence": {}
