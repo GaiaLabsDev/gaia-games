@@ -3,7 +3,7 @@
   "game": "mariokart",
   "region": "us",
   "date": "2026-12-29",
-  "folder": "595995d791fd5eaf9eb479e2ff9eed55c5c2ef5d",
+  "folder": "21fd8f4ed91acd9a2b4344958e94186318badb66",
   "core": {"version":"1.2.0","build":"fa427273"},
   "rom": {"sha1":"47e103d8398cf5b7cbb42b95df3a3c270691163b","size":524288},
   "stage": "setup",
