@@ -2,7 +2,7 @@
   "format": 1,
   "game": "iog",
   "region": "us",
-  "tools": {"core":"6c828136","analysis":"a5583018"},
+  "tools": {"core":"633c5419","analysis":"3e7acea0"},
   "warnings": [
     {"kind":"other","key":"2b8529a7","text":"games/iog: 623 link(s) in 74 file(s) of its README and docs lead into a folder that exists only on a user's computer, such as ../../../../local/iog/extracted/us/system/engine/spc_transfer.asm in games/iog/docs/audio/spc-engine.md: name the routine or file instead","step":"npm run check iog","status":"tools","reason":"new since the tools change, 2026-12-29, not yet settled","since":"2026-12-29"},
     {"kind":"untyped-jump-table","key":"008485","text":"JMP (abs,X) at 008482 reads a table at 008485 that no type declares: a list of code pointers is read up to the next label; give it its type and end (a part \"&Code\", or types.json)","step":"byte-exact test","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
