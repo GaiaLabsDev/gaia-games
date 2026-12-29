@@ -121,8 +121,8 @@
             "movable": true,
             "parts": {
                 "PalettesSetSprite": { "start": 116035, "end": 117424, "type": "Code" },
-                "palette_fade_steps": { "start": 117424, "end": 117440, "type": "Byte" },
-                "palette_fade_frame_masks": { "start": 117440, "end": 117456, "type": "Byte" },
+                "color_fade_steps": { "start": 117424, "end": 117440, "type": "Byte" },
+                "color_fade_frame_masks": { "start": 117440, "end": 117456, "type": "Byte" },
                 "DmaCgramBuffer": { "start": 117456, "end": 117504, "type": "Code" }
             }
         },
@@ -231,7 +231,7 @@
             "direct": 7936,
             "parts": {
                 "SoundCall": { "start": 294912, "end": 294914, "type": "Code" },
-                "binary_048002": { "start": 294914, "end": 294930, "type": "Binary" },
+                "sound_interface_version_text": { "start": 294914, "end": 294930, "type": "Binary" },
                 "SoundCallDispatch": { "start": 294930, "end": 294961, "type": "Code" },
                 "sound_call_functions": { "start": 294961, "end": 295015, "type": "&Code" },
                 "SoundFn00Reset": { "start": 295015, "end": 297380, "type": "Code" }
@@ -265,7 +265,7 @@
         "sound_manager": {
             "parts": {
                 "SoundDriverInit": { "start": 571392, "end": 571464, "type": "Code" },
-                "binary_08B848": { "start": 571464, "end": 571494, "type": "Binary" },
+                "sound_manager_signature_text": { "start": 571464, "end": 571494, "type": "Binary" },
                 "SoundDriverReset": { "start": 571494, "end": 571881, "type": "Code" },
                 "sound_ids": { "start": 571881, "end": 572011, "type": "Byte" },
                 "SoundDriverNothing3": { "start": 572011, "end": 572012, "type": "Code" },
@@ -1314,7 +1314,7 @@
                 "ridden_path_platform_move_scripts": { "start": 351158, "end": 351206, "type": "@move_script" },
                 "ridden_path_platform_moves": { "start": 351206, "end": 351440, "type": "move_script" },
                 "cell_collapse_tiles": { "start": 351440, "end": 351500, "type": "Word" },
-                "jade_light_palettes": { "start": 351500, "end": 351521, "type": "Byte" },
+                "jade_light_palette_numbers": { "start": 351500, "end": 351521, "type": "Byte" },
                 "flag_tile_steps": { "start": 351521, "end": 351537, "type": "tile_flag" },
                 "tile_step_sequences": { "start": 351537, "end": 351567, "type": "data_pointer" },
                 "block_steps_0540": { "start": 351567, "end": 351571, "type": "Word" },

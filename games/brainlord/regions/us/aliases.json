@@ -1,5 +1,10 @@
 {
   "unreleased": {
+    "binary_048002": "sound_interface_version_text",
+    "binary_08B848": "sound_manager_signature_text",
+    "demoinput_015000": "attract_demo_input_1",
+    "demoinput_015A00": "attract_demo_input_2",
+    "demoinput_016400": "attract_demo_input_3",
     "frame_def_000000": "title_screen_frames",
     "frame_def_003439": "player_up_frames",
     "frame_def_0039F3": "player_down_frames",
@@ -114,6 +119,7 @@
     "frame_def_14B8FC": "platinum_shrine_left_frames",
     "frame_def_14BF83": "platinum_shrine_right_frames",
     "frame_def_14F496": "enemy_54_frames",
+    "jade_light_palettes": "jade_light_palette_numbers",
     "magic_0193C9": "spell_records",
     "move_loop_1421F4": "direction_move_loops",
     "move_script_020712": "boomerang_out_moves",
@@ -121,6 +127,8 @@
     "move_script_055933": "path_platform_moves",
     "move_script_055ABB": "patrol_bumper_moves",
     "move_script_055BDF": "ridden_path_platform_moves",
+    "palette_fade_frame_masks": "color_fade_frame_masks",
+    "palette_fade_steps": "color_fade_steps",
     "text_170000": "shop_and_town_dialogue",
     "text_173419": "town_and_story_dialogue",
     "tile_pieces_03C7A7": "boss_tile_animation_pieces",

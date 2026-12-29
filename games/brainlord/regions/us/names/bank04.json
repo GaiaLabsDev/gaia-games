@@ -1,5 +1,6 @@
 {
     "294912": "SoundCall",
+    "294914": "sound_interface_version_text",
     "294930": "SoundCallDispatch",
     "294954": "SoundCallEnd",
     "294961": "sound_call_functions",

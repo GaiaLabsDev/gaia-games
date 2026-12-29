@@ -1376,7 +1376,7 @@
     "166575": "only in a dark room",
     "166583": "BG2 scroll = ($170, $80) less the screen place of the object",
     "166601": "the jade of this object: $0900 for the slot at $0A00, else $0901",
-    "166620": "its level (byte $0A of the jade record) picks a palette record in jade_light_palettes",
+    "166620": "its level (byte $0A of the jade record) picks a palette record in jade_light_palette_numbers",
     "166650": "a new one (not the one at $7E:41B8) goes into palette 7",
     "166669": "0, spawn flag $80",
     "166690": "set up from the load event record",

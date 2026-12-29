@@ -69,7 +69,7 @@
     "CopReturn": "Entry of the native COP vector: a single RTI that returns at once; the game never uses the COP instruction, so this does nothing but end the interrupt.",
     "debug_warp_gate_list_handlers": "One handler (code_00A559) for every line of the return point list that ItemDebugWarpGate opens for item $0D, the debug warp gate.",
     "DebugMenuListInput": "Input of the debug list: answers 4 and 2 close and leave, cancel closes (MenuSoundModeCloseBack), otherwise the list input (MenuListInputDebug) and opens the chosen child menu.",
-    "demo_inputs": "Pointers to the recorded input of the attract demos by demo number: demoinput_015000, demoinput_015A00, and demoinput_016400 for both the third and the fourth; TitleSeqToDemo reads it.",
+    "demo_inputs": "Pointers to the recorded input of the attract demos by demo number: attract_demo_input_1, attract_demo_input_2, and attract_demo_input_3 for both the third and the fourth; TitleSeqToDemo reads it.",
     "dir_speeds_0080": "As dir_speeds_0100 with $80: PlayerCornersKind7Sub while the buttons are locked, when $0174 is not $0B.",
     "dir_speeds_0100": "Speed x, y by direction, nine entries (the eight directions and none): $100 straight and diagonal. Used by PlayerCornersKind7Sub while the buttons are locked and $0174 is $0B, and by the run commands of the player's movement list.",
     "dir_speeds_0200": "Walk speeds of the hero in 8 directions, $200 straight and $180 on the diagonals, an x and a y word each; PlayerCornersKind7Sub takes them unless the knockback speeds apply.",

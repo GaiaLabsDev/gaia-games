@@ -33,6 +33,7 @@
     "571455": "SoundDriverMono",
     "571458": "SoundDriverEntry16",
     "571461": "SoundDriverEntry17",
+    "571464": "sound_manager_signature_text",
     "571494": "SoundDriverReset",
     "571538": "SoundDriverNothing",
     "571539": "SoundRingClear",
