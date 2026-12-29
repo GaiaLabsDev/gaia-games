@@ -31,5 +31,6 @@
     "HdmaByteLine": { "delimiter": 0, "types": [ "Byte", "Byte" ] },
     "HdmaWordLine": { "delimiter": 0, "types": [ "Byte", "Word" ] },
     "FixedColor": { "types": [ "Byte", "Byte", "Byte" ] },
-    "SceneProfile": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] }
+    "SceneProfile": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
+    "ChestRow": { "delimiter": 255, "types": [ "Byte", "Byte", "Byte", "Byte", "Word" ] }
 }

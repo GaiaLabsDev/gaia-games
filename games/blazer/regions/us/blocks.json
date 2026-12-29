@@ -116,7 +116,7 @@
         },
         "data_chest_lists": {
             "parts": {
-                "ChestListPointers": { "start": 43486, "end": 44182, "type": "&Binary" }
+                "ChestListPointers": { "start": 43486, "end": 44182, "type": "&ChestRow" }
             }
         },
         "data_exit_lists": {
