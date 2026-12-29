@@ -1,5 +1,5 @@
 {
-    "actor_header_1680A6": "The header of the actor script code_1680AB, which entry 21 of the spawn list binary_039678 starts. Was read as a one-byte text and four bytes of hex before.",
+    "actor_header_1680A6": "The header of the actor script ev_flag_actor_1680AB, which entry 21 of the spawn list binary_039678 starts. Was read as a one-byte text and four bytes of hex before.",
     "actor_header_16C665": "An actor header, then two texts of text commands only.",
     "binary_167FFF": "1 bytes of $00.",
     "binary_16A072": "1 bytes of $6B.",
@@ -15,9 +15,9 @@
     "binary_16EAAE": "1 bytes of $6B.",
     "binary_16F746": "1 bytes of $6B.",
     "choice_table_16DDD3": "Targets of COP [ChoiceJump] in li_finally_caught_up_16DDC3, as the other choice tables: three entries.",
-    "code_16A65D": "Actor script code; a BRA back into the routine before; fr_jogger_walks_16A65F after it is the talk script that COP [SetTalkScript] in code_16A5E1 stores. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
+    "code_16A65D": "Actor script code; a BRA back into the routine before; fr_jogger_walks_16A65F after it is the talk script that COP [SetTalkScript] in fr_talker_16A5E1 stores. It was a Binary blob until the COP [SetTalkScript] operands were read as labels.",
     "follow_anims_16CAE1": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
     "follow_anims_16DDB7": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
     "fr_furniture_seller_pitch_16CAED": "Script that COP [SetTalkScript] in the code before the table stores in $7F0020 of the actor (as other scripts store the script that runs when the actor is talked to); split from the table before it, which hid it.",
-    "text_16C6A5": "A pop-up text (Zzzz) as described at code_088CCB."
+    "text_16C6A5": "A pop-up text (Zzzz) as described at cr_animated_prop_088CCB."
 }
