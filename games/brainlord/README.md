@@ -10,7 +10,7 @@ You need your own ROM, without a 512-byte copier header.
 | Layout | HiROM FastROM, 1.5 MiB | HiROM FastROM, 1.5 MiB |
 | SHA-1 | `1398a08d66980f8a9f73e0ae20ed5c518b3859e8` | `fa656abd8de72e139d2634dff5fb790949421b41` |
 
-**State:** both regions pass the byte-exact test. Code, text, files and sound are mapped and named in both, with notes written for `us`.
+**State:** both regions pass the byte-exact test, and nearly all of both is mapped: code, text, files and sound. About seven in ten labels of `us` have names, and most of its routines and tables have a note; `jp` follows `us`, and more than half of its labels have names.
 
 `types/index.mjs` holds the value types of the sound tables.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 1.1.0 below
+- Both the US version, Soul Blazer, and the Japanese one, Soul Blader, rebuild from the map to the exact original ROM
+- In the US version nearly every routine, table, text and asset file has a name of its own and a note that says what it does
+- The documentation describes the code, the COP commands, the worlds, the sound engine and the RAM
+- In the Japanese version nearly all of the ROM is mapped, and about a third of the labels have names
+
 ## 1.1.0 (2026-12-28)
 
 - The US version is documented from end to end: nearly every routine, table, text and asset file has a name of its own and a note that says what it does, and longer routines have comments
