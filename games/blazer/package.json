@@ -1,6 +1,6 @@
 {
   "name": "@gaialabs/blazer",
-  "version": "1.1.0",
+  "version": "0.8.0",
   "description": "Map of Soul Blazer and Soul Blader for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",
   "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
