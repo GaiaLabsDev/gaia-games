@@ -15,8 +15,8 @@
     "bytes": 17948,
     "inner": {"count":2,"bytes":352,"refs":4}
   },
-  "verified": {"bytes":1486762,"byTrace":0,"byReference":1458026,"byCheck":64,"byReview":0,"byTwin":28672,"disputed":0},
-  "twin": {"with":"us","bytes":28672},
+  "verified": {"bytes":1487146,"byTrace":0,"byReference":1458026,"byCheck":64,"byReview":0,"byTwin":29056,"disputed":0},
+  "twin": {"with":"us","bytes":29056},
   "documented": {
     "bytes": 1217405,
     "of": 1498661,
@@ -45,8 +45,8 @@
     "functions": {"bytes":12379,"mapped":12163,"verified":11705,"named":216,"of":216,"noted":195,"routines":197,"reviewed":0,"parts":39,"unnamedRefs":18,"documented":9599},
     "menus": {"bytes":24574,"mapped":24526,"verified":23482,"named":354,"of":354,"noted":287,"routines":288,"reviewed":0,"parts":112,"unnamedRefs":38,"documented":9961},
     "platinum": {"bytes":70302,"mapped":70302,"verified":70120,"named":152,"of":224,"noted":109,"routines":109,"reviewed":0,"parts":78,"unnamedRefs":114,"documented":63287},
-    "player": {"bytes":57683,"mapped":57419,"verified":54053,"named":841,"of":1812,"noted":357,"routines":360,"reviewed":0,"parts":376,"unnamedRefs":1563,"documented":36294},
-    "ruins": {"bytes":42808,"mapped":42808,"verified":42396,"named":169,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":107,"documented":38080},
+    "player": {"bytes":57683,"mapped":57419,"verified":54429,"named":841,"of":1812,"noted":357,"routines":360,"reviewed":0,"parts":376,"unnamedRefs":1563,"documented":36294},
+    "ruins": {"bytes":42808,"mapped":42808,"verified":42404,"named":169,"of":246,"noted":94,"routines":94,"reviewed":0,"parts":94,"unnamedRefs":107,"documented":38080},
     "system": {"bytes":885587,"mapped":874915,"verified":872125,"named":614,"of":737,"noted":537,"routines":542,"reviewed":0,"parts":396,"unnamedRefs":184,"documented":758619},
     "tables": {"bytes":78869,"mapped":77103,"verified":76879,"named":1885,"of":2732,"noted":6,"routines":6,"reviewed":0,"parts":362,"unnamedRefs":4154,"documented":64228},
     "texts": {"bytes":61077,"mapped":61077,"verified":59543,"named":785,"of":1764,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":1189,"documented":10726},
@@ -164,7 +164,7 @@
     "unverified": [
       {"name":"AnimDrawStepNoUpload2","at":120934,"bytes":361,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"AnimDrawAt08Simple","at":122084,"bytes":274,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"ruins_boss_cellprops","at":1430818,"bytes":248,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"ruins_boss_cellprops","at":1430818,"bytes":240,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"MenuCursorInputUnused","at":12844,"bytes":219,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"tower_boss_cellprops","at":1428372,"bytes":208,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"TileBitsRotateRight","at":580306,"bytes":187,"kind":"unverified","by":"room_buffer_routine_sets","why":"only unverified units refer to it: room_buffer_routine_sets; room_buffer_routine_sets: nothing refers to it"},
@@ -434,7 +434,7 @@
     ]
   },
   "unreferenced": {"places":219,"bytes":31148},
-  "unverified": {"places":684,"bytes":11963},
+  "unverified": {"places":684,"bytes":11579},
   "traces": [],
   "cells": [
     "vvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv........................vvvv",
