@@ -1,4 +1,5 @@
 {
+    "951612": "zu_douma_breath_0E853C",
     "952820": "PlayerPoseByFacingTimed",
     "955336": "ek_yeti_rage_0E93C8",
     "956056": "ek_rakshaki_taunt_0E9698",
@@ -9,10 +10,17 @@
     "971202": "lo_maduu_heals_ally_0ED1C2",
     "971364": "lo_captured_by_ghost_0ED264",
     "972810": "ca_chakra_lunged_0ED80A",
+    "976189": "yu_miserly_ghost_drains_0EE53D",
+    "976255": "yu_miserly_ghost_faded_0EE57F",
     "976437": "fr_ghost_faded_0EE635",
     "977645": "fr_ghost_drains_vitality_0EEAED",
     "977702": "fr_ghost_was_real_0EEB26",
     "977757": "fr_ghost_was_fake_0EEB5D",
+    "978942": "tw_bubbles_0EEFFE",
     "980050": "ca_fake_revealed_0EF452",
-    "980084": "ca_watcher_riddle_0EF474"
+    "980084": "ca_watcher_riddle_0EF474",
+    "981010": "us_simon_silent_0EF812",
+    "981133": "us_simon_says_0EF88D",
+    "981216": "us_simon_says_2_0EF8E0",
+    "981303": "us_simon_you_moved_0EF937"
 }

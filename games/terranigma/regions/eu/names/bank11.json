@@ -1,7 +1,9 @@
 {
     "1147390": "choice_table_1181FE",
+    "1147396": "nf_nothing_is_scary_118204",
     "1148035": "follow_anims_118483",
     "1149077": "choice_table_118895",
+    "1149083": "st_look_around_more_11889B",
     "1154623": "ca_too_bad_119E3F",
     "1155232": "ca_give_back_my_children_11A0A0",
     "1155387": "ca_soul_queen_children_11A13B",
@@ -9,7 +11,9 @@
     "1155784": "ca_device_in_statue_mouth_11A2C8",
     "1157403": "ca_mechanical_sound_11A91B",
     "1157736": "ca_warns_of_acid_11AA68",
+    "1159690": "us_bloody_mary_defeated_11B20A",
     "1159896": "actor_asks_about_columbus_11B2D8",
+    "1161333": "nl_is_for_a_11B875",
     "1162069": "gl_shadow_and_cry_for_help_11BB55",
     "1163614": "bl_press_switch_11C15E",
     "1163703": "bl_press_switch_2_11C1B7",
@@ -28,6 +32,13 @@
     "1171057": "actor_elle_nursing_hero_11DE71",
     "1171207": "actor_elle_asks_to_return_safely_11DF07",
     "1171709": "actor_orders_elle_to_kill_11E0FD",
+    "1171971": "sy_elle_ordered_to_kill_babe_11E203",
+    "1173430": "sy_elle_what_are_you_doing_11E7B6",
+    "1173527": "sy_hero_arms_in_box_11E817",
     "1173591": "choice_table_11E857",
-    "1177384": "actor_elle_farewell_11F728"
+    "1173597": "sy_hero_reply_happy_11E85D",
+    "1174980": "sy_dispose_of_elle_11EDC4",
+    "1175647": "sy_kumari_calls_to_wake_11F05F",
+    "1177384": "actor_elle_farewell_11F728",
+    "1177642": "sy_hero_emerged_yawn_11F82A"
 }
