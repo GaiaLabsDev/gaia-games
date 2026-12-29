@@ -215,8 +215,8 @@ test('every version on npm gets a tag and a release, also one that was replaced 
         git('add', '.'); git('commit', '-qm', version);
         return git('rev-parse', 'HEAD');
     });
-    git('tag', 'core-v1.1.0', commits[1]);   // pushed by hand, still without a release
-    const calls = [], said = [], done = ['core-v1.0.0'], npm = ['1.0.0', '1.1.0', '1.2.0'];
+    git('tag', 'core@1.1.0', commits[1]);   // pushed by hand, still without a release
+    const calls = [], said = [], done = ['core@1.0.0'], npm = ['1.0.0', '1.1.0', '1.2.0'];
     const github = (_root, args) => {
         if (args[1] === 'list') return JSON.stringify(done.map(tagName => ({ tagName })));
         calls.push(args.slice(2)); done.push(args[2]);
@@ -225,25 +225,25 @@ test('every version on npm gets a tag and a release, also one that was replaced 
     const versionsOf = () => { if (++looked === 3) npm.push('1.3.0'); return npm; };
     assert.equal(await tag(root, { wait: 5, pause: 1, versionsOf, github, log: text => said.push(text) }), true);
     assert.deepEqual(calls, [
-        ['core-v1.1.0', '--verify-tag', '--latest=false', '--title', '@x/core 1.1.0', '--notes', '- Notes of 1.1.0'],
-        ['core-v1.2.0', '--target', commits[2], '--latest=false', '--title', '@x/core 1.2.0', '--notes', '- Notes of 1.2.0'],
-        ['core-v1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0'],
+        ['core@1.1.0', '--verify-tag', '--latest=false', '--title', '@x/core 1.1.0', '--notes', '- Notes of 1.1.0'],
+        ['core@1.2.0', '--target', commits[2], '--latest=false', '--title', '@x/core 1.2.0', '--notes', '- Notes of 1.2.0'],
+        ['core@1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0'],
     ]);
     assert.equal(looked, 3, 'it stops waiting once npm has the newest');
     assert.match(said[2], /^Waiting up to 5 minutes for npm to show: @x\/core 1\.3\.0/);
 
     // What Publish has just published counts as on npm, before npm shows it: no waiting
-    done.length = 0; done.push('core-v1.0.0', 'core-v1.1.0', 'core-v1.2.0'); calls.length = 0; said.length = 0;
+    done.length = 0; done.push('core@1.0.0', 'core@1.1.0', 'core@1.2.0'); calls.length = 0; said.length = 0;
     assert.equal(await tag(root, { published: ['@x/other@1.3.0', '@x/core@1.3.0'], versionsOf: () => ['1.0.0', '1.1.0', '1.2.0'], github, pause: 1e9, log: text => said.push(text) }), true);
-    assert.deepEqual(calls, [['core-v1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0']]);
-    assert.deepEqual(said, ['Released core-v1.3.0']);
+    assert.deepEqual(calls, [['core@1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0']]);
+    assert.deepEqual(said, ['Released core@1.3.0']);
 
     // One that GitHub refuses does not keep the others from it
     done.length = 0; said.length = 0;
-    const refusing = (at, args) => { if (args[2] === 'core-v1.0.0') throw Object.assign(new Error('failed'), { stderr: 'HTTP 403' }); return github(at, args); };
+    const refusing = (at, args) => { if (args[2] === 'core@1.0.0') throw Object.assign(new Error('failed'), { stderr: 'HTTP 403' }); return github(at, args); };
     assert.equal(await tag(root, { versionsOf: () => npm, github: refusing, log: text => said.push(text) }), false);
-    assert.deepEqual(done, ['core-v1.1.0', 'core-v1.2.0', 'core-v1.3.0']);
-    assert.ok(said[0].includes(`HTTP 403\n  To add the tag by hand: git push origin ${commits[0]}:refs/tags/core-v1.0.0`));
+    assert.deepEqual(done, ['core@1.1.0', 'core@1.2.0', 'core@1.3.0']);
+    assert.ok(said[0].includes(`HTTP 403\n  To add the tag by hand: git push origin ${commits[0]}:refs/tags/core@1.0.0`));
 });
 
 import { planWords, planWordsError, unknownWarnings} from '../scripts/release.mjs';

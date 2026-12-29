@@ -543,7 +543,7 @@ export async function tag(root, { wait = 0, published = [], versionsOf: npmHas =
             const { name } = readJson(join(root, 'games', id, 'package.json')), onNpm = versionsOf(name), all = releasedVersions(root, id, name), newest = all.at(-1)?.version;
             if (newest && !onNpm.includes(newest)) missing.push(`${name} ${newest}`);
             for (const { version, commit } of all) {
-                const label = `${id}-v${version}`;
+                const label = `${id}@${version}`;   // since 2026-12-29; the tags <game>-v<version> of the former -baserom packages stay
                 if (releases.has(label) || refused.has(label) || !onNpm.includes(version)) continue;
                 if (tags.has(label) && git(root, ['rev-list', '-n', '1', label]) !== commit) {
                     refused.add(label);
