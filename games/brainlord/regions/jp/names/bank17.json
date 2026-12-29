@@ -1,4 +1,5 @@
 {
+    "1507328": "data_directory",
     "1507460": "enemy_stat_ptrs",
     "1507703": "item_records_by_id",
     "1507826": "accessory_records_by_id",
@@ -9,6 +10,7 @@
     "1508291": "helmet_records_by_id",
     "1508321": "shield_records_by_id",
     "1508351": "magic_records_by_id",
+    "1508444": "dictionary_words",
     "1508780": "arena_match_records_by_number",
     "1508936": "arena_opponents",
     "1508952": "arena_fighter_names",
