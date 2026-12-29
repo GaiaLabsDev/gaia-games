@@ -5,23 +5,23 @@
 > How an actor's animation id, step and table become sprites on the screen: the animation lists, steps and frame records, the spritemap entries, the draw list that decides which sprite sits in front, the OAM buffer the NMI copies, the hero's streamed tiles, and the scene and effect banks the frames come from.
 
 **Source:**
-[`engine_actor_scheduler_and_sprites.asm`](../../../../local/blazer/extracted/us/system/engine_actor_scheduler_and_sprites.asm) (`BuildOamFromActors`, `BuildActorSprites`, `BuildDynamicTileSprites`, `SetActorAnimFrame`, `EndAnimation`) ·
-[`engine_vblank_nmi.asm`](../../../../local/blazer/extracted/us/system/engine_vblank_nmi.asm) (`DmaOamBuffer`, `DmaDynamicSpriteTiles`, `DmaSpriteTileRecords`, `DmaAnimatedTileStrip`) ·
-[`cop_actor_fields_animation.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) (the animation, flip, priority and table commands) ·
-[`lib_animation.asm`](../../../../local/blazer/extracted/us/library/lib_animation.asm) (`NextFrameRecord`, `CopyFrameData`) ·
-[`data_anim_player_unarmed.asm`](../../../../local/blazer/extracted/us/system/data_anim_player_unarmed.asm) ·
-[`data_anim_player.asm`](../../../../local/blazer/extracted/us/system/data_anim_player.asm) ·
-[`data_anim_weapon_overlay.asm`](../../../../local/blazer/extracted/us/system/data_anim_weapon_overlay.asm) ·
-[`data_anim_palette_cycles.asm`](../../../../local/blazer/extracted/us/system/data_anim_palette_cycles.asm) ·
-[`data_anim_effects.asm`](../../../../local/blazer/extracted/us/system/data_anim_effects.asm) ·
-[`data_anim_magic.asm`](../../../../local/blazer/extracted/us/system/data_anim_magic.asm) ·
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) (`LoadSceneSpritemap`, `ExpandSpritemap`) ·
-[`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) ·
-[`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (the animation-table column) ·
-[`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) (`RunEnemyDeath`, the puffs, `LoadMonsterFromMeta`) ·
-[`engine_player_death_and_actor_helpers.asm`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) (`HoldActorUntilReleased`) ·
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`InitPlayerActor`) ·
-[`lib_menu_screen_setup.asm`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) (`LoadEquippedMagicGfx`)
+`engine_actor_scheduler_and_sprites.asm` (`BuildOamFromActors`, `BuildActorSprites`, `BuildDynamicTileSprites`, `SetActorAnimFrame`, `EndAnimation`) ·
+`engine_vblank_nmi.asm` (`DmaOamBuffer`, `DmaDynamicSpriteTiles`, `DmaSpriteTileRecords`, `DmaAnimatedTileStrip`) ·
+`cop_actor_fields_animation.asm` (the animation, flip, priority and table commands) ·
+`lib_animation.asm` (`NextFrameRecord`, `CopyFrameData`) ·
+`data_anim_player_unarmed.asm` ·
+`data_anim_player.asm` ·
+`data_anim_weapon_overlay.asm` ·
+`data_anim_palette_cycles.asm` ·
+`data_anim_effects.asm` ·
+`data_anim_magic.asm` ·
+`lib_scene_asset_loader.asm` (`LoadSceneSpritemap`, `ExpandSpritemap`) ·
+`data_scene_asset_lists.asm` ·
+`WorldMetaPointers.asm` (the animation-table column) ·
+`engine_spawn_lairs_death_drops.asm` (`RunEnemyDeath`, the puffs, `LoadMonsterFromMeta`) ·
+`engine_player_death_and_actor_helpers.asm` (`HoldActorUntilReleased`) ·
+`player_core.asm` (`InitPlayerActor`) ·
+`lib_menu_screen_setup.asm` (`LoadEquippedMagicGfx`)
 
 ---
 
@@ -49,7 +49,7 @@ The order inside one frame is fixed by `RunMainLoop` (and `RunReducedLoop` for t
 
 This document starts where [actor-system.md](actor-system.md) stops (the sorted draw list) and ends at the OAM and VRAM writes. The hero's own animation ids and poses are in [player.md](player.md); the NMI sequence around the two DMA routines is in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); how a COP command reaches its handler is in [cop-dispatch.md](cop-dispatch.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Hardware facts (the OAM layout, OBJSEL) are the standard SNES ones, see the [SFC wiki on sprites](https://wiki.superfamicom.org/sprites).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. Hardware facts (the OAM layout, OBJSEL) are the standard SNES ones, see the [SFC wiki on sprites](https://wiki.superfamicom.org/sprites).
 
 **Related:** [actor-system.md](actor-system.md) · [player.md](player.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 

@@ -5,14 +5,14 @@
 > How the game starts, how one frame is built while the NMI is off and shown while the NMI is on, and what the vblank handler uploads and reads every frame.
 
 **Source:**
-[`engine_boot_main_loop.asm`](../../../../local/blazer/extracted/us/system/engine_boot_main_loop.asm) ·
-[`engine_vblank_nmi.asm`](../../../../local/blazer/extracted/us/system/engine_vblank_nmi.asm) ·
-[`lib_system_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_system_helpers.asm) ·
-[`lib_main_loop_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_main_loop_helpers.asm) ·
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) (`InitHardwareAndClearWram`) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`InitFixedState`, `ClearBg3Buffer`, `ChangeSceneIfRequested`) ·
-[`lib_map_scroll_and_redraw.asm`](../../../../local/blazer/extracted/us/library/lib_map_scroll_and_redraw.asm) (`UploadScrollStrips`) ·
-[`cop_dispatch.asm`](../../../../local/blazer/extracted/us/system/cop_dispatch.asm) (`HandleBrk`)
+`engine_boot_main_loop.asm` ·
+`engine_vblank_nmi.asm` ·
+`lib_system_helpers.asm` ·
+`lib_main_loop_helpers.asm` ·
+`lib_scene_asset_loader.asm` (`InitHardwareAndClearWram`) ·
+`lib_boot_and_scene_init.asm` (`InitFixedState`, `ClearBg3Buffer`, `ChangeSceneIfRequested`) ·
+`lib_map_scroll_and_redraw.asm` (`UploadScrollStrips`) ·
+`cop_dispatch.asm` (`HandleBrk`)
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
 
 The reset code is `BootGame`; there is no separate title loop. The title, the file select and the ending are scenes with actors that run inside the same loop (the title is scene `$0A` of area 0, see `gv_front_end`), and the loop variants `RunReducedLoop` and `RunReturnLoop` exist for locations that need less of the frame.
 
-Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own.
+Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [cop/index.md](../cop/index.md) · [audio/spc-engine.md](../audio/spc-engine.md)
 

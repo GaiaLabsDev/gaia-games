@@ -5,15 +5,15 @@
 > How the hero is built and driven: one actor with five helper actors, the one-step-per-animation script, the input filter that cuts into it, the 44-row action table and its 28 pose handlers, the swings and the Phoenix shot, the Gem pull, the death sequence, the blade layer, the soul orb, the seven spells with their cast lock, the level-up watcher, and the bank-04 helpers that other subsystems call.
 
 **Source:**
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) ·
-[`player_spells_level_up.asm`](../../../../local/blazer/extracted/us/system/player_spells_level_up.asm) ·
-[`lib_player_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_player_helpers.asm) ·
-[`engine_player_death_and_actor_helpers.asm`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) (`CheckPlayerDeath`, `MarkPlayerDead`) ·
-[`data_engine_tables.asm`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) (`PlayerFacingByAnim`, `PlayerMoveDirByAnim`, `LevelExpThresholds`, `SineTable`, `SineTableTail`, `WeaponMinLevelBcd`) ·
-[`data_anim_player.asm`](../../../../local/blazer/extracted/us/system/data_anim_player.asm) ·
-[`data_anim_player_unarmed.asm`](../../../../local/blazer/extracted/us/system/data_anim_player_unarmed.asm) ·
-[`data_anim_weapon_overlay.asm`](../../../../local/blazer/extracted/us/system/data_anim_weapon_overlay.asm) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) (`Cop26_PayGemsOrJump`, `Cop37_HealPlayerToFull`)
+`player_core.asm` ·
+`player_spells_level_up.asm` ·
+`lib_player_helpers.asm` ·
+`engine_player_death_and_actor_helpers.asm` (`CheckPlayerDeath`, `MarkPlayerDead`) ·
+`data_engine_tables.asm` (`PlayerFacingByAnim`, `PlayerMoveDirByAnim`, `LevelExpThresholds`, `SineTable`, `SineTableTail`, `WeaponMinLevelBcd`) ·
+`data_anim_player.asm` ·
+`data_anim_player_unarmed.asm` ·
+`data_anim_weapon_overlay.asm` ·
+`cop_items_stats_text.asm` (`Cop26_PayGemsOrJump`, `Cop37_HealPlayerToFull`)
 
 ---
 
@@ -46,7 +46,7 @@ flowchart TD
 
 Direction codes are the game's own: 0 up, 1 down, 2 right, 3 left, for the facing (`PlayerFacingByAnim`) and for the direction of movement (`PlayerMoveDirByAnim`). The hero has 44 animation ids (`$00`-`$2B`); the idle poses `$00`-`$03` face down, up, left and right (`ApplyPlayerWeaponPose` gets them as `PlayerFacingByAnim xor 1`). The walkthrough never names the hero (you choose a name; chapter 1), so this document says "the hero".
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). The walkthrough is the source of truth for game names (Gems, Soul Blade, Medical Herb, Magic Bell, the seven spells); the ROM text is used for exact spelling.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build). The walkthrough is the source of truth for game names (Gems, Soul Blade, Medical Herb, Magic Bell, the seven spells); the ROM text is used for exact spelling.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md) · [actor-system.md](actor-system.md) · [collision-and-physics.md](collision-and-physics.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [cop-dispatch.md](cop-dispatch.md)
 

@@ -5,19 +5,19 @@
 > How every word on the screen gets there: the string format and its control codes, the 128-word dictionary, the two renderers (instant menu text and typed, paged dialogue), the window frames and the two-tile-tall font, and the scripts that reach them: `COP 01`, the choice menus, the B-button talk, the chest and lair messages, the name entry and the story screens.
 
 **Source:**
-[`lib_text_render.asm`](../../../../local/blazer/extracted/us/library/lib_text_render.asm) (both renderers, the control-code handlers, window frames, `DrawGaugeBar`, the wait helpers, `TextListPointers`) ·
-[`data_dictionary.asm`](../../../../local/blazer/extracted/us/system/data_dictionary.asm) (`Dictionary`) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) (`Cop01_ShowText`, `Cop02_PromptYesNo`, `Cop1A_ChoiceMenu`, `Cop3A_EnterPlayerName`) ·
-[`lib_choice_menus.asm`](../../../../local/blazer/extracted/us/library/lib_choice_menus.asm) (`RunChoiceMenu`, `BlinkChoiceCursor`) ·
-[`shared_choice_prompt_texts.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_choice_prompt_texts.asm) (the five option windows) ·
-[`lib_field_talk.asm`](../../../../local/blazer/extracted/us/library/lib_field_talk.asm) (`RunTalkInteraction` and its helpers) ·
-[`lib_tile_triggers_and_lair_return.asm`](../../../../local/blazer/extracted/us/library/lib_tile_triggers_and_lair_return.asm) (`TryOpenChest`, `PlayLairReleaseScene`, the five chest and lair strings, `NpcNameStrings`) ·
-[`lib_banner_texts.asm`](../../../../local/blazer/extracted/us/library/lib_banner_texts.asm) (`LevelUpText`, `LocationBannerText`, `LairCounterText`, `LocationNameList`) ·
-[`lib_name_entry_and_staff_roll.asm`](../../../../local/blazer/extracted/us/library/lib_name_entry_and_staff_roll.asm) (`RunNameEntryScreen`, `ScrollStaffRollText`) ·
-[`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) ·
-[`gv_prologue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm) ·
-[`gv_epilogue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) ·
-[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (`gw_npc_dog_restaurant`, the worked example)
+`lib_text_render.asm` (both renderers, the control-code handlers, window frames, `DrawGaugeBar`, the wait helpers, `TextListPointers`) ·
+`data_dictionary.asm` (`Dictionary`) ·
+`cop_items_stats_text.asm` (`Cop01_ShowText`, `Cop02_PromptYesNo`, `Cop1A_ChoiceMenu`, `Cop3A_EnterPlayerName`) ·
+`lib_choice_menus.asm` (`RunChoiceMenu`, `BlinkChoiceCursor`) ·
+`shared_choice_prompt_texts.asm` (the five option windows) ·
+`lib_field_talk.asm` (`RunTalkInteraction` and its helpers) ·
+`lib_tile_triggers_and_lair_return.asm` (`TryOpenChest`, `PlayLairReleaseScene`, the five chest and lair strings, `NpcNameStrings`) ·
+`lib_banner_texts.asm` (`LevelUpText`, `LocationBannerText`, `LairCounterText`, `LocationNameList`) ·
+`lib_name_entry_and_staff_roll.asm` (`RunNameEntryScreen`, `ScrollStaffRollText`) ·
+`gv_title_texts.asm` ·
+`gv_prologue_texts.asm` ·
+`gv_epilogue_texts.asm` ·
+`gw_woods_animals_actors.asm` (`gw_npc_dog_restaurant`, the worked example)
 
 ---
 
@@ -51,7 +51,7 @@ Because the dialogue renderer waits through `RunSubFrame`, it needs the NMI off 
 
 This document covers the renderers and everything that feeds them. The location-name table as scene data is in [scene-area-warp-loading.md](scene-area-warp-loading.md) and [areas-and-scenes.md](../areas-and-scenes.md); the BG3 page upload and the DMA are in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md); the frame around a sub-frame is in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); the COP operand rules are in [cop-dispatch.md](cop-dispatch.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` in most strings (OQ-I008-15).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` in most strings (OQ-I008-15).
 
 **Related:** [cop-dispatch.md](cop-dispatch.md) · [actor-system.md](actor-system.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 

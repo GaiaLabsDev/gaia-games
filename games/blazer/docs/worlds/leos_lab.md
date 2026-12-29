@@ -4,7 +4,7 @@
 
 > World index **4** (`MetaLeosLab`): Dr. Leo's Lab covers Leo's Laboratory, the Laboratory Dungeon (basement and power plant), the two town models, and the boss **Tin Doll**.
 
-**Source:** [`extracted/leos_lab/`](../../../../local/blazer/extracted/us/leos_lab) (seven `.asm` files by area folder); enemy and NPC types in [`extracted/system/WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (`MetaLeosLab`, rows w4:`$05`–`$36`); walkthrough ch. 06, sidequests, items, magic, enemy-bestiary.
+**Source:** `extracted/leos_lab/` (seven `.asm` files by area folder); enemy and NPC types in `extracted/system/WorldMetaPointers.asm` (`MetaLeosLab`, rows w4:`$05`–`$36`); walkthrough ch. 06, sidequests, items, magic, enemy-bestiary.
 
 ---
 
@@ -36,21 +36,21 @@ Scene id = `area/scene` in hex (`regions/us/groups.json` prefixes `a0D`, `a0E`, 
 
 | Extracted folder / scene key | Scene | `loc` | ROM name (banner) | Walkthrough | Actor file(s) |
 |---|---|---|---|---|---|
-| `up_above/laboratory_shrine` | `00/05` | `$50` | The Laboratory Shrine | Master's Shrine (Dr. Leo's Lab) | [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$2D`) |
-| `leos_laboratory/laboratory_1` | `0D/01` | `$51` | Leo s Laboratory | Arrival; ground floor; Zantetsu chest | [`ll_laboratory_actors`](../../../../local/blazer/extracted/us/leos_lab/leos_laboratory/ll_laboratory_actors.asm) |
+| `up_above/laboratory_shrine` | `00/05` | `$50` | The Laboratory Shrine | Master's Shrine (Dr. Leo's Lab) | `cm_npc_master_shrine_menu` (meta `$2D`) |
+| `leos_laboratory/laboratory_1` | `0D/01` | `$51` | Leo s Laboratory | Arrival; ground floor; Zantetsu chest | `ll_laboratory_actors` |
 | `leos_laboratory/laboratory_2` | `0D/02` | `$52` | Leo s Laboratory | First floor / kitchen / models room | `ll_laboratory_actors` |
 | `leos_laboratory/attic` | `0D/03` | `$53` | An attic | Herb storage; Marie; Purple Stone | `ll_laboratory_actors` |
 | `leos_laboratory/mice_nest` | `0D/04` | `$54` | A mice nest | Spark Bomb mouse; timid mice | `ll_laboratory_actors` |
 | `leos_laboratory/cats_dream` | `0D/05` | `$55` | A cat s dream | Dream Rod on suffering cat | `ll_laboratory_actors` (`ll_dream_scene`, dream actors) |
-| `laboratory_dungeon/basement_1` | `0E/01` | `$56` | Basement of Laboratory | Dungeon part 1 | `ll_laboratory_dungeon_enemies`; fairies in [`ll_laboratory_dungeon_actors`](../../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_laboratory_dungeon_actors.asm) |
+| `laboratory_dungeon/basement_1` | `0E/01` | `$56` | Basement of Laboratory | Dungeon part 1 | `ll_laboratory_dungeon_enemies`; fairies in `ll_laboratory_dungeon_actors` |
 | `laboratory_dungeon/basement_2` | `0E/02` | `$57` | Basement of Laboratory | Dungeon part 2 | same + `ll_obj_fire_pit` |
 | `laboratory_dungeon/power_plant` | `0E/03` | `$58` | power plant | Part 6; Light Armor chest | `ll_laboratory_dungeon_enemies`, `ll_laboratory_dungeon_actors` |
-| `laboratory_dungeon/tin_doll` | `0E/04` | `$59` | Tin Doll | Boss arena | [`ll_boss_tin_doll`](../../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_boss_tin_doll.asm) (lair-spawned) |
+| `laboratory_dungeon/tin_doll` | `0E/04` | `$59` | Tin Doll | Boss arena | `ll_boss_tin_doll` (lair-spawned) |
 | `laboratory_dungeon/dream` | `0E/05` | `$5A` | A dream 1 | Not named in FAQ | unmatched (OQ-I004-14) |
-| `town_models/model_1` | `0F/01` | `$5B` | Model of a town | Town Model 1 | [`ll_town_models_enemies`](../../../../local/blazer/extracted/us/leos_lab/town_models/ll_town_models_enemies.asm), [`ll_town_models_actors`](../../../../local/blazer/extracted/us/leos_lab/town_models/ll_town_models_actors.asm) |
+| `town_models/model_1` | `0F/01` | `$5B` | Model of a town | Town Model 1 | `ll_town_models_enemies`, `ll_town_models_actors` |
 | `town_models/model_2` | `0F/02` | `$5C` | Model of a town | Town Model 2 | same |
 
-Enemy placements and lairs live in system data ([`data_scene_placements.asm`](../../../../local/blazer/extracted/us/system/data_scene_placements.asm), [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm)); the block notes in each `*_enemies.asm` and `ll_laboratory_actors` tie record indices to walkthrough releases.
+Enemy placements and lairs live in system data (`data_scene_placements.asm`, `data_lair_records.asm`); the block notes in each `*_enemies.asm` and `ll_laboratory_actors` tie record indices to walkthrough releases.
 
 ---
 
@@ -58,13 +58,13 @@ Enemy placements and lairs live in system data ([`data_scene_placements.asm`](..
 
 | File | Role (from block notes) |
 |---|---|
-| [`ll_laboratory_actors.asm`](../../../../local/blazer/extracted/us/leos_lab/leos_laboratory/ll_laboratory_actors.asm) | All `0D` NPCs, doors, cats, plants, drawers, Marie, town-model warp objects, cat's-dream scene; meta types `$05`–`$1C`, `$2B`, `$2C`, `$33`–`$36` |
-| [`ll_laboratory_dungeon_actors.asm`](../../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_laboratory_dungeon_actors.asm) | Fairy Gems (300 EXP, types `$2F`, `$32`), return prompt `ll_fairy_return_prompt`, fire-pit hazard (meta `$2E`) |
-| [`ll_laboratory_dungeon_enemies.asm`](../../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_laboratory_dungeon_enemies.asm) | Basement/power-plant enemies w4:`$1F`–`$24` (Mini vehicles, Ball Worm, Sweeper Bot, Flail) |
-| [`ll_boss_tin_doll.asm`](../../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_boss_tin_doll.asm) | Boss w4:`$1E`; lair record `$12F`, location `$59` |
-| [`ll_town_models_actors.asm`](../../../../local/blazer/extracted/us/leos_lab/town_models/ll_town_models_actors.asm) | Town Model 1 fairy (meta `$30`); building-removal effect (meta `$31`, lair `$143`) |
-| [`ll_town_models_enemies.asm`](../../../../local/blazer/extracted/us/leos_lab/town_models/ll_town_models_enemies.asm) | Town combatants w4:`$25`–`$29` |
-| [`ll_watching_over_world_return_prompt_texts.asm`](../../../../local/blazer/extracted/us/leos_lab/ll_watching_over_world_return_prompt_texts.asm) | Fairy EXP line, Stay/Go back strings, dialogue erase tail for all laboratory talk |
+| `ll_laboratory_actors.asm` | All `0D` NPCs, doors, cats, plants, drawers, Marie, town-model warp objects, cat's-dream scene; meta types `$05`–`$1C`, `$2B`, `$2C`, `$33`–`$36` |
+| `ll_laboratory_dungeon_actors.asm` | Fairy Gems (300 EXP, types `$2F`, `$32`), return prompt `ll_fairy_return_prompt`, fire-pit hazard (meta `$2E`) |
+| `ll_laboratory_dungeon_enemies.asm` | Basement/power-plant enemies w4:`$1F`–`$24` (Mini vehicles, Ball Worm, Sweeper Bot, Flail) |
+| `ll_boss_tin_doll.asm` | Boss w4:`$1E`; lair record `$12F`, location `$59` |
+| `ll_town_models_actors.asm` | Town Model 1 fairy (meta `$30`); building-removal effect (meta `$31`, lair `$143`) |
+| `ll_town_models_enemies.asm` | Town combatants w4:`$25`–`$29` |
+| `ll_watching_over_world_return_prompt_texts.asm` | Fairy EXP line, Stay/Go back strings, dialogue erase tail for all laboratory talk |
 
 ---
 
@@ -90,7 +90,7 @@ Laboratory NPCs wait on **lair record** releases (COP 14 switch roots in `ll_lab
 | Fairy Gem (300 EXP) | `ll_npc_fairy_exp_300_flag_1d01`, `ll_npc_fairy_exp_300_flag_1d02`, `ll_npc_fairy_exp_300_flag_1d03` | `0E/02`, `0F/01`, `0E/03` | 300 EXP once each (flags `$1D01`–`$1D03`) | Parts 2, 3, 6 |
 | Master | `cm_npc_master_shrine_menu` | `00/05` | Heal, save, warp hub | Throughout ch. 06 |
 
-**Chests and fixed pickups** ([`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm); walkthrough crosswalk §4):
+**Chests and fixed pickups** (`data_chest_lists.asm`; walkthrough crosswalk §4):
 
 | Item | `loc`/note | Walkthrough section |
 |---|---|---|
@@ -105,7 +105,7 @@ Laboratory NPCs wait on **lair record** releases (COP 14 switch roots in `ll_lab
 
 ## Enemies
 
-Stats: walkthrough tables in ch. 06 and enemy-bestiary.md; ROM HP/EXP from `meta_entry` bytes in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (`MetaLeosLab`). Confidence as in walkthrough-crosswalk §8.
+Stats: walkthrough tables in ch. 06 and enemy-bestiary.md; ROM HP/EXP from `meta_entry` bytes in `WorldMetaPointers.asm` (`MetaLeosLab`). Confidence as in walkthrough-crosswalk §8.
 
 | Enemy | HP / EXP (walkthrough) | Meta / label | Conf. | Note |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ Stats: walkthrough tables in ch. 06 and enemy-bestiary.md; ROM HP/EXP from `meta
 | Catapult | 30 / 180 | w4:`$28` `ll_enemy_catapult` | A | |
 | Spike Launcher | 36 / 160 | w4:`$29` `ll_enemy_spike_launcher` | A | |
 
-Mini Race Car, Mini Bulldozer, and Mini Helicopter require the **Zantetsu Sword** (metal class in [`engine_combat_hits.asm`](../../../../local/blazer/extracted/us/system/engine_combat_hits.asm)). Fire floors in `0E/02`–`03` are handled by `ll_obj_fire_pit` (Ice Armor item `$0A`).
+Mini Race Car, Mini Bulldozer, and Mini Helicopter require the **Zantetsu Sword** (metal class in `engine_combat_hits.asm`). Fire floors in `0E/02`–`03` are handled by `ll_obj_fire_pit` (Ice Armor item `$0A`).
 
 ---
 
@@ -135,7 +135,7 @@ Mini Race Car, Mini Bulldozer, and Mini Helicopter require the **Zantetsu Sword*
 
 Block note: boss arms `boss_fight_active`, map patch id 3, then a four-direction walk loop with contact branches for the scripted **flower** child (`ll_boss_tin_doll_flower`) / meteor rain (`ll_boss_tin_doll_meteor_*`) and close-range **fireballs** (`ll_boss_tin_doll_fire_*`); the doll also teleports along the arena sides. Walkthrough attacks (Meteor Rain, Fireball, Tackle, Flower Possession) map to those routines (ch. 06 §BOSS).
 
-**Dream / cutscene rooms:** Cat's dream (`0D/05`, `ll_dream_scene`); unused banner scene `0E/05` (`loc` `$5A`, "A dream 1", **OQ-I004-14**). Soul-of-Detection gameplay in models uses meta `$2A` → `RunSoulOfDetectionEffect` in [`lib_hdma_window_effects.asm`](../../../../local/blazer/extracted/us/library/lib_hdma_window_effects.asm).
+**Dream / cutscene rooms:** Cat's dream (`0D/05`, `ll_dream_scene`); unused banner scene `0E/05` (`loc` `$5A`, "A dream 1", **OQ-I004-14**). Soul-of-Detection gameplay in models uses meta `$2A` → `RunSoulOfDetectionEffect` in `lib_hdma_window_effects.asm`.
 
 ---
 

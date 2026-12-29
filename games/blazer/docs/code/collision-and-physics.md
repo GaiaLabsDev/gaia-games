@@ -5,16 +5,16 @@
 > How an actor's velocity becomes a position: where the velocity comes from, how the tile type map is built and indexed, which tiles stop an actor in each direction, how actors and scripts turn tiles into walls and back, how conveyor belts, currents and wind push the hero, and which moves skip the tile test altogether.
 
 **Source:**
-[`engine_tile_collision.asm`](../../../../local/blazer/extracted/us/system/engine_tile_collision.asm) ·
-[`engine_actor_scheduler_and_sprites.asm`](../../../../local/blazer/extracted/us/system/engine_actor_scheduler_and_sprites.asm) (`RunActorList`, `StepActorMotion`, `SetActorAnimFrame`, `EndAnimation`) ·
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`FinishPlayerMove`, `ScanPushZones`, `SlideAroundCorner`) ·
-[`cop_core.asm`](../../../../local/blazer/extracted/us/system/cop_core.asm) (`BlockActorFootprint`, `ClearActorFootprint`) ·
-[`lib_map_index_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_map_index_helpers.asm) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`BuildTileTypeMap`, `FillTileTypeMap`) ·
-[`lib_map_tile_patches.asm`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) ·
-[`cop_tiles_spawn_kill.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) ·
-[`cop_actor_fields_animation.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) ·
-[`cop_conditions.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_conditions.asm)
+`engine_tile_collision.asm` ·
+`engine_actor_scheduler_and_sprites.asm` (`RunActorList`, `StepActorMotion`, `SetActorAnimFrame`, `EndAnimation`) ·
+`player_core.asm` (`FinishPlayerMove`, `ScanPushZones`, `SlideAroundCorner`) ·
+`cop_core.asm` (`BlockActorFootprint`, `ClearActorFootprint`) ·
+`lib_map_index_helpers.asm` ·
+`lib_boot_and_scene_init.asm` (`BuildTileTypeMap`, `FillTileTypeMap`) ·
+`lib_map_tile_patches.asm` ·
+`cop_tiles_spawn_kill.asm` ·
+`cop_actor_fields_animation.asm` ·
+`cop_conditions.asm`
 
 ---
 
@@ -42,7 +42,7 @@ flowchart TD
 
 Coordinates follow the actor convention: `$00` is the x of the **left** edge, `$02` the y of the **bottom** edge, so an actor standing on tile row n has y = (n + 1) × 16 and its feet are in the row of the byte at y − 16. All positions are pixels; `$04` and `$06` are signed pixels per frame.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). The walkthrough is the source of truth for game names (Mushroom Shoes, conveyor belt, current, the ship's wind); the ROM text is not needed for the terms used here.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build). The walkthrough is the source of truth for game names (Mushroom Shoes, conveyor belt, current, the ship's wind); the ROM text is not needed for the terms used here.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md) · [actor-system.md](actor-system.md) · [cop-dispatch.md](cop-dispatch.md) · [scene-area-warp-loading.md](scene-area-warp-loading.md)
 

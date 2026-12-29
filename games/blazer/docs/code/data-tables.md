@@ -5,26 +5,26 @@
 > What the game stores as tables and how each one is found: the seven keys, the pointer-table and terminator conventions, the location tables and their 31 holes, the lair records and the formation lists that drive every monster lair, the meta lists, the sixteen engine tables, the animation banks, the row layouts and the data that nothing reads. The readers are described in the other spokes; this document compares the tables with each other.
 
 **Source:**
-[`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) ·
-[`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) ·
-[`data_lair_formations.asm`](../../../../local/blazer/extracted/us/system/data_lair_formations.asm) ·
-[`data_engine_tables.asm`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) ·
-[`data_scene_placements.asm`](../../../../local/blazer/extracted/us/system/data_scene_placements.asm) ·
-[`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) ·
-[`data_exit_lists.asm`](../../../../local/blazer/extracted/us/system/data_exit_lists.asm) ·
-[`data_plate_lists.asm`](../../../../local/blazer/extracted/us/system/data_plate_lists.asm) ·
-[`data_scene_variant_rules.asm`](../../../../local/blazer/extracted/us/system/data_scene_variant_rules.asm) ·
-[`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) ·
-[`lib_scene_profile_data.asm`](../../../../local/blazer/extracted/us/library/lib_scene_profile_data.asm) ·
-[`lib_map_tile_patches.asm`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) (`FlagMapPatchTable`, `MapPatchRectsAndMapSizes`) ·
-[`lib_tile_triggers_and_lair_return.asm`](../../../../local/blazer/extracted/us/library/lib_tile_triggers_and_lair_return.asm) (`LocationAreaScene`, `NpcNameStrings`) ·
-[`lib_banner_texts.asm`](../../../../local/blazer/extracted/us/library/lib_banner_texts.asm) (`LocationNameList`) ·
-[`lib_unused_sine_wave_tables.asm`](../../../../local/blazer/extracted/us/library/lib_unused_sine_wave_tables.asm) ·
-[`data_menu_palettes_and_groups.asm`](../../../../local/blazer/extracted/us/system/data_menu_palettes_and_groups.asm) ·
-[`data_iris_and_icon_tiles.asm`](../../../../local/blazer/extracted/us/system/data_iris_and_icon_tiles.asm) ·
-[`data_dictionary.asm`](../../../../local/blazer/extracted/us/system/data_dictionary.asm) ·
-[`data_spc_driver.asm`](../../../../local/blazer/extracted/us/system/data_spc_driver.asm) ·
-the six animation banks [`data_anim_player_unarmed.asm`](../../../../local/blazer/extracted/us/system/data_anim_player_unarmed.asm), [`data_anim_player.asm`](../../../../local/blazer/extracted/us/system/data_anim_player.asm), [`data_anim_weapon_overlay.asm`](../../../../local/blazer/extracted/us/system/data_anim_weapon_overlay.asm), [`data_anim_palette_cycles.asm`](../../../../local/blazer/extracted/us/system/data_anim_palette_cycles.asm), [`data_anim_effects.asm`](../../../../local/blazer/extracted/us/system/data_anim_effects.asm) and [`data_anim_magic.asm`](../../../../local/blazer/extracted/us/system/data_anim_magic.asm)
+`WorldMetaPointers.asm` ·
+`data_lair_records.asm` ·
+`data_lair_formations.asm` ·
+`data_engine_tables.asm` ·
+`data_scene_placements.asm` ·
+`data_chest_lists.asm` ·
+`data_exit_lists.asm` ·
+`data_plate_lists.asm` ·
+`data_scene_variant_rules.asm` ·
+`data_scene_asset_lists.asm` ·
+`lib_scene_profile_data.asm` ·
+`lib_map_tile_patches.asm` (`FlagMapPatchTable`, `MapPatchRectsAndMapSizes`) ·
+`lib_tile_triggers_and_lair_return.asm` (`LocationAreaScene`, `NpcNameStrings`) ·
+`lib_banner_texts.asm` (`LocationNameList`) ·
+`lib_unused_sine_wave_tables.asm` ·
+`data_menu_palettes_and_groups.asm` ·
+`data_iris_and_icon_tiles.asm` ·
+`data_dictionary.asm` ·
+`data_spc_driver.asm` ·
+the six animation banks `data_anim_player_unarmed.asm`, `data_anim_player.asm`, `data_anim_weapon_overlay.asm`, `data_anim_palette_cycles.asm`, `data_anim_effects.asm` and `data_anim_magic.asm`
 
 ---
 
@@ -52,7 +52,7 @@ Three conventions hold for almost every table here, and misreading one of them i
 - **Pointer words are 16 bits.** The tables of bank `$01` hold `&` words, so a table and the lists it points to stay together in one bank. Readers reach the data in both forms: the short `$&` form (`WatchForLevelUp`, `RunSoulOrbController`) and the long `$@` form (`TestBitInArray`, `DrawGaugeBar`, `BuildRotationMatrix`).
 - **A table ends in one of four ways** (section "Keys, terminators and bank rules").
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). Counts below come from the extracted `.asm`.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build). Counts below come from the extracted `.asm`.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [flags-switches-and-inventory-bytes.md](flags-switches-and-inventory-bytes.md)
 
@@ -327,7 +327,7 @@ The sixteen small tables of `data_engine_tables.asm`. Their readers and effects 
 
 ### Sine and circle
 
-`SineTable` and `SineTableTail` are one 320-byte signed sine: 256 angles plus 64 for the cosine (`BuildRotationMatrix` reads the cosine from `SineTableTail` at the same index). The values follow 127 × sin(angle) within 1.9; none of six simple formulas reproduces them (rounding, truncating or flooring 127 × sin; rounding 127.5 × sin; truncating or rounding 128 × sin clipped at 127: 117 to 249 of 320 entries differ), and the negative half is not the exact negation of the positive one (12 of 128 entries match: the table rises 0, 3, 6, 9 … and falls 0, −4, −7, −10 …). The rising half is mirrored about the peak at angle 64 (`S[i]` = `S[128 − i]`, 127 of 127 entries). Readers: `RunSoulOrbController` (the orbit), `BuildRotationMatrix` and `BuildRotationMatrixAlt` (the Mode 7 rotation), the World of Evil jet script (`SineTable+10`), and the dead `FillSineWaveTables` of [`lib_unused_sine_wave_tables.asm`](../../../../local/blazer/extracted/us/library/lib_unused_sine_wave_tables.asm).
+`SineTable` and `SineTableTail` are one 320-byte signed sine: 256 angles plus 64 for the cosine (`BuildRotationMatrix` reads the cosine from `SineTableTail` at the same index). The values follow 127 × sin(angle) within 1.9; none of six simple formulas reproduces them (rounding, truncating or flooring 127 × sin; rounding 127.5 × sin; truncating or rounding 128 × sin clipped at 127: 117 to 249 of 320 entries differ), and the negative half is not the exact negation of the positive one (12 of 128 entries match: the table rises 0, 3, 6, 9 … and falls 0, −4, −7, −10 …). The rising half is mirrored about the peak at angle 64 (`S[i]` = `S[128 − i]`, 127 of 127 entries). Readers: `RunSoulOrbController` (the orbit), `BuildRotationMatrix` and `BuildRotationMatrixAlt` (the Mode 7 rotation), the World of Evil jet script (`SineTable+10`), and the dead `FillSineWaveTables` of `lib_unused_sine_wave_tables.asm`.
 
 `CircleHalfWidths` is the half-width of a circle for each of 128 rows, largest value `$3F`; the reader is `BuildSoulOrbCircleWindow`, which builds the window tables of the four Soul effects (`RunSoulOfLightEffect` and its three siblings) with a circle of radius `$40` around the soul orb. The table is mirrored about row 64 (`C[i]` = `C[128 − i]` for 125 of 127 rows; rows 1 and 127 hold 4 and 0) and is not a perfect circle (the effect's radius is `$40`; the table peaks at `$3F` for eleven rows, 59-69). The old note called the reader unannotated and the shape "probably the iris"; the reading above settles both (OQ-I033-9).
 

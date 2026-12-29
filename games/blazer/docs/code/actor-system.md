@@ -5,18 +5,18 @@
 > How every moving thing in a scene (the hero, enemies, NPCs, shots, puffs, pickups and invisible helper scripts) lives in one of 64 slots, runs as a script once per frame in list order, is created from placement data, lair records or other scripts, and is removed again.
 
 **Source:**
-[`engine_actor_scheduler_and_sprites.asm`](../../../../local/blazer/extracted/us/system/engine_actor_scheduler_and_sprites.asm) (`RunActors`, `RunActorList`, `CullAndSortActors`) ·
-[`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) (`InitActorPool`, the placement and lair spawners, the kill routines, `RespawnOrKillActor`) ·
-[`cop_core.asm`](../../../../local/blazer/extracted/us/system/cop_core.asm) (`PopFreeSlot`, `SpawnActorAfter`, `SpawnActorBefore`, `InitSpawnedActor`, the exit chain) ·
-[`cop_tiles_spawn_kill.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) (the spawn and kill commands) ·
-[`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) (`Cop91_SetEntryHere`, `Cop1B_DelayThenGoto`, `Cop27_YieldThenGoto`) ·
-[`cop_conditions.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_conditions.asm) (`CopAD_WaitUntilOnScreen`) ·
-[`data_scene_placements.asm`](../../../../local/blazer/extracted/us/system/data_scene_placements.asm) ·
-[`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) ·
-[`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`InitSceneState`) ·
-[`lib_map_tile_patches.asm`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) (`ApplyLairStatesToScene`) ·
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`InitPlayerActor`, as the worked example)
+`engine_actor_scheduler_and_sprites.asm` (`RunActors`, `RunActorList`, `CullAndSortActors`) ·
+`engine_spawn_lairs_death_drops.asm` (`InitActorPool`, the placement and lair spawners, the kill routines, `RespawnOrKillActor`) ·
+`cop_core.asm` (`PopFreeSlot`, `SpawnActorAfter`, `SpawnActorBefore`, `InitSpawnedActor`, the exit chain) ·
+`cop_tiles_spawn_kill.asm` (the spawn and kill commands) ·
+`cop_script_flow_flags.asm` (`Cop91_SetEntryHere`, `Cop1B_DelayThenGoto`, `Cop27_YieldThenGoto`) ·
+`cop_conditions.asm` (`CopAD_WaitUntilOnScreen`) ·
+`data_scene_placements.asm` ·
+`WorldMetaPointers.asm` ·
+`data_lair_records.asm` ·
+`lib_boot_and_scene_init.asm` (`InitSceneState`) ·
+`lib_map_tile_patches.asm` (`ApplyLairStatesToScene`) ·
+`player_core.asm` (`InitPlayerActor`, as the worked example)
 
 ---
 
@@ -57,7 +57,7 @@ Solid arrows are the run order (`RunActors`, `KillAllOtherActors`); dashed arrow
 
 The actors' drawing (`BuildOamFromActors`, `BuildActorSprites`, `SetActorAnimFrame`) and their hit rules (`engine_combat_hits`) are separate subjects ([sprites-oam-animation.md](sprites-oam-animation.md) for the drawing); this document stops where the sorted draw list is finished.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own.
 
 **Related:** [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [cop/index.md](../cop/index.md)
 
@@ -191,7 +191,7 @@ A script is entered with X = slot, D = 0 and M = 16, and runs until it executes 
 | `Cop27_YieldThenGoto` | `$18` = target, `$14` = 0 | next frame; one state-machine step per frame |
 | `CopAD_WaitUntilOnScreen` | `$18` = the command itself, `$14` = operand | repeats the test after that many frames while the actor is off screen (`$16` bit `$8000`) but inside the map; otherwise it skips itself |
 
-`CopExitSaveResume` stores the current script pointer as `$18` and falls into `CopExitYield`, which pops the COP frame and returns with `RTL`; `CopExitYield` alone leaves `$18` as the command set it. The loop state of COP 03 and COP 04 lives in `$2C` and `$2E`, one loop per actor ([`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) block note). The command set itself is documented in [cop/index.md](../cop/index.md).
+`CopExitSaveResume` stores the current script pointer as `$18` and falls into `CopExitYield`, which pops the COP frame and returns with `RTL`; `CopExitYield` alone leaves `$18` as the command set it. The loop state of COP 03 and COP 04 lives in `$2C` and `$2E`, one loop per actor (`cop_script_flow_flags.asm` block note). The command set itself is documented in [cop/index.md](../cop/index.md).
 
 ### StepActorMotion
 
@@ -242,13 +242,13 @@ Once per scene load, after `InitActorPool`. The player sees the scene's populati
 | extents | `SetActorAnimFrame` (`PlacementAnimFrame`); for a hidden actor without `$16` bit `$0040` a fixed 16 × 16 box and no animation |
 | `$14`, `$04`, `$06` | 0 (`PlacementClearMotion`) |
 
-The type number only means something inside one world: type `$1F` is another actor in world 0 and in world 4 ([`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) block note). Lair monsters are not in the placement lists; they come from the lair records. By static reading, four of the 97 lists have no hero row: `PlacementA00S09` (first row type `$53`) and `PlacementA00S0A`, `PlacementA00S0B`, `PlacementA00S0C` (one row each, types `$56`, `$57`, `$5B`); the other 93 start with meta type 0 (OQ-I044-5). `InitActorFromPlacement` is also the routine that would re-create an enemy later ("Respawn").
+The type number only means something inside one world: type `$1F` is another actor in world 0 and in world 4 (`WorldMetaPointers.asm` block note). Lair monsters are not in the placement lists; they come from the lair records. By static reading, four of the 97 lists have no hero row: `PlacementA00S09` (first row type `$53`) and `PlacementA00S0A`, `PlacementA00S0B`, `PlacementA00S0C` (one row each, types `$56`, `$57`, `$5B`); the other 93 start with meta type 0 (OQ-I044-5). `InitActorFromPlacement` is also the routine that would re-create an enemy later ("Respawn").
 
 ### Lair actors and their monsters
 
 A Monster Lair is a script actor with a counter. `ApplyLairStatesToScene` runs at every scene change and walks `LairRecords`; for each record of the current location with `lair_state` above 0 it calls `SpawnLairActor` (state 0 paints the green-switch tile `$FE` instead; a state below 0 is a released lair and paints tile `$FF` and no longer counts in `lairs_left`). The player sees nothing of the lair actor itself: it is invisible (`$16` = `$A000`, hidden and off screen) and sits at the lair's tile. `SpawnLairActor` creates it with `SpawnActorBefore` after the current head, so the lair actors are the last in run order; it stores the lair index in `$34`, the monster count from `lair_state` in `$2E` and `$2F`, the spawn interval or formation index in `$26`, the script from the record (`+$10`, bank `+$12`) and a meta pointer for the monsters in `$38`. `lair_state` ($7F0203 + record index) is the memory that survives a scene change, because the pool does not; it is set to 0 only when the lair is cleared, so a half-cleared lair starts again with its full count (`SyncLairCount`).
 
-The lair script is one of six, chosen by the record (`+$10`). `RunLairRespawn` shows the pattern: it starts with `RequireLairTile` (runs only while the map byte under the lair is `$FD`, an intact lair), then repeats: `Cop91_SetEntryHere`, wait while the lair is off screen (`$16` bit `$8000`), wait while the free stack is empty (`LDA ($4A)` and `Cop27_YieldThenGoto`), `BRK #$53`, `SpawnLairMonster`, `DelayBetweenSpawns`, `SyncLairCount`. `SpawnLairMonster` calls `SpawnActorBefore` with the lair as the caller, so the monster is a clone of the lair (position, flip bits, `$38`), sets `$16` = meta +6 ORed with `$8000`, makes `RunMonsterAppearPuff` its first script and stores the lair's slot in `$32`. The puff plays the effect animation, then sets `$16` = meta +6 ORed with `$8800` and `$26` = `$3C` (stunned for 60 frames) and joins `LoadMonsterFromMeta`, which copies bank, animation, animation table and script from the meta entry and enters the monster's script in the same frame by an RTS trick. `RunLairFormation` skips the puff and uses `LoadMonsterFromMeta` directly. `DelayBetweenSpawns` sets `$14` = 3 × `$26` − 1 and resumes after its own call. When a lair monster dies, `FinishEnemyDeath` sees `$32` non-zero and `NotifyLairOfDeath` decrements the lair's `$2E` and kills the monster; `SyncLairCount` notices the change next frame, and when `$2E` is 0 it clears `lair_state` and the lair script ends in `SealLair` (tile `$FE`, the green switch). The scripts' details are in the [`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) block note.
+The lair script is one of six, chosen by the record (`+$10`). `RunLairRespawn` shows the pattern: it starts with `RequireLairTile` (runs only while the map byte under the lair is `$FD`, an intact lair), then repeats: `Cop91_SetEntryHere`, wait while the lair is off screen (`$16` bit `$8000`), wait while the free stack is empty (`LDA ($4A)` and `Cop27_YieldThenGoto`), `BRK #$53`, `SpawnLairMonster`, `DelayBetweenSpawns`, `SyncLairCount`. `SpawnLairMonster` calls `SpawnActorBefore` with the lair as the caller, so the monster is a clone of the lair (position, flip bits, `$38`), sets `$16` = meta +6 ORed with `$8000`, makes `RunMonsterAppearPuff` its first script and stores the lair's slot in `$32`. The puff plays the effect animation, then sets `$16` = meta +6 ORed with `$8800` and `$26` = `$3C` (stunned for 60 frames) and joins `LoadMonsterFromMeta`, which copies bank, animation, animation table and script from the meta entry and enters the monster's script in the same frame by an RTS trick. `RunLairFormation` skips the puff and uses `LoadMonsterFromMeta` directly. `DelayBetweenSpawns` sets `$14` = 3 × `$26` − 1 and resumes after its own call. When a lair monster dies, `FinishEnemyDeath` sees `$32` non-zero and `NotifyLairOfDeath` decrements the lair's `$2E` and kills the monster; `SyncLairCount` notices the change next frame, and when `$2E` is 0 it clears `lair_state` and the lair script ends in `SealLair` (tile `$FE`, the green switch). The scripts' details are in the `engine_spawn_lairs_death_drops.asm` block note.
 
 ### Script spawns: COP 84, 85 and their variants
 

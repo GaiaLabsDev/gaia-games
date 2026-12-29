@@ -4,15 +4,15 @@
 
 > World index **0** (`MetaGrassValley`): the opening Up Above and Trial Room lead into Grass Valley (village, Underground Castle, Lisa's dream, Leo's Paintings) and the first boss, **Metal Mantis**.
 
-**Source:** extracted actors under [`extracted/grass_valley/`](../../../../local/blazer/extracted/us/grass_valley) (17 `.asm` files, grouped by area folder); the Master's shrine logic in [`extracted/actor_shared/shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (`cm_npc_master_*`); enemy stats in [`extracted/system/WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (`MetaGrassValley`); walkthrough ch. 01 and ch. 02, plus sidequests where noted.
+**Source:** extracted actors under `extracted/grass_valley/` (17 `.asm` files, grouped by area folder); the Master's shrine logic in `extracted/actor_shared/shared_actor_helpers_bank0.asm` (`cm_npc_master_*`); enemy stats in `extracted/system/WorldMetaPointers.asm` (`MetaGrassValley`); walkthrough ch. 01 and ch. 02, plus sidequests where noted.
 
 ---
 
 ## Overview
 
-Grass Valley is the first full world in the walkthrough. After the title and prologue ([`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm)), the player meets the Master in **Up Above**, names the hero ([`gv_up_above_actors_and_name_entry`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm)), completes the **Trial Room** for the Sword of Life, Flame Ball, and Soul of Magician ([`gv_up_above_trial_room_and_lisa_turbo_actors`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm)), then enters the village through the southern warp tile (ch. 01). Chapter 2 alternates **Underground Castle** lairs ([`gv_underground_castle_*`](../../../../local/blazer/extracted/us/grass_valley/underground_castle)), **Grass Valley** town scenes ([`gv_village_actors_*`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village)), Lisa's story and dream, the hill painting ([`gv_obj_leos_painting`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm)), and **Leo's Paintings** ([`gv_leos_paintings_*`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings)) until Metal Mantis falls and the chief grants the **Brown Stone** (ch. 02).
+Grass Valley is the first full world in the walkthrough. After the title and prologue (`gv_front_end`), the player meets the Master in **Up Above**, names the hero (`gv_up_above_actors_and_name_entry`), completes the **Trial Room** for the Sword of Life, Flame Ball, and Soul of Magician (`gv_up_above_trial_room_and_lisa_turbo_actors`), then enters the village through the southern warp tile (ch. 01). Chapter 2 alternates **Underground Castle** lairs (`gv_underground_castle_*`), **Grass Valley** town scenes (`gv_village_actors_*`), Lisa's story and dream, the hill painting (`gv_obj_leos_painting`), and **Leo's Paintings** (`gv_leos_paintings_*`) until Metal Mantis falls and the chief grants the **Brown Stone** (ch. 02).
 
-The `grass_valley` block group holds **world index 0** scripts; `MetaGrassValley` is the type list the combat system uses for this world's actors (see [combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)). Conveyor belts and BG2 drift are shared across dungeon scenes via [`gv_multi_area_actors`](../../../../local/blazer/extracted/us/grass_valley/gv_multi_area_actors.asm) (meta type `$2C` / `$07`).
+The `grass_valley` block group holds **world index 0** scripts; `MetaGrassValley` is the type list the combat system uses for this world's actors (see [combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)). Conveyor belts and BG2 drift are shared across dungeon scenes via `gv_multi_area_actors` (meta type `$2C` / `$07`).
 
 ```mermaid
 flowchart LR
@@ -35,10 +35,10 @@ Scene id = `area/scene` in hex (decimal ids in [`regions/us/groups.json`](../../
 
 | Extracted folder / scene key | Scene | `loc` | ROM name (banner) | Walkthrough | Actor file(s) |
 |---|---|---|---|---|---|
-| `front_end/` (title, prologue, ending) | `00/0A` | `$10` | *(no banner string; front-end)* | Title / prologue (ch. 01) | [`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm), [`gv_title_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm), [`gv_prologue_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm), [`gv_epilogue_texts`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) |
+| `front_end/` (title, prologue, ending) | `00/0A` | `$10` | *(no banner string; front-end)* | Title / prologue (ch. 01) | `gv_front_end`, `gv_title_texts`, `gv_prologue_texts`, `gv_epilogue_texts` |
 | `front_end/` | `00/0B` | `$11` | *(front-end)* | Ending crawl | `gv_front_end`, `gv_epilogue_texts` |
 | `front_end/` | `00/0C` | `$12` | *(boot scene)* | — | `gv_front_end` ([boot-nmi-main-loop.md](../code/boot-nmi-main-loop.md)) |
-| `up_above/grass_valley_shrine` | `00/01` | `$00` | Grass Valley Shrine | Up Above hub for this world | [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$55`), `gv_up_above_actors_and_name_entry` |
+| `up_above/grass_valley_shrine` | `00/01` | `$00` | Grass Valley Shrine | Up Above hub for this world | `cm_npc_master_shrine_menu` (meta `$55`), `gv_up_above_actors_and_name_entry` |
 | `up_above/trial_room` | `00/08` | `$0D` | Trial room | Trial Room | `gv_up_above_trial_room_and_lisa_turbo_actors` |
 | `up_above/unnamed_0f` | `00/09` | `$0F` | *(empty)* | Up Above hub map (walkthrough: four paths) | `gv_up_above_actors_and_name_entry` (`gv_obj_up_above_map_walker`) |
 | `up_above/unnamed_10` .. `unnamed_12` | `00/0A`–`00/0C` | `$10`–`$12` | *(empty)* | Overlap front-end scenes | `gv_front_end` (same `loc` ids as title / ending / boot) |
@@ -53,9 +53,9 @@ Scene id = `area/scene` in hex (decimal ids in [`regions/us/groups.json`](../../
 | `leos_paintings/paintings_1`–`3` | `03/01`–`03/03` | `$07`–`$09` | Leo s Paintings | Leo's Painting part 1 | `gv_leos_paintings_actors`, `gv_leos_paintings_enemies`, `gv_multi_area_actors` |
 | `leos_paintings/tulips_dream` | `03/04` | `$0A` | Tulip s Dream | Optional tulip dream; metal hint | `gv_leos_paintings_actors` |
 | `leos_paintings/paintings_4` | `03/05` | `$0B` | Leo s Paintings | Path to boss arena | `gv_leos_paintings_*` |
-| `leos_paintings/metal_mantis` | `03/06` | `$0C` | Monster in the paintings | Metal Mantis boss | [`gv_boss_metal_mantis`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings/gv_boss_metal_mantis.asm) (lair-spawned) |
+| `leos_paintings/metal_mantis` | `03/06` | `$0C` | Monster in the paintings | Metal Mantis boss | `gv_boss_metal_mantis` (lair-spawned) |
 
-Shrines for other worlds (`00/02`–`00/07`) use the same `cm_npc_master_*` patterns in [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm); only the Grass Valley shrine (`00/01`, type `$55`) is in scope here.
+Shrines for other worlds (`00/02`–`00/07`) use the same `cm_npc_master_*` patterns in `shared_actor_helpers_bank0.asm`; only the Grass Valley shrine (`00/01`, type `$55`) is in scope here.
 
 ---
 
@@ -63,29 +63,29 @@ Shrines for other worlds (`00/02`–`00/07`) use the same `cm_npc_master_*` patt
 
 | File | Role (from block notes) |
 |---|---|
-| [`gv_front_end.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) | Boot (`$5B`, scene `00/0C`), title/prologue (`$56`, `00/0A`), ending (`$57`, `00/0B`); SPC upload, Mode 7 title, file-select handoff |
-| [`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) | Title / save-slot strings |
-| [`gv_prologue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_prologue_texts.asm) | Fourteen intro pages |
-| [`gv_epilogue_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_epilogue_texts.asm) | Ending pages, staff roll, "THE END" in epilogue scene |
-| [`gv_up_above_actors_and_name_entry.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_actors_and_name_entry.asm) | Master dialogue name entry (`gv_obj_name_entry_voice`); Up Above hub walker and warp markers (`00/09`) |
-| [`gv_up_above_trial_room_and_lisa_turbo_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/up_above/gv_up_above_trial_room_and_lisa_turbo_actors.asm) | Trial Magician (`gv_npc_magician`); epilogue Lisa/Turbo (`00/0D`) |
-| [`gv_village_highlands_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_highlands_actors.asm) | Twelve village NPCs freed by Underground Castle lairs (types `$0B`–`16`) |
-| [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm) | Painting warp, chief, fairies, secret passage, goats, Clubhouse Pass tulip |
-| [`gv_underground_castle_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/underground_castle/gv_underground_castle_actors.asm) | Lisa dream, elevator (`$0404` water-mill flag), fairies, return-to-village prompt |
-| [`gv_underground_castle_enemies.asm`](../../../../local/blazer/extracted/us/grass_valley/underground_castle/gv_underground_castle_enemies.asm) | Types `$21`–`25` (Yellow Humanoid through Blue Torch) |
-| [`gv_enemy_green_humanoid.asm`](../../../../local/blazer/extracted/us/grass_valley/gv_enemy_green_humanoid.asm) | Type `$20` Green Humanoid (lair-only) |
-| [`gv_leos_paintings_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings/gv_leos_paintings_actors.asm) | Tulip dream, metal-sword fairy hint, HDMA gradients |
-| [`gv_leos_paintings_enemies.asm`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings/gv_leos_paintings_enemies.asm) | Types `$26`–`29`, `$2E`, `$2F` (paintings roster) |
-| [`gv_boss_metal_mantis.asm`](../../../../local/blazer/extracted/us/grass_valley/leos_paintings/gv_boss_metal_mantis.asm) | Boss type `$1F`; lair record `$09` |
-| [`gv_multi_area_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/gv_multi_area_actors.asm) | Push-zone setup for Underground Castle and Leo's Paintings; village BG2 drift |
-| [`gv_watching_over_world_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/gv_watching_over_world_texts.asm) | Shared fairy "watching over the world" EXP lines |
-| [`gv_unreferenced_string_stub_01A4F9.asm`](../../../../local/blazer/extracted/us/grass_valley/gv_unreferenced_string_stub_01A4F9.asm) | Unreferenced "I am dreaming." stub beside Lisa dream text |
+| `gv_front_end.asm` | Boot (`$5B`, scene `00/0C`), title/prologue (`$56`, `00/0A`), ending (`$57`, `00/0B`); SPC upload, Mode 7 title, file-select handoff |
+| `gv_title_texts.asm` | Title / save-slot strings |
+| `gv_prologue_texts.asm` | Fourteen intro pages |
+| `gv_epilogue_texts.asm` | Ending pages, staff roll, "THE END" in epilogue scene |
+| `gv_up_above_actors_and_name_entry.asm` | Master dialogue name entry (`gv_obj_name_entry_voice`); Up Above hub walker and warp markers (`00/09`) |
+| `gv_up_above_trial_room_and_lisa_turbo_actors.asm` | Trial Magician (`gv_npc_magician`); epilogue Lisa/Turbo (`00/0D`) |
+| `gv_village_highlands_actors.asm` | Twelve village NPCs freed by Underground Castle lairs (types `$0B`–`16`) |
+| `gv_village_houses_actors.asm` | Painting warp, chief, fairies, secret passage, goats, Clubhouse Pass tulip |
+| `gv_underground_castle_actors.asm` | Lisa dream, elevator (`$0404` water-mill flag), fairies, return-to-village prompt |
+| `gv_underground_castle_enemies.asm` | Types `$21`–`25` (Yellow Humanoid through Blue Torch) |
+| `gv_enemy_green_humanoid.asm` | Type `$20` Green Humanoid (lair-only) |
+| `gv_leos_paintings_actors.asm` | Tulip dream, metal-sword fairy hint, HDMA gradients |
+| `gv_leos_paintings_enemies.asm` | Types `$26`–`29`, `$2E`, `$2F` (paintings roster) |
+| `gv_boss_metal_mantis.asm` | Boss type `$1F`; lair record `$09` |
+| `gv_multi_area_actors.asm` | Push-zone setup for Underground Castle and Leo's Paintings; village BG2 drift |
+| `gv_watching_over_world_texts.asm` | Shared fairy "watching over the world" EXP lines |
+| `gv_unreferenced_string_stub_01A4F9.asm` | Unreferenced "I am dreaming." stub beside Lisa dream text |
 
 ---
 
 ## Roster
 
-NPCs and gift givers by walkthrough name. Lair record indices match [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) (cited in block notes). The Master at the shrine is not a `grass_valley` file; he is `cm_npc_master_shrine_menu` in [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (Record / Move / Quit after flag `$1B00`).
+NPCs and gift givers by walkthrough name. Lair record indices match `data_lair_records.asm` (cited in block notes). The Master at the shrine is not a `grass_valley` file; he is `cm_npc_master_shrine_menu` in `shared_actor_helpers_bank0.asm` (Record / Move / Quit after flag `$1B00`).
 
 | Name | Label | Where | Grant / role | Walkthrough |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ NPCs and gift givers by walkthrough name. Lair record indices match [`data_lair_
 | Tulip (Clubhouse Pass) | `gv_npc_tulip_clubhouse_pass` | Village | Clubhouse Pass (`$1B`, flag `$0206`) | 02 – Boss Preparation |
 | Tulip (metal hint) | `gv_npc_fairy_metal_hint` | Tulip's dream | Zantetsu Sword hint | Metal Monsters |
 
-**Chests and fixed pickups** (walkthrough checklist; placement in [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) per walkthrough crosswalk §4):
+**Chests and fixed pickups** (walkthrough checklist; placement in `data_chest_lists.asm` per walkthrough crosswalk §4):
 
 | Item | `loc`/chest | Walkthrough section |
 |---|---|---|
@@ -120,7 +120,7 @@ NPCs and gift givers by walkthrough name. Lair record indices match [`data_lair_
 
 ## Enemies
 
-Stats: walkthrough tables in ch. 01–02 and enemy-bestiary.md; ROM HP/EXP from `MetaGrassValley` rows in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (type = row index, e.g. `$1F` = Metal Mantis). Confidence: **A** = name and stats align; **B** = stats match a pool; **D** = known walkthrough vs ROM mismatch.
+Stats: walkthrough tables in ch. 01–02 and enemy-bestiary.md; ROM HP/EXP from `MetaGrassValley` rows in `WorldMetaPointers.asm` (type = row index, e.g. `$1F` = Metal Mantis). Confidence: **A** = name and stats align; **B** = stats match a pool; **D** = known walkthrough vs ROM mismatch.
 
 | Enemy | HP / EXP (walkthrough) | Meta / label | Conf. | Note |
 |---|---|---|---|---|

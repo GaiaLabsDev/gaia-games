@@ -5,20 +5,20 @@
 > Where the game remembers what the player has done: one 256-byte block of WRAM (`$1A5E-$1B5D`) holds the event flags, the opened chests, the released lairs, the switches and the inventory. This document is the atlas of that block: the shared bit space and its two ways of addressing, who writes and reads each array, how long each part lives, and what the progress items (Emblems, Stones, Red-Hot items, souls) do to it.
 
 **Source:**
-[`lib_bit_array.asm`](../../../../local/blazer/extracted/us/library/lib_bit_array.asm) (`SetBitInArray`, `ClearBitInArray`, `TestBitInArray`) ·
-[`cop_core.asm`](../../../../local/blazer/extracted/us/system/cop_core.asm) (`WriteEventFlag`, `TestEventFlag`, `BitMaskTable`, `LookupInventoryEntry`, `RegisterSwitchOwner`) ·
-[`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) (`Cop05`, `Cop07`, `Cop08`, `Cop09`, `Cop14`, `Cop3B`) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) (`Cop0A`, `Cop0B`, `Cop18`, `Cop19`) ·
-[`lib_inventory_store.asm`](../../../../local/blazer/extracted/us/library/lib_inventory_store.asm) (`StoreInventoryEntry`) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`InitFixedState`, `InitSceneState`, `ClearSwitchOwnersOnReturn`) ·
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) (`InitHardwareAndClearWram`) ·
-[`lib_map_tile_patches.asm`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) (`ApplyFlagMapPatches`, `FlagMapPatchTable`, `ShowOpenedChests`, `ApplyReleasedLairRects`, `SetHeldLairTileType`, `LookupSceneVariant`) ·
-[`lib_tile_triggers_and_lair_return.asm`](../../../../local/blazer/extracted/us/library/lib_tile_triggers_and_lair_return.asm) (`TryOpenChest`, `TriggerVariantPlate`, `ReleaseLairAtSwitch`, `PlayLairReleaseScene`) ·
-[`engine_player_death_and_actor_helpers.asm`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) (`CheckPlayerDeath`, `HoldActorUntilReleased`) ·
-[`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) · [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) ·
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`FacePlayerTowardReturnTarget`) ·
-[`we_obj_master_shrine_event.asm`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm) (the stones) ·
-[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (the Magic Bell)
+`lib_bit_array.asm` (`SetBitInArray`, `ClearBitInArray`, `TestBitInArray`) ·
+`cop_core.asm` (`WriteEventFlag`, `TestEventFlag`, `BitMaskTable`, `LookupInventoryEntry`, `RegisterSwitchOwner`) ·
+`cop_script_flow_flags.asm` (`Cop05`, `Cop07`, `Cop08`, `Cop09`, `Cop14`, `Cop3B`) ·
+`cop_items_stats_text.asm` (`Cop0A`, `Cop0B`, `Cop18`, `Cop19`) ·
+`lib_inventory_store.asm` (`StoreInventoryEntry`) ·
+`lib_boot_and_scene_init.asm` (`InitFixedState`, `InitSceneState`, `ClearSwitchOwnersOnReturn`) ·
+`lib_scene_asset_loader.asm` (`InitHardwareAndClearWram`) ·
+`lib_map_tile_patches.asm` (`ApplyFlagMapPatches`, `FlagMapPatchTable`, `ShowOpenedChests`, `ApplyReleasedLairRects`, `SetHeldLairTileType`, `LookupSceneVariant`) ·
+`lib_tile_triggers_and_lair_return.asm` (`TryOpenChest`, `TriggerVariantPlate`, `ReleaseLairAtSwitch`, `PlayLairReleaseScene`) ·
+`engine_player_death_and_actor_helpers.asm` (`CheckPlayerDeath`, `HoldActorUntilReleased`) ·
+`data_chest_lists.asm` · `data_lair_records.asm` ·
+`player_core.asm` (`FacePlayerTowardReturnTarget`) ·
+`we_obj_master_shrine_event.asm` (the stones) ·
+`gw_woods_animals_actors.asm` (the Magic Bell)
 
 ---
 
@@ -55,7 +55,7 @@ flowchart LR
 
 This document covers the state itself. The COP commands as commands (operand formats, the exit chain) are in [cop-dispatch.md](cop-dispatch.md); the item lists, the equipment menu and the Item cell are in [menus-inventory-status-hud.md](menus-inventory-status-hud.md); the slot format that carries the arrays is in [save-and-load.md](save-and-load.md); lair spawning and sealing is in [actor-system.md](actor-system.md); the death items are told from the player's side in [player.md](player.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the hyphen of `Red-Hot` as `+` (OQ-I027-3). Counts come from a search of `extracted/` (every COP operand is an immediate, and only the COP handlers call `TestEventFlag` and `WriteEventFlag`, so the survey is complete).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the hyphen of `Red-Hot` as `+` (OQ-I027-3). Counts come from a search of `extracted/` (every COP operand is an immediate, and only the COP handlers call `TestEventFlag` and `WriteEventFlag`, so the survey is complete).
 
 **Related:** [cop-dispatch.md](cop-dispatch.md) · [menus-inventory-status-hud.md](menus-inventory-status-hud.md) · [save-and-load.md](save-and-load.md) · [player.md](player.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 
