@@ -4,6 +4,6 @@
     "binary_09C535": "1 bytes of $6B.",
     "binary_09D480": "1 bytes of $6B.",
     "binary_09E3A3": "1 bytes of $6B.",
-    "lo_whimper_09B876": "Script piece that nothing calls: shows text_09B881 and goes on at lo_flag_actor_09B831.",
+    "lo_whimper_09B876": "Script piece that nothing calls: shows lo_say_whine_09B881 and goes on at lo_flag_actor_09B831.",
     "pe_talker_09ED92": "Actor script code; COP [SetTalkScript] in pe_talker_09ED46 stores code_09EDD5 as the talk script ($7F0020). The first BRA jumps back into the routine before. It was a Binary blob until the COP [SetTalkScript] operands were read as labels."
 }
