@@ -419,11 +419,17 @@ function runTests(root, id, file, say = console.log) {
     return results;
 }
 
-/** The warnings of the tests that are neither in the baseline of their region nor accepted: ["us untyped-jump-table:008485"] */
+/**
+ * The warnings of the tests that are neither in the baseline of their region nor accepted: ["us untyped-jump-table:008485"].
+ * A region that does not pass and has no baseline is left out: the gate keeps none for a region whose build fails (robotrek
+ * jp), and its warnings come from a ROM that is not the original anyway. One that passes without a baseline counts in full.
+ */
 export function unknownWarnings(root, id, results) {
     const out = [];
-    for (const { region, warnings = [] } of results) {
-        const known = new Set((readBaseline(root, id, region)?.warnings ?? []).map(idOf));
+    for (const { region, state, warnings = [] } of results) {
+        const baseline = readBaseline(root, id, region);
+        if (!baseline && state !== 'PASS') continue;
+        const known = new Set((baseline?.warnings ?? []).map(idOf));
         for (const w of merge([], warnings)) if (!RULED.has(w.kind) && !known.has(idOf(w))) out.push(`${region} ${idOf(w)}: ${w.text}`);
     }
     return out;

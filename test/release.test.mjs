@@ -264,6 +264,8 @@ test('a release stops on a warning that the baseline of the region does not have
         const w = (kind, key) => ({ kind, key, text: `${kind} ${key}`, step: 'byte-exact test' });
         assert.deepEqual(unknownWarnings(root, 'demo', [{ region: 'us', state: 'PASS', warnings: [w('untyped-jump-table', '008485'), w('raw-cop', '01ABCD'), w('metrics', 'setback')] }, { region: 'jp', state: 'PASS', warnings: [w('note-bank', 'A')] }, { region: 'eu', state: 'PASS' }]),
             ['us raw-cop:01ABCD: raw-cop 01ABCD', 'jp note-bank:A: note-bank A']);
+        // A region that may fail, without a baseline (the gate keeps none while its build fails), stops nothing
+        assert.deepEqual(unknownWarnings(root, 'demo', [{ region: 'jp', state: 'MAY FAIL', warnings: [w('untyped-jump-table', '009FEB')] }]), []);
     } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
