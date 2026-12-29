@@ -215,6 +215,7 @@ function gameProblems(game, read, paths) {
     if (pkg.version !== manifest.version) bad('package.json', `version ${pkg.version} differs from ${manifest.version} in game.json`);
     for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies', 'scripts', 'main', 'bin']) if (pkg[key]) bad('package.json', `must not have ${key}: the package is data`);
     if (!Array.isArray(pkg.files)) bad('package.json', "needs 'files'");
+    else if (!pkg.files.includes('docs')) bad('package.json', "'files' needs docs: the documentation goes to npm with the map (decided 2026-12-29)");
     const regions = Object.keys(manifest.regions ?? {});
     for (const region of regions) if (!paths.has(`${game}/regions/${region}/config.json`)) bad(`regions/${region}`, 'has no config.json');
     for (const path of paths) {
@@ -228,7 +229,13 @@ function gameProblems(game, read, paths) {
     return problems;
 }
 
-/** Not errors, but worth a look: a region that owns a file (`own`) it does not have reads none of it. */
+/** The targets of Markdown links in `text` that lead into local/ or to a path on one computer (C:/..., file:, /Users/...) */
+export const localLinks = text => [...text.matchAll(/\]\(<?([^)\s>]+)/g)].map(m => m[1]).filter(href => /(^|\/)local\/|^[a-z]:[\\/]|^file:|^\/(users|home)\//i.test(href));
+
+/**
+ * Not errors, but worth a look: a region that owns a file (`own`) it does not have reads none of it; the README and docs,
+ * which go to npm and the website, link into local/ or to a path on one computer.
+ */
 export function gameWarnings(game, read, paths) {
     let manifest;
     try { manifest = JSON.parse(read(`${game}/game.json`)); } catch { return []; }
@@ -236,6 +243,9 @@ export function gameWarnings(game, read, paths) {
     for (const [region, r] of Object.entries(manifest.regions ?? {})) for (const file of r.own ?? []) {
         if (!paths.has(`${game}/regions/${region}/${file}.json`)) warnings.push(`${game}/regions/${region}: owns ${file} but has no ${file}.json, so it has none (and does not take that of '${r.extends}')`);
     }
+    const docs = [...paths].filter(p => p === `${game}/README.md` || (p.startsWith(`${game}/docs/`) && p.endsWith('.md'))).sort();
+    const local = docs.map(path => [path, localLinks(read(path))]).filter(([, links]) => links.length);
+    if (local.length) warnings.push(`${game}: ${local.reduce((n, [, l]) => n + l.length, 0)} link(s) in ${local.length} file(s) of its README and docs lead into a folder that exists only on a user's computer, such as ${local[0][1][0]} in ${local[0][0]}: name the routine or file instead`);
     return warnings;
 }
 

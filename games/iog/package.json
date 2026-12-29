@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "description": "Map of Illusion of Gaia and Gaia Gensouki for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",
-  "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
+  "files": ["game.json", "regions", "notes", "patches", "types", "docs", "NOTICE.md"],
   "repository": { "type": "git", "url": "git+https://github.com/GaiaLabsDev/gaia-games.git", "directory": "games/iog" },
   "funding": ["https://github.com/sponsors/GaiaLabsDev", "https://www.patreon.com/GaiaLabs", "https://ko-fi.com/gaialabs"],
   "publishConfig": { "access": "public" },
