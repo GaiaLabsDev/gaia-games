@@ -1,6 +1,6 @@
 # COP family: Wait
 
-_Ops: `[DA]`, `[DB]`_ · _Source: [`cop_handlers_wait.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_wait.asm)_
+_Ops: `[DA]`, `[DB]`_ · _Source: `cop_handlers_wait.asm`_
 
 [← COP index](../README.md)
 
@@ -39,7 +39,7 @@ Frame-based delays for actor scripts. Both opcodes load a countdown into **`$08`
 
 #### COP [DA] — `WaitByte` (operand 0–255, waits operand + 1 ticks)
 
-- **Handler:** `WaitByte` @ [`cop_handlers_wait.asm:602-617`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_wait.asm)
+- **Handler:** `WaitByte` @ `cop_handlers_wait.asm:602-617`
 - **Parameters:** `Byte Frames` (`regions/us/copdef.json`)
 - **Usage count:** 713
 
@@ -118,7 +118,7 @@ COP [WaitByte] ( #0E )
 
 #### COP [DB] — `WaitWord` (operand 0–65535, waits operand + 1 ticks)
 
-- **Handler:** `WaitWord` @ [`cop_handlers_wait.asm:622-628`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_wait.asm) (falls into **`WaitStoreAndYield`**)
+- **Handler:** `WaitWord` @ `cop_handlers_wait.asm:622-628` (falls into **`WaitStoreAndYield`**)
 - **Parameters:** `Word Frames`
 - **Usage count:** 41
 

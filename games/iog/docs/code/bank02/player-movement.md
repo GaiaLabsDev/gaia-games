@@ -6,7 +6,7 @@
 **Document scope:** Tile-collision-driven player movement physics — six ASM compilation units in the `player` scene that dispatch horizontal, vertical, diagonal, and ramp movement each frame.  
 **ROM span:** `$02CFD0`–`$02E0F9` (4,402 bytes), ending with `CancelVerticalPhase`; `tile_collision.asm` begins at `$02E102` with `CombinedProbe_Unused`.
 
-**Source:** [`player_move_main.asm`](../../../../../local/iog/extracted/us/system/player/player_move_main.asm) · [`player_move_ns.asm`](../../../../../local/iog/extracted/us/system/player/player_move_ns.asm) · [`player_move_south.asm`](../../../../../local/iog/extracted/us/system/player/player_move_south.asm) · [`player_move_east.asm`](../../../../../local/iog/extracted/us/system/player/player_move_east.asm) · [`player_move_ramps.asm`](../../../../../local/iog/extracted/us/system/player/player_move_ramps.asm) · [`player_move_west.asm`](../../../../../local/iog/extracted/us/system/player/player_move_west.asm)
+**Source:** `player_move_main.asm` · `player_move_ns.asm` · `player_move_south.asm` · `player_move_east.asm` · `player_move_ramps.asm` · `player_move_west.asm`
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 

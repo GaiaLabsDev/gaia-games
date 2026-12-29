@@ -4,7 +4,7 @@
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)  
 **Address range:** `$02A040`–`$02AB8A` (through `CameraFullRefresh`; see [Block Layout](#block-layout))  
-**Source:** [`music_actors.asm`](../../../../../local/iog/extracted/us/system/engine/music_actors.asm), [`DisplaySceneTitle.asm`](../../../../../local/iog/extracted/us/system/engine/DisplaySceneTitle.asm), [`event_blocks.asm`](../../../../../local/iog/extracted/us/system/engine/event_blocks.asm), [`warps_interaction.asm`](../../../../../local/iog/extracted/us/system/engine/warps_interaction.asm)  
+**Source:** `music_actors.asm`, `DisplaySceneTitle.asm`, `event_blocks.asm`, `warps_interaction.asm`  
 **Scene:** `engine`
 
 **Related docs:** [hardware-and-init.md](hardware-and-init.md) · [scene-script.md](scene-script.md) · [spc-transfer.md](spc-transfer.md) · [camera-scrolling.md](camera-scrolling.md) · [map-coordinates.md](map-coordinates.md) · [../bank00/event-flags.md](../bank00/event-flags.md) · [../../cop/README.md](../../cop/README.md)
@@ -15,20 +15,20 @@
 
 *Evidence: [ASM] + [INFERRED] + [XREF]*
 
-Four ASM compilation units in bank `$02` implement **interactive world state** — glue between the scene script loader ([`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm), `ClearSceneState`), the per-frame main loop ([`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)), and map changes driven by flags, warps, and chest records. Together they:
+Four ASM compilation units in bank `$02` implement **interactive world state** — glue between the scene script loader (`scene_lifecycle.asm`, `ClearSceneState`), the per-frame main loop (`system_core.asm`), and map changes driven by flags, warps, and chest records. Together they:
 
 1. **Synchronize music and rendering** via COP actors that mask joypad input, poll `musicTransitionState` (`$06FA`) until it reaches `$FFFF`, run a one-shot render/dialogue child, and restore scene music through `SpcTransferMusicData`.
 2. **Display the scene area name** in a centered dialogue box when `ClearSceneState` runs and `$0D6E` ≠ `sceneCurrent` (`$0644`).
 3. **Apply persistent map tile copies** driven by event flags — bulk instant copies at scene load and animated copies with VRAM queue flushes via COP `#32` / `#33`.
 4. **Detect warp rectangles and chest interactions** each frame (warps first), staging transition parameters or running the chest-open flow.
 
-These routines sit above the hardware/VBlank layer in [hardware-and-init.md](hardware-and-init.md). Map coordinate helpers: [map-coordinates.md](map-coordinates.md) ([`map_coords.asm`](../../../../../local/iog/extracted/us/system/engine/map_coords.asm)). Event flag semantics: [../bank00/event-flags.md](../bank00/event-flags.md).
+These routines sit above the hardware/VBlank layer in [hardware-and-init.md](hardware-and-init.md). Map coordinate helpers: [map-coordinates.md](map-coordinates.md) (`map_coords.asm`). Event flag semantics: [../bank00/event-flags.md](../bank00/event-flags.md).
 
 ### Interaction Lifecycle
 
 *Evidence: [ASM] + [XREF]*
 
-The four compilation units split into **scene-entry** setup (`ClearSceneState` in [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm)) and **per-frame** work (`CheckWarpAndChest` from [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) after `CheckSceneTransition`, before `GlobalInputHandler` and `RunActors_Normal`):
+The four compilation units split into **scene-entry** setup (`ClearSceneState` in `scene_lifecycle.asm`) and **per-frame** work (`CheckWarpAndChest` from `system_core.asm` after `CheckSceneTransition`, before `GlobalInputHandler` and `RunActors_Normal`):
 
 | When | Routine | Role |
 |------|---------|------|
@@ -63,7 +63,7 @@ $02AB8A └─ CameraFullRefresh (next unit) ───────────�
 
 *Evidence: [ASM] + [XREF]*
 
-COP actors and `IsMusicPlaying` coordinate **SPC music transfer timing** with dialogue display. COP `MusicAndText` (opcode `$19` in [`cop_handlers_audio.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_audio.asm)) allocates a thinker aimed at `MusicJingleActor`, sets operand fields `$26` (track ID), `$20`/`$22` (dialogue pointer/bank), and flag `$1000` in `$12`. Callers typically set `displayModeFlags` bit `$0080` first so only actors with `$1000` in `$12` run ([XREF] `RunActors_DisplayFiltered`).
+COP actors and `IsMusicPlaying` coordinate **SPC music transfer timing** with dialogue display. COP `MusicAndText` (opcode `$19` in `cop_handlers_audio.asm`) allocates a thinker aimed at `MusicJingleActor`, sets operand fields `$26` (track ID), `$20`/`$22` (dialogue pointer/bank), and flag `$1000` in `$12`. Callers typically set `displayModeFlags` bit `$0080` first so only actors with `$1000` in `$12` run ([XREF] `RunActors_DisplayFiltered`).
 
 | Address | Name | Description |
 |---------|------|-------------|
@@ -134,7 +134,7 @@ Returns **SEC** if `musicTransitionState` ≠ 0 or `displayModeFlags` bit `$0080
 
 *Evidence: [ASM] + [XREF]*
 
-Shows the **current scene area name** in a centered dialogue box during scene load. Called from `ClearSceneState` after `SpawnSceneActors` ([`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm)). Compares `$0D6E` (source scene recorded by `ExecuteSceneTransition`) to `sceneCurrent` (`$0644`).
+Shows the **current scene area name** in a centered dialogue box during scene load. Called from `ClearSceneState` after `SpawnSceneActors` (`scene_lifecycle.asm`). Compares `$0D6E` (source scene recorded by `ExecuteSceneTransition`) to `sceneCurrent` (`$0644`).
 
 | Address | Name | Description |
 |---------|------|-------------|
@@ -257,7 +257,7 @@ Same WRAM copy as `CopyEventBlockTiles`, plus VRAM queue at `$0800+Y` (16 metati
 - **Layer 0:** after each tile, `JSR QueueVisibleTileVram`. Off-screen (**SEC**) → advance. Queue full (**CLC**, Z = 1 from `LDX #0` in helper) → write zero terminator, `JSL UpdateFrameDialogue`, restart from saved `$96`–`$A8`.
 - **Layer 1:** inline visibility using `effectScrollH`/`effectScrollV`, `metatileEffectLayer` (`$7E2800`), BG2 VRAM addresses (+`$0800`). Queue full with tiles remaining → terminator, **CLC** (caller flushes). All tiles done → terminator, **SEC**.
 
-**Cross-References:** `ApplyBgChange` (`COP #33`) loops until **SEC** ([`cop_handlers_bg_rearrange.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_bg_rearrange.asm)).
+**Cross-References:** `ApplyBgChange` (`COP #33`) loops until **SEC** (`cop_handlers_bg_rearrange.asm`).
 
 ### QueueVisibleTileVram
 

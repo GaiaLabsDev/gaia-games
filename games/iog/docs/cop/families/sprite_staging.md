@@ -1,6 +1,6 @@
 # COP family: Sprite staging
 
-_Ops: `[80]`, `[81]`, `[82]`, `[83]`, `[84]`, `[85]`, `[86]`, `[87]`, `[8D]`_ · _Source: [`cop_handlers_sprite.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)_
+_Ops: `[80]`, `[81]`, `[82]`, `[83]`, `[84]`, `[85]`, `[86]`, `[87]`, `[8D]`_ · _Source: `cop_handlers_sprite.asm`_
 
 [← COP index](../README.md) · [Sprite animation (execute)](sprite_anim.md)
 
@@ -56,7 +56,7 @@ Handler labels in ASM (`StageSpriteFrame`, `StageSpriteMoveX`, …) differ from 
 
 #### COP [80] — `StageSpriteFrame` (stage animation index only)
 
-- **Handler:** `StageSpriteFrame` @ [`cop_handlers_sprite.asm:118-130`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteFrame` @ `cop_handlers_sprite.asm:118-130`
 - **Script alias:** `COP [StageSpriteFrame]` (same as handler name `StageSpriteFrame` in dispatch table)
 - **Parameters:** `Byte` — animation index byte (see `ProcessAnimFlag` for `$FF` / `$80` semantics)
 - **Outcome:** Continue (`RTI` same tick)
@@ -130,13 +130,13 @@ COP [AnimOnce]
 
 - **`$81`–`$87`:** Same staging prefix with movement and/or loop operands.
 - **`$8D`:** Same anim index semantics but immediately applies pose + hitbox via `UpdateActorAnimation`.
-- **Player `$8F`:** Parallel staging for the player actor ([`cop_handlers_player_sprite.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)).
+- **Player `$8F`:** Parallel staging for the player actor (`cop_handlers_player_sprite.asm`).
 
 ---
 
 #### COP [81] — `StageSpriteMoveX` (stage + X axis duration)
 
-- **Handler:** `StageSpriteMoveX` @ [`cop_handlers_sprite.asm:135-153`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteMoveX` @ `cop_handlers_sprite.asm:135-153`
 - **Parameters:** `Byte` anim, `Byte` X speed index
 - **Outcome:** Continue
 - **Usage count:** 310
@@ -201,7 +201,7 @@ COP [StageSpriteMoveX] ( #85, #01 )
 
 #### COP [82] — `StageSpriteMoveY` (stage + Y axis duration)
 
-- **Handler:** `StageSpriteMoveY` @ [`cop_handlers_sprite.asm:158-176`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteMoveY` @ `cop_handlers_sprite.asm:158-176`
 - **Parameters:** `Byte` anim, `Byte` Y speed index
 - **Outcome:** Continue
 - **Usage count:** 331
@@ -243,7 +243,7 @@ COP [AnimOnce]
 
 #### COP [83] — `StageSpriteMoveXY` (stage + both axis durations)
 
-- **Handler:** `StageSpriteMoveXY` @ [`cop_handlers_sprite.asm:181-205`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteMoveXY` @ `cop_handlers_sprite.asm:181-205`
 - **Parameters:** `Byte` anim, `Byte` X speed, `Byte` Y speed
 - **Outcome:** Continue
 - **Usage count:** 68
@@ -277,7 +277,7 @@ COP [AnimOnce]
 
 #### COP [84] — `StageSpriteLoop` (stage + loop count)
 
-- **Handler:** `StageSpriteLoop` @ [`cop_handlers_sprite.asm:210-226`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteLoop` @ `cop_handlers_sprite.asm:210-226`
 - **Parameters:** `Byte` anim, `Byte` loops
 - **Outcome:** Continue
 - **Usage count:** 455
@@ -325,7 +325,7 @@ COP [AnimLoop]
 
 #### COP [85] — `StageSpriteLoopMoveX` (stage + loop + X duration)
 
-- **Handler:** `StageSpriteLoopMoveX` @ [`cop_handlers_sprite.asm:231-253`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteLoopMoveX` @ `cop_handlers_sprite.asm:231-253`
 - **Parameters:** `Byte` anim, `Byte` loops, `Byte` X speed
 - **Outcome:** Continue
 - **Usage count:** 278
@@ -366,7 +366,7 @@ COP [AnimLoop]
 
 #### COP [86] — `StageSpriteLoopMoveY` (stage + loop + Y duration)
 
-- **Handler:** `StageSpriteLoopMoveY` @ [`cop_handlers_sprite.asm:258-280`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteLoopMoveY` @ `cop_handlers_sprite.asm:258-280`
 - **Parameters:** `Byte` anim, `Byte` loops, `Byte` Y speed
 - **Outcome:** Continue
 - **Usage count:** 252
@@ -402,7 +402,7 @@ COP [AnimLoop]
 
 #### COP [87] — `StageSpriteLoopMoveXY` (stage + loop + X + Y durations)
 
-- **Handler:** `StageSpriteLoopMoveXY` @ [`cop_handlers_sprite.asm:285-313`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSpriteLoopMoveXY` @ `cop_handlers_sprite.asm:285-313`
 - **Parameters:** `Byte` anim, `Byte` loops, `Byte` X speed, `Byte` Y speed
 - **Outcome:** Continue
 - **Usage count:** 61
@@ -445,7 +445,7 @@ COP [AnimLoop]
 
 #### COP [8D] — `StageSprAndHitbox` (stage + immediate sprite/hitbox refresh)
 
-- **Handler:** `StageSprAndHitbox` @ [`cop_handlers_sprite.asm:468-482`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm)
+- **Handler:** `StageSprAndHitbox` @ `cop_handlers_sprite.asm:468-482`
 - **Parameters:** `Byte` anim
 - **Outcome:** Continue (no yield — completes in one COP invocation)
 - **Usage count:** 229

@@ -189,7 +189,7 @@ Reads two **signed bytes** from **`[$0A]`**, ×16, adds actor **`$14`/`$16`**, c
 - [`direction-collision.md`](direction-collision.md) — `TileCollisionQuery`, mark/clear rectangles
 - [`utility-math-movement.md`](utility-math-movement.md) — movement init calling `ProcessAnimFlag`
 - [`../../cop/README.md`](../../cop/README.md) — COP operand reference
-- [`extracted/system/engine/map_coords.asm`](../../../../../local/iog/extracted/us/system/engine/map_coords.asm) — `TileCoordsToMapIndex`, `PixelToVramAddress`
+- `extracted/system/engine/map_coords.asm` — `TileCoordsToMapIndex`, `PixelToVramAddress`
 
 ## Source validation
 

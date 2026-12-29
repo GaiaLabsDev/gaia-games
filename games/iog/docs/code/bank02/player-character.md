@@ -10,17 +10,17 @@
 
 **Document scope:** The five-actor player character architecture in ROM bank `$02`, spanning `$02B20E`–`$02CFD0`.
 
-**Source:** [`player_character.asm`](../../../../../local/iog/extracted/us/actors/player/player_character.asm) · [`shadow_shimmer.asm`](../../../../../local/iog/extracted/us/actors/player/shadow_shimmer.asm) · [`player_move_controller.asm`](../../../../../local/iog/extracted/us/actors/player/player_move_controller.asm)
+**Source:** `player_character.asm` · `shadow_shimmer.asm` · `player_move_controller.asm`
 
 **[ASM]** The playable character is split across five companion actors plus the main `player_character` state machine. **`player_character.asm`** holds the movement FSM (idle, walk, block, climb, ladder, shimmy, melee, Psycho Slider, lunge helpers); **`attack_ability_system.asm`** (documented separately) handles charged abilities. Companions share WRAM (`playerFlags`, speed words, joypad state) rather than calling each other directly.
 
 | # | File | Block | Range | Size |
 |---|------|-------|-------|------|
-| 1 | [`player_character.asm`](../../../../../local/iog/extracted/us/actors/player/player_character.asm) | `player_character` | `$02C38C`–`$02CFD0` | 3,140 B |
-| 2 | [`shadow_shimmer.asm`](../../../../../local/iog/extracted/us/actors/player/shadow_shimmer.asm) | `shadow_shimmer` | `$02B20E`–`$02B29E` | 144 B |
-| 3 | [`player_move_controller.asm`](../../../../../local/iog/extracted/us/actors/player/player_move_controller.asm) | `player_move_controller` | `$02B29E`–`$02B42B` | 397 B |
-| 4 | [`slope_ramp_physics.asm`](../../../../../local/iog/extracted/us/actors/player/slope_ramp_physics.asm) | `slope_ramp_physics` | `$02B42B`–`$02B7B3` | 904 B |
-| 5 | [`attack_ability_system.asm`](../../../../../local/iog/extracted/us/actors/player/attack_ability_system.asm) | `attack_ability_system` | `$02B7B3`–`$02C38C` | 3,033 B (one block in `regions/us/blocks.json`; the trail followers are inside it) |
+| 1 | `player_character.asm` | `player_character` | `$02C38C`–`$02CFD0` | 3,140 B |
+| 2 | `shadow_shimmer.asm` | `shadow_shimmer` | `$02B20E`–`$02B29E` | 144 B |
+| 3 | `player_move_controller.asm` | `player_move_controller` | `$02B29E`–`$02B42B` | 397 B |
+| 4 | `slope_ramp_physics.asm` | `slope_ramp_physics` | `$02B42B`–`$02B7B3` | 904 B |
+| 5 | `attack_ability_system.asm` | `attack_ability_system` | `$02B7B3`–`$02C38C` | 3,033 B (one block in `regions/us/blocks.json`; the trail followers are inside it) |
 
 **Related:** [`tile-collision.md`](tile-collision.md) · [`hardware-and-init.md`](hardware-and-init.md) · [`player-movement.md`](player-movement.md) (player movement physics `$02CFD0`–`$02E395`) · [`README.md`](README.md) · [`../../cop/README.md`](../../cop/README.md) · `../../actor-organization-analysis.md` · [`attack-ability-system.md`](attack-ability-system.md) · [`slope-ramp-physics.md`](slope-ramp-physics.md)
 

@@ -4,19 +4,19 @@
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)
 **Document scope:** Scene script interpreter, graphics loading commands, VRAM DMA helpers, and source-pointer caching in the `engine` scene.
-**ASM sources:** [`scene_script.asm`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm) (block: `scene_script`), [`DmaWordToVram.asm`](../../../../../local/iog/extracted/us/system/engine/DmaWordToVram.asm), [`spc_transfer.asm`](../../../../../local/iog/extracted/us/system/engine/spc_transfer.asm) (block: `spc_transfer` — see [spc-transfer.md](spc-transfer.md))
+**ASM sources:** `scene_script.asm` (block: `scene_script`), `DmaWordToVram.asm`, `spc_transfer.asm` (block: `spc_transfer` — see [spc-transfer.md](spc-transfer.md))
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 
-The scene script interpreter reads byte opcodes from WRAM scene data (`[$3A],Y`), dispatches through `scene_script_jump_table`, and runs until opcode `$00`. Command `$11` (`SpcMusicLoadCmd`, assembled in this file) calls into [spc-transfer.md](spc-transfer.md). **`ClearSceneState`** in [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm) JSLs `SceneScriptMain` during room loads. The built-in SPC engine is uploaded once at cold start via `SpcLoadBuiltinEngine` from [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm).
+The scene script interpreter reads byte opcodes from WRAM scene data (`[$3A],Y`), dispatches through `scene_script_jump_table`, and runs until opcode `$00`. Command `$11` (`SpcMusicLoadCmd`, assembled in this file) calls into [spc-transfer.md](spc-transfer.md). **`ClearSceneState`** in `scene_lifecycle.asm` JSLs `SceneScriptMain` during room loads. The built-in SPC engine is uploaded once at cold start via `SpcLoadBuiltinEngine` from `system_core.asm`.
 
-Quintet-LZ decompression is [`QuintetLzDecompress.asm`](../../../../../local/iog/extracted/us/system/engine/QuintetLzDecompress.asm). Hardware math, VBlank, and init are in [hardware-and-init.md](hardware-and-init.md).
+Quintet-LZ decompression is `QuintetLzDecompress.asm`. Hardware math, VBlank, and init are in [hardware-and-init.md](hardware-and-init.md).
 
 ### Scene Load Pipeline
 
 *Evidence: [ASM] + [XREF]*
 
-Room transitions call `ClearSceneState` in [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm). After `ClearBg3TilemapBuffer_Full`, `SceneScriptMain` runs until opcode `$00`; post-script collision rebuild and tilemap work continue in the caller.
+Room transitions call `ClearSceneState` in `scene_lifecycle.asm`. After `ClearBg3TilemapBuffer_Full`, `SceneScriptMain` runs until opcode `$00`; post-script collision rebuild and tilemap work continue in the caller.
 
 ```mermaid
 flowchart TD
@@ -1111,12 +1111,12 @@ Overlays layer 1's flags onto the collision layer (`$7F:C000`). Same structure a
 
 | Dependency | Role |
 |------------|------|
-| [`QuintetLzDecompress.asm`](../../../../../local/iog/extracted/us/system/engine/QuintetLzDecompress.asm) | Compressed payloads |
-| [`hardware_math.asm`](../../../../../local/iog/extracted/us/system/engine/hardware_math.asm) | `Multiply8x8Unsigned` — map dimension math |
-| [`vblank_joypad.asm`](../../../../../local/iog/extracted/us/system/engine/vblank_joypad.asm) | `WaitFrames`, `DisableNmiKeepJoypad`, `EnableNmiAndJoypad` |
-| [`flag_helpers.asm`](../../../../../local/iog/extracted/us/system/engine/flag_helpers.asm) | `TestFlagRaw` — conditional load `$13` |
-| [`display_preset_table.asm`](../../../../../local/iog/extracted/us/tables/display_preset_table.asm) | Display presets for command `$02` |
-| [`system_init.asm`](../../../../../local/iog/extracted/us/system/engine/system_init.asm) | `cache_slot_indices` — ring-buffer mapping |
+| `QuintetLzDecompress.asm` | Compressed payloads |
+| `hardware_math.asm` | `Multiply8x8Unsigned` — map dimension math |
+| `vblank_joypad.asm` | `WaitFrames`, `DisableNmiKeepJoypad`, `EnableNmiAndJoypad` |
+| `flag_helpers.asm` | `TestFlagRaw` — conditional load `$13` |
+| `display_preset_table.asm` | Display presets for command `$02` |
+| `system_init.asm` | `cache_slot_indices` — ring-buffer mapping |
 
 ### Related Documentation
 

@@ -6,7 +6,7 @@
 
 This page documents the **bitfield flag helpers** in bank `$00`: one shared indexing scheme over WRAM, near-call cores (`RTS`), and far-call wrappers (`RTL`) that add constant bases before delegating to the cores.
 
-**Related:** [`direction-collision.md`](direction-collision.md), [`cop_handlers_scene_flags.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_scene_flags.asm) (COP `$CC`–`$D3`), [`../../cop/README.md`](../../cop/README.md), [`../../wram-memory-map.md`](../../wram-memory-map.md)
+**Related:** [`direction-collision.md`](direction-collision.md), `cop_handlers_scene_flags.asm` (COP `$CC`–`$D3`), [`../../cop/README.md`](../../cop/README.md), [`../../wram-memory-map.md`](../../wram-memory-map.md)
 
 ## Source of truth
 

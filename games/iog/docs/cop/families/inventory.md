@@ -1,6 +1,6 @@
 # COP family: Inventory
 
-_Ops: `[D4]`, `[D5]`, `[D6]`, `[D7]`_ · _Source: [`cop_handlers_inventory.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm)_
+_Ops: `[D4]`, `[D5]`, `[D6]`, `[D7]`_ · _Source: `cop_handlers_inventory.asm`_
 
 [← COP index](../README.md)
 
@@ -46,7 +46,7 @@ Script-facing inventory primitives: grant or remove items, branch on possession,
 
 - **Confidence:** high (handler + call-site audit)
 - **Preferred name:** `GiveItem`
-- **Handler:** `GiveItem` @ [`cop_handlers_inventory.asm:463-483`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm)
+- **Handler:** `GiveItem` @ `cop_handlers_inventory.asm:463-483`
 - **Parameters:** `Byte ItemId`, `&Code OnFull` (`regions/us/copdef.json`: `["Byte", "&Code"]`)
 - **Usage count:** 49
 
@@ -117,7 +117,7 @@ code_0AA767 {
 
 - **Confidence:** high
 - **Preferred name:** `RemoveItem`
-- **Handler:** `RemoveItem` @ [`cop_handlers_inventory.asm:488-497`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm)
+- **Handler:** `RemoveItem` @ `cop_handlers_inventory.asm:488-497`
 - **Parameters:** `Byte ItemId`
 - **Usage count:** 34
 
@@ -160,7 +160,7 @@ Payment gates (spirit guide takes Red Jewel or Herb), key consumption in `item_u
 - **Confidence:** high
 - **Preferred name:** `BranchIfHasItem`
 - **Aliases:** `BranchIfNoItem` (legacy, inverted name), `BranchIfMissingItem` (legacy, inverted name)
-- **Handler:** `BranchIfHasItem` @ [`cop_handlers_inventory.asm:502-522`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm)
+- **Handler:** `BranchIfHasItem` @ `cop_handlers_inventory.asm:502-522`
 - **Parameters:** `Byte ItemId`, `&Code`
 - **Usage count:** 35
 
@@ -228,7 +228,7 @@ COP [BranchIfHasItem] ( #23, &code_08C250 )
 - **Confidence:** high
 - **Preferred name:** `BranchIfItemEquipped`
 - **Aliases:** `BranchIfEquipped`
-- **Handler:** `BranchIfItemEquipped` @ [`cop_handlers_inventory.asm:527-550`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm)
+- **Handler:** `BranchIfItemEquipped` @ `cop_handlers_inventory.asm:527-550`
 - **Parameters:** `Byte ItemId`, `&Code`
 - **Usage count:** 5
 

@@ -10,8 +10,8 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| actor_execution | `$03CAF5`–`$03D12D` | [actor_execution.asm](../../../../../local/iog/extracted/us/system/engine/actor_execution.asm) |
-| thinker_execution | `$03D12D`–`$03D1F5` + `$03D7E7`–`$03D86A` | [thinker_execution.asm](../../../../../local/iog/extracted/us/system/engine/thinker_execution.asm) |
+| actor_execution | `$03CAF5`–`$03D12D` | `actor_execution.asm` |
+| thinker_execution | `$03D12D`–`$03D1F5` + `$03D7E7`–`$03D86A` | `thinker_execution.asm` |
 
 > `thinker_execution` is **non-contiguous**: the `RunThinkers_*` dispatch code is
 > at `$03D12D`–`$03D1F5` and the `SpawnSceneThinkers`/`InitThinkerFromSceneData`
@@ -60,7 +60,7 @@ per-frame thinker dispatch filters.
 
 ## actor_execution — `$03CAF5`–`$03D12D`
 
-Source: [actor_execution.asm](../../../../../local/iog/extracted/us/system/engine/actor_execution.asm)
+Source: `actor_execution.asm`
 
 ### Execution contexts
 
@@ -250,7 +250,7 @@ scene's player `actor-spawn` type byte (bit `$02`); see
 
 ## thinker_execution — `$03D12D`–`$03D1F5` + `$03D7E7`–`$03D86A`
 
-Source: [thinker_execution.asm](../../../../../local/iog/extracted/us/system/engine/thinker_execution.asm)
+Source: `thinker_execution.asm`
 
 ### Thinker data model
 

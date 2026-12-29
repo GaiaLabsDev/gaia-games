@@ -2,7 +2,7 @@
 
 **Bank:** `$00` (mirrored at `$80`)  
 **Address range:** `$00B5B3`, `$00D62F`–`$00D877`, `$00F3B3`  
-**Source files:** [`extracted/functions/game_over_sequence.asm`](../../../../../local/iog/extracted/us/functions/game_over_sequence.asm), [`DeathPaletteFadeThinker.asm`](../../../../../local/iog/extracted/us/functions/DeathPaletteFadeThinker.asm), [`StopPlayerOnDeath.asm`](../../../../../local/iog/extracted/us/functions/StopPlayerOnDeath.asm), [`extracted/system/engine/combat_collision.asm`](../../../../../local/iog/extracted/us/system/engine/combat_collision.asm) (`CheckPlayerDeath`), [`extracted/actors/player/player_character.asm`](../../../../../local/iog/extracted/us/actors/player/player_character.asm), [`extracted/system/engine/warps_interaction.asm`](../../../../../local/iog/extracted/us/system/engine/warps_interaction.asm) (`ExecuteWarp` record writes)
+**Source files:** `extracted/functions/game_over_sequence.asm`, `DeathPaletteFadeThinker.asm`, `StopPlayerOnDeath.asm`, `extracted/system/engine/combat_collision.asm` (`CheckPlayerDeath`), `extracted/actors/player/player_character.asm`, `extracted/system/engine/warps_interaction.asm` (`ExecuteWarp` record writes)
 
 These routines implement the player death flow: halt movement, death presentation (palette bundles, sparkles, brightness fade), revive vs. real game-over respawn selection, scene transition from a warp record, and the post-respawn wake-up dialog.
 

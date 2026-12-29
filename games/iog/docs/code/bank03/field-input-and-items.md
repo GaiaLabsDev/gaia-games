@@ -12,10 +12,10 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| GlobalInputHandler | `$038000`–`$0380BF` | [GlobalInputHandler.asm](../../../../../local/iog/extracted/us/system/engine/GlobalInputHandler.asm) |
-| item_use_system | `$038410`–`$03A0AA` | [item_use_system.asm](../../../../../local/iog/extracted/us/system/inventory/item_use_system.asm) |
-| inventory_mgmt | `$03EF97`–`$03F0CA` | [inventory_mgmt.asm](../../../../../local/iog/extracted/us/system/inventory/inventory_mgmt.asm) |
-| GetPlayerFacingDirection | `$03F0CA`–`$03F1D0` | [GetPlayerFacingDirection.asm](../../../../../local/iog/extracted/us/system/engine/GetPlayerFacingDirection.asm) |
+| GlobalInputHandler | `$038000`–`$0380BF` | `GlobalInputHandler.asm` |
+| item_use_system | `$038410`–`$03A0AA` | `item_use_system.asm` |
+| inventory_mgmt | `$03EF97`–`$03F0CA` | `inventory_mgmt.asm` |
+| GetPlayerFacingDirection | `$03F0CA`–`$03F1D0` | `GetPlayerFacingDirection.asm` |
 
 ## Overview
 
@@ -69,7 +69,7 @@ flowchart TD
 
 ## GlobalInputHandler — `$038000`–`$0380BF`
 
-Source: [GlobalInputHandler.asm](../../../../../local/iog/extracted/us/system/engine/GlobalInputHandler.asm)
+Source: `GlobalInputHandler.asm`
 
 ### Purpose
 
@@ -151,7 +151,7 @@ directly to `system_core`.
 
 ## item_use_system — `$038410`–`$03A0AA`
 
-Source: [item_use_system.asm](../../../../../local/iog/extracted/us/system/inventory/item_use_system.asm)
+Source: `item_use_system.asm`
 
 ### Purpose
 
@@ -343,7 +343,7 @@ swaps the old plate back to inventory via `GiveItemToPlayer`.
 
 ## inventory_mgmt — `$03EF97`–`$03F0CA`
 
-Source: [inventory_mgmt.asm](../../../../../local/iog/extracted/us/system/inventory/inventory_mgmt.asm)
+Source: `inventory_mgmt.asm`
 
 ### Purpose
 
@@ -415,7 +415,7 @@ whether the removed item was the equipped one.
 
 ## GetPlayerFacingDirection — `$03F0CA`–`$03F1D0`
 
-Source: [GetPlayerFacingDirection.asm](../../../../../local/iog/extracted/us/system/engine/GetPlayerFacingDirection.asm)
+Source: `GetPlayerFacingDirection.asm`
 
 ### Purpose
 

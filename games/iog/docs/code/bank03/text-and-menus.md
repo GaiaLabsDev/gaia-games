@@ -6,9 +6,9 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| DialogStringRenderer | `$03E255`–`$03E849` | [DialogStringRenderer.asm](../../../../../local/iog/extracted/us/system/engine/DialogStringRenderer.asm) |
-| MenuSelectionHandler | `$03E849`–`$03EA62` | [MenuSelectionHandler.asm](../../../../../local/iog/extracted/us/system/engine/MenuSelectionHandler.asm) |
-| ConsoleStringRenderer | `$03EA62`–`$03EF97` | [ConsoleStringRenderer.asm](../../../../../local/iog/extracted/us/system/engine/ConsoleStringRenderer.asm) |
+| DialogStringRenderer | `$03E255`–`$03E849` | `DialogStringRenderer.asm` |
+| MenuSelectionHandler | `$03E849`–`$03EA62` | `MenuSelectionHandler.asm` |
+| ConsoleStringRenderer | `$03EA62`–`$03EF97` | `ConsoleStringRenderer.asm` |
 
 ## Overview
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ## DialogStringRenderer — `$03E255`–`$03E849`
 
-Source: [DialogStringRenderer.asm](../../../../../local/iog/extracted/us/system/engine/DialogStringRenderer.asm)
+Source: `DialogStringRenderer.asm`
 
 ### Purpose
 
@@ -190,7 +190,7 @@ region of the VRAM staging buffer.
 
 ## MenuSelectionHandler — `$03E849`–`$03EA62`
 
-Source: [MenuSelectionHandler.asm](../../../../../local/iog/extracted/us/system/engine/MenuSelectionHandler.asm)
+Source: `MenuSelectionHandler.asm`
 
 ### Purpose
 
@@ -274,7 +274,7 @@ SFX `$11` plays on confirm, `$10` on navigation. Auto-repeat is suppressed
 
 ## ConsoleStringRenderer — `$03EA62`–`$03EF97`
 
-Source: [ConsoleStringRenderer.asm](../../../../../local/iog/extracted/us/system/engine/ConsoleStringRenderer.asm)
+Source: `ConsoleStringRenderer.asm`
 
 ### Purpose
 

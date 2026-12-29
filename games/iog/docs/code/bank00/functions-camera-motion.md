@@ -2,7 +2,7 @@
 
 **Bank:** `$00` (mirrored at `$80`)  
 **Address range:** `$00C9B8`–`$00D068`, `$00F3B3`–`$00F432`  
-**Source files:** [`extracted/functions/camera_drift.asm`](../../../../../local/iog/extracted/us/functions/camera_drift.asm), [`SpawnDebrisBurst.asm`](../../../../../local/iog/extracted/us/functions/SpawnDebrisBurst.asm), [`ApplyOrbitalOffsetFromRef.asm`](../../../../../local/iog/extracted/us/functions/ApplyOrbitalOffsetFromRef.asm), [`ApplyOrbitalOffsetXY.asm`](../../../../../local/iog/extracted/us/functions/ApplyOrbitalOffsetXY.asm)  
+**Source files:** `extracted/functions/camera_drift.asm`, `SpawnDebrisBurst.asm`, `ApplyOrbitalOffsetFromRef.asm`, `ApplyOrbitalOffsetXY.asm`  
 **Block:** `camera_drift` + standalone orbital math functions
 
 Three subsystems share this address region: ambient camera drift loops for boss/ship arenas, debris burst VFX, and sin/cos orbital offset math used by COP handlers, bosses, and decorative actors.

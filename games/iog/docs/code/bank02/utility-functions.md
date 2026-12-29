@@ -4,7 +4,7 @@
 
 > Small helper functions: dialogue display and VRAM buffer operations
 
-**Source:** [`ShowDialogueFrame.asm`](../../../../../local/iog/extracted/us/system/functions/ShowDialogueFrame.asm) · [`vram_buffer_clear.asm`](../../../../../local/iog/extracted/us/system/functions/vram_buffer_clear.asm)
+**Source:** `ShowDialogueFrame.asm` · `vram_buffer_clear.asm`
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 

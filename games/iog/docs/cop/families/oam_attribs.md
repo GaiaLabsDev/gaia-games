@@ -1,6 +1,6 @@
 # COP family: OAM attributes
 
-_Ops: `[B2]`, `[B3]`, `[B4]`, `[B5]`, `[B6]`, `[B7]`, `[B8]`, `[B9]`, `[BA]`, `[BB]`_ · _Source: [`cop_handlers_oam_attribs.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)_
+_Ops: `[B2]`, `[B3]`, `[B4]`, `[B5]`, `[B6]`, `[B7]`, `[B8]`, `[B9]`, `[BA]`, `[BB]`_ · _Source: `cop_handlers_oam_attribs.asm`_
 
 [← COP index](../README.md) · [Sprite staging](sprite_staging.md)
 
@@ -53,7 +53,7 @@ Handler comments use `SetSpritePriority` / `SetSpritePalette`; extracted scripts
 
 - **Preferred name:** `SetPriorityMax`
 - **Aliases:** `CollPrioritySetMax`
-- **Handler:** `SetPriorityMax` @ [`cop_handlers_oam_attribs.asm:704-711`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `SetPriorityMax` @ `cop_handlers_oam_attribs.asm:704-711`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 14
@@ -90,7 +90,7 @@ Boss phases and invulnerable blinks — Castoth sets max before iframe windows (
 
 - **Preferred name:** `SetPriorityMin`
 - **Aliases:** `CollPrioritySetMin`
-- **Handler:** `SetPriorityMin` @ [`cop_handlers_oam_attribs.asm:716-723`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `SetPriorityMin` @ `cop_handlers_oam_attribs.asm:716-723`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 3
@@ -115,7 +115,7 @@ Decorations and harmless FX that should not block the player — often cleared a
 
 - **Preferred name:** `ClearPriorityMax`
 - **Aliases:** `CollPriorityClearMax`
-- **Handler:** `ClearPriorityMax` @ [`cop_handlers_oam_attribs.asm:728-735`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `ClearPriorityMax` @ `cop_handlers_oam_attribs.asm:728-735`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 11
@@ -140,7 +140,7 @@ End of iframe or post-attack cleanup paired with earlier `$B2`.
 
 - **Preferred name:** `ClearPriorityMin`
 - **Aliases:** `CollPriorityClearMin`
-- **Handler:** `ClearPriorityMin` @ [`cop_handlers_oam_attribs.asm:740-747`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `ClearPriorityMin` @ `cop_handlers_oam_attribs.asm:740-747`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 1
@@ -165,7 +165,7 @@ Castoth and similar bosses restore normal collision after min-priority ghost pha
 
 - **Preferred name:** `SetSpritePriority`
 - **Aliases:** `SetSpritePriority` (handler label)
-- **Handler:** `SetSpritePriority` @ [`cop_handlers_oam_attribs.asm:752-764`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `SetSpritePriority` @ `cop_handlers_oam_attribs.asm:752-764`
 - **Parameters:** `Byte` value 0–3
 - **Outcome:** Continue
 - **Usage count:** 106
@@ -211,7 +211,7 @@ The unused **`unused_particle_rain_spawner`** (not referenced in the retail ROM)
 
 - **Preferred name:** `SetSpritePalette`
 - **Aliases:** `SetSpritePalette`
-- **Handler:** `SetSpritePalette` @ [`cop_handlers_oam_attribs.asm:769-781`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `SetSpritePalette` @ `cop_handlers_oam_attribs.asm:769-781`
 - **Parameters:** `Byte` 0–7
 - **Outcome:** Continue
 - **Usage count:** 88
@@ -237,7 +237,7 @@ Status tints and form changes — Yorrick EW/NS variants force palette `#02` (`m
 
 - **Preferred name:** `ToggleHMirror`
 - **Aliases:** `ToggleHFlip`
-- **Handler:** `ToggleHMirror` @ [`cop_handlers_oam_attribs.asm:786-794`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `ToggleHMirror` @ `cop_handlers_oam_attribs.asm:786-794`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 4
@@ -262,7 +262,7 @@ Alternating facing in idle loops — Castoth (`ir29_castoth.asm`), queen debris 
 
 - **Preferred name:** `ToggleVMirror`
 - **Aliases:** `ToggleVFlip`
-- **Handler:** `ToggleVMirror` @ [`cop_handlers_oam_attribs.asm:799-807`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `ToggleVMirror` @ `cop_handlers_oam_attribs.asm:799-807`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 10
@@ -287,7 +287,7 @@ Rare — upside-down FX or symmetric vertical bob scripts.
 
 - **Preferred name:** `ClearHMirror`
 - **Aliases:** `ClearHFlip`
-- **Handler:** `ClearHMirror` @ [`cop_handlers_oam_attribs.asm:812-819`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `ClearHMirror` @ `cop_handlers_oam_attribs.asm:812-819`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 3
@@ -312,7 +312,7 @@ After a mirrored walk cycle, reset facing — Sand Fanger, Draco, Viper armor (`
 
 - **Preferred name:** `SetHMirror`
 - **Aliases:** `SetHFlip`
-- **Handler:** `SetHMirror` @ [`cop_handlers_oam_attribs.asm:824-831`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm)
+- **Handler:** `SetHMirror` @ `cop_handlers_oam_attribs.asm:824-831`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 23

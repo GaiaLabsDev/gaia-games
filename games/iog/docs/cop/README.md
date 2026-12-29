@@ -9,8 +9,8 @@ Illusion of Gaia scene logic is driven by **actors** and **thinkers**: scripted 
 - COP opcodes defined: **209** (110 primary + 99 extended)
 - Invalid gap: **$6E–$7F** (18 garbage pointers)
 - Phantom entries: **$6E**, **$6F**, **$E3** (listed in copdef with empty parts)
-- Handler source: [`extracted/system/engine/cop_handlers_*.asm`](../../../../local/iog/extracted/us/system/engine) (30 files)
-- Jump table: [`extracted/system/engine/cop_dispatch.asm`](../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm)
+- Handler source: `extracted/system/engine/cop_handlers_*.asm` (30 files)
+- Jump table: `extracted/system/engine/cop_dispatch.asm`
 
 ## Dispatch architecture
 
@@ -542,8 +542,8 @@ Screen Y increases downward: `$15` probes `Y−$10` = **north**, `$16` probes `Y
 
 ## Sources
 
-1. **Primary:** [`extracted/system/engine/cop_dispatch.asm`](../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm) — dispatch tables
-2. **Handler ASM:** [`extracted/system/engine/cop_handlers_*.asm`](../../../../local/iog/extracted/us/system/engine) (30 files)
+1. **Primary:** `extracted/system/engine/cop_dispatch.asm` — dispatch tables
+2. **Handler ASM:** `extracted/system/engine/cop_handlers_*.asm` (30 files)
 3. **Tooling schema:** `regions/us/copdef.json`
 4. **Secondary:** [Data Crystal — Illusion of Gaia / Notes § Actor code](https://datacrystal.tcrf.net/wiki/Illusion_of_Gaia/Notes#Actor_code)
 5. **Patches:** `patches/us/patches/Cop51Patch.patch.asm` (`$51` extended decompress/copy)
@@ -558,5 +558,5 @@ Screen Y increases downward: `$15` probes `Y−$10` = **north**, `$16` probes `Y
 | [families/](families) | Per-family deep dives (39 docs) |
 | [`../code/bank00/cop-dispatch.md`](../code/bank00/cop-dispatch.md) | Dispatch engine documentation |
 | `regions/us/copdef.json` | Operand layouts for assembler |
-| [`extracted/system/engine/cop_dispatch.asm`](../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm) | Dispatch + jump tables |
-| [`extracted/system/engine/cop_handlers_*.asm`](../../../../local/iog/extracted/us/system/engine) | Handler source (30 files) |
+| `extracted/system/engine/cop_dispatch.asm` | Dispatch + jump tables |
+| `extracted/system/engine/cop_handlers_*.asm` | Handler source (30 files) |

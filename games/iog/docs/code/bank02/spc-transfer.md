@@ -3,7 +3,7 @@
 *Part of the [Bank $02 Documentation Suite](README.md)*
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)  
-**ASM sources:** [`spc_transfer.asm`](../../../../../local/iog/extracted/us/system/engine/spc_transfer.asm) (block: `spc_transfer`), command `$11` handler [`SpcMusicLoadCmd`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm) in `scene_script.asm` (same bank, preceding ROM block)
+**ASM sources:** `spc_transfer.asm` (block: `spc_transfer`), command `$11` handler `SpcMusicLoadCmd` in `scene_script.asm` (same bank, preceding ROM block)
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 
@@ -114,8 +114,8 @@ Embedded SPC700 data (`#CA0B…` line in asm). Not 65816 code. Asm header: one I
 
 | Dependency | Role |
 |------------|------|
-| [`vblank_joypad.asm`](../../../../../local/iog/extracted/us/system/engine/vblank_joypad.asm) | `DisableNmiKeepJoypad`, `EnableNmiAndJoypad`, `WaitFrames` |
-| [`scene_script.asm`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm) | `SpcMusicLoadCmd`, `LoadScriptPointer`, `CheckSourceCacheHit`, `ReadScriptByte` |
+| `vblank_joypad.asm` | `DisableNmiKeepJoypad`, `EnableNmiAndJoypad`, `WaitFrames` |
+| `scene_script.asm` | `SpcMusicLoadCmd`, `LoadScriptPointer`, `CheckSourceCacheHit`, `ReadScriptByte` |
 
 ### Related Documentation
 

@@ -6,9 +6,9 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| scene_lifecycle | `$03D9E8`–`$03E0B0` | [scene_lifecycle.asm](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm) |
-| hdma_dma_spc | `$03D881`–`$03D916` + `$03E0B0`–`$03E255` + `$03F1D0`–`$03F201` | [hdma_dma_spc.asm](../../../../../local/iog/extracted/us/system/engine/hdma_dma_spc.asm) |
-| save_system | `$03D916`–`$03D9E8` | [save_system.asm](../../../../../local/iog/extracted/us/system/engine/save_system.asm) |
+| scene_lifecycle | `$03D9E8`–`$03E0B0` | `scene_lifecycle.asm` |
+| hdma_dma_spc | `$03D881`–`$03D916` + `$03E0B0`–`$03E255` + `$03F1D0`–`$03F201` | `hdma_dma_spc.asm` |
+| save_system | `$03D916`–`$03D9E8` | `save_system.asm` |
 
 > `hdma_dma_spc` is **non-contiguous**, spanning three disjoint ranges (player
 > tile DMA; palette/graphics + HDMA + SPC; ad-hoc VRAM DMA).
@@ -50,7 +50,7 @@ flowchart TD
 
 ## scene_lifecycle — `$03D9E8`–`$03E0B0`
 
-Source: [scene_lifecycle.asm](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm)
+Source: `scene_lifecycle.asm`
 
 ### Transition pipeline
 
@@ -179,7 +179,7 @@ bit 0 is set.
 
 ## hdma_dma_spc — `$03D881`–`$03D916` + `$03E0B0`–`$03E255` + `$03F1D0`–`$03F201`
 
-Source: [hdma_dma_spc.asm](../../../../../local/iog/extracted/us/system/engine/hdma_dma_spc.asm)
+Source: `hdma_dma_spc.asm`
 
 A mixed hardware-utility block across three ranges.
 
@@ -294,7 +294,7 @@ actor code (NMITIMEN `$01`); see [`wram-memory-map.md` §4.3](../../wram-memory-
 
 ## save_system — `$03D916`–`$03D9E8`
 
-Source: [save_system.asm](../../../../../local/iog/extracted/us/system/engine/save_system.asm)
+Source: `save_system.asm`
 
 ### Purpose
 

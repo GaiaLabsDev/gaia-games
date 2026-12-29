@@ -6,7 +6,7 @@
 
 **Bank:** `$02` (FastROM; `$@` long calls from other banks)  
 **Document scope:** Position→tile conversion, collision nibble lookup at `$7FC000`, corner probes, map-cell stepping, movement delta helpers.  
-**ASM source:** [`tile_collision.asm`](../../../../../local/iog/extracted/us/system/player/tile_collision.asm) (block `tile_collision`, scene `player`; ROM `188674`–`189334`, `$02E102`–`$02E396`)
+**ASM source:** `tile_collision.asm` (block `tile_collision`, scene `player`; ROM `188674`–`189334`, `$02E102`–`$02E396`)
 
 **[XREF]** Primary callers: `player_move_*` in `player_move_main`, `slope_ramp_physics.SlopePhysicsEntry`, and `map_coords` ramp helpers (`FindSlopeForWestMove` / `FindSlopeForEastMove`).
 

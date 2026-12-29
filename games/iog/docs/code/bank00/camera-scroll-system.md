@@ -3,7 +3,7 @@
 **Bank:** `$00` (mirrored at `$80`)  
 **Address range:** `$00E683`–`$00F292`  
 **Size:** ~3,376 bytes, 22+ parts across 3 blocks  
-**Files:** [`extracted/system/engine/smooth_follow.asm`](../../../../../local/iog/extracted/us/system/engine/smooth_follow.asm), [`camera_scroll.asm`](../../../../../local/iog/extracted/us/system/engine/camera_scroll.asm), [`forced_walk.asm`](../../../../../local/iog/extracted/us/system/engine/forced_walk.asm)
+**Files:** `extracted/system/engine/smooth_follow.asm`, `camera_scroll.asm`, `forced_walk.asm`
 
 Three **separate engineering layers** share this address region but do not overlap at runtime:
 

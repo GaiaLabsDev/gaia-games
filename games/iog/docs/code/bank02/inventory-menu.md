@@ -4,7 +4,7 @@
 
 > The `InventoryMenuDef` actor and its child actors: a four-tab menu (tab index `inventoryTabIndex` 0–3) over a 16-slot item grid, run inside the overlay loop described in [inventory-overlay.md](inventory-overlay.md).
 
-**Source:** [`inventory_menu.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_menu.asm) (ROM `$02E396`–`$02ED02`, decimal 189334–191746; the next block, `inventory_overlay`, starts at `$02ED02`)
+**Source:** `inventory_menu.asm` (ROM `$02E396`–`$02ED02`, decimal 189334–191746; the next block, `inventory_overlay`, starts at `$02ED02`)
 
 **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 

@@ -4,7 +4,7 @@
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)  
 **Document scope:** Tile/pixel coordinate transforms, map-buffer index navigation, and directional collision cascade probes.  
-**ASM source:** [`map_coords.asm`](../../../../../local/iog/extracted/us/system/engine/map_coords.asm) (block: `map_coords`, scene: `engine`)  
+**ASM source:** `map_coords.asm` (block: `map_coords`, scene: `engine`)  
 **Last updated:** 2026-09-07
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
