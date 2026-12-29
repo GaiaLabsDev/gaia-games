@@ -2,6 +2,6 @@
   "format": 1,
   "game": "mariokart",
   "region": "us",
-  "tools": null,
+  "tools": {"core":"faa8ccd1","analysis":"a5583018"},
   "warnings": []
 }
