@@ -30,7 +30,7 @@
     "onlyName": 1,
     "through": {"pieces":268,"leaves":498,"records":1317,"texts":0,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":5311,"of":5314},
+    "named": {"labels":5311,"of":5314,"parts":3},
     "described": {"blocks":378,"ofBlocks":382,"routines":1669,"ofRoutines":1987},
     "reviewed": {"bytes":108182,"people":0,"agents":108182}
   },
@@ -569,6 +569,11 @@
     ],
     "onlyName": [
       {"name":"poolstring_007111","at":28945,"bytes":13,"why":"no name of its own","refs":1}
+    ],
+    "unnamed": [
+      {"name":"data_09CB12","at":314130,"labels":1,"refs":0,"examples":["data_09CB12"]},
+      {"name":"data_1DC509","at":967945,"labels":1,"refs":0,"examples":["data_1DC509"]},
+      {"name":"data_1DD8F9","at":973049,"labels":1,"refs":0,"examples":["data_1DD8F9"]}
     ]
   },
   "unreferenced": {"places":66,"bytes":24233},
@@ -625,12 +630,16 @@
       {"id":"M1","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"10 trace(s), 76,840 code bytes ran, 115,409 mapped bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 100.0 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":null,"now":"Mapped 100.0 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":true,"now":"accuracy 96.1 %"},
       {"id":"M7","ok":true,"now":"named 99.9 % (5,311 of 5,314 labels)"},
       {"id":"M8","ok":true,"now":"documented 99.1 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4",
+      "M5"
     ],
     "evidence": {}
   }
