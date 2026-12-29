@@ -230,6 +230,7 @@
     "SpawnType5BFallingObject": "Spawn handler of object type $5B: spawns FallingObjectsGfxShare1 in the boss list ($80) and gives it the place and values of the spawn record; a falling object of the shrine.",
     "SpawnType5CFallingObject": "Spawn handler of object type $5C: spawns FallingObjectsGfxShare2 in the boss list ($80) and gives it the place and values of the spawn record; the second kind of falling object.",
     "SpawnType5DFallingObject": "Spawn routine of object type $5D: spawns FallingObjectsGfxShare3 in a slot from $80 on and, when a slot was free, sets it up from its spawn record with ObjectSetFromSpawn.",
+    "spell_records": "Spells: the magic records that the pointer table magic_records_by_id lists, one for each spell id.",
     "sprite_buffer_init": "One byte, $E0: the DMA in front of it copies it with a fixed source over the sprite buffer at $7E:2000-$7E:21FF, so every sprite starts at Y $E0, off the screen.",
     "sprite_slot_numbers_unused": "Not referenced. The bytes 0 to 7 in order, stored among the sprite animation data; nothing in the code reads them, so they do nothing in the game.",
     "SpriteBufferClear": "Fills the sprite buffer at $7E:2000-$7E:21FF with DMA channel 4 from the fixed source sprite_buffer_init through WMDATA, $200 bytes, so that every sprite starts out empty before the objects draw.",
