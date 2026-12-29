@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-29)
+
+The first version as @gaialabs/iog. Before, the map was published as @gaialabs/iog-baserom.
 
 - Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 1.1.0 below
 - Both the US version, Illusion of Gaia, and the Japanese one, Gaia Gensouki, rebuild from the map to the exact original ROM, and nearly all of both is mapped

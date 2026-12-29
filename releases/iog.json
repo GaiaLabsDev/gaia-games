@@ -1,9 +1,10 @@
 {
   "format": 1,
   "game": "iog",
-  "version": "1.1.0",
-  "date": "2026-12-28",
-  "folder": "12d5b349d8b7fc24c6169d25a9d6ecb66564a308",
+  "package": "@gaialabs/iog",
+  "version": "0.6.0",
+  "date": "2026-12-29",
+  "folder": "9bdc293845524df6c2d36940dcaebbf93a89fd53",
   "core": {
     "version": "1.2.0",
     "build": "afbbb57416e3a331621f17a66587baab1250f898"
@@ -12,12 +13,12 @@
     "us": {
       "rom": "38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3",
       "result": "pass",
-      "passedSince": "1.0.0"
+      "passedSince": "0.6.0"
     },
     "jp": {
       "rom": "01bd54e220d5208433ecfdf0b9fa1a08b2260a89",
       "result": "pass",
-      "passedSince": "1.1.0"
+      "passedSince": "0.6.0"
     }
   }
 }
