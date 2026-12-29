@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-29)
+
+The first version as @gaialabs/robotrek. Before, the map was published as @gaialabs/robotrek-baserom.
+
+The byte-exact test does not pass yet: jp. The mapping is still in progress there.
 
 - Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 1.1.0 below
 - The US version rebuilds from the map to the exact original ROM, and nearly all of it is mapped
