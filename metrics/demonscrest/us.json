@@ -3,8 +3,8 @@
   "game": "demonscrest",
   "region": "us",
   "date": "2026-12-29",
-  "folder": "1bc15450c914d646d4dfd02bede9b42960b1c1fe",
-  "core": {"version":"1.2.0","build":"fa427273"},
+  "folder": "2a271fa5df14926666c1c49d5c0e3fc3c26b7b96",
+  "core": {"version":"1.2.0","build":"faa8ccd1"},
   "rom": {"sha1":"743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -18,16 +18,16 @@
   "verified": {"bytes":43453,"byTrace":16408,"byReference":26965,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 4110,
+    "bytes": 4103,
     "of": 76308,
-    "units": 199,
+    "units": 198,
     "ofUnits": 1635,
-    "code": {"bytes":3090,"of":68164},
+    "code": {"bytes":3083,"of":68164},
     "data": {"bytes":1020,"of":8144},
-    "missing": {"name":1352,"note":1347,"thinNote":6,"comments":493},
+    "missing": {"name":1353,"note":1348,"thinNote":6,"comments":492},
     "thin": 6,
     "onlyName": 8,
-    "through": {"pieces":34,"leaves":0,"records":0,"texts":0,"parents":0},
+    "through": {"pieces":33,"leaves":0,"records":0,"texts":0,"parents":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":255,"of":1753},
     "described": {"blocks":1,"ofBlocks":64,"routines":209,"ofRoutines":1512},
@@ -35,7 +35,7 @@
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":2097072,"mapped":76308,"verified":43373,"named":255,"of":1753,"noted":209,"routines":1512,"reviewed":0,"parts":709,"unnamedRefs":2607,"documented":4110}
+    "system": {"bytes":2097072,"mapped":76308,"verified":43373,"named":255,"of":1753,"noted":209,"routines":1512,"reviewed":0,"parts":727,"unnamedRefs":2607,"documented":4103}
   },
   "lists": {
     "disputed": [],
@@ -421,15 +421,12 @@
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: Rebuilt ROM SHA-1 equals the original 743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5; Mesen boot screenshots local/demonscrest/mesen/raw/p1-2-rebuilt-frame600.png, frame1500.png and frame2700.png show boot through title and Start menu."},
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/demonscrest/walkthrough/research.md with sources and the four boot scenes; groups.json holds provisional ids 0-3 for boot_logo, title_screen, start_menu and stage_0_coliseum; trace metrics/demonscrest/traces/us-boot-newgame.json."},
       {"id":"M3","ok":true,"now":"1 trace(s), 16,352 code bytes ran, 16,408 mapped bytes verified by a trace"},
-      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
-      {"id":"M5","ok":false,"now":"Mapped 3.6 %, 0 bytes disputed, wrong not counted"},
+      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
+      {"id":"M5","ok":false,"now":"Mapped 3.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":false,"now":"accuracy 56.3 %"},
       {"id":"M7","ok":false,"now":"named 14.5 % (255 of 1,753 labels)"},
       {"id":"M8","ok":false,"now":"documented 5.4 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "M4"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"Rebuilt ROM SHA-1 equals the original 743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5; Mesen boot screenshots local/demonscrest/mesen/raw/p1-2-rebuilt-frame600.png, frame1500.png and frame2700.png show boot through title and Start menu."},"researched":{"date":"2026-12-28","evidence":"local/demonscrest/walkthrough/research.md with sources and the four boot scenes; groups.json holds provisional ids 0-3 for boot_logo, title_screen, start_menu and stage_0_coliseum; trace metrics/demonscrest/traces/us-boot-newgame.json."}}
   }
