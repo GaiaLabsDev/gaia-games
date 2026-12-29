@@ -70,9 +70,7 @@ All of it is in bank `$00`.
 |---------|------|-------------|
 | `$00:D5FC` | `HandleBrk` | Native `BRK` vector: the sound request. |
 | `$00:D61E` | `HandleCop` | Native `COP` vector: builds the script pointer and jumps to the handler. |
-| `$00:D638` | `CopHandlerTable_00_3C` | 61 handler words for ids `00`-`3C`, indexed `id × 2`. |
-| `$00:D6B2` | `CopFillerTable_3D_7F` | 67 filler words for ids `3D`-`7F` (no handlers; they keep the next table at `+$100`). |
-| `$00:D738` | `CopHandlerTable_80_B2` | 51 handler words for ids `80`-`B2`. |
+| `$00:D638` | `CopHandlerTable_00_3C` | One table of handler words for every id, indexed `id × 2`: 61 for ids `00`-`3C`, 67 filler words for ids `3D`-`7F` (at `$00:D6B2`), then 51 for ids `80`-`B2` (at `$00:D738`, `+$100`). |
 | `$00:D849` | `CopFlagJumpTail` | Shared test of `Cop07_JumpIfFlagEquals` and `Cop08_JumpIfFlagNotEquals`. |
 | `$00:D8C0` | `CopActorBoxTest` | Shared box test of `Cop0C_JumpIfActorInBox` and `Cop2E_JumpIfActorInBoxWord`. |
 | `$00:DBD0` | `CopTileTestTail` | Shared tile probe of `Cop21`-`Cop24` and `Cop28`. |
@@ -118,7 +116,7 @@ The pushed PC is the COP address plus 2, so `DEC` lands on the id byte. From the
 
 ### The command tables
 
-*When:* in the `JMP` of every dispatch. *Sees:* nothing. *Why:* three word tables instead of one so that the id numbering can leave a gap: ids `00`-`3C`, then 67 filler words (`CopFillerTable_3D_7F`, which hold `#$0000`, `#$FFFF` and one `#$0020` at index `$26`, id `$63`), then ids `80`-`B2`. The filler keeps `CopHandlerTable_80_B2` exactly `$100` bytes after `CopHandlerTable_00_3C`, so `id × 2` indexes the pair as one table. Ids `0E`, `0F`, `2C` and `2D` inside the first table are `#$0000`; no script uses them, nor any id from `3D` to `7F` or above `B2`.
+*When:* in the `JMP` of every dispatch. *Sees:* nothing. *Why:* one word table whose id numbering leaves a gap: ids `00`-`3C`, then 67 filler words (which hold `#$0000`, `#$FFFF` and one `#$0020` at index `$26`, id `$63`), then ids `80`-`B2`. The filler keeps the handlers of ids `80`-`B2` exactly `$100` bytes into the table, so `id × 2` indexes it. Ids `0E`, `0F`, `2C` and `2D` inside the first table are `#$0000`; no script uses them, nor any id from `3D` to `7F` or above `B2`.
 
 The jump `JMP ($&CopHandlerTable_00_3C, X)` is the absolute indexed indirect form: the CPU reads the pointer from the **program bank** (Bruce Clark, [65C816 opcodes](https://6502.org/tutorials/65c816opcodes.html), JMP). Taking the COP vector forces `PB = 0`, and the target is a 16-bit address in the same bank, so the tables and all 108 handlers must be, and are, in bank `$00`. Scripts can be in any bank; the handlers are not.
 

@@ -33,9 +33,8 @@ JMP ($&CopHandlerTable_00_3C,X)
 
 - Script pointer: direct page `$38` (word) and `$3A` (bank byte). Operands are read with `LDA [$38]` and `$38` is
   advanced by hand.
-- One word-pointer table is indexed by `id * 2`, split in three extracted parts: `CopHandlerTable_00_3C` (ids
-  `00-3C`), `CopFillerTable_3D_7F` (ids `3D-7F`, filler words `#$0000` / `#$FFFF` and one `#$0020` at index `$26`, no handlers) and `CopHandlerTable_80_B2`
-  (ids `80-B2`, file offset 22328). The ids `0E`, `0F`, `2C`, `2D` have `#$0000` entries (no handler); ids `3D-7F`
+- One word-pointer table is indexed by `id * 2`, the extracted table `CopHandlerTable_00_3C` (ids
+  `00-3C`, then ids `3D-7F`, filler words `#$0000` / `#$FFFF` and one `#$0020` at index `$26`, no handlers, then ids `80-B2` from file offset 22328). The ids `0E`, `0F`, `2C`, `2D` have `#$0000` entries (no handler); ids `3D-7F`
   and `B3+` are not defined and must never be executed.
 - Every handler starts with `TYX` (X = actor slot again) and ends with a `BRL` into the exit chain at the end of
   `CopB2_SpawnBeforeRelative` (`cop_core`).

@@ -3,7 +3,7 @@
   "game": "blazer",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "671fde9f1293f02d0626a0f460fd1f95942b1a29",
+  "folder": "ad65bf0c960693449131bde9efa00c4df084d467",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
@@ -15,8 +15,8 @@
     "bytes": 23623,
     "inner": {"count":9,"bytes":9587,"refs":711}
   },
-  "verified": {"bytes":1015458,"byTrace":0,"byReference":1008973,"byCheck":319,"byReview":0,"byTwin":6166,"disputed":0},
-  "twin": {"with":"us","bytes":6166},
+  "verified": {"bytes":1015593,"byTrace":0,"byReference":1008973,"byCheck":319,"byReview":0,"byTwin":6301,"disputed":0},
+  "twin": {"with":"us","bytes":6301},
   "documented": {
     "bytes": 497911,
     "of": 1024211,
@@ -34,14 +34,14 @@
     "described": {"blocks":102,"ofBlocks":110,"routines":453,"ofRoutines":3480},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
-  "agreement": {"with":"us","shared":484,"conflicts":0},
+  "agreement": {"with":"us","shared":482,"conflicts":0},
   "groups": {
     "actor_shared": {"bytes":622,"mapped":622,"verified":622,"named":17,"of":17,"noted":0,"routines":13,"reviewed":0,"parts":5,"unnamedRefs":3,"documented":34},
     "airship_dock": {"bytes":19505,"mapped":19505,"verified":19505,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":11841},
     "castle_dungeon": {"bytes":16708,"mapped":16708,"verified":16708,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":5752},
     "castle_of_magridd": {"bytes":25610,"mapped":25610,"verified":25610,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":15065},
     "castle_towers": {"bytes":23828,"mapped":23828,"verified":23828,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":19,"unnamedRefs":0,"documented":13040},
-    "cop_handlers": {"bytes":1886,"mapped":1886,"verified":1023,"named":70,"of":70,"noted":70,"routines":70,"reviewed":0,"parts":28,"unnamedRefs":0,"documented":1830},
+    "cop_handlers": {"bytes":1886,"mapped":1886,"verified":1158,"named":70,"of":70,"noted":70,"routines":70,"reviewed":0,"parts":28,"unnamedRefs":0,"documented":1830},
     "deathtolls_shrine": {"bytes":22501,"mapped":22501,"verified":22501,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":11,"unnamedRefs":0,"documented":13241},
     "evil_world": {"bytes":25871,"mapped":25871,"verified":25871,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":13,"unnamedRefs":0,"documented":13161},
     "ghost_ship": {"bytes":18346,"mapped":18346,"verified":18346,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":13445},
@@ -202,9 +202,6 @@
       {"name":"SineWaveMoverFlipYStep","at":1044433,"bytes":34,"kind":"unverified","by":"SineWaveMoverFlipY","why":"only unverified units refer to it: SineWaveMoverFlipY; the chain begins at RunSineWaveMover: nothing refers to it","root":"RunSineWaveMover"},
       {"name":"SineWaveMoverFlipXYStep","at":1044480,"bytes":34,"kind":"unverified","by":"SineWaveMoverFlipXY","why":"only unverified units refer to it: SineWaveMoverFlipXY; the chain begins at RunSineWaveMover: nothing refers to it","root":"RunSineWaveMover"},
       {"name":"StepSineSwayX","at":1044526,"bytes":34,"kind":"unverified","by":"SineWaveMoverNoFlipStep","why":"only unverified units refer to it: SineWaveMoverNoFlipStep and 1 more; the chain begins at RunSineWaveMover: nothing refers to it","root":"RunSineWaveMover"},
-      {"name":"Cop8F_FacePlayerX","at":24364,"bytes":33,"kind":"unverified","by":"CopHandlerTable_80_B2","why":"only unverified units refer to it: CopHandlerTable_80_B2; CopHandlerTable_80_B2: nothing refers to it"},
-      {"name":"Cop90_FacePlayerY","at":24397,"bytes":33,"kind":"unverified","by":"CopHandlerTable_80_B2","why":"only unverified units refer to it: CopHandlerTable_80_B2; CopHandlerTable_80_B2: nothing refers to it"},
-      {"name":"Cop95_AnimTickRepeat","at":24536,"bytes":33,"kind":"unverified","by":"CopHandlerTable_80_B2","why":"only unverified units refer to it: CopHandlerTable_80_B2; CopHandlerTable_80_B2: nothing refers to it"},
       {"name":"asciistring_01EF5F","at":126815,"bytes":33,"kind":"unverified","by":"code_01EF21","why":"only unverified units refer to it: code_01EF21; the chain begins at se_npc_mermaid_guard_west_01EE74: nothing refers to it","root":"se_npc_mermaid_guard_west_01EE74"},
       {"name":"asciistring_01F0AB","at":127147,"bytes":33,"kind":"unverified","by":"code_01F079","why":"only unverified units refer to it: code_01F079; the chain begins at se_npc_dolphin_dream_cave_01F05F: nothing refers to it","root":"se_npc_dolphin_dream_cave_01F05F"},
       {"name":"code_01FB3D","at":129853,"bytes":33,"kind":"unreferenced","why":"nothing refers to it"},
@@ -218,7 +215,10 @@
       {"name":"code_01F6CF","at":128719,"bytes":31,"kind":"unverified","by":"code_01F69B","why":"only unverified units refer to it: code_01F69B; code_01F69B: nothing refers to it"},
       {"name":"code_01F992","at":129426,"bytes":31,"kind":"unverified","by":"code_01F97E","why":"only unverified units refer to it: code_01F97E; the chain begins at code_01F977: nothing refers to it","root":"code_01F977"},
       {"name":"code_01FA0E","at":129550,"bytes":31,"kind":"unverified","by":"code_01F9FA","why":"only unverified units refer to it: code_01F9FA; the chain begins at code_01F9F3: nothing refers to it","root":"code_01F9F3"},
-      {"name":"asciistring_01FB8D","at":129933,"bytes":31,"kind":"unverified","by":"code_01FB74","why":"only unverified units refer to it: code_01FB74; the chain begins at code_01FB3D: nothing refers to it","root":"code_01FB3D"}
+      {"name":"asciistring_01FB8D","at":129933,"bytes":31,"kind":"unverified","by":"code_01FB74","why":"only unverified units refer to it: code_01FB74; the chain begins at code_01FB3D: nothing refers to it","root":"code_01FB3D"},
+      {"name":"Cop9E_WaitAnimationDoneOrJumpIfBlocked","at":24796,"bytes":30,"kind":"unverified","by":"CopHandlerTable_80_B2","why":"only unverified units refer to it: CopHandlerTable_80_B2; CopHandlerTable_80_B2: nothing refers to it"},
+      {"name":"CopA1_AddXY","at":24860,"bytes":30,"kind":"unverified","by":"CopHandlerTable_80_B2","why":"only unverified units refer to it: CopHandlerTable_80_B2; CopHandlerTable_80_B2: nothing refers to it"},
+      {"name":"code_0FB4D0","at":1029328,"bytes":29,"kind":"unverified","by":"code_0FB485","why":"only unverified units refer to it: code_0FB485 and 1 more; the chain begins at code_0FB45F: gw_enemy_walking_plant_0FB402 refers to it, but is verified only by a reference, not reached: what it points at is not followed","root":"code_0FB45F"}
     ],
     "rawBlocks": [
       {"name":"06A3F4","at":435188,"bytes":5132,"type":"Binary","kind":"binary"},
@@ -437,7 +437,7 @@
     ]
   },
   "unreferenced": {"places":37,"bytes":981},
-  "unverified": {"places":322,"bytes":8817},
+  "unverified": {"places":317,"bytes":8682},
   "traces": [],
   "cells": [
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtttvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..",

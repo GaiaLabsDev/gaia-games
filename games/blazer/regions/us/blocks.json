@@ -83,9 +83,7 @@
             "parts": {
                 "HandleBrk": { "start": 22012, "end": 22046, "type": "Code" },
                 "HandleCop": { "start": 22046, "end": 22072, "type": "Code" },
-                "CopHandlerTable_00_3C": { "start": 22072, "end": 22194, "type": "&Code" },
-                "CopFillerTable_3D_7F": { "start": 22194, "end": 22328, "type": "Word" },
-                "CopHandlerTable_80_B2": { "start": 22328, "end": 22430, "type": "&Code" }
+                "CopHandlerTable_00_3C": { "start": 22072, "end": 22430, "type": "&Code" }
             }
         },
         "cop_core": {

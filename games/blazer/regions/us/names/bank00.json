@@ -973,8 +973,6 @@
     "22042": "BrkReturn",
     "22046": "HandleCop",
     "22072": "CopHandlerTable_00_3C",
-    "22194": "CopFillerTable_3D_7F",
-    "22328": "CopHandlerTable_80_B2",
     "22430": "Cop00_Yield",
     "22434": "Cop01_ShowText",
     "22461": "Cop02_PromptYesNo",

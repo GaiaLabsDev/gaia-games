@@ -982,7 +982,7 @@
     "22037": "Bit 6 cleared, into $0399",
     "22049": "Native COP frame: $01,S = P, $02,S = PC (COP address + 2), $04,S = PB; this reads the bank of the script",
     "22057": "Return address - 1 = the byte after COP, the command id; DP $38/$3A become the script read pointer",
-    "22069": "Handlers are words indexed by id * 2; ids 3D-7F are filler words so CopHandlerTable_80_B2 starts $100 bytes after CopHandlerTable_00_3C",
+    "22069": "Handlers are words indexed by id * 2; ids 3D-7F are filler words so the handlers of ids 80-B2 start $100 bytes after CopHandlerTable_00_3C",
     "22463": "Print Yes / No and run a two-entry menu",
     "22482": "Erase the window and send the text page",
     "22500": "Yes (index 0): go on after the operand; No or cancel: jump",
