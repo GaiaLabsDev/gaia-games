@@ -50,3 +50,6 @@ export default region => ({ MapPointer: mapPointer(region === 'us' ? 13 : 12, 24
 
 /** View codecs by name, for `view` in files.json and fileTypes.json */
 export const codecs = { 'room-map': roomMap };
+
+/** What the scene commands load, for tools that show scenes */
+export { scenes } from './scenes.mjs';
