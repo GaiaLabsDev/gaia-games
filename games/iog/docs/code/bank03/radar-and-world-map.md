@@ -10,12 +10,12 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| radar_map_screen | `$0380BF`–`$038410` | [radar_map_screen.asm](../../../../../local/iog/extracted/us/system/engine/radar_map_screen.asm) |
-| WorldMapController | `$03A2F1`–`$03A6BA` | [WorldMapController.asm](../../../../../local/iog/extracted/us/system/world_map/WorldMapController.asm) |
-| WorldMapSplitEffect | `$03A83E`–`$03A940` | [WorldMapSplitEffect.asm](../../../../../local/iog/extracted/us/system/world_map/WorldMapSplitEffect.asm) |
-| world_map_route_table | `$03AD77`–`$03B1D4` | [world_map_route_table.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_route_table.asm) |
-| world_map_scene_names | `$03B1D4`–`$03B401` | [world_map_scene_names.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_scene_names.asm) |
-| world_map_options | `$03B401`–`$03BAE1` | [world_map_options.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_options.asm) |
+| radar_map_screen | `$0380BF`–`$038410` | `radar_map_screen.asm` |
+| WorldMapController | `$03A2F1`–`$03A6BA` | `WorldMapController.asm` |
+| WorldMapSplitEffect | `$03A83E`–`$03A940` | `WorldMapSplitEffect.asm` |
+| world_map_route_table | `$03AD77`–`$03B1D4` | `world_map_route_table.asm` |
+| world_map_scene_names | `$03B1D4`–`$03B401` | `world_map_scene_names.asm` |
+| world_map_options | `$03B401`–`$03BAE1` | `world_map_options.asm` |
 
 ## Overview
 
@@ -36,7 +36,7 @@ with a white boundary line during travel is produced by the `WorldMapSplitEffect
 
 ## radar_map_screen — `$0380BF`–`$038410`
 
-Source: [radar_map_screen.asm](../../../../../local/iog/extracted/us/system/engine/radar_map_screen.asm)
+Source: `radar_map_screen.asm`
 
 ### Purpose
 
@@ -129,7 +129,7 @@ the radar viewport).
 
 ## WorldMapController — `$03A2F1`–`$03A6BA`
 
-Source: [WorldMapController.asm](../../../../../local/iog/extracted/us/system/world_map/WorldMapController.asm)
+Source: `WorldMapController.asm`
 
 ### Purpose
 
@@ -217,7 +217,7 @@ and before route animation, capturing the destination scene from `sceneNext` int
 
 ## WorldMapSplitEffect — `$03A83E`–`$03A940`
 
-Source: [WorldMapSplitEffect.asm](../../../../../local/iog/extracted/us/system/world_map/WorldMapSplitEffect.asm)
+Source: `WorldMapSplitEffect.asm`
 
 ### Purpose
 
@@ -264,7 +264,7 @@ Two 7-byte templates (`split_bgmode_template`, `split_coldata_template`); the se
 
 ## world_map_route_table — `$03AD77`–`$03B1D4`
 
-Source: [world_map_route_table.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_route_table.asm)
+Source: `world_map_route_table.asm`
 
 **Type:** `&route-step` pointer table + `route-step` records (blocks.json
 `world_map_route_table`, `movable: true`).
@@ -292,7 +292,7 @@ Every array is 4n + 1 bytes: a hidden `$FF` ends it. `$FE` (subroutine call, ret
 
 ## world_map_scene_names — `$03B1D4`–`$03B401`
 
-Source: [world_map_scene_names.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_scene_names.asm)
+Source: `world_map_scene_names.asm`
 
 **Type:** `map-label` table (blocks.json `world_map_scene_names`).
 
@@ -306,7 +306,7 @@ Several ids share a name: South Cape (`$01` `$06`), Itory Village (`$15` `$17`),
 
 ## world_map_options — `$03B401`–`$03BAE1`
 
-Source: [world_map_options.asm](../../../../../local/iog/extracted/us/system/world_map/world_map_options.asm)
+Source: `world_map_options.asm`
 
 **Type:** `&Code` dispatch table + handler code (blocks.json `world_map_options`).
 

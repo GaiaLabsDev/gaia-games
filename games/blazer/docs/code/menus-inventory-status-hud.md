@@ -5,19 +5,19 @@
 > The player's belongings and the screens that show them: the 64-byte inventory table and the four equipped cells that the rest of the engine reads, the X-button equipment and item menu (rows, lists, icons, descriptions, the video state it swaps and restores), the A-button status and souls screen, the commands and routines that give, remove and pay for things (items, Gems, EXP, HP), and the HUD with its dirty mask and the enemy gauge.
 
 **Source:**
-[`lib_menus.asm`](../../../../local/blazer/extracted/us/library/lib_menus.asm) (field buttons, status and souls screen, equipment and item menu, icons, `RecalcGearStats`, menu text, `ItemNameList`, the item descriptions, `GearStatTable`) ·
-[`lib_choice_menus.asm`](../../../../local/blazer/extracted/us/library/lib_choice_menus.asm) (`ChooseMenuRow`, `ChooseMenuRowAtTable`) ·
-[`lib_menu_screen_setup.asm`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) (menu graphics and palettes, restore, `LoadEquippedMagicGfx`) ·
-[`lib_inventory_store.asm`](../../../../local/blazer/extracted/us/library/lib_inventory_store.asm) (`StoreInventoryEntry`) ·
-[`lib_hud.asm`](../../../../local/blazer/extracted/us/library/lib_hud.asm) (`UpdateHud`, the HUD strings, the enemy gauge) ·
-[`lib_player_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_player_helpers.asm) (`DrainPendingHeal`, `DrainPendingExp`, `AddExp`, `AddGems`, `SubtractGems`) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) (the item, Gem, EXP and HP commands) ·
-[`cop_core.asm`](../../../../local/blazer/extracted/us/system/cop_core.asm) (`LookupInventoryEntry`) ·
-[`data_engine_tables.asm`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) (icon positions, spell graphics and palette pointers) ·
-[`data_iris_and_icon_tiles.asm`](../../../../local/blazer/extracted/us/system/data_iris_and_icon_tiles.asm) (`IconTileRecords`) ·
-[`data_menu_palettes_and_groups.asm`](../../../../local/blazer/extracted/us/system/data_menu_palettes_and_groups.asm) (menu palettes, `MenuTileGroupMap`) ·
-[`engine_player_death_and_actor_helpers.asm`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) (`CheckPlayerDeath`) ·
-[`engine_combat_hits.asm`](../../../../local/blazer/extracted/us/system/engine_combat_hits.asm) · [`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`PayPhoenixCost`, `PublishPlayerAnim`) · [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) (readers and sources of the inventory)
+`lib_menus.asm` (field buttons, status and souls screen, equipment and item menu, icons, `RecalcGearStats`, menu text, `ItemNameList`, the item descriptions, `GearStatTable`) ·
+`lib_choice_menus.asm` (`ChooseMenuRow`, `ChooseMenuRowAtTable`) ·
+`lib_menu_screen_setup.asm` (menu graphics and palettes, restore, `LoadEquippedMagicGfx`) ·
+`lib_inventory_store.asm` (`StoreInventoryEntry`) ·
+`lib_hud.asm` (`UpdateHud`, the HUD strings, the enemy gauge) ·
+`lib_player_helpers.asm` (`DrainPendingHeal`, `DrainPendingExp`, `AddExp`, `AddGems`, `SubtractGems`) ·
+`cop_items_stats_text.asm` (the item, Gem, EXP and HP commands) ·
+`cop_core.asm` (`LookupInventoryEntry`) ·
+`data_engine_tables.asm` (icon positions, spell graphics and palette pointers) ·
+`data_iris_and_icon_tiles.asm` (`IconTileRecords`) ·
+`data_menu_palettes_and_groups.asm` (menu palettes, `MenuTileGroupMap`) ·
+`engine_player_death_and_actor_helpers.asm` (`CheckPlayerDeath`) ·
+`engine_combat_hits.asm` · `player_core.asm` (`PayPhoenixCost`, `PublishPlayerAnim`) · `data_chest_lists.asm` (readers and sources of the inventory)
 
 ---
 
@@ -51,7 +51,7 @@ flowchart TD
 
 This document covers the state, the three screens and the routines that change the state. The text renderer and the string format are in [text-and-dialogue.md](text-and-dialogue.md); the BG3 and icon page upload, the DMA and the palette buffer are in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md); the pause banner (Start) and the frame order of `RunMainLoop` are in [boot-nmi-main-loop.md](boot-nmi-main-loop.md); the level-up watcher that sets `hud_dirty_flags` bit 3 is in [player.md](player.md); the damage formula that reads the equipped cells is in [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md). The file select (`ChooseMenuRowAtTable`, `SetupMenuBg2Screen`) is in [save-and-load.md](save-and-load.md) and is only listed here.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
 
 **Related:** [text-and-dialogue.md](text-and-dialogue.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [player.md](player.md) · [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 

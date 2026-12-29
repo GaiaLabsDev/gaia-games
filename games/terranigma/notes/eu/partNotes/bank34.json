@@ -8,12 +8,13 @@
     "motion_table_348B3A": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
     "motion_table_348EC1": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
     "motion_table_34915B": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
-    "word_34891E": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "sprite_anim_steps_348AB4": "The burst effect set that spawn_effect_sprite_set_348ab0 loads before it places the effect actor.",
     "word_348998": "$FFFF after the last track; nothing reads it.",
-    "word_348B5A": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
     "word_348BBC": "$FFFF after the last track; nothing reads it.",
-    "word_348EC9": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
     "word_348F1B": "$FFFF after the last track; nothing reads it.",
-    "word_349163": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
-    "word_349181": "$FFFF after the last track; nothing reads it."
+    "word_349181": "$FFFF after the last track; nothing reads it.",
+    "word_before_motion_steps_6_34891E": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_before_motion_steps_7_348B5A": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_before_motion_steps_8_348EC9": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_before_motion_steps_9_349163": "The word before the first step of the first track (the track offset points here; it is never read as a step)."
 }

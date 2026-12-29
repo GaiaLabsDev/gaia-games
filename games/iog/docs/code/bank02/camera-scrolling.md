@@ -4,7 +4,7 @@
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)  
 **Document scope:** Incremental tilemap scrolling, strip staging buffers, and VBlank DMA upload to the BG nametables.  
-**ASM source:** [`camera_tilemap.asm`](../../../../../local/iog/extracted/us/system/engine/camera_tilemap.asm) (block: `camera_tilemap`, scene: `engine`). Upstream camera producers live in bank `$00`: [`camera_scroll.asm`](../../../../../local/iog/extracted/us/system/engine/camera_scroll.asm) and [`camera_scroll_controller.asm`](../../../../../local/iog/extracted/us/actors/camera_scroll_controller.asm).  
+**ASM source:** `camera_tilemap.asm` (block: `camera_tilemap`, scene: `engine`). Upstream camera producers live in bank `$00`: `camera_scroll.asm` and `camera_scroll_controller.asm`.  
 **Last updated:** 2026-10-29
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
@@ -13,8 +13,8 @@
 
 This document covers **`camera_tilemap.asm`**: the per-frame scroll update (`CameraSmoothScroll`), the full tilemap rebuild (`CameraFullRefresh`), the strip renderers that stage tilemap data in WRAM, and the V-Blank DMA of those strips (plus the BG3 text tilemap upload). It sits above the hardware math layer ([`hardware-and-init.md`](hardware-and-init.md)).
 
-- **[ASM]** `CameraFullRefresh` is called from `ClearSceneState` in [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm) (layer 0 if `$069B` is nonzero, layer 1 with `X = 2` if `$069D` is nonzero), and only when `scrollModeFlags` bit 3 is clear; with bit 3 set that code calls `scene_script.BuildMode7Tilemap` instead.
-- **[ASM]** `CameraSmoothScroll` is called from the main loop in [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) as `LDX #$0000` then `LDX #$0002`, once per pass; the file has three such pairs (normal, cutscene-only and overlay-only passes). `FlushDirtyTilemapStrips` and `Bg3TilemapVramDma` are called from `NmiHandler` (steps 4 and 7 of its header).
+- **[ASM]** `CameraFullRefresh` is called from `ClearSceneState` in `scene_lifecycle.asm` (layer 0 if `$069B` is nonzero, layer 1 with `X = 2` if `$069D` is nonzero), and only when `scrollModeFlags` bit 3 is clear; with bit 3 set that code calls `scene_script.BuildMode7Tilemap` instead.
+- **[ASM]** `CameraSmoothScroll` is called from the main loop in `system_core.asm` as `LDX #$0000` then `LDX #$0002`, once per pass; the file has three such pairs (normal, cutscene-only and overlay-only passes). `FlushDirtyTilemapStrips` and `Bg3TilemapVramDma` are called from `NmiHandler` (steps 4 and 7 of its header).
 
 Companion docs: [`map-coordinates.md`](map-coordinates.md) (tile/index helpers) · [`tile-collision.md`](tile-collision.md) (collision probing)
 

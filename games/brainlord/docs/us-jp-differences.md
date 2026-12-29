@@ -57,7 +57,11 @@ Helmets, shields and the other armor are the same. The enemy records are at the 
 
 Seen in the code: a timer of the Abell Ruins boss runs to `$0140` in the US ROM and to `$0280` in the Japanese one. The code of the Abell Ruins and Platinum Shrine bosses clears bits 1 and 2 of the object's +`$38` in several more places in the US ROM. What that changes in the fight is not known.
 
-Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuinsMoveBump`, `BossPlatinumShrineMove` and `BossPlatinumShrineFlee` first clear bits 1 and 2 of the object status; the Japanese routines do not. `BossPlatinumShrineMove` and `BossPlatinumShrineFlee` also use the speed table `$1834` in the US game and `$1825` in the Japanese one.
+Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuinsMoveBump`, `BossPlatinumShrineMove` and `BossPlatinumShrineFlee` first clear bits 1 and 2 of the object status; the Japanese routines do not.
+
+Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`) and seen in Mesen2 (2026-12-25): with both bits set on the three Abell Ruins boss slots, US cleared them as soon as each slot started to move (main body after about 40 frames, its parts when their move step began); JP kept them for the whole 300 frames watched, through the same states.
+
+Before the Ice Castle boss speaks, the game walks the hero by `boss_ice_castle_scene_steps`. The first walking step lasts 8 frames in the US ROM and 32 (`$0020`) in the Japanese one. Seen in the code.
 
 ## Menus and system
 
@@ -88,13 +92,11 @@ Two bosses move differently. In the US game `BossAbellRuinsMove`, `BossAbellRuin
 - The table `new_game_map_entries` has one entry more in the US ROM; the title leads to another entry.
 - `$C5:484F` holds one more empty trigger list in the Japanese ROM.
 - `cell_collapse_tiles` has four tile numbers more in the Japanese ROM.
+- The last two of the twelve words of `defeat_text_flags` differ: `$FC00` and `$C606` in the US ROM, `$5C00` and `$C600` in the Japanese one. Which events use these two entries was not checked.
 - `toronto_metatiles` is 32 bytes and `castle_6_map` 4 bytes smaller in the Japanese ROM. What the bytes change on the map was not looked at.
 
 ## How this was found
 
 A byte alignment of the two ROMs (2026-12-22) lined them up. 1,479,710 of 1,572,864 US bytes have a counterpart, and 1,442,989 of these are equal. The first Japanese map was carried over from the US one along these runs, and its byte-exact test passes (SHA-1 `fa656abd8de72e139d2634dff5fb790949421b41`). That carried-over map is not verified by hand yet: from 2026-12-25 the Japanese region grows alongside the US one, and every block is checked against the Japanese code itself, also where it equals the US block.
 
-The code differences come from comparing the two listings. The balance tables come from the item and enemy records, all of which were compared.
-
-- Slow and Stop on bosses: the US bosses of the Abell Ruins and the Platinum Shrine clear status bits 1 and 2 (`AND #$FFF9`) before each move, so Slow and Stop wear off at once; the JP routines lack this (one place left in the Platinum Shrine boss), so both spells hold on these bosses in JP. Read from the code (`EnemyHitByMagicQuiet`, `ObjectSetSpeedAt`) and seen in Mesen2 (2026-12-25): with both bits set on the three Abell Ruins boss slots, US cleared them as soon as each slot started to move (main body after about 40 frames, its parts when their move step began); JP kept them for the whole 300 frames watched, through the same states.
-
+The code differences come from comparing the two listings. On 2026-12-29 the 112 parts that `port` listed as similar were compared again, instruction by instruction with addresses set aside: apart from addresses, they differ only in the values named on this page, and the parts it listed as missing are the ones named here or texts. The balance tables come from the item and enemy records, all of which were compared.

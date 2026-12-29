@@ -4,8 +4,8 @@
 
 > Special attacks, abilities, and projectile actors for Will and Freedan
 
-**Source:** [`attack_ability_system.asm`](../../../../../local/iog/extracted/us/actors/player/attack_ability_system.asm)
-**Related tables:** [`ability_damage_tables.asm`](../../../../../local/iog/extracted/us/tables/ability_damage_tables.asm) (bank `$01`) · [`player_character.asm`](../../../../../local/iog/extracted/us/actors/player/player_character.asm) (`FreezeCameraForAttack`, `UnfreezeCameraAfterAttack`, `PlayerIdleEntry`)
+**Source:** `attack_ability_system.asm`
+**Related tables:** `ability_damage_tables.asm` (bank `$01`) · `player_character.asm` (`FreezeCameraForAttack`, `UnfreezeCameraAfterAttack`, `PlayerIdleEntry`)
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 
@@ -78,7 +78,7 @@ WillAttackDispatch                         ; reached for characterForm 0 AND 1
 
 **[ASM] Palette FX.** The charge FX actors tint the 15 colors at CGRAM `$81`–`$8F`: `WillAttackPaletteFX` plays bundle `#2A` twice (62 ticks per pass) then `#2B` forever (14 ticks per pass); `FreedanAttackPaletteFX` plays `#4B` twice (50 ticks per pass) then `#2C` forever (16 ticks per pass). `AttackCleanup` kills the actor and restores the colors with the single-frame bundles `#0B` (Will) / `#0C` (Freedan). `AuraBarrierPaletteFX` loops bundle `#5B` (8 colors at CGRAM `$A1`–`$A8`, 16 ticks per cycle).
 
-**[ASM] Ability levels and damage.** `LoadAbilityDamageA/B` do **not** load sprite or hitbox data. Each record in [`ability_damage_tables.asm`](../../../../../local/iog/extracted/us/tables/ability_damage_tables.asm) is `{ word $0000, word pointer to the ability's upgrade-level word, one damage byte per level }`; the loader reads the level from that WRAM word and stores `record[4 + level]` into `abilityDamageBonus` (`$09E0`, Will) or `rangedDamageBonus` (`$09E2`, Freedan), the damage bonus that `combat_collision` adds to hit strength (see [LoadAbilityDamageA / B](#loadabilitydamagea)). Level words: `$0B16` Psycho Dash, `$0B18` Psycho Slider, `$0B1A` Spin Dash, `$0B1C` Dark Friar, `$0B1E` Aura Barrier, `$0B20` Earthquaker.
+**[ASM] Ability levels and damage.** `LoadAbilityDamageA/B` do **not** load sprite or hitbox data. Each record in `ability_damage_tables.asm` is `{ word $0000, word pointer to the ability's upgrade-level word, one damage byte per level }`; the loader reads the level from that WRAM word and stores `record[4 + level]` into `abilityDamageBonus` (`$09E0`, Will) or `rangedDamageBonus` (`$09E2`, Freedan), the damage bonus that `combat_collision` adds to hit strength (see [LoadAbilityDamageA / B](#loadabilitydamagea)). Level words: `$0B16` Psycho Dash, `$0B18` Psycho Slider, `$0B1A` Spin Dash, `$0B1C` Dark Friar, `$0B1E` Aura Barrier, `$0B20` Earthquaker.
 
 **[INFERRED]** Gameplay-level labels such as "charge-and-launch flow", "Shadow cannot attack" and the player-facing names of abilities come from the file's naming and comments; the asm only shows that form `>= 2` returns before the attack test.
 
@@ -263,7 +263,7 @@ Reached from `LaunchDarkFriar`. Sets `playerFlags` `$2000` (guard/channel stance
 | West | (−52, −22) | `DarkFriarTrailWestInit` | `#38` |
 | East | (+52, −22) | `DarkFriarTrailEastWest` | `#39` |
 
-**`$00EA` (`activeAbilityGfx`).** `LaunchDarkFriar` writes `1` and `LaunchAuraBarrier` writes `2` to `$00EA`; nothing in this file clears it. **[XREF]** `ReloadAbilityFX` in [`inventory_overlay.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_overlay.asm) reads it after the inventory scene closes (`0` = nothing; `1` = re-DMA `misc_fx_1CC000` and palette `fx_palette_198070`; `2+` = `misc_fx_1CC480` and `fx_palette_198090`, the same assets the two `*VramDma` loaders upload here), and `scene_lifecycle.asm` (scene setup) zeroes it.
+**`$00EA` (`activeAbilityGfx`).** `LaunchDarkFriar` writes `1` and `LaunchAuraBarrier` writes `2` to `$00EA`; nothing in this file clears it. **[XREF]** `ReloadAbilityFX` in `inventory_overlay.asm` reads it after the inventory scene closes (`0` = nothing; `1` = re-DMA `misc_fx_1CC000` and palette `fx_palette_198070`; `2+` = `misc_fx_1CC480` and `fx_palette_198090`, the same assets the two `*VramDma` loaders upload here), and `scene_lifecycle.asm` (scene setup) zeroes it.
 
 #### DarkFriarProjectile
 
@@ -392,7 +392,7 @@ Sets DP `$14`/`$16` to the player position plus the stored `$7F100C/E,X` offset.
 
 *Evidence: [ASM]*
 
-Dark Friar fragment trail followers and the 3-stage position FIFO, at ROM `$02BDF6`–`$02BE72` in [`attack_ability_system.asm`](../../../../../local/iog/extracted/us/actors/player/attack_ability_system.asm).
+Dark Friar fragment trail followers and the 3-stage position FIFO, at ROM `$02BDF6`–`$02BE72` in `attack_ability_system.asm`.
 
 | Address | Name | Description |
 |---------|------|-------------|

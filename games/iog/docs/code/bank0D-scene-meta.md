@@ -4,7 +4,7 @@
 
 > Defines every scene's graphical asset manifest — display mode, tile graphics, tilemaps, palettes, sprite maps, and music — consumed by the scene script interpreter during scene transitions.
 
-**Source:** [`scene_meta.asm`](../../../../local/iog/extracted/us/tables/scene_meta.asm)
+**Source:** `scene_meta.asm`
 **ROM range:** `$0D:8000`–`$0D:AFFF` (file offset `$D8000`–`$DAFFF`, 12,287 bytes)
 **Bank range:** `$0D:8000`–`$0D:FFFF` (32 KB total; scene_meta occupies the first 37.5%, remainder is unstructured binary data)
 
@@ -478,8 +478,8 @@ The scene script maintains a 4-entry ring buffer cache for tile graphics (`$0084
 
 ## See Also
 
-- [`scene_script.asm`](../../../../local/iog/extracted/us/system/engine/scene_script.asm) — Scene command interpreter and graphics pipeline
-- [`scene_lifecycle.asm`](../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm) — Scene transition pipeline
+- `scene_script.asm` — Scene command interpreter and graphics pipeline
+- `scene_lifecycle.asm` — Scene transition pipeline
 - `SceneLoadPatch.patch.asm` — O(1) lookup optimization patch
 - [COP System Overview](../cop/README.md) — Game scripting commands
 - Actor Organization Analysis — Scene actor structure

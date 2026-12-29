@@ -74,6 +74,16 @@ Needs Node 22.18 or later.
 
    The names are `<GAME>_<REGION>_ROM`, with the folder names of the game and region: `IOG_US_ROM`, `RS1_JP_ROM`.
 
+5. To read the playthrough bundles that GaiaMesen players send, add the read-only R2 token that User gives you to `.env.local`. Only User makes it, in Cloudflare: R2, Manage API tokens, a token with "Object Read only" for the bucket `gmap-bundles` alone.
+
+   ```
+   GMAP_R2_ACCOUNT_ID=<the Cloudflare account ID>
+   GMAP_R2_ACCESS_KEY_ID=<Access Key ID of the token>
+   GMAP_R2_SECRET_ACCESS_KEY=<Secret Access Key of the token>
+   ```
+
+   `GMAP_R2_BUCKET` (default `gmap-bundles`) and `GMAP_R2_ENDPOINT` (default `https://<account>.r2.cloudflarestorage.com`) are optional. Without the token everything else works; only `npm run bundles:fetch` says that it is missing.
+
 `npm start <game>` then says whether the setup is complete.
 
 To start a new game, set its ROM and run `npm run new <game> <region>`. The id is also the name of its npm package, `@gaialabs/<game>`: `npm start <game>` and `npm run new` refuse one that something else has there, the packages of gaia-kit (`core`, `view`, `analysis`, listed in `scripts/packages.mjs`) or any other package that npm has under `@gaialabs`. Offline, they only warn. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
@@ -102,6 +112,7 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The id i
 | `npm run audit -- --sanity --game=terranigma --region=eu` | Where the map contradicts itself or says less than it knows, with reasons and remedies. The gate cannot see this |
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
+| `npm run bundles:fetch iog us` | Copy the playthrough bundles (`.gmap`) that players sent for iog us from the private R2 store into `local/iog/sessions/shared/us/`. Without a region: every region. A bundle that is there with the same size is skipped; `-- --dry-run` only lists. Needs the token of step 5. It prints the `bundles` and `trace` commands to read them |
 | `npm run review`, `trace` | Record what you read and checked, and what an emulator ran, as evidence; same options |
 | `npm run release iog` | Prepare a release with the version its milestones give, see below. `-- --dry-run` changes nothing in the end, but rewrites files while it runs |
 | `npm run release:versions` | Which version each game would get now, and why. Changes nothing |
@@ -169,6 +180,7 @@ local/terranigma/
   truth/<region>/                           the accepted extract, see above
   patches/<region>/                         graphics you are editing for a patch
   sources/  walkthrough/                    guides you saved, and what you or an AI made from them
+  sessions/                                 your .gmap bundles; sessions/shared/<region>/ those of players (bundles:fetch)
   plans/  specs/  reports/  scripts/  artifacts/
 ```
 

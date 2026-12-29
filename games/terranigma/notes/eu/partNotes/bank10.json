@@ -2,8 +2,9 @@
     "binary_100AFE": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
     "binary_107FFF": "1 bytes of $00.",
     "binary_10E0AE": "1 bytes of $D4.",
-    "follow_anims_10CD03": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: code_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
+    "follow_anims_10CD03": "Animation table of COP [Cop70], which makes this actor follow the one that $0DEA points at: follow_target_position_0DAC3D takes byte n from it (n: the direction of the step, 0 to 3, plus 0, 4 or 8 from byte_0DAED2 by the low four bits of the actor's animation $7F0008) and stores it as the new animation. Twelve bytes; the tables differ only in the last group.",
     "PlayerStandByFacing": "A script given to the player with GivePlayerScript: picks a standing animation by the player's facing (BranchOnPlayerFacing) and loops it, animation 0, 1, or 2 with and without the horizontal flip. Facing values: 0 down, 1 up, 2 left, 3 right (see BranchOnPlayerFacing).",
-    "text_10CF35": "A dialog start ([CmdC4:1][CmdC1] Big guy: Let's ...) without its end in this part. Not split yet.",
-    "word_100000": "Map metadata scripts, as word_1A8000."
+    "say_big_guy_lets_race_to_10CF35": "A dialog start ([CmdC4:1][CmdC1] Big guy: Let's ...) without its end in this part. Not split yet.",
+    "scene_map_scripts_100002": "Map scripts of bank $10, numbered from $0172: the MapMetaRun command lists that set up a scene, naming its music, graphics, palettes, blocks and room maps, with map_meta_control records that wait, branch or jump.",
+    "word_100000": "Map metadata scripts, as first_map_script_number_1A8000."
 }

@@ -1,6 +1,6 @@
 # COP family: Force move
 
-_Ops: `[AA]`, `[AB]`, `[AC]`, `[AD]`, `[AE]`, `[AF]`, `[B0]`, `[B1]`_ · _Source: [`cop_handlers_force_move.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)_
+_Ops: `[AA]`, `[AB]`, `[AC]`, `[AD]`, `[AE]`, `[AF]`, `[B0]`, `[B1]`_ · _Source: `cop_handlers_force_move.asm`_
 
 [← COP index](../README.md) · [Sprite staging](sprite_staging.md) · [Movement](movement.md)
 
@@ -50,7 +50,7 @@ These pair with `COP [53]` (`TickMove`) and with sprite staging (`$81`–`$87`) 
 
 - **Preferred name:** `StageMoveX`
 - **Aliases:** `StageForceMoveX`
-- **Handler:** `StageMoveX` @ [`cop_handlers_force_move.asm:22-33`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `StageMoveX` @ `cop_handlers_force_move.asm:22-33`
 - **Parameters:** `Byte` — X movement index (`regions/us/copdef.json`)
 - **Outcome:** Continue
 - **Usage count:** 60
@@ -99,7 +99,7 @@ Great Wall archer and Sand Fanger use repeated `StageMoveX` with different indic
 
 - **Preferred name:** `StageMoveY`
 - **Aliases:** `StageForceMoveY`
-- **Handler:** `StageMoveY` @ [`cop_handlers_force_move.asm:38-49`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `StageMoveY` @ `cop_handlers_force_move.asm:38-49`
 - **Parameters:** `Byte` Y index
 - **Outcome:** Continue
 - **Usage count:** 45
@@ -138,7 +138,7 @@ Less common alone than `$AA`; appears in vertical knockback setups alongside `$A
 
 - **Preferred name:** `StageMoveXY`
 - **Aliases:** `StageForceMoveXY`
-- **Handler:** `StageMoveXY` @ [`cop_handlers_force_move.asm:54-71`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `StageMoveXY` @ `cop_handlers_force_move.asm:54-71`
 - **Parameters:** `Byte` X index, `Byte` Y index
 - **Outcome:** Continue
 - **Usage count:** 42
@@ -188,7 +188,7 @@ Reset to idle drift: `COP [StageMoveXY] ( #00, #00 )` after an attack (`pyCC_mys
 
 - **Preferred name:** `SetMoveNegateX`
 - **Aliases:** `SetForceSW`
-- **Handler:** `SetMoveNegateX` @ [`cop_handlers_force_move.asm:76-94`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `SetMoveNegateX` @ `cop_handlers_force_move.asm:76-94`
 - **Parameters:** `Byte` — nonzero sets bit `$4000` on `$12`; `#00` clears it
 - **Outcome:** Continue
 - **Usage count:** 1
@@ -231,7 +231,7 @@ Child projectile init sets `$4000` manually in Eyesore spawn (`gw82_eyesore.asm`
 
 - **Preferred name:** `SetMoveNegateY`
 - **Aliases:** `SetForceNE`
-- **Handler:** `SetMoveNegateY` @ [`cop_handlers_force_move.asm:99-117`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `SetMoveNegateY` @ `cop_handlers_force_move.asm:99-117`
 - **Parameters:** `Byte` set/clear
 - **Outcome:** Continue
 - **Usage count:** 2
@@ -256,7 +256,7 @@ Paired with `$AD`/`$AF` where a script flips the sign of the staged Y or X delta
 
 - **Preferred name:** `SetMoveNegateXY`
 - **Aliases:** `SetForceBoth`
-- **Handler:** `SetMoveNegateXY` @ [`cop_handlers_force_move.asm:122-140`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `SetMoveNegateXY` @ `cop_handlers_force_move.asm:122-140`
 - **Parameters:** `Byte` set/clear
 - **Outcome:** Continue
 - **Usage count:** 6
@@ -288,7 +288,7 @@ Sets both negate bits (`$6000`), so the staged slide runs with both deltas rever
 
 - **Preferred name:** `ApplyMoveToChild`
 - **Aliases:** `ForceMoveLastChild`
-- **Handler:** `ApplyMoveToChild` @ [`cop_handlers_force_move.asm:145-164`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `ApplyMoveToChild` @ `cop_handlers_force_move.asm:145-164`
 - **Parameters:** `Byte` X index, `Byte` Y index
 - **Outcome:** Continue
 - **Usage count:** 16
@@ -343,7 +343,7 @@ Four facing branches use different `(X,Y)` index pairs (`#06,#00`, `#05,#00`, `#
 
 - **Preferred name:** `ReloadMoveChains`
 - **Aliases:** `ReloadForceMove`
-- **Handler:** `ReloadMoveChains` @ [`cop_handlers_force_move.asm:169-180`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm)
+- **Handler:** `ReloadMoveChains` @ `cop_handlers_force_move.asm:169-180`
 - **Parameters:** (none)
 - **Outcome:** Continue
 - **Usage count:** 25

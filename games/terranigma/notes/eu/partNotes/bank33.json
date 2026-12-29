@@ -8,10 +8,16 @@
     "motion_table_33CE5E": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
     "motion_table_33D0D2": "Motion table of COP [SetMotionTable] (#$FF, @this) in code_0DFCF1, in the layout of motion_table_33EA22: 20 entries of an X and a Y track offset (the first four empty), the head word $FFFF, then motion_steps_33D124 (each track one step of $0F or $15 frames, then $FFFF and its loop offset) and the final $FFFF. code_0DFCF1 picks the entry through motion_entry_ids_0DFD7C ($08 to $13).",
     "motion_table_33EA22": "Motion table of COP [SetMotionTable] (#$FF, @this): CopSetMotionTable stores its address in $7F0022/$7F0026 and its bank in $7F0024. Entry n (code_00BBE4, code_00B6F9, CopDEHandler) gives two offsets from the table start, of an X track and a Y track (0: none), copied to $7F0010/$7F0012 and kept in $7F0014/$7F0016 for a restart (PlayAnimationRepeat). Each frame code_00F31B steps both tracks and adds the delta to $7F0018 (X) and $7F001A (Y), negated when bit 14 / bit 15 of $0008 (the facing) is set.",
-    "word_33C458": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "sprite_anim_steps_3388A4": "Player frames of pair 6 in actor_sprite_sources, whose tiles are the strip at $31:E571.",
+    "sprite_anim_steps_339CCC": "Chosen by code_0DFF01 at the end of the enemy data bank, which gives these frames to the actor it sets up.",
+    "sprite_anim_steps_33A291": "Frames for two related routines of bank $06, code_06DCAE and code_06DD23, which pick the set before animating.",
+    "sprite_anim_steps_33BFE2": "code_06CCEF places an actor and gives it these frames; no spawn record names the set.",
+    "sprite_anim_steps_33C148": "Frames that sy_wanderer_07DEB4 sets for itself, kept apart from the common townspeople set.",
+    "sprite_anim_steps_33DBB5": "ActorPoseByPlayerFacing picks frames from here according to the direction the player faces.",
     "word_33C562": "$FFFF after the last track; nothing reads it.",
-    "word_33CE6A": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
     "word_33CF98": "$FFFF after the last track; nothing reads it.",
-    "word_33EA42": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
-    "word_33EAE4": "$FFFF after the last track; nothing reads it."
+    "word_33EAE4": "$FFFF after the last track; nothing reads it.",
+    "word_before_motion_steps_2_33CE6A": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_before_motion_steps_4_33C458": "The word before the first step of the first track (the track offset points here; it is never read as a step).",
+    "word_before_motion_steps_5_33EA42": "The word before the first step of the first track (the track offset points here; it is never read as a step)."
 }

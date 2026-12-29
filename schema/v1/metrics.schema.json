@@ -214,6 +214,11 @@
             "of": {
               "type": "integer",
               "minimum": 0
+            },
+            "parts": {
+              "description": "brainlord-F18: the parts (or asm files) that hold the labels Named counts as unnamed, lists.unnamed (2026-12-29; absent before)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
@@ -518,6 +523,11 @@
             "conflicts": {
               "type": "integer",
               "minimum": 0
+            },
+            "similar": {
+              "description": "Routines with a name of the base and other instructions that the Similar test of port takes as the same; not in conflicts (iog-F11, since 2026-12-29)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
@@ -665,6 +675,30 @@
           }
         },
         "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "similarToBase": {
+          "description": "The routines of agreement.similar, with where they part from the base and the share of the same bytes (iog-F11, since 2026-12-29)",
           "type": "array",
           "items": {
             "type": "object",
@@ -1034,6 +1068,48 @@
               "at",
               "bytes",
               "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unnamed": {
+          "description": "brainlord-F18: the labels Named counts as unnamed, grouped by the part that holds them (or their asm file), the most first; the first 100 (2026-12-29; absent before)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "labels": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "examples": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "name",
+              "labels",
+              "refs",
+              "examples"
             ],
             "additionalProperties": false
           }

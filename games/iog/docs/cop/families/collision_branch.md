@@ -1,6 +1,6 @@
 # COP family: Collision branch
 
-_Ops: `[13]`, `[14]`, `[15]`, `[16]`, `[17]`, `[18]`, `[1A]`, `[1B]`, `[1C]`, `[1D]`, `[1E]`, `[62]`_ · _Source: [`cop_handlers_collision.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm) (+ `[62]` in [`cop_handlers_actor_flags.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_flags.asm))_
+_Ops: `[13]`, `[14]`, `[15]`, `[16]`, `[17]`, `[18]`, `[1A]`, `[1B]`, `[1C]`, `[1D]`, `[1E]`, `[62]`_ · _Source: `cop_handlers_collision.asm` (+ `[62]` in `cop_handlers_actor_flags.asm`)_
 
 [← COP index](../README.md) · [Collision paint (write)](collision_paint.md)
 
@@ -21,7 +21,7 @@ Read-only probes of `$7FC000` that **conditionally branch** in COP scripts. Soli
 - **Solid branches** (`$13`–`$18`): branch when `TileCollisionQuery` result has **any bit in `$000F` set** (includes the `$000F` “blocked” sentinel).
 - **Directional solid ops** move the probe one tile (`±$10` pixels) from `$14`/`$16` on N/S/E/W; `[14]` uses signed tile offsets like paint op `[0D]`.
 - **Type branches** (`$1A`–`$1E`): branch when `(query result & $FF) == Type` operand (full byte compare after query).
-- **`[62]`** is **not** the same as `[1A]`: no `TileCollisionQuery` (no camera clamp / solid fallback), compares **`(byte & $0F) == Nibble`**, and branches on **match** or OOB. Handler lives in [`cop_handlers_actor_flags.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_flags.asm).
+- **`[62]`** is **not** the same as `[1A]`: no `TileCollisionQuery` (no camera clamp / solid fallback), compares **`(byte & $0F) == Nibble`**, and branches on **match** or OOB. Handler lives in `cop_handlers_actor_flags.asm`.
 - Opcode `$19` (`MusicAndText`) sits between `$18` and `$1A` in the dispatch table — it is audio, not collision.
 
 ### Runtime-verified paint versus probe agreement (B3)
@@ -64,7 +64,7 @@ So the `DEC` in `TileCollisionQuery` (tile row − 1, the same adjustment as `Pa
 
 - **Preferred name:** `BranchIfSolidHere`
 - **Aliases:** `BranchIfSolid`
-- **Handler:** `BranchIfSolidHere` @ [`cop_handlers_collision.asm:221-243`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidHere` @ `cop_handlers_collision.asm:221-243`
 - **Usage count:** 27
 
 ##### What it does
@@ -121,7 +121,7 @@ COP [BranchIfSolidHere] ( &code_0BBA54 )
 #### COP [14] — `BranchIfSolidOffset` (branch if offset tile blocked)
 
 - **Preferred name:** `BranchIfSolidOffset`
-- **Handler:** `BranchIfSolidOffset` @ [`cop_handlers_collision.asm:248-296`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidOffset` @ `cop_handlers_collision.asm:248-296`
 - **Usage count:** 160
 
 ##### What it does
@@ -167,7 +167,7 @@ COP [BranchIfSolidOffset] ( #00, #03, &code_0BBC1F )
 #### COP [15] — `BranchIfSolidNorth` (branch if tile north blocked)
 
 - **Preferred name:** `BranchIfSolidNorth`
-- **Handler:** `BranchIfSolidNorth` @ [`cop_handlers_collision.asm:301-325`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidNorth` @ `cop_handlers_collision.asm:301-325`
 - **Usage count:** 75
 
 ##### What it does
@@ -206,7 +206,7 @@ COP [BranchIfSolidNorth] ( &code_0BC632 )
 #### COP [16] — `BranchIfSolidSouth` (branch if tile south blocked)
 
 - **Preferred name:** `BranchIfSolidSouth`
-- **Handler:** `BranchIfSolidSouth` @ [`cop_handlers_collision.asm:330-354`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidSouth` @ `cop_handlers_collision.asm:330-354`
 - **Usage count:** 78
 
 ##### What it does
@@ -228,7 +228,7 @@ COP [BranchIfSolidSouth] ( &code_0BC60C )
 #### COP [17] — `BranchIfSolidWest` (branch if tile west blocked)
 
 - **Preferred name:** `BranchIfSolidWest`
-- **Handler:** `BranchIfSolidWest` @ [`cop_handlers_collision.asm:359-383`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidWest` @ `cop_handlers_collision.asm:359-383`
 - **Usage count:** 67
 
 ##### What it does
@@ -250,7 +250,7 @@ COP [BranchIfSolidWest] ( &code_0BC5D9 )
 #### COP [18] — `BranchIfSolidEast` (branch if tile east blocked)
 
 - **Preferred name:** `BranchIfSolidEast`
-- **Handler:** `BranchIfSolidEast` @ [`cop_handlers_collision.asm:388-412`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidEast` @ `cop_handlers_collision.asm:388-412`
 - **Usage count:** 71
 
 ##### What it does
@@ -273,7 +273,7 @@ COP [BranchIfSolidEast] ( &code_0BC5B3 )
 
 - **Preferred name:** `BranchIfSolidType`
 - **Aliases:** `BranchIfSolidType` (copdef / extracted scripts)
-- **Handler:** `BranchIfSolidType` @ [`cop_handlers_collision.asm:417-446`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidType` @ `cop_handlers_collision.asm:417-446`
 - **Usage count:** 9
 
 ##### What it does
@@ -326,7 +326,7 @@ Aura landing checks other types (`#04`) in `player_transition_handlers.asm`.
 
 - **Preferred name:** `BranchIfSolidTypeNorth`
 - **Aliases:** `BranchIfSolidTypeNorth`
-- **Handler:** `BranchIfSolidTypeNorth` @ [`cop_handlers_collision.asm:451-482`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidTypeNorth` @ `cop_handlers_collision.asm:451-482`
 - **Usage count:** 4
 
 ##### What it does
@@ -352,7 +352,7 @@ COP [BranchIfSolidTypeNorth] ( #00, &ShimmyTopCorner )
 
 - **Preferred name:** `BranchIfSolidTypeSouth`
 - **Aliases:** `BranchIfSolidTypeSouth`
-- **Handler:** `BranchIfSolidTypeSouth` @ [`cop_handlers_collision.asm:487-518`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidTypeSouth` @ `cop_handlers_collision.asm:487-518`
 - **Usage count:** 6
 
 ##### What it does
@@ -376,7 +376,7 @@ COP [BranchIfSolidTypeSouth] ( #08, &code_0BB939 )
 
 - **Preferred name:** `BranchIfSolidTypeWest`
 - **Aliases:** `BranchIfSolidTypeWest`
-- **Handler:** `BranchIfSolidTypeWest` @ [`cop_handlers_collision.asm:523-554`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidTypeWest` @ `cop_handlers_collision.asm:523-554`
 - **Usage count:** 4
 
 ##### What it does
@@ -402,7 +402,7 @@ COP [BranchIfSolidTypeWest] ( #00, &ShimmyLeftLoop )
 
 - **Preferred name:** `BranchIfSolidTypeEast`
 - **Aliases:** `BranchIfSolidTypeEast`
-- **Handler:** `BranchIfSolidTypeEast` @ [`cop_handlers_collision.asm:559-590`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `BranchIfSolidTypeEast` @ `cop_handlers_collision.asm:559-590`
 - **Usage count:** 4
 
 ##### What it does
@@ -426,7 +426,7 @@ COP [BranchIfSolidTypeEast] ( #00, &ShimmyRightLoop )
 
 - **Preferred name:** `BranchIfCollisionTypeEq`
 - **Aliases:** `BranchIfSolidNibbleNe`
-- **Handler:** `BranchIfCollisionTypeEq` @ [`cop_handlers_actor_flags.asm:77-119`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_flags.asm)
+- **Handler:** `BranchIfCollisionTypeEq` @ `cop_handlers_actor_flags.asm:77-119`
 - **Usage count:** 2
 
 ##### What it does

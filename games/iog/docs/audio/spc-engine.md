@@ -2,7 +2,7 @@
 
 _Comprehensive reverse-engineering documentation of the IoG N-SPC audio engine._
 
-**Engine binary:** 3,026 bytes uploaded to ARAM at boot from `spc_sound_engine` in [`spc_transfer.asm`](../../../../local/iog/extracted/us/system/engine/spc_transfer.asm).
+**Engine binary:** 3,026 bytes uploaded to ARAM at boot from `spc_sound_engine` in `spc_transfer.asm`.
 
 **Variant:** N-SPC (Nintendo SPC, Quintet-customized). Used by Quintet across the Soul Blazer trilogy (Soul Blazer, Illusion of Gaia, Terranigma).
 

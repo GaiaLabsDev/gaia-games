@@ -2,7 +2,7 @@
 
 **Bank:** `$00` (mirrored at `$80` for FastROM access)  
 **Address range:** `$008000`–`$0082DE`  
-**ASM file:** [`extracted/system/engine/system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)
+**ASM file:** `extracted/system/engine/system_core.asm`
 
 This page documents the CPU entry point, interrupt vector trampolines, one-time system initialization, the eternal main game loop, and the alternate per-frame update paths used during dialogue, text overlays, and music transitions. Together these routines form the backbone of Illusion of Gaia's runtime: everything else (actors, scenes, rendering) is invoked from here.
 
@@ -574,4 +574,4 @@ Preserves and restores processor flags with `PHP`/`PLP` so caller flag state is 
 
 ---
 
-*Source: [`extracted/system/engine/system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)*
+*Source: `extracted/system/engine/system_core.asm`*

@@ -2,6 +2,6 @@
   "format": 1,
   "game": "dkc",
   "region": "us",
-  "tools": null,
+  "tools": {"core":"633c5419","analysis":"3e7acea0"},
   "warnings": []
 }

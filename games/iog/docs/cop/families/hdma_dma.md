@@ -1,6 +1,6 @@
 # COP family: HDMA / DMA
 
-_Deep-audited ops: `[00]`, `[01]`, `[02]`, `[03]`_ · _Source: [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm)_
+_Deep-audited ops: `[00]`, `[01]`, `[02]`, `[03]`_ · _Source: `cop_handlers_hdma_dma.asm`_
 
 [← COP index](../README.md)
 
@@ -14,7 +14,7 @@ Low-level **HDMA channel registration** (indirect-table `[01]`, direct-table `[0
 - `$7F0006` (`spritesetPtr`) — Phase counter for `[00]` (incremented on every call; the sine window starts at `sineTableA + (counter AND $01FE)`; not a double buffer)
 - `$7F0008` — Amplitude byte for sine scaling in `[00]` (via `BuildSineLookupTable`)
 - `$7E8800`–`$7E8CFF` — Typical WRAM homes for `[00]` indirect headers + sine payload
-- `BuildSineLookupTable` — Internal in [`cop_handlers_effects.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_effects.asm); fills `$7E8900` / `$7E8B00` sine arrays
+- `BuildSineLookupTable` — Internal in `cop_handlers_effects.asm`; fills `$7E8900` / `$7E8B00` sine arrays
 - `SetupHdmaChannel_Indirect` / `SetupHdmaChannel_Direct` — Channel setup (`hdma_dma_spc.asm`)
 
 ## Family notes
@@ -40,7 +40,7 @@ Low-level **HDMA channel registration** (indirect-table `[01]`, direct-table `[0
 #### COP [00] — `GenHdmaSine` (build sine HDMA indirect table)
 
 - **Preferred name:** `GenHdmaSine`
-- **Handler:** `GenHdmaSine` @ [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm)
+- **Handler:** `GenHdmaSine` @ `cop_handlers_hdma_dma.asm`
 - **Usage count:** 2
 
 ##### What it does
@@ -92,7 +92,7 @@ COP [QueueHdma] ( $7E8800, #0F )    ; babel_tower/sine_hdma_ending_wave.asm:31-3
 #### COP [01] — `QueueHdma` (queue indirect HDMA)
 
 - **Preferred name:** `QueueHdma`
-- **Handler:** `QueueHdma` @ [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm)
+- **Handler:** `QueueHdma` @ `cop_handlers_hdma_dma.asm`
 - **Usage count:** 18
 
 ##### What it does
@@ -139,7 +139,7 @@ COP [QueueHdma] ( $7E8C00, #10 )           ; native_village_sine_hdma.asm (with 
 #### COP [02] — `QueueHdmaDirect` (queue direct-table HDMA)
 
 - **Preferred name:** `QueueHdmaDirect`
-- **Handler:** `QueueHdmaDirect` @ [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm)
+- **Handler:** `QueueHdmaDirect` @ `cop_handlers_hdma_dma.asm`
 - **Usage count:** 28
 
 ##### What it does
@@ -185,7 +185,7 @@ COP [QueueHdmaDirect] ( @inventory_bg3vofs_table, #12 ) ; system/inventory/inven
 #### COP [03] — `QueueHdmaChannel` (program one HDMA channel now)
 
 - **Preferred name:** `QueueHdmaChannel`
-- **Handler:** `QueueHdmaChannel` @ [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm)
+- **Handler:** `QueueHdmaChannel` @ `cop_handlers_hdma_dma.asm`
 - **Usage count:** 3
 
 ##### What it does

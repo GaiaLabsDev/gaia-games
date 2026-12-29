@@ -428,4 +428,4 @@ Per-handler detail and operand layouts: [`docs/cop/README.md`](../../cop/README.
   - the only dead item in this range is `OamFillConstant_unused` (and its caller-less routine `OamFillE0_unused`); the `$6E`–`$7F` gap and `cop_table_sentinel` are non-gameplay
   - register-state rows marked "caller assumption" or "inferred" are not enforced by `CopDispatch`; the "category" groupings are documentation-only
 
-*Source: [`extracted/system/engine/cop_dispatch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm), [`extracted/system/engine/system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)*
+*Source: `extracted/system/engine/cop_dispatch.asm`, `extracted/system/engine/system_core.asm`*

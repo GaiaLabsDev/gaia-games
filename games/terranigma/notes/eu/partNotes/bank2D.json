@@ -1,5 +1,7 @@
 {
     "binary_2D66C7": "128 bytes, mostly zeros with a few BGR555-like words ($7F36, $6545). Next to the palettes of this bank; no reader found.",
     "binary_2D6971": "143 bytes after palette_2D6951: a run of words that look like colours but start at an odd address ($F676 ... with bit 15 set read that way), zeros, then 02 00 05 00 ... 02 00 at the end. No reference to this range.",
-    "binary_2DFFFD": "The last 3 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+    "binary_2DFFFD": "The last 3 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
+    "sprite_anim_steps_2D8006": "A single actor in the second spawn table (actor_header_07979F, bank $07 scripts) draws from these few frames.",
+    "sprite_anim_steps_2DE914": "Frames that interrupts_engine selects for itself with SetSpriteSet, so they belong to an engine overlay rather than to a map actor."
 }

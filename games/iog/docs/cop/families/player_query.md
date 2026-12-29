@@ -1,6 +1,6 @@
 # COP family: Player query
 
-_Deep-audited ops: `[28]`, `[29]`, `[2A]`, `[2B]`, `[2C]`, `[2D]`, `[2E]`, `[2F]`, `[30]`, `[31]`, `[35]`, `[48]`, `[49]`_ · _Source: [`cop_handlers_player_query.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm), [`cop_handlers_actor_query.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_query.asm)_
+_Deep-audited ops: `[28]`, `[29]`, `[2A]`, `[2B]`, `[2C]`, `[2D]`, `[2E]`, `[2F]`, `[30]`, `[31]`, `[35]`, `[48]`, `[49]`_ · _Source: `cop_handlers_player_query.asm`, `cop_handlers_actor_query.asm`_
 
 [← COP index](../README.md)
 
@@ -62,7 +62,7 @@ Thirteen opcodes for **spatial and facing queries** against the player (or anoth
 
 #### COP [28] — `BranchIfPlayerAt` (exact player pixel match)
 
-- **Handler:** `BranchIfPlayerAt` → shared `loc_009105` @ [`cop_handlers_player_query.asm:143-188`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchIfPlayerAt` → shared `loc_009105` @ `cop_handlers_player_query.asm:143-188`
 - **Params:** `Word PosX`, `Word PosY`, `&Code`
 
 ##### What it does
@@ -108,7 +108,7 @@ Often paired with **`SetEntryHere`** / **`RTL`** polling loops so the actor wake
 
 #### COP [29] — `BranchIfActorAt` (exact position for scene actor)
 
-- **Handler:** `BranchIfActorAt` @ [`cop_handlers_player_query.asm:152-188`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchIfActorAt` @ `cop_handlers_player_query.asm:152-188`
 - **Params:** `Byte AcNum`, `Word PosX`, `Word PosY`, `&Code`
 
 ##### What it does
@@ -138,7 +138,7 @@ COP [BranchIfActorAt] ( #03, #$0258, #$0330, &code_05F6EB )
 
 #### COP [2A] — `BranchOnPlayerX` (3-way horizontal separation)
 
-- **Handler:** `BranchOnPlayerX` @ [`cop_handlers_player_query.asm:193-218`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchOnPlayerX` @ `cop_handlers_player_query.asm:193-218`
 - **Params:** `Word Dist`, `&Code West`, `&Code Here`, `&Code East` (handler slot order +2 / +4 / +6)
 
 ##### What it does
@@ -175,7 +175,7 @@ COP [BranchOnPlayerX] ( #$0000, &code_0BC3D5, &code_0BC3D5, &code_0BC3F6 )
 
 #### COP [2B] — `BranchOnPlayerY` (3-way vertical separation)
 
-- **Handler:** `BranchOnPlayerY` @ [`cop_handlers_player_query.asm:223-248`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchOnPlayerY` @ `cop_handlers_player_query.asm:223-248`
 - **Params:** `Word Dist`, `&Code North`, `&Code Here`, `&Code South`
 
 ##### What it does
@@ -203,7 +203,7 @@ COP [BranchOnPlayerY] ( #$0000, &code_0BC421, &code_0BC421, &code_0BC443 )
 
 #### COP [2C] — `BranchNearerAxis` (chase on closer axis)
 
-- **Handler:** `BranchNearerAxis` @ [`cop_handlers_player_query.asm:253-286`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchNearerAxis` @ `cop_handlers_player_query.asm:253-286`
 - **Params:** `&Code NearY`, `&Code NearX`
 
 ##### What it does
@@ -234,7 +234,7 @@ Same structure in **`awB0_zombie.asm`**, **`awB1_gorgon.asm`**, **`mtA0_acid_spi
 
 #### COP [2D] — `DirToPlayer` (8-way octant to player)
 
-- **Handler:** `DirToPlayer` @ [`cop_handlers_player_query.asm:291-302`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `DirToPlayer` @ `cop_handlers_player_query.asm:291-302`
 - **Params:** none
 - **Returns:** **`A = 0..7`** octant (N, NE, E, SE, S, SW, W, NW per `ComputeDirectionToPlayer`)
 
@@ -266,7 +266,7 @@ Enemies store octant in scratch then **`SwitchCase`** into directional attack/mo
 
 #### COP [2E] — `DirToPlayerFrom` (8-way from offset point)
 
-- **Handler:** `DirToPlayerFrom` @ [`cop_handlers_player_query.asm:392-421`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `DirToPlayerFrom` @ `cop_handlers_player_query.asm:392-421`
 - **Params:** signed **`Byte OffX`**, **`Byte OffY`**
 
 ##### What it does
@@ -288,7 +288,7 @@ Sign-extend offsets, add to actor position, then **`ComputeDirectionToPlayer`**.
 
 #### COP [2F] — `BranchIfDirToPlayer` (branch on octant match)
 
-- **Handler:** `BranchIfDirToPlayer` @ [`cop_handlers_player_query.asm:426-452`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchIfDirToPlayer` @ `cop_handlers_player_query.asm:426-452`
 - **Params:** `Byte Dir`, `&Code`
 - **Uses:** 0 (no extracted symbolic call sites)
 
@@ -311,7 +311,7 @@ No **`COP [BranchIfDirToPlayer]`** in current extracted ASM; prefer **`$2D` + `S
 
 #### COP [30] — `BranchIfDirToPlayerFrom` (octant from offset)
 
-- **Handler:** `BranchIfDirToPlayerFrom` @ [`cop_handlers_player_query.asm:457-501`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchIfDirToPlayerFrom` @ `cop_handlers_player_query.asm:457-501`
 - **Params:** `Byte OffX`, `Byte OffY`, `Byte Dir`, `&Code`
 
 ##### What it does
@@ -343,7 +343,7 @@ COP [BranchIfDirToPlayerFrom] ( #00, #F0, #03, &code_0A818E )
 
 #### COP [31] — `BranchOnPlayerFacing` (4-way player facing dispatch)
 
-- **Handler:** `BranchOnPlayerFacing` @ [`cop_handlers_player_query.asm:506-542`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm)
+- **Handler:** `BranchOnPlayerFacing` @ `cop_handlers_player_query.asm:506-542`
 - **Params:** four **`&Code`**: **South, North, West, East** (for **`GetPlayerFacing`** 0–3)
 
 ##### What it does
@@ -381,7 +381,7 @@ Contrast: **`GetPlayerFacing`** in **`player_character.asm`** feeds a **14×7 id
 
 #### COP [35] — `CardinalToPlayer` (dominant cardinal toward player)
 
-- **Handler:** `CardinalToPlayer` @ [`cop_handlers_player_query.asm:309-377`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm) + epilogue **`CardinalToPlayer_Exit`**
+- **Handler:** `CardinalToPlayer` @ `cop_handlers_player_query.asm:309-377` + epilogue **`CardinalToPlayer_Exit`**
 - **Params:** none
 - **Returns:** **`A = 0 N, 1 E, 2 S, 3 W`** (dominant axis by |Δ|)
 
@@ -411,7 +411,7 @@ Often followed by **`StageSpriteMove*`** or **`SwitchCase`**.
 
 #### COP [48] — `GetPlayerFacing` (query facing, no branch)
 
-- **Handler:** `GetPlayerFacing` @ [`cop_handlers_actor_query.asm:205-211`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_query.asm)
+- **Handler:** `GetPlayerFacing` @ `cop_handlers_actor_query.asm:205-211`
 - **Params:** none
 - **Returns:** **`A = 0 S, 1 N, 2 W, 3 E`**
 
@@ -455,7 +455,7 @@ Native **`JSL GetPlayerFacingDirection`** also appears in **`great_wall/gw82_arc
 
 #### COP [49] — `BranchIfBodyNe` (branch if player form ≠ expected)
 
-- **Handler:** `BranchIfBodyNe` @ [`cop_handlers_actor_query.asm:216-235`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_query.asm)
+- **Handler:** `BranchIfBodyNe` @ `cop_handlers_actor_query.asm:216-235`
 - **Params:** `Byte Body`, `&Code` — **Body** 0=Will, 1=Freedan, 2=Shadow
 
 ##### What it does

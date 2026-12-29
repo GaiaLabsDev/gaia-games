@@ -1,7 +1,7 @@
 {
-    "binary_048002": "The text \" dboot ver1.03r\" (ASCII, 16 bytes): the name and version of the sound driver interface. SoundCall jumps over it; no code reads it.",
     "sound_call_functions": "Jump table of the sound calls, SoundFn00Reset, SoundFn01Start, SoundFn02SetSend, SoundFn03Command and on, 27 entries; SoundCallDispatch jumps to the function in A.",
     "sound_header": "Header of the sound data: pointers to the sound sets, the instruments, the sample table, the sound driver, the sound effect table and the song table. SoundPackageFind reads it to find what to send to the sound chip.",
+    "sound_interface_version_text": "The text \" dboot ver1.03r\" (ASCII, 16 bytes): the name and version of the sound driver interface. SoundCall jumps over it; no code reads it.",
     "SoundCall": "Entry point of the sound upload code for other banks: the caller puts a function number in A and calls it with JSL; it branches to SoundCallDispatch, which runs that function of sound_call_functions.",
     "SoundCallDispatch": "Keeps all registers, sets direct page $1F00 and the data bank, and jumps to function A of sound_call_functions. Each function ends at SoundCallEnd.",
     "SoundCallEnd": "Common end of the sound functions (SoundFn00Reset and the others): takes back the direct page, data bank and processor flags that the call kept, and returns to the caller.",

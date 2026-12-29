@@ -5,22 +5,22 @@
 > What sits where in video memory, which DMA channel carries what and when, how the map reaches the tilemaps while the camera moves, where the 256 colours are staged and who writes them, and how the four HDMA channels of the queue give the game its water waves, gradients, split screens and the circle windows of the souls.
 
 **Source:**
-[`engine_vblank_nmi.asm`](../../../../local/blazer/extracted/us/system/engine_vblank_nmi.asm) (the transfer routines of `HandleVBlank`) ·
-[`lib_system_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_system_helpers.asm) (`ResetHdmaQueue`, `QueueHdmaIndirect`, `QueueHdmaDirect`, `HdmaDmapByRegister`, the NMI switches, `ApplyBootPpuLayout`) ·
-[`lib_hdma_window_effects.asm`](../../../../local/blazer/extracted/us/library/lib_hdma_window_effects.asm) (`QueueBg3ScrollHdma`, the four soul effects, `BuildSoulOrbCircleWindow`) ·
-[`lib_map_scroll_and_redraw.asm`](../../../../local/blazer/extracted/us/library/lib_map_scroll_and_redraw.asm) (strip records, `UploadScrollStrips`, `StepSweepRedraw`) ·
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) (`LoadSceneGraphics`, `LoadScenePalette`, `LoadMode7Map`, `ApplySceneProfile`) ·
-[`lib_scene_profile_data.asm`](../../../../local/blazer/extracted/us/library/lib_scene_profile_data.asm) ·
-[`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) ·
-[`lib_menu_screen_setup.asm`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) ·
-[`lib_menus.asm`](../../../../local/blazer/extracted/us/library/lib_menus.asm) (`OpenEquipmentMenu`, `SaveCgramBuffer`, `RestoreCgramBuffer`) ·
-[`data_menu_palettes_and_groups.asm`](../../../../local/blazer/extracted/us/system/data_menu_palettes_and_groups.asm) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`LoadBootGraphicsBuffers`, `RunIrisTransition`, `InitSceneState`) ·
-[`data_iris_and_icon_tiles.asm`](../../../../local/blazer/extracted/us/system/data_iris_and_icon_tiles.asm) ·
-[`engine_title_file_select.asm`](../../../../local/blazer/extracted/us/system/engine_title_file_select.asm) (the Mode 7 hook) ·
-[`gv_front_end.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) (title split, ending bands, colour ramps) ·
-[`lib_animation.asm`](../../../../local/blazer/extracted/us/library/lib_animation.asm) and [`data_anim_palette_cycles.asm`](../../../../local/blazer/extracted/us/system/data_anim_palette_cycles.asm) (colour stepper) ·
-[`lib_text_render.asm`](../../../../local/blazer/extracted/us/library/lib_text_render.asm) (`DrawGaugeBar`) ·
+`engine_vblank_nmi.asm` (the transfer routines of `HandleVBlank`) ·
+`lib_system_helpers.asm` (`ResetHdmaQueue`, `QueueHdmaIndirect`, `QueueHdmaDirect`, `HdmaDmapByRegister`, the NMI switches, `ApplyBootPpuLayout`) ·
+`lib_hdma_window_effects.asm` (`QueueBg3ScrollHdma`, the four soul effects, `BuildSoulOrbCircleWindow`) ·
+`lib_map_scroll_and_redraw.asm` (strip records, `UploadScrollStrips`, `StepSweepRedraw`) ·
+`lib_scene_asset_loader.asm` (`LoadSceneGraphics`, `LoadScenePalette`, `LoadMode7Map`, `ApplySceneProfile`) ·
+`lib_scene_profile_data.asm` ·
+`data_scene_asset_lists.asm` ·
+`lib_menu_screen_setup.asm` ·
+`lib_menus.asm` (`OpenEquipmentMenu`, `SaveCgramBuffer`, `RestoreCgramBuffer`) ·
+`data_menu_palettes_and_groups.asm` ·
+`lib_boot_and_scene_init.asm` (`LoadBootGraphicsBuffers`, `RunIrisTransition`, `InitSceneState`) ·
+`data_iris_and_icon_tiles.asm` ·
+`engine_title_file_select.asm` (the Mode 7 hook) ·
+`gv_front_end.asm` (title split, ending bands, colour ramps) ·
+`lib_animation.asm` and `data_anim_palette_cycles.asm` (colour stepper) ·
+`lib_text_render.asm` (`DrawGaugeBar`) ·
 the HDMA actors of the worlds (listed in the catalogue below)
 
 ---
@@ -45,7 +45,7 @@ flowchart LR
 
 Three families of writers share VRAM: the **loaders** (screen blanked, NMI off, no timing limit: `LoadSceneAssets`, the menu loaders), the **NMI** (a fixed budget per vblank: BG3 page, strips, hero tiles, one animated strip, the write queue) and **HDMA** (no VRAM at all: it rewrites PPU registers line by line). Colours have one staging area, the CGRAM buffer at `$7F:0000`, which the NMI sends whole every frame, so any code can change a colour by storing a word.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). VRAM addresses are word addresses. Hardware facts (DMA and HDMA modes, window and colour-math registers) are the standard SNES ones: [SFC wiki registers](https://wiki.superfamicom.org/registers) and [fullsnes](https://problemkaputt.de/fullsnes.htm).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). VRAM addresses are word addresses. Hardware facts (DMA and HDMA modes, window and colour-math registers) are the standard SNES ones: [SFC wiki registers](https://wiki.superfamicom.org/registers) and [fullsnes](https://problemkaputt.de/fullsnes.htm).
 
 **Related:** [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [scene-area-warp-loading.md](scene-area-warp-loading.md) · [sprites-oam-animation.md](sprites-oam-animation.md) · [wram-memory-map.md](../wram-memory-map.md)
 

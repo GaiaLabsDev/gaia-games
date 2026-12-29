@@ -1,9 +1,6 @@
 {
     "system": {
         "": {
-            "demoinput_015000": {"start":86016,"end":88576,"type":"DemoInput"},
-            "demoinput_015A00": {"start":88576,"end":91136,"type":"DemoInput"},
-            "demoinput_016400": {"start":91136,"end":93696,"type":"DemoInput"},
             "spritegfx_040000": {"start":262144,"end":263168,"type":"BitmapRaw"},
             "spritegfx_040400": {"start":263168,"end":264192,"type":"BitmapRaw"},
             "sample_00": {"start":302014,"end":303508,"type":"Sample","upper":true,"split":true},
@@ -253,7 +250,10 @@
             "worn_armor_gfx": {"start":534016,"end":540160,"type":"BitmapRaw"},
             "effects_gfx": {"start":589824,"end":599040,"type":"BitmapRaw"},
             "drop_items_gfx": {"start":648192,"end":649216,"type":"BitmapRaw"},
-            "enemy_54_gfx": {"start":1205248,"end":1209344,"type":"BitmapRaw"}
+            "enemy_54_gfx": {"start":1205248,"end":1209344,"type":"BitmapRaw"},
+            "attract_demo_input_1": {"start":86016,"end":88576,"type":"DemoInput"},
+            "attract_demo_input_2": {"start":88576,"end":91136,"type":"DemoInput"},
+            "attract_demo_input_3": {"start":91136,"end":93696,"type":"DemoInput"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},

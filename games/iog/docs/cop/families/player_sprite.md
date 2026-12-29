@@ -1,6 +1,6 @@
 # COP family: Player sprite
 
-_Deep-audited ops: `[8E]`, `[8F]`, `[90]`, `[91]`, `[92]`, `[93]`, `[94]`, `[95]`, `[96]`, `[97]`, `[98]`_ · _Source: [`cop_handlers_player_sprite.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)_
+_Deep-audited ops: `[8E]`, `[8F]`, `[90]`, `[91]`, `[92]`, `[93]`, `[94]`, `[95]`, `[96]`, `[97]`, `[98]`_ · _Source: `cop_handlers_player_sprite.asm`_
 
 [← COP index](../README.md)
 
@@ -61,7 +61,7 @@ Eleven opcodes for **Will / Freedan / Shadow** sprite staging, axis movement set
 
 - **Preferred name:** `SetPlayerSpriteDirect`
 - **Aliases:** `SetPlayerBodySprite`
-- **Handler:** `SetPlayerSpriteDirect` @ [`cop_handlers_player_sprite.asm:29-53`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `SetPlayerSpriteDirect` @ `cop_handlers_player_sprite.asm:29-53`
 - **Pairs with:** Form-specific idle/walk scripts that must force a **raw** `body_table` row (credits poses, Freedan reveal, Dark Gaia sequences)
 
 ##### What it does (exact semantics)
@@ -115,7 +115,7 @@ COP [SetPlayerSpriteDirect] ( #04 )
 
 - **Preferred name:** `StagePlayerSprite` (copdef) / handler `StagePlayerSprite`
 - **Aliases:** (none common)
-- **Handler:** `StagePlayerSprite` @ [`cop_handlers_player_sprite.asm:58-72`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerSprite` @ `cop_handlers_player_sprite.asm:58-72`
 - **Params:** `Byte Anim` — animation index stored to **`$28`**, `$2A` cleared
 
 ##### What it does
@@ -149,7 +149,7 @@ IdleStandSouthFlagged {
 
 #### COP [90] — `StagePlayerMoveX` (stage + X axis duration)
 
-- **Handler:** `StagePlayerMoveX` @ [`cop_handlers_player_sprite.asm:77-97`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerMoveX` @ `cop_handlers_player_sprite.asm:77-97`
 - **Params:** `Byte Anim`, `Byte XStep` → `moveXAlt`, `$2C` via `AnimFrameLookup`
 
 ##### What it does
@@ -181,7 +181,7 @@ loc_09E026:
 
 #### COP [91] — `StagePlayerMoveY` (stage + Y axis duration)
 
-- **Handler:** `StagePlayerMoveY` @ [`cop_handlers_player_sprite.asm:102-122`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerMoveY` @ `cop_handlers_player_sprite.asm:102-122`
 - **Params:** `Byte Anim`, `Byte YStep` → `moveYAlt`, **`$2E`**
 
 ##### What it does
@@ -214,7 +214,7 @@ COP [AnimOnce]
 
 #### COP [92] — `StagePlayerMoveXY` (stage + both axes)
 
-- **Handler:** `StagePlayerMoveXY` @ [`cop_handlers_player_sprite.asm:127-153`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerMoveXY` @ `cop_handlers_player_sprite.asm:127-153`
 - **Params:** `Byte Anim`, `Byte XStep`, `Byte YStep`
 
 ##### What it does
@@ -248,7 +248,7 @@ COP [AnimOnce]
 
 - **Preferred name:** `RunPlayerAnim`
 - **Aliases:** `AnimPlayerOnce`
-- **Handler:** `RunPlayerAnim` @ [`cop_handlers_player_sprite.asm:158-173`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `RunPlayerAnim` @ `cop_handlers_player_sprite.asm:158-173`
 - **Outcome:** **Halt** — yields **`RTL`** until `UpdateActorAnimation` reports complete (carry set)
 
 ##### What it does
@@ -298,7 +298,7 @@ Pair with **`StagePlayerSprFromDP`** or any stage op that sets `$28` before the 
 #### COP [94] — `StagePlayerSprWall` (XY stage + save wall type)
 
 - **Aliases:** `StagePlayerMoveXYWall`
-- **Handler:** `StagePlayerSprWall` @ [`cop_handlers_player_sprite.asm:178-208`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerSprWall` @ `cop_handlers_player_sprite.asm:178-208`
 - **Params:** `Byte Anim`, `Byte XStep`, `Byte YStep`, **`Byte WallType`**
 
 ##### What it does
@@ -331,7 +331,7 @@ See **`$96`–`$98`** for probe geometry.
 #### COP [95] — `StagePlayerSprFromDP` (stage anim from DP `$0000`)
 
 - **Aliases:** `StagePlayerSpriteFromBank` (misleading legacy name)
-- **Handler:** `StagePlayerSprFromDP` @ [`cop_handlers_player_sprite.asm:213-226`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `StagePlayerSprFromDP` @ `cop_handlers_player_sprite.asm:213-226`
 
 ##### What it does
 
@@ -362,7 +362,7 @@ Same pattern for all four `ForcedWalk*` handlers (8× **`StagePlayerSprFromDP`**
 #### COP [96] — `WallAnimHere` (wall type at feet + joypad gate)
 
 - **Aliases:** `WallCheckCurrent`
-- **Handler:** `WallAnimHere` @ [`cop_handlers_player_sprite.asm:231-272`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `WallAnimHere` @ `cop_handlers_player_sprite.asm:231-272`
 - **Params:** **`Word JoyMask`** — compared to **`joypadCurrent` (`$0656`)**
 - **Outcome:** Skip anim ( **`RTI`**, continue script) if mask mismatch, misaligned, or wrong tile; **`RTL`** while anim runs; set **`$10` bit `$0004`** on blocked `$F0` / type `$0F`
 
@@ -391,7 +391,7 @@ Used inside **player wall-slide / ice ramp** loops together with **`$94`**. Oper
 #### COP [97] — `WallAnimNorth` (probe one tile north)
 
 - **Aliases:** `WallCheckNorth`
-- **Handler:** `WallAnimNorth` @ [`cop_handlers_player_sprite.asm:277-320`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `WallAnimNorth` @ `cop_handlers_player_sprite.asm:277-320`
 - **Params:** `Word JoyMask`
 
 ##### What it does
@@ -414,7 +414,7 @@ East/west movement through **north-wall columns** (`player_move_east.asm` docume
 #### COP [98] — `WallAnimSouth` (probe one tile south)
 
 - **Aliases:** `WallCheckSouth`
-- **Handler:** `WallAnimSouth` @ [`cop_handlers_player_sprite.asm:325-368`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm)
+- **Handler:** `WallAnimSouth` @ `cop_handlers_player_sprite.asm:325-368`
 - **Params:** `Word JoyMask`
 
 ##### What it does

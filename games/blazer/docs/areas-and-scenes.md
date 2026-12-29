@@ -28,7 +28,7 @@ The asset files of an area are in `extracted/<area>/` (a different folder from t
 | `magridds_castle` | King Magridd's Castle | [worlds/magridds_castle.md](worlds/magridds_castle.md) | 07-king-magridds-castle.md | `MetaMagriddsCastle` |
 | `world_of_evil` | World of Evil | [worlds/world_of_evil.md](worlds/world_of_evil.md) | 08-world-of-evil.md | `MetaWorldOfEvil` |
 
-The meta lists are in [`WorldMetaPointers.asm`](../../../local/blazer/extracted/us/system/WorldMetaPointers.asm). Up Above, the title and the
+The meta lists are in `WorldMetaPointers.asm`. Up Above, the title and the
 front end are filed under Grass Valley (`front_end/`, `up_above/`); the Master's shrine event of the last world is
 filed under World of Evil.
 
@@ -71,13 +71,13 @@ Open: Up Above locations `0F`..`13` have no name string (OQ-I001-6 in [open ques
 
 | Scene (`area/scene`) | Scene key | Boss | Boss file | World |
 |---|---|---|---|---|
-| `03/06` | `leos_paintings/metal_mantis` | Metal Mantis | [`gv_boss_metal_mantis`](../../../local/blazer/extracted/us/grass_valley/leos_paintings/gv_boss_metal_mantis.asm) | [Grass Valley](worlds/grass_valley.md) |
-| `05/0A` | `lostside_marsh/statue_tomb` | Light, Water and Fire Statues | [`gw_boss_light_water_fire_statues`](../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_boss_light_water_fire_statues.asm) | [Greenwood](worlds/greenwood.md) |
-| `09/01` | `ghost_ship/ship` | Floating Skull | [`se_boss_floating_skull`](../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm) | [St. Elles](worlds/st_elles.md) |
-| `0B/07` | `mountain_of_souls_dungeon/poseidon` | Poseidon | [`ms_boss_poseidon`](../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm) | [Mountain of Souls](worlds/mountain_of_souls.md) |
-| `0E/04` | `laboratory_dungeon/tin_doll` | Tin Doll | [`ll_boss_tin_doll`](../../../local/blazer/extracted/us/leos_lab/laboratory_dungeon/ll_boss_tin_doll.asm) | [Leo's Lab](worlds/leos_lab.md) |
-| `13/02` | `airship_dock/deck` | Demon Falcon | [`mc_boss_demon_falcon`](../../../local/blazer/extracted/us/magridds_castle/airship_dock/mc_boss_demon_falcon.asm) | [Magridd's Castle](worlds/magridds_castle.md) |
-| `15/01` | `deathtolls_shrine/shrine` | Deathtoll the Mage | [`we_deathtolls_shrine_actors`](../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_deathtolls_shrine_actors.asm) | [World of Evil](worlds/world_of_evil.md) |
+| `03/06` | `leos_paintings/metal_mantis` | Metal Mantis | `gv_boss_metal_mantis` | [Grass Valley](worlds/grass_valley.md) |
+| `05/0A` | `lostside_marsh/statue_tomb` | Light, Water and Fire Statues | `gw_boss_light_water_fire_statues` | [Greenwood](worlds/greenwood.md) |
+| `09/01` | `ghost_ship/ship` | Floating Skull | `se_boss_floating_skull` | [St. Elles](worlds/st_elles.md) |
+| `0B/07` | `mountain_of_souls_dungeon/poseidon` | Poseidon | `ms_boss_poseidon` | [Mountain of Souls](worlds/mountain_of_souls.md) |
+| `0E/04` | `laboratory_dungeon/tin_doll` | Tin Doll | `ll_boss_tin_doll` | [Leo's Lab](worlds/leos_lab.md) |
+| `13/02` | `airship_dock/deck` | Demon Falcon | `mc_boss_demon_falcon` | [Magridd's Castle](worlds/magridds_castle.md) |
+| `15/01` | `deathtolls_shrine/shrine` | Deathtoll the Mage | `we_deathtolls_shrine_actors` | [World of Evil](worlds/world_of_evil.md) |
 | `15/02` | `deathtolls_shrine/battle` | Deathtoll the Demon | same file | [World of Evil](worlds/world_of_evil.md) |
 
 The boss HP values of the ROM differ from the bestiary for five of the eight bosses (OQ-I004-1, see

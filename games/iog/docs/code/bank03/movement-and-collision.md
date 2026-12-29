@@ -11,8 +11,8 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| tile_collision_physics | `$03D1F5`–`$03D7E7` | [tile_collision_physics.asm](../../../../../local/iog/extracted/us/system/engine/tile_collision_physics.asm) |
-| combat_collision | `$03BB85`–`$03C5FF` | [combat_collision.asm](../../../../../local/iog/extracted/us/system/engine/combat_collision.asm) |
+| tile_collision_physics | `$03D1F5`–`$03D7E7` | `tile_collision_physics.asm` |
+| combat_collision | `$03BB85`–`$03C5FF` | `combat_collision.asm` |
 
 ## Overview
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ## tile_collision_physics — `$03D1F5`–`$03D7E7`
 
-Source: [tile_collision_physics.asm](../../../../../local/iog/extracted/us/system/engine/tile_collision_physics.asm)
+Source: `tile_collision_physics.asm`
 
 ### Movement entry points
 
@@ -231,7 +231,7 @@ X snap before testing Y, which can affect the exact contact point.
 
 ## combat_collision — `$03BB85`–`$03C5FF`
 
-Source: [combat_collision.asm](../../../../../local/iog/extracted/us/system/engine/combat_collision.asm)
+Source: `combat_collision.asm`
 
 ### Pipeline overview
 

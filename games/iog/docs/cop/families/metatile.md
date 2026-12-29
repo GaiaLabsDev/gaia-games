@@ -1,6 +1,6 @@
 # COP family: Metatile / world map draw
 
-_Ops: `[4B]`, `[4C]`, `[4D]`, `[4E]`_ · _Source: [`cop_handlers_metatile.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm)_
+_Ops: `[4B]`, `[4C]`, `[4D]`, `[4E]`_ · _Source: `cop_handlers_metatile.asm`_
 
 [← COP index](../README.md)
 
@@ -45,7 +45,7 @@ Map mutation from scripts: paint one metatile at fixed or actor coordinates, or 
 #### COP [4B] — `DrawMetatileAbs` (tile X/Y + metatile)
 
 - **Confidence:** high
-- **Handler:** `DrawMetatileAbs` @ [`cop_handlers_metatile.asm:39-80`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm)
+- **Handler:** `DrawMetatileAbs` @ `cop_handlers_metatile.asm:39-80`
 - **Parameters:** `Byte tileX`, `Byte tileY`, `Byte metatileId`
 - **Usage count:** 24
 
@@ -100,7 +100,7 @@ COP [DrawMetatileAbs] ( #06, #06, #87 )
 #### COP [4C] — `DrawMetatileHere` (metatile at actor cell)
 
 - **Confidence:** high
-- **Handler:** `DrawMetatileHere` @ [`cop_handlers_metatile.asm:85-122`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm)
+- **Handler:** `DrawMetatileHere` @ `cop_handlers_metatile.asm:85-122`
 - **Parameters:** `Byte metatileId`
 - **Usage count:** 8
 
@@ -143,7 +143,7 @@ COP [DrawMetatileHere] ( #E9 )
 #### COP [4D] — `DrawMetatileStream` (3-byte record stream)
 
 - **Confidence:** high
-- **Handler:** `DrawMetatileStream` @ [`cop_handlers_metatile.asm:127-195`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm)
+- **Handler:** `DrawMetatileStream` @ `cop_handlers_metatile.asm:127-195`
 - **Parameters:** `Word streamOffset` (script-bank data)
 - **Usage count:** 48
 
@@ -191,7 +191,7 @@ Generic one-tile-per-frame painters (no shipped script sites in vanilla `extract
 #### COP [4E] — `DrawMetatileStreamDelay` (4-byte record stream)
 
 - **Confidence:** high
-- **Handler:** `DrawMetatileStreamDelay` @ [`cop_handlers_metatile.asm:200-270`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm)
+- **Handler:** `DrawMetatileStreamDelay` @ `cop_handlers_metatile.asm:200-270`
 - **Parameters:** `Word streamOffset`
 - **Usage count:** 48
 

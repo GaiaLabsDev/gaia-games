@@ -5,15 +5,15 @@
 > How one `COP [id] ( operands )` inside an actor script becomes a call to one of 108 handlers, how a handler reads its operands, and which of seven exits sends the script on, skips operands, jumps, waits or yields; plus the shared helpers behind the handlers and the sibling `BRK #n` sound request.
 
 **Source:**
-[`cop_dispatch.asm`](../../../../local/blazer/extracted/us/system/cop_dispatch.asm) (`HandleCop`, `HandleBrk`, the three command tables) ·
-[`cop_core.asm`](../../../../local/blazer/extracted/us/system/cop_core.asm) (the exit chain, the shared helpers, `CopB2_SpawnBeforeRelative`) ·
-[`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) ·
-[`cop_conditions.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_conditions.asm) ·
-[`cop_actor_fields_animation.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) ·
-[`cop_tiles_spawn_kill.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) ·
+`cop_dispatch.asm` (`HandleCop`, `HandleBrk`, the three command tables) ·
+`cop_core.asm` (the exit chain, the shared helpers, `CopB2_SpawnBeforeRelative`) ·
+`cop_script_flow_flags.asm` ·
+`cop_items_stats_text.asm` ·
+`cop_conditions.asm` ·
+`cop_actor_fields_animation.asm` ·
+`cop_tiles_spawn_kill.asm` ·
 [`copdef.json`](../../regions/us/copdef.json) (operand schema) ·
-[`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm) (the worked example)
+`gv_village_houses_actors.asm` (the worked example)
 
 ---
 
@@ -47,16 +47,16 @@ The 108 handlers sit in six files, one per family:
 
 | File | Handlers | Command sites | Subject |
 |------|---------:|--------------:|---------|
-| [`cop_script_flow_flags`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) | 19 | 2,076 | loops, yields, waits on event flags, switches, scene change, random numbers, music loading |
-| [`cop_items_stats_text`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) | 14 | 840 | text boxes, choice menus, items, Gems, EXP, HP |
-| [`cop_conditions`](../../../../local/blazer/extracted/us/cop_handlers/cop_conditions.asm) | 15 | 639 | jumps on the position of actors and of the player, on-screen waits |
-| [`cop_actor_fields_animation`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) | 39 | 5,964 | position, animation, flips, draw order, palette, player visibility |
-| [`cop_tiles_spawn_kill`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) | 20 | 1,392 | tile map blocking and probes, spawning, killing |
-| [`cop_core`](../../../../local/blazer/extracted/us/system/cop_core.asm) | 1 (`CopB2_SpawnBeforeRelative`) | 114 | the handler that sits in front of the exit chain |
+| `cop_script_flow_flags` | 19 | 2,076 | loops, yields, waits on event flags, switches, scene change, random numbers, music loading |
+| `cop_items_stats_text` | 14 | 840 | text boxes, choice menus, items, Gems, EXP, HP |
+| `cop_conditions` | 15 | 639 | jumps on the position of actors and of the player, on-screen waits |
+| `cop_actor_fields_animation` | 39 | 5,964 | position, animation, flips, draw order, palette, player visibility |
+| `cop_tiles_spawn_kill` | 20 | 1,392 | tile map blocking and probes, spawning, killing |
+| `cop_core` | 1 (`CopB2_SpawnBeforeRelative`) | 114 | the handler that sits in front of the exit chain |
 
 More than half of all command sites (5,964 of 11,025) are the animation family; `Cop80_SetAnimation` plus `Cop82_WaitAnimationDone` alone are 3,237 sites.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own.
 
 **Related:** [cop/index.md](../cop/index.md) · [actor-system.md](actor-system.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [wram-memory-map.md](../wram-memory-map.md)
 
@@ -70,9 +70,7 @@ All of it is in bank `$00`.
 |---------|------|-------------|
 | `$00:D5FC` | `HandleBrk` | Native `BRK` vector: the sound request. |
 | `$00:D61E` | `HandleCop` | Native `COP` vector: builds the script pointer and jumps to the handler. |
-| `$00:D638` | `CopHandlerTable_00_3C` | 61 handler words for ids `00`-`3C`, indexed `id × 2`. |
-| `$00:D6B2` | `CopFillerTable_3D_7F` | 67 filler words for ids `3D`-`7F` (no handlers; they keep the next table at `+$100`). |
-| `$00:D738` | `CopHandlerTable_80_B2` | 51 handler words for ids `80`-`B2`. |
+| `$00:D638` | `CopHandlerTable_00_3C` | One table of handler words for every id, indexed `id × 2`: 61 for ids `00`-`3C`, 67 filler words for ids `3D`-`7F` (at `$00:D6B2`), then 51 for ids `80`-`B2` (at `$00:D738`, `+$100`). |
 | `$00:D849` | `CopFlagJumpTail` | Shared test of `Cop07_JumpIfFlagEquals` and `Cop08_JumpIfFlagNotEquals`. |
 | `$00:D8C0` | `CopActorBoxTest` | Shared box test of `Cop0C_JumpIfActorInBox` and `Cop2E_JumpIfActorInBoxWord`. |
 | `$00:DBD0` | `CopTileTestTail` | Shared tile probe of `Cop21`-`Cop24` and `Cop28`. |
@@ -118,7 +116,7 @@ The pushed PC is the COP address plus 2, so `DEC` lands on the id byte. From the
 
 ### The command tables
 
-*When:* in the `JMP` of every dispatch. *Sees:* nothing. *Why:* three word tables instead of one so that the id numbering can leave a gap: ids `00`-`3C`, then 67 filler words (`CopFillerTable_3D_7F`, which hold `#$0000`, `#$FFFF` and one `#$0020` at index `$26`, id `$63`), then ids `80`-`B2`. The filler keeps `CopHandlerTable_80_B2` exactly `$100` bytes after `CopHandlerTable_00_3C`, so `id × 2` indexes the pair as one table. Ids `0E`, `0F`, `2C` and `2D` inside the first table are `#$0000`; no script uses them, nor any id from `3D` to `7F` or above `B2`.
+*When:* in the `JMP` of every dispatch. *Sees:* nothing. *Why:* one word table whose id numbering leaves a gap: ids `00`-`3C`, then 67 filler words (which hold `#$0000`, `#$FFFF` and one `#$0020` at index `$26`, id `$63`), then ids `80`-`B2`. The filler keeps the handlers of ids `80`-`B2` exactly `$100` bytes into the table, so `id × 2` indexes it. Ids `0E`, `0F`, `2C` and `2D` inside the first table are `#$0000`; no script uses them, nor any id from `3D` to `7F` or above `B2`.
 
 The jump `JMP ($&CopHandlerTable_00_3C, X)` is the absolute indexed indirect form: the CPU reads the pointer from the **program bank** (Bruce Clark, [65C816 opcodes](https://6502.org/tutorials/65c816opcodes.html), JMP). Taking the COP vector forces `PB = 0`, and the target is a 16-bit address in the same bank, so the tables and all 108 handlers must be, and are, in bank `$00`. Scripts can be in any bank; the handlers are not.
 
@@ -126,7 +124,7 @@ The jump `JMP ($&CopHandlerTable_00_3C, X)` is the absolute indexed indirect for
 
 Rules that follow from the code, in the order they bite:
 
-1. **X must be the actor slot at every `COP`.** `HandleCop` starts with `TXY` and every handler starts with `TYX`; a script that uses X as a counter between two commands acts on the wrong actor ([`cop_core`](../../../../local/blazer/extracted/us/system/cop_core.asm), "Conventions of every handler"). The scheduler enters the script with X = the slot ([actor-system.md](actor-system.md)).
+1. **X must be the actor slot at every `COP`.** `HandleCop` starts with `TXY` and every handler starts with `TYX`; a script that uses X as a counter between two commands acts on the wrong actor (`cop_core`, "Conventions of every handler"). The scheduler enters the script with X = the slot ([actor-system.md](actor-system.md)).
 2. **A and Y are scratch across a command; X is the slot again on exit** (the exit chain does not change X).
 3. **`$38`-`$3A` are clobbered by every `COP`**, so a script cannot keep its own data there.
 4. **A jump stays in the bank of the script** (`CopExitJump` writes only the PC word, see below), which is why all jump targets are `&Code` (2 bytes) and never `@Code`.
@@ -301,7 +299,7 @@ Most of the 489 `COP` sites of the engine files are engine actors written as scr
 
 *When:* in Grass Valley, in the house at the top of the hill. *Sees:* a painting that shows a strange face; with Leo's Brush equipped the hero is pulled into it. *Why it makes a good example:* its script uses a switch, a spawn, a flag, an item test, a text box and a scene change.
 
-The script is `gv_obj_leos_painting` (meta type `$17`) and its labels in [`gv_village_houses_actors.asm`](../../../../local/blazer/extracted/us/grass_valley/grass_valley_village/gv_village_houses_actors.asm):
+The script is `gv_obj_leos_painting` (meta type `$17`) and its labels in `gv_village_houses_actors.asm`:
 
 | Label | Script line | What happens |
 |-------|-------------|--------------|

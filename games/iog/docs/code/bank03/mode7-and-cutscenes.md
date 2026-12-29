@@ -10,11 +10,11 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| mode7_perspective | `$03A940`–`$03AB88` | [mode7_perspective.asm](../../../../../local/iog/extracted/us/thinkers/mode7_perspective.asm) |
-| mode7_perspective_unused | `$03AB88`–`$03AD77` | [mode7_perspective_unused.asm](../../../../../local/iog/extracted/us/unused/mode7_perspective_unused.asm) |
-| IrisCircleEffect | `$03A6BA`–`$03A83E` | [IrisCircleEffect.asm](../../../../../local/iog/extracted/us/prologue/prologue_prophecy/IrisCircleEffect.asm) |
-| garden_crash_cutscene | `$03A0AA`–`$03A1FA` | [garden_crash_cutscene.asm](../../../../../local/iog/extracted/us/sky_garden/garden_crash/garden_crash_cutscene.asm) |
-| future_vision_cutscene | `$03A1FA`–`$03A2F1` | [future_vision_cutscene.asm](../../../../../local/iog/extracted/us/angkor_wat/future_vision/future_vision_cutscene.asm) |
+| mode7_perspective | `$03A940`–`$03AB88` | `mode7_perspective.asm` |
+| mode7_perspective_unused | `$03AB88`–`$03AD77` | `mode7_perspective_unused.asm` |
+| IrisCircleEffect | `$03A6BA`–`$03A83E` | `IrisCircleEffect.asm` |
+| garden_crash_cutscene | `$03A0AA`–`$03A1FA` | `garden_crash_cutscene.asm` |
+| future_vision_cutscene | `$03A1FA`–`$03A2F1` | `future_vision_cutscene.asm` |
 
 > **Note on the blocks.json block `mode7_perspective`:** it spans
 > `$03A940`–`$03AD77`, but only `$03A940`–`$03AB88` is the active implementation;
@@ -38,7 +38,7 @@ thinker, and choreograph their sequences frame-by-frame.
 
 ## mode7_perspective — `$03A940`–`$03AB88`
 
-Source: [mode7_perspective.asm](../../../../../local/iog/extracted/us/thinkers/mode7_perspective.asm)
+Source: `mode7_perspective.asm`
 
 **Type:** `thinker-def`.
 
@@ -143,7 +143,7 @@ Each quadrant handler runs a 224-iteration loop:
 
 ## mode7_perspective_unused — `$03AB88`–`$03AD77`  *(dead code)*
 
-Source: [mode7_perspective_unused.asm](../../../../../local/iog/extracted/us/unused/mode7_perspective_unused.asm)
+Source: `mode7_perspective_unused.asm`
 
 **Type:** `Code`, `movable: true`. **Never referenced** by any scene actor,
 thinker spawn, or COP handler in the shipped ROM.
@@ -194,7 +194,7 @@ divider has completed, yielding stale or partial results.
 
 ## IrisCircleEffect — `$03A6BA`–`$03A83E`
 
-Source: [IrisCircleEffect.asm](../../../../../local/iog/extracted/us/prologue/prologue_prophecy/IrisCircleEffect.asm)
+Source: `IrisCircleEffect.asm`
 
 **Type:** `thinker-def`, `movable: true`.
 
@@ -264,7 +264,7 @@ tearing — each buffer is fully computed before the next VBlank reads it.
 
 ## garden_crash_cutscene — `$03A0AA`–`$03A1FA`
 
-Source: [garden_crash_cutscene.asm](../../../../../local/iog/extracted/us/sky_garden/garden_crash/garden_crash_cutscene.asm)
+Source: `garden_crash_cutscene.asm`
 
 **Type:** `actor-def`, `movable: true`, scene `$59` (garden_crash).
 
@@ -343,7 +343,7 @@ set `$0AA6 = 1` (game flag), `gfxCacheIdxB = $0404`, `QueueMapChange` to scene
 
 ## future_vision_cutscene — `$03A1FA`–`$03A2F1`
 
-Source: [future_vision_cutscene.asm](../../../../../local/iog/extracted/us/angkor_wat/future_vision/future_vision_cutscene.asm)
+Source: `future_vision_cutscene.asm`
 
 **Type:** `actor-def`, `movable: true`, scene `$C0` (future_vision).
 

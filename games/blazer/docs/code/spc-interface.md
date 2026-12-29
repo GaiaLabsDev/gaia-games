@@ -5,18 +5,18 @@
 > How the CPU talks to the sound chip: the four ports, the uploads of the engine, the driver and every song, the song and sound-effect requests, and what the SPC does with each value.
 
 **Source:**
-[`engine_spc_ipl_upload.asm`](../../../../local/blazer/extracted/us/system/engine_spc_ipl_upload.asm) ·
-[`data_spc_driver.asm`](../../../../local/blazer/extracted/us/system/data_spc_driver.asm) ·
-[`engine_vblank_nmi.asm`](../../../../local/blazer/extracted/us/system/engine_vblank_nmi.asm) (`HandleVBlank`, `WriteSoundPort`) ·
-[`cop_dispatch.asm`](../../../../local/blazer/extracted/us/system/cop_dispatch.asm) (`HandleBrk`) ·
-[`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) (the music-load chain) ·
-[`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) (`Cop31_FadeAndLoadMusic`, `Cop32_StopAndLoadMusic`) ·
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) (`LoadSceneMusic`, `UploadSceneMusic`) ·
-[`data_engine_tables.asm`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) (`MusicPointerTable`) ·
-[`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) (the `music` records) ·
-[`lib_main_loop_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_main_loop_helpers.asm) (`HandlePauseBanner`) ·
-[`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) (the restaurant dog) ·
-[`mc_castle_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_of_magridd/mc_castle_actors.asm) (the singer)
+`engine_spc_ipl_upload.asm` ·
+`data_spc_driver.asm` ·
+`engine_vblank_nmi.asm` (`HandleVBlank`, `WriteSoundPort`) ·
+`cop_dispatch.asm` (`HandleBrk`) ·
+`engine_spawn_lairs_death_drops.asm` (the music-load chain) ·
+`cop_script_flow_flags.asm` (`Cop31_FadeAndLoadMusic`, `Cop32_StopAndLoadMusic`) ·
+`lib_scene_asset_loader.asm` (`LoadSceneMusic`, `UploadSceneMusic`) ·
+`data_engine_tables.asm` (`MusicPointerTable`) ·
+`data_scene_asset_lists.asm` (the `music` records) ·
+`lib_main_loop_helpers.asm` (`HandlePauseBanner`) ·
+`gw_woods_animals_actors.asm` (the restaurant dog) ·
+`mc_castle_actors.asm` (the singer)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart TD
 
 Scene music takes a shorter road (`UploadSceneMusic`: `$F0`, `$FF`, upload, start command) because the scene loader already owns the frame; the scene side of it is in [scene-area-warp-loading.md](scene-area-warp-loading.md) (§"Music: `LoadSceneMusic` and `UploadSceneMusic`") and only the SPC side is described here.
 
-Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. ARAM addresses are written `ARAM $xxxx`.
+Code addresses below are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. ARAM addresses are written `ARAM $xxxx`.
 
 **Related:** [audio/spc-engine.md](../audio/spc-engine.md) · audio/spc-disassembly.md · [boot-nmi-main-loop.md](boot-nmi-main-loop.md) · [cop-dispatch.md](cop-dispatch.md) · [wram-memory-map.md](../wram-memory-map.md)
 

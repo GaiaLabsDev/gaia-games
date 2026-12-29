@@ -1,5 +1,4 @@
 {
-    "actor_header_18C4DE": "Five bytes (03 30 C0 00 00), like an actor header with first byte 3, after a dialog.",
     "binary_187FF7": "The last 9 bytes before $18:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_188B3F": "1 bytes of $6B.",
     "binary_188B6B": "1 bytes of $D3.",
@@ -19,5 +18,6 @@
     "binary_18A447": "1 bytes of $6B.",
     "binary_18B259": "1 bytes of $6B.",
     "binary_18E3B4": "Eleven $FF and one $F7.",
-    "text_18B4C2": "A speaker name tag, followed by its actor header."
+    "cv_player_watcher_header_18C4DE": "Five bytes (03 30 C0 00 00), like an actor header with first byte 3, after a dialog.",
+    "say_tera_18B4C2": "A speaker name tag, followed by its actor header."
 }

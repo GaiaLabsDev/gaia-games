@@ -286,6 +286,8 @@
     "57073": "SlideUpOnRightHit",
     "59330": "SubTileXCompareHalf",
     "59339": "SubTileYCompareHalf",
+    "59708": "tick_actor_timers_00E93C",
+    "60134": "update_actors_from_list_00EAE6",
     "60789": "AnimationNextFrame",
     "62449": "ActorsSpawnMap",
     "62636": "ActorSpawnListTail",
@@ -294,5 +296,6 @@
     "64078": "ActorLoadGraphics",
     "64101": "ActorUnpackFirst",
     "64346": "ActorUnpackSecond",
-    "64722": "ActorUploadVram"
+    "64722": "ActorUploadVram",
+    "64932": "actor_shared_tile_sources_00FDA4"
 }

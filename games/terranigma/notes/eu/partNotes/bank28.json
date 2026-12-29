@@ -1,4 +1,6 @@
 {
     "binary_287FF7": "The last 9 bytes before $28:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_28FFFF": "1 bytes of $0C."
+    "binary_28FFFF": "1 bytes of $0C.",
+    "sprite_anim_steps_289CF2": "Used when a script asks for sprite source 3: poses of the player with tiles from graphics_228000.",
+    "sprite_anim_steps_28B903": "Poses that belong to sprite source 2 of the player, drawing from the second half of the sheet at $21:8000."
 }

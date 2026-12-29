@@ -1,4 +1,6 @@
 {
     "binary_297FEE": "The last 18 bytes before $29:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_29FFFF": "1 bytes of $0C."
+    "binary_29FFFF": "1 bytes of $0C.",
+    "sprite_anim_steps_299731": "Effect frames that code in the enemy data bank selects with SetSpriteSet while a battle effect plays.",
+    "sprite_anim_steps_29C326": "Spawn records of twelve actors in actor_scripts_17 give this set, so it holds the frames of that late-game group of characters."
 }

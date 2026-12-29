@@ -1,5 +1,6 @@
 {
     "binary_1B13C9": "Three bytes after the last script (00 21 21), the same in all five script parts. Nothing found reads them.",
     "binary_1B7FF8": "8 bytes of $00: unused space.",
-    "word_1B0000": "Map metadata scripts, as word_1A8000."
+    "scene_map_scripts_1B0002": "Map scripts of bank $1B, numbered from $00BE: the MapMetaRun command lists that set up a scene, naming its music, graphics, palettes, blocks and room maps, with map_meta_control records that wait, branch or jump.",
+    "word_1B0000": "Map metadata scripts, as first_map_script_number_1A8000."
 }

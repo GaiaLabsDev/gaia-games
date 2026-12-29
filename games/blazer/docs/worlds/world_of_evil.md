@@ -4,15 +4,15 @@
 
 > The seventh and final world (world index 6, `MetaWorldOfEvil`): three outdoor areas plus Deathtoll’s shrine, covered in 08-world-of-evil, ending in a two-phase fight against Deathtoll the Mage and Deathtoll the Demon.
 
-**Source:** [extracted/world_of_evil/](../../../../local/blazer/extracted/us/world_of_evil) (five asm files across `up_above`, `evil_world`, `deathtolls_shrine`) · walkthrough 08-world-of-evil, sidequests (Phoenix prerequisites) · enemy stats in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (`MetaWorldOfEvil`, 21 rows).
+**Source:** `extracted/world_of_evil/` (five asm files across `up_above`, `evil_world`, `deathtolls_shrine`) · walkthrough 08-world-of-evil, sidequests (Phoenix prerequisites) · enemy stats in `WorldMetaPointers.asm` (`MetaWorldOfEvil`, 21 rows).
 
 ---
 
 ## Overview
 
-Chapter 8 is the endgame. The player arrives at the World of Evil Master’s Shrine ([`we_obj_master_shrine_event_wait_on_tile`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm)) with six Colored Stones; the stones are consumed and the hub opens the barrier into area `evil_world`. The first two outdoor scenes (`world_of_evil_1`, `world_of_evil_2`) are lair mazes of Purple Bulls, Fireflies, and Wall Tiles; the walkthrough only names **Dazzling Space** (`dazzling_space`) explicitly. There the player needs **Soul Armor** and **Soul Blade** from chests, then crosses to **Deathtoll’s Shrine** for the final boss.
+Chapter 8 is the endgame. The player arrives at the World of Evil Master’s Shrine (`we_obj_master_shrine_event_wait_on_tile`) with six Colored Stones; the stones are consumed and the hub opens the barrier into area `evil_world`. The first two outdoor scenes (`world_of_evil_1`, `world_of_evil_2`) are lair mazes of Purple Bulls, Fireflies, and Wall Tiles; the walkthrough only names **Dazzling Space** (`dazzling_space`) explicitly. There the player needs **Soul Armor** and **Soul Blade** from chests, then crosses to **Deathtoll’s Shrine** for the final boss.
 
-Summoning the **Phoenix** (see walkthrough and magic.md) happens in the Soul of Mountain House, but the ROM plays a cutscene in Dazzling Space (`we_obj_phoenix_call_scene`) and arms flag `$0A01`, which also enables Phoenix use once Soul Blade and Soul Armor are equipped. After Deathtoll falls, `RunEnding` in [`we_deathtolls_shrine_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_deathtolls_shrine_actors.asm) leads into the staff roll ([`lib_name_entry_and_staff_roll`](../../../../local/blazer/extracted/us/library/lib_name_entry_and_staff_roll.asm) via [`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm)); see [text-and-dialogue.md](../code/text-and-dialogue.md) and [actor-system.md](../code/actor-system.md) rather than duplicating that pipeline here.
+Summoning the **Phoenix** (see walkthrough and magic.md) happens in the Soul of Mountain House, but the ROM plays a cutscene in Dazzling Space (`we_obj_phoenix_call_scene`) and arms flag `$0A01`, which also enables Phoenix use once Soul Blade and Soul Armor are equipped. After Deathtoll falls, `RunEnding` in `we_deathtolls_shrine_actors.asm` leads into the staff roll (`lib_name_entry_and_staff_roll` via `gv_front_end`); see [text-and-dialogue.md](../code/text-and-dialogue.md) and [actor-system.md](../code/actor-system.md) rather than duplicating that pipeline here.
 
 The block group `world_of_evil` in `regions/us/blocks.json` holds **five** extracted files: one enemies file, two area actor/effect files, shrine boss actors, and the Up Above shrine event. World index **6** selects `MetaWorldOfEvil` at scene load ([combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)).
 
@@ -29,16 +29,16 @@ flowchart LR
 
 ## Areas and scenes
 
-Scene id = `(area << 8) | scene` (decimal in `regions/us/groups.json`). Banner names come from [`LocationNameList`](../../../../local/blazer/extracted/us/library/lib_banner_texts.asm) (apostrophe prints as blank, as in `Deathtoll s Shrine`).
+Scene id = `(area << 8) | scene` (decimal in `regions/us/groups.json`). Banner names come from `LocationNameList` (apostrophe prints as blank, as in `Deathtoll s Shrine`).
 
 | Extracted folder | Area/scene (hex) | `loc` | ROM banner name | Walkthrough heading | Actor file(s) |
 |------------------|------------------|-------|-----------------|---------------------|---------------|
-| `up_above/evil_world_shrine` | `00/07` | `$78` | The Evil World Shrine | Master's Shrine (start) | [`we_obj_master_shrine_event.asm`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm), shared `cm_npc_master_shrine_menu` in [`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$10`) |
-| `evil_world/world_of_evil_1` | `14/01` | `$79` | World of Evil | First area; Red-Hot Ball | [`we_evil_world_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/evil_world/we_evil_world_actors.asm), [`we_evil_world_enemies.asm`](../../../../local/blazer/extracted/us/world_of_evil/evil_world/we_evil_world_enemies.asm) |
+| `up_above/evil_world_shrine` | `00/07` | `$78` | The Evil World Shrine | Master's Shrine (start) | `we_obj_master_shrine_event.asm`, shared `cm_npc_master_shrine_menu` in `shared_actor_helpers_bank0.asm` (meta `$10`) |
+| `evil_world/world_of_evil_1` | `14/01` | `$79` | World of Evil | First area; Red-Hot Ball | `we_evil_world_actors.asm`, `we_evil_world_enemies.asm` |
 | `evil_world/world_of_evil_2` | `14/02` | `$7A` | World of Evil | Second area; Soul Armor | same |
 | `evil_world/dazzling_space` | `14/03` | `$7B` | Dazzling Space | Dazzling Space; Soul Blade, grind | same (+ Phoenix-call scene meta `$14`) |
-| `deathtolls_shrine/shrine` | `15/01` | `$7C` | Deathtoll s Shrine | FINAL BOSS part one (Mage) | [`we_deathtolls_shrine_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_deathtolls_shrine_actors.asm) |
-| `deathtolls_shrine/battle` | `15/02` | `$7D` | Battle with Deathtoll | FINAL BOSS part two (Demon) | same, [`we_fx_battle_bg2_hofs_bands.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_fx_battle_bg2_hofs_bands.asm) (meta `$08`) |
+| `deathtolls_shrine/shrine` | `15/01` | `$7C` | Deathtoll s Shrine | FINAL BOSS part one (Mage) | `we_deathtolls_shrine_actors.asm` |
+| `deathtolls_shrine/battle` | `15/02` | `$7D` | Battle with Deathtoll | FINAL BOSS part two (Demon) | same, `we_fx_battle_bg2_hofs_bands.asm` (meta `$08`) |
 
 Scene-to-area mapping: [areas-and-scenes.md](../areas-and-scenes.md). Load and warp rules: [scene-area-warp-loading.md](../code/scene-area-warp-loading.md).
 
@@ -46,11 +46,11 @@ Scene-to-area mapping: [areas-and-scenes.md](../areas-and-scenes.md). Load and w
 
 | File | Contents |
 |------|----------|
-| [`we_obj_master_shrine_event.asm`](../../../../local/blazer/extracted/us/world_of_evil/up_above/we_obj_master_shrine_event.asm) | Meta `$12`: six-stone ceremony (items `$3A`–`$3F`), barrier flags `$1F04`/`$1F05` with Up Above hub, gate speech, post-ending farewell when `$1F02` is set |
-| [`we_evil_world_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/evil_world/we_evil_world_actors.asm) | BG2 HDMA parallax (`$06`/`$07`), Dazzling Space palette hazard meta `$04` (`we_obj_dazzling_space_hazard`), Phoenix-call pan meta `$14` |
-| [`we_evil_world_enemies.asm`](../../../../local/blazer/extracted/us/world_of_evil/evil_world/we_evil_world_enemies.asm) | Lair and placed scripts for meta types `$0A`–`$0F`; lair record ids `$196`–`$1A3` noted in block comment |
-| [`we_deathtolls_shrine_actors.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_deathtolls_shrine_actors.asm) | Deathtoll Mage `$09`, hand-over `$13`, Demon `$11`, ending TM curtain `we_fx_ending_tm_curtain`; embeds `RunEnding` |
-| [`we_fx_battle_bg2_hofs_bands.asm`](../../../../local/blazer/extracted/us/world_of_evil/deathtolls_shrine/we_fx_battle_bg2_hofs_bands.asm) | Final-battle BG2 band shear (meta `$08`) |
+| `we_obj_master_shrine_event.asm` | Meta `$12`: six-stone ceremony (items `$3A`–`$3F`), barrier flags `$1F04`/`$1F05` with Up Above hub, gate speech, post-ending farewell when `$1F02` is set |
+| `we_evil_world_actors.asm` | BG2 HDMA parallax (`$06`/`$07`), Dazzling Space palette hazard meta `$04` (`we_obj_dazzling_space_hazard`), Phoenix-call pan meta `$14` |
+| `we_evil_world_enemies.asm` | Lair and placed scripts for meta types `$0A`–`$0F`; lair record ids `$196`–`$1A3` noted in block comment |
+| `we_deathtolls_shrine_actors.asm` | Deathtoll Mage `$09`, hand-over `$13`, Demon `$11`, ending TM curtain `we_fx_ending_tm_curtain`; embeds `RunEnding` |
+| `we_fx_battle_bg2_hofs_bands.asm` | Final-battle BG2 band shear (meta `$08`) |
 
 ## Roster
 
@@ -63,7 +63,7 @@ There are no freed-soul NPCs in the outdoor World of Evil; progression is lairs,
 | Phoenix call scene | `we_obj_phoenix_call_scene` | A14/03 | Runs when flag `$0A01` set after King’s call elsewhere | Summoning the Phoenix |
 | Dazzling hazard | `we_obj_dazzling_space_hazard` | A14/03 | 1 HP / 8 frames unless Soul Armor (`$10`) or Phoenix called | Dazzling Space |
 
-**Chests** ([`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm), lists `ChestListLoc79`–`7B`; crosswalk §4):
+**Chests** (`data_chest_lists.asm`, lists `ChestListLoc79`–`7B`; crosswalk §4):
 
 | Treasure | `loc`/switch | Item id (inferred) | Walkthrough |
 |----------|--------------|-------------------|-------------|
@@ -78,7 +78,7 @@ Spells and key items: items.md (Soul Blade level 24, Soul Armor, Red-Hot Ball), 
 
 ## Enemies
 
-Walkthrough tables in chapter 8 and enemy-bestiary.md list three named monsters for this world. Meta row = type index in `MetaWorldOfEvil` (world 6); script labels are current names in [`we_evil_world_enemies.asm`](../../../../local/blazer/extracted/us/world_of_evil/evil_world/we_evil_world_enemies.asm).
+Walkthrough tables in chapter 8 and enemy-bestiary.md list three named monsters for this world. Meta row = type index in `MetaWorldOfEvil` (world 6); script labels are current names in `we_evil_world_enemies.asm`.
 
 | Walkthrough name | HP, EXP (guide) | Meta / label | Conf. | Note |
 |------------------|-----------------|--------------|-------|------|

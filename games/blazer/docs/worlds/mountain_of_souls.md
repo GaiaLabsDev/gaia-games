@@ -4,7 +4,7 @@
 
 > World index 3: ice dungeons from North Slope through Laynole and Lune, the Soul of Mountain House hub, and boss **Poseidon** — walkthrough chapter 5.
 
-**Source:** nine extracted actor files under [`extracted/mountain_of_souls/`](../../../../local/blazer/extracted/us/mountain_of_souls) (three area folders plus two multi-area files); walkthrough 05-mountain-of-souls and sidequests; enemy meta list [`MetaMountainOfSouls`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (68 entries, world index `$03`).
+**Source:** nine extracted actor files under `extracted/mountain_of_souls/` (three area folders plus two multi-area files); walkthrough 05-mountain-of-souls and sidequests; enemy meta list `MetaMountainOfSouls` (68 entries, world index `$03`).
 
 ---
 
@@ -12,7 +12,7 @@
 
 The Mountain of Souls arc is chapter 5: the hero enters the **Soul of Mountain House** (area `0A`), clears lairs through the **Mountain of Souls** dungeon (`0B`) and **Snow Mountain / Laynole** (`0C`), obtains **Mushroom Shoes** and the **Lucky Blade**, fights **Poseidon**, then frees the **King** and **Nome** in the house. Progression runs Soul of Mountain House → North Slope and Aurora's Ridge → summit ice puzzles → back to the house for shoes → Ice Hill and Laynole → Passage to Lune and Lune lake → optional emblem hunts → Poseidon arena → conclusion (Silver Stone, next world).
 
-The `mountain_of_souls` block group holds **nine** actor assemblies: house NPCs (`soul_of_mountain_house/`), dungeon dreams and effects (`mountain_of_souls_dungeon/`), snow sliding (`snow_mountain/`), and shared fairies, push zones, and most enemies at the group root. Scene loading uses area prefixes `a0A`–`a0C` per [`docs/areas-and-scenes.md`](../areas-and-scenes.md); the world's Up Above shrine is `00/04` (`soul_sanctuary`, location `$3C`). Combat types for this world are rows `$00`–`$43` of `MetaMountainOfSouls` in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm).
+The `mountain_of_souls` block group holds **nine** actor assemblies: house NPCs (`soul_of_mountain_house/`), dungeon dreams and effects (`mountain_of_souls_dungeon/`), snow sliding (`snow_mountain/`), and shared fairies, push zones, and most enemies at the group root. Scene loading uses area prefixes `a0A`–`a0C` per [`docs/areas-and-scenes.md`](../areas-and-scenes.md); the world's Up Above shrine is `00/04` (`soul_sanctuary`, location `$3C`). Combat types for this world are rows `$00`–`$43` of `MetaMountainOfSouls` in `WorldMetaPointers.asm`.
 
 ```mermaid
 flowchart LR
@@ -29,32 +29,32 @@ flowchart LR
 
 | Extracted folder (scene key) | Area/scene | `loc` | ROM name (extractor) | Walkthrough section | Primary actor file(s) |
 |---|---|---|---|---|---|
-| `up_above/soul_sanctuary` | `00/04` | `$3C` | The Soul s Sanctuary | Master's Shrine (Mountain) | shared [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (meta `$3D` on all worlds; not in this group) |
-| `soul_of_mountain_house/house` | `0A/01` | `$3D` | `  Soul of Mountain House` (two leading spaces) | Soul of Mountain House | [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm), [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) |
-| `mountain_of_souls_dungeon/north_slope` | `0B/01` | `$3E` | Mountain, North+slope | North Slope | [`ms_multi_area_enemies.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_enemies.asm), [`ms_multi_area_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_actors.asm) (push zones) |
-| `mountain_of_souls_dungeon/aurora_ridge` | `0B/02` | `$3F` | Aurora s Ridge | Aurora's Ridge | same + [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) (HDMA) |
+| `up_above/soul_sanctuary` | `00/04` | `$3C` | The Soul s Sanctuary | Master's Shrine (Mountain) | shared `cm_npc_master_shrine_menu` (meta `$3D` on all worlds; not in this group) |
+| `soul_of_mountain_house/house` | `0A/01` | `$3D` | `  Soul of Mountain House` (two leading spaces) | Soul of Mountain House | `ms_mountain_house_elders_actors.asm`, `ms_mountain_house_prison_and_race_actors.asm` |
+| `mountain_of_souls_dungeon/north_slope` | `0B/01` | `$3E` | Mountain, North+slope | North Slope | `ms_multi_area_enemies.asm`, `ms_multi_area_actors.asm` (push zones) |
+| `mountain_of_souls_dungeon/aurora_ridge` | `0B/02` | `$3F` | Aurora s Ridge | Aurora's Ridge | same + `ms_dungeon_actors.asm` (HDMA) |
 | `mountain_of_souls_dungeon/old_mans_dream` | `0B/03` | `$40` | An old man s dream | old man's dream (Dream Rod) | `ms_dungeon_actors.asm` |
-| `mountain_of_souls_dungeon/passage_to_lune` | `0B/04` | `$41` | A passage to Lune | A Passage to Lune | `ms_dungeon_actors.asm`, [`ms_enemy_ice_maker.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_enemy_ice_maker.asm) |
+| `mountain_of_souls_dungeon/passage_to_lune` | `0B/04` | `$41` | A passage to Lune | A Passage to Lune | `ms_dungeon_actors.asm`, `ms_enemy_ice_maker.asm` |
 | `mountain_of_souls_dungeon/lune_lake` | `0B/05` | `$42` | Underground lake,Lune | The Underground Lake, Lune | `ms_dungeon_actors.asm`, `ms_enemy_ice_maker.asm`, fairy `$3F` in `ms_multi_area_actors.asm` |
 | `mountain_of_souls_dungeon/mushrooms_dream` | `0B/06` | `$43` | A mushroom s dream | mushroom's dream | `ms_dungeon_actors.asm` |
-| `mountain_of_souls_dungeon/poseidon` | `0B/07` | `$44` | Poseidon | Boss arena | [`ms_boss_poseidon.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm) |
-| `snow_mountain/summit` | `0C/01` | `$45` | The top of Snow Mountain | Top of Snow Mountain | [`ms_snow_mountain_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/snow_mountain/ms_snow_mountain_actors.asm), `ms_multi_area_actors.asm` |
-| `snow_mountain/ice_hill` | `0C/02` | `$46` | An ice hill | An Ice Hill | `ms_snow_mountain_actors.asm`, [`ms_enemy_ice_crystal.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/snow_mountain/ms_enemy_ice_crystal.asm), push zones |
-| `snow_mountain/laynole_ice_field` | `0C/03` | `$47` | Ice field of Laynole | Ice Field of Laynole | `ms_snow_mountain_actors.asm`, `ms_enemy_ice_crystal.asm`, chests in [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) |
+| `mountain_of_souls_dungeon/poseidon` | `0B/07` | `$44` | Poseidon | Boss arena | `ms_boss_poseidon.asm` |
+| `snow_mountain/summit` | `0C/01` | `$45` | The top of Snow Mountain | Top of Snow Mountain | `ms_snow_mountain_actors.asm`, `ms_multi_area_actors.asm` |
+| `snow_mountain/ice_hill` | `0C/02` | `$46` | An ice hill | An Ice Hill | `ms_snow_mountain_actors.asm`, `ms_enemy_ice_crystal.asm`, push zones |
+| `snow_mountain/laynole_ice_field` | `0C/03` | `$47` | Ice field of Laynole | Ice Field of Laynole | `ms_snow_mountain_actors.asm`, `ms_enemy_ice_crystal.asm`, chests in `data_chest_lists.asm` |
 
 ## Actor files
 
 | File | Role (verified block notes) |
 |---|---|
-| [`ms_mountain_house_elders_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_elders_actors.asm) | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
-| [`ms_mountain_house_prison_and_race_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/soul_of_mountain_house/ms_mountain_house_prison_and_race_actors.asm) | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
-| [`ms_dungeon_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_dungeon_actors.asm) | Old man and mushroom dreams, **Emblem F** pickup (`ms_obj_master_emblem_f`), HDMA cold/snow effects. |
-| [`ms_boss_poseidon.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm) | Boss type `$38`, lair record `$103`, attack cycle matching walkthrough boss section. |
-| [`ms_enemy_ice_maker.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_enemy_ice_maker.asm) | Placed Ice Makers (type `$34`) and spike actors for Passage/Lune. |
-| [`ms_multi_area_enemies.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_enemies.asm) | Eight named dungeon enemies (types `$2D`–`$33`, `$36`–`$37`) plus snowball `$31`; lair↔spawn notes (OQ-I037-2). |
-| [`ms_enemy_ice_crystal.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/snow_mountain/ms_enemy_ice_crystal.asm) | Hazard type `$35` (explodes when hit). |
-| [`ms_multi_area_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/ms_multi_area_actors.asm) | Fairy gems 300/400 EXP (`$3E`/`$3F`), icy **push zones** (types `$39`). |
-| [`ms_snow_mountain_actors.asm`](../../../../local/blazer/extracted/us/mountain_of_souls/snow_mountain/ms_snow_mountain_actors.asm) | Ice marker scan and Mushroom-Shoe-gated slide (types `$3A`/`$3B`). |
+| `ms_mountain_house_elders_actors.asm` | First thirteen house souls (meta `$12`–`$1E`): grandpas, grandmas, boy/girl, King (`ms_npc_king_phoenix`, lair `$103`), Mushroom Shoes giver, Dream Rod mushroom; Phoenix call flags `$0004`/`$0005`, items `$32`–`34` Red-Hot trio. |
+| `ms_mountain_house_prison_and_race_actors.asm` | Prison (boy, **Nome**, snail), snail race, **Master's Emblem E** (`ms_npc_snail_master_emblem_e`), Lucky Blade hints, Dream Rod old man link (flag `$0707`). |
+| `ms_dungeon_actors.asm` | Old man and mushroom dreams, **Emblem F** pickup (`ms_obj_master_emblem_f`), HDMA cold/snow effects. |
+| `ms_boss_poseidon.asm` | Boss type `$38`, lair record `$103`, attack cycle matching walkthrough boss section. |
+| `ms_enemy_ice_maker.asm` | Placed Ice Makers (type `$34`) and spike actors for Passage/Lune. |
+| `ms_multi_area_enemies.asm` | Eight named dungeon enemies (types `$2D`–`$33`, `$36`–`$37`) plus snowball `$31`; lair↔spawn notes (OQ-I037-2). |
+| `ms_enemy_ice_crystal.asm` | Hazard type `$35` (explodes when hit). |
+| `ms_multi_area_actors.asm` | Fairy gems 300/400 EXP (`$3E`/`$3F`), icy **push zones** (types `$39`). |
+| `ms_snow_mountain_actors.asm` | Ice marker scan and Mushroom-Shoe-gated slide (types `$3A`/`$3B`). |
 
 ## Roster
 
@@ -92,7 +92,7 @@ Each freed lair with home location `$3D` spawns one house NPC (see `ms_mountain_
 | Item | Grant site | Record |
 |---|---|---|
 | 40 Gems | North Slope lair (Yeti group) | Lair reward (not a chest row) |
-| 50 Gems, Medical Herb, **Magic Armor** | Aurora's Ridge | Chests loc `$3F` per [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) (`ChestListLoc3F`; crosswalk switch `$25` for armor) |
+| 50 Gems, Medical Herb, **Magic Armor** | Aurora's Ridge | Chests loc `$3F` per `data_chest_lists.asm` (`ChestListLoc3F`; crosswalk switch `$25` for armor) |
 | **Lucky Blade** | Laynole ice bridge | Chest `47/29` |
 | **Strange Bottle** | Laynole north bridge | Chest `47/2A` |
 | **Rotator** | Laynole east bridge | Chest `47/41` |
@@ -119,7 +119,7 @@ Stats: walkthrough chapter 5 tables and enemy-bestiary.md. ROM HP/EXP from `Meta
 
 ## Boss and set pieces
 
-**Poseidon** — walkthrough Mountain of Souls - Boss: 70 HP, 400 EXP, magic-immune, triple fireball → spear (×2) → homing fireballs, fight from south alcove. ROM [`ms_boss_poseidon`](../../../../local/blazer/extracted/us/mountain_of_souls/mountain_of_souls_dungeon/ms_boss_poseidon.asm): meta HP **79**, EXP `$0400`, spawn via lair record **`$103`** (home `$3D`, lair loc `$44`, type `$38` per [`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm)). Script runs two-round cycles: submerge/rise, random left/right triple fireball and spear, second-side spear, homing pair, dive — matching the guide attack order. Defeat releases the **King** (same lair record); no victory code in the boss file.
+**Poseidon** — walkthrough Mountain of Souls - Boss: 70 HP, 400 EXP, magic-immune, triple fireball → spear (×2) → homing fireballs, fight from south alcove. ROM `ms_boss_poseidon`: meta HP **79**, EXP `$0400`, spawn via lair record **`$103`** (home `$3D`, lair loc `$44`, type `$38` per `data_lair_records.asm`). Script runs two-round cycles: submerge/rise, random left/right triple fireball and spear, second-side spear, homing pair, dive — matching the guide attack order. Defeat releases the **King** (same lair record); no victory code in the boss file.
 
 **Dream rooms:** Old man's dream (`0B/03`) reveals Aurora chest contents; mushroom's dream (`0B/06`) ties to prison mushroom and Emblem F path. **Ice sliding** on summit and Laynole (`ms_obj_ice_marker_scan`, `ms_obj_ice_slide`) respects **Mushroom Shoes** on flat ice only; push zones (`ms_obj_push_zone_setup`) still force slides on slopes.
 

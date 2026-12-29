@@ -1,6 +1,6 @@
 # COP family: Collision paint
 
-_Ops: `[0B]`, `[0C]`, `[0D]`, `[0E]`, `[0F]`, `[10]`, `[11]`, `[12]`, `[42]`_ · _Source: [`cop_handlers_collision.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)_
+_Ops: `[0B]`, `[0C]`, `[0D]`, `[0E]`, `[0F]`, `[10]`, `[11]`, `[12]`, `[42]`_ · _Source: `cop_handlers_collision.asm`_
 
 [← COP index](../README.md) · [Collision branch (read/probe)](collision_branch.md)
 
@@ -58,7 +58,7 @@ Run with a forged actor script (`COP #$0B` then `COP #$13`, entered as a real ac
 
 - **Preferred name:** `MarkSolidHere`
 - **Aliases:** `SolidHighHere`, `solid_on`, `occupy_tile`
-- **Handler:** `MarkSolidHere` @ [`cop_handlers_collision.asm:163-174`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm) → `MarkCollisionRect`
+- **Handler:** `MarkSolidHere` @ `cop_handlers_collision.asm:163-174` → `MarkCollisionRect`
 - **Usage count:** 462
 
 ##### What it does
@@ -120,7 +120,7 @@ COP [ClearSolidOffset] ( #00, #03 )
 
 - **Preferred name:** `ClearSolidHere`
 - **Aliases:** `ClearLowHere`, `solid_off`, `vacate_tile`
-- **Handler:** `ClearSolidHere` @ [`cop_handlers_collision.asm:179-190`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm) → `ClearCollisionRect`
+- **Handler:** `ClearSolidHere` @ `cop_handlers_collision.asm:179-190` → `ClearCollisionRect`
 - **Usage count:** 163
 
 ##### What it does
@@ -169,7 +169,7 @@ Often immediately after `[0B]` in cyclic traps or when an enemy dies:
 
 - **Preferred name:** `MarkSolidOffset`
 - **Aliases:** `SolidHighOffset`, `solid_on_at`
-- **Handler:** `MarkSolidOffset` @ [`cop_handlers_collision.asm:195-214`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `MarkSolidOffset` @ `cop_handlers_collision.asm:195-214`
 - **Usage count:** 20
 
 ##### What it does
@@ -226,7 +226,7 @@ Signed offsets: `#FF` = −1 tile, `#01` = +1 tile (same encoding as `[0E]`).
 
 - **Preferred name:** `ClearSolidOffset`
 - **Aliases:** `ClearLowOffset`, `solid_off_at`
-- **Handler:** `ClearSolidOffset` @ [`cop_handlers_collision.asm:219-238`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `ClearSolidOffset` @ `cop_handlers_collision.asm:219-238`
 - **Usage count:** 11
 
 ##### What it does
@@ -257,7 +257,7 @@ COP [ClearSolidOffset] ( #00, #03 )
 
 - **Preferred name:** `MarkSolidAbs`
 - **Aliases:** `SolidHighAbs`
-- **Handler:** `MarkSolidAbs` @ [`cop_handlers_collision.asm:243-269`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `MarkSolidAbs` @ `cop_handlers_collision.asm:243-269`
 - **Usage count:** 86
 
 ##### What it does
@@ -308,7 +308,7 @@ COP [MarkSolidAbs] ( #10, #2A )
 
 - **Preferred name:** `ClearSolidAbs`
 - **Aliases:** `ClearLowAbs`
-- **Handler:** `ClearSolidAbs` @ [`cop_handlers_collision.asm:274-300`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `ClearSolidAbs` @ `cop_handlers_collision.asm:274-300`
 - **Usage count:** 60
 
 ##### What it does
@@ -334,7 +334,7 @@ COP [ClearSolidAbs] ( #10, #2A )
 
 - **Preferred name:** `ClearCollisionHere`
 - **Aliases:** `ClearAllHere`
-- **Handler:** `ClearCollisionHere` @ [`cop_handlers_collision.asm:305-317`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm) → `ClearCollisionRectFull`
+- **Handler:** `ClearCollisionHere` @ `cop_handlers_collision.asm:305-317` → `ClearCollisionRectFull`
 - **Usage count:** 9
 
 ##### What it does
@@ -379,7 +379,7 @@ COP [MarkSolidHere]       ; restore when reset
 
 - **Preferred name:** `ClearTypeAbs`
 - **Aliases:** `ClearHighAbs` (legacy — clears **low** type nibble, not high)
-- **Handler:** `ClearTypeAbs` @ [`cop_handlers_collision.asm:322-348`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `ClearTypeAbs` @ `cop_handlers_collision.asm:322-348`
 - **Usage count:** 27
 
 ##### What it does
@@ -416,7 +416,7 @@ COP [ClearTypeAbs] ( #35, #4B )
 
 - **Preferred name:** `SetCollisionAbs`
 - **Aliases:** `SetSolidAbs`
-- **Handler:** `SetCollisionAbs` @ [`cop_handlers_collision.asm:768-796`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm)
+- **Handler:** `SetCollisionAbs` @ `cop_handlers_collision.asm:768-796`
 - **Usage count:** 1
 
 ##### What it does

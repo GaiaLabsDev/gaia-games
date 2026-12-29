@@ -1,6 +1,6 @@
 # COP family: Linked actor
 
-_Ops: `[6A]`_ · _Source: [`cop_handlers_linked_actor.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_linked_actor.asm)_
+_Ops: `[6A]`_ · _Source: `cop_handlers_linked_actor.asm`_
 
 [← COP index](../README.md)
 
@@ -42,7 +42,7 @@ Single-op family that retargets the **next actor in the doubly-linked list** (`$
 - **Confidence:** high (handler + credits audit)
 - **Preferred name:** `SetLinkedEntryPtr`
 - **Aliases:** `SetLinkedActorScript`
-- **Handler:** `SetLinkedEntryPtr` @ [`cop_handlers_linked_actor.asm:344-358`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_linked_actor.asm)
+- **Handler:** `SetLinkedEntryPtr` @ `cop_handlers_linked_actor.asm:344-358`
 - **Parameters:** `&Code` (`regions/us/copdef.json`: `["&Code"]`)
 - **Usage count:** 164
 

@@ -1,4 +1,5 @@
 {
     "binary_2A7FFD": "3 bytes of $00.",
-    "binary_2AFFEC": "The last 20 bytes before $2B:0000, after the last item of the half bank, ending in 00 00 00 0C. Nothing found reads them; leftovers of an earlier build or padding."
+    "binary_2AFFEC": "The last 20 bytes before $2B:0000, after the last item of the half bank, ending in 00 00 00 0C. Nothing found reads them; leftovers of an earlier build or padding.",
+    "sprite_anim_steps_2A8202": "Pair 9 of actor_sprite_sources (tiles at $24:8000), also used by scripts that pose the player with motion 13."
 }

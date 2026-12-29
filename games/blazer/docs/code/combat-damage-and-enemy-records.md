@@ -5,16 +5,16 @@
 > How a hit becomes damage: the sources and targets of the frame, the sword rules per weapon, the immunity classes, the spells and the Phoenix, the contact damage and what armor and bracelets change, the six hazards that bypass all of it, the 14-byte enemy record behind every number, the enemy gauge, and the death sequence with its Gem drop, EXP number and boss explosions.
 
 **Source:**
-[`engine_combat_hits.asm`](../../../../local/blazer/extracted/us/system/engine_combat_hits.asm) ·
-[`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) ·
-[`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) (`RunEnemyDeath` to `RunEnding`, the Gem pickups, `RunHazardPuff`) ·
-[`engine_player_death_and_actor_helpers.asm`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) (`DestroyHazardsNearOrb`) ·
-[`engine_actor_scheduler_and_sprites.asm`](../../../../local/blazer/extracted/us/system/engine_actor_scheduler_and_sprites.asm) (hit stun in `RunActorList`, the flash in `BuildActorSprites`) ·
-[`player_spells_level_up.asm`](../../../../local/blazer/extracted/us/system/player_spells_level_up.asm) (the damage byte of each spell) ·
-[`lib_hud.asm`](../../../../local/blazer/extracted/us/library/lib_hud.asm) (`UpdateHud`, `EnemyGaugeText`) ·
-[`lib_player_helpers.asm`](../../../../local/blazer/extracted/us/library/lib_player_helpers.asm) (`AddExp`, `AddGems`) ·
-[`lib_menus.asm`](../../../../local/blazer/extracted/us/library/lib_menus.asm) (`RecalcGearStats`, `GearStatTable`) ·
-[`cop_items_stats_text.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) (`Cop39_DamagePlayer`)
+`engine_combat_hits.asm` ·
+`WorldMetaPointers.asm` ·
+`engine_spawn_lairs_death_drops.asm` (`RunEnemyDeath` to `RunEnding`, the Gem pickups, `RunHazardPuff`) ·
+`engine_player_death_and_actor_helpers.asm` (`DestroyHazardsNearOrb`) ·
+`engine_actor_scheduler_and_sprites.asm` (hit stun in `RunActorList`, the flash in `BuildActorSprites`) ·
+`player_spells_level_up.asm` (the damage byte of each spell) ·
+`lib_hud.asm` (`UpdateHud`, `EnemyGaugeText`) ·
+`lib_player_helpers.asm` (`AddExp`, `AddGems`) ·
+`lib_menus.asm` (`RecalcGearStats`, `GearStatTable`) ·
+`cop_items_stats_text.asm` (`Cop39_DamagePlayer`)
 
 ---
 
@@ -41,7 +41,7 @@ flowchart TD
     H["COP 39 hazards"] --> A2["Cop39_DamagePlayer"]
 ```
 
-The hero's blade is a separate actor (`RunWeaponLayer`, [player.md](player.md)): it is the hit source, not the hero, because the hero's own `$16` (`$1180`) contains `$0100`, which keeps an actor out of the source role. Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). Game names (Gems, the eight swords and armors, the bracelets, the seven spells, the bosses) are the walkthrough's; the ROM names nothing, so every enemy name here is the walkthrough's name for a row matched by HP and EXP (`MetaGrassValley` and its six siblings carry the same note).
+The hero's blade is a separate actor (`RunWeaponLayer`, [player.md](player.md)): it is the hit source, not the hero, because the hero's own `$16` (`$1180`) contains `$0100`, which keeps an actor out of the source role. Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build). Game names (Gems, the eight swords and armors, the bracelets, the seven spells, the bosses) are the walkthrough's; the ROM names nothing, so every enemy name here is the walkthrough's name for a row matched by HP and EXP (`MetaGrassValley` and its six siblings carry the same note).
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md) · [actor-system.md](actor-system.md) · [player.md](player.md) · [collision-and-physics.md](collision-and-physics.md) · [boot-nmi-main-loop.md](boot-nmi-main-loop.md)
 

@@ -1,9 +1,6 @@
 {
     "system": {
         "": {
-            "demoinput_015000": {"start":86016,"end":88576,"type":"DemoInput"},
-            "demoinput_015A00": {"start":88576,"end":91136,"type":"DemoInput"},
-            "demoinput_016400": {"start":91136,"end":93696,"type":"DemoInput"},
             "sample_00": {"start":302014,"end":303508,"type":"Sample","upper":true,"split":true},
             "sample_01": {"start":303508,"end":306092,"type":"Sample","upper":true,"split":true},
             "sample_02": {"start":306092,"end":306704,"type":"Sample","upper":true,"split":true},
@@ -260,7 +257,10 @@
             "bank_c0_header_padding": {"start":65320,"end":65456,"type":"Filler"},
             "bank_d7_free_space": {"start":1571530,"end":1572864,"type":"Filler"},
             "unreached_sprite_gfx": {"start":776192,"end":777216,"type":"BitmapRaw"},
-            "bank_c1_free_space": {"start":83968,"end":86016,"type":"Filler"}
+            "bank_c1_free_space": {"start":83968,"end":86016,"type":"Filler"},
+            "attract_demo_input_1": {"start":86016,"end":88576,"type":"DemoInput"},
+            "attract_demo_input_2": {"start":88576,"end":91136,"type":"DemoInput"},
+            "attract_demo_input_3": {"start":91136,"end":93696,"type":"DemoInput"}
         },
         "cutscene_house": {
             "cutscene_house_gfx": {"start":913408,"end":917504,"type":"BitmapRaw"},

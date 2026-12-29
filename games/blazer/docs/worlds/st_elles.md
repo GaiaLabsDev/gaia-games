@@ -4,7 +4,7 @@
 
 > World 2 (undersea): walkthrough chapter 4; boss **Floating Skull** on the Ghost Ship (`09/01`).
 
-**Source:** twelve blocks under `extracted/st_elles/` (actors, enemies, boss, shared fairy/overlay scripts), [`MetaStElles`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm), and chapter 4. Location ids `$28`–`$34` per walkthrough crosswalk section 2 (w2).
+**Source:** twelve blocks under `extracted/st_elles/` (actors, enemies, boss, shared fairy/overlay scripts), `MetaStElles`, and chapter 4. Location ids `$28`–`$34` per walkthrough crosswalk section 2 (w2).
 
 ---
 
@@ -12,7 +12,7 @@
 
 St. Elles is the third major world in progression order. The walkthrough splits it into repeated visits to the **Seabed Sanctuary** hub and six dungeon legs on the seabed and coastal islands, ending with **Floating Skull** on the Ghost Ship. The player clears monster lairs to free dolphins, mermaids, and angelfish; mermaid statues open passages to Southerta, Rockbird Reef, Durean, Blester, and the Ghost Ship; **Bubble Armor** makes underwater areas survivable; **Thunder Ring** clears Blester’s lightning pyramids; **Mermaid's Tears** quench Durean’s volcano; then the queen grants the **Blue Stone** after the boss.
 
-The `st_elles` block group (ROM bank `$0F` plus boss scripts in bank `$00`) holds **twelve** extracted files across five area folders plus two loose world helpers. World index **2** maps enemy and NPC types through **`MetaStElles`** in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (rows `w2:00`–`w2:4E` and combat types `w2:32`–`w2:46`).
+The `st_elles` block group (ROM bank `$0F` plus boss scripts in bank `$00`) holds **twelve** extracted files across five area folders plus two loose world helpers. World index **2** maps enemy and NPC types through **`MetaStElles`** in `WorldMetaPointers.asm` (rows `w2:00`–`w2:4E` and combat types `w2:32`–`w2:46`).
 
 ```mermaid
 flowchart LR
@@ -33,17 +33,17 @@ flowchart LR
 | Extracted folder | Scene `AA/SS` | `loc` | ROM name (extracted) | Walkthrough section | Actor placement / scripts |
 |------------------|---------------|-------|----------------------|------------------------|---------------------------|
 | `up_above` / `st_elles_shrine` | `00/03` | `28` | St- Elles Shrine | Master's Shrine of St. Elles | Shrine warp (not in `st_elles/` group) |
-| `seabed_sanctuary` / `sanctuary` | `06/01` | `29` | The Seabed Sanctuary | Arrival, Bubble Armor, statues, conclusion | [`se_seabed_sanctuary_mermaids_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_mermaids_actors.asm), [`se_seabed_sanctuary_queen_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_queen_actors.asm) |
-| `seabed_of_st_elles` / `seabed_1` | `07/01` | `2A` | The Seabed of St- Elles | Dungeons Parts 2–4, 6 (south) | [`se_seabed_of_st_elles_actors`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm), [`se_seabed_of_st_elles_enemies`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_enemies.asm) |
+| `seabed_sanctuary` / `sanctuary` | `06/01` | `29` | The Seabed Sanctuary | Arrival, Bubble Armor, statues, conclusion | `se_seabed_sanctuary_mermaids_actors`, `se_seabed_sanctuary_queen_actors` |
+| `seabed_of_st_elles` / `seabed_1` | `07/01` | `2A` | The Seabed of St- Elles | Dungeons Parts 2–4, 6 (south) | `se_seabed_of_st_elles_actors`, `se_seabed_of_st_elles_enemies` |
 | `seabed_of_st_elles` / `secret_cave_1`, `secret_cave_2` | `07/02`, `07/03` | `2B`, `2C` | The Secret Cave | Part 6 (Emblem D, gems, herb) | Same actor/enemy files as seabed |
-| `seabed_of_st_elles` / `dolphins_dream` | `07/04` | `2D` | A dolphin s dream | Dream Rod + Big Pearl shortcut | [`se_npc_dolphin_big_pearl`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) (in seabed actors file) |
+| `seabed_of_st_elles` / `dolphins_dream` | `07/04` | `2D` | A dolphin s dream | Dream Rod + Big Pearl shortcut | `se_npc_dolphin_big_pearl` (in seabed actors file) |
 | `seabed_of_st_elles` / `seabed_2` | `07/05` | `34` | The Seabed of St- Elles | Parts 5–6 (north; **Power Bracelet** chest) | Same seabed actor/enemy files |
-| `st_elles_coast` / `southerta` | `08/01` | `2E` | Southerta | Part 1 | [`se_st_elles_coast_actors`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_actors.asm), [`se_st_elles_coast_enemies`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_enemies.asm) |
+| `st_elles_coast` / `southerta` | `08/01` | `2E` | Southerta | Part 1 | `se_st_elles_coast_actors`, `se_st_elles_coast_enemies` |
 | `st_elles_coast` / `rockbird_reef` | `08/02` | `2F` | Shore reef of Rockbird | Part 3 | Coast actor/enemy files |
 | `st_elles_coast` / `durean` | `08/03` | `30` | Durean | Part 4 (**Critical Sword**, **Strange Bottle**) | Coast actor/enemy files |
 | `st_elles_coast` / `blester` | `08/04` | `31` | Blester | Part 5 (Thunder Ring) | Coast actor/enemy files |
-| `ghost_ship` / `ship` | `09/01` | `32` | A ghost ship | Boss (**Floating Skull**, 1 Gem chest) | [`se_ghost_ship_actors`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_ghost_ship_actors.asm), [`se_ghost_ship_enemies`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_ghost_ship_enemies.asm), [`se_boss_floating_skull`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm) |
-| `ghost_ship` / `servas_dream` | `09/02` | `33` | Servas  dream | Boss preparation | [`se_ghost_ship_actors`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_ghost_ship_actors.asm) |
+| `ghost_ship` / `ship` | `09/01` | `32` | A ghost ship | Boss (**Floating Skull**, 1 Gem chest) | `se_ghost_ship_actors`, `se_ghost_ship_enemies`, `se_boss_floating_skull` |
+| `ghost_ship` / `servas_dream` | `09/02` | `33` | Servas  dream | Boss preparation | `se_ghost_ship_actors` |
 
 Scene ids and names: [`docs/areas-and-scenes.md`](../areas-and-scenes.md), [`regions/us/groups.json`](../../regions/us/groups.json).
 
@@ -51,18 +51,18 @@ Scene ids and names: [`docs/areas-and-scenes.md`](../areas-and-scenes.md), [`reg
 
 | File | Role | Block-note highlights |
 |------|------|------------------------|
-| [`se_seabed_sanctuary_mermaids_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_mermaids_actors.asm) | Sanctuary NPCs (first half): Servas dolphin, Soul of Shield angelfish, dancers, four path statues (Blester/Rockbird), Bubble Armor mermaid, healer | Lair switches `$7C`–`$A4`; freed creatures home at `loc` `$29`; COP `3B` captive / `14` already-free roots |
-| [`se_seabed_sanctuary_queen_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_sanctuary/se_seabed_sanctuary_queen_actors.asm) | Sanctuary (second half): arrival statue, pearl ride, Magic Flair, queen, Red-Hot Stick mermaid, west guard, HDMA waves | Queen and boss tied to lair switch **`$B6`**; flags `$0502`–`$1B02` |
-| [`se_seabed_of_st_elles_actors.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_actors.asm) | Seabed dolphins (Lue, dream cave), statue gates, fairy EXP 250/300, water current, underwater breath effect | Gates set `$0406`/`$0407`/`$0500`/`$0501`; `se_effect_underwater_breath` enforces Bubble Armor |
-| [`se_seabed_of_st_elles_enemies.asm`](../../../../local/blazer/extracted/us/st_elles/seabed_of_st_elles/se_seabed_of_st_elles_enemies.asm) | Seabed combat: Sea Urchin–Yellow Seahorse (`MetaStElles` `w2:32`–`w2:37`) | HP/EXP match walkthrough bestiary rows; Hermit Crab shell uses metal-class bit (see cross-check) |
-| [`se_st_elles_coast_actors.asm`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_actors.asm) | Coast fairies (200 EXP, return prompt, pyramid hint), Durean volcano/coals/tears spot, BG2 scroll | Fairy return warp to `06/01`; volcano flag **`$0503`** |
-| [`se_st_elles_coast_enemies.asm`](../../../../local/blazer/extracted/us/st_elles/st_elles_coast/se_st_elles_coast_enemies.asm) | Island enemies and hazards (`w2:38`–`w2:3F`) | Thunder Ring + pyramids (`w2:38`); Metal Ape lairs `$8E`, `$B9` (Zantetsu) |
-| [`se_ghost_ship_actors.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_ghost_ship_actors.asm) | Servas dream father/son dialogue | Dream flag `$0704`; 1-Gem chest is in ship scene, not this block |
-| [`se_ghost_ship_enemies.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_ghost_ship_enemies.asm) | Purple Worm, Ghost Ship Torch, worm burst | All despawn when boss lair **`$B6`** clears |
-| [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm) | Floating Skull boss + hands + fire (`w2:41`) | Lair record **`$B6`**, arena `loc` `$32`; ROM **69** HP / **200** EXP |
-| [`w2_effect_player_overlay.asm`](../../../../local/blazer/extracted/us/st_elles/w2_effect_player_overlay.asm) | Player overlay effect (`MetaStElles` `w2:30`) | Seabed presentation |
-| [`w2_obj_fairy_idle_loop.asm`](../../../../local/blazer/extracted/us/st_elles/w2_obj_fairy_idle_loop.asm) | Shared fairy plea/EXP/return strings | “Seabed Palace” return prompt text |
-| [`se_unused_enemy_drifting.asm`](../../../../local/blazer/extracted/us/st_elles/se_unused_enemy_drifting.asm) | Unused meta type **`w2:33`** | No placement in shipped scenes |
+| `se_seabed_sanctuary_mermaids_actors.asm` | Sanctuary NPCs (first half): Servas dolphin, Soul of Shield angelfish, dancers, four path statues (Blester/Rockbird), Bubble Armor mermaid, healer | Lair switches `$7C`–`$A4`; freed creatures home at `loc` `$29`; COP `3B` captive / `14` already-free roots |
+| `se_seabed_sanctuary_queen_actors.asm` | Sanctuary (second half): arrival statue, pearl ride, Magic Flair, queen, Red-Hot Stick mermaid, west guard, HDMA waves | Queen and boss tied to lair switch **`$B6`**; flags `$0502`–`$1B02` |
+| `se_seabed_of_st_elles_actors.asm` | Seabed dolphins (Lue, dream cave), statue gates, fairy EXP 250/300, water current, underwater breath effect | Gates set `$0406`/`$0407`/`$0500`/`$0501`; `se_effect_underwater_breath` enforces Bubble Armor |
+| `se_seabed_of_st_elles_enemies.asm` | Seabed combat: Sea Urchin–Yellow Seahorse (`MetaStElles` `w2:32`–`w2:37`) | HP/EXP match walkthrough bestiary rows; Hermit Crab shell uses metal-class bit (see cross-check) |
+| `se_st_elles_coast_actors.asm` | Coast fairies (200 EXP, return prompt, pyramid hint), Durean volcano/coals/tears spot, BG2 scroll | Fairy return warp to `06/01`; volcano flag **`$0503`** |
+| `se_st_elles_coast_enemies.asm` | Island enemies and hazards (`w2:38`–`w2:3F`) | Thunder Ring + pyramids (`w2:38`); Metal Ape lairs `$8E`, `$B9` (Zantetsu) |
+| `se_ghost_ship_actors.asm` | Servas dream father/son dialogue | Dream flag `$0704`; 1-Gem chest is in ship scene, not this block |
+| `se_ghost_ship_enemies.asm` | Purple Worm, Ghost Ship Torch, worm burst | All despawn when boss lair **`$B6`** clears |
+| `se_boss_floating_skull.asm` | Floating Skull boss + hands + fire (`w2:41`) | Lair record **`$B6`**, arena `loc` `$32`; ROM **69** HP / **200** EXP |
+| `w2_effect_player_overlay.asm` | Player overlay effect (`MetaStElles` `w2:30`) | Seabed presentation |
+| `w2_obj_fairy_idle_loop.asm` | Shared fairy plea/EXP/return strings | “Seabed Palace” return prompt text |
+| `se_unused_enemy_drifting.asm` | Unused meta type **`w2:33`** | No placement in shipped scenes |
 
 ## Roster
 
@@ -110,7 +110,7 @@ Scene ids and names: [`docs/areas-and-scenes.md`](../areas-and-scenes.md), [`reg
 | Master's Emblem D, 80 Gems, empty, Medical Herb | `2B/19`–`2B/1C` | `07/02`–`07/03` Secret Cave | Part 6 |
 | 1 Gem | `32/22` | `09/01` Ghost Ship | Boss leg |
 
-Chest lists: [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) (`ChestListLoc29`, `2B`, `2E`, `2F`, `30`, `32`, `34`).
+Chest lists: `data_chest_lists.asm` (`ChestListLoc29`, `2B`, `2E`, `2F`, `30`, `32`, `34`).
 
 ## Enemies
 
@@ -137,7 +137,7 @@ Stats below follow chapter 4 area bestiary tables and `enemy-bestiary.md`. ROM c
 
 ## Boss and set pieces
 
-**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_wait_for_hero` in [`se_boss_floating_skull.asm`](../../../../local/blazer/extracted/us/st_elles/ghost_ship/se_boss_floating_skull.asm)). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen`** and ship worms/torches watch the same **`$B6`** switch.
+**Floating Skull** — walkthrough **70** HP, **200** EXP (Boss section); ROM record **`w2:41`** is **69** HP, **200** EXP (`se_boss_floating_skull_wait_for_hero` in `se_boss_floating_skull.asm`). Spawned from lair record **`$B6`** on **`loc` `$32`** (`09/01`). Script spawns link actor, fire spawner, and two hands (~**$63** HP each per block note); attack cycle matches walkthrough rush and mouth fire anchors. Queen **`se_npc_queen`** and ship worms/torches watch the same **`$B6`** switch.
 
 **Dream / cutscene rooms**
 

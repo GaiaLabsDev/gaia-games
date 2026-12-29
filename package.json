@@ -41,12 +41,13 @@
     "review": "node node_modules/@gaialabs/analysis/dist/cli.mjs review",
     "trace": "node node_modules/@gaialabs/analysis/dist/cli.mjs trace",
     "bundles": "node node_modules/@gaialabs/analysis/dist/cli.mjs bundles",
+    "bundles:fetch": "node scripts/bundles-fetch.mjs",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
     "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.6.0",
+    "@gaialabs/analysis": "0.7.0",
     "@gaialabs/core": "1.4.0",
     "ajv": "8.20.0"
   }

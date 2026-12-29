@@ -1,4 +1,37 @@
 {
+  "FieldNpcEventStart": {
+    "by": "auditor",
+    "kind": "agent",
+    "date": "2026-12-29",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "2f74a1c17905"
+  },
+  "MapPlotRectOutline": {
+    "by": "auditor",
+    "kind": "agent",
+    "date": "2026-12-29",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "5908c8b1349b"
+  },
+  "RunTextStream": {
+    "by": "auditor",
+    "kind": "agent",
+    "date": "2026-12-29",
+    "checked": [
+      "type",
+      "name",
+      "note"
+    ],
+    "hash": "09b3dece2874"
+  },
   "actor_row_script_no_actor": {
     "by": "claude-mapping-agent",
     "kind": "agent",

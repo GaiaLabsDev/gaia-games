@@ -6,10 +6,10 @@
 
 **Bank:** `$02` (FastROM; accessed via `$@` long calls from other banks)
 **Address range:** `$028000`–`$0283A2`, `$029DE2`–`$02A040` (ROM addresses = `131072 + offset`; see `regions/us/names/bank02.json` for decimal part starts)
-**Source:** [`hardware_math.asm`](../../../../../local/iog/extracted/us/system/engine/hardware_math.asm), [`vblank_joypad.asm`](../../../../../local/iog/extracted/us/system/engine/vblank_joypad.asm), [`QuintetLzDecompress.asm`](../../../../../local/iog/extracted/us/system/engine/QuintetLzDecompress.asm), [`system_init.asm`](../../../../../local/iog/extracted/us/system/engine/system_init.asm)
+**Source:** `hardware_math.asm`, `vblank_joypad.asm`, `QuintetLzDecompress.asm`, `system_init.asm`
 **Block:** `hardware_math`, `vblank_joypad`, `QuintetLzDecompress`, `system_init` in `regions/us/blocks.json` (scene: `engine`)
 
-This page documents engine infrastructure in bank `$02`: SNES hardware multiply/divide wrappers, main-thread VBlank synchronization and joypad remapping, Quintet-LZ decompression, and boot-time WRAM/PPU setup plus per-frame palette/OAM DMA helpers. The `.asm` files are included from [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) (bank `$00`) and reached via `JSL $@…` from gameplay, scene loading, and overlay code.
+This page documents engine infrastructure in bank `$02`: SNES hardware multiply/divide wrappers, main-thread VBlank synchronization and joypad remapping, Quintet-LZ decompression, and boot-time WRAM/PPU setup plus per-frame palette/OAM DMA helpers. The `.asm` files are included from `system_core.asm` (bank `$00`) and reached via `JSL $@…` from gameplay, scene loading, and overlay code.
 
 **Related:** [`../bank00/system-core.md`](../bank00/system-core.md) (main loop and NMI) · [`../bank00/nmi-handler.md`](../bank00/nmi-handler.md) (NMI-side PPU/DMA, including `UploadCgramPalette` / `UploadOamTable`) · [`scene-script.md`](scene-script.md) (`QuintetLzDecompress` consumer) · [`../bank00/utility-math-movement.md`](../bank00/utility-math-movement.md) (bank `$00` movement math)
 
@@ -137,9 +137,9 @@ MulDivide {
 
 | Symbol | Relationship |
 |--------|--------------|
-| `ComputeScrollDeltas`, `ScrollCameraVertical` in [`camera_scroll.asm`](../../../../../local/iog/extracted/us/system/engine/camera_scroll.asm) | Callers (`JSL $@hardware_math.MulDivide`) |
-| [`scanline_band_hdma_thinker.asm`](../../../../../local/iog/extracted/us/thinkers/scanline_band_hdma_thinker.asm) | Caller |
-| [`layer1_scroll_actors.asm`](../../../../../local/iog/extracted/us/actors/layer1_scroll_actors.asm) | Caller |
+| `ComputeScrollDeltas`, `ScrollCameraVertical` in `camera_scroll.asm` | Callers (`JSL $@hardware_math.MulDivide`) |
+| `scanline_band_hdma_thinker.asm` | Caller |
+| `layer1_scroll_actors.asm` | Caller |
 
 Convention (other file): bank `$00` exposes related movement scaling (`MultiplyThenDivide` in utility docs); register packing differs from this routine.
 
@@ -149,13 +149,13 @@ Convention (other file): bank `$00` exposes related movement scaling (`MultiplyT
 
 **Input:** A low = first operand, A high = second operand (8-bit accumulator at entry). **Output:** 16-bit unsigned product in `A` — `LDA $804217`, `XBA`, `LDA $804216`, `RTL`. Uses **long addresses** so the multiply works regardless of current data bank. **Four NOPs** after writing `$4203`.
 
-Callers include [`scene_script.asm`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm), [`map_coords.asm`](../../../../../local/iog/extracted/us/system/engine/map_coords.asm), [`camera_tilemap.asm`](../../../../../local/iog/extracted/us/system/engine/camera_tilemap.asm), [`tile_collision_physics.asm`](../../../../../local/iog/extracted/us/system/engine/tile_collision_physics.asm), and [`player_character.asm`](../../../../../local/iog/extracted/us/actors/player/player_character.asm) (grep `Multiply8x8Unsigned` in `extracted/`).
+Callers include `scene_script.asm`, `map_coords.asm`, `camera_tilemap.asm`, `tile_collision_physics.asm`, and `player_character.asm` (grep `Multiply8x8Unsigned` in `extracted/`).
 
 ### UnsignedDivide
 
 *Evidence: [ASM] + [XREF]*
 
-**Input:** `STY $4204` (16-bit dividend), `STA $4206` (8-bit divisor). **Output:** after eight NOPs, `LDA $4216` (remainder) / `XBA` / `LDA $4214` (quotient low) — **quotient high byte is not returned**. Example caller: [`sg55_viper.asm`](../../../../../local/iog/extracted/us/sky_garden/viper_lair/sg55_viper.asm).
+**Input:** `STY $4204` (16-bit dividend), `STA $4206` (8-bit divisor). **Output:** after eight NOPs, `LDA $4216` (remainder) / `XBA` / `LDA $4214` (quotient low) — **quotient high byte is not returned**. Example caller: `sg55_viper.asm`.
 
 ### SoftDivide_Unused
 
@@ -308,7 +308,7 @@ RngStep_Unused {
 
 *Evidence: [ASM] + [XREF]*
 
-Saves **`P`** and **16-bit `A`** (`PHP`, `REP #$20`, `PHA`, `SEP #$20`), then branches to **`loc_028057`**. **Only caller in extracted ROM:** `UpdateFrameFull` in [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) (runs from NMI during blocking SPC music upload). Convention (other file): NMI has already stored fresh hardware data in **`joypadRaw` (`$0660`)** before this path runs.
+Saves **`P`** and **16-bit `A`** (`PHP`, `REP #$20`, `PHA`, `SEP #$20`), then branches to **`loc_028057`**. **Only caller in extracted ROM:** `UpdateFrameFull` in `system_core.asm` (runs from NMI during blocking SPC music upload). Convention (other file): NMI has already stored fresh hardware data in **`joypadRaw` (`$0660`)** before this path runs.
 
 ### VBlankWaitAndJoypad
 
@@ -326,7 +326,7 @@ Saves **`P`** and **16-bit `A`** (`PHP`, `REP #$20`, `PHA`, `SEP #$20`), then br
 
 Convention (other file): **this routine does not read `$4218`**. NMI stores hardware **`JOY1L`** into **`joypadRaw`**. With NMI disabled between calls, remapping may run on an already-remapped **`joypadRaw`** (not idempotent for swapped mappings).
 
-**Main-loop order** ([`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) comment): **`VBlankWaitAndJoypad` → `DisableNmiKeepJoypad` → … logic … → `EnableNmiAndJoypad`**. Dialogue/render paths call **`EnableNmiAndJoypad` before `VBlankWaitAndJoypad`** then **`DisableNmiKeepJoypad`** after.
+**Main-loop order** (`system_core.asm` comment): **`VBlankWaitAndJoypad` → `DisableNmiKeepJoypad` → … logic … → `EnableNmiAndJoypad`**. Dialogue/render paths call **`EnableNmiAndJoypad` before `VBlankWaitAndJoypad`** then **`DisableNmiKeepJoypad`** after.
 
 **Source:**
 
@@ -373,11 +373,11 @@ VBlankWaitAndJoypad {
 
 | Symbol | Relationship |
 |--------|--------------|
-| `MainLoop`, `UpdateFrameDialogue`, `UpdateFrameRender` | Callers ([`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)) |
+| `MainLoop`, `UpdateFrameDialogue`, `UpdateFrameRender` | Callers (`system_core.asm`) |
 | `UpdateFrameFull` | Calls **`VBlankPartial`** |
-| [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm), [`GlobalInputHandler.asm`](../../../../../local/iog/extracted/us/system/engine/GlobalInputHandler.asm), [`inventory_overlay.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_overlay.asm) | Additional `VBlankWaitAndJoypad` call sites |
+| `scene_lifecycle.asm`, `GlobalInputHandler.asm`, `inventory_overlay.asm` | Additional `VBlankWaitAndJoypad` call sites |
 | `WaitFrames` | **`JSL VBlankWaitAndJoypad`** loop |
-| [`spc_transfer.asm`](../../../../../local/iog/extracted/us/system/engine/spc_transfer.asm) | Uses **`DisableNmiKeepJoypad` / `EnableNmiAndJoypad`** around port I/O |
+| `spc_transfer.asm` | Uses **`DisableNmiKeepJoypad` / `EnableNmiAndJoypad`** around port I/O |
 
 ### EnableNmiAndJoypad / DisableNmiKeepJoypad / ScreenBlackout / EnterForcedBlank / WaitFrames
 
@@ -493,8 +493,8 @@ QuintetLzDecompress {
 
 | Symbol | Relationship |
 |--------|--------------|
-| [`scene_script.asm`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm) | Primary caller (`JSL $@QuintetLzDecompress`) |
-| [`cop_handlers_vram.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_vram.asm) | Decompress COP |
+| `scene_script.asm` | Primary caller (`JSL $@QuintetLzDecompress`) |
+| `cop_handlers_vram.asm` | Decompress COP |
 | `LzReadBitField`, `LzReadNibble` | Callees |
 
 ### LzReadBitField
@@ -528,7 +528,7 @@ Uses **`ASL`/`BMI` cascade** on **`$72`** to choose how many bits of the current
 | `$029F4E` | CacheSlotIndices | **4×3-byte** slot indices **`0…3`** (data). |
 | `$029F5A` | PpuRegisterInitTable | **76** register writes + terminator (data). |
 
-Boot vs VBlank (file header): **`InitHardwareRegisters`** and **`InitSystemVariables`** run once from **`SystemInit`**. **`UploadCgramPalette`** and **`UploadOamTable`** are **not boot-only** — **`NmiHandler`** calls them every VBlank (steps 5–6 in [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm)); **`UploadCgramPalette`** is also called from [`camera_tilemap.asm`](../../../../../local/iog/extracted/us/system/engine/camera_tilemap.asm) and [`inventory_overlay.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_overlay.asm). Entry contract (header): **`A` 8-bit, X/Y 16-bit** (no `REP`/`SEP` for index registers inside upload routines).
+Boot vs VBlank (file header): **`InitHardwareRegisters`** and **`InitSystemVariables`** run once from **`SystemInit`**. **`UploadCgramPalette`** and **`UploadOamTable`** are **not boot-only** — **`NmiHandler`** calls them every VBlank (steps 5–6 in `system_core.asm`); **`UploadCgramPalette`** is also called from `camera_tilemap.asm` and `inventory_overlay.asm`. Entry contract (header): **`A` 8-bit, X/Y 16-bit** (no `REP`/`SEP` for index registers inside upload routines).
 
 ### UploadCgramPalette
 
@@ -556,7 +556,7 @@ Three **`JSR DmaFixedByteFill`** passes via WRAM port (**`$2181`/`$2183`** prese
 
 Total **`$1FF00` bytes** cleared — **all 128 KB WRAM except stack page `$0100`–`$01FF`**. Fill byte is ROM **`math_lookup_tables.sine_table_8bit`** (sin(0) = **`$00`**).
 
-Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table; else **`TAY`**, load value word, **`STA $0000,Y`**, **`INX` ×4**. Requires **`DBR = $81`** during boot ( [`SystemInit`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) ) so **`STA $0000,Y`** hits WRAM.
+Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table; else **`TAY`**, load value word, **`STA $0000,Y`**, **`INX` ×4**. Requires **`DBR = $81`** during boot ( `SystemInit` ) so **`STA $0000,Y`** hits WRAM.
 
 **Cross-References:** **`SystemInit`** sole boot caller; **`DmaFixedByteFill`** callee ×3.
 
@@ -566,7 +566,7 @@ Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table
 
 34 entries **`wram-init < dest, value >`** (`;00`–`;21`), then terminator (**negative destination word**). Table includes map/tilemap bases, collision pointers, **`$003A`/`$003C` → `scene_meta`**, RAM stub bytes **`$0402`/`$0406`**, **`$005E`/`$0060`/`$0062`**, gfx cache indices, **`remap*`** words (each button gives its own bit), **`$0B14`**, **`inventoryEquippedIndex = $FFFF`**, **`$0B04 = 0`**.
 
-**Source:** see [`system_init.asm`](../../../../../local/iog/extracted/us/system/engine/system_init.asm) **`SystemInitConstants`** block (lines 204–239).
+**Source:** see `system_init.asm` **`SystemInitConstants`** block (lines 204–239).
 
 ### DmaFixedByteFill
 
@@ -584,7 +584,7 @@ Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table
 
 *Evidence: [ASM] + [XREF]*
 
-**`#000000010000020000030000`** — four 3-byte little-endian indices. **Reader:** **`RestoreCachedVram`** in [`scene_script.asm`](../../../../../local/iog/extracted/us/system/engine/scene_script.asm) (VRAM cache ring **`$4000 + slot × $2000`**).
+**`#000000010000020000030000`** — four 3-byte little-endian indices. **Reader:** **`RestoreCachedVram`** in `scene_script.asm` (VRAM cache ring **`$4000 + slot × $2000`**).
 
 ### PpuRegisterInitTable
 
@@ -592,13 +592,13 @@ Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table
 
 76 **`register-init`** pairs **`;00`–`;4B`**: starts with **`MDMAEN`/`HDMAEN` = 0**, **`INIDISP = $80`**, OBJ/BG mode scroll/window/color registers through **`$2133`**, then **`NMITIMEN = 0`**, **`WRIO = $FF`**, math/timer registers, **`MEMSEL = 0`**. Duplicate rows (e.g. **`BG1HOFS` twice**) match **write-twice** SNES registers.
 
-Full table: [`system_init.asm`](../../../../../local/iog/extracted/us/system/engine/system_init.asm) lines 295–372.
+Full table: `system_init.asm` lines 295–372.
 
 ---
 
 ### Key Call Chains
 
-*Evidence: [XREF] (from [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) and file headers)*
+*Evidence: [XREF] (from `system_core.asm` and file headers)*
 
 ```
 Cold Start (SystemInit)

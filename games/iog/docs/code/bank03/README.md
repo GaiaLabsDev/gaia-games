@@ -394,33 +394,33 @@ are still bank 3 by address range.
 
 | Source file | Block | Doc |
 |-------------|-------|-----|
-| [`GlobalInputHandler.asm`](../../../../../local/iog/extracted/us/system/engine/GlobalInputHandler.asm) | `system.GlobalInputHandler` | [field-input-and-items](field-input-and-items.md) |
-| [`item_use_system.asm`](../../../../../local/iog/extracted/us/system/inventory/item_use_system.asm) | `system.item_use_system` | [field-input-and-items](field-input-and-items.md) |
-| [`inventory_mgmt.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_mgmt.asm) | `system.inventory_mgmt` | [field-input-and-items](field-input-and-items.md) |
-| [`GetPlayerFacingDirection.asm`](../../../../../local/iog/extracted/us/system/engine/GetPlayerFacingDirection.asm) | `system.GetPlayerFacingDirection` | [field-input-and-items](field-input-and-items.md) |
-| [`radar_map_screen.asm`](../../../../../local/iog/extracted/us/system/engine/radar_map_screen.asm) | `system.radar_map_screen` | [radar-and-world-map](radar-and-world-map.md) |
-| [`WorldMapController.asm`](../../../../../local/iog/extracted/us/system/world_map/WorldMapController.asm) | `system.WorldMapController` | [radar-and-world-map](radar-and-world-map.md) |
-| [`WorldMapSplitEffect.asm`](../../../../../local/iog/extracted/us/system/world_map/WorldMapSplitEffect.asm) | `system.WorldMapSplitEffect` | [radar-and-world-map](radar-and-world-map.md) |
-| [`world_map_route_table.asm`](../../../../../local/iog/extracted/us/system/world_map/world_map_route_table.asm) | `system.world_map_route_table` | [radar-and-world-map](radar-and-world-map.md) |
-| [`world_map_scene_names.asm`](../../../../../local/iog/extracted/us/system/world_map/world_map_scene_names.asm) | `system.world_map_scene_names` | [radar-and-world-map](radar-and-world-map.md) |
-| [`world_map_options.asm`](../../../../../local/iog/extracted/us/system/world_map/world_map_options.asm) | `system.world_map_options` | [radar-and-world-map](radar-and-world-map.md) |
-| [`mode7_perspective.asm`](../../../../../local/iog/extracted/us/thinkers/mode7_perspective.asm) | `thinkers.mode7_perspective` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
-| [`mode7_perspective_unused.asm`](../../../../../local/iog/extracted/us/unused/mode7_perspective_unused.asm) | `unused.mode7_perspective_unused` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
-| [`IrisCircleEffect.asm`](../../../../../local/iog/extracted/us/prologue/prologue_prophecy/IrisCircleEffect.asm) | `prologue.IrisCircleEffect` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
-| [`garden_crash_cutscene.asm`](../../../../../local/iog/extracted/us/sky_garden/garden_crash/garden_crash_cutscene.asm) | `sky_garden.garden_crash_cutscene` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
-| [`future_vision_cutscene.asm`](../../../../../local/iog/extracted/us/angkor_wat/future_vision/future_vision_cutscene.asm) | `angkor_wat.future_vision_cutscene` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
-| [`actor_execution.asm`](../../../../../local/iog/extracted/us/system/engine/actor_execution.asm) | `system.actor_execution` | [actor-thinker-runtime](actor-thinker-runtime.md) |
-| [`thinker_execution.asm`](../../../../../local/iog/extracted/us/system/engine/thinker_execution.asm) | `system.thinker_execution` | [actor-thinker-runtime](actor-thinker-runtime.md) |
-| [`tile_collision_physics.asm`](../../../../../local/iog/extracted/us/system/engine/tile_collision_physics.asm) | `system.tile_collision_physics` | [movement-and-collision](movement-and-collision.md) |
-| [`combat_collision.asm`](../../../../../local/iog/extracted/us/system/engine/combat_collision.asm) | `system.combat_collision` | [movement-and-collision](movement-and-collision.md) |
-| [`sprite_composition.asm`](../../../../../local/iog/extracted/us/system/engine/sprite_composition.asm) | `system.sprite_composition` | [sprite-rendering](sprite-rendering.md) |
-| [`oam_digit_compose.asm`](../../../../../local/iog/extracted/us/system/engine/oam_digit_compose.asm) | `system.oam_digit_compose` | [sprite-rendering](sprite-rendering.md) |
-| [`DialogStringRenderer.asm`](../../../../../local/iog/extracted/us/system/engine/DialogStringRenderer.asm) | `system.DialogStringRenderer` | [text-and-menus](text-and-menus.md) |
-| [`MenuSelectionHandler.asm`](../../../../../local/iog/extracted/us/system/engine/MenuSelectionHandler.asm) | `system.MenuSelectionHandler` | [text-and-menus](text-and-menus.md) |
-| [`ConsoleStringRenderer.asm`](../../../../../local/iog/extracted/us/system/engine/ConsoleStringRenderer.asm) | `system.ConsoleStringRenderer` | [text-and-menus](text-and-menus.md) |
-| [`scene_lifecycle.asm`](../../../../../local/iog/extracted/us/system/engine/scene_lifecycle.asm) | `system.scene_lifecycle` | [scene-and-hardware](scene-and-hardware.md) |
-| [`hdma_dma_spc.asm`](../../../../../local/iog/extracted/us/system/engine/hdma_dma_spc.asm) | `system.hdma_dma_spc` | [scene-and-hardware](scene-and-hardware.md) |
-| [`save_system.asm`](../../../../../local/iog/extracted/us/system/engine/save_system.asm) | `system.save_system` | [scene-and-hardware](scene-and-hardware.md) |
+| `GlobalInputHandler.asm` | `system.GlobalInputHandler` | [field-input-and-items](field-input-and-items.md) |
+| `item_use_system.asm` | `system.item_use_system` | [field-input-and-items](field-input-and-items.md) |
+| `inventory_mgmt.asm` | `system.inventory_mgmt` | [field-input-and-items](field-input-and-items.md) |
+| `GetPlayerFacingDirection.asm` | `system.GetPlayerFacingDirection` | [field-input-and-items](field-input-and-items.md) |
+| `radar_map_screen.asm` | `system.radar_map_screen` | [radar-and-world-map](radar-and-world-map.md) |
+| `WorldMapController.asm` | `system.WorldMapController` | [radar-and-world-map](radar-and-world-map.md) |
+| `WorldMapSplitEffect.asm` | `system.WorldMapSplitEffect` | [radar-and-world-map](radar-and-world-map.md) |
+| `world_map_route_table.asm` | `system.world_map_route_table` | [radar-and-world-map](radar-and-world-map.md) |
+| `world_map_scene_names.asm` | `system.world_map_scene_names` | [radar-and-world-map](radar-and-world-map.md) |
+| `world_map_options.asm` | `system.world_map_options` | [radar-and-world-map](radar-and-world-map.md) |
+| `mode7_perspective.asm` | `thinkers.mode7_perspective` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
+| `mode7_perspective_unused.asm` | `unused.mode7_perspective_unused` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
+| `IrisCircleEffect.asm` | `prologue.IrisCircleEffect` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
+| `garden_crash_cutscene.asm` | `sky_garden.garden_crash_cutscene` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
+| `future_vision_cutscene.asm` | `angkor_wat.future_vision_cutscene` | [mode7-and-cutscenes](mode7-and-cutscenes.md) |
+| `actor_execution.asm` | `system.actor_execution` | [actor-thinker-runtime](actor-thinker-runtime.md) |
+| `thinker_execution.asm` | `system.thinker_execution` | [actor-thinker-runtime](actor-thinker-runtime.md) |
+| `tile_collision_physics.asm` | `system.tile_collision_physics` | [movement-and-collision](movement-and-collision.md) |
+| `combat_collision.asm` | `system.combat_collision` | [movement-and-collision](movement-and-collision.md) |
+| `sprite_composition.asm` | `system.sprite_composition` | [sprite-rendering](sprite-rendering.md) |
+| `oam_digit_compose.asm` | `system.oam_digit_compose` | [sprite-rendering](sprite-rendering.md) |
+| `DialogStringRenderer.asm` | `system.DialogStringRenderer` | [text-and-menus](text-and-menus.md) |
+| `MenuSelectionHandler.asm` | `system.MenuSelectionHandler` | [text-and-menus](text-and-menus.md) |
+| `ConsoleStringRenderer.asm` | `system.ConsoleStringRenderer` | [text-and-menus](text-and-menus.md) |
+| `scene_lifecycle.asm` | `system.scene_lifecycle` | [scene-and-hardware](scene-and-hardware.md) |
+| `hdma_dma_spc.asm` | `system.hdma_dma_spc` | [scene-and-hardware](scene-and-hardware.md) |
+| `save_system.asm` | `system.save_system` | [scene-and-hardware](scene-and-hardware.md) |
 
 **Files without `?BANK 03`** (bank 3 by address only): `garden_crash_cutscene`,
 `future_vision_cutscene`, `IrisCircleEffect`, `WorldMapSplitEffect`,

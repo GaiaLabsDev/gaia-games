@@ -4,7 +4,7 @@
 
 > World 1: the animal refuge **Woods of GreenWood** and the adjoining **Lostside** marsh shrines, culminating in the **Light, Water, and Fire Statues** boss and the **Green Stone** reward (chapter 03).
 
-**Source:** extracted scripts under [`extracted/greenwood/`](../../../../local/blazer/extracted/us/greenwood) (eight files), walkthrough 03-greenwood.md, enemy stats in [`MetaGreenwood`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (world index `1`).
+**Source:** extracted scripts under `extracted/greenwood/` (eight files), walkthrough 03-greenwood.md, enemy stats in `MetaGreenwood` (world index `1`).
 
 ---
 
@@ -12,7 +12,7 @@
 
 GreenWood is the second overworld block group (`greenwood` in `regions/us/blocks.json`, world index **1**). The walkthrough alternates between the town-like **Woods of GreenWood** (area `04`) and the dungeon **Lostside, A Marsh** (area `05`): Water Shrine → soul and items in the woods → Fire Shrine (including **Light Arrow** magic) → **Ice Armor** → **Leaves of GreenWood** → Light Shrine → boss prep in the woods → **Tomb of a stone statue** boss fight → **Guardian of the Woods** and the **Green Stone**, then warp east to St. Elles.
 
-The `greenwood` group holds **eight** actor/asm units: two woods files (`gw_woods_animals_actors`, `gw_woods_trio_moles_and_dreams_actors`), marsh actors and enemies, the statue boss, shared fairy strings, an unused fixed-gem spawner, and two unplaced enemy prototypes in `gw_enemies_without_placement`. Combat data for every placed monster and freed animal in areas 4–5 is indexed through **`MetaGreenwood`** in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) (see [combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)).
+The `greenwood` group holds **eight** actor/asm units: two woods files (`gw_woods_animals_actors`, `gw_woods_trio_moles_and_dreams_actors`), marsh actors and enemies, the statue boss, shared fairy strings, an unused fixed-gem spawner, and two unplaced enemy prototypes in `gw_enemies_without_placement`. Combat data for every placed monster and freed animal in areas 4–5 is indexed through **`MetaGreenwood`** in `WorldMetaPointers.asm` (see [combat-damage-and-enemy-records.md](../code/combat-damage-and-enemy-records.md)).
 
 ```mermaid
 flowchart LR
@@ -29,35 +29,35 @@ flowchart LR
 
 ## Areas and scenes
 
-Scene ids are `(area << 8) | scene` hex (`AA/SS`); location names use id `$1C6A` from [`LocationNameList`](../../../../local/blazer/extracted/us/library/lib_banner_texts.asm) (extractor spelling). Details: [areas-and-scenes.md](../areas-and-scenes.md).
+Scene ids are `(area << 8) | scene` hex (`AA/SS`); location names use id `$1C6A` from `LocationNameList` (extractor spelling). Details: [areas-and-scenes.md](../areas-and-scenes.md).
 
 | Folder / scene key | `AA/SS` | `loc` | ROM location name (printed) | Walkthrough section | Primary actor file(s) |
 | --- | --- | --- | --- | --- | --- |
-| `up_above/greenwood_shrine` | `00/02` | `14` | GreenWood Shrine | Master's Shrine of GreenWood | Shared [`cm_npc_master_shrine_menu`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (`MetaGreenwood` type `$4C`; scene scripts live outside this group) |
-| `woods_of_greenwood/woods` | `04/01` | `15` | Woods of GreenWood | Woods arrivals, theater, animals | [`gw_woods_animals_actors`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm), [`gw_woods_trio_moles_and_dreams_actors`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_trio_moles_and_dreams_actors.asm) |
+| `up_above/greenwood_shrine` | `00/02` | `14` | GreenWood Shrine | Master's Shrine of GreenWood | Shared `cm_npc_master_shrine_menu` (`MetaGreenwood` type `$4C`; scene scripts live outside this group) |
+| `woods_of_greenwood/woods` | `04/01` | `15` | Woods of GreenWood | Woods arrivals, theater, animals | `gw_woods_animals_actors`, `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/moles_hole` | `04/02` | `16` | A mole s hole | Mole hole, Monmo, ribbon ghost | `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/squirrels_house` | `04/03` | `17` | A squirrel s house | Squirrel hollows | `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/squirrel_exchanger` | `04/04` | `18` | Squirrel, the Exchanger | Psycho Sword trade | `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/birds_dream` | `04/05` | `23` | Bird s Dream | Turbo backstory dream | `gw_woods_trio_moles_and_dreams_actors` |
 | `woods_of_greenwood/stumps_dream` | `04/06` | `24` | Stump s Dream | Dream Rod stump puzzle | `gw_woods_trio_moles_and_dreams_actors` |
-| `lostside_marsh/marsh` | `05/01` | `19` | Lostside, a marsh | Exterior, rafts, 150 EXP fairy | [`gw_lostside_marsh_actors`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_actors.asm), [`gw_lostside_marsh_enemies`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_enemies.asm) |
+| `lostside_marsh/marsh` | `05/01` | `19` | Lostside, a marsh | Exterior, rafts, 150 EXP fairy | `gw_lostside_marsh_actors`, `gw_lostside_marsh_enemies` |
 | `lostside_marsh/water_shrine_1`–`3` | `05/02`–`04` | `1A`–`1C` | Water Shrine | Lostside Part 1 | marsh actors + enemies |
 | `lostside_marsh/fire_shrine_1`–`3` | `05/05`–`07` | `1D`–`1F` | Fire Shrine | Parts 2–3, Light Arrow fairy | marsh actors + enemies |
 | `lostside_marsh/light_shrine_1`–`2` | `05/08`–`09` | `20`–`21` | Light Shrine | Part 4, Spirit Ball barriers | marsh actors + enemies |
-| `lostside_marsh/statue_tomb` | `05/0A` | `22` | Tomb of a stone statue | Boss arena | [`gw_boss_light_water_fire_statues`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_boss_light_water_fire_statues.asm) |
+| `lostside_marsh/statue_tomb` | `05/0A` | `22` | Tomb of a stone statue | Boss arena | `gw_boss_light_water_fire_statues` |
 
 ## Actor files
 
 | File | Role | Block-note highlights |
 | --- | --- | --- |
-| [`gw_woods_animals_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_animals_actors.asm) | Fifteen surface animals in `04/01` | Meta types `$0D`–`$1B`; lair switches `$37`–`$72`; restaurant dog, Woodstin-Trio deer, **Red-Hot Mirror** bird, **Magic Bell** deer, Dream Rod targets |
-| [`gw_woods_trio_moles_and_dreams_actors.asm`](../../../../local/blazer/extracted/us/greenwood/woods_of_greenwood/gw_woods_trio_moles_and_dreams_actors.asm) | Trio, moles, Guardian, dreams, exchangers | Billy shuffle (`$0003`–`$0007`), **Soul of Light** / **Leaves**, **Green Stone** Guardian (switch `$50`), **Master's Emblem C**, **Phoenix** hint bird |
-| [`gw_lostside_marsh_actors.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_actors.asm) | Fairies, rafts, **Strange Bottle**, fire-bridge heat | Four fairy gems (`$3F`–`$41`, `$4D`); raft system `$39`–`$3C`; `gw_trigger_strange_bottle` on tile `($0F,$15)` in Water Shrine 3 |
-| [`gw_lostside_marsh_enemies.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_lostside_marsh_enemies.asm) | All marsh/shrine combatants | Meta types `$2C`–`$38`, `$48`–`$49`; lair pools per `data_lair_records` (world 1 range in [data-tables.md](../code/data-tables.md)) |
-| [`gw_boss_light_water_fire_statues.asm`](../../../../local/blazer/extracted/us/greenwood/lostside_marsh/gw_boss_light_water_fire_statues.asm) | Three-statue boss (`$3D`) | Formation lair record `$50` at `05/0A`; sequential `boss_actor` hand-off; switch `$50` frees Guardian |
-| [`gw_watching_over_world_return_prompt_texts.asm`](../../../../local/blazer/extracted/us/greenwood/gw_watching_over_world_return_prompt_texts.asm) | Shared fairy EXP / return strings | Ends most animal and fairy dialogues |
-| [`gw_actor_fixed_gem_pickup.asm`](../../../../local/blazer/extracted/us/greenwood/gw_actor_fixed_gem_pickup.asm) | Unused meta `$3E` gem spawner | No placement in areas 4–5 (gems are chests) |
-| [`gw_enemies_without_placement.asm`](../../../../local/blazer/extracted/us/greenwood/gw_enemies_without_placement.asm) | Meta `$34`, `$36` leftovers | Documented unused; OQ-I035-11 |
+| `gw_woods_animals_actors.asm` | Fifteen surface animals in `04/01` | Meta types `$0D`–`$1B`; lair switches `$37`–`$72`; restaurant dog, Woodstin-Trio deer, **Red-Hot Mirror** bird, **Magic Bell** deer, Dream Rod targets |
+| `gw_woods_trio_moles_and_dreams_actors.asm` | Trio, moles, Guardian, dreams, exchangers | Billy shuffle (`$0003`–`$0007`), **Soul of Light** / **Leaves**, **Green Stone** Guardian (switch `$50`), **Master's Emblem C**, **Phoenix** hint bird |
+| `gw_lostside_marsh_actors.asm` | Fairies, rafts, **Strange Bottle**, fire-bridge heat | Four fairy gems (`$3F`–`$41`, `$4D`); raft system `$39`–`$3C`; `gw_trigger_strange_bottle` on tile `($0F,$15)` in Water Shrine 3 |
+| `gw_lostside_marsh_enemies.asm` | All marsh/shrine combatants | Meta types `$2C`–`$38`, `$48`–`$49`; lair pools per `data_lair_records` (world 1 range in [data-tables.md](../code/data-tables.md)) |
+| `gw_boss_light_water_fire_statues.asm` | Three-statue boss (`$3D`) | Formation lair record `$50` at `05/0A`; sequential `boss_actor` hand-off; switch `$50` frees Guardian |
+| `gw_watching_over_world_return_prompt_texts.asm` | Shared fairy EXP / return strings | Ends most animal and fairy dialogues |
+| `gw_actor_fixed_gem_pickup.asm` | Unused meta `$3E` gem spawner | No placement in areas 4–5 (gems are chests) |
+| `gw_enemies_without_placement.asm` | Meta `$34`, `$36` leftovers | Documented unused; OQ-I035-11 |
 
 ## Roster
 
@@ -69,10 +69,10 @@ Animals use **COP 14** (appear after lair switch) or **COP 3B** (captive plea) a
 | --- | --- | --- | --- | --- |
 | Psycho Sword | `gw_npc_squirrel_exchanger` | `04/04` | Trades for equipped **Delicious Seeds** (item `$25`) | Soul of Light |
 | Soul of Light (soul) | `gw_npc_mole_soul_of_light` | `04/02` / hole | Joins party; souls_flags bit `$02`, flag `$0303` | Soul of Light |
-| Ice Armor | chest `15/0C` | `04/01` | [`ChestListLoc15`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Ice Armor |
+| Ice Armor | chest `15/0C` | `04/01` | `ChestListLoc15` | Ice Armor |
 | Leaves of GreenWood | `gw_npc_mole_soul_of_light` (`gw_npc_mole_soul_of_light_leaves`) | `04/02` | Pickup at dog bones; flag `$0304` | Leaves |
 | Light Arrow | `gw_npc_fairy_gem_light_arrow` | `05/07` | Magic item `$12`; flag `$1C07` | Lostside Part 2 |
-| Mole's Ribbon | chest `16/0D` | `04/02` | [`ChestListLoc16`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Boss Preparation |
+| Mole's Ribbon | chest `16/0D` | `04/02` | `ChestListLoc16` | Boss Preparation |
 | Shield Bracelet | `gw_npc_mole_roommate_bracelet` | `04/02` | After ghost takes ribbon (`$0403`) | Boss Preparation |
 | Master's Emblem C | `gw_npc_squirrel_master_emblem_c` | `04/03` | Item `$2C`; flag `$1A02` | Boss Preparation |
 | Green Stone | `gw_npc_guardian_of_the_woods` | `04/01` | After boss switch `$50`; flag `$0507` | Conclusion |
@@ -92,7 +92,7 @@ Animals use **COP 14** (appear after lair switch) or **COP 3B** (captive plea) a
 
 ### Chest treasures (walkthrough checklist)
 
-From [`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) and chapter 03 (loc / chest id):
+From `data_chest_lists.asm` and chapter 03 (loc / chest id):
 
 | Loc | Chest id | Content (walkthrough) |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Stats below are **walkthrough** HP / EXP from 03-greenwood.md and enemy-bestiary
 | *(floor spears)* | — | w1:`$31` · `gw_enemy_floor_spears` | U | Water Shrine only; no bestiary row (OQ-I035-2) |
 | *(unused still/turret)* | — | w1:`$34`/`$36` in `gw_enemies_without_placement` | U | No lair/placement (OQ-I035-11) |
 
-Shared homing shots: [`cm_enemy_aimed_shot_mover`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm), [`cm_enemy_aimed_shot_body`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm).
+Shared homing shots: `cm_enemy_aimed_shot_mover`, `cm_enemy_aimed_shot_body`.
 
 ## Boss and set pieces
 

@@ -1,12 +1,6 @@
 {
     "system": {
         "filler": {
-            "filler_02FFFF": {"start":196607,"end":196608,"type":"Filler"},
-            "filler_05BFF9": {"start":376825,"end":376832,"type":"Filler"},
-            "filler_07AFFF": {"start":503807,"end":503808,"type":"Filler"},
-            "filler_0A7FFF": {"start":688127,"end":688128,"type":"Filler"},
-            "filler_0CFFEB": {"start":851947,"end":851968,"type":"Filler"},
-            "filler_0D7FFB": {"start":884731,"end":884736,"type":"Filler"},
             "filler_bank00_to_header": {"start":31319,"end":32688,"type":"Filler"},
             "filler_bank01_end": {"start":65092,"end":65536,"type":"Filler"},
             "filler_bank02_end": {"start":96048,"end":98304,"type":"Filler"},
@@ -34,7 +28,13 @@
             "filler_bank1C_end": {"start":950254,"end":950272,"type":"Filler"},
             "filler_bank1D_end": {"start":983033,"end":983040,"type":"Filler"},
             "filler_bank1E_end": {"start":1014119,"end":1015808,"type":"Filler"},
-            "filler_bank1F_end": {"start":1047709,"end":1048576,"type":"Filler"}
+            "filler_bank1F_end": {"start":1047709,"end":1048576,"type":"Filler"},
+            "filler_bank05_end": {"start":196607,"end":196608,"type":"Filler"},
+            "filler_bank0B_to_C000": {"start":376825,"end":376832,"type":"Filler"},
+            "filler_bank0F_to_B000": {"start":503807,"end":503808,"type":"Filler"},
+            "filler_bank14_end": {"start":688127,"end":688128,"type":"Filler"},
+            "filler_bank19_end": {"start":851947,"end":851968,"type":"Filler"},
+            "filler_bank1A_end": {"start":884731,"end":884736,"type":"Filler"}
         },
         "": {
             "menu_bg2_tiles": {"start":307200,"end":315392,"type":"Bitmap"},

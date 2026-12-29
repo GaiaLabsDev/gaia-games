@@ -6,8 +6,8 @@
 
 | Part | Range | Source |
 |------|-------|--------|
-| sprite_composition | `$03C5FF`–`$03CAF5` + `$03D86A`–`$03D881` | [sprite_composition.asm](../../../../../local/iog/extracted/us/system/engine/sprite_composition.asm) |
-| oam_digit_compose | `$03BAE1`–`$03BB85` | [oam_digit_compose.asm](../../../../../local/iog/extracted/us/system/engine/oam_digit_compose.asm) |
+| sprite_composition | `$03C5FF`–`$03CAF5` + `$03D86A`–`$03D881` | `sprite_composition.asm` |
+| oam_digit_compose | `$03BAE1`–`$03BB85` | `oam_digit_compose.asm` |
 
 > `sprite_composition` is **non-contiguous**: `SortActorsByDepth` +
 > `ComposeAllSprites` are at `$03C5FF`–`$03CAF5`, and the small
@@ -39,7 +39,7 @@ flowchart TD
 
 ## sprite_composition — `$03C5FF`–`$03CAF5` + `$03D86A`–`$03D881`
 
-Source: [sprite_composition.asm](../../../../../local/iog/extracted/us/system/engine/sprite_composition.asm)
+Source: `sprite_composition.asm`
 
 ### Stage 1 — render-list clear (`ClearActorRenderList`, `$03D86A`)
 
@@ -162,7 +162,7 @@ cleared at the start of each sort pass (`TRB $10`).
 
 ## oam_digit_compose — `$03BAE1`–`$03BB85`
 
-Source: [oam_digit_compose.asm](../../../../../local/iog/extracted/us/system/engine/oam_digit_compose.asm)
+Source: `oam_digit_compose.asm`
 
 ### Purpose
 

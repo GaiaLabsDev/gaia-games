@@ -10,7 +10,7 @@ Bank $00 is the **primary system bank** for Illusion of Gaia. It contains the CP
 
 > **COP handler documentation** lives in [`docs/cop/`](../../cop/README.md) and `regions/us/copdef.json`. This index covers the system architecture, utility subroutines, actors, thinkers, and functions.
 
-> **Source-of-truth conventions (all `docs/code/bank00/*.md` category documents).** The assembly under [`extracted/`](../../../../../local/iog/extracted/us) is authoritative; where a doc and the asm disagree, the asm wins. Each category document starts with a `## Source of truth` section (exact `extracted/...` files used, a naming note and a counts note) and ends with a `## Source validation` block. Conventions used throughout:
+> **Source-of-truth conventions (all `docs/code/bank00/*.md` category documents).** The assembly under `extracted/` is authoritative; where a doc and the asm disagree, the asm wins. Each category document starts with a `## Source of truth` section (exact `extracted/...` files used, a naming note and a counts note) and ends with a `## Source validation` block. Conventions used throughout:
 > - **Names:** a name in backticks is an extracted label unless the doc marks it "(doc name)" or lists it as documentation-only. Block/file names (e.g. `hit_stagger_controller`) are not always entry labels (`HitStaggerMain`).
 > - **Counts:** counts are always labelled as static scene placements, runtime spawn references, unique scenes, object slots, or entries in source tables; "approximately"/"at least" marks counts that were not re-counted from the source. Function sizes are instruction-counted unless the doc says "estimated span" (label-to-label difference).
 > - **Status tags:** *live* (referenced), *dead/unreferenced*, *legacy/retained stub*, *inferred* (not directly visible in the instructions).
@@ -53,9 +53,9 @@ Bank $00 is the **primary system bank** for Illusion of Gaia. It contains the CP
 
 | Range | Content | ASM Source | Document |
 |-------|---------|------------|----------|
-| `$8000`–`$846C` | System init, main loop, NMI, frame updates | [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) | [system-core](system-core.md), [nmi-handler](nmi-handler.md) |
-| `$846D`–`$864E` | COP bytecode dispatch engine + tables | [`cop_dispatch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm) | [cop-dispatch](cop-dispatch.md) |
-| `$864E`–`$B520` | COP handlers ($00–$6D, $80–$E2) — 209 opcodes | [`cop_handlers_*.asm`](../../../../../local/iog/extracted/us/system/engine) | [COP families](../../cop/README.md) |
+| `$8000`–`$846C` | System init, main loop, NMI, frame updates | `system_core.asm` | [system-core](system-core.md), [nmi-handler](nmi-handler.md) |
+| `$846D`–`$864E` | COP bytecode dispatch engine + tables | `cop_dispatch.asm` | [cop-dispatch](cop-dispatch.md) |
+| `$864E`–`$B520` | COP handlers ($00–$6D, $80–$E2) — 209 opcodes | `cop_handlers_*.asm` | [COP families](../../cop/README.md) |
 | `$B520`–`$B87B` | Palette thinkers: cycling, flashes, scene-specific | [18 thinker files](#palette-thinkers) | [thinkers-palette](thinkers-palette.md) |
 | `$B87B`–`$BF78` | HDMA thinkers: sine waves, DMA setup, scene-specific | [18 thinker files](#hdma--dma-thinkers) | [thinkers-hdma](thinkers-hdma.md) |
 | `$BF78`–`$C1AA` | System thinkers: HW config, boot, menus, dispatcher | [4 thinker files](#system-thinkers) | [thinkers-system](thinkers-system.md) |
@@ -77,44 +77,44 @@ Every block in bank $00 maps to one extracted ASM file. Links go directly to the
 
 | Block | Range | Entry Label | ASM File |
 |-------|-------|-------------|----------|
-| `system_core` | `$8000`–`$846D` | `ResetVector` | [`system_core.asm`](../../../../../local/iog/extracted/us/system/engine/system_core.asm) |
-| `cop_dispatch` | `$846D`–`$864E` | `CopDispatch` | [`cop_dispatch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_dispatch.asm) |
-| `cop_handlers_hdma_dma` | `$864E`–`$8714` | `GenHdmaSine` | [`cop_handlers_hdma_dma.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_hdma_dma.asm) |
-| `cop_handlers_audio` | `$8714`–`$8876` | `StartMusic` | [`cop_handlers_audio.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_audio.asm) |
-| `cop_handlers_collision` | `$8876`–`$8C19` | `MarkSolidHere` | [`cop_handlers_collision.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_collision.asm) |
-| `cop_handlers_movement` | `$8C19`–`$B157` | `BranchIfActorNear` | [`cop_handlers_movement.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_movement.asm) |
-| `cop_handlers_player_query` | `$904E`–`$9317` | `SetTilePos` | [`cop_handlers_player_query.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_query.asm) |
-| `cop_handlers_bg_rearrange` | `$9317`–`$9361` | `StageBgChange` | [`cop_handlers_bg_rearrange.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_bg_rearrange.asm) |
-| `cop_handlers_palette` | `$9361`–`$9400` | `PaletteRestart` | [`cop_handlers_palette.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_palette.asm) |
-| `cop_handlers_thinker` | `$9400`–`$9485` | `SpawnThinkerParam` | [`cop_handlers_thinker.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_thinker.asm) |
-| `cop_handlers_input` | `$9485`–`$952F` | `WaitForButton` | [`cop_handlers_input.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_input.asm) |
-| `cop_handlers_actor_query` | `$956B`–`$9685` | `BranchIfPlayerInRelTiles` | [`cop_handlers_actor_query.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_query.asm) |
-| `cop_handlers_metatile` | `$9685`–`$98B8` | `DrawMetatileAbs` | [`cop_handlers_metatile.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_metatile.asm) |
-| `cop_handlers_vram` | `$98B8`–`$99DA` | `AdhocVramDma` | [`cop_handlers_vram.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_vram.asm) |
-| `cop_handlers_sprite` | `$99DA`–`$A036` | `SetTileStreamAnim` | [`cop_handlers_sprite.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_sprite.asm) |
-| `cop_handlers_callbacks` | `$9A67`–`$9AEA` | `SetDeathCallback` | [`cop_handlers_callbacks.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_callbacks.asm) |
-| `cop_handlers_actor_flags` | `$9AEA`–`$9B89` | `BranchIfBehindWall` | [`cop_handlers_actor_flags.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_flags.asm) |
-| `cop_handlers_effects` | `$9B89`–`$AF40` | `InitSineHdma` | [`cop_handlers_effects.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_effects.asm) |
-| `cop_handlers_world_map` | `$9D52`–`$9DBD` | `StageWorldMapMove` | [`cop_handlers_world_map.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_world_map.asm) |
-| `cop_handlers_offscreen` | `$9DBD`–`$9E23` | `BranchIfOffCamera` | [`cop_handlers_offscreen.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_offscreen.asm) |
-| `cop_handlers_linked_actor` | `$9E06`–`$9E23` | `SetLinkedEntryPtr` | [`cop_handlers_linked_actor.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_linked_actor.asm) |
-| `cop_handlers_player_sprite` | `$A036`–`$A24B` | `SetPlayerSpriteDirect` | [`cop_handlers_player_sprite.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_player_sprite.asm) |
-| `cop_handlers_spawn` | `$A24B`–`$A5DE` | `SpawnBefore` | [`cop_handlers_spawn.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_spawn.asm) |
-| `cop_handlers_actor_death` | `$A5DE`–`$A6C1` | `MarkDeath` | [`cop_handlers_actor_death.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_actor_death.asm) |
-| `cop_handlers_force_move` | `$A6C1`–`$A7B3` | `StageMoveX` | [`cop_handlers_force_move.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_force_move.asm) |
-| `cop_handlers_oam_attribs` | `$A7B3`–`$A867` | `SetPriorityMax` | [`cop_handlers_oam_attribs.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_oam_attribs.asm) |
-| `cop_handlers_dialog` | `$A867`–`$A992` | `RunBg3Script` | [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm) |
-| `cop_handlers_script_control` | `$A9EB`–`$AB41` | `SetInteractHandler` | [`cop_handlers_script_control.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_script_control.asm) |
-| `cop_handlers_scene_flags` | `$AB41`–`$AC05` | `SetFlagByte` | [`cop_handlers_scene_flags.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_scene_flags.asm) |
-| `cop_handlers_inventory` | `$AC05`–`$AC82` | `GiveItem` | [`cop_handlers_inventory.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_inventory.asm) |
-| `cop_handlers_dungeon_switch` | `$AC82`–`$ACC1` | `SetDungeonKillFlag` | [`cop_handlers_dungeon_switch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dungeon_switch.asm) |
-| `cop_handlers_wait` | `$ACC1`–`$ACDF` | `WaitByte` | [`cop_handlers_wait.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_wait.asm) |
-| `actor_pool` | `$AF40`–`$B520` | `UnlinkActor` | [`actor_pool.asm`](../../../../../local/iog/extracted/us/system/engine/actor_pool.asm) |
-| `flag_helpers` | `$B05E`–`$B501` | `TestWramFlag_Offset100` | [`flag_helpers.asm`](../../../../../local/iog/extracted/us/system/engine/flag_helpers.asm) |
-| `slider_glide` | `$D088`–`$D5C0` | `LockPlayerForGlide` | [`slider_glide.asm`](../../../../../local/iog/extracted/us/system/engine/slider_glide.asm) |
-| `smooth_follow` | `$E683`–`$F3B3` | `CopySiblingFollowState` | [`smooth_follow.asm`](../../../../../local/iog/extracted/us/system/engine/smooth_follow.asm) |
-| `camera_scroll` | `$E94D`–`$ED28` | `ScrollCameraInit` | [`camera_scroll.asm`](../../../../../local/iog/extracted/us/system/engine/camera_scroll.asm) |
-| `forced_walk` | `$EB9B`–`$EDA8` | `ForcedWalkSouth` | [`forced_walk.asm`](../../../../../local/iog/extracted/us/system/engine/forced_walk.asm) |
+| `system_core` | `$8000`–`$846D` | `ResetVector` | `system_core.asm` |
+| `cop_dispatch` | `$846D`–`$864E` | `CopDispatch` | `cop_dispatch.asm` |
+| `cop_handlers_hdma_dma` | `$864E`–`$8714` | `GenHdmaSine` | `cop_handlers_hdma_dma.asm` |
+| `cop_handlers_audio` | `$8714`–`$8876` | `StartMusic` | `cop_handlers_audio.asm` |
+| `cop_handlers_collision` | `$8876`–`$8C19` | `MarkSolidHere` | `cop_handlers_collision.asm` |
+| `cop_handlers_movement` | `$8C19`–`$B157` | `BranchIfActorNear` | `cop_handlers_movement.asm` |
+| `cop_handlers_player_query` | `$904E`–`$9317` | `SetTilePos` | `cop_handlers_player_query.asm` |
+| `cop_handlers_bg_rearrange` | `$9317`–`$9361` | `StageBgChange` | `cop_handlers_bg_rearrange.asm` |
+| `cop_handlers_palette` | `$9361`–`$9400` | `PaletteRestart` | `cop_handlers_palette.asm` |
+| `cop_handlers_thinker` | `$9400`–`$9485` | `SpawnThinkerParam` | `cop_handlers_thinker.asm` |
+| `cop_handlers_input` | `$9485`–`$952F` | `WaitForButton` | `cop_handlers_input.asm` |
+| `cop_handlers_actor_query` | `$956B`–`$9685` | `BranchIfPlayerInRelTiles` | `cop_handlers_actor_query.asm` |
+| `cop_handlers_metatile` | `$9685`–`$98B8` | `DrawMetatileAbs` | `cop_handlers_metatile.asm` |
+| `cop_handlers_vram` | `$98B8`–`$99DA` | `AdhocVramDma` | `cop_handlers_vram.asm` |
+| `cop_handlers_sprite` | `$99DA`–`$A036` | `SetTileStreamAnim` | `cop_handlers_sprite.asm` |
+| `cop_handlers_callbacks` | `$9A67`–`$9AEA` | `SetDeathCallback` | `cop_handlers_callbacks.asm` |
+| `cop_handlers_actor_flags` | `$9AEA`–`$9B89` | `BranchIfBehindWall` | `cop_handlers_actor_flags.asm` |
+| `cop_handlers_effects` | `$9B89`–`$AF40` | `InitSineHdma` | `cop_handlers_effects.asm` |
+| `cop_handlers_world_map` | `$9D52`–`$9DBD` | `StageWorldMapMove` | `cop_handlers_world_map.asm` |
+| `cop_handlers_offscreen` | `$9DBD`–`$9E23` | `BranchIfOffCamera` | `cop_handlers_offscreen.asm` |
+| `cop_handlers_linked_actor` | `$9E06`–`$9E23` | `SetLinkedEntryPtr` | `cop_handlers_linked_actor.asm` |
+| `cop_handlers_player_sprite` | `$A036`–`$A24B` | `SetPlayerSpriteDirect` | `cop_handlers_player_sprite.asm` |
+| `cop_handlers_spawn` | `$A24B`–`$A5DE` | `SpawnBefore` | `cop_handlers_spawn.asm` |
+| `cop_handlers_actor_death` | `$A5DE`–`$A6C1` | `MarkDeath` | `cop_handlers_actor_death.asm` |
+| `cop_handlers_force_move` | `$A6C1`–`$A7B3` | `StageMoveX` | `cop_handlers_force_move.asm` |
+| `cop_handlers_oam_attribs` | `$A7B3`–`$A867` | `SetPriorityMax` | `cop_handlers_oam_attribs.asm` |
+| `cop_handlers_dialog` | `$A867`–`$A992` | `RunBg3Script` | `cop_handlers_dialog.asm` |
+| `cop_handlers_script_control` | `$A9EB`–`$AB41` | `SetInteractHandler` | `cop_handlers_script_control.asm` |
+| `cop_handlers_scene_flags` | `$AB41`–`$AC05` | `SetFlagByte` | `cop_handlers_scene_flags.asm` |
+| `cop_handlers_inventory` | `$AC05`–`$AC82` | `GiveItem` | `cop_handlers_inventory.asm` |
+| `cop_handlers_dungeon_switch` | `$AC82`–`$ACC1` | `SetDungeonKillFlag` | `cop_handlers_dungeon_switch.asm` |
+| `cop_handlers_wait` | `$ACC1`–`$ACDF` | `WaitByte` | `cop_handlers_wait.asm` |
+| `actor_pool` | `$AF40`–`$B520` | `UnlinkActor` | `actor_pool.asm` |
+| `flag_helpers` | `$B05E`–`$B501` | `TestWramFlag_Offset100` | `flag_helpers.asm` |
+| `slider_glide` | `$D088`–`$D5C0` | `LockPlayerForGlide` | `slider_glide.asm` |
+| `smooth_follow` | `$E683`–`$F3B3` | `CopySiblingFollowState` | `smooth_follow.asm` |
+| `camera_scroll` | `$E94D`–`$ED28` | `ScrollCameraInit` | `camera_scroll.asm` |
+| `forced_walk` | `$EB9B`–`$EDA8` | `ForcedWalkSouth` | `forced_walk.asm` |
 
 > **Note:** The thirty COP handler blocks share overlapping address ranges — they are logical groupings of interleaved opcodes, not contiguous regions. Likewise `smooth_follow`/`camera_scroll`/`forced_walk` overlap in the `$E683`–`$EDA8` region.
 
@@ -122,61 +122,61 @@ Every block in bank $00 maps to one extracted ASM file. Links go directly to the
 
 | Block | Range | ASM File |
 |-------|-------|----------|
-| `boot_logo_enix_palette_obj0` | `$B83F`–`$B853` | [`boot_logos/boot_logo_enix_palette_obj0.asm`](../../../../../local/iog/extracted/us/system/boot_logos/boot_logo_enix_palette_obj0.asm) |
-| `boot_logo_enix_palette_obj1` | `$B853`–`$B867` | [`boot_logos/boot_logo_enix_palette_obj1.asm`](../../../../../local/iog/extracted/us/system/boot_logos/boot_logo_enix_palette_obj1.asm) |
-| `boot_logo_enix_palette_obj2` | `$B867`–`$B87B` | [`boot_logos/boot_logo_enix_palette_obj2.asm`](../../../../../local/iog/extracted/us/system/boot_logos/boot_logo_enix_palette_obj2.asm) |
-| `inventory_bg3_scroll_hdma` | `$BB8E`–`$BBAD` | [`inventory/inventory_bg3_scroll_hdma.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_bg3_scroll_hdma.asm) |
-| `inventory_statue_slot` | `$CF29`–`$CF8E` | [`inventory/inventory_statue_slot.asm`](../../../../../local/iog/extracted/us/system/inventory/inventory_statue_slot.asm) |
-| `diary_menu_window_dma` | `$BBAF`–`$BC97` | [`diary_menu/diary_menu_window_dma.asm`](../../../../../local/iog/extracted/us/system/diary_menu/diary_menu_window_dma.asm) |
-| `statue_inventory_reward` | `$CD59`–`$CF29` | [`statue_inventory/statue_inventory_reward.asm`](../../../../../local/iog/extracted/us/system/statue_inventory/statue_inventory_reward.asm) |
+| `boot_logo_enix_palette_obj0` | `$B83F`–`$B853` | `boot_logos/boot_logo_enix_palette_obj0.asm` |
+| `boot_logo_enix_palette_obj1` | `$B853`–`$B867` | `boot_logos/boot_logo_enix_palette_obj1.asm` |
+| `boot_logo_enix_palette_obj2` | `$B867`–`$B87B` | `boot_logos/boot_logo_enix_palette_obj2.asm` |
+| `inventory_bg3_scroll_hdma` | `$BB8E`–`$BBAD` | `inventory/inventory_bg3_scroll_hdma.asm` |
+| `inventory_statue_slot` | `$CF29`–`$CF8E` | `inventory/inventory_statue_slot.asm` |
+| `diary_menu_window_dma` | `$BBAF`–`$BC97` | `diary_menu/diary_menu_window_dma.asm` |
+| `statue_inventory_reward` | `$CD59`–`$CF29` | `statue_inventory/statue_inventory_reward.asm` |
 
 ### <a id="palette-thinkers"></a>Palette Thinkers (`extracted/thinkers/`)
 
 | Block | Range | Scene Usage | ASM File |
 |-------|-------|-------------|----------|
-| `ambient_palette_cycler` | `$B520`–`$B528` | Dozens | [`ambient_palette_cycler.asm`](../../../../../local/iog/extracted/us/thinkers/ambient_palette_cycler.asm) |
-| `flag_gated_palette_warm` | `$B5C0`–`$B5DF` | Scenes `$01`, `$30` | [`flag_gated_palette_warm.asm`](../../../../../local/iog/extracted/us/thinkers/flag_gated_palette_warm.asm) |
-| `flag_gated_palette_cool` | `$B5DF`–`$B5FE` | Scenes `$03`–`$08` | [`flag_gated_palette_cool.asm`](../../../../../local/iog/extracted/us/thinkers/flag_gated_palette_cool.asm) |
-| `palette_parent_child` | `$B5FE`–`$B631` | `$FD`, `$FF` | [`palette_parent_child.asm`](../../../../../local/iog/extracted/us/thinkers/palette_parent_child.asm) |
-| `oneshot_coldata_warm_flash` | `$B65E`–`$B671` | Scene `$23` / `$27` thinker lists | [`oneshot_coldata_warm_flash.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_coldata_warm_flash.asm) |
-| `gold_ship_wreck_palette` | `$B671`–`$B6D2` | Gold Ship `$2B`–`$2F` | [`gold_ship_wreck_palette.asm`](../../../../../local/iog/extracted/us/thinkers/gold_ship_wreck_palette.asm) |
-| `oneshot_coldata_r11g4b2` | `$B6E5`–`$B6FD` | Scene `$30` thinker list | [`oneshot_coldata_r11g4b2.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_coldata_r11g4b2.asm) |
-| `oneshot_palette_flash_18` | `$B7CC`–`$B7D6` | Comet/Angkor | [`oneshot_palette_flash_18.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_palette_flash_18.asm) |
-| `oneshot_palette_flash_19` | `$B7D6`–`$B7E0` | (complement) | [`oneshot_palette_flash_19.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_palette_flash_19.asm) |
-| `oneshot_backdrop_fade_in_1B` | `$B7E0`–`$B7EA` | Mu/Castle | [`oneshot_backdrop_fade_in_1B.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_backdrop_fade_in_1B.asm) |
-| `oneshot_backdrop_fade_out_1C` | `$B7EA`–`$B7F4` | Snake Pit | [`oneshot_backdrop_fade_out_1C.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_backdrop_fade_out_1C.asm) |
-| `oneshot_backdrop_fade_out_fast_40` | `$B7F4`–`$B7FE` | Angel/Palace | [`oneshot_backdrop_fade_out_fast_40.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_backdrop_fade_out_fast_40.asm) |
-| `oneshot_palette15_grey_fade_in_1F` | `$B7FE`–`$B808` | Itory | [`oneshot_palette15_grey_fade_in_1F.asm`](../../../../../local/iog/extracted/us/thinkers/oneshot_palette15_grey_fade_in_1F.asm) |
-| `scanline_band_hdma_thinker` | `$B88B`–`$BB8E` | Multiple | [`scanline_band_hdma_thinker.asm`](../../../../../local/iog/extracted/us/thinkers/scanline_band_hdma_thinker.asm) |
-| `sine_hdma_slow_wave` | `$BE18`–`$BE39` | Mid/late | [`sine_hdma_slow_wave.asm`](../../../../../local/iog/extracted/us/thinkers/sine_hdma_slow_wave.asm) |
-| `global_ambient_dispatcher` | `$BF89`–`$C1AA` | 59 spawn lists | [`global_ambient_dispatcher.asm`](../../../../../local/iog/extracted/us/thinkers/global_ambient_dispatcher.asm) |
+| `ambient_palette_cycler` | `$B520`–`$B528` | Dozens | `ambient_palette_cycler.asm` |
+| `flag_gated_palette_warm` | `$B5C0`–`$B5DF` | Scenes `$01`, `$30` | `flag_gated_palette_warm.asm` |
+| `flag_gated_palette_cool` | `$B5DF`–`$B5FE` | Scenes `$03`–`$08` | `flag_gated_palette_cool.asm` |
+| `palette_parent_child` | `$B5FE`–`$B631` | `$FD`, `$FF` | `palette_parent_child.asm` |
+| `oneshot_coldata_warm_flash` | `$B65E`–`$B671` | Scene `$23` / `$27` thinker lists | `oneshot_coldata_warm_flash.asm` |
+| `gold_ship_wreck_palette` | `$B671`–`$B6D2` | Gold Ship `$2B`–`$2F` | `gold_ship_wreck_palette.asm` |
+| `oneshot_coldata_r11g4b2` | `$B6E5`–`$B6FD` | Scene `$30` thinker list | `oneshot_coldata_r11g4b2.asm` |
+| `oneshot_palette_flash_18` | `$B7CC`–`$B7D6` | Comet/Angkor | `oneshot_palette_flash_18.asm` |
+| `oneshot_palette_flash_19` | `$B7D6`–`$B7E0` | (complement) | `oneshot_palette_flash_19.asm` |
+| `oneshot_backdrop_fade_in_1B` | `$B7E0`–`$B7EA` | Mu/Castle | `oneshot_backdrop_fade_in_1B.asm` |
+| `oneshot_backdrop_fade_out_1C` | `$B7EA`–`$B7F4` | Snake Pit | `oneshot_backdrop_fade_out_1C.asm` |
+| `oneshot_backdrop_fade_out_fast_40` | `$B7F4`–`$B7FE` | Angel/Palace | `oneshot_backdrop_fade_out_fast_40.asm` |
+| `oneshot_palette15_grey_fade_in_1F` | `$B7FE`–`$B808` | Itory | `oneshot_palette15_grey_fade_in_1F.asm` |
+| `scanline_band_hdma_thinker` | `$B88B`–`$BB8E` | Multiple | `scanline_band_hdma_thinker.asm` |
+| `sine_hdma_slow_wave` | `$BE18`–`$BE39` | Mid/late | `sine_hdma_slow_wave.asm` |
+| `global_ambient_dispatcher` | `$BF89`–`$C1AA` | 59 spawn lists | `global_ambient_dispatcher.asm` |
 
 ### <a id="hdma--dma-thinkers"></a>HDMA & DMA Thinkers (scene-specific)
 
 | Block | Range | Scene | ASM File |
 |-------|-------|-------|----------|
-| `edward_castle_alarm_palette` | `$B631`–`$B65E` | Edward Castle | [`edward_castle/.../edward_castle_alarm_palette.asm`](../../../../../local/iog/extracted/us/edward_castle/edward_castle/edward_castle_alarm_palette.asm) |
-| `dream_palette_loop` | `$B6D2`–`$B6E5` | Gold Ship | [`gold_ship/dream/dream_palette_loop.asm`](../../../../../local/iog/extracted/us/gold_ship/dream/dream_palette_loop.asm) |
-| `palace_fountain_palette` | `$B71E`–`$B754` | Palace | [`seaside_palace/.../palace_fountain_palette.asm`](../../../../../local/iog/extracted/us/seaside_palace/palace_fountain/palace_fountain_palette.asm) |
-| `watermia_festival_palette` | `$B754`–`$B781` | Watermia | [`watermia/.../watermia_festival_palette.asm`](../../../../../local/iog/extracted/us/watermia/watermia/watermia_festival_palette.asm) |
-| `babel_elevator_color_add` | `$B78F`–`$B79D` | Babel | [`babel_tower/.../babel_elevator_color_add.asm`](../../../../../local/iog/extracted/us/babel_tower/babel_light_elevator/babel_elevator_color_add.asm) |
-| `palace_scroll_brightness` | `$B79D`–`$B7BE` | Palace | [`seaside_palace/palace_scroll_brightness.asm`](../../../../../local/iog/extracted/us/seaside_palace/palace_scroll_brightness.asm) |
-| `dao_window_mask` | `$B7BE`–`$B7CC` | Dao | [`dao/.../dao_window_mask.asm`](../../../../../local/iog/extracted/us/dao/dao/dao_window_mask.asm) |
-| `itory_village_fog` | `$B818`–`$B83F` | Itory | [`itory/.../itory_village_fog.asm`](../../../../../local/iog/extracted/us/itory/itory_village/itory_village_fog.asm) |
-| `angel_tunnel_window_dma` | `$B87B`–`$B88B` | Angel Village | [`angel_village/.../angel_tunnel_window_dma.asm`](../../../../../local/iog/extracted/us/angel_village/angel_tunnel_rooms/angel_tunnel_window_dma.asm) |
-| `ending_comet_sine_hdma` | `$BCB3`–`$BCDF` | Ending | [`ending/.../ending_comet_sine_hdma.asm`](../../../../../local/iog/extracted/us/ending/ending_comet/ending_comet_sine_hdma.asm) |
-| `ending_comet_dma_setup` | `$BCDF`–`$BCF5` | Ending | [`ending/.../ending_comet_dma_setup.asm`](../../../../../local/iog/extracted/us/ending/ending_comet/ending_comet_dma_setup.asm) |
-| `comet_lair_hdma_a` | `$BCF5`–`$BD21` | Comet Lair | [`babel_tower/.../comet_lair_hdma_a.asm`](../../../../../local/iog/extracted/us/babel_tower/comet_lair/comet_lair_hdma_a.asm) |
-| `comet_lair_hdma_b` | `$BD21`–`$BD42` | Comet Lair | [`babel_tower/.../comet_lair_hdma_b.asm`](../../../../../local/iog/extracted/us/babel_tower/comet_lair/comet_lair_hdma_b.asm) |
-| `comet_lair_hdma_c_timed` | `$BD42`–`$BD96` | Comet Lair | [`babel_tower/.../comet_lair_hdma_c_timed.asm`](../../../../../local/iog/extracted/us/babel_tower/comet_lair/comet_lair_hdma_c_timed.asm) |
-| `larai_cliff_scroll_wave` | `$BD96`–`$BDCA` | Larai Cliff | [`incan_ruins/.../larai_cliff_scroll_wave.asm`](../../../../../local/iog/extracted/us/incan_ruins/larai_cliff/larai_cliff_scroll_wave.asm) |
-| `mu_tint_and_wave` | `$BDCD`–`$BE18` | Mu | [`mu/mu_tint_and_wave.asm`](../../../../../local/iog/extracted/us/mu/mu_tint_and_wave.asm) |
-| `palace_coffin_hdma_table` | `$BE39`–`$BE83` | Palace | [`seaside_palace/.../palace_coffin_hdma_table.asm`](../../../../../local/iog/extracted/us/seaside_palace/palace_coffins/palace_coffin_hdma_table.asm) |
-| `sine_hdma_dual_channel` | `$BE83`–`$BEAA` | Palace | [`seaside_palace/.../sine_hdma_dual_channel.asm`](../../../../../local/iog/extracted/us/seaside_palace/palace_coffins/sine_hdma_dual_channel.asm) |
-| `dao_sine_hdma_slow` | `$BED1`–`$BEF2` | Dao | [`dao/.../dao_sine_hdma_slow.asm`](../../../../../local/iog/extracted/us/dao/dao/dao_sine_hdma_slow.asm) |
-| `native_village_sine_hdma` | `$BEF2`–`$BF19` | Native Village | [`native_village/.../native_village_sine_hdma.asm`](../../../../../local/iog/extracted/us/native_village/native_village/native_village_sine_hdma.asm) |
-| `sine_hdma_ending_wave` | `$BF19`–`$BF52` | Comet/Castoth | [`babel_tower/sine_hdma_ending_wave.asm`](../../../../../local/iog/extracted/us/babel_tower/sine_hdma_ending_wave.asm) |
-| `dark_castoth_layer_config` | `$BF78`–`$BF89` | Castoth | [`babel_tower/.../dark_castoth_layer_config.asm`](../../../../../local/iog/extracted/us/babel_tower/dark_castoth_lair/dark_castoth_layer_config.asm) |
+| `edward_castle_alarm_palette` | `$B631`–`$B65E` | Edward Castle | `edward_castle/.../edward_castle_alarm_palette.asm` |
+| `dream_palette_loop` | `$B6D2`–`$B6E5` | Gold Ship | `gold_ship/dream/dream_palette_loop.asm` |
+| `palace_fountain_palette` | `$B71E`–`$B754` | Palace | `seaside_palace/.../palace_fountain_palette.asm` |
+| `watermia_festival_palette` | `$B754`–`$B781` | Watermia | `watermia/.../watermia_festival_palette.asm` |
+| `babel_elevator_color_add` | `$B78F`–`$B79D` | Babel | `babel_tower/.../babel_elevator_color_add.asm` |
+| `palace_scroll_brightness` | `$B79D`–`$B7BE` | Palace | `seaside_palace/palace_scroll_brightness.asm` |
+| `dao_window_mask` | `$B7BE`–`$B7CC` | Dao | `dao/.../dao_window_mask.asm` |
+| `itory_village_fog` | `$B818`–`$B83F` | Itory | `itory/.../itory_village_fog.asm` |
+| `angel_tunnel_window_dma` | `$B87B`–`$B88B` | Angel Village | `angel_village/.../angel_tunnel_window_dma.asm` |
+| `ending_comet_sine_hdma` | `$BCB3`–`$BCDF` | Ending | `ending/.../ending_comet_sine_hdma.asm` |
+| `ending_comet_dma_setup` | `$BCDF`–`$BCF5` | Ending | `ending/.../ending_comet_dma_setup.asm` |
+| `comet_lair_hdma_a` | `$BCF5`–`$BD21` | Comet Lair | `babel_tower/.../comet_lair_hdma_a.asm` |
+| `comet_lair_hdma_b` | `$BD21`–`$BD42` | Comet Lair | `babel_tower/.../comet_lair_hdma_b.asm` |
+| `comet_lair_hdma_c_timed` | `$BD42`–`$BD96` | Comet Lair | `babel_tower/.../comet_lair_hdma_c_timed.asm` |
+| `larai_cliff_scroll_wave` | `$BD96`–`$BDCA` | Larai Cliff | `incan_ruins/.../larai_cliff_scroll_wave.asm` |
+| `mu_tint_and_wave` | `$BDCD`–`$BE18` | Mu | `mu/mu_tint_and_wave.asm` |
+| `palace_coffin_hdma_table` | `$BE39`–`$BE83` | Palace | `seaside_palace/.../palace_coffin_hdma_table.asm` |
+| `sine_hdma_dual_channel` | `$BE83`–`$BEAA` | Palace | `seaside_palace/.../sine_hdma_dual_channel.asm` |
+| `dao_sine_hdma_slow` | `$BED1`–`$BEF2` | Dao | `dao/.../dao_sine_hdma_slow.asm` |
+| `native_village_sine_hdma` | `$BEF2`–`$BF19` | Native Village | `native_village/.../native_village_sine_hdma.asm` |
+| `sine_hdma_ending_wave` | `$BF19`–`$BF52` | Comet/Castoth | `babel_tower/sine_hdma_ending_wave.asm` |
+| `dark_castoth_layer_config` | `$BF78`–`$BF89` | Castoth | `babel_tower/.../dark_castoth_layer_config.asm` |
 
 ### <a id="system-thinkers"></a>System Thinkers
 
@@ -186,91 +186,91 @@ Listed above in [System Services](#system-services-extractedsystem) and [Palette
 
 | Block | Range | ASM File |
 |-------|-------|----------|
-| `dream_zoom_controller` | `$C1AA`–`$C1DF` | [`gold_ship/dream/dream_zoom_controller.asm`](../../../../../local/iog/extracted/us/gold_ship/dream/dream_zoom_controller.asm) |
-| `movement_speed_zones` | `$C1DF`–`$C2BB` | [`mountain_temple/movement_speed_zones.asm`](../../../../../local/iog/extracted/us/mountain_temple/movement_speed_zones.asm) |
-| `camera_scroll_controller` | `$EAED`–`$EB9B` | [`actors/camera_scroll_controller.asm`](../../../../../local/iog/extracted/us/actors/camera_scroll_controller.asm) |
+| `dream_zoom_controller` | `$C1AA`–`$C1DF` | `gold_ship/dream/dream_zoom_controller.asm` |
+| `movement_speed_zones` | `$C1DF`–`$C2BB` | `mountain_temple/movement_speed_zones.asm` |
+| `camera_scroll_controller` | `$EAED`–`$EB9B` | `actors/camera_scroll_controller.asm` |
 
 ### <a id="player--reward-zone"></a>Player & Reward Zone (`$C2BB`–`$C9B8`)
 
 | Block | Range | Entry Label | ASM File |
 |-------|-------|-------------|----------|
-| `boss_clear_reward_handler` | `$C2BB`–`$C397` | `boss_clear_reward_handler` | [`actors/boss_clear_reward_handler.asm`](../../../../../local/iog/extracted/us/actors/boss_clear_reward_handler.asm) |
-| `ApplyPlayerHitstun` | `$C397`–`$C418` | `ApplyPlayerHitstun` | [`functions/ApplyPlayerHitstun.asm`](../../../../../local/iog/extracted/us/functions/ApplyPlayerHitstun.asm) |
-| `player_transition_handlers` | `$C418`–`$C5F3` | `SpawnSparkleEffect` | [`actors/player_transition_handlers.asm`](../../../../../local/iog/extracted/us/actors/player_transition_handlers.asm) |
-| `town_door` | `$C5F3`–`$C62D` | `town_door` | [`actors/town_door.asm`](../../../../../local/iog/extracted/us/actors/town_door.asm) |
-| `freejia_street_prop` | `$C62D`–`$C667` | `freejia_street_prop` | [`freejia/.../freejia_street_prop.asm`](../../../../../local/iog/extracted/us/freejia/freejia/freejia_street_prop.asm) |
-| `scene_flag_init` | `$C667`–`$C66F` | `scene_flag_init` | [`actors/scene_flag_init.asm`](../../../../../local/iog/extracted/us/actors/scene_flag_init.asm) |
-| `hidden_red_jewel` | `$C66F`–`$C6E4` | `hidden_red_jewel` | [`actors/hidden_red_jewel.asm`](../../../../../local/iog/extracted/us/actors/hidden_red_jewel.asm) |
-| `SetPlayerIdleFacing` | `$C6E4`–`$C718` | `SetPlayerIdleFacing` | [`functions/SetPlayerIdleFacing.asm`](../../../../../local/iog/extracted/us/functions/SetPlayerIdleFacing.asm) |
-| `npc_wander_ai` | `$C718`–`$C7FA` | `SyncActorPosFromDP` | [`functions/npc_wander_ai.asm`](../../../../../local/iog/extracted/us/functions/npc_wander_ai.asm) |
-| `FlickerParentActor` | `$C7FA`–`$C806` | `FlickerParentActor` | [`functions/FlickerParentActor.asm`](../../../../../local/iog/extracted/us/functions/FlickerParentActor.asm) |
-| `EscortFollowPathTracker` | `$C806`–`$C963` | `EscortFollowPathTracker` | [`functions/EscortFollowPathTracker.asm`](../../../../../local/iog/extracted/us/functions/EscortFollowPathTracker.asm) |
-| `large_ramps` | `$C963`–`$C98E` | `large_ramp_booster` | [`actors/large_ramps.asm`](../../../../../local/iog/extracted/us/actors/large_ramps.asm) |
-| `f_inventory_full` | `$C98E`–`$C9B8` | `InventoryFullMessage` | [`functions/f_inventory_full.asm`](../../../../../local/iog/extracted/us/functions/f_inventory_full.asm) |
+| `boss_clear_reward_handler` | `$C2BB`–`$C397` | `boss_clear_reward_handler` | `actors/boss_clear_reward_handler.asm` |
+| `ApplyPlayerHitstun` | `$C397`–`$C418` | `ApplyPlayerHitstun` | `functions/ApplyPlayerHitstun.asm` |
+| `player_transition_handlers` | `$C418`–`$C5F3` | `SpawnSparkleEffect` | `actors/player_transition_handlers.asm` |
+| `town_door` | `$C5F3`–`$C62D` | `town_door` | `actors/town_door.asm` |
+| `freejia_street_prop` | `$C62D`–`$C667` | `freejia_street_prop` | `freejia/.../freejia_street_prop.asm` |
+| `scene_flag_init` | `$C667`–`$C66F` | `scene_flag_init` | `actors/scene_flag_init.asm` |
+| `hidden_red_jewel` | `$C66F`–`$C6E4` | `hidden_red_jewel` | `actors/hidden_red_jewel.asm` |
+| `SetPlayerIdleFacing` | `$C6E4`–`$C718` | `SetPlayerIdleFacing` | `functions/SetPlayerIdleFacing.asm` |
+| `npc_wander_ai` | `$C718`–`$C7FA` | `SyncActorPosFromDP` | `functions/npc_wander_ai.asm` |
+| `FlickerParentActor` | `$C7FA`–`$C806` | `FlickerParentActor` | `functions/FlickerParentActor.asm` |
+| `EscortFollowPathTracker` | `$C806`–`$C963` | `EscortFollowPathTracker` | `functions/EscortFollowPathTracker.asm` |
+| `large_ramps` | `$C963`–`$C98E` | `large_ramp_booster` | `actors/large_ramps.asm` |
+| `f_inventory_full` | `$C98E`–`$C9B8` | `InventoryFullMessage` | `functions/f_inventory_full.asm` |
 
 ### <a id="camera--utility-zone"></a>Camera & Utility Zone (`$C9B8`–`$D088`)
 
 | Block | Range | ASM File |
 |-------|-------|----------|
-| `SpawnDebrisBurst` | `$C9B8`–`$C9FB` | [`functions/SpawnDebrisBurst.asm`](../../../../../local/iog/extracted/us/functions/SpawnDebrisBurst.asm) |
-| `hit_switch` | `$C9FB`–`$CA42` | [`actors/hit_switch.asm`](../../../../../local/iog/extracted/us/actors/hit_switch.asm) |
-| `overworld_exit` | `$CA42`–`$CD59` | [`actors/overworld_exit.asm`](../../../../../local/iog/extracted/us/actors/overworld_exit.asm) |
-| `camera_drift` | `$CF8E`–`$D088` | [`functions/camera_drift.asm`](../../../../../local/iog/extracted/us/functions/camera_drift.asm) |
+| `SpawnDebrisBurst` | `$C9B8`–`$C9FB` | `functions/SpawnDebrisBurst.asm` |
+| `hit_switch` | `$C9FB`–`$CA42` | `actors/hit_switch.asm` |
+| `overworld_exit` | `$CA42`–`$CD59` | `actors/overworld_exit.asm` |
+| `camera_drift` | `$CF8E`–`$D088` | `functions/camera_drift.asm` |
 
 ### <a id="slider-glide--death-zone"></a>Slider Glide & Death Zone (`$D088`–`$D877`)
 
 | Block | Range | ASM File |
 |-------|-------|----------|
-| `slider_glide` | `$D088`–`$D5C0` | [`system/engine/slider_glide.asm`](../../../../../local/iog/extracted/us/system/engine/slider_glide.asm) |
-| `ramps` | `$D2D0`–`$D62F` | [`actors/ramps.asm`](../../../../../local/iog/extracted/us/actors/ramps.asm) |
-| `game_over_sequence` | `$D62F`–`$D877` | [`functions/game_over_sequence.asm`](../../../../../local/iog/extracted/us/functions/game_over_sequence.asm) |
+| `slider_glide` | `$D088`–`$D5C0` | `system/engine/slider_glide.asm` |
+| `ramps` | `$D2D0`–`$D62F` | `actors/ramps.asm` |
+| `game_over_sequence` | `$D62F`–`$D877` | `functions/game_over_sequence.asm` |
 
 ### <a id="combat-zone"></a>Combat Zone (`$D877`–`$E683`)
 
 | Block | Range | Entry Label | ASM File |
 |-------|-------|-------------|----------|
-| `hit_stagger_controller` | `$D877`–`$DA78` | `HitStaggerMain` | [`actors/hit_stagger_controller.asm`](../../../../../local/iog/extracted/us/actors/hit_stagger_controller.asm) |
-| `field_reveal_object` | `$DA78`–`$DB8A` | `field_reveal_object` | [`actors/field_reveal_object.asm`](../../../../../local/iog/extracted/us/actors/field_reveal_object.asm) |
-| `StandardEnemyDefeatHandler` | `$DB8A`–`$DDF2` | `StandardEnemyDefeatHandler` | [`functions/StandardEnemyDefeatHandler.asm`](../../../../../local/iog/extracted/us/functions/StandardEnemyDefeatHandler.asm) |
-| `NpcDespawnStub` | `$DC77`–`$DC79` | `NpcDespawnStub` | [`functions/NpcDespawnStub.asm`](../../../../../local/iog/extracted/us/functions/NpcDespawnStub.asm) |
-| `SpawnDamageNumberEffect` | `$DCB4`–`$DD03` | `SpawnDamageNumberEffect` | [`functions/SpawnDamageNumberEffect.asm`](../../../../../local/iog/extracted/us/functions/SpawnDamageNumberEffect.asm) |
-| `SpawnItemSparkleEffect` | `$DD03`–`$DD5B` | `SpawnItemSparkleEffect` | [`functions/SpawnItemSparkleEffect.asm`](../../../../../local/iog/extracted/us/functions/SpawnItemSparkleEffect.asm) |
-| `SpawnFieldRevealEffect` | `$DDF2`–`$DF15` | `SpawnFieldRevealEffect` | [`functions/SpawnFieldRevealEffect.asm`](../../../../../local/iog/extracted/us/functions/SpawnFieldRevealEffect.asm) |
-| `EnemyDeathFlash` | `$DF15`–`$DF29` | `EnemyDeathFlash` | [`functions/EnemyDeathFlash.asm`](../../../../../local/iog/extracted/us/functions/EnemyDeathFlash.asm) |
-| `EnemyDropSystem` | `$DF29`–`$E02D` | `SpawnDropGem1` | [`functions/EnemyDropSystem.asm`](../../../../../local/iog/extracted/us/functions/EnemyDropSystem.asm) |
-| `reward_actors` | `$E02D`–`$E155` | `e_hp_increase` | [`actors/reward_actors.asm`](../../../../../local/iog/extracted/us/actors/reward_actors.asm) |
-| `interaction_handlers` | `$E155`–`$E4DB` | `collect_handler_gem` | [`actors/interaction_handlers.asm`](../../../../../local/iog/extracted/us/actors/interaction_handlers.asm) |
-| `smooth_follow_child` | `$E4DB`–`$E655` | `smooth_follow_child` | [`actors/smooth_follow_child.asm`](../../../../../local/iog/extracted/us/actors/smooth_follow_child.asm) |
-| `layer1_scroll_actors` | `$E8D7`–`$EA96` | `Layer1DriftUnbounded` | [`actors/layer1_scroll_actors.asm`](../../../../../local/iog/extracted/us/actors/layer1_scroll_actors.asm) |
+| `hit_stagger_controller` | `$D877`–`$DA78` | `HitStaggerMain` | `actors/hit_stagger_controller.asm` |
+| `field_reveal_object` | `$DA78`–`$DB8A` | `field_reveal_object` | `actors/field_reveal_object.asm` |
+| `StandardEnemyDefeatHandler` | `$DB8A`–`$DDF2` | `StandardEnemyDefeatHandler` | `functions/StandardEnemyDefeatHandler.asm` |
+| `NpcDespawnStub` | `$DC77`–`$DC79` | `NpcDespawnStub` | `functions/NpcDespawnStub.asm` |
+| `SpawnDamageNumberEffect` | `$DCB4`–`$DD03` | `SpawnDamageNumberEffect` | `functions/SpawnDamageNumberEffect.asm` |
+| `SpawnItemSparkleEffect` | `$DD03`–`$DD5B` | `SpawnItemSparkleEffect` | `functions/SpawnItemSparkleEffect.asm` |
+| `SpawnFieldRevealEffect` | `$DDF2`–`$DF15` | `SpawnFieldRevealEffect` | `functions/SpawnFieldRevealEffect.asm` |
+| `EnemyDeathFlash` | `$DF15`–`$DF29` | `EnemyDeathFlash` | `functions/EnemyDeathFlash.asm` |
+| `EnemyDropSystem` | `$DF29`–`$E02D` | `SpawnDropGem1` | `functions/EnemyDropSystem.asm` |
+| `reward_actors` | `$E02D`–`$E155` | `e_hp_increase` | `actors/reward_actors.asm` |
+| `interaction_handlers` | `$E155`–`$E4DB` | `collect_handler_gem` | `actors/interaction_handlers.asm` |
+| `smooth_follow_child` | `$E4DB`–`$E655` | `smooth_follow_child` | `actors/smooth_follow_child.asm` |
+| `layer1_scroll_actors` | `$E8D7`–`$EA96` | `Layer1DriftUnbounded` | `actors/layer1_scroll_actors.asm` |
 
 ### <a id="scroll--motion-zone"></a>Scroll & Motion Zone (`$E683`–`$F48F`)
 
 | Block | Range | Entry Label | ASM File |
 |-------|-------|-------------|----------|
-| `smooth_follow` | `$E683`–`$F3B3` | `CopySiblingFollowState` | [`system/engine/smooth_follow.asm`](../../../../../local/iog/extracted/us/system/engine/smooth_follow.asm) |
-| `camera_scroll` | `$E94D`–`$ED28` | `ScrollCameraInit` | [`system/engine/camera_scroll.asm`](../../../../../local/iog/extracted/us/system/engine/camera_scroll.asm) |
-| `camera_scroll_controller` | `$EAED`–`$EB9B` | `camera_scroll_controller` | [`actors/camera_scroll_controller.asm`](../../../../../local/iog/extracted/us/actors/camera_scroll_controller.asm) |
-| `forced_walk` | `$EB9B`–`$EDA8` | `ForcedWalkSouth` | [`system/engine/forced_walk.asm`](../../../../../local/iog/extracted/us/system/engine/forced_walk.asm) |
-| `StopPlayerOnDeath` | `$F3B3`–`$F3C9` | `StopPlayerOnDeath` | [`functions/StopPlayerOnDeath.asm`](../../../../../local/iog/extracted/us/functions/StopPlayerOnDeath.asm) |
-| `ApplyOrbitalOffsetFromRef` | `$F3C9`–`$F428` | `ApplyOrbitalOffsetFromRef` | [`functions/ApplyOrbitalOffsetFromRef.asm`](../../../../../local/iog/extracted/us/functions/ApplyOrbitalOffsetFromRef.asm) |
-| `ApplyOrbitalOffsetXY` | `$F432`–`$F48F` | `ApplyOrbitalOffsetXY` | [`functions/ApplyOrbitalOffsetXY.asm`](../../../../../local/iog/extracted/us/functions/ApplyOrbitalOffsetXY.asm) |
+| `smooth_follow` | `$E683`–`$F3B3` | `CopySiblingFollowState` | `system/engine/smooth_follow.asm` |
+| `camera_scroll` | `$E94D`–`$ED28` | `ScrollCameraInit` | `system/engine/camera_scroll.asm` |
+| `camera_scroll_controller` | `$EAED`–`$EB9B` | `camera_scroll_controller` | `actors/camera_scroll_controller.asm` |
+| `forced_walk` | `$EB9B`–`$EDA8` | `ForcedWalkSouth` | `system/engine/forced_walk.asm` |
+| `StopPlayerOnDeath` | `$F3B3`–`$F3C9` | `StopPlayerOnDeath` | `functions/StopPlayerOnDeath.asm` |
+| `ApplyOrbitalOffsetFromRef` | `$F3C9`–`$F428` | `ApplyOrbitalOffsetFromRef` | `functions/ApplyOrbitalOffsetFromRef.asm` |
+| `ApplyOrbitalOffsetXY` | `$F432`–`$F48F` | `ApplyOrbitalOffsetXY` | `functions/ApplyOrbitalOffsetXY.asm` |
 
 ### Unused Blocks
 
 | Block | Range | ASM File |
 |-------|-------|----------|
-| `SceneTransPaletteThinker_unused` | `$B528`–`$B5B3` | [`unused/SceneTransPaletteThinker_unused.asm`](../../../../../local/iog/extracted/us/unused/SceneTransPaletteThinker_unused.asm) |
-| `palette_buffer_clear_unused` | `$B6FD`–`$B71E` | [`unused/palette_buffer_clear_unused.asm`](../../../../../local/iog/extracted/us/unused/palette_buffer_clear_unused.asm) |
-| `babel_palette_65_unused` | `$B781`–`$B78F` | [`unused/babel_palette_65_unused.asm`](../../../../../local/iog/extracted/us/unused/babel_palette_65_unused.asm) |
-| `palette_loop_flash_unused` | `$B808`–`$B818` | [`unused/palette_loop_flash_unused.asm`](../../../../../local/iog/extracted/us/unused/palette_loop_flash_unused.asm) |
-| `dma_setup_variant_unused` | `$BC97`–`$BCB3` | [`unused/dma_setup_variant_unused.asm`](../../../../../local/iog/extracted/us/unused/dma_setup_variant_unused.asm) |
-| `empty_stub_unused` | `$BDCA`–`$BDCD` | [`unused/empty_stub_unused.asm`](../../../../../local/iog/extracted/us/unused/empty_stub_unused.asm) |
-| `native_village_dup_unused` | `$BEAA`–`$BED1` | [`unused/native_village_dup_unused.asm`](../../../../../local/iog/extracted/us/unused/native_village_dup_unused.asm) |
-| `gen_hdma_sine_oneshot_unused` | `$BF52`–`$BF78` | [`unused/gen_hdma_sine_oneshot_unused.asm`](../../../../../local/iog/extracted/us/unused/gen_hdma_sine_oneshot_unused.asm) |
-| `speed_zone_ns_fast_unused` | `$C251`–`$C286` | [`unused/speed_zone_ns_fast_unused.asm`](../../../../../local/iog/extracted/us/unused/speed_zone_ns_fast_unused.asm) |
-| `DamageNumberShort_unused` | `$DC79`–`$DCB4` | [`unused/DamageNumberShort_unused.asm`](../../../../../local/iog/extracted/us/unused/DamageNumberShort_unused.asm) |
-| `InitSmoothFollowChase_unused` | `$E655`–`$E683` | [`unused/InitSmoothFollowChase_unused.asm`](../../../../../local/iog/extracted/us/unused/InitSmoothFollowChase_unused.asm) |
-| `CopyRefActorPos_unused` | `$F428`–`$F432` | [`unused/CopyRefActorPos_unused.asm`](../../../../../local/iog/extracted/us/unused/CopyRefActorPos_unused.asm) |
+| `SceneTransPaletteThinker_unused` | `$B528`–`$B5B3` | `unused/SceneTransPaletteThinker_unused.asm` |
+| `palette_buffer_clear_unused` | `$B6FD`–`$B71E` | `unused/palette_buffer_clear_unused.asm` |
+| `babel_palette_65_unused` | `$B781`–`$B78F` | `unused/babel_palette_65_unused.asm` |
+| `palette_loop_flash_unused` | `$B808`–`$B818` | `unused/palette_loop_flash_unused.asm` |
+| `dma_setup_variant_unused` | `$BC97`–`$BCB3` | `unused/dma_setup_variant_unused.asm` |
+| `empty_stub_unused` | `$BDCA`–`$BDCD` | `unused/empty_stub_unused.asm` |
+| `native_village_dup_unused` | `$BEAA`–`$BED1` | `unused/native_village_dup_unused.asm` |
+| `gen_hdma_sine_oneshot_unused` | `$BF52`–`$BF78` | `unused/gen_hdma_sine_oneshot_unused.asm` |
+| `speed_zone_ns_fast_unused` | `$C251`–`$C286` | `unused/speed_zone_ns_fast_unused.asm` |
+| `DamageNumberShort_unused` | `$DC79`–`$DCB4` | `unused/DamageNumberShort_unused.asm` |
+| `InitSmoothFollowChase_unused` | `$E655`–`$E683` | `unused/InitSmoothFollowChase_unused.asm` |
+| `CopyRefActorPos_unused` | `$F428`–`$F432` | `unused/CopyRefActorPos_unused.asm` |
 
 ---
 

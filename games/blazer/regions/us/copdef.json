@@ -86,7 +86,7 @@
   "9B": {"id":155,"parts":["Word","&Code","&Code","&Code"]},
   "9C": {"id":156,"parts":["&Code","&Code"]},
   "9D": {"id":157,"parts":["Byte"]},
-  "9E": {"id":158,"parts":["&Code"],"halt":true},
+  "9E": {"id":158,"parts":["&Code"]},
   "9F": {"id":159,"parts":["Word"]},
   "A0": {"id":160,"parts":["Word"]},
   "A1": {"id":161,"parts":["Word","Word"]},

@@ -23,6 +23,7 @@ import { describeTool, toolBuilds, toolState } from './tools.mjs';
 import { PLAN, planMilestones, planState } from './plan.mjs';
 import { nameClash, packageName } from './packages.mjs';
 import { milestoneFor } from './milestone.mjs';
+import { sharedBundlesLine } from './bundles-fetch.mjs';
 import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, SERVER_DOWNLOAD, serverEntry, versions } from './setup.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
@@ -307,6 +308,7 @@ function state(root, id) {
     const plan = planState(local);
     if (plan.template) console.log(`  ${planLine(show(plan.path), planMilestones(readFileSync(plan.path, 'utf-8')), regionMilestones)}`);
     else console.log(`  Plan: ${plan.exists ? 'not in the milestone template yet' : `none at ${show(plan.path)}`}: see the Plan line of the setup`);
+    console.log(`  ${sharedBundlesLine(local, id, show)}`);
     const messages = openMessages(local);
     if (messages.length) console.log(`\nMESSAGES for whoever works on this game (${show(join(local, 'plans/messages.md'))}). Do these before the next item of the plan, and tick [x] with a line on what you did\n${messages.map(m => `  ${m.title}\n${m.body.split('\n').map(l => `    ${l}`.trimEnd()).join('\n')}`).join('\n')}\n`);
     console.log(`  Last commit: ${git(root, 'log', '-1', '--format=%h %ad %s', '--date=short', '--', `games/${id}`) || 'none'}`);

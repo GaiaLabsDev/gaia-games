@@ -4,7 +4,7 @@
 
 > The hub of the code documentation: where every block of the 1 MiB source ROM sits, which file holds it, how the files include each other, the conventions every document relies on, and which of the fifteen topic documents, seven world pages and reference pages explains what. Routine descriptions live in the topic documents, never here.
 
-**Source:** [`extracted/`](../../../../local/blazer/extracted/us) (136 `.asm` files plus the asset folders) · [`regions/us/blocks.json`](../../regions/us/blocks.json) · [`regions/us/files.json`](../../regions/us/files.json) · [`regions/us/config.json`](../../regions/us/config.json) · [`regions/us/labels.json`](../../regions/us/labels.json)
+**Source:** `extracted/` (136 `.asm` files plus the asset folders) · [`regions/us/blocks.json`](../../regions/us/blocks.json) · [`regions/us/files.json`](../../regions/us/files.json) · [`regions/us/config.json`](../../regions/us/config.json) · [`regions/us/labels.json`](../../regions/us/labels.json)
 
 ---
 
@@ -23,7 +23,7 @@ Soul Blazer (US) is a 1 MiB LoROM cartridge with 8 KB of battery RAM. The source
 | Names, notes, comments | 2,765 names, 135 block notes, 1,684 part notes, 1,401 inline comments |
 | SHA-1 of the rebuilt ROM | `040a408a1f2b5fd4e759c3bcd789321df0b8f18a` (1,081,344 bytes) |
 
-Addresses in these documents are **source-ROM addresses**: LoROM, bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank. The rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`); the two are never compared.
+Addresses in these documents are **source-ROM addresses**: LoROM, bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank. The rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build); the two are never compared.
 
 ---
 
@@ -75,7 +75,7 @@ Read the topic documents in this order for a first pass: boot, actors, COP, then
 | [Magridd's Castle](../worlds/magridds_castle.md) | `magridds_castle` | `MetaMagriddsCastle` |
 | [World of Evil](../worlds/world_of_evil.md) | `world_of_evil` | `MetaWorldOfEvil` |
 
-Each world page lists the areas and scenes of its world, its actor files, roster, enemies, boss and set pieces, and the walkthrough cross-check. The meta lists are in [`WorldMetaPointers.asm`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm).
+Each world page lists the areas and scenes of its world, its actor files, roster, enemies, boss and set pieces, and the walkthrough cross-check. The meta lists are in `WorldMetaPointers.asm`.
 
 ### How the documents relate
 
@@ -159,101 +159,101 @@ The assets split into Bitmap (435,199 bytes), Tilemap (120,572), Spritemap (68,1
 
 | Group | Blocks | Folder | Role |
 |-------|-------:|--------|------|
-| `system` | 35 | [`extracted/system/`](../../../../local/blazer/extracted/us/system) | Engine, player, COP dispatch, tables, animation banks, SPC upload |
-| `library` | 25 | [`extracted/library/`](../../../../local/blazer/extracted/us/library) | Subroutines called from the engine and from scripts (banks 02 and 04) |
-| `cop_handlers` | 5 | [`extracted/cop_handlers/`](../../../../local/blazer/extracted/us/cop_handlers) | The 108 COP command handlers in five families |
-| `actor_shared` | 4 | [`extracted/actor_shared/`](../../../../local/blazer/extracted/us/actor_shared) | Helpers and texts shared by actors of several worlds (prefix `cm_`) |
-| `grass_valley` | 17 | [`extracted/grass_valley/`](../../../../local/blazer/extracted/us/grass_valley) | World 0 |
-| `greenwood` | 8 | [`extracted/greenwood/`](../../../../local/blazer/extracted/us/greenwood) | World 1 |
-| `st_elles` | 12 | [`extracted/st_elles/`](../../../../local/blazer/extracted/us/st_elles) | World 2 |
-| `mountain_of_souls` | 9 | [`extracted/mountain_of_souls/`](../../../../local/blazer/extracted/us/mountain_of_souls) | World 3 |
-| `leos_lab` | 7 | [`extracted/leos_lab/`](../../../../local/blazer/extracted/us/leos_lab) | World 4 |
-| `magridds_castle` | 9 | [`extracted/magridds_castle/`](../../../../local/blazer/extracted/us/magridds_castle) | World 5 |
-| `world_of_evil` | 5 | [`extracted/world_of_evil/`](../../../../local/blazer/extracted/us/world_of_evil) | World 6 |
+| `system` | 35 | `extracted/system/` | Engine, player, COP dispatch, tables, animation banks, SPC upload |
+| `library` | 25 | `extracted/library/` | Subroutines called from the engine and from scripts (banks 02 and 04) |
+| `cop_handlers` | 5 | `extracted/cop_handlers/` | The 108 COP command handlers in five families |
+| `actor_shared` | 4 | `extracted/actor_shared/` | Helpers and texts shared by actors of several worlds (prefix `cm_`) |
+| `grass_valley` | 17 | `extracted/grass_valley/` | World 0 |
+| `greenwood` | 8 | `extracted/greenwood/` | World 1 |
+| `st_elles` | 12 | `extracted/st_elles/` | World 2 |
+| `mountain_of_souls` | 9 | `extracted/mountain_of_souls/` | World 3 |
+| `leos_lab` | 7 | `extracted/leos_lab/` | World 4 |
+| `magridds_castle` | 9 | `extracted/magridds_castle/` | World 5 |
+| `world_of_evil` | 5 | `extracted/world_of_evil/` | World 6 |
 
 ### `system` (35 files)
 
 | File | Contents |
 |------|----------|
-| [`engine_boot_main_loop`](../../../../local/blazer/extracted/us/system/engine_boot_main_loop.asm) | Reset, the main loop and the sub-frame runners |
-| [`engine_unreferenced_code`](../../../../local/blazer/extracted/us/system/engine_unreferenced_code.asm) | Code nothing in the ROM calls |
-| [`engine_vblank_nmi`](../../../../local/blazer/extracted/us/system/engine_vblank_nmi.asm) | The NMI handler and the DMA routines it calls |
-| [`engine_actor_scheduler_and_sprites`](../../../../local/blazer/extracted/us/system/engine_actor_scheduler_and_sprites.asm) | Actor scheduler, draw-list sort, OAM builder, animation stepping |
-| [`engine_combat_hits`](../../../../local/blazer/extracted/us/system/engine_combat_hits.asm) | Hit detection and damage |
-| [`engine_tile_collision`](../../../../local/blazer/extracted/us/system/engine_tile_collision.asm) | Tile collision and actor motion |
-| [`engine_spawn_lairs_death_drops`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) | Spawning, lair scripts, death and drop scripts |
-| [`player_core`](../../../../local/blazer/extracted/us/system/player_core.asm) | The hero: spawn script, input, poses, swings, motion finish |
-| [`player_spells_level_up`](../../../../local/blazer/extracted/us/system/player_spells_level_up.asm) | Blade layer, soul orb, spells, level-up watcher |
-| [`engine_player_death_and_actor_helpers`](../../../../local/blazer/extracted/us/system/engine_player_death_and_actor_helpers.asm) | Player death check, held actors, the boss map patch |
-| [`cop_dispatch`](../../../../local/blazer/extracted/us/system/cop_dispatch.asm) | COP and BRK dispatchers and the command tables |
-| [`cop_core`](../../../../local/blazer/extracted/us/system/cop_core.asm) | The exit chain and helpers shared by every COP handler |
-| [`engine_title_file_select`](../../../../local/blazer/extracted/us/system/engine_title_file_select.asm) | Title Mode 7 hook and the save-slot menu |
-| [`WorldMetaPointers`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm) | The seven meta lists of actor types |
-| [`data_scene_placements`](../../../../local/blazer/extracted/us/system/data_scene_placements.asm) | Scene index and the actor placement lists |
-| [`data_chest_lists`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) | Chest lists by location |
-| [`data_exit_lists`](../../../../local/blazer/extracted/us/system/data_exit_lists.asm) | Exit lists by location |
-| [`data_plate_lists`](../../../../local/blazer/extracted/us/system/data_plate_lists.asm) | Pressure plate lists |
-| [`data_lair_records`](../../../../local/blazer/extracted/us/system/data_lair_records.asm) | Lair and release records |
-| [`data_lair_formations`](../../../../local/blazer/extracted/us/system/data_lair_formations.asm) | Monster formations of the lairs |
-| [`data_scene_variant_rules`](../../../../local/blazer/extracted/us/system/data_scene_variant_rules.asm) | Scene variant rows |
-| [`data_engine_tables`](../../../../local/blazer/extracted/us/system/data_engine_tables.asm) | Sixteen small engine tables |
-| [`data_scene_asset_lists`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) | One asset record per scene |
-| [`data_spc_driver`](../../../../local/blazer/extracted/us/system/data_spc_driver.asm) | The SPC700 driver block |
-| [`data_iris_and_icon_tiles`](../../../../local/blazer/extracted/us/system/data_iris_and_icon_tiles.asm) | Iris frames and icon tile records |
-| [`data_menu_palettes_and_groups`](../../../../local/blazer/extracted/us/system/data_menu_palettes_and_groups.asm) | Menu palettes and tile group map |
-| [`data_anim_player_unarmed`](../../../../local/blazer/extracted/us/system/data_anim_player_unarmed.asm) | Animation bank `$0A` |
-| [`data_anim_player`](../../../../local/blazer/extracted/us/system/data_anim_player.asm) | Animation bank `$0B` |
-| [`data_anim_weapon_overlay`](../../../../local/blazer/extracted/us/system/data_anim_weapon_overlay.asm) | Animation bank `$0C` |
-| [`data_anim_palette_cycles`](../../../../local/blazer/extracted/us/system/data_anim_palette_cycles.asm) | Animation bank `$0D` |
-| [`data_anim_effects`](../../../../local/blazer/extracted/us/system/data_anim_effects.asm) | Animation bank `$0E` |
-| [`data_anim_magic`](../../../../local/blazer/extracted/us/system/data_anim_magic.asm) | Animation bank `$0F` |
-| [`data_dictionary`](../../../../local/blazer/extracted/us/system/data_dictionary.asm) | The 128-word text dictionary |
-| [`unreferenced_stubs_bank1f`](../../../../local/blazer/extracted/us/system/unreferenced_stubs_bank1f.asm) | Two kill-self stubs in bank `$1F` |
-| [`engine_spc_ipl_upload`](../../../../local/blazer/extracted/us/system/engine_spc_ipl_upload.asm) | SPC upload code and the SPC engine block |
+| `engine_boot_main_loop` | Reset, the main loop and the sub-frame runners |
+| `engine_unreferenced_code` | Code nothing in the ROM calls |
+| `engine_vblank_nmi` | The NMI handler and the DMA routines it calls |
+| `engine_actor_scheduler_and_sprites` | Actor scheduler, draw-list sort, OAM builder, animation stepping |
+| `engine_combat_hits` | Hit detection and damage |
+| `engine_tile_collision` | Tile collision and actor motion |
+| `engine_spawn_lairs_death_drops` | Spawning, lair scripts, death and drop scripts |
+| `player_core` | The hero: spawn script, input, poses, swings, motion finish |
+| `player_spells_level_up` | Blade layer, soul orb, spells, level-up watcher |
+| `engine_player_death_and_actor_helpers` | Player death check, held actors, the boss map patch |
+| `cop_dispatch` | COP and BRK dispatchers and the command tables |
+| `cop_core` | The exit chain and helpers shared by every COP handler |
+| `engine_title_file_select` | Title Mode 7 hook and the save-slot menu |
+| `WorldMetaPointers` | The seven meta lists of actor types |
+| `data_scene_placements` | Scene index and the actor placement lists |
+| `data_chest_lists` | Chest lists by location |
+| `data_exit_lists` | Exit lists by location |
+| `data_plate_lists` | Pressure plate lists |
+| `data_lair_records` | Lair and release records |
+| `data_lair_formations` | Monster formations of the lairs |
+| `data_scene_variant_rules` | Scene variant rows |
+| `data_engine_tables` | Sixteen small engine tables |
+| `data_scene_asset_lists` | One asset record per scene |
+| `data_spc_driver` | The SPC700 driver block |
+| `data_iris_and_icon_tiles` | Iris frames and icon tile records |
+| `data_menu_palettes_and_groups` | Menu palettes and tile group map |
+| `data_anim_player_unarmed` | Animation bank `$0A` |
+| `data_anim_player` | Animation bank `$0B` |
+| `data_anim_weapon_overlay` | Animation bank `$0C` |
+| `data_anim_palette_cycles` | Animation bank `$0D` |
+| `data_anim_effects` | Animation bank `$0E` |
+| `data_anim_magic` | Animation bank `$0F` |
+| `data_dictionary` | The 128-word text dictionary |
+| `unreferenced_stubs_bank1f` | Two kill-self stubs in bank `$1F` |
+| `engine_spc_ipl_upload` | SPC upload code and the SPC engine block |
 
 ### `library` (25 files)
 
 | File | Bank | Contents |
 |------|------|----------|
-| [`lib_map_scroll_and_redraw`](../../../../local/blazer/extracted/us/library/lib_map_scroll_and_redraw.asm) | `$02` | Camera, scroll streaming, sweep redraw |
-| [`lib_animation`](../../../../local/blazer/extracted/us/library/lib_animation.asm) | `$02` | Record stepper of the animation COP commands |
-| [`lib_map_tile_patches`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) | `$02` | Run-time and scene-load changes of the metatile maps |
-| [`lib_tile_triggers_and_lair_return`](../../../../local/blazer/extracted/us/library/lib_tile_triggers_and_lair_return.asm) | `$02` | Tile triggers, lair release, the NPC return trip |
-| [`lib_hdma_window_effects`](../../../../local/blazer/extracted/us/library/lib_hdma_window_effects.asm) | `$02` | HDMA effects and the Soul window effects |
-| [`lib_system_helpers`](../../../../local/blazer/extracted/us/library/lib_system_helpers.asm) | `$02` | HDMA queue, NMI switches, boot PPU layout |
-| [`lib_menus`](../../../../local/blazer/extracted/us/library/lib_menus.asm) | `$02` | Field menus, status and souls screens, item texts |
-| [`lib_field_talk`](../../../../local/blazer/extracted/us/library/lib_field_talk.asm) | `$02` | The B-button talk |
-| [`lib_inventory_store`](../../../../local/blazer/extracted/us/library/lib_inventory_store.asm) | `$02` | Inventory store |
-| [`lib_choice_menus`](../../../../local/blazer/extracted/us/library/lib_choice_menus.asm) | `$02` | Row chooser, question chooser, cursor blink |
-| [`lib_menu_screen_setup`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) | `$02` | Menu screen setup, graphics and palette loaders |
-| [`lib_name_entry_and_staff_roll`](../../../../local/blazer/extracted/us/library/lib_name_entry_and_staff_roll.asm) | `$02` | Name entry screen, staff roll scroller |
-| [`lib_hud`](../../../../local/blazer/extracted/us/library/lib_hud.asm) | `$02` | HUD update, enemy gauge, HUD strings |
-| [`lib_text_render`](../../../../local/blazer/extracted/us/library/lib_text_render.asm) | `$02` | Menu renderer and dialogue renderer |
-| [`lib_scene_asset_loader`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) | `$02` | Scene asset loader, Quintet LZ expander, hardware reset |
-| [`lib_arithmetic`](../../../../local/blazer/extracted/us/library/lib_arithmetic.asm) | `$02` | Multiply, divide, BCD, random state |
-| [`lib_banner_texts`](../../../../local/blazer/extracted/us/library/lib_banner_texts.asm) | `$02` | Banner strings, the location name list |
-| [`lib_scene_profile_data`](../../../../local/blazer/extracted/us/library/lib_scene_profile_data.asm) | `$02` | Scene profile list and records |
-| [`lib_save_system`](../../../../local/blazer/extracted/us/library/lib_save_system.asm) | `$04` | Save and load of the four SRAM slots |
-| [`lib_boot_and_scene_init`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) | `$04` | Boot buffers, scene change, scene initialisation |
-| [`lib_main_loop_helpers`](../../../../local/blazer/extracted/us/library/lib_main_loop_helpers.asm) | `$04` | Animated strip request, pause banner |
-| [`lib_unused_sine_wave_tables`](../../../../local/blazer/extracted/us/library/lib_unused_sine_wave_tables.asm) | `$04` | Unused sine tables |
-| [`lib_map_index_helpers`](../../../../local/blazer/extracted/us/library/lib_map_index_helpers.asm) | `$04` | Pixel to map index, steppers, hazard test |
-| [`lib_bit_array`](../../../../local/blazer/extracted/us/library/lib_bit_array.asm) | `$04` | Set, clear and test of a bit in a bit array |
-| [`lib_player_helpers`](../../../../local/blazer/extracted/us/library/lib_player_helpers.asm) | `$04` | Facing, flip, weapon pose, heal and EXP pay-out, counters |
+| `lib_map_scroll_and_redraw` | `$02` | Camera, scroll streaming, sweep redraw |
+| `lib_animation` | `$02` | Record stepper of the animation COP commands |
+| `lib_map_tile_patches` | `$02` | Run-time and scene-load changes of the metatile maps |
+| `lib_tile_triggers_and_lair_return` | `$02` | Tile triggers, lair release, the NPC return trip |
+| `lib_hdma_window_effects` | `$02` | HDMA effects and the Soul window effects |
+| `lib_system_helpers` | `$02` | HDMA queue, NMI switches, boot PPU layout |
+| `lib_menus` | `$02` | Field menus, status and souls screens, item texts |
+| `lib_field_talk` | `$02` | The B-button talk |
+| `lib_inventory_store` | `$02` | Inventory store |
+| `lib_choice_menus` | `$02` | Row chooser, question chooser, cursor blink |
+| `lib_menu_screen_setup` | `$02` | Menu screen setup, graphics and palette loaders |
+| `lib_name_entry_and_staff_roll` | `$02` | Name entry screen, staff roll scroller |
+| `lib_hud` | `$02` | HUD update, enemy gauge, HUD strings |
+| `lib_text_render` | `$02` | Menu renderer and dialogue renderer |
+| `lib_scene_asset_loader` | `$02` | Scene asset loader, Quintet LZ expander, hardware reset |
+| `lib_arithmetic` | `$02` | Multiply, divide, BCD, random state |
+| `lib_banner_texts` | `$02` | Banner strings, the location name list |
+| `lib_scene_profile_data` | `$02` | Scene profile list and records |
+| `lib_save_system` | `$04` | Save and load of the four SRAM slots |
+| `lib_boot_and_scene_init` | `$04` | Boot buffers, scene change, scene initialisation |
+| `lib_main_loop_helpers` | `$04` | Animated strip request, pause banner |
+| `lib_unused_sine_wave_tables` | `$04` | Unused sine tables |
+| `lib_map_index_helpers` | `$04` | Pixel to map index, steppers, hazard test |
+| `lib_bit_array` | `$04` | Set, clear and test of a bit in a bit array |
+| `lib_player_helpers` | `$04` | Facing, flip, weapon pose, heal and EXP pay-out, counters |
 
 ### `cop_handlers` (5 files) and `actor_shared` (4 files)
 
 | File | Contents |
 |------|----------|
-| [`cop_script_flow_flags`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) | Script flow, event flags, scene changes, randomness, music loading |
-| [`cop_items_stats_text`](../../../../local/blazer/extracted/us/cop_handlers/cop_items_stats_text.asm) | Text, menus, items, Gems, EXP, HP |
-| [`cop_conditions`](../../../../local/blazer/extracted/us/cop_handlers/cop_conditions.asm) | Jumps on conditions about actors, the player and the screen |
-| [`cop_actor_fields_animation`](../../../../local/blazer/extracted/us/cop_handlers/cop_actor_fields_animation.asm) | Position, parameters, animation, mirroring, order, palette |
-| [`cop_tiles_spawn_kill`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) | Tile map, spawning and killing actors |
-| [`shared_actor_helpers_bank0`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) | Colour cycle, enemy aimed shot, the Master of the shrines |
-| [`shared_choice_prompt_texts`](../../../../local/blazer/extracted/us/actor_shared/shared_choice_prompt_texts.asm) | Option windows of the choice menus |
-| [`shared_actor_helpers_bank3`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank3.asm) | Fairy-gem and captive helpers (bank 3) |
-| [`shared_actor_helpers_bank4`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank4.asm) | Fairy-gem idle loop, captive pleas, Mountain of Souls gem texts (bank 4) |
+| `cop_script_flow_flags` | Script flow, event flags, scene changes, randomness, music loading |
+| `cop_items_stats_text` | Text, menus, items, Gems, EXP, HP |
+| `cop_conditions` | Jumps on conditions about actors, the player and the screen |
+| `cop_actor_fields_animation` | Position, parameters, animation, mirroring, order, palette |
+| `cop_tiles_spawn_kill` | Tile map, spawning and killing actors |
+| `shared_actor_helpers_bank0` | Colour cycle, enemy aimed shot, the Master of the shrines |
+| `shared_choice_prompt_texts` | Option windows of the choice menus |
+| `shared_actor_helpers_bank3` | Fairy-gem and captive helpers (bank 3) |
+| `shared_actor_helpers_bank4` | Fairy-gem idle loop, captive pleas, Mountain of Souls gem texts (bank 4) |
 
 ### World folders (67 files)
 
@@ -271,7 +271,7 @@ Each world page has the per-file role. The files below are grouped by the area f
 
 ### Asset folders
 
-`regions/us/files.json` has 23 groups, one per area plus `system`; the folders of the same name under [`extracted/`](../../../../local/blazer/extracted/us) hold the asset files (`.bin`, `.pal` and the other asset extensions), some in scene subfolders. The `system` group has 56 files.
+`regions/us/files.json` has 23 groups, one per area plus `system`; the folders of the same name under `extracted/` hold the asset files (`.bin`, `.pal` and the other asset extensions), some in scene subfolders. The `system` group has 56 files.
 
 | Group | Files | Group | Files | Group | Files |
 |-------|------:|-------|------:|-------|------:|
@@ -284,7 +284,7 @@ Each world page has the per-file role. The files below are grouped by the area f
 | `mountain_of_souls_dungeon` | 19 | `castle_towers` | 19 | `airship_dock` | 10 |
 | `evil_world` | 13 | `deathtolls_shrine` | 11 | | |
 
-The sound effects are in [`extracted/sfx/`](../../../../local/blazer/extracted/us/sfx) (`sample_00.sfx` to `sample_20.sfx`).
+The sound effects are in `extracted/sfx/` (`sample_00.sfx` to `sample_20.sfx`).
 
 ---
 
@@ -345,7 +345,7 @@ The full table with the evidence for every name is [wram-memory-map.md](../wram-
 | `$1B88` | `player_hp` | [combat-damage-and-enemy-records.md](combat-damage-and-enemy-records.md) |
 | `$1B90` | `saved_scene` | [save-and-load.md](save-and-load.md) |
 | `$0445` | `file_select_request` | [save-and-load.md](save-and-load.md) |
-| `$0482` | `front_end_step` | [`gv_front_end`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) sequence |
+| `$0482` | `front_end_step` | `gv_front_end` sequence |
 | `$7F7000` | `bg3_tilemap_buffer` | [text-and-dialogue.md](text-and-dialogue.md) |
 
 ---
@@ -508,8 +508,6 @@ See [spc-interface.md](spc-interface.md) and [audio/spc-engine.md](../audio/spc-
 |----------|-----|
 | [`docs/README.md`](../README.md) | The documentation index |
 | `docs/walkthrough/README.md` | Game names and facts (the source of truth for names) |
-| `local/blazer/plans/mapping/mapping-action-history-2026-11.md` (local only) | The mapping conventions and the pinned-block rules |
-| `local/blazer/plans/doc-audit/README.md` (local only) | How the documents were audited |
 | [open questions](../walkthrough/open-questions.md) | The open questions (OQ ids) cited by the documents |
 | gaia-kit `packages/analysis/AGENTS.md` | How notes, comments and names change (`npm run merge`, `npm run names`) |
 | [Guide 19, Code pages](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/19-code-pages.md) | The structure rules these documents follow |

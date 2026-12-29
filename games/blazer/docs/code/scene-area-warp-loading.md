@@ -5,20 +5,20 @@
 > How a request for another room becomes a loaded room: who writes `scene_next`, what `ChangeSceneIfRequested` does with it, how the asset list fills VRAM, palettes and maps, which tables populate and patch the scene, and how exit regions, `Cop10` and the return trip choose the next scene and the arrival point.
 
 **Source:**
-[`lib_scene_asset_loader.asm`](../../../../local/blazer/extracted/us/library/lib_scene_asset_loader.asm) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) ·
-[`data_scene_asset_lists.asm`](../../../../local/blazer/extracted/us/system/data_scene_asset_lists.asm) ·
-[`lib_scene_profile_data.asm`](../../../../local/blazer/extracted/us/library/lib_scene_profile_data.asm) ·
-[`data_scene_variant_rules.asm`](../../../../local/blazer/extracted/us/system/data_scene_variant_rules.asm) ·
-[`data_scene_placements.asm`](../../../../local/blazer/extracted/us/system/data_scene_placements.asm) ·
-[`data_exit_lists.asm`](../../../../local/blazer/extracted/us/system/data_exit_lists.asm) ·
-[`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm) ·
-[`data_plate_lists.asm`](../../../../local/blazer/extracted/us/system/data_plate_lists.asm) ·
-[`lib_map_tile_patches.asm`](../../../../local/blazer/extracted/us/library/lib_map_tile_patches.asm) ·
-[`lib_tile_triggers_and_lair_return.asm`](../../../../local/blazer/extracted/us/library/lib_tile_triggers_and_lair_return.asm) ·
-[`engine_spawn_lairs_death_drops.asm`](../../../../local/blazer/extracted/us/system/engine_spawn_lairs_death_drops.asm) (`SpawnSceneActors`) ·
-[`cop_script_flow_flags.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_script_flow_flags.asm) (`Cop10_SetNextScene`, `Cop3C_SetTransitionType`) ·
-[`cop_tiles_spawn_kill.asm`](../../../../local/blazer/extracted/us/cop_handlers/cop_tiles_spawn_kill.asm) (`Cop30_SpawnIfEnteredViaRecord`)
+`lib_scene_asset_loader.asm` ·
+`lib_boot_and_scene_init.asm` ·
+`data_scene_asset_lists.asm` ·
+`lib_scene_profile_data.asm` ·
+`data_scene_variant_rules.asm` ·
+`data_scene_placements.asm` ·
+`data_exit_lists.asm` ·
+`data_chest_lists.asm` ·
+`data_plate_lists.asm` ·
+`lib_map_tile_patches.asm` ·
+`lib_tile_triggers_and_lair_return.asm` ·
+`engine_spawn_lairs_death_drops.asm` (`SpawnSceneActors`) ·
+`cop_script_flow_flags.asm` (`Cop10_SetNextScene`, `Cop3C_SetTransitionType`) ·
+`cop_tiles_spawn_kill.asm` (`Cop30_SpawnIfEnteredViaRecord`)
 
 ---
 
@@ -60,7 +60,7 @@ flowchart LR
 
 Three word encodings meet here, and mixing them up is the easiest way to misread a warp: the `Cop10` operand and `LocationAreaScene` hold `#$SSAA` (area in the low byte, scene in the high byte), `scene_next` holds `#$AASS` (scene in the low byte at `$0318`, area in the high byte at `$0319`), and an exit row stores area and scene as two separate bytes. `Cop10_SetNextScene` converts with an `XBA`; `ReleaseLairAtSwitch` copies the two bytes of `LocationAreaScene` one at a time.
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). `?BANK` in the extracted files and the keys of the notes files use the bank of the file offset, which can differ from the SNES bank printed here for blocks that start after `$8000` of a 64 KiB half. WRAM addresses are the game's own.
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`); the rebuilt ROM places blocks elsewhere (`layout.json` of the normal build). `?BANK` in the extracted files and the keys of the notes files use the bank of the file offset, which can differ from the SNES bank printed here for blocks that start after `$8000` of a 64 KiB half. WRAM addresses are the game's own.
 
 **Related:** [wram-memory-map.md](../wram-memory-map.md) · [areas-and-scenes.md](../areas-and-scenes.md) · [cop/index.md](../cop/index.md) · [cop-dispatch.md](cop-dispatch.md)
 

@@ -2,7 +2,7 @@
 
 **Bank:** `$00` (mirrored at `$80`)  
 **Address range:** `$00C397`–`$00C9B8`  
-**Source files:** [`ApplyPlayerHitstun.asm`](../../../../../local/iog/extracted/us/functions/ApplyPlayerHitstun.asm), [`SetPlayerIdleFacing.asm`](../../../../../local/iog/extracted/us/functions/SetPlayerIdleFacing.asm), [`npc_wander_ai.asm`](../../../../../local/iog/extracted/us/functions/npc_wander_ai.asm), [`FlickerParentActor.asm`](../../../../../local/iog/extracted/us/functions/FlickerParentActor.asm), [`EscortFollowPathTracker.asm`](../../../../../local/iog/extracted/us/functions/EscortFollowPathTracker.asm), [`f_inventory_full.asm`](../../../../../local/iog/extracted/us/functions/f_inventory_full.asm)
+**Source files:** `ApplyPlayerHitstun.asm`, `SetPlayerIdleFacing.asm`, `npc_wander_ai.asm`, `FlickerParentActor.asm`, `EscortFollowPathTracker.asm`, `f_inventory_full.asm`
 
 Player damage knockback, cutscene idle facing, town NPC wander AI, escort path replay, parent flicker helper, and inventory-full dialog.
 

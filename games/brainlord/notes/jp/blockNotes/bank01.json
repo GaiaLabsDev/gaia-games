@@ -1,4 +1,7 @@
 {
+    "attract_demo_input_1": "Recorded controller input for an attract demo of the title, 2560 bytes: one joypad word per frame, which the demo plays back as if the player pressed it. Entry 0 of demo_inputs.",
+    "attract_demo_input_2": "Recorded controller input for an attract demo of the title, 2560 bytes: one joypad word per frame, which the demo plays back as if the player pressed it. Entry 1 of demo_inputs.",
+    "attract_demo_input_3": "Recorded controller input for an attract demo of the title, 2560 bytes: one joypad word per frame, which the demo plays back as if the player pressed it. Entries 2 and 3 of demo_inputs.",
     "raw_012000": "Raw bytes, no reader known (same bytes and place as in US; see unknown-data.md).\n$C1:2000-$C1:23FF: 1 data part.",
     "raw_014400": "Raw bytes, no reader known (same bytes and place as in US; see unknown-data.md).\n$C1:4400-$C1:4FFF: 1 data part."
 }

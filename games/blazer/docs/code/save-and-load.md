@@ -5,17 +5,17 @@
 > How the game is written to the cartridge and read back: the four record slots in SRAM with their checksum and backup mirror, the Master's Record command that writes a slot, the file select that lists, repairs, erases and loads the slots, and what an empty slot means (a new game).
 
 **Source:**
-[`lib_save_system.asm`](../../../../local/blazer/extracted/us/library/lib_save_system.asm) (`SaveGameToSlot`, `LoadGameFromSlot`, `ComputeSlotChecksum`) ·
-[`engine_title_file_select.asm`](../../../../local/blazer/extracted/us/system/engine_title_file_select.asm) (`EnterFileSelect`, `HandleFileSelectChoice`, `DrawSaveSlotMenu`; the Mode 7 half of the file is in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md)) ·
-[`shared_actor_helpers_bank0.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_actor_helpers_bank0.asm) (the Master: `cm_npc_master_*`) ·
-[`shared_choice_prompt_texts.asm`](../../../../local/blazer/extracted/us/actor_shared/shared_choice_prompt_texts.asm) (`ChoiceYesNoText`, `ChoiceRecordQuitText`, `ChoiceRecordMoveQuitText`) ·
-[`gv_front_end.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_front_end.asm) (`gv_obj_title_start_button`, the hand-over in `gv_obj_title_and_prologue`) ·
-[`gv_title_texts.asm`](../../../../local/blazer/extracted/us/grass_valley/front_end/gv_title_texts.asm) (`SaveSlotMenuText`, `SaveSlotLineTemplates`) ·
-[`lib_choice_menus.asm`](../../../../local/blazer/extracted/us/library/lib_choice_menus.asm) (`ChooseMenuRowAtTable`, `TitleMenuCursorOffsets`) ·
-[`lib_menu_screen_setup.asm`](../../../../local/blazer/extracted/us/library/lib_menu_screen_setup.asm) (`SetupMenuBg2Screen`) ·
-[`lib_boot_and_scene_init.asm`](../../../../local/blazer/extracted/us/library/lib_boot_and_scene_init.asm) (`InitFixedState`, `InitSceneState`) ·
-[`lib_name_entry_and_staff_roll.asm`](../../../../local/blazer/extracted/us/library/lib_name_entry_and_staff_roll.asm) (`RunNameEntryScreen`, the name that is saved) ·
-[`player_core.asm`](../../../../local/blazer/extracted/us/system/player_core.asm) (`PlayPlayerDeath`)
+`lib_save_system.asm` (`SaveGameToSlot`, `LoadGameFromSlot`, `ComputeSlotChecksum`) ·
+`engine_title_file_select.asm` (`EnterFileSelect`, `HandleFileSelectChoice`, `DrawSaveSlotMenu`; the Mode 7 half of the file is in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md)) ·
+`shared_actor_helpers_bank0.asm` (the Master: `cm_npc_master_*`) ·
+`shared_choice_prompt_texts.asm` (`ChoiceYesNoText`, `ChoiceRecordQuitText`, `ChoiceRecordMoveQuitText`) ·
+`gv_front_end.asm` (`gv_obj_title_start_button`, the hand-over in `gv_obj_title_and_prologue`) ·
+`gv_title_texts.asm` (`SaveSlotMenuText`, `SaveSlotLineTemplates`) ·
+`lib_choice_menus.asm` (`ChooseMenuRowAtTable`, `TitleMenuCursorOffsets`) ·
+`lib_menu_screen_setup.asm` (`SetupMenuBg2Screen`) ·
+`lib_boot_and_scene_init.asm` (`InitFixedState`, `InitSceneState`) ·
+`lib_name_entry_and_staff_roll.asm` (`RunNameEntryScreen`, the name that is saved) ·
+`player_core.asm` (`PlayPlayerDeath`)
 
 ---
 
@@ -49,7 +49,7 @@ flowchart TD
 
 This document covers the slot format, the two routines that write and read it, the file select screen and the new-game case. The shrine scenes and the warp that follows a load are in [scene-area-warp-loading.md](scene-area-warp-loading.md); the text renderer and the choice windows (`Cop1A_ChoiceMenu`, `RunChoiceMenu`) are in [text-and-dialogue.md](text-and-dialogue.md); the Mode 7 title and the palette buffer are in [vram-dma-hdma-palettes.md](vram-dma-hdma-palettes.md); the death and the items that soften it are in [player.md](player.md); the row cursor shared with the equipment menu is in [menus-inventory-status-hud.md](menus-inventory-status-hud.md).
 
-Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build, in `local/blazer/rebuilt/us/`). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
+Code addresses are source-ROM addresses (LoROM: bank = file offset ÷ `$8000`, address = `$8000` + the offset inside that bank); the rebuilt ROM places the blocks elsewhere (`layout.json` of the normal build). WRAM addresses are the game's own. Strings are quoted the way the extractor prints them: the apostrophe appears as a blank and the period as `-` (OQ-I008-15).
 
 **Related:** [scene-area-warp-loading.md](scene-area-warp-loading.md) · [text-and-dialogue.md](text-and-dialogue.md) · [menus-inventory-status-hud.md](menus-inventory-status-hud.md) · [player.md](player.md) · [wram-memory-map.md](../wram-memory-map.md) · [cop/index.md](../cop/index.md)
 

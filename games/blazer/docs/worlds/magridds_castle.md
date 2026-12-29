@@ -4,7 +4,7 @@
 
 > World index **5** (`MetaMagriddsCastle`): chapter 7 covers the castle town, dungeon, towers, airship dock, and final world boss **Demon Falcon**.
 
-**Source:** nine extracted blocks under [`extracted/magridds_castle/`](../../../../local/blazer/extracted/us/magridds_castle); enemy and boss stats in [`MetaMagriddsCastle`](../../../../local/blazer/extracted/us/system/WorldMetaPointers.asm); walkthrough ch. 07 and sidequests where noted.
+**Source:** nine extracted blocks under `extracted/magridds_castle/`; enemy and boss stats in `MetaMagriddsCastle`; walkthrough ch. 07 and sidequests where noted.
 
 ---
 
@@ -36,20 +36,20 @@ Scene id = `area/scene` in hex ([`regions/us/groups.json`](../../regions/us/grou
 | Extracted folder / scene key | Scene | `loc` | ROM name (banner) | Walkthrough | Actor file(s) |
 |---|---|---|---|---|---|
 | `up_above/magridd_castle_shrine` | `00/06` | `$64` | Magridd Castle Shrine | Master's Shrine (Magridd Castle) | Shared Master shrine actors (not in `magridds_castle/`) |
-| `castle_of_magridd/castle` | `10/01` | `$65` | Castle of King Magridd | Castle of King Magridd (town) | [`mc_castle_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_of_magridd/mc_castle_actors.asm) |
-| `castle_dungeon/torture_chamber` | `11/01` | `$66` | The torture chamber | Castle Dungeon Part 1 | `mc_castle_dungeon_actors.asm`, [`mc_castle_dungeon_enemies.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_dungeon/mc_castle_dungeon_enemies.asm) |
+| `castle_of_magridd/castle` | `10/01` | `$65` | Castle of King Magridd | Castle of King Magridd (town) | `mc_castle_actors.asm` |
+| `castle_dungeon/torture_chamber` | `11/01` | `$66` | The torture chamber | Castle Dungeon Part 1 | `mc_castle_dungeon_actors.asm`, `mc_castle_dungeon_enemies.asm` |
 | `castle_dungeon/basement_1` | `11/02` | `$67` | Basement of the castle | Part 2 (B2F) | same |
 | `castle_dungeon/basement_2` | `11/03` | `$68` | Basement of the castle | Part 3 (B3F; Emblem B) | same (`mc_obj_floor_spikes`) |
 | `castle_dungeon/dream` | `11/04` | `$69` | A dream 1 | *(unnamed in FAQ)* | No actor file in group; empty chest list |
-| `castle_towers/left_tower_1` | `12/01` | `$6A` | The left tower | Left Tower 1F | `mc_castle_towers_actors.asm`, [`mc_castle_towers_enemies.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_towers/mc_castle_towers_enemies.asm) |
+| `castle_towers/left_tower_1` | `12/01` | `$6A` | The left tower | Left Tower 1F | `mc_castle_towers_actors.asm`, `mc_castle_towers_enemies.asm` |
 | `castle_towers/left_tower_2` | `12/02` | `$6B` | The left tower | Left Tower 2F | same |
 | `castle_towers/prison` | `12/03` | `$6C` | A prison | Left Tower 3F (Prison) | `mc_castle_towers_actors.asm` (`mc_npc_fairy_chest_hint`) |
 | `castle_towers/right_tower_1` | `12/04` | `$6D` | The right tower | Right Tower 1F | `mc_castle_towers_enemies.asm` |
 | `castle_towers/right_tower_2` | `12/05` | `$6E` | The right tower | Right Tower 2F | same |
 | `castle_towers/right_tower_3` | `12/06` | `$6F` | The right tower | Right Tower 3F | same |
 | `castle_towers/dock_corridor` | `12/07` | `$70` | A corridor to the dock | Right Tower 4F (corridor) | `mc_castle_towers_actors.asm` (`mc_towers_bg2_scroll_x`) |
-| `airship_dock/dock` | `13/01` | `$71` | The dock for an airship | Airship Dock cutscene | [`mc_airship_dock_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/airship_dock/mc_airship_dock_actors.asm) |
-| `airship_dock/deck` | `13/02` | `$72` | The deck of an airship | Demon Falcon arena | same; [`mc_boss_demon_falcon.asm`](../../../../local/blazer/extracted/us/magridds_castle/airship_dock/mc_boss_demon_falcon.asm) |
+| `airship_dock/dock` | `13/01` | `$71` | The dock for an airship | Airship Dock cutscene | `mc_airship_dock_actors.asm` |
+| `airship_dock/deck` | `13/02` | `$72` | The deck of an airship | Demon Falcon arena | same; `mc_boss_demon_falcon.asm` |
 | `airship_dock/soldiers_dream` | `13/03` | `$73` | A soldier s dream | Elemental Mail dream (soldier) | `mc_airship_dock_actors.asm` (`mc_dream_soldier_dialogue`) |
 
 ---
@@ -58,21 +58,21 @@ Scene id = `area/scene` in hex ([`regions/us/groups.json`](../../regions/us/grou
 
 | File | Role (from block notes) |
 |---|---|
-| [`mc_castle_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_of_magridd/mc_castle_actors.asm) | A10S01 town roster (meta types `$18`–`$30`): soldiers, Queen, singers, maids, King; lair switches `$159`–`$195`; flags `$0803`–`$0806`, `$0703`, `$0607`/`$0700`, `$1A07`, `$1B05` |
-| [`mc_castle_dungeon_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_dungeon/mc_castle_dungeon_actors.asm) | Harp string pickup (`$0702`), basement fairy (`lair $163`), floor spikes when Elemental Mail (`$0F`) is not equipped |
-| [`mc_castle_dungeon_enemies.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_dungeon/mc_castle_dungeon_enemies.asm) | Meta types `$0A`–`$10`: spears, statues, lair monsters (Bouncing Ball, Wraithe, Green Snake, Skeleton Soldier) |
-| [`mc_castle_towers_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_towers/mc_castle_towers_actors.asm) | Prison fairy + return prompt; corridor BG2 scroll |
-| [`mc_castle_towers_enemies.asm`](../../../../local/blazer/extracted/us/magridds_castle/castle_towers/mc_castle_towers_enemies.asm) | Meta types `$11`–`$17`: knights, robots, Mimics, statue shooters, props |
-| [`mc_airship_dock_actors.asm`](../../../../local/blazer/extracted/us/magridds_castle/airship_dock/mc_airship_dock_actors.asm) | Dock cutscene chain (flags `$0000`–`$0902`, `$0805`), dream scene, key wheel, deck scroll / push zones |
-| [`mc_boss_demon_falcon.asm`](../../../../local/blazer/extracted/us/magridds_castle/airship_dock/mc_boss_demon_falcon.asm) | Boss type `$09`; lair record `$195` on `loc` `$72` |
-| [`mc_return_prompt_and_chest_hint_texts.asm`](../../../../local/blazer/extracted/us/magridds_castle/mc_return_prompt_and_chest_hint_texts.asm) | Shared fairy hints and “return to the outside of Magridd Castle” prompt |
-| [`mc_unreferenced_string_stub_02623C.asm`](../../../../local/blazer/extracted/us/magridds_castle/mc_unreferenced_string_stub_02623C.asm) | Empty stub string (no references) |
+| `mc_castle_actors.asm` | A10S01 town roster (meta types `$18`–`$30`): soldiers, Queen, singers, maids, King; lair switches `$159`–`$195`; flags `$0803`–`$0806`, `$0703`, `$0607`/`$0700`, `$1A07`, `$1B05` |
+| `mc_castle_dungeon_actors.asm` | Harp string pickup (`$0702`), basement fairy (`lair $163`), floor spikes when Elemental Mail (`$0F`) is not equipped |
+| `mc_castle_dungeon_enemies.asm` | Meta types `$0A`–`$10`: spears, statues, lair monsters (Bouncing Ball, Wraithe, Green Snake, Skeleton Soldier) |
+| `mc_castle_towers_actors.asm` | Prison fairy + return prompt; corridor BG2 scroll |
+| `mc_castle_towers_enemies.asm` | Meta types `$11`–`$17`: knights, robots, Mimics, statue shooters, props |
+| `mc_airship_dock_actors.asm` | Dock cutscene chain (flags `$0000`–`$0902`, `$0805`), dream scene, key wheel, deck scroll / push zones |
+| `mc_boss_demon_falcon.asm` | Boss type `$09`; lair record `$195` on `loc` `$72` |
+| `mc_return_prompt_and_chest_hint_texts.asm` | Shared fairy hints and “return to the outside of Magridd Castle” prompt |
+| `mc_unreferenced_string_stub_02623C.asm` | Empty stub string (no references) |
 
 ---
 
 ## Roster
 
-Town NPCs are released by dungeon/tower lairs ([`data_lair_records.asm`](../../../../local/blazer/extracted/us/system/data_lair_records.asm)); indices below are from `mc_castle_actors.asm` block notes.
+Town NPCs are released by dungeon/tower lairs (`data_lair_records.asm`); indices below are from `mc_castle_actors.asm` block notes.
 
 | Walkthrough name | Label | Where | Grant / role | Walkthrough section |
 |---|---|---|---|---|
@@ -93,9 +93,9 @@ Town NPCs are released by dungeon/tower lairs ([`data_lair_records.asm`](../../.
 | Lisa | `mc_dock_lisa_question` | A13S01 / deck return | Yes/No after boss (flag `$0902`) | Conclusion |
 | Airship key wheel | `mc_dock_key_wheel` | A13S01 → A13S02 | Needs Mobile Key equipped | Boss |
 
-**Souls / effects:** recruiting the Soul of Reality soldier enables meta type `$04` → [`RunSoulOfRealityEffect`](../../../../local/blazer/extracted/us/library/lib_hdma_window_effects.asm) (hidden tiles and Emblem B, per walkthrough).
+**Souls / effects:** recruiting the Soul of Reality soldier enables meta type `$04` → `RunSoulOfRealityEffect` (hidden tiles and Emblem B, per walkthrough).
 
-**Chests** ([`data_chest_lists.asm`](../../../../local/blazer/extracted/us/system/data_chest_lists.asm), walkthrough checklists):
+**Chests** (`data_chest_lists.asm`, walkthrough checklists):
 
 | Item | `loc` / note | Section |
 |---|---|---|

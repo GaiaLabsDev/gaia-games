@@ -27,7 +27,15 @@
     "IceMarker": { "delimiter": 65535, "types": [ "Word", "Word", "Word" ] },
     "SpritePiece": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Word" ] },
     "AnimFrame": { "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Byte", "Byte", "SpritePiece[@6]" ] },
-    "ColdataAnimStep": { "parent": "PaletteAnimStep", "discriminator": 0, "types": [ "Byte", "&Binary", "Byte", "Byte", "Byte" ] },
+    "ColdataAnimStep": { "parent": "PaletteAnimStep", "discriminator": 0, "types": [ "Byte", "&FixedColor", "Byte", "Byte", "Byte" ] },
     "HdmaByteLine": { "delimiter": 0, "types": [ "Byte", "Byte" ] },
-    "HdmaWordLine": { "delimiter": 0, "types": [ "Byte", "Word" ] }
+    "HdmaWordLine": { "delimiter": 0, "types": [ "Byte", "Word" ] },
+    "FixedColor": { "types": [ "Byte", "Byte", "Byte" ] },
+    "SceneProfile": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
+    "ChestRow": { "delimiter": 255, "types": [ "Byte", "Byte", "Byte", "Byte", "Word" ] },
+    "ExpThreshold": { "types": [ "Word", "Word" ] },
+    "NameIndexCell": { "types": [ "Word" ] },
+    "SweepStep": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] },
+    "IrisMask": { "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ] },
+    "SineRow": { "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ] }
 }

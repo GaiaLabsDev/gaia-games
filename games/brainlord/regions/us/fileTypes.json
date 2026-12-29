@@ -6,7 +6,7 @@
     "Spritemap": { "extension": "sprite.asm", "type": "Spritemap", "compressed": true, "struct": "&sprite_set", "base": 16384 },
     "Music": { "extension": "bgm", "type": "Music" },
     "Sound": { "extension": "sfx", "header": -2, "type": "Sound" },
-    "DemoInput": { "extension": "input", "type": "Binary" },
+    "DemoInput": { "extension": "input", "type": "Input" },
     "Unknown": { "extension": "unk", "type": "Binary" },
     "Patch": { "extension": "patch.asm", "type": "Patch", "isPatch": true },
     "Assembly": { "extension": "asm", "type": "Assembly", "isBlock": true },

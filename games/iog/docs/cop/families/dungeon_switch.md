@@ -1,12 +1,12 @@
 # COP family: Dungeon / switch
 
-_Ops: `[D8]`, `[D9]`_ · _Source: [`cop_handlers_dungeon_switch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dungeon_switch.asm)_
+_Ops: `[D8]`, `[D9]`_ · _Source: `cop_handlers_dungeon_switch.asm`_
 
 [← COP index](../README.md)
 
 ## Overview
 
-Two flow handlers with different jobs: **`SetDungeonKillFlag`** persists per-dungeon enemy defeat bits in WRAM, and **`SwitchCase`** performs byte-indexed jump-table dispatch (random AI, dialog variants, menu routing). Both live in [`cop_handlers_dungeon_switch.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dungeon_switch.asm) alongside flag and wait opcodes.
+Two flow handlers with different jobs: **`SetDungeonKillFlag`** persists per-dungeon enemy defeat bits in WRAM, and **`SwitchCase`** performs byte-indexed jump-table dispatch (random AI, dialog variants, menu routing). Both live in `cop_handlers_dungeon_switch.asm` alongside flag and wait opcodes.
 
 ## Shared state
 
@@ -40,7 +40,7 @@ Two flow handlers with different jobs: **`SetDungeonKillFlag`** persists per-dun
 
 - **Confidence:** high
 - **Preferred name:** `SetDungeonKillFlag`
-- **Handler:** `SetDungeonKillFlag` @ [`cop_handlers_dungeon_switch.asm:555-566`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dungeon_switch.asm)
+- **Handler:** `SetDungeonKillFlag` @ `cop_handlers_dungeon_switch.asm:555-566`
 - **Parameters:** none (`regions/us/copdef.json`: `[]`)
 - **Usage count:** 4
 
@@ -95,7 +95,7 @@ COP [SetDungeonKillFlag]
 
 - **Confidence:** high
 - **Preferred name:** `SwitchCase`
-- **Handler:** `SwitchCase` @ [`cop_handlers_dungeon_switch.asm:571-597`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dungeon_switch.asm)
+- **Handler:** `SwitchCase` @ `cop_handlers_dungeon_switch.asm:571-597`
 - **Parameters:** `Word IndexAddr`, `&&Code JmpList`
 - **Usage count:** 109
 

@@ -1,6 +1,6 @@
 # Soul Blazer baserom documentation
 
-> Paths under `extracted/` are files that exist only on your computer, in `local/blazer/extracted/us/`, after `npm run extract blazer us`. Pages also name plans, scripts and results of the original mapping work (`plans/`, `scripts/`, `artifacts/`, `mesen2-…`); they are not part of this repository and exist only in `local/blazer/`.
+> Paths under `extracted/` are files that exist only on your computer, in the extract folder, after `npm run extract blazer us`. Pages also name plans, scripts and results of the original mapping work (`plans/`, `scripts/`, `artifacts/`, `mesen2-…`); they are not part of this repository.
 
 Start with the code hub: [code/README.md](code/README.md) is the map of the ROM (banks, files, include layers, call chains) and links every topic document.
 
@@ -43,5 +43,5 @@ One page per world: its areas and scenes, actor files, roster, enemies, boss and
 | King Magridd's Castle | [worlds/magridds_castle.md](worlds/magridds_castle.md) |
 | World of Evil | [worlds/world_of_evil.md](worlds/world_of_evil.md) |
 
-The open questions that these pages cite (OQ ids) are in [walkthrough/open-questions.md](walkthrough/open-questions.md). Work records live in `local/blazer/plans/` on the mapping computer only: `mapping/` (the five-pass mapping plan), `doc-audit/` (the documentation audit) and `extracted-audit/` (specs and results of the documentation pass). Notes and comments are changed only with `npm run merge`, names only with
+The open questions that these pages cite (OQ ids) are in [walkthrough/open-questions.md](walkthrough/open-questions.md). The work records (the mapping plan, the documentation audit and its specs and results) stay on the mapping computer and are not part of this repository. Notes and comments are changed only with `npm run merge`, names only with
 `npm run names` (see gaia-kit `packages/analysis/AGENTS.md`).

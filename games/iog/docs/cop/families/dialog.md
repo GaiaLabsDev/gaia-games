@@ -1,6 +1,6 @@
 # COP family: Dialog
 
-_Deep-audited ops: `[6B]`, `[BD]`, `[BE]`, `[BF]`_ · _Source: [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm)_
+_Deep-audited ops: `[6B]`, `[BD]`, `[BE]`, `[BF]`_ · _Source: `cop_handlers_dialog.asm`_
 
 [← COP index](../README.md)
 
@@ -45,7 +45,7 @@ Text output and branching choice menus. **`PrintDialogString` (`$BF`)** is the d
 
 - **Preferred name:** `PrintDialogString`
 - **Aliases:** (primary NPC “talk” opcode)
-- **Handler:** `PrintDialogString` @ [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm)
+- **Handler:** `PrintDialogString` @ `cop_handlers_dialog.asm`
 - **Usage count:** 1383
 
 ##### What it does
@@ -110,7 +110,7 @@ COP [DialogueOptions] ( #04, #00, &DebugMenuTable1 )
 #### COP [BE] — `DialogueOptions` (choice menu → branch table)
 
 - **Preferred name:** `DialogueOptions`
-- **Handler:** `DialogueOptions` @ [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm)
+- **Handler:** `DialogueOptions` @ `cop_handlers_dialog.asm`
 - **Usage count:** 92
 
 ##### What it does
@@ -176,7 +176,7 @@ Layout bytes **`#04, #00`** → word **`$0004`** (four options in a single row �
 
 - **Preferred name:** `PrintDialogStringAlt`
 - **Aliases:** (no `$2000` dialogue mode path)
-- **Handler:** `PrintDialogStringAlt` @ [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm)
+- **Handler:** `PrintDialogStringAlt` @ `cop_handlers_dialog.asm`
 - **Usage count:** 24
 
 ##### What it does
@@ -226,7 +226,7 @@ COP [PrintDialogStringAlt] ( &dialogstring_0BF437 )  ; system/diary_menu/sFA_dia
 #### COP [BD] — `RunBg3Script` (BG3 console / Console overlay)
 
 - **Preferred name:** `RunBg3Script`
-- **Handler:** `RunBg3Script` @ [`cop_handlers_dialog.asm`](../../../../../local/iog/extracted/us/system/engine/cop_handlers_dialog.asm)
+- **Handler:** `RunBg3Script` @ `cop_handlers_dialog.asm`
 - **Usage count:** 61
 
 ##### What it does
