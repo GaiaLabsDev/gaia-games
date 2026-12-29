@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-29",
-  "folder": "8f03fc8c9b0f7a616190621744dfb1da939ac740",
+  "folder": "de3697e309c5c1941d0689048399c15b376225c0",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,27 +18,27 @@
   "verified": {"bytes":3918315,"byTrace":130047,"byReference":3579916,"byCheck":208352,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 2912800,
+    "bytes": 2946396,
     "of": 4159963,
-    "units": 12574,
+    "units": 12589,
     "ofUnits": 26093,
-    "code": {"bytes":10491,"of":370911},
-    "data": {"bytes":2902309,"of":3789052},
-    "parts": {"code":{"bytes":10491,"of":370911},"data":{"bytes":306356,"of":580959},"files":{"bytes":2595953,"of":3208093}},
-    "missing": {"name":8220,"note":13374,"thinNote":31,"comments":1992},
+    "code": {"bytes":12006,"of":370911},
+    "data": {"bytes":2934390,"of":3789052},
+    "parts": {"code":{"bytes":12006,"of":370911},"data":{"bytes":306583,"of":580959},"files":{"bytes":2627807,"of":3208093}},
+    "missing": {"name":8207,"note":13359,"thinNote":31,"comments":1990},
     "thin": 10,
     "onlyName": 42,
-    "through": {"pieces":22,"leaves":9494,"records":1406,"texts":21,"parents":6,"fileTypes":1316,"base":0},
+    "through": {"pieces":22,"leaves":9494,"records":1406,"texts":26,"parents":6,"fileTypes":1324,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":22544,"of":24929},
-    "described": {"blocks":102,"ofBlocks":143,"routines":192,"ofRoutines":9323},
+    "described": {"blocks":102,"ofBlocks":143,"routines":194,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22544,"of":24929,"noted":192,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28654,"documented":322359},
-    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2587442}
+    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22544,"of":24929,"noted":194,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28649,"documented":324101},
+    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2619296}
   },
   "lists": {
     "disputed": [],
@@ -761,7 +761,7 @@
       {"id":"M5","ok":true,"now":"Mapped 99.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 93.5 %"},
       {"id":"M7","ok":true,"now":"named 90.4 % (22,544 of 24,929 labels)"},
-      {"id":"M8","ok":false,"now":"documented 70.0 %"},
+      {"id":"M8","ok":false,"now":"documented 70.8 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},"researched":{"date":"2026-12-28","evidence":"Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"}}
