@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-29",
-  "folder": "8b13d82ab26b90f96be980d7efe7725b3107c262",
+  "folder": "3a9833b6231bd813aa6688c75d54383ff5b264ec",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,17 +18,17 @@
   "verified": {"bytes":3918315,"byTrace":130047,"byReference":3579916,"byCheck":208352,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 2485393,
+    "bytes": 2609438,
     "of": 4159963,
-    "units": 12485,
+    "units": 12512,
     "ofUnits": 26093,
-    "code": {"bytes":3973,"of":370911},
-    "data": {"bytes":2481420,"of":3789052},
-    "parts": {"code":{"bytes":3973,"of":370911},"data":{"bytes":305844,"of":580959},"files":{"bytes":2175576,"of":3208093}},
-    "missing": {"name":8306,"note":13459,"thinNote":31,"comments":1999},
+    "code": {"bytes":5651,"of":370911},
+    "data": {"bytes":2603787,"of":3789052},
+    "parts": {"code":{"bytes":5651,"of":370911},"data":{"bytes":305844,"of":580959},"files":{"bytes":2297943,"of":3208093}},
+    "missing": {"name":8282,"note":13436,"thinNote":31,"comments":1996},
     "thin": 10,
-    "onlyName": 43,
-    "through": {"pieces":18,"leaves":9494,"records":1406,"texts":9,"parents":6,"fileTypes":1250,"base":0},
+    "onlyName": 42,
+    "through": {"pieces":21,"leaves":9494,"records":1406,"texts":9,"parents":6,"fileTypes":1271,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":22544,"of":24929},
     "described": {"blocks":102,"ofBlocks":143,"routines":188,"ofRoutines":9323},
@@ -37,8 +37,8 @@
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22544,"of":24929,"noted":188,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28657,"documented":315329},
-    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2167065}
+    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22544,"of":24929,"noted":188,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28657,"documented":317007},
+    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2289432}
   },
   "lists": {
     "disputed": [],
@@ -635,7 +635,6 @@
       {"name":"scene_setup_ref_19E507","at":1697031,"bytes":986,"why":"no name of its own","refs":11},
       {"name":"word_05C9EC","at":379372,"bytes":38,"why":"no name of its own","refs":5},
       {"name":"scroll_screens_19C57A","at":1688954,"bytes":2220,"why":"no name of its own","refs":4},
-      {"name":"palette_2D6951","at":2976081,"bytes":32,"why":"no name of its own","refs":2},
       {"name":"scene_record_19F96E","at":1702254,"bytes":124,"why":"no name of its own","refs":1},
       {"name":"word_05CB81","at":379777,"bytes":20,"why":"no name of its own","refs":1},
       {"name":"filler_3E0000","at":4063232,"bytes":32768,"why":"no name of its own","refs":0},
@@ -768,7 +767,7 @@
       {"id":"M5","ok":true,"now":"Mapped 99.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 93.5 %"},
       {"id":"M7","ok":true,"now":"named 90.4 % (22,544 of 24,929 labels)"},
-      {"id":"M8","ok":false,"now":"documented 59.7 %"},
+      {"id":"M8","ok":false,"now":"documented 62.7 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},"researched":{"date":"2026-12-28","evidence":"Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"}}
