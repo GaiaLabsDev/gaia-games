@@ -425,7 +425,7 @@
         "scene_areas": {
             "parts": {
                 "SceneAreaLists": { "start": 98304, "end": 100524, "type": "&scene_area" },
-                "scene_area_0188AC": { "start": 100524, "end": 126604, "type": "scene_area" },
+                "scene_area_records_0188AC": { "start": 100524, "end": 126604, "type": "scene_area" },
                 "binary_01EE8C": { "start": 126604, "end": 128034, "type": "Binary" },
                 "sine_bytes": { "start": 128034, "end": 128354, "type": "Byte" },
                 "sine_words": { "start": 128354, "end": 129634, "type": "Word" },
@@ -3314,7 +3314,7 @@
                 "byte_0DAF26": { "start": 896806, "end": 896929, "type": "Byte" },
                 "code_0DAFA1": { "start": 896929, "end": 897080, "type": "Code" },
                 "data_span_0DB038": { "start": 897080, "end": 897116, "type": "data_span" },
-                "span_entry_0DB05C": { "start": 897116, "end": 897338, "type": "span_entry" },
+                "data_span_entries_0DB05C": { "start": 897116, "end": 897338, "type": "span_entry" },
                 "code_0DB13A": { "start": 897338, "end": 897753, "type": "Code" },
                 "code_0DB2D9": { "start": 897753, "end": 899073, "type": "Code" },
                 "byte_0DB801": { "start": 899073, "end": 899137, "type": "Byte" },
@@ -3908,7 +3908,7 @@
         "chunk_100000": {
             "parts": {
                 "word_100000": { "start": 1048576, "end": 1048578, "type": "Word" },
-                "map_meta_cmd_100002": { "start": 1048578, "end": 1051390, "type": "map_meta_cmd" },
+                "scene_map_scripts_100002": { "start": 1048578, "end": 1051390, "type": "map_meta_cmd" },
                 "binary_100AFE": { "start": 1051390, "end": 1051393, "type": "Binary" },
                 "binary_107FFF": { "start": 1081343, "end": 1081344, "type": "Binary" }
             }
@@ -7649,18 +7649,18 @@
                 "code_19C210": { "start": 1688080, "end": 1688238, "type": "Code" },
                 "binary_19C2AE": { "start": 1688238, "end": 1688368, "type": "&layer_mode" },
                 "binary_19C330": { "start": 1688368, "end": 1688378, "type": "Binary" },
-                "layer_mode_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
+                "scene_layer_modes_19C33A": { "start": 1688378, "end": 1688954, "type": "layer_mode" },
                 "scroll_screens_19C57A": { "start": 1688954, "end": 1691174, "type": "scroll_screens" },
                 "SceneObjects": { "start": 1691174, "end": 1691725, "type": "scene_object" },
-                "object_tile_19D04D": { "start": 1691725, "end": 1692903, "type": "object_tile" },
+                "scene_object_tiles_19D04D": { "start": 1691725, "end": 1692903, "type": "object_tile" },
                 "scene_list_entry_19D4E7": { "start": 1692903, "end": 1693785, "type": "scene_list_entry" },
                 "TileTriggerLists": { "start": 1693785, "end": 1696005, "type": "&tile_trigger" },
                 "tile_triggers_none": { "start": 1696005, "end": 1697031, "type": "tile_trigger" },
                 "scene_setup_ref_19E507": { "start": 1697031, "end": 1698017, "type": "scene_setup_ref" },
-                "scene_setup_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
+                "scene_setup_records_19E8E1": { "start": 1698017, "end": 1698422, "type": "scene_setup" },
                 "scene_record_index": { "start": 1698422, "end": 1699910, "type": "scene_map_ref" },
                 "SceneRecordPointers": { "start": 1699910, "end": 1699970, "type": "Word" },
-                "scene_record_19F082": { "start": 1699970, "end": 1702378, "type": "scene_record" },
+                "scene_load_records_19F082": { "start": 1699970, "end": 1702378, "type": "scene_record" },
                 "packed_source_19F9EA": { "start": 1702378, "end": 1702382, "type": "packed_source" },
                 "song_table": { "start": 1702382, "end": 1702618, "type": "song_entry" },
                 "tile_boxes": { "start": 1702618, "end": 1702643, "type": "tile_box" },
@@ -7677,7 +7677,7 @@
             "origin": "map_flag_patches",
             "parts": {
                 "MapFlagPatchLists": { "start": 1703936, "end": 1704450, "type": "&scene_flag_entry" },
-                "scene_flag_entry_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
+                "map_flag_patch_entries_1A0202": { "start": 1704450, "end": 1706464, "type": "scene_flag_entry" },
                 "map_flag_patch_bytes": { "start": 1706464, "end": 1706793, "type": "Binary" },
                 "binary_1A5D06": { "start": 1727750, "end": 1728000, "type": "Binary" }
             }
@@ -7685,7 +7685,7 @@
         "chunk_1A8000": {
             "parts": {
                 "word_1A8000": { "start": 1736704, "end": 1736706, "type": "Word" },
-                "map_meta_cmd_1A8002": { "start": 1736706, "end": 1741253, "type": "map_meta_cmd" },
+                "scene_map_scripts_1A8002": { "start": 1736706, "end": 1741253, "type": "map_meta_cmd" },
                 "binary_1A91C5": { "start": 1741253, "end": 1741256, "type": "Binary" },
                 "binary_1AFFF7": { "start": 1769463, "end": 1769472, "type": "Binary" }
             }
@@ -7709,7 +7709,7 @@
         "chunk_1B0000": {
             "parts": {
                 "word_1B0000": { "start": 1769472, "end": 1769474, "type": "Word" },
-                "map_meta_cmd_1B0002": { "start": 1769474, "end": 1774537, "type": "map_meta_cmd" },
+                "scene_map_scripts_1B0002": { "start": 1769474, "end": 1774537, "type": "map_meta_cmd" },
                 "binary_1B13C9": { "start": 1774537, "end": 1774540, "type": "Binary" },
                 "binary_1B7FF8": { "start": 1802232, "end": 1802240, "type": "Binary" }
             }
@@ -8067,7 +8067,7 @@
         "chunk_2E0000": {
             "parts": {
                 "word_2E0000": { "start": 3014656, "end": 3014658, "type": "Word" },
-                "map_meta_cmd_2E0002": { "start": 3014658, "end": 3017796, "type": "map_meta_cmd" },
+                "scene_map_scripts_2E0002": { "start": 3014658, "end": 3017796, "type": "map_meta_cmd" },
                 "binary_2E0C44": { "start": 3017796, "end": 3017799, "type": "Binary" },
                 "binary_2E7F75": { "start": 3047285, "end": 3047424, "type": "Binary" }
             }
@@ -8359,7 +8359,7 @@
         "chunk_358000": {
             "parts": {
                 "word_358000": { "start": 3506176, "end": 3506178, "type": "Word" },
-                "map_meta_cmd_358002": { "start": 3506178, "end": 3510270, "type": "map_meta_cmd" },
+                "scene_map_scripts_358002": { "start": 3506178, "end": 3510270, "type": "map_meta_cmd" },
                 "binary_358FFE": { "start": 3510270, "end": 3510273, "type": "Binary" },
                 "binary_35FFFF": { "start": 3538943, "end": 3538944, "type": "Binary" }
             }
