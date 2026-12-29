@@ -523,6 +523,11 @@
             "conflicts": {
               "type": "integer",
               "minimum": 0
+            },
+            "similar": {
+              "description": "Routines with a name of the base and other instructions that the Similar test of port takes as the same; not in conflicts (iog-F11, since 2026-12-29)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
@@ -670,6 +675,30 @@
           }
         },
         "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "similarToBase": {
+          "description": "The routines of agreement.similar, with where they part from the base and the share of the same bytes (iog-F11, since 2026-12-29)",
           "type": "array",
           "items": {
             "type": "object",
