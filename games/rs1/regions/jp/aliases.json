@@ -1,5 +1,5 @@
 {
-  "unreleased": {
+  "0.8.0": {
     "AdjustObjectField70": "BattleUnitPlaceAdd",
     "AdjustObjectField70_Entry": "BattleUnitPlaceAdd_Entry",
     "AdjustObjectField70_Far": "BattleUnitPlaceAdd_Far",

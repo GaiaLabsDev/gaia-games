@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 (2026-12-29)
+
+The first version as @gaialabs/iog. Before, the map was published as @gaialabs/iog-baserom.
+
+- Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 1.1.0 below
+- Both the US version, Illusion of Gaia, and the Japanese one, Gaia Gensouki, rebuild from the map to the exact original ROM, and nearly all of both is mapped
+- About three quarters of the US labels and two thirds of the Japanese ones have names
+- The documentation covers every code bank, the COP commands, event flags, the sound engine and the RAM, and `docs/us-jp-differences.md` says what differs between the two versions
+- A normal build of the US version applies shared changes: an options menu, a run button, equipment icons, new game plus and more
+
 ## 1.1.0 (2026-12-28)
 
 - The Japanese version, Gaia Gensouki, now rebuilds to the exact original ROM. Its code and data are cut and grouped like the US version, and about two thirds of its labels have names

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "game": "evermore",
+  "package": "@gaialabs/evermore",
+  "version": "0.5.0",
+  "date": "2026-12-29",
+  "folder": "cd47b912b56084a39f88183b2b2c84e0475622c9",
+  "core": {
+    "version": "1.2.0",
+    "build": "afbbb57416e3a331621f17a66587baab1250f898"
+  },
+  "regions": {
+    "us": {
+      "rom": "79e7738630fff5699217ef58ecc421bc8fcbcd89",
+      "result": "pass",
+      "passedSince": "0.5.0"
+    }
+  }
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (2026-12-29)
+
+The first version as @gaialabs/robotrek. Before, the map was published as @gaialabs/robotrek-baserom.
+
+The byte-exact test does not pass yet: jp. The mapping is still in progress there.
+
+- Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 1.1.0 below
+- The US version rebuilds from the map to the exact original ROM, and nearly all of it is mapped
+- Enemy stats, item definitions, treasure boxes, map exits, experience levels, growth curves and enemy drops are tables with named fields
+- All handlers of the script commands are named after their command, and `docs/cop/index.md` describes the commands
+- About a third of the US labels have names
+- A normal build of the US version applies shared changes: uncompressed assets, faster music loading, dialog fixes and a boot logo
+
 ## 1.1.0 (2026-12-28)
 
 The byte-exact test does not pass yet: jp. The mapping is still in progress there.

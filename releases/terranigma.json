@@ -1,9 +1,10 @@
 {
   "format": 1,
   "game": "terranigma",
-  "version": "0.3.0",
-  "date": "2026-12-28",
-  "folder": "be9278905ea46e54f42d28e6a125835ae69e8e4f",
+  "package": "@gaialabs/terranigma",
+  "version": "0.6.0",
+  "date": "2026-12-29",
+  "folder": "82407770e2b2b422b72501b3d364b6dff48a37a6",
   "core": {
     "version": "1.2.0",
     "build": "afbbb57416e3a331621f17a66587baab1250f898"
@@ -12,12 +13,12 @@
     "eu": {
       "rom": "911239b4b21106ae4a284454d345c55554985525",
       "result": "pass",
-      "passedSince": "0.2.0"
+      "passedSince": "0.6.0"
     },
     "jp": {
       "rom": "f787672e766a43a73d9bd310fcb3c2cac024b227",
       "result": "pass",
-      "passedSince": "0.2.0"
+      "passedSince": "0.6.0"
     }
   }
 }

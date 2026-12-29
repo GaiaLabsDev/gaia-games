@@ -32,6 +32,7 @@ import { historyPath, measure, readReport, reportPath as metricsPath, writeRepor
 import { folderId, passedRelease } from './results.mjs';
 import { RULED, collect, countsOf, idOf, merge, readBaseline, warningsOf } from './warnings.mjs';
 import { bump, gameVersion, headline, milestonesOf, overruled, renamedLabels, stepBetween } from './versions.mjs';
+import { formerName } from './packages.mjs';
 
 const CORE = '@gaialabs/core', REPO = 'GaiaLabsDev/gaia-games';
 const readJson = path => JSON.parse(readFileSync(path, 'utf-8'));
@@ -55,7 +56,9 @@ const lastCommit = (root, path) => { try { return git(root, ['log', '-1', '--for
  * reports name another package than the one of today, and count for nothing that concerns the current name.
  */
 export function reportName(root, id, report, commit = lastCommit(root, reportPath(id))) {
-    return report?.package ?? (commit ? shown(root, commit, `games/${id}/package.json`)?.name : null) ?? packageOf(root, id);
+    // Git is needed for an older report: the workflows check out the whole history (fetch-depth: 0). Without the
+    // commit that wrote it, such a report is of the former name
+    return report?.package ?? (commit ? shown(root, commit, `games/${id}/package.json`)?.name : null) ?? formerName(id);
 }
 
 /** Every release of a game in this branch, the newest first: [{ commit, version, name }], `name` as reportName gives it */
@@ -140,6 +143,8 @@ async function checkCore(root, { game, core, regions }, cache) {
  * The note for a package that npm does not know yet. npm trusts a workflow only for a package that exists ("Package must
  * exist", npm help trust), so Publish skips it, and User publishes its first version by hand.
  */
+/** What User does by hand for a game npm does not know yet, once */
+export const byHandSteps = `once its release is on main, npm publish --access public in games/<game> of main; right before its next release, npm trust github @gaialabs/<game> --file publish.yml --repo ${REPO} --env npm --allow-publish --allow-stage-publish (npm drops a connection that publishes nothing within 48 hours)`;
 export const firstByHand = (id, name, ready) => `${ready ? 'skipped by Publish: ' : ''}npm has no ${name} yet, and trusts no workflow for it. ${ready ? 'User publishes this version by hand' : 'Its first version, once released, User publishes by hand'}: npm publish --access public in games/${id} of main. Right before the release after that: npm trust github ${name} --file publish.yml --repo ${REPO} --env npm --allow-publish --allow-stage-publish (npm drops a connection that publishes nothing within 48 hours)`;
 
 /** state: `published`, `ready`, `blocked` (a report that no longer fits), `waiting` (no report: nobody asked for a release) */
@@ -158,7 +163,7 @@ export async function releaseStates(root, { versionsOf = npmVersions, coreProble
             state.state = !state.notes.length ? 'ready' : report && reportName(root, id, report) === name ? 'blocked' : 'waiting';
             const failing = state.state === 'ready' ? Object.entries(readJson(join(root, reportPath(id))).regions).filter(([, r]) => r.result !== 'pass').map(([r]) => r) : [];
             if (failing.length) state.notes.push(`${failing.join(', ')} does not pass the byte-exact test yet`);
-            if (state.isNew) state.notes.push(firstByHand(id, name, state.state === 'ready'));
+            if (state.isNew) state.notes.push(state.state === 'ready' ? 'skipped by Publish: npm has no such package yet, User publishes this version by hand (see the end)' : 'npm has no such package yet: its first version is published by hand (see the end)');
         }
         states.push(state);
     }
@@ -205,8 +210,11 @@ async function check(root, command) {
         if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `published=${states.filter(s => s.state === 'sent').map(s => `${s.name}@${s.version}`).join(',')}\n`);
         const word = s => (s.state === 'ready' && s.isNew ? WORDS.byHand : WORDS[s.state]);
         for (const s of states) console.log(`${word(s).padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
+        const fresh = states.filter(s => s.isNew);
+        const byHand = fresh.length ? `By hand, once for each of ${fresh.map(s => s.id).join(', ')}: ${byHandSteps}` : '';
+        if (byHand) console.log(`\n${byHand}`);
         if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${word(s)} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
+            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${word(s)} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n${byHand ? `\n${byHand}\n` : ''}`);
         return !states.some(s => ['blocked', 'failed'].includes(s.state));
     } finally { for (const folder of cache.get('folders') ?? []) rmSync(folder, { recursive: true, force: true }); }
 }
@@ -411,11 +419,17 @@ function runTests(root, id, file, say = console.log) {
     return results;
 }
 
-/** The warnings of the tests that are neither in the baseline of their region nor accepted: ["us untyped-jump-table:008485"] */
+/**
+ * The warnings of the tests that are neither in the baseline of their region nor accepted: ["us untyped-jump-table:008485"].
+ * A region that does not pass and has no baseline is left out: the gate keeps none for a region whose build fails (robotrek
+ * jp), and its warnings come from a ROM that is not the original anyway. One that passes without a baseline counts in full.
+ */
 export function unknownWarnings(root, id, results) {
     const out = [];
-    for (const { region, warnings = [] } of results) {
-        const known = new Set((readBaseline(root, id, region)?.warnings ?? []).map(idOf));
+    for (const { region, state, warnings = [] } of results) {
+        const baseline = readBaseline(root, id, region);
+        if (!baseline && state !== 'PASS') continue;
+        const known = new Set((baseline?.warnings ?? []).map(idOf));
         for (const w of merge([], warnings)) if (!RULED.has(w.kind) && !known.has(idOf(w))) out.push(`${region} ${idOf(w)}: ${w.text}`);
     }
     return out;
@@ -535,7 +549,7 @@ export async function tag(root, { wait = 0, published = [], versionsOf: npmHas =
             const { name } = readJson(join(root, 'games', id, 'package.json')), onNpm = versionsOf(name), all = releasedVersions(root, id, name), newest = all.at(-1)?.version;
             if (newest && !onNpm.includes(newest)) missing.push(`${name} ${newest}`);
             for (const { version, commit } of all) {
-                const label = `${id}-v${version}`;
+                const label = `${id}@${version}`;   // since 2026-12-29; the tags <game>-v<version> of the former -baserom packages stay
                 if (releases.has(label) || refused.has(label) || !onNpm.includes(version)) continue;
                 if (tags.has(label) && git(root, ['rev-list', '-n', '1', label]) !== commit) {
                     refused.add(label);

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "game": "dkc",
+  "package": "@gaialabs/dkc",
+  "version": "0.4.0",
+  "date": "2026-12-29",
+  "folder": "4145a54d4863f661be8ab62c4fa9eadefd870c57",
+  "core": {
+    "version": "1.2.0",
+    "build": "afbbb57416e3a331621f17a66587baab1250f898"
+  },
+  "regions": {
+    "us": {
+      "rom": "cd606e77ab2034438e06891cd2d067dad69b4d1a",
+      "result": "pass",
+      "passedSince": "0.4.0"
+    }
+  }
+}

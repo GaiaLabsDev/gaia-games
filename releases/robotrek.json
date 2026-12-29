@@ -1,9 +1,10 @@
 {
   "format": 1,
   "game": "robotrek",
-  "version": "1.1.0",
-  "date": "2026-12-28",
-  "folder": "888229b164ed408b0f784424de55b6d70c48c617",
+  "package": "@gaialabs/robotrek",
+  "version": "0.6.0",
+  "date": "2026-12-29",
+  "folder": "bcaba8073c79c57152d373de370cb7012a9744be",
   "core": {
     "version": "1.2.0",
     "build": "afbbb57416e3a331621f17a66587baab1250f898"
@@ -12,7 +13,7 @@
     "us": {
       "rom": "e315830e71cc6da91234813f70835d26802c0ea1",
       "result": "pass",
-      "passedSince": "1.0.0"
+      "passedSince": "0.6.0"
     },
     "jp": {
       "rom": "af9bcfaa13d2cdbed7d946fcb68e7028210a2489",

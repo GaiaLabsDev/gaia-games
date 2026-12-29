@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "game": "mariokart",
+  "package": "@gaialabs/mariokart",
+  "version": "0.3.0",
+  "date": "2026-12-29",
+  "folder": "595995d791fd5eaf9eb479e2ff9eed55c5c2ef5d",
+  "core": {
+    "version": "1.2.0",
+    "build": "afbbb57416e3a331621f17a66587baab1250f898"
+  },
+  "regions": {
+    "us": {
+      "rom": "47e103d8398cf5b7cbb42b95df3a3c270691163b",
+      "result": "pass",
+      "passedSince": "0.3.0"
+    }
+  }
+}
