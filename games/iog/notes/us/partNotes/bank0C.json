@@ -12,5 +12,5 @@
     "thinker_spawn_0CE8E6": "Unreferenced by the table: scanline_band_hdma_thinker band $20 and global_ambient_dispatcher.",
     "thinker_spawn_0CE9EA": "Unreferenced by the table: palette bundles $01 and $32, global_ambient_dispatcher and scanline band $0F.",
     "thinker_spawn_0CEA45": "Unreferenced by the table: a copy of thinker_spawn_0CEA2F (bundles $44 and $45 and the dispatcher).",
-    "thinker_spawn_dispatcher_only": "The bare list: only global_ambient_dispatcher. Used by 70 scenes."
+    "thinker_spawn_dispatcher_only": "The shortest thinker spawn list: one thinker-spawn record that starts global_ambient_dispatcher and nothing else, so the scene gets no palette cycler and no HDMA band thinker. 70 scenes of scene_thinkers point at this list."
 }

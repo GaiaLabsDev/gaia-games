@@ -1,4 +1,5 @@
 {
+    "bt_static_sprite": "Decorative sprite actor of the Tower of Babel scenes, with no collision or script of its own: it sets bit $1000 of $12, selects spriteset_pickups_effects as its metasprite, saves its entry point and shows frame $2C of that set with AnimOnce on every pass.",
     "byte_09B26C": "8-byte table read by code_09AF02 with orbitAngle >> 5 as index (LDA byte_09B26C,X). Ends at 09B274, where code starts.",
     "byte_09B57A": "5-byte table read by code_09B500 and code_09B541 with the spawn counter $26 as index, stored to moveYAlt. Ends at 09B57F, where code starts."
 }
