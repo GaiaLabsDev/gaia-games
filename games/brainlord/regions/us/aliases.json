@@ -121,6 +121,8 @@
     "move_script_055933": "path_platform_moves",
     "move_script_055ABB": "patrol_bumper_moves",
     "move_script_055BDF": "ridden_path_platform_moves",
+    "text_170000": "shop_and_town_dialogue",
+    "text_173419": "town_and_story_dialogue",
     "tile_pieces_03C7A7": "boss_tile_animation_pieces",
     "tile_pieces_148B78": "abell_ruins_boss_tile_pieces",
     "tile_pieces_14A20A": "platinum_boss_tile_pieces",

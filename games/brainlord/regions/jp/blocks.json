@@ -2760,19 +2760,19 @@
         "dialogue_a": {
             "movable": true,
             "parts": {
-                "text_1706A0": { "start": 1509024, "end": 1540060, "type": "Text" },
+                "dialogue_a_texts": { "start": 1509024, "end": 1540060, "type": "Text" },
                 "text_177FDC": { "start": 1540060, "end": 1540096, "type": "Text" }
             }
         },
         "dialogue_b": {
             "parts": {
-                "text_178000": { "start": 1540096, "end": 1559577, "type": "Text" }
+                "dialogue_b_texts": { "start": 1540096, "end": 1559577, "type": "Text" }
             }
         },
         "room_and_event_texts": {
             "movable": true,
             "parts": {
-                "text_17CC19": { "start": 1559577, "end": 1563427, "type": "Text" }
+                "ferris_every_200_years": { "start": 1559577, "end": 1563427, "type": "Text" }
             }
         },
         "item_texts": {

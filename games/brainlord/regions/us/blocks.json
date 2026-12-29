@@ -2779,8 +2779,8 @@
         "dialogue_a": {
             "movable": true,
             "parts": {
-                "text_170000": { "start": 1507328, "end": 1520665, "type": "Text" },
-                "text_173419": { "start": 1520665, "end": 1540264, "type": "Text" }
+                "shop_and_town_dialogue": { "start": 1507328, "end": 1520665, "type": "Text" },
+                "town_and_story_dialogue": { "start": 1520665, "end": 1540264, "type": "Text" }
             }
         },
         "dialogue_b": {

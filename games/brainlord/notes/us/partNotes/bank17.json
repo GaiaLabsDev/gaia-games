@@ -11,6 +11,7 @@
     "kashian_i_cant_beat_this": "Probably unused: nothing leads here, text_177932 before it ends with [END], and $79BC occurs nowhere else in the ROM (checked 2026-12-27). Its Japanese text is unreferenced too.",
     "kashian_it_cant_be_is": "Probably unused line of Kashian asking whether someone is still alive: no text, list or routine leads here; its address $F9A2 occurs only in player and room graphics (checked 2026-12-27 with scripts/unreferenced-text-check.mjs).",
     "rein_i_went_to_the_tower": "Rest of Rein's talk in rein_hmmm_let_me_see, reached when the hero answers Yes to one of the names Rein guesses (or with flag 2): Rein went to the Tower of Light, found it harder than expected, and wishes the hero luck.",
+    "shop_and_town_dialogue": "Dialogue of bank $17, first part: the welcome, offer and answer texts of the shops and inns, then talk of townspeople; it begins with an empty text.",
     "text_arena_minimum_bet": "The arena's question for a bet, which names the minimum of 100 G; ArenaBettingAskBet asks with it, and ArenaBetShortText asks again with it once the player has read the text before and pressed a button.",
     "text_bar_welcome": "The barkeeper's welcome: asks whether the player wants a drink, moves the text box down and runs a list of person moves that leads to text_1733A9 with the drinks. Event lists of the bar and person_first_texts name it.",
     "text_endurance_power": "Said by a shop about a piece of armor: the item in the first text field and its endurance power in the third; two IF codes lead to other texts first. ShopBuyTradeSellItemChosen and ShopBuyTradeSellItemInfo show it.",
@@ -23,5 +24,6 @@
     "text_shop_price_offer": "The jade shop's offer: the price in the second number field, then a yes or no question; the shop texts that name a fairy jump to it with [IF:2].",
     "the_door_is_closed": "Probably unused text that a door is closed, shown only while flag $51 is set: nothing leads here; its address $F413 occurs once in a part of bank $00, not as a pointer (checked 2026-12-27 with scripts/unreferenced-text-check.mjs).",
     "this_village_has_a_good": "Probably unused: nothing leads here, text_17B89C before it ends with [END], and the two-byte matches of $B8BC in the ROM are all in graphics (checked 2026-12-27). Its Japanese text is unreferenced too.",
+    "town_and_story_dialogue": "Dialogue of bank $17, second part: the talk of townspeople and story scenes, with Ferris and Barness among the speakers, up to the second dialogue file.",
     "your_room_is_upstairs": "Probably unused inn text that points the player to a room upstairs: no text, list or routine leads here; its address $1040 occurs only in graphics, palettes, songs and tile data, never as a pointer (checked 2026-12-27 with scripts/unreferenced-text-check.mjs)."
 }
