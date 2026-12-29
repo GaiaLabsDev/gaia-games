@@ -1,0 +1,5 @@
+{
+    "object-handler": { "types": [ "&Code", "Word" ] },
+    "offset-pair": { "types": [ "Word", "Word" ] },
+    "area-check": { "types": [ "Word", "Word", "Word" ], "delimiter": 32768 }
+}

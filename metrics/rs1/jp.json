@@ -3,7 +3,7 @@
   "game": "rs1",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "49579250b3f9aea7ae5fcc109102a0302c02b8ea",
+  "folder": "e1c758548e2a290b9e6df51dc84623764e59b834",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"6ab826e716869d4065307186a09925dde7cd488d","size":1048576},
   "stage": "started",
@@ -30,9 +30,9 @@
     "onlyName": 1,
     "through": {"pieces":268,"leaves":498,"records":1317,"texts":0,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":5311,"of":5314},
+    "named": {"labels":5311,"of":5314,"parts":3},
     "described": {"blocks":378,"ofBlocks":382,"routines":1669,"ofRoutines":1987},
-    "reviewed": {"bytes":107458,"people":0,"agents":107458}
+    "reviewed": {"bytes":108182,"people":0,"agents":108182}
   },
   "agreement": null,
   "groups": {
@@ -91,7 +91,7 @@
     "silvers_cave": {"bytes":1272,"mapped":1272,"verified":1272,"named":3,"of":3,"noted":0,"routines":0,"reviewed":0,"parts":9,"unnamedRefs":0,"documented":1272},
     "south_cave": {"bytes":409,"mapped":409,"verified":409,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":409},
     "south_estamir": {"bytes":2288,"mapped":2288,"verified":2288,"named":4,"of":4,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":2288},
-    "system": {"bytes":925903,"mapped":925423,"verified":886886,"named":5030,"of":5033,"noted":1656,"routines":1973,"reviewed":51,"parts":1366,"unnamedRefs":897,"documented":917498},
+    "system": {"bytes":925903,"mapped":925423,"verified":886886,"named":5030,"of":5033,"noted":1656,"routines":1973,"reviewed":54,"parts":1366,"unnamedRefs":897,"documented":917498},
     "taralian_village": {"bytes":634,"mapped":634,"verified":634,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":6,"unnamedRefs":0,"documented":634},
     "tarmitta": {"bytes":1092,"mapped":1092,"verified":1092,"named":2,"of":2,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":1092},
     "theodore": {"bytes":2180,"mapped":2180,"verified":2180,"named":5,"of":5,"noted":0,"routines":0,"reviewed":0,"parts":15,"unnamedRefs":0,"documented":2180},
@@ -569,6 +569,11 @@
     ],
     "onlyName": [
       {"name":"poolstring_007111","at":28945,"bytes":13,"why":"no name of its own","refs":1}
+    ],
+    "unnamed": [
+      {"name":"data_09CB12","at":314130,"labels":1,"refs":0,"examples":["data_09CB12"]},
+      {"name":"data_1DC509","at":967945,"labels":1,"refs":0,"examples":["data_1DC509"]},
+      {"name":"data_1DD8F9","at":973049,"labels":1,"refs":0,"examples":["data_1DD8F9"]}
     ]
   },
   "unreferenced": {"places":66,"bytes":24233},
