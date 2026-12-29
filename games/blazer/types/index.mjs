@@ -4,5 +4,8 @@ import { roomMap } from './room-map.mjs';
 
 export const codecs = { 'room-map': roomMap, metatiles };
 
+/** What the scene commands load, for tools that show scenes */
+export { scenes } from './scenes.mjs';
+
 /** No value types of its own. @gaialabs/core up to 1.0.19 needs this export. */
 export default () => ({});
