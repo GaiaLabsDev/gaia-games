@@ -14,6 +14,8 @@ export const SCOPE = '@gaialabs';
 export const RESERVED = ['core', 'view', 'analysis'];
 
 export const packageName = id => `${SCOPE}/${id}`;
+/** The name of a game's package before 2026-12-29, which a release report without `package` was made for */
+export const formerName = id => `${SCOPE}/${id}-baserom`;
 
 /**
  * Whether npm has a package of that name: 'taken', 'free', or 'unknown' (offline, a timeout, another error). Asks once, with
