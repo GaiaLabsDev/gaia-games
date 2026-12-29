@@ -273,3 +273,12 @@ test('a report without its package name, in a checkout without history (GitHub),
     assert.equal(reportName('.', 'blazer', { version: '1.1.0' }, ''), '@gaialabs/blazer-baserom');
     assert.equal(reportName('.', 'blazer', { version: '0.8.0', package: '@gaialabs/blazer' }, ''), '@gaialabs/blazer');
 });
+
+test('the version this branch released last may be tested again while npm does not have it, its changelog as it is', async () => {
+    const { sameVersionAgain } = await import('../scripts/release.mjs');
+    const log = '# Changelog\n\n## Unreleased\n\n## 0.8.0 (2026-12-29)\n\n- The map\n';
+    assert.equal(sameVersionAgain(log, '0.8.0', { current: '0.8.0' }), true);
+    assert.equal(sameVersionAgain(log, '0.9.0', { current: '0.8.0', step: 'minor' }), false);
+    assert.equal(sameVersionAgain(log.replace('## Unreleased\n', '## Unreleased\n\n- Something new\n'), '0.8.0', { current: '0.8.0' }), false);
+    assert.equal(sameVersionAgain('# Changelog\n\n## 0.80.0 (2026-12-29)\n', '0.8.0', { current: '0.8.0' }), false);
+});

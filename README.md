@@ -34,7 +34,7 @@ games/<id>/
   notes/<region>/    blockNotes, partNotes, comments
   patches/<region>/  assembly added by a normal build, and its graphics as *.delta.json
   types/             only for a game that needs code; game.json must declare it
-  docs/
+  docs/              how the game works, in Markdown; goes to npm with the map, so no link into local/
 ```
 
 All addresses are ROM file offsets in decimal. Files that would be empty are left out. [schema/v1](schema/v1) describes every file.
@@ -189,7 +189,7 @@ Every game is an npm package of its own, and the version in its `game.json` and 
 
    If npm refuses, the summary of the run says why and what to run. Fallback: Actions, Publish, Run workflow on `main` with `stage` sends the ready games to npm's staging area instead, to be approved on npmjs.com; Tag releases then adds the tag once a day, or at once with Run workflow.
 
-The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again with the version of the report (`npm run release <game> <x.y.z>`); without a step the rule gives that same version as long as no note and no milestone came in since. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. A region may fail until it passed in one release (`passedSince` in the report); the changelog says so. The report is a record and not proof, so only maintainers make releases.
+The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again with the version of the report (`npm run release <game> <x.y.z>`); without a step the rule gives that same version as long as no note and no milestone came in since, and while npm does not have that version and `## Unreleased` is empty its section in `CHANGELOG.md` stays as it is. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. A region may fail until it passed in one release (`passedSince` in the report); the changelog says so. The report is a record and not proof, so only maintainers make releases.
 
 ### Versions
 

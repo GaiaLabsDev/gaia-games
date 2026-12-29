@@ -32,7 +32,7 @@ function repository(files, run) {
         cpSync(join(ROOT, '.gitignore'), join(root, '.gitignore'));
         const base = {
             [`${GAME}/game.json`]: { format: 1, id: 'demo', title: 'Demo', version: '0.1.0', regions: { us: { sha1: SHA } }, credits: [] },
-            [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.1.0', files: ['regions'] },
+            [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.1.0', files: ['regions', 'docs'] },
             [`${GAME}/NOTICE.md`]: '# Notices\n', [`${GAME}/LICENSE`]: 'MIT\n', [`${GAME}/README.md`]: '# Demo\n',
             [`${GAME}/regions/us/config.json`]: { memoryMode: 'Hi' },
         };
@@ -121,8 +121,9 @@ test('the format is checked', () => {
     assert.match(find({ [`${GAME}/types/index.mjs`]: "const fs = await import('node:fs');\n" }), /may import only files of types/);
     assert.match(find({ [`${GAME}/types/index.mjs`]: "const fs = require('fs');\n" }), /may import only files of types/);
     assert.doesNotMatch(find({ [`${GAME}/types/index.mjs`]: "export * from './room-map.mjs';\nconst u = import.meta.url;\n" }), /may import only/);
-    assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.2.0', files: ['regions'], dependencies: { '@gaialabs/core': '1.0.0' } } }), /version 0\.2\.0 differs[\s\S]*must not have dependencies/);
-    assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo-baserom', version: '0.1.0', files: ['regions'] } }), /name is '@gaialabs\/demo-baserom': a game is published as @gaialabs\/demo/);
+    assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.2.0', files: ['regions', 'docs'], dependencies: { '@gaialabs/core': '1.0.0' } } }), /version 0\.2\.0 differs[\s\S]*must not have dependencies/);
+    assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo-baserom', version: '0.1.0', files: ['regions', 'docs'] } }), /name is '@gaialabs\/demo-baserom': a game is published as @gaialabs\/demo/);
+    assert.match(find({ [`${GAME}/package.json`]: { name: '@gaialabs/demo', version: '0.1.0', files: ['regions'] } }), /'files' needs docs/);
     assert.match(find({ [`${GAME}/regions/us/names/bank00.json`]: '{ "0x10": "A" }' }), /property name/);
     // routines that take the table after their call: read by gaia-analysis, not by core (robotrek-R8)
     assert.deepEqual(problemsOf({ [`${GAME}/notes/us/inlineTables.json`]: { JumpByMenuChoice: 'reads its return address and jumps through the &Code list after the JSR' } }), []);
