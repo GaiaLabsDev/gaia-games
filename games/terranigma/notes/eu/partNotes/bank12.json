@@ -1,7 +1,7 @@
 {
     "binary_127FFC": "4 bytes of $00: unused space.",
     "binary_12EBEF": "81 bytes of small words ($006F, 1, 2, 1, 2, 2, 3 ...) then zeros, after the item shop texts. No reader found.",
-    "cursor_node_small_table": "Cursor graphs of 12 more menus, as cursor_node_table but with byte positions (cursor_node_small: X, Y, then four neighbours); code_059FC0 indexes it and takes the offset of the node from this table into $0DA6.",
+    "cursor_node_small_table": "Cursor graphs of 12 more menus, as cursor_node_table but with byte positions (cursor_node_small: X, Y, then four neighbours); pick_cursor_node_059FC0 indexes it and takes the offset of the node from this table into $0DA6.",
     "cursor_node_table": "Cursor graphs of 12 menus: entry n (from 1; code_05D189 and the routines after it index it with $06BC) points at the first node of a graph of cursor_node (0: none). Each node holds the cursor's X and Y and the nodes to move to in four directions (0: no move). Its first word, 0, also serves map_areas as an empty list. Was read as text before (the names before it run into it).",
     "map_areas": "Named areas of the world map, read by code_0584FA (data bank $92): each record is the name (a Text that follows), two corners (X1, Y1, X2, Y2, compared with $095E and $0960), a word that, when not 0, is first checked by StoryFlagTestLong, and the next record to try (0: none). The code tries the records one after another until a word 0 (word_12BD9B); when $047E is 3 it starts at cursor_node_table instead, whose first word is 0, so no name is found.",
     "say_sahara_12BD9D": "The names of the areas of map_areas (Sahara, Savannah, ... Mu).",

@@ -119,6 +119,7 @@
     "1551270": "actor_invites_fishing_header_17ABA6",
     "1551275": "actor_invites_fishing_17ABAB",
     "1551302": "say_just_dangling_a_hook_and_17ABC6",
+    "1551437": "turn_to_player_loop_17AC4D",
     "1551626": "actor_elder_plan_realisation_header_17AD0A",
     "1551631": "actor_elder_plan_realisation_17AD0F",
     "1551666": "say_started_from_this_room_i_17AD32",
@@ -309,7 +310,9 @@
     "1564604": "say_der_schatten_17DFBC",
     "1564768": "actor_player_watcher_header_17E060",
     "1564773": "actor_player_watcher_17E065",
+    "1565257": "setup_sprite_set_c000_actor_17E249",
     "1565520": "say_ich_bin_gerettet_ich_nicht_17E350",
+    "1565958": "run_cop_58_and_unlink_17E506",
     "1566152": "say_hermesglocke_erklingt_17E5C8",
     "1566346": "say_you_got_level_17E68A"
 }

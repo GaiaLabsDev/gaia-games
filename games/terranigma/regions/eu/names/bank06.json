@@ -1,4 +1,5 @@
 {
+    "425984": "wait_vblank_and_update_068000",
     "426416": "Multiply8x8",
     "426464": "BinaryToBcd",
     "426550": "RandomNext",
@@ -12,13 +13,18 @@
     "428669": "MapMetaCmd10",
     "429079": "MapMetaCmd08",
     "429723": "MapMetaCmd04",
+    "429805": "upload_vram_from_start_068EED",
     "429879": "MapMetaCmd02",
     "429994": "MapMetaCmd01",
     "430085": "MapMetaReadByte",
     "430096": "MapMetaStart",
     "430124": "MapMetaGoto",
     "430311": "MapMetaReadPointer",
+    "441647": "fade_out_and_clear_screen_06BD2F",
+    "443357": "setup_mode3_cutscene_screen_06C3DD",
+    "451939": "wait_for_04ca_reaches_14_06E563",
     "452660": "DmaToVramModeF1",
     "452702": "DmaToVramModeF3",
-    "452756": "CopyMemoryMvn"
+    "452756": "CopyMemoryMvn",
+    "452785": "clear_vram_tiles_at_7000_7100_06E8B1"
 }
