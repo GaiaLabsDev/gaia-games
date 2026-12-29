@@ -3,7 +3,7 @@
   "game": "iog",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "031c417f634cd90a41098a2cec2797f1eef691e7",
+  "folder": "d26f523f11e47f906f28b84c23e503344aab85a5",
   "core": {"version":"1.3.0","build":"6c828136"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
@@ -617,7 +617,7 @@
     "since": "2026-12-28",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":false,"now":"us is at M6 Linked, 1 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P1","ok":false,"now":"us is at M4 Code reached, port waits for M6, 1 name(s) mean something else in the base, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 68.3 % (8,319 of 12,188 labels)"},
       {"id":"M8","ok":false,"now":"documented 14.6 %"},
