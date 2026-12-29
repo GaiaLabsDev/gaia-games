@@ -2,7 +2,7 @@
   "format": 1,
   "id": "dkc",
   "title": "Donkey Kong Country",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "minCore": "1.0.16",
   "regions": {
     "us": {
