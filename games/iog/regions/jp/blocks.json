@@ -191,7 +191,8 @@
         "world_map_options": {
             "scene": "world_map",
             "parts": {
-                "world_map_options": { "start": 241943, "end": 243677, "type": "&Code" }
+                "world_map_options": { "start": 241943, "end": 242021, "type": "&Code" },
+                "WorldMapMenu_00": { "start": 242021, "end": 243677, "type": "Code" }
             }
         },
         "chunk_3B7DD": {
