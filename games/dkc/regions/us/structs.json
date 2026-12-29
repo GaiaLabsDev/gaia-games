@@ -1,5 +1,8 @@
 {
     "object-handler": { "types": [ "&Code", "Word" ] },
     "offset-pair": { "types": [ "Word", "Word" ] },
-    "area-check": { "types": [ "Word", "Word", "Word" ], "delimiter": 32768 }
+    "area-check": { "types": [ "Word", "Word", "Word" ], "delimiter": 32768 },
+    "slope-row": { "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ] },
+    "sine-value": { "types": [ "Word" ] },
+    "level-value": { "types": [ "Byte" ] }
 }
