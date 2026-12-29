@@ -1,6 +1,6 @@
 {
   "name": "@gaialabs/brainlord",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "description": "Map of Brain Lord for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",
   "files": ["game.json", "regions", "notes", "patches", "types", "NOTICE.md"],
