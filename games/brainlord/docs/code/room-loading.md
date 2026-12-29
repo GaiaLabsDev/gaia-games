@@ -207,7 +207,7 @@ Background palettes are 32-byte records at `$C1:0000` + id × 32, sprite palette
 
 `$7E:4180` holds 16 slots of 8 bytes, one per palette of the screen (0–7 background, 8–15 sprites): palette id, speed, threshold, change flag (bit 0), offset in the buffer at `$7E:2800`. `PaletteSet` fills a slot. While the flag is set, `PalettesUpdate` works on it:
 
-- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `color_fade_steps`.
+- Fade (`PaletteFade`): each red, green and blue part moves toward the new color. Parts that are farthest away start first (threshold). Speed selects step and pace from `fade_speed_steps`.
 - At the end (`PaletteCopy`), the palette is copied as it is. If `$D1` is not zero, all colors except those of slots 0 and 1 are inverted.
 
 `DmaCgramBuffer` sends the buffer to the screen. No other palette data was found; there are no tables for color cycling. `$C1:2000` and `$C1:4400` hold the same 1 KB list of rising tile numbers; nothing that reads it is known.

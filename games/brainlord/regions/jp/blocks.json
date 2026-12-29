@@ -121,8 +121,8 @@
             "movable": true,
             "parts": {
                 "PalettesSetSprite": { "start": 116035, "end": 117424, "type": "Code" },
-                "color_fade_steps": { "start": 117424, "end": 117440, "type": "Byte" },
-                "color_fade_frame_masks": { "start": 117440, "end": 117456, "type": "Byte" },
+                "fade_speed_steps": { "start": 117424, "end": 117440, "type": "Byte" },
+                "fade_speed_frame_masks": { "start": 117440, "end": 117456, "type": "Byte" },
                 "DmaCgramBuffer": { "start": 117456, "end": 117504, "type": "Code" }
             }
         },
