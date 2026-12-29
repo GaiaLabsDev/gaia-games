@@ -20,5 +20,6 @@
     "Sample": { "extension": "brr", "type": "Sound", "header": -2, "view": { "codec": "snes-brr" } },
     "SoundDriver": { "extension": "spc.bin", "type": "SoundProgram" },
     "PackedRoomCells": { "extension": "lzr", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ" },
-    "PackedMotionTable": { "extension": "lzt", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" }
+    "PackedMotionTable": { "extension": "lzt", "type": "Binary", "compressed": true, "compression": "TerranigmaLZ" },
+    "PackedScreenMap": { "extension": "lzq", "type": "Tilemap", "compressed": true, "compression": "TerranigmaLZ", "view": { "codec": "snes-tilemap", "width": 32 } }
 }

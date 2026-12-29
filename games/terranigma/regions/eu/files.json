@@ -182,7 +182,7 @@
             "packed_0D18C0": {"start":858304,"end":859059,"type":"PackedMap"},
             "packed_0D1BB3": {"start":859059,"end":859813,"type":"PackedMap"},
             "packed_0D1EA5": {"start":859813,"end":860556,"type":"PackedActor"},
-            "packed_0D218C": {"start":860556,"end":861297,"type":"Packed"},
+            "packed_0D218C": {"start":860556,"end":861297,"type":"PackedScreenMap"},
             "packed_0D2471": {"start":861297,"end":862033,"type":"PackedMap"},
             "packed_0D2A24": {"start":862756,"end":863477,"type":"PackedMap"},
             "packed_0D3275": {"start":864885,"end":865581,"type":"PackedMap"},

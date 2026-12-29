@@ -2,8 +2,8 @@
   "format": 1,
   "game": "terranigma",
   "region": "jp",
-  "tools": null,
+  "tools": {"core":"633c5419","analysis":"3e7acea0"},
   "warnings": [
-    {"kind":"check","key":"jp:copdef","text":"games/terranigma/regions/jp: owns copdef but has no copdef.json, so it has none (and does not take that of 'eu')","step":"npm run check terranigma","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
+    {"kind":"check","key":"jp:copdef","text":"games/terranigma/regions/jp: owns copdef but has no copdef.json, so it has none (and does not take that of 'eu')","step":"npm run check terranigma","status":"accepted","reason":"jp is not mapped yet (a separate region plan); whether its COP commands match eu's is not read, so it keeps its own empty copdef until the port checks the COP handler table","since":"2026-12-29"}
   ]
 }
