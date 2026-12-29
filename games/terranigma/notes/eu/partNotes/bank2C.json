@@ -1,4 +1,5 @@
 {
     "binary_2C7FFF": "1 bytes of $00.",
-    "binary_2CFFF8": "The last 8 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+    "binary_2CFFF8": "The last 8 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
+    "sprite_anim_steps_2CE433": "Effect sprites that spawn_effect_sprite_set_348ab0 and its relatives set up, mostly short bursts around the hero."
 }

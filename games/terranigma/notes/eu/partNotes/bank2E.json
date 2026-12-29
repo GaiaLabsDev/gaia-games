@@ -3,5 +3,6 @@
     "binary_2E7F75": "BGR555 ramps ($24C5 $0000 $18A4 $20E6 ...): palette data, 139 bytes. Not made a file until the reader is found.",
     "binary_2EFFFC": "The last 4 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
     "scene_map_scripts_2E0002": "Map scripts of bank $2E, numbered from $03AE: the MapMetaRun command lists that set up a scene, naming its music, graphics, palettes, blocks and room maps, with map_meta_control records that wait, branch or jump.",
+    "sprite_anim_steps_2EAAF1": "Five routines of bank $06 (code_06D588 to code_06D73E) select this set with SetSpriteSet for the actors of their screen effect.",
     "word_2E0000": "Map metadata scripts, as first_map_script_number_1A8000."
 }

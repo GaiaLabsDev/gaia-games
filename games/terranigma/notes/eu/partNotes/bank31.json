@@ -1,4 +1,8 @@
 {
     "binary_317FFC": "4 bytes of $00: unused space.",
-    "binary_31FFF5": "The last 11 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+    "binary_31FFF5": "The last 11 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
+    "sprite_anim_steps_318558": "Animation data for objects that sy_spawner creates in the opening village, kept in bank $31.",
+    "sprite_anim_steps_31C85D": "Sprites that accompany palette animation list 54: run_palette_anim_list_54 sets them before cycling the colours.",
+    "sprite_anim_steps_31D52B": "Effect frames that code_0DEC07 in the enemy data bank selects for one of its battle routines.",
+    "sprite_anim_steps_31FD65": "Frames shared by several us scene actors (colour effects, wanderers, props) and the summoning effect with its motion table."
 }

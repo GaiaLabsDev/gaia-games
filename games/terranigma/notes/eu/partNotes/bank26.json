@@ -1,4 +1,5 @@
 {
     "binary_267FF5": "The last 11 bytes before $26:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
-    "binary_26FFFF": "1 bytes of $0C."
+    "binary_26FFFF": "1 bytes of $0C.",
+    "sprite_anim_steps_26A23C": "Pair 0 of actor_sprite_sources, with the tiles of graphics_20885E: player frames that COP SetAnimationMotionSprites switches to by pair number."
 }

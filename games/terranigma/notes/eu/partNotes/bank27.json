@@ -1,4 +1,6 @@
 {
     "binary_277FFF": "1 bytes of $00.",
-    "binary_27FFF1": "The last 15 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build."
+    "binary_27FFF1": "The last 15 bytes of the bank, after its last routine: not read by anything found; padding or leftovers of an earlier build.",
+    "sprite_anim_steps_27A03C": "Player frame sequences of pair 4 in actor_sprite_sources, drawn with the upper half of the $22:8000 tile sheet.",
+    "sprite_anim_steps_27DCF0": "Sequences and frame layouts for actor_sprite_sources pair 5, whose tiles start at $23:8000 and are copied by DMA as the pose changes."
 }
