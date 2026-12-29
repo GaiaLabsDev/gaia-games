@@ -12,6 +12,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
+import { packageName, RESERVED } from './packages.mjs';
 import { span } from './timings.mjs';
 
 const MAX_SIZE = 2 * 1024 * 1024;
@@ -30,7 +31,7 @@ const allowed = [
     new RegExp(`^${GAME}/types/([\\w-]+/)*[\\w-]+\\.mjs$`),
     new RegExp(`^${GAME}/notes/${REGION}/(reviews|inlineTables)\\.json$`),
     /^mapping\/index\.json$/,
-    /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history)?|traces/${REGION})\\.json$`),
+    /^metrics\/settings\.json$/, new RegExp(`^metrics/[a-z0-9][a-z0-9-]*/(${REGION}(\\.history|\\.warnings)?|traces/${REGION})\\.json$`),
     new RegExp(`^${GAME}/docs/([\\w-]+/)*[\\w-]+\\.md$`),
 ];
 
@@ -175,7 +176,7 @@ const compile = root => {
 export function schemaOf(path) {
     if (/^local\/[^/]+\/timings\/[^/]+\.json$/.test(path)) return 'timings';   // never committed: for the test of the format
     if (path === 'mapping/index.json') return 'mapping-index';
-    if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : 'metrics';
+    if (path.startsWith('metrics/')) return path === 'metrics/settings.json' ? 'metrics-settings' : path.includes('/traces/') ? 'metrics-trace' : path.endsWith('.history.json') ? 'metrics-history' : path.endsWith('.warnings.json') ? 'metrics-warnings' : 'metrics';
     const file = path.match(new RegExp(`^${GAME}/(.*)\\.json$`))?.[1];
     if (file === undefined || file === 'package') return null;
     if (file === 'game') return 'game';
@@ -209,6 +210,8 @@ function gameProblems(game, read, paths) {
     let manifest, pkg;
     try { manifest = JSON.parse(read(`${game}/game.json`)); pkg = JSON.parse(read(`${game}/package.json`)); } catch { return problems; }   // reported as invalid JSON
     if (game !== `games/${manifest.id}`) bad('game.json', `id is '${manifest.id}', which is not the folder name`);
+    if (pkg.name !== packageName(manifest.id)) bad('package.json', `name is '${pkg.name}': a game is published as ${packageName(manifest.id)}, named by its id`);
+    if (RESERVED.includes(manifest.id)) bad('game.json', `id '${manifest.id}' is the name of a package of gaia-kit (@gaialabs/${manifest.id}): choose another id`);
     if (pkg.version !== manifest.version) bad('package.json', `version ${pkg.version} differs from ${manifest.version} in game.json`);
     for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies', 'scripts', 'main', 'bin']) if (pkg[key]) bad('package.json', `must not have ${key}: the package is data`);
     if (!Array.isArray(pkg.files)) bad('package.json', "needs 'files'");
@@ -299,7 +302,7 @@ export function checkRepository(root, { staged = false, game: only = null } = {}
         if (!id) continue;
         let regions = [];
         try { regions = Object.keys(JSON.parse(text(`games/${id}/game.json`)).regions); } catch { /* there is no such game */ }
-        const known = name.startsWith('traces/') ? regions.some(r => name.startsWith(`traces/${r}-`)) : regions.includes(name.replace(/\.history$/, ''));
+        const known = name.startsWith('traces/') ? regions.some(r => name.startsWith(`traces/${r}-`)) : regions.includes(name.replace(/\.(history|warnings)$/, ''));
         if (!known) problems.push(`${path}: is about a region that games/${id} does not have`);
     }
     const warnings = games.flatMap(game => gameWarnings(game, text, paths));

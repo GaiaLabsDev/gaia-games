@@ -1,5 +1,5 @@
 {
-  "name": "@gaialabs/harvestmoon-baserom",
+  "name": "@gaialabs/harvestmoon",
   "version": "0.1.0",
   "description": "Map of Harvest Moon for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",

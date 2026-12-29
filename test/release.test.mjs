@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { explained } from '../scripts/metrics.mjs';
-import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, showNotes, tag, unreleased } from '../scripts/release.mjs';
+import { changelogWith, changeNotes, dueLines, folderId, nextVersion, notesFor, notesSince, refusal, release, releaseDue, releasedAliases, releaseStates, reportProblems, send, showNotes, tag, unreleased, WORDS } from '../scripts/release.mjs';
 
 const ROM = 'a'.repeat(40);
 
@@ -28,10 +28,11 @@ function repository(t) {
 test('a report counts only for the folder, version and ROMs it was made with', async t => {
     const { root, write, git, manifest, report, state } = repository(t);
     assert.equal((await state()).state, 'waiting');
+    assert.match((await state([])).notes.at(-1), /^npm has no @x\/demo yet, and trusts no workflow for it\. Its first version, once released, User publishes by hand/);
     report();
     assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp does not pass the byte-exact test yet']]);
     assert.equal((await state(['1.0.0', '1.1.0'])).state, 'published');
-    assert.match((await state([])).notes.join(), /first version by hand/);
+    assert.match((await state([])).notes.join(), /^jp does not pass the byte-exact test yet,skipped by Publish: npm has no @x\/demo yet, and trusts no workflow for it\. User publishes this version by hand: npm publish --access public in games\/demo of main\. Right before the release after that: npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
     assert.equal((await state(['1.0.0'], { coreProblem: async () => 'other build' })).state, 'blocked');
 
     // The ID is the one that Git gives the folder in a commit, and the user's index is left alone
@@ -81,7 +82,9 @@ test('a release tests, measures and commits; a region that passed once must pass
     clean(); assert.equal(existsSync(join(root, 'releases/demo.json')), false);
     await run('minor', 'PASS', 'MAY FAIL');
     clean();
-    assert.deepEqual(json('releases/demo.json').regions, { us: { rom: ROM, result: 'pass', passedSince: '1.2.0' }, jp: { rom: ROM, result: 'fail' } });
+    // Never released as @x/demo: its versions start from 0.0.0, whatever game.json says (1.1.0)
+    assert.deepEqual(json('releases/demo.json').regions, { us: { rom: ROM, result: 'pass', passedSince: '0.1.0' }, jp: { rom: ROM, result: 'fail' } });
+    assert.equal(json('releases/demo.json').package, '@x/demo');
     assert.match(readFileSync(join(root, 'games/demo/CHANGELOG.md'), 'utf-8'), /does not pass yet: jp/);
     assert.equal(json('metrics/demo/us.json').folder, folderId(root, 'demo'), 'the metrics name the released folder');
     assert.deepEqual(await reportProblems(root, 'demo'), []);
@@ -91,18 +94,44 @@ test('a release tests, measures and commits; a region that passed once must pass
     await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did at an earlier commit/);
     clean();
     await run('minor', 'PASS', 'PASS');
-    assert.equal(json('releases/demo.json').regions.us.passedSince, '1.2.0');
-    assert.equal(json('releases/demo.json').regions.jp.passedSince, '1.3.0');
-    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did in 1\.3\.0/);
+    assert.equal(json('releases/demo.json').regions.us.passedSince, '0.1.0');
+    assert.equal(json('releases/demo.json').regions.jp.passedSince, '0.2.0');
+    await assert.rejects(run('minor', 'PASS', 'FAIL'), /jp does not pass, and did in 0\.2\.0/);
     clean();
     await assert.rejects(run('minor', 'PASS', 'NOT TESTED'), /jp was not tested/);
-    clean(); assert.equal(json('games/demo/game.json').version, '1.3.0');
+    clean(); assert.equal(json('games/demo/game.json').version, '0.2.0');
 });
 
 test('a refusal of npm says why', () => {
     const text = refusal('npm notice x\nnpm error code ENEEDAUTH\nnpm error need auth This command requires you to be logged in\nnpm error A complete log of this run can be found in: /x\n', '@x/demo');
-    assert.match(text, /^npm refused it: code ENEEDAUTH need auth This command.* npm trust github @x\/demo --file publish\.yml/);
+    assert.match(text, /^npm refused it: code ENEEDAUTH need auth This command.* npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish --allow-stage-publish \(first npm trust list @x\/demo/);
     assert.equal(refusal('npm error code E409\n', '@x/demo'), 'npm refused it: code E409');
+    const staging = refusal('npm error code E403\n', '@x/demo', 'stage');
+    assert.match(staging, /to stage publish yet: npm trust github @x\/demo .*--env npm --allow-stage-publish \(/);
+    assert.doesNotMatch(staging, /--allow-publish/);
+});
+
+test('publish sends each ready game that npm knows; a refusal holds back none of the others', () => {
+    const fresh = () => [
+        { id: 'blazer', name: '@x/blazer', version: '1.1.0', state: 'ready', isNew: false, notes: [] },
+        { id: 'dkc', name: '@x/dkc', version: '0.1.0', state: 'ready', isNew: true, notes: [] },
+        { id: 'iog', name: '@x/iog', version: '1.1.0', state: 'ready', isNew: false, notes: [] },
+        { id: 'rs1', name: '@x/rs1', version: '0.2.0', state: 'blocked', isNew: false, notes: ['x'] },
+    ];
+    const calls = [], ok = (args, options) => { calls.push([args.join(' '), options.cwd.replace(/\\/g, '/')]); return { status: 0, stdout: '', stderr: '' }; };
+    assert.deepEqual(send('/r', fresh(), 'publish', { run: ok, say: () => {} }).map(s => s.state), ['sent', 'ready', 'sent', 'blocked']);
+    assert.deepEqual(calls, [['publish --access public --provenance --ignore-scripts', '/r/games/blazer'], ['publish --access public --provenance --ignore-scripts', '/r/games/iog']]);
+    assert.equal(WORDS.sent, 'PUBLISHED');
+    calls.length = 0;
+    assert.deepEqual(send('/r', fresh(), 'stage', { run: ok, say: () => {} }).map(s => s.state), ['staged', 'ready', 'staged', 'blocked']);
+    assert.equal(calls[0][0], 'stage publish --access public --ignore-scripts');
+
+    const said = [];
+    let n = 0;
+    const states = send('/r', fresh(), 'publish', { run: () => (++n === 1 ? { status: 1, stdout: '', stderr: 'npm error code E404\n' } : { status: 0, stdout: '', stderr: '' }), say: text => said.push(text) });
+    assert.deepEqual(states.map(s => s.state), ['failed', 'ready', 'sent', 'blocked']);
+    assert.match(states[0].notes[0], /--allow-publish/);
+    assert.ok(said.some(line => line.startsWith('::error title=@x/blazer::npm refused it: code E404')));
 });
 
 test('versions and changelog', () => {
@@ -135,14 +164,14 @@ test('change notes come from the commits since the last release of the game', t 
     const commit = (path, message) => { write(path, message); git('add', '.'); git('commit', '-qm', message); };
     commit('games/demo/a.json', 'old\n\nChange-demo: Old');
     assert.equal(notesSince(root, 'demo').first, true);
-    commit('releases/demo.json', 'Release demo 1.0.0');
+    write('releases/demo.json', JSON.stringify({ version: '1.1.0' })); git('add', '.'); git('commit', '-qm', 'Release demo 1.1.0');
     for (let i = 0; i < 12; i++) commit('games/demo/a.json', `quiet ${i}`);
     assert.throws(() => notesFor('demo', '1.1.0', '', notesSince(root, 'demo')), /12 commits, none with a note:\n {4}\w+ quiet 11[\s\S]*and 2 more[\s\S]*--internal/);
     commit('games/demo/a.json', 'step\n\nChange-demo: The menu has names');
     const { notes, silent } = notesSince(root, 'demo'), said = [];
     assert.deepEqual([notes, silent.length], [['The menu has names'], 12]);
     showNotes(root, ['demo'], text => said.push(text));
-    assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}12 commits without a note:/);
+    assert.match(said.join('\n'), /demo\n- The menu has names\n\n {2}Version: 1\.1\.0 → 1\.1\.1 \(patch: change notes\)\n\n {2}12 commits without a note:/);
 });
 
 test('a release is due for a region that passes at last, enough notes, an old note or a text that is ready', t => {
@@ -155,7 +184,7 @@ test('a release is due for a region that passes at last, enough notes, an old no
     commit('a\n\nChange-demo: One'); assert.equal(releaseDue(root, 'demo'), null);
     assert.match(releaseDue(root, 'demo', Date.now() + 15 * day).join(), /^a change note from \d{4}-\d\d-\d\d$/);
     for (const n of ['Two', 'Three', 'Four', 'Five']) commit(`b\n\nChange-demo: ${n}`);
-    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0: release due (5 change notes)']);
+    assert.deepEqual(dueLines(root, ['demo']), ['demo 1.1.0 → 1.1.1: release due (5 change notes); patch: change notes']);
     write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Metrics us: a table was no table\n');
     assert.deepEqual(releaseDue(root, 'demo'), ['5 change notes'], 'the reasons for metrics are no text');
     write('games/demo/CHANGELOG.md', '# Changelog\n\n## Unreleased\n\n- Text\n');
@@ -201,7 +230,13 @@ test('every version on npm gets a tag and a release, also one that was replaced 
         ['core-v1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0'],
     ]);
     assert.equal(looked, 3, 'it stops waiting once npm has the newest');
-    assert.match(said[2], /^Waiting up to 5 minutes.*@x\/core 1\.3\.0/);
+    assert.match(said[2], /^Waiting up to 5 minutes for npm to show: @x\/core 1\.3\.0/);
+
+    // What Publish has just published counts as on npm, before npm shows it: no waiting
+    done.length = 0; done.push('core-v1.0.0', 'core-v1.1.0', 'core-v1.2.0'); calls.length = 0; said.length = 0;
+    assert.equal(await tag(root, { published: ['@x/other@1.3.0', '@x/core@1.3.0'], versionsOf: () => ['1.0.0', '1.1.0', '1.2.0'], github, pause: 1e9, log: text => said.push(text) }), true);
+    assert.deepEqual(calls, [['core-v1.3.0', '--target', commits[3], '--title', '@x/core 1.3.0', '--notes', '- Notes of 1.3.0']]);
+    assert.deepEqual(said, ['Released core-v1.3.0']);
 
     // One that GitHub refuses does not keep the others from it
     done.length = 0; said.length = 0;
@@ -209,4 +244,25 @@ test('every version on npm gets a tag and a release, also one that was replaced 
     assert.equal(await tag(root, { versionsOf: () => npm, github: refusing, log: text => said.push(text) }), false);
     assert.deepEqual(done, ['core-v1.1.0', 'core-v1.2.0', 'core-v1.3.0']);
     assert.ok(said[0].includes(`HTTP 403\n  To add the tag by hand: git push origin ${commits[0]}:refs/tags/core-v1.0.0`));
+});
+
+import { planWords, planWordsError, unknownWarnings } from '../scripts/release.mjs';
+
+test('the news may not carry words of the mapping work', () => {
+    assert.deepEqual(planWords('- M4 us: typed the targets; audit `wrong` is 0').map(f => f.word), ['M4, audit, `wrong`']);
+    assert.deepEqual(planWords('- Answers iog-R3 and request R4\n- After F12, the gate passes'), [{ line: '- Answers iog-R3 and request R4', word: 'iog-R3' }, { line: '- After F12, the gate passes', word: 'F12, gate' }]);
+    assert.deepEqual(planWords('- The item table has named fields for price, icon and effect\n- A wrong type that broke a rebuild is repaired\n- All 57 sound samples, and the M7 chip'), [{ line: '- All 57 sound samples, and the M7 chip', word: 'M7' }]);
+    assert.equal(planWordsError('demo', '# Changelog\n\n## Unreleased\n\n- Named the menus\n- Metrics us: M4 reached\n', []), null, '"- Metrics" lines are not news');
+    assert.match(planWordsError('demo', '', ['Reached M5 on us']), /^the news of demo has words .*\n  M5: - Reached M5 on us$/);
+});
+
+test('a release stops on a warning that the baseline of the region does not have', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gaia-release-warn-'));
+    try {
+        mkdirSync(join(root, 'metrics/demo'), { recursive: true });
+        writeFileSync(join(root, 'metrics/demo/us.warnings.json'), JSON.stringify({ format: 1, game: 'demo', region: 'us', tools: null, warnings: [{ kind: 'untyped-jump-table', key: '008485', text: 't', status: 'known', reason: 'r', since: '2026-12-28' }] }));
+        const w = (kind, key) => ({ kind, key, text: `${kind} ${key}`, step: 'byte-exact test' });
+        assert.deepEqual(unknownWarnings(root, 'demo', [{ region: 'us', state: 'PASS', warnings: [w('untyped-jump-table', '008485'), w('raw-cop', '01ABCD'), w('metrics', 'setback')] }, { region: 'jp', state: 'PASS', warnings: [w('note-bank', 'A')] }, { region: 'eu', state: 'PASS' }]),
+            ['us raw-cop:01ABCD: raw-cop 01ABCD', 'jp note-bank:A: note-bank A']);
+    } finally { rmSync(root, { recursive: true, force: true }); }
 });

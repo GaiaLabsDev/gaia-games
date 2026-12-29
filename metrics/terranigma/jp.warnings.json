@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "game": "terranigma",
+  "region": "jp",
+  "tools": null,
+  "warnings": [
+    {"kind":"check","key":"jp:copdef","text":"games/terranigma/regions/jp: owns copdef but has no copdef.json, so it has none (and does not take that of 'eu')","step":"npm run check terranigma","status":"known","reason":"recorded at the switch, 2026-12-28, not yet settled","since":"2026-12-28"}
+  ]
+}

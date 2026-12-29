@@ -32,11 +32,11 @@ for (const hi of [false, true]) test(`a new ${hi ? 'HiROM' : 'LoROM'} game passe
     t.after(() => { console.log = log; rmSync(root, { recursive: true, force: true }); });
     execFileSync('git', ['init', '-q'], { cwd: root });
     for (const file of ['schema', 'LICENSE', '.gitignore']) cpSync(join(ROOT, file), join(root, file), { recursive: true });
-    const { folder } = newGame(root, 'made-up', 'us', rom);
+    const { folder } = newGame(root, 'made-up', 'us', rom, { lookup: () => 'free' });
     assert.deepEqual(checkRepository(root).problems, []);
     // npm start asks for json --format when a file is not in its layout: a new region must not need that
     assert.deepEqual(layoutDifferences(join(folder, 'regions/us')), []);
-    assert.throws(() => newGame(root, 'made-up', 'us', rom), /exists already/);
+    assert.throws(() => newGame(root, 'made-up', 'us', rom, { lookup: () => 'free' }), /exists already/);
     mkdirSync(join(root, 'local'));
     writeFileSync(romPath, rom);
     console.log = () => {};
@@ -50,7 +50,7 @@ test('a second region takes over from the first, but not its vectors, and passes
     t.after(() => { console.log = log; rmSync(root, { recursive: true, force: true }); });
     execFileSync('git', ['init', '-q'], { cwd: root });
     for (const file of ['schema', 'LICENSE', '.gitignore']) cpSync(join(ROOT, file), join(root, file), { recursive: true });
-    const { folder } = newGame(root, 'made-up', 'us', us), json = file => JSON.parse(readFileSync(join(folder, file), 'utf-8'));
+    const { folder } = newGame(root, 'made-up', 'us', us, { lookup: () => 'free' }), json = file => JSON.parse(readFileSync(join(folder, file), 'utf-8'));
     // The first region is mapped by now: names in its vectors, and entry points
     writeFileSync(join(folder, 'regions/us/config.json'), JSON.stringify({ ...json('regions/us/config.json'), nativeNmi: 'NmiVector', entryPoints: [{ location: 0xffea, name: 'NmiVector' }] }));
     assert.throws(() => newRegion(root, 'made-up', 'jp', us, 'us'), /this is the ROM of us/);
@@ -74,7 +74,7 @@ test('the facts of a ROM: written next to its SHA-1, again and again, and only f
     const root = mkdtempSync(join(tmpdir(), 'gaia-new-')), rom = madeUpRom(false);
     t.after(() => rmSync(root, { recursive: true, force: true }));
     cpSync(join(ROOT, 'LICENSE'), join(root, 'LICENSE'));
-    const { folder } = newGame(root, 'made-up', 'us', rom), path = join(folder, 'game.json'), manifest = JSON.parse(readFileSync(path, 'utf-8'));
+    const { folder } = newGame(root, 'made-up', 'us', rom, { lookup: () => 'free' }), path = join(folder, 'game.json'), manifest = JSON.parse(readFileSync(path, 'utf-8'));
     const facts = manifest.regions.us.rom;
     assert.equal(facts.size, 0x40000);
     assert.equal(facts.checksumMatches, true);

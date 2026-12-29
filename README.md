@@ -28,7 +28,7 @@ A game is data only, in format version 1. The format is a **draft**: it can stil
 ```text
 games/<id>/
   game.json          format, version, SHA-1 of each ROM, credits
-  package.json       the npm package, with the same version
+  package.json       the npm package @gaialabs/<id>, with the same version
   NOTICE.md          what the license covers and what belongs to the rights holders
   regions/<region>/  the map: config, blocks, files, types, ... and names/bankNN.json
   notes/<region>/    blockNotes, partNotes, comments
@@ -76,7 +76,7 @@ Needs Node 22.18 or later.
 
 `npm start <game>` then says whether the setup is complete.
 
-To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
+To start a new game, set its ROM and run `npm run new <game> <region>`. The id is also the name of its npm package, `@gaialabs/<game>`: `npm start <game>` and `npm run new` refuse one that something else has there, the packages of gaia-kit (`core`, `view`, `analysis`, listed in `scripts/packages.mjs`) or any other package that npm has under `@gaialabs`. Offline, they only warn. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
 
 | Command | What it does |
 |---|---|
@@ -103,7 +103,8 @@ To start a new game, set its ROM and run `npm run new <game> <region>`. The [map
 | `npm run names`, `merge`, `blocks` | Change names, notes and blocks (and label types, M/X, COP definitions) from a JSON spec; same options |
 | `npm run census -- <log.cdl> --out=<spec.json>` | Turn a Mesen2 code/data log into a `blocks` spec; same options |
 | `npm run review`, `trace` | Record what you read and checked, and what an emulator ran, as evidence; same options |
-| `npm run release iog minor` | Prepare a release, see below. `-- --dry-run` changes nothing |
+| `npm run release iog` | Prepare a release with the version its milestones give, see below. `-- --dry-run` changes nothing in the end, but rewrites files while it runs |
+| `npm run release:versions` | Which version each game would get now, and why. Changes nothing |
 | `npm run release:notes` | What the changelog of the next release of each game would say, and how many commits have no note. With a game: only that one |
 | `npm run release:check` | Which packages would be published, and what keeps the others from it |
 | `npm run check` | Refuse files that must not be here, and validate the game folders. With a game: only that one |
@@ -177,18 +178,35 @@ local/terranigma/
 
 ## Release a game
 
-A tool agent of gaia-kit can write the text and propose the version: ask it to follow "Prepare a release" in [its AGENTS.md](https://github.com/GaiaLabsDev/gaia-kit/blob/main/AGENTS.md#prepare-a-release). `npm start` lists the games that are due: a region passes the byte-exact test for the first time, 5 change notes, a note older than 14 days, or a text that is ready under `## Unreleased`.
+The tools agent of gaia-kit prepares a release and runs steps 1 to 3 in a worktree of its own ("Prepare a release" in [its AGENTS.md](https://github.com/GaiaLabsDev/gaia-kit/blob/main/AGENTS.md#prepare-a-release)): `npm run release` rewrites files of the game and of the kit while it runs, also with `-- --dry-run`. User merges and approves (step 4). Mapping agents never release. `npm start` lists the games that are due: a region passes the byte-exact test for the first time, 5 change notes, a note older than 14 days, or a text that is ready under `## Unreleased`.
 
 Every game is an npm package of its own, and the version in its `game.json` and `package.json` decides: a version that is not on npm yet gets published. GitHub has no ROMs, so the test runs on your computer and GitHub checks its report.
 
 1. Commit your work on `dev`. Run `npm run release:notes <game>`: it shows what the changelog would say, from the notes that `npm run commit -- --change="<text>"` put into the commits since the last release. To say it differently, write the whole text under `## Unreleased` in `games/<game>/CHANGELOG.md` and commit that: it is then used in place of the notes. The `- Metrics` lines there do not count as text; the release moves them to `## Metrics` at the end of the file. The website shows the section of each version as [news](https://gaialabsdev.github.io/news/).
-2. `npm run release <game> patch` (or `minor`, `major`, a version, or nothing to keep the version). It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a region that passed before does not pass, nothing changes. Without a note and without a text under `## Unreleased` it stops at once; when nothing changes for users, add `-- --internal`.
+2. `npm run release <game>`. Without a step it takes the version of the rule ([Versions](#versions)) and prints why; `patch`, `minor`, `major` or a version still work, with a warning when they differ from the rule. It extracts and tests every region again, sets the version, writes the changelog and `releases/<game>.json`, and commits. If a region that passed before does not pass, nothing changes. Without a note and without a text under `## Unreleased` it stops at once; when nothing changes for users, add `-- --internal`.
 3. Push `dev` and open a pull request to `main`. The "Release check" lists what will be published.
-4. Merge. GitHub puts the package into npm's staging area. It becomes public when a maintainer approves it on npmjs.com. The Git tag and the GitHub release follow within minutes if you approve within an hour, otherwise within some hours, or at once with Actions, Tag releases, Run workflow.
+4. Merge. The workflow Publish checks the games and lists what is ready; with nothing ready it ends there. Otherwise its job `publish` waits in the GitHub environment `npm`: GitHub sends a mail, and the run shows **Review deployments**. Tick `npm` and click **Approve and deploy** (GitHub keeps it waiting for up to 30 days). The job then publishes each ready game on npm with provenance, and the Git tag and GitHub release follow in the same run. Nothing is approved on npmjs.com.
 
-The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again, without `patch`. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. A region may fail until it passed in one release (`passedSince` in the report); the changelog says so. The report is a record and not proof, so only maintainers make releases.
+   If npm refuses, the summary of the run says why and what to run. Fallback: Actions, Publish, Run workflow on `main` with `stage` sends the ready games to npm's staging area instead, to be approved on npmjs.com; Tag releases then adds the tag once a day, or at once with Run workflow.
 
-**Once per package** (maintainers): publish the first version by hand with `npm publish` in `games/<game>/`, then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --allow-stage-publish`. npm drops the connection if nothing is published within two days, so do it right before a release.
+The report holds Git's ID of the game folder, so any later change to the folder makes it invalid: run step 2 again with the version of the report (`npm run release <game> <x.y.z>`); without a step the rule gives that same version as long as no note and no milestone came in since. It also names the exact build of gaia-core. That must be the one on npm, because others cannot use the package with a build that only you have: publish gaia-core first. A region may fail until it passed in one release (`passedSince` in the report); the changelog says so. The report is a record and not proof, so only maintainers make releases.
+
+### Versions
+
+The version of a game follows its milestones, measured by `npm run commit` into `metrics/<game>/<region>.json` (`milestone.reached`), not claimed (User decision 2026-12-28). `npm run release:versions [<game>]` prints what each game would get today and why; `npm run release:notes` and the due lines of `npm start` show it too.
+
+| The game is | It gets |
+|---|---|
+| below 1.0.0 | 0.<n>.0, where n is the milestone of the base region (the one that extends no other): M3 Traced → 0.3.0, M5 Typed → 0.5.0. **1.0.0** at M9 Finished. Renamed labels: minor. Anything else with change notes: patch |
+| 1.0.0 or later (1.x means "byte-exact and usable") | **minor** for a milestone reached in any region since the last release, P1 Ported and P2 Differences of a port included, and for a new region; **major** for renamed labels (`aliases.json` lists them under `unreleased`); **patch** for anything else with change notes |
+
+**A new package name starts again.** Versions belong to a package name: a name that was never released from here starts from its milestones, whatever `game.json` says. The games were renamed from `@gaialabs/<game>-baserom` to `@gaialabs/<game>` (User decision 2026-12-29), so blazer, iog, robotrek and terranigma, which were at 1.1.0 and 0.3.0 under the old names, start again below 1.0.0 (blazer at M8: 0.8.0). A release report says which package it was made for (`package` in `releases/<game>.json`; one without it, from before the rename, the `package.json` of its commit), and only those of the current name count for the version. What passed the byte-exact test under the old name must still pass. The first changelog entry under the new name says what the package was called before.
+
+The milestones of the last release are those of the reports in its commit. A version never goes down: a game that is ahead of its milestone (0.7.0 at M6) goes on with patches until the milestone passes it. The largest step wins. When a release reached a milestone, the first line of its changelog says which, generated: "Reached M5 Typed in us."
+
+**Once per package** (maintainers): npm trusts a workflow only for a package that exists (`npm help trust`: "Package must exist"), so Publish skips a game whose `@gaialabs/<game>` npm does not have yet, and its run says so (`BY HAND`). Since the rename of 2026-12-29 that is every game. After the merge of its first release, publish that version by hand: `npm publish --access public` in `games/<game>/` of a checkout of `main`. Then, right before the next release of that game, connect it: `npm trust github @gaialabs/<game> --file publish.yml --repo GaiaLabsDev/gaia-games --env npm --allow-publish --allow-stage-publish`. npm drops a connection that has published nothing within 48 hours, so that release must then be published within 48 hours. A package has one trusted publisher: if it has one already, `npm trust list <name>` shows its id, and `npm trust revoke <name> --id=<id>` removes it first. The old packages `@gaialabs/<game>-baserom` are deprecated with a pointer to the new name, and get no versions any more.
+
+**Once per repository:** Settings, Environments, New environment `npm`: required reviewers User, deployment branches "Selected branches" with `main` only.
 
 ## What may be here
 

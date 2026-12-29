@@ -6,7 +6,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, ut
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { readIndex } from '../scripts/check.mjs';
-import { commit, commitGame, gateProblems, keepBases, lastCommit, renameProblems, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
+import { commit, commitGame, gateProblems, keepBases, keepWarnings, lastCommit, renameProblems, withParagraph, wrongSetbacks } from '../scripts/commit.mjs';
 import { BASE, baseOf, commitTruth, putResult } from '../scripts/truth.mjs';
 import { folderId, mustPass, mustPassAt } from '../scripts/results.mjs';
 import { initLocal } from '../scripts/local.mjs';
@@ -262,4 +262,24 @@ test('--renamed-from commits the deletion of the old id\'s folders with the new 
     assert.equal(git('ls-files', 'games/one', 'metrics/one').trim(), '');
     assert.match(git('status', '--porcelain'), /games\/two\/a\.json/, 'another game stays out');
     assert.match(said.join('\n'), /and the deletion of games\/one and metrics\/one/);
+}));
+
+test('a new warning refuses the commit; the baselines go into the commit with its tools, and the message counts them', () => repository(({ root, write, git }) => {
+    const entry = (key, status = 'known', reason = 'recorded at the switch') => ({ kind: 'note-bank', key, text: `partNotes ${key}`, step: 'merge --check', status, reason, since: '2026-12-28' });
+    const settled = warnings => ({ us: { next: { format: 1, game: 'one', region: 'us', tools: null, warnings }, accepted: [], fresh: [] } });
+    const log = () => {};
+    write('games/one/a.json', '2');
+    assert.throws(() => commit(root, 'one', 'm', { log, gate: () => ({ ...passed, warnings: settled([]), warningsFailed: ['us: note-bank:FadeIn'] }) }),
+        /a new warning: us: note-bank:FadeIn\. Repair it, or say why it stays: --accept-warning=note-bank:FadeIn "<why>"/);
+    let args = null;
+    const made = commit(root, 'one', 'one us: m\n\nCo-Authored-By: X <x@example.invalid>', { log, acceptWarnings: ['--accept-warning=note-bank:B', 'why'], gate: (r, id, extra) => { args = extra; return { ...passed, warnings: settled([entry('A'), entry('B', 'accepted', 'never read by the engine')]) }; } });
+    assert.deepEqual(args, ['--accept-warning=note-bank:B', 'why'], 'the acceptance goes to the gate');
+    assert.match(git('log', '-1', '--format=%B', made), /^one us: m\n\nWarnings: 2 note-bank \(\+2\)\nAccepted warning: us note-bank:B: never read by the engine\n\nCo-Authored-By: X/);
+    const kept = JSON.parse(readFileSync(join(root, 'metrics/one/us.warnings.json'), 'utf-8'));
+    assert.deepEqual(kept.tools, { core: null, analysis: null });
+    assert.ok(git('show', '--format=', '--name-only', made).includes('metrics/one/us.warnings.json'));
+    write('games/one/a.json', '3');
+    const next = commit(root, 'one', 'm', { log, gate: () => ({ ...passed, warnings: settled([entry('B', 'accepted', 'never read by the engine')]) }) });
+    assert.match(git('log', '-1', '--format=%B', next), /^m\n\nWarnings: 1 note-bank \(-1\)\n/);
+    assert.equal(keepWarnings(root, 'one', passed, {}), null, 'a gate without warnings data writes nothing');
 }));
