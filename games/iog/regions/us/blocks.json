@@ -199,7 +199,7 @@
                 "cosine_table_16bit_tail": { "start": 117141, "end": 117397, "type": "Word" }
             }
         },
-        "music_pointer_array": { "start": 117670, "end": 117760, "type": "@Binary" },
+        "music_pointer_array": { "start": 117670, "end": 117760, "type": "@Music" },
         "event_block_table": { "start": 119758, "end": 121022, "type": "event-block-def" },
         "hdma_ramp_tables": {
             "parts": {
@@ -1212,7 +1212,7 @@
     "tables": {
         "display_preset_table": { "start": 98304, "end": 98868, "type": "&display-preset" },
         "scene_warps": { "start": 98868, "end": 108894, "type": "&warp-def" },
-        "forced_walk_pan_table": { "start": 108894, "end": 109278, "type": "&Binary" },
+        "forced_walk_pan_table": { "start": 108894, "end": 109278, "type": "&pan-step" },
         "enemy_clear_reward_table": { "start": 109278, "end": 109534, "type": "Byte" },
         "walk_step_table": { "start": 109534, "end": 109552, "type": "direction-velocity" },
         "enemy_stats_table": { "start": 109552, "end": 109992, "type": "enemy-stats" },

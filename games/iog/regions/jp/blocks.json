@@ -19,7 +19,7 @@
         },
         "forced_walk_pan_table": {
             "parts": {
-                "forced_walk_pan_table": { "start": 108870, "end": 109254, "type": "&Binary" }
+                "forced_walk_pan_table": { "start": 108870, "end": 109254, "type": "&pan-step" }
             }
         },
         "enemy_clear_reward_table": {
@@ -65,7 +65,7 @@
         },
         "music_pointer_array": {
             "parts": {
-                "music_pointer_array": { "start": 117655, "end": 117745, "type": "@Binary" }
+                "music_pointer_array": { "start": 117655, "end": 117745, "type": "@Music" }
             }
         },
         "parallax_scroll_table": {

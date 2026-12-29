@@ -51,5 +51,6 @@
   "option-entry": { "types": [], "delimiter": 65535 },
   "key-entry": { "types": [ "Byte", "Byte" ], "delimiter": 255 },
   "chest-entry": { "types": [ "Byte", "Byte", "Byte", "Byte" ], "delimiter": 255 },
-  "warp-record": { "types": [ "Byte", "Word", "Word", "Byte", "Word" ] }
+  "warp-record": { "types": [ "Byte", "Word", "Word", "Byte", "Word" ] },
+  "pan-step": { "types": [ "Byte", "Byte" ], "delimiter": 0, "delimiterSize": 2 }
 }
