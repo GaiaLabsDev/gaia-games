@@ -464,7 +464,7 @@
     "since": "2026-12-28",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P1","ok":true,"now":"us is at M9 Finished, 0 name(s) mean something else in the base, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 67.1 % (4,233 of 6,311 labels)"},
       {"id":"M8","ok":false,"now":"documented 48.6 %"},
