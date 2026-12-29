@@ -3,34 +3,34 @@
   "game": "iog",
   "region": "us",
   "date": "2026-12-29",
-  "folder": "d5e3d1946f968683cfdb3ad16ea7ae36a2d18414",
+  "folder": "7eddf9e805451fc85094869248ef4f5a81e8197e",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3","size":2097152},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":2087681,"of":2097152,"binary":9112,"opaque":0,"arrays":359},
+  "mapped": {"bytes":2087890,"of":2097152,"binary":9112,"opaque":0,"arrays":150},
   "rawBlocks": {
     "min": 64,
-    "count": 6,
-    "bytes": 9292,
-    "inner": {"count":5,"bytes":6767,"refs":247}
+    "count": 5,
+    "bytes": 9083,
+    "inner": {"count":4,"bytes":6558,"refs":246}
   },
-  "verified": {"bytes":2073950,"byTrace":50331,"byReference":1974385,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":2074014,"byTrace":50331,"byReference":1974449,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1743044,
-    "of": 2087601,
-    "units": 9202,
-    "ofUnits": 13634,
+    "bytes": 1743253,
+    "of": 2087810,
+    "units": 9205,
+    "ofUnits": 13637,
     "code": {"bytes":56127,"of":161311},
-    "data": {"bytes":1686917,"of":1926290},
-    "parts": {"code":{"bytes":56127,"of":161311},"data":{"bytes":312828,"of":342785},"files":{"bytes":1374089,"of":1583505}},
+    "data": {"bytes":1687126,"of":1926499},
+    "parts": {"code":{"bytes":56127,"of":161311},"data":{"bytes":313037,"of":342994},"files":{"bytes":1374089,"of":1583505}},
     "missing": {"name":3640,"note":3861,"thinNote":358,"comments":581},
     "thin": 310,
     "onlyName": 74,
     "through": {"pieces":100,"leaves":5343,"records":1038,"texts":85,"parents":1,"fileTypes":720,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":12293,"of":13325},
+    "named": {"labels":12295,"of":13327},
     "described": {"blocks":864,"ofBlocks":864,"routines":1437,"ofRoutines":4927},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
@@ -64,7 +64,7 @@
     "shared": {"bytes":69818,"mapped":69818,"verified":69818,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":24,"unnamedRefs":0,"documented":69818},
     "sky_garden": {"bytes":65834,"mapped":65834,"verified":65747,"named":201,"of":360,"noted":3,"routines":294,"reviewed":0,"parts":63,"unnamedRefs":700,"documented":56499},
     "south_cape": {"bytes":65328,"mapped":65328,"verified":65305,"named":310,"of":330,"noted":0,"routines":162,"reviewed":0,"parts":70,"unnamedRefs":322,"documented":60633},
-    "system": {"bytes":256744,"mapped":254855,"verified":251389,"named":1609,"of":1657,"noted":1124,"routines":1207,"reviewed":0,"parts":284,"unnamedRefs":554,"documented":182484},
+    "system": {"bytes":256744,"mapped":255064,"verified":251453,"named":1611,"of":1659,"noted":1124,"routines":1207,"reviewed":0,"parts":286,"unnamedRefs":554,"documented":182693},
     "tables": {"bytes":175141,"mapped":173086,"verified":172986,"named":5780,"of":5780,"noted":0,"routines":0,"reviewed":0,"parts":48,"unnamedRefs":5933,"documented":170370},
     "thinkers": {"bytes":3210,"mapped":3210,"verified":3198,"named":63,"of":63,"noted":43,"routines":43,"reviewed":0,"parts":18,"unnamedRefs":9,"documented":2692},
     "unused": {"bytes":10081,"mapped":7556,"verified":1,"named":50,"of":164,"noted":3,"routines":120,"reviewed":0,"parts":35,"unnamedRefs":241,"documented":827},
@@ -79,6 +79,7 @@
       {"name":"cosine_table_16bit_tail","at":117141,"bytes":256},
       {"name":"dialogstring_05F8F7","at":391415,"bytes":165},
       {"name":"dialogstring_08E109","at":581897,"bytes":147},
+      {"name":"slope_unread_ramp","at":115652,"bytes":145},
       {"name":"dialogstring_08E066","at":581734,"bytes":97},
       {"name":"dialogstring_08E261","at":582241,"bytes":88},
       {"name":"dialogstring_08E615","at":583189,"bytes":87},
@@ -161,6 +162,7 @@
       {"name":"dialogstring_05F8F7","at":391415,"bytes":165,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"dialogstring_09A647","at":632391,"bytes":151,"kind":"unverified","by":"code_09A628","why":"only unverified units refer to it: code_09A628; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
       {"name":"dialogstring_08E109","at":581897,"bytes":147,"kind":"unreferenced","why":"nothing refers to it"},
+      {"name":"slope_unread_ramp","at":115652,"bytes":145,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"dialogstring_09A5A3","at":632227,"bytes":133,"kind":"unverified","by":"code_09A584","why":"only unverified units refer to it: code_09A584; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
       {"name":"dialogstring_09A6FD","at":632573,"bytes":130,"kind":"unverified","by":"code_09A6DE","why":"only unverified units refer to it: code_09A6DE; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
       {"name":"dialogstring_09A79E","at":632734,"bytes":125,"kind":"unverified","by":"code_09A77F","why":"only unverified units refer to it: code_09A77F; the chain begins at dark_rewards1: nothing refers to it","root":"dark_rewards1"},
@@ -244,22 +246,19 @@
       {"name":"code_0CEBCC","at":846796,"bytes":43,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"DiaryJoypadFilter_noref","at":782712,"bytes":42,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"RngStep_Unused","at":164423,"bytes":41,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"code_09BBCE","at":637902,"bytes":41,"kind":"unverified","by":"unused_kara_dialog","why":"only unverified units refer to it: unused_kara_dialog; unused_kara_dialog: nothing refers to it"},
-      {"name":"dialogstring_0BF0C3","at":782531,"bytes":41,"kind":"unverified","by":"DebugMenuLevel4","why":"only unverified units refer to it: DebugMenuLevel4; the chain begins at debug_man: nothing refers to it","root":"debug_man"}
+      {"name":"code_09BBCE","at":637902,"bytes":41,"kind":"unverified","by":"unused_kara_dialog","why":"only unverified units refer to it: unused_kara_dialog; unused_kara_dialog: nothing refers to it"}
     ],
     "rawBlocks": [
       {"name":"file_002380","at":9088,"bytes":3002,"type":"Unknown","kind":"binary"},
       {"name":"unknown_0CF623","at":849443,"bytes":2525,"type":"Unknown","kind":"binary"},
       {"name":"parallax_scroll_table","at":117760,"bytes":1998,"type":"&Binary","kind":"binary"},
       {"name":"radar_layout_001E00","at":7680,"bytes":1408,"type":"Unknown","kind":"binary"},
-      {"name":"slope_curve_table","at":115588,"bytes":209,"type":"Byte","kind":"array"},
       {"name":"03DF0A","at":253706,"bytes":150,"type":"Word","kind":"array"}
     ],
     "rawInner": [
       {"name":"radar_layout_001E00","at":7680,"bytes":1408,"type":"Unknown","kind":"binary","refs":171,"offsets":75,"fields":[],"stride":null},
       {"name":"file_002380","at":9088,"bytes":3002,"type":"Unknown","kind":"binary","refs":37,"offsets":19,"fields":[],"stride":90},
       {"name":"parallax_scroll_table","at":117760,"bytes":1998,"type":"&Binary","kind":"binary","refs":37,"offsets":36,"fields":[],"stride":null},
-      {"name":"slope_curve_table","at":115588,"bytes":209,"type":"Byte","kind":"array","refs":1,"offsets":1,"fields":[32],"stride":null},
       {"name":"03DF0A","at":253706,"bytes":150,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[2],"stride":null}
     ],
     "extractTypes": [
@@ -316,7 +315,8 @@
       "neg_sine_halfwave_16bit",
       "signed_cosine_table_8bit",
       "sine_table_16bit",
-      "sine_table_8bit"
+      "sine_table_8bit",
+      "slope_unread_ramp"
     ],
     "mixedFillers": [],
     "fillerChecks": [
@@ -637,8 +637,8 @@
       {"name":"filler_0BC8B8","at":772280,"bytes":2,"why":"no name of its own","refs":0}
     ]
   },
-  "unreferenced": {"places":69,"bytes":2164},
-  "unverified": {"places":413,"bytes":13731},
+  "unreferenced": {"places":70,"bytes":2309},
+  "unverified": {"places":414,"bytes":13876},
   "traces": [
     "us-boot-school.json",
     "us-scene-tour-1.json",
@@ -694,9 +694,9 @@
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"3 trace(s), 43,617 code bytes ran, 50,331 mapped bytes verified by a trace"},
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 99.5 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M5","ok":true,"now":"Mapped 99.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 99.3 %"},
-      {"id":"M7","ok":true,"now":"named 92.3 % (12,293 of 13,325 labels)"},
+      {"id":"M7","ok":true,"now":"named 92.3 % (12,295 of 13,327 labels)"},
       {"id":"M8","ok":false,"now":"documented 83.5 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],

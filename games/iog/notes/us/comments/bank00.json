@@ -14,7 +14,7 @@
     "32862": "Default max walk speed = 9 per axis",
     "32871": "Initial max HP and current HP = 8",
     "32892": "Default slope acceleration curve pointer",
-    "32901": "Deceleration curve pointer = same table + $20 (the +20 operand is hexadecimal)",
+    "32901": "Deceleration curve pointer: slope_decel_curve, the 32 bytes after slope_curve_table",
     "32904": "$09C0, $09BE, $09C4 get the same pointer; no other reference to them was found",
     "32916": "$FFFF = empty: clear the six hieroglyph plate slots $0B28-$0B32",
     "32939": "Scene $FB = boot logos (sFB_boot_logo), which hands over to the title screen $FC",

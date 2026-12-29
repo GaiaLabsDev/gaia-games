@@ -49,7 +49,9 @@
         },
         "math_lookup_tables": {
             "parts": {
-                "slope_curve_table": { "start": 115564, "end": 115773, "type": "Byte" },
+                "slope_curve_table": { "start": 115564, "end": 115596, "type": "Word" },
+                "slope_decel_curve": { "start": 115596, "end": 115628, "type": "Word" },
+                "slope_unread_ramp": { "start": 115628, "end": 115773, "type": "Byte" },
                 "sine_table_8bit": { "start": 115773, "end": 115837, "type": "Byte" },
                 "signed_cosine_table_8bit": { "start": 115837, "end": 116093, "type": "Byte" },
                 "sine_table_16bit": { "start": 116093, "end": 116349, "type": "Word" },

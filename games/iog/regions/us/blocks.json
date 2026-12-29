@@ -190,7 +190,9 @@
         "inventory_statue_slot": { "start": 53033, "end": 53134, "type": "actor-def", "scene": "inventory", "movable": true },
         "math_lookup_tables": {
             "parts": {
-                "slope_curve_table": { "start": 115588, "end": 115797, "type": "Byte" },
+                "slope_curve_table": { "start": 115588, "end": 115620, "type": "Word" },
+                "slope_decel_curve": { "start": 115620, "end": 115652, "type": "Word" },
+                "slope_unread_ramp": { "start": 115652, "end": 115797, "type": "Byte" },
                 "sine_table_8bit": { "start": 115797, "end": 115861, "type": "Byte" },
                 "signed_cosine_table_8bit": { "start": 115861, "end": 116117, "type": "Byte" },
                 "sine_table_16bit": { "start": 116117, "end": 116373, "type": "Word" },
