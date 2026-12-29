@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "8bdf5c7600e5b0000603566da0d6189a62f3a787",
+  "folder": "09dd4cbbdff2f155ba7077c27444915a1ab5eced",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"f787672e766a43a73d9bd310fcb3c2cac024b227","size":4194304},
   "stage": "setup",
@@ -228,7 +228,7 @@
     "since": "2026-12-28",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":true,"now":"eu is at M6 Linked, 0 name(s) mean something else in the base, 0 bytes disputed"},
+      {"id":"P1","ok":true,"now":"eu is at M7 Named, 0 name(s) mean something else in the base, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 3.8 % (5 of 133 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
