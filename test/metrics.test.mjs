@@ -50,6 +50,9 @@ test('Documented: in the line from format 2 on, in the history, and a drop only 
     assert.equal(metricsLine(make2(564, 250, 125)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 25.0 %');
     assert.equal(metricsLine(make2(564, 250, 250), make(564, 250)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 50.0 %', 'no change against a report of format 1');
     assert.equal(metricsLine(make2(564, 250, 250), make2(564, 250, 125)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 50.0 % (+25.0)');
+    const byPart = make2(564, 250, 250);
+    byPart.documented.parts = { code: { bytes: 100, of: 200 }, data: { bytes: 150, of: 300 }, files: { bytes: 0, of: 0 } };
+    assert.equal(metricsLine(byPart, make2(564, 250, 125)), 'Mapped 56.4 %, accuracy 44.3 %, named 25.0 %, documented 50.0 % (+25.0) (code 50.0 %, data 50.0 %, files -)', 'D1: the parts after Documented');
     assert.equal(documentedDrop(make(564, 250), make2(564, 250, 100)), null);
     assert.match(documentedDrop(make2(564, 250, 250), make2(564, 250, 100)), /from 50\.0 % to 20\.0 %/);
     const { root, put, check } = repository(t), show = path => path === 'metrics/one/us.json' ? JSON.stringify(make2(500, 250, 300)) : null;
