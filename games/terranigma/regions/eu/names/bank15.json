@@ -10,6 +10,7 @@
     "1424671": "choice_table_15BD1F",
     "1424677": "choice_table_15BD25",
     "1424683": "choice_table_15BD2B",
+    "1426680": "actor_asks_not_staying_no_refund_15C4F8",
     "1426721": "choice_table_15C521",
     "1427274": "choice_table_15C74A",
     "1427374": "choice_table_15C7AE",
@@ -29,5 +30,6 @@
     "1432475": "choice_table_15DB9B",
     "1432481": "choice_table_15DBA1",
     "1436003": "choice_table_15E963",
-    "1436281": "choice_table_15EA79"
+    "1436281": "choice_table_15EA79",
+    "1436291": "actor_accepts_refusal_15EA83"
 }

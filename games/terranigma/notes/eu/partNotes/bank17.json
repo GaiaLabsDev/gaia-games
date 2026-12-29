@@ -1,4 +1,5 @@
 {
+    "actor_admires_mill_17B755": "Dead branch back, then a script piece that shows text_17B75E.",
     "actor_header_17E03F": "Actor header of the script at code_17E044. This range was one Binary part; it holds three actor headers (here, actor_header_17E060, actor_header_17E244), their scripts and the record table word_17E226.",
     "binary_177FF5": "The last 11 bytes before $17:8000, after the last item of the half bank, ending in zeros. Nothing found reads them; leftovers of an earlier build or padding.",
     "binary_179190": "1 bytes of $D4.",
@@ -7,7 +8,6 @@
     "binary_17D425": "Four bytes (FF FF EF 3D).",
     "binary_17E5E3": "An actor header (00 00 C1 00 00), then 65816 code (LDA #$0080, STA $0026,X ...), but its JSL lands inside an instruction: data and code mixed. Not split yet.",
     "binary_17E69F": "1 bytes of $FF.",
-    "code_17B755": "Dead branch back, then a script piece that shows text_17B75E.",
     "hdma_coldata_17BC9B": "Direct HDMA table for $2132 COLDATA that COP [Cop4E] in code_17BC94 names (a line count and one byte, ending with a count of 0): colour values $87 down to $81 over 20 lines.",
     "hdma_coldata_17BCBA": "Direct HDMA tables for $2132 COLDATA that COP [Cop4E] in code_17BCAD and code_17BCFE name: this one (3 lines each, $FF down to $E0) and hdma_coldata_17BD05 (2 lines each, $EF down to $E1 and back). In hdma_coldata_17BD05 the pair A4 E0 has bit 7 of the count set, which the hardware reads as repeat mode (a new byte for each of 36 lines); the bytes after it are still laid out as pairs, so the table as stored and as read differ there.",
     "text_17B06B": "A pop-up text (Zzzz) as described at code_088CCB; the actor header after it is what a spawn_body points at.",

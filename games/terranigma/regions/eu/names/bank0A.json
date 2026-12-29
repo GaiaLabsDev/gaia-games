@@ -3,8 +3,14 @@
     "698381": "choice_table_0AA80D",
     "701961": "choice_table_0AB609",
     "706924": "choice_table_0AC96C",
+    "709811": "actor_season_growth_remark_0AD4B3",
+    "709913": "actor_found_it_first_0AD519",
+    "709954": "actor_sleep_potion_not_ready_0AD542",
+    "712120": "actor_ordinary_citizen_white_wind_0ADDB8",
     "712723": "choice_table_0AE013",
     "714956": "choice_table_0AE8CC",
     "714981": "choice_table_0AE8E5",
-    "718423": "choice_table_0AF657"
+    "718423": "choice_table_0AF657",
+    "719686": "actor_vacation_planner_0AFB46",
+    "720389": "actor_misses_the_king_0AFE05"
 }

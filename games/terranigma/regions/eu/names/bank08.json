@@ -2,7 +2,16 @@
     "560450": "choice_table_088D42",
     "561413": "choice_table_089105",
     "565859": "choice_table_08A263",
+    "570852": "actor_calls_for_help_down_08B5E4",
     "575717": "choice_table_08C8E5",
+    "580642": "debug_event_flag_menu_08DC22",
     "581345": "text_close_window",
-    "581857": "IdleWithSharedTalk"
+    "581357": "actor_protests_tough_08DEED",
+    "581457": "actor_threatens_to_tell_elder_08DF51",
+    "581565": "actor_protests_hurt_08DFBD",
+    "581657": "actor_crop_ruined_08E019",
+    "581765": "actor_protests_being_mean_08E085",
+    "581857": "IdleWithSharedTalk",
+    "581975": "actor_blocked_door_lament_08E157",
+    "582077": "actor_promises_to_restore_08E1BD"
 }

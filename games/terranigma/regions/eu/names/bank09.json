@@ -1,6 +1,11 @@
 {
+    "632156": "actor_wakes_the_hero_09A55C",
     "635830": "choice_table_09B3B6",
     "637175": "choice_table_09B8F7",
     "637181": "choice_table_09B8FD",
-    "640335": "choice_table_09C54F"
+    "638940": "actor_melon_seller_09BFDC",
+    "640200": "actor_was_given_a_seal_09C4C8",
+    "640335": "choice_table_09C54F",
+    "649350": "actor_voice_of_infant_world_09E886",
+    "651084": "actor_duty_finished_speech_09EF4C"
 }

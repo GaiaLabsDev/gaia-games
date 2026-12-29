@@ -7,7 +7,20 @@
     "765037": "choice_table_0BAC6D",
     "765080": "choice_table_0BAC98",
     "765098": "choice_table_0BACAA",
+    "769818": "actor_asks_to_stay_0BBF1A",
+    "773975": "actor_navigation_teacher_0BCF57",
+    "774020": "actor_silent_0BCF84",
     "774292": "choice_table_0BD094",
     "774947": "choice_table_0BD323",
-    "776570": "choice_table_0BD97A"
+    "776500": "actor_wakes_hero_elle_in_danger_0BD934",
+    "776570": "choice_table_0BD97A",
+    "776576": "actor_refuses_princess_quest_0BD980",
+    "776598": "actor_defends_princess_0BD996",
+    "776614": "actor_accepts_quest_0BD9A6",
+    "777755": "actor_teases_quick_yes_0BDE1B",
+    "781471": "actor_voyage_rules_0BEC9F",
+    "781654": "actor_ship_departing_0BED56",
+    "781697": "actor_columbus_navigation_0BED81",
+    "781943": "actor_sends_off_with_princess_0BEE77",
+    "782818": "actor_sights_land_0BF1E2"
 }
