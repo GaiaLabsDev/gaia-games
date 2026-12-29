@@ -157,9 +157,9 @@
                 "MusicPointerTable": { "start": 64329, "end": 64392, "type": "Address" },
                 "MagicGraphicsPointers": { "start": 64392, "end": 64416, "type": "Address" },
                 "MagicPalettePointers": { "start": 64416, "end": 64440, "type": "Address" },
-                "LevelExpThresholds": { "start": 64440, "end": 64644, "type": "Word" },
-                "SineTable": { "start": 64644, "end": 64708, "type": "Byte" },
-                "SineTableTail": { "start": 64708, "end": 64964, "type": "Byte" },
+                "LevelExpThresholds": { "start": 64440, "end": 64644, "type": "ExpThreshold" },
+                "SineTable": { "start": 64644, "end": 64708, "type": "SineRow" },
+                "SineTableTail": { "start": 64708, "end": 64964, "type": "SineRow" },
                 "CircleHalfWidths": { "start": 64964, "end": 65092, "type": "Byte" }
             }
         },
@@ -171,7 +171,7 @@
         "data_iris_and_icon_tiles": {
             "movable": true,
             "parts": {
-                "IrisFrames": { "start": 294912, "end": 295424, "type": "Binary(10)" },
+                "IrisFrames": { "start": 294912, "end": 295424, "type": "IrisMask" },
                 "IconTileRecords": { "start": 296960, "end": 297984, "type": "IconTiles" }
             }
         },
@@ -605,7 +605,7 @@
                 "se_npc_mermaid_guard_west": { "start": 1022197, "end": 1022717, "type": "Code" },
                 "se_npc_statue_arrival_hint": { "start": 1024020, "end": 1024262, "type": "Code" },
                 "se_effect_sanctuary_wave_hdma": { "start": 1025988, "end": 1026100, "type": "Code" },
-                "word_0FA834": { "start": 1026100, "end": 1026164, "type": "Word" }
+                "se_queen_room_wave_offsets": { "start": 1026100, "end": 1026164, "type": "Word" }
             }
         },
         "se_seabed_of_st_elles_actors": {
@@ -1189,7 +1189,7 @@
                 "ScaleByRatio": { "start": 66735, "end": 66941, "type": "Code" },
                 "UploadScrollStrips": { "start": 66941, "end": 67163, "type": "Code" },
                 "StepSweepRedraw": { "start": 69354, "end": 69930, "type": "Code" },
-                "SweepStepTable": { "start": 93741, "end": 94861, "type": "Byte" }
+                "SweepStepTable": { "start": 93741, "end": 94861, "type": "SweepStep" }
             }
         },
         "lib_animation": {
@@ -1265,7 +1265,7 @@
                 "ItemNameList": { "start": 85876, "end": 86758, "type": "&ASCIIString" },
                 "WeaponDescHeaderText": { "start": 87358, "end": 87410, "type": "ASCIIString" },
                 "DescriptionTextList": { "start": 87410, "end": 90412, "type": "&ASCIIString" },
-                "NameIndexCells": { "start": 90412, "end": 90540, "type": "Word" },
+                "NameIndexCells": { "start": 90412, "end": 90540, "type": "NameIndexCell" },
                 "GearStatTable": { "start": 90540, "end": 90574, "type": "Binary(11)" },
                 "WeaponMinLevelBcd": { "start": 90574, "end": 90590, "type": "Word" }
             }
