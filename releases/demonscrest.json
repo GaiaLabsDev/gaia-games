@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "game": "demonscrest",
+  "package": "@gaialabs/demonscrest",
+  "version": "0.4.0",
+  "date": "2026-12-29",
+  "folder": "1bc15450c914d646d4dfd02bede9b42960b1c1fe",
+  "core": {
+    "version": "1.2.0",
+    "build": "afbbb57416e3a331621f17a66587baab1250f898"
+  },
+  "regions": {
+    "us": {
+      "rom": "743d60ee1536b0c7c24dbb8ba39d14ed5937c0d5",
+      "result": "pass",
+      "passedSince": "0.4.0"
+    }
+  }
+}
