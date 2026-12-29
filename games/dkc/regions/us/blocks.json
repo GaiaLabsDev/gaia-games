@@ -1047,7 +1047,8 @@
         "chunk_3F8000": {
             "parts": {
                 "code_3F8000": { "start": 4161536, "end": 4161916, "type": "Code" },
-                "binary_3F817C": { "start": 4161916, "end": 4162432, "type": "Binary" },
+                "object_handler_3F817C": { "start": 4161916, "end": 4162400, "type": "object-handler" },
+                "binary_3F8360": { "start": 4162400, "end": 4162432, "type": "Binary" },
                 "code_3F8380": { "start": 4162432, "end": 4162436, "type": "Code" },
                 "binary_3F8384": { "start": 4162436, "end": 4162448, "type": "Binary" },
                 "code_3F8390": { "start": 4162448, "end": 4162452, "type": "Code" },
@@ -1055,7 +1056,10 @@
                 "code_3F83A8": { "start": 4162472, "end": 4162488, "type": "Code" },
                 "binary_3F83B8": { "start": 4162488, "end": 4162572, "type": "Binary" },
                 "code_3F840C": { "start": 4162572, "end": 4162576, "type": "Code" },
-                "binary_3F8410": { "start": 4162576, "end": 4162655, "type": "Binary" },
+                "binary_3F8410": { "start": 4162576, "end": 4162632, "type": "Binary" },
+                "code_3F8448": { "start": 4162632, "end": 4162643, "type": "Code" },
+                "code_3F8453": { "start": 4162643, "end": 4162651, "type": "Code" },
+                "code_3F845B": { "start": 4162651, "end": 4162655, "type": "Code" },
                 "code_3F845F": { "start": 4162655, "end": 4162724, "type": "Code" },
                 "code_3F84A4": { "start": 4162724, "end": 4162762, "type": "Code" },
                 "binary_3F84CA": { "start": 4162762, "end": 4162936, "type": "&Code" },
