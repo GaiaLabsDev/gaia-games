@@ -1107,6 +1107,7 @@
     "code_06DD74": "run_mode7_ending_sequence_06DD74",
     "code_06E563": "wait_for_04ca_reaches_14_06E563",
     "code_06E8B1": "clear_vram_tiles_at_7000_7100_06E8B1",
+    "code_06E974": "run_planet_history_narration_06E974",
     "code_078005": "sy_spawner_078005",
     "code_078178": "sy_scene_exit_078178",
     "code_07825D": "wait_for_button_then_branch_2_07825D",

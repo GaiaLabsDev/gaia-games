@@ -33,5 +33,6 @@
     "452660": "DmaToVramModeF1",
     "452702": "DmaToVramModeF3",
     "452756": "CopyMemoryMvn",
-    "452785": "clear_vram_tiles_at_7000_7100_06E8B1"
+    "452785": "clear_vram_tiles_at_7000_7100_06E8B1",
+    "452980": "run_planet_history_narration_06E974"
 }
