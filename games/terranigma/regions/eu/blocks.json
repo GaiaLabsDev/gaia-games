@@ -818,7 +818,7 @@
                 "reg_write_06B9E8": { "start": 440808, "end": 441038, "type": "reg_write" },
                 "code_06BACE": { "start": 441038, "end": 441162, "type": "Code" },
                 "actor_header_06BB4A": { "start": 441162, "end": 441167, "type": "actor_header" },
-                "code_06BB4F": { "start": 441167, "end": 441647, "type": "Code" },
+                "run_mode7_picture_cutscene_06BB4F": { "start": 441167, "end": 441647, "type": "Code" },
                 "fade_out_and_clear_screen_06BD2F": { "start": 441647, "end": 443357, "type": "Code" },
                 "setup_mode3_cutscene_screen_06C3DD": { "start": 443357, "end": 451277, "type": "Code" },
                 "code_06E2CD": { "start": 451277, "end": 451444, "type": "Code" },
