@@ -1,6 +1,6 @@
 # Robotrek
 
-Map of **Robotrek** (USA) and **Slap Stick** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/robotrek-baserom`.
+Map of **Robotrek** (USA) and **Slap Stick** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/robotrek`.
 
 You need your own ROM, without a 512-byte copier header.
 

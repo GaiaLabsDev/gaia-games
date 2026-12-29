@@ -28,7 +28,7 @@ A game is data only, in format version 1. The format is a **draft**: it can stil
 ```text
 games/<id>/
   game.json          format, version, SHA-1 of each ROM, credits
-  package.json       the npm package, with the same version
+  package.json       the npm package @gaialabs/<id>, with the same version
   NOTICE.md          what the license covers and what belongs to the rights holders
   regions/<region>/  the map: config, blocks, files, types, ... and names/bankNN.json
   notes/<region>/    blockNotes, partNotes, comments
@@ -202,7 +202,7 @@ The version of a game follows its milestones, measured by `npm run commit` into 
 
 The milestones of the last release are those of the reports in its commit. A version never goes down: a game that is ahead of its milestone (0.7.0 at M6) goes on with patches until the milestone passes it. The largest step wins. When a release reached a milestone, the first line of its changelog says which, generated: "Reached M5 Typed in us."
 
-**Once per package** (maintainers): publish the first version by hand with `npm publish --access public` in `games/<game>/`: npm trusts no workflow for a package it does not know, so Publish leaves a new game out. Then connect it with `npm trust github @gaialabs/<game>-baserom --file publish.yml --repo GaiaLabsDev/gaia-games --env npm --allow-publish --allow-stage-publish`. npm drops a connection that has published nothing within 48 hours, so do it right before the next release of that game, which must then be published within 48 hours. A package has one trusted publisher: if it has one already, `npm trust list <name>` shows its id, and `npm trust revoke <name> --id=<id>` removes it first.
+**Once per package** (maintainers): publish the first version by hand with `npm publish --access public` in `games/<game>/`: npm trusts no workflow for a package it does not know, so Publish leaves a new game out. Then connect it with `npm trust github @gaialabs/<game> --file publish.yml --repo GaiaLabsDev/gaia-games --env npm --allow-publish --allow-stage-publish`. npm drops a connection that has published nothing within 48 hours, so do it right before the next release of that game, which must then be published within 48 hours. A package has one trusted publisher: if it has one already, `npm trust list <name>` shows its id, and `npm trust revoke <name> --id=<id>` removes it first.
 
 **Once per repository:** Settings, Environments, New environment `npm`: required reviewers User, deployment branches "Selected branches" with `main` only.
 

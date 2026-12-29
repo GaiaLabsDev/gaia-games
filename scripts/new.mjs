@@ -141,7 +141,7 @@ export function newGame(root, id, region, rom) {
     const files = {
         'game.json': json({ format: 1, id, title, version: '0.1.0', minCore: '1.0.16', regions: { [region]: { title, sha1, rom: romFacts(rom) } }, credits: [] }),
         'package.json': json({
-            name: `@gaialabs/${id}-baserom`, version: '0.1.0', description: `Map of ${title} for GaiaLabs, as data. Contains no ROM.`, license: 'SEE LICENSE IN NOTICE.md',
+            name: `@gaialabs/${id}`, version: '0.1.0', description: `Map of ${title} for GaiaLabs, as data. Contains no ROM.`, license: 'SEE LICENSE IN NOTICE.md',
             files: ['game.json', 'regions', 'notes', 'patches', 'types', 'NOTICE.md'],
             repository: { type: 'git', url: 'git+https://github.com/GaiaLabsDev/gaia-games.git', directory: `games/${id}` },
             funding: FUNDING, publishConfig: { access: 'public' }, keywords: ['rom-hacking', 'snes'],

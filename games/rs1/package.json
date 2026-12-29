@@ -1,5 +1,5 @@
 {
-  "name": "@gaialabs/rs1-baserom",
+  "name": "@gaialabs/rs1",
   "version": "0.2.0",
   "description": "Map of Romancing Sa-Ga for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",

@@ -1,5 +1,5 @@
 {
-  "name": "@gaialabs/mariokart-baserom",
+  "name": "@gaialabs/mariokart",
   "version": "0.1.0",
   "description": "Map of Super Mario Kart for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",

@@ -1,6 +1,6 @@
 # Soul Blazer
 
-Map of **Soul Blazer** (USA) and **Soul Blader** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/blazer-baserom`.
+Map of **Soul Blazer** (USA) and **Soul Blader** (Japan) for [GaiaLabs](https://github.com/sponsors/GaiaLabsDev): what every known address of the ROM holds. Published on npm as `@gaialabs/blazer`.
 
 You need your own ROM, without a 512-byte copier header.
 

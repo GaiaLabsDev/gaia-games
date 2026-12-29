@@ -1,5 +1,5 @@
 {
-  "name": "@gaialabs/dkc-baserom",
+  "name": "@gaialabs/dkc",
   "version": "0.1.0",
   "description": "Map of Donkey Kong Country for GaiaLabs, as data. Contains no ROM.",
   "license": "SEE LICENSE IN NOTICE.md",
