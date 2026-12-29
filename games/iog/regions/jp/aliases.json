@@ -1,4 +1,10 @@
 {
+  "unreleased": {
+    "code_0ADBB6": "ActorCellChanged",
+    "conveyor_zone_0ADB94": "conveyor_zone_lists",
+    "dm41_actor_0AA4F5": "dm41_minecart_down",
+    "dm41_actor_0AA50C": "dm41_minecart_right"
+  },
   "1.1.0": {
     "actor_def_00C403": "boss_clear_reward_handler",
     "actor_def_00C735": "town_door",

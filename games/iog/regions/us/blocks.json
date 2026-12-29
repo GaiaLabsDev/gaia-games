@@ -1497,7 +1497,7 @@
             "movable": true,
             "parts": {
                 "dm_func_0ADB6B": { "start": 711531, "end": 711765, "type": "Code" },
-                "dm_sub_0ADD27": { "start": 711975, "end": 712025, "type": "Code" }
+                "ActorCellChanged": { "start": 711975, "end": 712025, "type": "Code" }
             }
         }
     },
@@ -1673,7 +1673,7 @@
             "parts": {
                 "btEA_conveyor_controller": { "start": 711765, "end": 711934, "type": "actor-def" },
                 "sc_ix_0ADCFE": { "start": 711934, "end": 711941, "type": "conveyor-index" },
-                "sc_data_0ADD05": { "start": 711941, "end": 711966, "type": "conveyor-zone" }
+                "conveyor_zone_lists": { "start": 711941, "end": 711966, "type": "conveyor-zone" }
             }
         }
     }
