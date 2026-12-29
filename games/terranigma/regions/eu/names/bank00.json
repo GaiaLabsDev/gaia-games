@@ -296,5 +296,6 @@
     "64078": "ActorLoadGraphics",
     "64101": "ActorUnpackFirst",
     "64346": "ActorUnpackSecond",
-    "64722": "ActorUploadVram"
+    "64722": "ActorUploadVram",
+    "64932": "actor_shared_tile_sources_00FDA4"
 }

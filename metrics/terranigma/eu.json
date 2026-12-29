@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-29",
-  "folder": "2f12097f0e37c9fa2f6b005be990f42302f10072",
+  "folder": "c19eda26975a1735c12e7131b2088140055ae554",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -30,14 +30,14 @@
     "onlyName": 46,
     "through": {"pieces":18,"leaves":846,"records":2013,"texts":9,"parents":907,"fileTypes":387,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":22536,"of":24929},
+    "named": {"labels":22537,"of":24929},
     "described": {"blocks":102,"ofBlocks":143,"routines":181,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22536,"of":24929,"noted":181,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28672,"documented":138296},
+    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22537,"of":24929,"noted":181,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28670,"documented":138296},
     "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":756407}
   },
   "lists": {
@@ -346,7 +346,7 @@
       {"name":"packed_3D3A52","at":4012626,"bytes":99,"type":"Packed","kind":"opaque"},
       {"name":"packed_3D3AB5","at":4012725,"bytes":98,"type":"PackedMotionTable","kind":"opaque"},
       {"name":"packed_3D3B17","at":4012823,"bytes":97,"type":"PackedMotionTable","kind":"opaque"},
-      {"name":"binary_00FDA4","at":64932,"bytes":96,"type":"@Binary","kind":"binary"},
+      {"name":"actor_shared_tile_sources_00FDA4","at":64932,"bytes":96,"type":"@Binary","kind":"binary"},
       {"name":"packed_0F1699","at":988825,"bytes":95,"type":"PackedMotionTable","kind":"opaque"},
       {"name":"binary_0FE9BD","at":1042877,"bytes":90,"type":"Binary","kind":"binary"},
       {"name":"packed_0F1756","at":989014,"bytes":89,"type":"PackedMotionTable","kind":"opaque"},
@@ -365,7 +365,7 @@
       {"name":"word_0DBC5B","at":900187,"bytes":104,"type":"Word","kind":"array","refs":2,"offsets":2,"fields":[64,66],"stride":null},
       {"name":"word_07BF53","at":507731,"bytes":128,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[64],"stride":null},
       {"name":"binary_15D55A","at":1430874,"bytes":100,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[1],"stride":null},
-      {"name":"binary_00FDA4","at":64932,"bytes":96,"type":"@Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null},
+      {"name":"actor_shared_tile_sources_00FDA4","at":64932,"bytes":96,"type":"@Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null},
       {"name":"word_06948D","at":431245,"bytes":64,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[32],"stride":null},
       {"name":"word_0694F6","at":431350,"bytes":64,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[32],"stride":null}
     ],
@@ -777,7 +777,7 @@
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
       {"id":"M5","ok":true,"now":"Mapped 99.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 93.5 %"},
-      {"id":"M7","ok":true,"now":"named 90.4 % (22,536 of 24,929 labels)"},
+      {"id":"M7","ok":true,"now":"named 90.4 % (22,537 of 24,929 labels)"},
       {"id":"M8","ok":false,"now":"documented 21.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
