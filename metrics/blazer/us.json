@@ -3,36 +3,36 @@
   "game": "blazer",
   "region": "us",
   "date": "2026-12-29",
-  "folder": "a170fe186730dc0660123a5ef5ece8a5c90d7d34",
+  "folder": "4dc0c0de4e2617bddde4efe2e3fd2e8285c02453",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":1039127,"of":1048576,"binary":7853,"opaque":0,"arrays":1580},
+  "mapped": {"bytes":1044259,"of":1048576,"binary":2721,"opaque":0,"arrays":1580},
   "rawBlocks": {
     "min": 64,
-    "count": 9,
-    "bytes": 9340,
-    "inner": {"count":8,"bytes":9276,"refs":620}
+    "count": 8,
+    "bytes": 4208,
+    "inner": {"count":7,"bytes":4144,"refs":294}
   },
-  "verified": {"bytes":1037216,"byTrace":31754,"byReference":988882,"byCheck":11959,"byReview":4621,"byTwin":0,"disputed":0},
+  "verified": {"bytes":1042340,"byTrace":31755,"byReference":994005,"byCheck":11959,"byReview":4621,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 1039042,
-    "of": 1039063,
-    "units": 6128,
-    "ofUnits": 6130,
+    "bytes": 1044174,
+    "of": 1044195,
+    "units": 6371,
+    "ofUnits": 6373,
     "code": {"bytes":89535,"of":89556},
-    "data": {"bytes":949507,"of":949507},
-    "parts": {"code":{"bytes":89535,"of":89556},"data":{"bytes":128588,"of":128588},"files":{"bytes":820919,"of":820919}},
+    "data": {"bytes":954639,"of":954639},
+    "parts": {"code":{"bytes":89535,"of":89556},"data":{"bytes":133720,"of":133720},"files":{"bytes":820919,"of":820919}},
     "missing": {"name":0,"note":0,"thinNote":2,"comments":0},
     "thin": 2,
     "onlyName": 0,
-    "through": {"pieces":709,"leaves":1085,"records":490,"texts":599,"parents":0,"fileTypes":0,"base":0},
+    "through": {"pieces":709,"leaves":1328,"records":490,"texts":599,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":6099,"of":6100},
     "described": {"blocks":134,"ofBlocks":135,"routines":3353,"ofRoutines":3353},
-    "reviewed": {"bytes":20826,"people":0,"agents":20826}
+    "reviewed": {"bytes":11622,"people":0,"agents":11622}
   },
   "agreement": null,
   "groups": {
@@ -64,7 +64,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":15166},
     "st_elles": {"bytes":15023,"mapped":14959,"verified":14959,"named":542,"of":543,"noted":452,"routines":452,"reviewed":0,"parts":78,"unnamedRefs":106,"documented":14939},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":36689},
-    "system": {"bytes":275334,"mapped":268726,"verified":267956,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":11,"parts":184,"unnamedRefs":1835,"documented":268726},
+    "system": {"bytes":275334,"mapped":273858,"verified":273080,"named":1832,"of":1832,"noted":212,"routines":212,"reviewed":10,"parts":184,"unnamedRefs":1835,"documented":273858},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":19727},
     "underground_castle": {"bytes":18711,"mapped":18711,"verified":18711,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":18711},
     "up_above": {"bytes":80998,"mapped":80998,"verified":80998,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":47,"unnamedRefs":0,"documented":80998},
@@ -79,6 +79,7 @@
       {"name":"gv_unused_fairy_exp_gift_text","at":111275,"bytes":39},
       {"name":"mc_unused_fairy_exp_gift_text","at":159852,"bytes":36},
       {"name":"gv_unused_dreaming_text","at":107769,"bytes":17},
+      {"name":"fixedcolor_06A3F4","at":435188,"bytes":8},
       {"name":"mc_unused_empty_text","at":156220,"bytes":4},
       {"name":"ExitListUnreferenced","at":46327,"bytes":1}
     ],
@@ -142,6 +143,7 @@
       {"name":"SineWaveMoverFlipX","at":1044191,"bytes":9,"kind":"unverified","by":"RunSineWaveMover","why":"only unverified units refer to it: RunSineWaveMover and 1 more; RunSineWaveMover: nothing refers to it"},
       {"name":"SineWaveMoverFlipY","at":1044238,"bytes":9,"kind":"unverified","by":"RunSineWaveMover","why":"only unverified units refer to it: RunSineWaveMover and 1 more; RunSineWaveMover: nothing refers to it"},
       {"name":"SineWaveMoverFlipXY","at":1044285,"bytes":9,"kind":"unverified","by":"RunSineWaveMover","why":"only unverified units refer to it: RunSineWaveMover and 1 more; RunSineWaveMover: nothing refers to it"},
+      {"name":"fixedcolor_06A3F4","at":435188,"bytes":8,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"gv_enemy_fly","at":1027121,"bytes":8,"kind":"partly","why":"reached, but 8 of its bytes are not, the first at 0FAC59: code after a jump or a return that no branch reaches, or data among its instructions"},
       {"name":"RunSineWaveMoverTrail","at":1044332,"bytes":8,"kind":"unverified","by":"SineWaveMoverNoFlipStep","why":"only unverified units refer to it: SineWaveMoverNoFlipStep and 3 more; the chain begins at RunSineWaveMover: nothing refers to it","root":"RunSineWaveMover"},
       {"name":"ArithmeticShiftRight","at":78350,"bytes":7,"kind":"unreferenced","why":"nothing refers to it"},
@@ -181,11 +183,9 @@
       {"name":"gv_enemy_blue_liquid_flow_up","at":1027274,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FACD1: code after a jump or a return that no branch reaches, or data among its instructions"},
       {"name":"gv_enemy_blue_liquid_flow_down","at":1027283,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FACDA: code after a jump or a return that no branch reaches, or data among its instructions"},
       {"name":"mc_enemy_mimic_lunge_anim_2B","at":1042450,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FE81B: code after a jump or a return that no branch reaches, or data among its instructions"},
-      {"name":"mc_enemy_mimic_lunge_anim_2A","at":1042461,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FE826: code after a jump or a return that no branch reaches, or data among its instructions"},
-      {"name":"mc_enemy_mimic_lunge_anim_2C","at":1042472,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FE831: code after a jump or a return that no branch reaches, or data among its instructions"}
+      {"name":"mc_enemy_mimic_lunge_anim_2A","at":1042461,"bytes":2,"kind":"partly","why":"reached, but 2 of its bytes are not, the first at 0FE826: code after a jump or a return that no branch reaches, or data among its instructions"}
     ],
     "rawBlocks": [
-      {"name":"06A3F4","at":435188,"bytes":5132,"type":"Binary","kind":"binary"},
       {"name":"SceneProfileList","at":92321,"bytes":1420,"type":"&Binary","kind":"binary"},
       {"name":"SweepStepTable","at":93741,"bytes":1120,"type":"Byte","kind":"array"},
       {"name":"ChestListPointers","at":43486,"bytes":696,"type":"&Binary","kind":"binary"},
@@ -196,7 +196,6 @@
       {"name":"word_0FA834","at":1026100,"bytes":64,"type":"Word","kind":"array"}
     ],
     "rawInner": [
-      {"name":"06A3F4","at":435188,"bytes":5132,"type":"Binary","kind":"binary","refs":326,"offsets":242,"fields":[],"stride":null},
       {"name":"SceneProfileList","at":92321,"bytes":1420,"type":"&Binary","kind":"binary","refs":111,"offsets":105,"fields":[1,2,3,4,5,6,7,11],"stride":12},
       {"name":"ChestListPointers","at":43486,"bytes":696,"type":"&Binary","kind":"binary","refs":105,"offsets":42,"fields":[1,2,3,4],"stride":null},
       {"name":"NameIndexCells","at":90412,"bytes":128,"type":"Word","kind":"array","refs":63,"offsets":63,"fields":[2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32],"stride":null},
@@ -264,8 +263,8 @@
     ],
     "onlyName": []
   },
-  "unreferenced": {"places":5,"bytes":97},
-  "unverified": {"places":103,"bytes":1911},
+  "unreferenced": {"places":6,"bytes":105},
+  "unverified": {"places":104,"bytes":1919},
   "traces": [
     "us-play.json",
     "us-warp-run-410.json",
@@ -273,7 +272,7 @@
   ],
   "reads": [
     {"trace":"us-play.json","counted":true,"bytes":508,"why":"every byte it ran is code of the map"},
-    {"trace":"us-warp-run-410.json","counted":true,"bytes":1071,"why":"every byte it ran is code of the map"},
+    {"trace":"us-warp-run-410.json","counted":true,"bytes":1072,"why":"every byte it ran is code of the map"},
     {"trace":"us-warp-run.json","counted":true,"bytes":2,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
@@ -283,7 +282,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -303,9 +302,9 @@
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: 2026-12-26/27: the rebuilt US ROM (byte-exact) and the free build boot in GaiaMesen to the title, file select, name entry and the Trial Room; the free build follows the original warp run scene for scene (67 scenes to frame 60500, local/blazer/reports/warp-runs/seq-orig-us.txt), and the move test (34 blocks moved) too."},
       {"id":"M2","ok":true,"now":"recorded 2026-12-28: local/blazer/walkthrough/research.md: the GameFAQs guide by KeyBlade999 (cited, converted in local/blazer/walkthrough), the crosswalk to ROM labels, games/blazer/docs/areas-and-scenes.md; groups.json has all 97 scenes with ids (area << 8 | scene), the boot scenes in up_above and the Grass Valley front end."},
-      {"id":"M3","ok":true,"now":"3 trace(s), 26,877 code bytes ran, 31,754 mapped bytes verified by a trace"},
+      {"id":"M3","ok":true,"now":"3 trace(s), 26,877 code bytes ran, 31,755 mapped bytes verified by a trace"},
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":true,"now":"Mapped 99.1 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M5","ok":true,"now":"Mapped 99.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 99.7 %"},
       {"id":"M7","ok":true,"now":"named 100.0 % (6,099 of 6,100 labels)"},
       {"id":"M8","ok":true,"now":"documented 100.0 %"},
