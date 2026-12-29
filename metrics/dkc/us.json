@@ -4,30 +4,31 @@
   "region": "us",
   "date": "2026-12-29",
   "folder": "7aa307561fbf9262a7dca85eb32000f852ace83e",
-  "core": {"version":"1.3.0","build":"6c828136"},
+  "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"cd606e77ab2034438e06891cd2d067dad69b4d1a","size":4194304},
   "stage": "started",
   "test": "pass",
-  "mapped": {"bytes":80937,"of":4194304,"binary":4113367,"opaque":0,"arrays":0},
+  "mapped": {"bytes":81098,"of":4194304,"binary":4113206,"opaque":0,"arrays":0},
   "rawBlocks": {
     "min": 64,
-    "count": 276,
-    "bytes": 4110504,
-    "inner": {"count":54,"bytes":136930,"refs":589}
+    "count": 274,
+    "bytes": 4110335,
+    "inner": {"count":52,"bytes":136761,"refs":582}
   },
-  "verified": {"bytes":65987,"byTrace":26952,"byReference":38955,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
+  "verified": {"bytes":66148,"byTrace":26952,"byReference":39116,"byCheck":80,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 0,
-    "of": 80857,
+    "of": 81018,
     "units": 0,
-    "ofUnits": 1187,
-    "code": {"bytes":0,"of":78029},
+    "ofUnits": 1191,
+    "code": {"bytes":0,"of":78190},
     "data": {"bytes":0,"of":2828},
-    "missing": {"name":1187,"note":1187,"thinNote":0,"comments":507},
+    "parts": {"code":{"bytes":0,"of":78190},"data":{"bytes":0,"of":2828},"files":{"bytes":0,"of":0}},
+    "missing": {"name":1191,"note":1191,"thinNote":0,"comments":509},
     "thin": 0,
     "onlyName": 0,
-    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0},
+    "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":0,"of":1664},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1163},
@@ -35,7 +36,7 @@
   },
   "agreement": null,
   "groups": {
-    "system": {"bytes":4194224,"mapped":80857,"verified":65907,"named":0,"of":1664,"noted":0,"routines":1163,"reviewed":0,"parts":703,"unnamedRefs":4440,"documented":0}
+    "system": {"bytes":4194224,"mapped":81018,"verified":66068,"named":0,"of":1664,"noted":0,"routines":1163,"reviewed":0,"parts":703,"unnamedRefs":4440,"documented":0}
   },
   "lists": {
     "disputed": [],
@@ -264,7 +265,6 @@
       {"name":"01E000","at":122880,"bytes":1412,"type":"Binary","kind":"binary","refs":6,"offsets":5,"fields":[62,65,68,316,368],"stride":null},
       {"name":"binary_39A994","at":3778964,"bytes":899,"type":"Binary","kind":"binary","refs":6,"offsets":4,"fields":[1,3,4,5],"stride":null},
       {"name":"binary_01CEA5","at":118437,"bytes":250,"type":"Binary","kind":"binary","refs":6,"offsets":5,"fields":[16,47,93,218,234],"stride":null},
-      {"name":"38A141","at":3711297,"bytes":91,"type":"Binary","kind":"binary","refs":6,"offsets":3,"fields":[],"stride":null},
       {"name":"3CC2A6","at":3981990,"bytes":7798,"type":"Binary","kind":"binary","refs":5,"offsets":1,"fields":[18],"stride":null},
       {"name":"3CF474","at":3994740,"bytes":181,"type":"Binary","kind":"binary","refs":5,"offsets":1,"fields":[7],"stride":null},
       {"name":"3CF900","at":3995904,"bytes":1792,"type":"Binary","kind":"binary","refs":4,"offsets":2,"fields":[123,379],"stride":null},
@@ -302,8 +302,13 @@
       {"name":"3998BB","at":3774651,"bytes":242,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[47],"stride":null},
       {"name":"3CF400","at":3994624,"bytes":116,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[18],"stride":null},
       {"name":"binary_0AB15E","at":700766,"bytes":81,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null},
-      {"name":"019322","at":103202,"bytes":78,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[],"stride":null},
       {"name":"binary_009C5D","at":40029,"bytes":64,"type":"Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null}
+    ],
+    "extractTypes": [
+      {"name":"code_019326","at":103206,"end":103280,"type":"Code"},
+      {"name":"code_38A145","at":3711301,"end":3711339,"type":"Code"},
+      {"name":"code_38A16B","at":3711339,"end":3711367,"type":"Code"},
+      {"name":"code_38A187","at":3711367,"end":3711388,"type":"Code"}
     ],
     "mixedFillers": [],
     "undocumented": [
@@ -497,7 +502,7 @@
       {"id":"M3","ok":true,"now":"1 trace(s), 26,946 code bytes ran, 26,952 mapped bytes verified by a trace"},
       {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
       {"id":"M5","ok":false,"now":"Mapped 1.9 %, 0 bytes disputed, wrong not counted"},
-      {"id":"M6","ok":false,"now":"accuracy 81.5 %"},
+      {"id":"M6","ok":false,"now":"accuracy 81.6 %"},
       {"id":"M7","ok":false,"now":"named 0.0 % (0 of 1,664 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
