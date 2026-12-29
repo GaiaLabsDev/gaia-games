@@ -108,7 +108,7 @@ test('a package name that was never released starts again from its milestones, a
     // A report from before 2026-12-29 has no `package`: the package.json of its commit names it
     write('releases/demo.json', { format: 1, game: 'demo', version: '1.1.0', regions: { us: { rom: ROM, result: 'pass', passedSince: '1.0.0' }, jp: { rom: ROM, result: 'pass', passedSince: '1.1.0' } } });
     const old = commit('Release demo 1.1.0');
-    git('tag', 'demo-v0.8.0', old);   // as if the old package had had that version too
+    git('tag', 'demo@0.8.0', old);   // as if the old package had had that version too
     assert.deepEqual(versionLines(root, ['demo']), ['demo 1.1.0: no change notes, no milestone reached, no release']);
 
     write('games/demo/package.json', { name: '@x/demo', version: '1.1.0' });
@@ -135,8 +135,8 @@ test('a package name that was never released starts again from its milestones, a
     const calls = [], said = [], github = (_root, args) => { if (args[1] === 'list') return '[]'; calls.push(args[2]); };
     assert.equal(await tag(root, { versionsOf: name => (name === '@x/demo' ? ['0.8.0'] : ['1.1.0']), github, log: text => said.push(text) }), false);
     assert.deepEqual(calls, []);
-    assert.match(said.join('\n'), /The tag demo-v0\.8\.0 is there already, on another commit than the release of @x\/demo 0\.8\.0/);
-    git('tag', '-d', 'demo-v0.8.0');
+    assert.match(said.join('\n'), /The tag demo@0\.8\.0 is there already, on another commit than the release of @x\/demo 0\.8\.0/);
+    git('tag', '-d', 'demo@0.8.0');
     assert.equal(await tag(root, { versionsOf: name => (name === '@x/demo' ? ['0.8.0'] : ['1.1.0']), github, log: text => said.push(text) }), true);
-    assert.deepEqual(calls, ['demo-v0.8.0']);
+    assert.deepEqual(calls, ['demo@0.8.0']);
 });
