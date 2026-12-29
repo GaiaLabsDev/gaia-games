@@ -28,10 +28,11 @@ function repository(t) {
 test('a report counts only for the folder, version and ROMs it was made with', async t => {
     const { root, write, git, manifest, report, state } = repository(t);
     assert.equal((await state()).state, 'waiting');
+    assert.match((await state([])).notes.at(-1), /^npm has no @x\/demo yet, and trusts no workflow for it\. Its first version, once released, User publishes by hand/);
     report();
     assert.deepEqual([(await state()).state, (await state()).notes], ['ready', ['jp does not pass the byte-exact test yet']]);
     assert.equal((await state(['1.0.0', '1.1.0'])).state, 'published');
-    assert.match((await state([])).notes.join(), /first version by hand .*npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
+    assert.match((await state([])).notes.join(), /^jp does not pass the byte-exact test yet,skipped by Publish: npm has no @x\/demo yet, and trusts no workflow for it\. User publishes this version by hand: npm publish --access public in games\/demo of main\. Right before the release after that: npm trust github @x\/demo --file publish\.yml --repo GaiaLabsDev\/gaia-games --env npm --allow-publish.*within 48 hours/);
     assert.equal((await state(['1.0.0'], { coreProblem: async () => 'other build' })).state, 'blocked');
 
     // The ID is the one that Git gives the folder in a commit, and the user's index is left alone

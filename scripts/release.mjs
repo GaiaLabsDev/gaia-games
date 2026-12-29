@@ -136,6 +136,12 @@ async function checkCore(root, { game, core, regions }, cache) {
     return null;
 }
 
+/**
+ * The note for a package that npm does not know yet. npm trusts a workflow only for a package that exists ("Package must
+ * exist", npm help trust), so Publish skips it, and User publishes its first version by hand.
+ */
+export const firstByHand = (id, name, ready) => `${ready ? 'skipped by Publish: ' : ''}npm has no ${name} yet, and trusts no workflow for it. ${ready ? 'User publishes this version by hand' : 'Its first version, once released, User publishes by hand'}: npm publish --access public in games/${id} of main. Right before the release after that: npm trust github ${name} --file publish.yml --repo ${REPO} --env npm --allow-publish --allow-stage-publish (npm drops a connection that publishes nothing within 48 hours)`;
+
 /** state: `published`, `ready`, `blocked` (a report that no longer fits), `waiting` (no report: nobody asked for a release) */
 export async function releaseStates(root, { versionsOf = npmVersions, coreProblem, base } = {}) {
     const states = [];
@@ -152,7 +158,7 @@ export async function releaseStates(root, { versionsOf = npmVersions, coreProble
             state.state = !state.notes.length ? 'ready' : report && reportName(root, id, report) === name ? 'blocked' : 'waiting';
             const failing = state.state === 'ready' ? Object.entries(readJson(join(root, reportPath(id))).regions).filter(([, r]) => r.result !== 'pass').map(([r]) => r) : [];
             if (failing.length) state.notes.push(`${failing.join(', ')} does not pass the byte-exact test yet`);
-            if (state.state === 'ready' && state.isNew) state.notes.push(`not on npm yet: User publishes the first version by hand (npm publish --access public in games/${id}), and right before its next release runs npm trust github ${name} --file publish.yml --repo ${REPO} --env npm --allow-publish --allow-stage-publish: npm drops a connection that publishes nothing within 48 hours`);
+            if (state.isNew) state.notes.push(firstByHand(id, name, state.state === 'ready'));
         }
         states.push(state);
     }
@@ -170,7 +176,7 @@ export function refusal(output, name, command = 'publish') {
     return `npm refused it: ${reason || 'see the log'}${login}`;
 }
 
-export const WORDS = { published: 'on npm', ready: 'READY', sent: 'PUBLISHED', staged: 'STAGED', blocked: 'NOT READY', waiting: 'no release', failed: 'FAILED' };
+export const WORDS = { published: 'on npm', ready: 'READY', byHand: 'BY HAND', sent: 'PUBLISHED', staged: 'STAGED', blocked: 'NOT READY', waiting: 'no release', failed: 'FAILED' };
 
 /**
  * Sends each ready game to npm, except a new one (isNew), whose first version User publishes by hand. `publish` makes it
@@ -197,9 +203,10 @@ async function check(root, command) {
         if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `ready=${states.filter(s => s.state === 'ready' && !s.isNew).map(s => s.id).join(' ')}\n`);
         if (command !== 'check') send(root, states, command);
         if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `published=${states.filter(s => s.state === 'sent').map(s => `${s.name}@${s.version}`).join(',')}\n`);
-        for (const s of states) console.log(`${WORDS[s.state].padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
+        const word = s => (s.state === 'ready' && s.isNew ? WORDS.byHand : WORDS[s.state]);
+        for (const s of states) console.log(`${word(s).padEnd(10)} ${s.name}@${s.version}${s.notes.map(n => `\n             ${n}`).join('')}`);
         if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${WORDS[s.state]} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
+            `| Package | Version | | |\n|---|---|---|---|\n${states.map(s => `| ${s.name} | ${s.version} | ${word(s)} | ${s.notes.join('<br>').replaceAll('|', '\\|')} |`).join('\n')}\n`);
         return !states.some(s => ['blocked', 'failed'].includes(s.state));
     } finally { for (const folder of cache.get('folders') ?? []) rmSync(folder, { recursive: true, force: true }); }
 }
