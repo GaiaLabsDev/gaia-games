@@ -3,7 +3,7 @@
   "game": "brainlord",
   "region": "jp",
   "date": "2026-12-29",
-  "folder": "c8bdbdb250b0ab8cad80eebdc42e7787ede0840d",
+  "folder": "03e293f2c45737e820f7fcce648379b469c6ea64",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"fa656abd8de72e139d2634dff5fb790949421b41","size":1572864},
   "stage": "started",
@@ -521,17 +521,17 @@
   ],
   "milestone": {
     "ladder": "port",
-    "reached": "P1",
-    "next": "P2",
-    "since": "2026-12-28",
+    "reached": "M7",
+    "next": "M8",
+    "since": "2026-12-29",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
       {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base, 0 bytes disputed"},
-      {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
+      {"id":"P2","ok":true,"now":"recorded 2026-12-29: games/brainlord/docs/us-jp-differences.md updated after reading the 112 similar and the missing parts of port (2026-12-29)"},
       {"id":"M7","ok":true,"now":"named 98.1 % (10,307 of 10,505 labels)"},
       {"id":"M8","ok":false,"now":"documented 85.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
-    "evidence": {}
+    "evidence": {"differences":{"date":"2026-12-29","evidence":"games/brainlord/docs/us-jp-differences.md updated after reading the 112 similar and the missing parts of port (2026-12-29)"}}
   }
 }
