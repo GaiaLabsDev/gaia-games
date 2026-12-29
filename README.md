@@ -76,7 +76,7 @@ Needs Node 22.18 or later.
 
 `npm start <game>` then says whether the setup is complete.
 
-To start a new game, set its ROM and run `npm run new <game> <region>`. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
+To start a new game, set its ROM and run `npm run new <game> <region>`. The id is also the name of its npm package, `@gaialabs/<game>`: `npm start <game>` and `npm run new` refuse one that something else has there, the packages of gaia-kit (`core`, `view`, `analysis`, listed in `scripts/packages.mjs`) or any other package that npm has under `@gaialabs`. Offline, they only warn. The [mapping guide](https://github.com/GaiaLabsDev/gaia-kit/blob/main/packages/core/docs/rom-mapping/README.md) goes on from there.
 
 | Command | What it does |
 |---|---|

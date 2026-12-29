@@ -20,6 +20,7 @@ import { migratePlan, PLAN, planState, portSection, writeNewPlans } from './plan
 import { HEADINGS } from './plans.mjs';
 import { firmwareHint, headerOf, SERVER_CHECK, serverEntry } from './setup.mjs';
 import * as analysis from '@gaialabs/analysis';
+import { nameClash, npmHas, packageName } from './packages.mjs';
 import { testAndMeasure, writeReport } from './metrics.mjs';
 
 const PAGE = 0x8000;
@@ -133,15 +134,19 @@ export function writeFacts(root, id, region, rom) {
     writeFileSync(path, out);
 }
 
-export function newGame(root, id, region, rom) {
+/** A new game folder: { folder, title, header, lost, warning }. It refuses an id whose package name belongs to something else
+ * under @gaialabs (packages.mjs); `warning` says when npm could not be asked. `lookup` is for tests */
+export function newGame(root, id, region, rom, { lookup } = {}) {
     checkNames(id, region);
     const folder = join(root, 'games', id);
     if (existsSync(folder)) throw new Error(`games/${id} exists already`);
+    const { clash, warning } = nameClash(root, id, { lookup });
+    if (clash) throw new Error(clash);
     const { config, header, lost } = readHeader(rom), title = config.gameTitle, sha1 = sha1Of(rom);
     const files = {
         'game.json': json({ format: 1, id, title, version: '0.1.0', minCore: '1.0.16', regions: { [region]: { title, sha1, rom: romFacts(rom) } }, credits: [] }),
         'package.json': json({
-            name: `@gaialabs/${id}`, version: '0.1.0', description: `Map of ${title} for GaiaLabs, as data. Contains no ROM.`, license: 'SEE LICENSE IN NOTICE.md',
+            name: packageName(id), version: '0.1.0', description: `Map of ${title} for GaiaLabs, as data. Contains no ROM.`, license: 'SEE LICENSE IN NOTICE.md',
             files: ['game.json', 'regions', 'notes', 'patches', 'types', 'NOTICE.md'],
             repository: { type: 'git', url: 'git+https://github.com/GaiaLabsDev/gaia-games.git', directory: `games/${id}` },
             funding: FUNDING, publishConfig: { access: 'public' }, keywords: ['rom-hacking', 'snes'],
@@ -154,7 +159,7 @@ export function newGame(root, id, region, rom) {
     };
     for (const [file, text] of Object.entries(files)) { mkdirSync(dirname(join(folder, file)), { recursive: true }); writeFileSync(join(folder, file), file.startsWith('regions/') ? inLayout(basename(file), text) : text); }
     copyFileSync(join(root, 'LICENSE'), join(folder, 'LICENSE'));
-    return { folder, title, header, lost };
+    return { folder, title, header, lost, warning };
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
@@ -173,13 +178,17 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
             process.exit(0);
         }
         checkNames(id, region);
+        // A new id first: its npm name must be free before anything else is asked for. npm is asked once
+        const answers = {}, lookup = name => (answers[name] ??= npmHas(name));
+        if (!existsSync(join(root, 'games', id, 'game.json'))) { const { clash } = nameClash(root, id, { lookup }); if (clash) throw new Error(clash); }
         const variable = `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase(), path = process.env[variable];
         if (!path) throw new Error(`set ${variable} in .env.local to the path of your ROM`);
         const rom = readFileSync(path), known = existsSync(join(root, 'games', id, 'game.json'));
         if (args.includes('--facts')) { writeFacts(root, id, region, rom); console.log(`Wrote the facts of the ROM to games/${id}/game.json`); }
         else {
             if (!known && base !== undefined) throw new Error(`there is no games/${id} yet, so ${region} cannot extend ${base}`);
-            const { title, header, lost } = known ? newRegion(root, id, region, rom, base) : newGame(root, id, region, rom);
+            const { title, header, lost, warning } = known ? newRegion(root, id, region, rom, base) : newGame(root, id, region, rom, { lookup });
+            if (warning) console.log(`Warning: ${warning}`);
             const local = initLocal(root, id) ? `\nlocal/${id}/ is a Git repository of its own for your plans and scripts (no remote).` : '';
             const manifest = JSON.parse(readFileSync(join(root, 'games', id, 'game.json'), 'utf-8')), plans = localDir(root, id);
             const wrote = writeNewPlans(plans, { id, title, regions: manifest.regions, thresholds, headings: Object.fromEntries(Object.entries(HEADINGS).map(([k, v]) => [`plans/${k === 'request' ? 'requests' : k === 'message' ? 'messages' : 'feedback'}.md`, v])) });

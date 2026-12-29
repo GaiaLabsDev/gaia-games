@@ -12,6 +12,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
+import { packageName, RESERVED } from './packages.mjs';
 import { span } from './timings.mjs';
 
 const MAX_SIZE = 2 * 1024 * 1024;
@@ -209,7 +210,8 @@ function gameProblems(game, read, paths) {
     let manifest, pkg;
     try { manifest = JSON.parse(read(`${game}/game.json`)); pkg = JSON.parse(read(`${game}/package.json`)); } catch { return problems; }   // reported as invalid JSON
     if (game !== `games/${manifest.id}`) bad('game.json', `id is '${manifest.id}', which is not the folder name`);
-    if (pkg.name !== `@gaialabs/${manifest.id}`) bad('package.json', `name is '${pkg.name}': a game is published as @gaialabs/${manifest.id}, named by its id`);
+    if (pkg.name !== packageName(manifest.id)) bad('package.json', `name is '${pkg.name}': a game is published as ${packageName(manifest.id)}, named by its id`);
+    if (RESERVED.includes(manifest.id)) bad('game.json', `id '${manifest.id}' is the name of a package of gaia-kit (@gaialabs/${manifest.id}): choose another id`);
     if (pkg.version !== manifest.version) bad('package.json', `version ${pkg.version} differs from ${manifest.version} in game.json`);
     for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies', 'scripts', 'main', 'bin']) if (pkg[key]) bad('package.json', `must not have ${key}: the package is data`);
     if (!Array.isArray(pkg.files)) bad('package.json', "needs 'files'");

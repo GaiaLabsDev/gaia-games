@@ -129,7 +129,7 @@ export function newGameSteps(id, candidate) {
     const pad = command => command.padEnd(Math.max(command.length + 2, 34));
     const region = candidate?.region ?? '<region>';
     return [
-        '1. Choose the id now: lower case, the one the project will keep (a rename later costs commits by hand)',
+        '1. Choose the id now: lower case, the one the project will keep (a rename later costs commits by hand). It is also the npm name, @gaialabs/<id>',
         `2. ${candidate ? `Add the ROM line above to .env.local: ${romVariable(id, region)}=${candidate.path}` : `Ask User for the ROM, and add ${romVariable(id, '<REGION>')}=<path> to .env.local`}`,
         `3. ${pad(`npm run new ${id} ${region}`)}games/${id}, local/${id} (plan, requests, feedback, messages, mesen folders), first byte-exact test`,
         `4. ${pad(`npm start ${id}`)}checks the setup again and names your milestone: M0 Set up`,

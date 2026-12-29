@@ -21,6 +21,7 @@ import { countsOf, readBaseline, unsettled } from './warnings.mjs';
 import { readRuns, slowerGateLine } from './timings.mjs';
 import { describeTool, toolBuilds, toolState } from './tools.mjs';
 import { PLAN, planMilestones, planState } from './plan.mjs';
+import { nameClash, packageName } from './packages.mjs';
 import { milestoneFor } from './milestone.mjs';
 import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, serverEntry, versions } from './setup.mjs';
 
@@ -185,11 +186,18 @@ export function checkLines(checks) {
  * M0 for an id with no games/<id>: the environment, the ROM candidates next to the other ROMs, the Mesen server entry,
  * and the steps to make the game. Writes nothing
  */
-export function newGameSetup(root, id, env = process.env) {
+export function newGameSetup(root, id, env = process.env, { lookup } = {}) {
     const out = [`Setup for a new game: ${id} (there is no games/${id} yet)`], checks = setupChecks(root, [], env);
     const add = (ok, text, fix, more) => checks.push({ ok, text, fix, more }), info = (text, more) => checks.push({ ok: true, info: true, text, more });
     checks[0] = { ...checks[0], text: versions(env) };
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) add(false, `"${id}" is no id: small letters, digits and - only`, `choose another id, such as ${id.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
+    else {
+        // The id is also the npm name of the game, @gaialabs/<id>: it must not be one that something else has there
+        const { clash, warning } = nameClash(root, id, { lookup });
+        if (clash) add(false, `The id ${id}: ${clash}`, `choose another id; npm run new refuses this one`);
+        else if (warning) info(`The id ${id}: ${warning}`);
+        else add(true, `The id ${id}: ${packageName(id)} is free on npm`);
+    }
     const set = Object.entries(env).filter(([key, value]) => key.startsWith(`${romVariable(id, '')}`) && value);
     let candidate = null;
     if (set.length) for (const [key, value] of set) {
