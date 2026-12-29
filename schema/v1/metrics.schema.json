@@ -802,6 +802,40 @@
             "additionalProperties": false
           }
         },
+        "extractTypes": {
+          "type": "array",
+          "description": "Every range the extract reads with another type than blocks.json and types.json give: a routine inside a data entry of types.json, the target of a member type inside Binary. It counts as a types.json entry of that type. Mapped needs it without the extract",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "end",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        },
         "explainedArrays": {
           "type": "array",
           "description": "Every bare array of rawBlocks.min bytes or more that counts as mapped: a name of its own, a note above the floor, nothing read inside it. Mapped needs it without the extract",
