@@ -2,6 +2,7 @@
 // one region); this keeps the results in metrics/ and compares them, because GitHub has no ROM to measure with.
 //
 //   npm run metrics <game> [<region>] [-- --top=N]   test and measure, show the places to work on. Writes nothing
+//   npm run metrics <game> [<region>] -- --unnamed   also list the labels Named counts as unnamed, by part (brainlord-F18)
 //   npm run metrics <game> [<region>] -- --write     also writes the reports. `npm run commit` does that by itself
 //   npm run metrics <game> [<region>] -- --json=<file>  also writes the report of each region to <file>, as --write
 //        would keep it (gaia-analysis keeps the first 100 entries of each list there); for more than
@@ -152,12 +153,12 @@ const analysis = root => join(root, 'node_modules/@gaialabs/analysis/dist/cli.mj
  * Measures the extract that `npm test` just made. { report, out } or { report: null, why, out }. `tools`: the repository
  * whose node_modules has the tools, when `root` is another one (a made-up game of a test)
  */
-export function measure(root, id, region, { test, top, tools = root, sanity = null } = {}) {
+export function measure(root, id, region, { test, top, unnamed = false, tools = root, sanity = null } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), json = join(dir, 'report.json'), counts = join(dir, 'sanity.json');
     // the counts of audit --sanity settle M4 and M5 of the milestone; tools without milestones do not know the option
     const withSanity = sanity && api.sanityFacts ? (writeFileSync(counts, JSON.stringify(sanity)), [`--sanity=${counts}`]) : [];
     try {
-        const run = span('analysis metrics', () => spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : []), ...withSanity], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
+        const run = span('analysis metrics', () => spawnSync(process.execPath, [analysis(tools), 'metrics', `--game=${id}`, `--region=${region}`, `--json=${json}`, ...(test ? [`--test=${test}`] : []), ...(top ? [`--top=${top}`] : []), ...(unnamed ? ['--unnamed'] : []), ...withSanity], { cwd: root, encoding: 'utf-8', maxBuffer: 1 << 28, env: childEnv() }), { region });
         const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
         if (run.status !== 0 || !existsSync(json)) return { report: null, out, why: /Unknown command|Cannot find module/i.test(out) ? 'these tools do not have it yet' : /is missing|is incomplete|no \.asm files/.test(out) ? 'no complete extract' : null };
         const { core } = span('tool state', () => toolState(tools));
@@ -180,7 +181,7 @@ const regionsToMeasure = (root, id, only) => Object.keys(readJson(join(root, 'ga
  * Runs the byte-exact test, which extracts, and measures. Regions in the order of game.json: the main one comes first.
  * `json`: a file (absolute, or relative to `root`) to write each report to as well, see jsonFor
  */
-export function testAndMeasure(root, id, only, { top, quiet = false, json = null } = {}) {
+export function testAndMeasure(root, id, only, { top, unnamed = false, quiet = false, json = null } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'gaia-metrics-')), reports = [];
     try {
         const regions = regionsToMeasure(root, id, only);
@@ -189,7 +190,7 @@ export function testAndMeasure(root, id, only, { top, quiet = false, json = null
             const state = readJson(file)?.[0]?.state;
             if (!state) throw new Error(`${id} ${region}: the byte-exact test did not run\n${run.stdout}${run.stderr}`);
             // the counts of audit --sanity of the last commit: npm run metrics does not count them again
-            const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top, sanity: lastSanity(root, id, region) });
+            const { report, out } = measure(root, id, region, { test: state === 'PASS' ? 'pass' : 'fail', top, unnamed, sanity: lastSanity(root, id, region) });
             if (!report) throw new Error(`${id} ${region}: ${out.trim()}${state === 'PASS' ? '' : `\nThe byte-exact test before it: ${`${run.stdout}${run.stderr}`.trim().split('\n').at(-1)}`}`);
             if (!quiet) console.log(`${out.trimEnd()}\n  Byte-exact test: ${state}`);
             if (json) {
@@ -293,9 +294,9 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         else if (command === 'run' && id && existsSync(join(root, 'games', id, 'game.json'))) {
             // npm runs this in the repository: a relative --json is taken from where the command was typed
             const json = args.find(a => a.startsWith('--json='))?.slice(7) || null;
-            const reports = testAndMeasure(root, id, region, { top: args.find(a => a.startsWith('--top='))?.slice(6), json: json && resolve(process.env.INIT_CWD ?? process.cwd(), json) });
+            const reports = testAndMeasure(root, id, region, { top: args.find(a => a.startsWith('--top='))?.slice(6), unnamed: args.includes('--unnamed'), json: json && resolve(process.env.INIT_CWD ?? process.cwd(), json) });
             if (args.includes('--write')) for (const { region: lost } of reports.filter(r => r.test !== 'pass' && mustPass(root, id, r.region))) throw new Error(`nothing written: ${id} ${lost} does not pass the byte-exact test, and did before. Repair the map, then measure again`);
             if (args.includes('--write')) for (const report of reports) { writeReport(root, report); console.log(`Wrote ${reportPath(id, report.region)}`); }
-        } else throw new Error('usage: npm run metrics <game> [<region>] [-- --write --top=N --json=<file>], npm run metrics:check');
+        } else throw new Error('usage: npm run metrics <game> [<region>] [-- --write --top=N --unnamed --json=<file>], npm run metrics:check');
     } catch (error) { console.error(`Error: ${error.message}`); process.exitCode = 1; }
 }
