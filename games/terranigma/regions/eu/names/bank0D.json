@@ -12,7 +12,7 @@
     "891406": "LoadGfxSetPalettes",
     "893414": "clamp_camera_position_0DA1E6",
     "895531": "split_palette_colour_channels_0DAA2B",
-    "896055": "actor_header_fb_0DAC37",
+    "896055": "idle_actor_header_0DAC37",
     "896061": "follow_target_position_0DAC3D",
     "897116": "data_span_entries_0DB05C",
     "897753": "distance_from_deltas_0DB2D9",

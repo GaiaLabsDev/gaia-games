@@ -1,4 +1,4 @@
 {
     "actor_spawn_lists_03": "Actor spawn lists, second table: ActorSpawnLists03 (1,110 pointers by scene index) and its spawn_list records, used for a scene whose entry in ActorSpawnLists02 is 0. Same format as bank $02.",
-    "filler_03F942": "1,726 bytes from byte_03F941 to the end of bank 03: 9 bytes that repeat the tail of the last actor_gfx record (04 02 08 30 30 10 5B 1E C7), then zeros with 99 scattered bytes, noise like the other bank ends. Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (the reads stop at 03:F941); no pointer into 03:F942-FFFF and no reader found in the code."
+    "filler_03F942": "1,726 bytes from byte_after_actor_gfx_records_03F941 to the end of bank 03: 9 bytes that repeat the tail of the last actor_gfx record (04 02 08 30 30 10 5B 1E C7), then zeros with 99 scattered bytes, noise like the other bank ends. Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (the reads stop at 03:F941); no pointer into 03:F942-FFFF and no reader found in the code."
 }

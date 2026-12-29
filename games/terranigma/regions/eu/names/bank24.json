@@ -1,5 +1,6 @@
 {
     "2408448": "sprite_anim_table_24C000",
     "2408590": "sprite_anim_steps_24C08E",
-    "2424775": "motion_table_24FFC7"
+    "2424775": "motion_table_24FFC7",
+    "2424791": "word_before_motion_steps_24FFD7"
 }

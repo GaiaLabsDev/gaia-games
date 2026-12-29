@@ -1,6 +1,6 @@
 {
     "binary_1A0B29": "183 zero bytes after map_flag_patch_bytes, up to the table at 1A0BE0: no scene_flag_entry points here.",
-    "chunk_1A8000": "Not read yet. Its Binary parts, by how the bytes look:\nword_1A8000 (32768 bytes): no table head; most common bytes $00 (19 %) and $2E.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
+    "chunk_1A8000": "Not read yet. Its Binary parts, by how the bytes look:\nfirst_map_script_number_1A8000 (32768 bytes): no table head; most common bytes $00 (19 %) and $2E.\nA search for long pointers to these parts finds only operand bytes, so the readers compute the bank. Settle: GaiaMesen's access summary on the range while the game uses it, or the files next to it in files.json.",
     "filler_1A5E00": "Checked filler: eu-full-play.json, eu-warp-play.json, eu-boot-newgame.json show no run and no read of it (boot and new game, a warp to every scene with map metadata, random pad input in each). No label or pointer in the extracted code refers into it.",
     "map_flag_patches": "Map flag patches: MapFlagPatchLists (257 offsets from the table's own start) and the scene_flag_entry lists they lead to, with the bytes those entries copy. Read by MapFlagPatches in bank $0D.\nThe Binary part after the lists has not been read."
 }

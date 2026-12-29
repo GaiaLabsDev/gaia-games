@@ -16,7 +16,9 @@
     "3331428": "sprite_anim_table_32D564",
     "3331446": "sprite_anim_steps_32D576",
     "3334764": "line_offset_table",
+    "3334816": "word_before_line_steps_32E2A0",
     "3337299": "motion_table_32EC53",
+    "3337319": "word_before_motion_steps_3_32EC67",
     "3340347": "sprite_anim_table_32F83B",
     "3340353": "sprite_anim_steps_32F841"
 }

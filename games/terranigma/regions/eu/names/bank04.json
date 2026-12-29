@@ -35,6 +35,7 @@
     "323033": "call_then_rejoin_player_loop_04EDD9",
     "324304": "actor_pose_vflip_motion_82_04F2D0",
     "324659": "StopAfter16Frames",
+    "325439": "script_address_words_by_04bc_04F73F",
     "325981": "tick_input_cooldown_04F95D",
     "326726": "player_anim_loop_by_facing"
 }
