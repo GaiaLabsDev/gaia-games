@@ -3,7 +3,7 @@
   "game": "terranigma",
   "region": "eu",
   "date": "2026-12-29",
-  "folder": "3303ff41c03d3330d10b0759b30d21b9f06f7e7b",
+  "folder": "1a687d2f4b813fef5f3777e69e568eeca0c556b0",
   "core": {"version":"1.4.0","build":"633c5419"},
   "rom": {"sha1":"911239b4b21106ae4a284454d345c55554985525","size":4194304},
   "stage": "started",
@@ -18,27 +18,27 @@
   "verified": {"bytes":3918315,"byTrace":130047,"byReference":3579916,"byCheck":208352,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
-    "bytes": 2434463,
+    "bytes": 2485393,
     "of": 4159963,
-    "units": 12471,
+    "units": 12485,
     "ofUnits": 26093,
-    "code": {"bytes":3163,"of":370911},
-    "data": {"bytes":2431300,"of":3789052},
-    "parts": {"code":{"bytes":3163,"of":370911},"data":{"bytes":305844,"of":580959},"files":{"bytes":2125456,"of":3208093}},
-    "missing": {"name":8322,"note":13476,"thinNote":31,"comments":2002},
+    "code": {"bytes":3973,"of":370911},
+    "data": {"bytes":2481420,"of":3789052},
+    "parts": {"code":{"bytes":3973,"of":370911},"data":{"bytes":305844,"of":580959},"files":{"bytes":2175576,"of":3208093}},
+    "missing": {"name":8308,"note":13462,"thinNote":31,"comments":1999},
     "thin": 10,
     "onlyName": 43,
-    "through": {"pieces":18,"leaves":9494,"records":1406,"texts":9,"parents":6,"fileTypes":1240,"base":0},
+    "through": {"pieces":18,"leaves":9494,"records":1406,"texts":9,"parents":6,"fileTypes":1250,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":22539,"of":24929},
-    "described": {"blocks":102,"ofBlocks":143,"routines":181,"ofRoutines":9323},
+    "named": {"labels":22543,"of":24929},
+    "described": {"blocks":102,"ofBlocks":143,"routines":185,"ofRoutines":9323},
     "reviewed": {"bytes":0,"people":0,"agents":0}
   },
   "agreement": null,
   "groups": {
     "sound": {"bytes":101688,"mapped":101688,"verified":101688,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":57,"unnamedRefs":0,"documented":2999},
-    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22539,"of":24929,"noted":181,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28664,"documented":314519},
-    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2116945}
+    "system": {"bytes":968378,"mapped":957382,"verified":820411,"named":22543,"of":24929,"noted":185,"routines":9323,"reviewed":0,"parts":7802,"unnamedRefs":28659,"documented":315329},
+    "unsorted": {"bytes":3124158,"mapped":3100893,"verified":2996136,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":1523,"unnamedRefs":0,"documented":2167065}
   },
   "lists": {
     "disputed": [],
@@ -153,7 +153,7 @@
     "unverified": [
       {"name":"graphics_378000","at":3637248,"bytes":32768,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"graphics_388000","at":3702784,"bytes":32768,"kind":"unreferenced","why":"nothing refers to it"},
-      {"name":"mode7_map_high","at":1802240,"bytes":14592,"kind":"not-followed","by":"code_0D850A","why":"code_0D850A is reached and refers to it, but by a bank byte, which alone says where, not what"},
+      {"name":"mode7_map_high","at":1802240,"bytes":14592,"kind":"not-followed","by":"copy_mode7_map_row_0D850A","why":"copy_mode7_map_row_0D850A is reached and refers to it, but by a bank byte, which alone says where, not what"},
       {"name":"graphics_26C278","at":2540152,"bytes":8192,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"graphics_278000","at":2588672,"bytes":7680,"kind":"unreferenced","why":"nothing refers to it"},
       {"name":"packed_252DC4","at":2436548,"bytes":5647,"kind":"unverified","by":"code_05A809","why":"only unverified units refer to it: code_05A809; code_05A809: nothing refers to it"},
@@ -775,8 +775,8 @@
       {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
       {"id":"M5","ok":true,"now":"Mapped 99.2 %, 0 bytes disputed, 0 wrong in audit --sanity"},
       {"id":"M6","ok":true,"now":"accuracy 93.5 %"},
-      {"id":"M7","ok":true,"now":"named 90.4 % (22,539 of 24,929 labels)"},
-      {"id":"M8","ok":false,"now":"documented 58.5 %"},
+      {"id":"M7","ok":true,"now":"named 90.4 % (22,543 of 24,929 labels)"},
+      {"id":"M8","ok":false,"now":"documented 59.7 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"The byte-exact rebuild is the original ROM (SHA-1 911239b4...); GaiaMesen ran it to the EU intro text by frame 2000 (2026-12-22) and through a new game into play: traces eu-boot-newgame, eu-warp-play, eu-full-play in metrics/terranigma/traces"},"researched":{"date":"2026-12-28","evidence":"Sources in local/terranigma/sources (KeyBlade999 walkthrough, Data Crystal); pages in local/terranigma/walkthrough (places, world, items, enemies); scene id at 7E047E, 1,104 scene entries, warp sweep of all scenes; 40 scene groups in regions/eu/groups.json"}}

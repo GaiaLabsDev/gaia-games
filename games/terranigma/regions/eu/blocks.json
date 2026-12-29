@@ -809,7 +809,7 @@
                 "code_06A73B": { "start": 436027, "end": 436360, "type": "Code" },
                 "code_06A888": { "start": 436360, "end": 436451, "type": "Code" },
                 "code_06A8E3": { "start": 436451, "end": 436892, "type": "Code" },
-                "code_06AA9C": { "start": 436892, "end": 437308, "type": "Code" },
+                "upload_sound_driver_06AA9C": { "start": 436892, "end": 437308, "type": "Code" },
                 "code_06AC3C": { "start": 437308, "end": 437314, "type": "Code" },
                 "code_06B8D6": { "start": 440534, "end": 440639, "type": "Code" },
                 "word_write_06B93F": { "start": 440639, "end": 440777, "type": "word_write" },

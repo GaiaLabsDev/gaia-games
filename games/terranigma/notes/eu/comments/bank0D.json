@@ -1,4 +1,12 @@
 {
+    "886028": "map width in pixels, set by spawn_mode7",
+    "886031": "keep whole tiles of the position",
+    "886040": "a $400 wide map needs one shift less",
+    "886053": "bit 15: the row lies in the high half",
+    "886058": "destination inside $7E:A000",
+    "886075": "byte count for the MVN built in RAM at $0402",
+    "886082": "apply the map changes of set flags to the row",
+    "886099": "high half: fixed bank MVN from mode7_map_high",
     "887934": "layer index above $7F: other path",
     "887939": "column = probe X / 16, wrapped by the layer mask",
     "887952": "row = probe Y / 16, wrapped",
