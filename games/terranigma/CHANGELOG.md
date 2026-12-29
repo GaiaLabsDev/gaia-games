@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-29)
+
+The first version as @gaialabs/terranigma. Before, the map was published as @gaialabs/terranigma-baserom.
 
 - Version numbers start again under this name and now follow how far the map has come. This version holds everything listed under 0.3.0 below
 - Most of the European version is mapped: code, actor scripts, dialogs and other texts, tables, graphics, music and samples, and it rebuilds from the map to the exact original ROM
