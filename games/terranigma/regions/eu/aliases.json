@@ -1009,6 +1009,8 @@
     "anim_348AB4": "sprite_anim_steps_348AB4",
     "binary_00FDA4": "actor_shared_tile_sources_00FDA4",
     "binary_04F73F": "script_address_words_by_04bc_04F73F",
+    "binary_06959C": "scene_map_script_pointers_06959C",
+    "binary_06A28C": "map_script_goto_pointers_06A28C",
     "binary_1A91C8": "sprite_anim_table_1A91C8",
     "binary_1AFE65": "sprite_anim_table_1AFE65",
     "binary_1CD000": "sprite_anim_table_1CD000",
