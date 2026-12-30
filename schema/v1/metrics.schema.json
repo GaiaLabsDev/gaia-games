@@ -580,6 +580,18 @@
               "description": "Routines with a name of the base and other instructions that the Similar test of port takes as the same; not in conflicts (iog-F11, since 2026-12-29)",
               "type": "integer",
               "minimum": 0
+            },
+            "unexplained": {
+              "description": "Code twins that differ from the base and have neither a part note of this region nor a mention in the plans or docs (P1, blazer-R13, since 2026-12-30). Null: no local plans folder, not checked",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ]
             }
           },
           "required": [
@@ -751,6 +763,30 @@
         },
         "similarToBase": {
           "description": "The routines of agreement.similar, with where they part from the base and the share of the same bytes (iog-F11, since 2026-12-29)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unexplainedTwins": {
+          "description": "The twins of agreement.unexplained, the first 100, with where they part from the base (blazer-R13, since 2026-12-30)",
           "type": "array",
           "items": {
             "type": "object",
