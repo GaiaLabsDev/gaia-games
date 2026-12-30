@@ -36,7 +36,7 @@
     "comments": {"instructions":74441,"own":0,"twin":6527},
     "operands": {"of":19602,"named":6449,"placeholders":22}
   },
-  "agreement": {"with":"us","shared":3689,"conflicts":0,"similar":1,"unexplained":null},
+  "agreement": {"with":"us","shared":3689,"conflicts":0,"similar":1,"unexplained":0},
   "groups": {
     "actors": {"bytes":9164,"mapped":9164,"verified":8967,"named":232,"of":232,"noted":131,"routines":173,"reviewed":0,"parts":34,"unnamedRefs":53,"documented":6434},
     "angel_village": {"bytes":58585,"mapped":58585,"verified":58571,"named":281,"of":283,"noted":0,"routines":132,"reviewed":0,"parts":79,"unnamedRefs":292,"documented":56020},
@@ -842,14 +842,11 @@
     "since": "2026-12-29",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":null,"now":"us is at M8 Documented, 0 name(s) mean something else in the base (1 the same through Similar), differing code twins not checked (no local plans folder), 0 bytes disputed"},
+      {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base (1 the same through Similar), every differing code twin explained, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 83.6 % (10,193 of 12,190 labels)"},
       {"id":"M8","ok":false,"now":"documented 86.8 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "P1"
     ],
     "evidence": {}
   }

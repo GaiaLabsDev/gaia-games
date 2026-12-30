@@ -36,7 +36,7 @@
     "comments": {"instructions":89692,"own":0,"twin":5161},
     "operands": {"of":30575,"named":19518,"placeholders":0}
   },
-  "agreement": {"with":"us","shared":5439,"conflicts":0,"similar":0,"unexplained":null},
+  "agreement": {"with":"us","shared":5439,"conflicts":0,"similar":0,"unexplained":0},
   "groups": {
     "actors": {"bytes":30459,"mapped":30459,"verified":30030,"named":915,"of":920,"noted":194,"routines":194,"reviewed":0,"parts":203,"unnamedRefs":655,"documented":20086},
     "arcs": {"bytes":29914,"mapped":29914,"verified":29914,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":29914},
@@ -604,14 +604,11 @@
     "since": "2026-12-29",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":null,"now":"us is at M8 Documented, 0 name(s) mean something else in the base, differing code twins not checked (no local plans folder), 0 bytes disputed"},
+      {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base, every differing code twin explained, 0 bytes disputed"},
       {"id":"P2","ok":true,"now":"recorded 2026-12-29: games/brainlord/docs/us-jp-differences.md updated after reading the 112 similar and the missing parts of port (2026-12-29)"},
       {"id":"M7","ok":true,"now":"named 98.1 % (10,309 of 10,505 labels)"},
       {"id":"M8","ok":false,"now":"documented 85.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "P1"
     ],
     "evidence": {"differences":{"date":"2026-12-29","evidence":"games/brainlord/docs/us-jp-differences.md updated after reading the 112 similar and the missing parts of port (2026-12-29)"}}
   }

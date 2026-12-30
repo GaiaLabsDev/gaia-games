@@ -36,7 +36,7 @@
     "comments": {"instructions":33995,"own":0,"twin":1445},
     "operands": {"of":6800,"named":2226,"placeholders":0}
   },
-  "agreement": {"with":"us","shared":482,"conflicts":0,"similar":0,"unexplained":null},
+  "agreement": {"with":"us","shared":482,"conflicts":0,"similar":0,"unexplained":24},
   "groups": {
     "actor_shared": {"bytes":622,"mapped":622,"verified":622,"named":4,"of":17,"noted":0,"routines":13,"reviewed":0,"parts":5,"unnamedRefs":139,"documented":34},
     "airship_dock": {"bytes":19505,"mapped":19505,"verified":19505,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":10,"unnamedRefs":0,"documented":11841},
@@ -82,7 +82,32 @@
     ],
     "conflicts": [],
     "similarToBase": [],
-    "unexplainedTwins": [],
+    "unexplainedTwins": [
+      {"name":"gv_npc_fairy_heart_of_castle_01AD68","why":"differs from gv_npc_fairy_heart_of_castle of us at line 7: LDA L+1A  |  us: LDA L-1"},
+      {"name":"mc_npc_maid_music_listener_024F68","why":"differs from mc_npc_maid_music_listener of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"mc_npc_soldier_herb_maid_fan_0254C1","why":"differs from mc_npc_soldier_herb_maid_fan of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"mc_npc_soldier_shiny_hint_025165","why":"differs from mc_npc_soldier_shiny_hint of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"mc_npc_soldier_traitor_warning_024850","why":"differs from mc_npc_soldier_traitor_warning of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"se_npc_angelfish_coral_reef_monsters_0F88F2","why":"differs from se_npc_angelfish_coral_reef_monsters of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"se_npc_angelfish_jumper_0F8228","why":"differs from se_npc_angelfish_jumper of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"ll_boss_tin_doll_go_left_00477F","why":"differs from ll_boss_tin_doll_go_left of us at line 2: (end)  |  us: LDA L, X"},
+      {"name":"we_boss_deathtoll_mage_hide_004DA8","why":"differs from we_boss_deathtoll_mage_hide of us at line 4: (end)  |  us: COP [80] ( #04 )"},
+      {"name":"we_boss_deathtoll_mage_intro_004D27","why":"differs from we_boss_deathtoll_mage_intro of us at line 32: COP [B2] ( L, #00, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_boss_deathtoll_mage_orb_a_finish_004DE7","why":"differs from we_boss_deathtoll_mage_orb_a_finish of us at line 6: (end)  |  us: COP [86]"},
+      {"name":"we_boss_deathtoll_mage_orb_b_finish_004E26","why":"differs from we_boss_deathtoll_mage_orb_b_finish of us at line 6: (end)  |  us: COP [86]"},
+      {"name":"mc_npc_soldier_dust_in_eye_025A92","why":"differs from mc_npc_soldier_dust_in_eye of us at line 2: (end)  |  us: COP [17] ( L )"},
+      {"name":"ll_enemy_sweeper_bot_burst_0FD91D","why":"differs from ll_enemy_sweeper_bot_burst of us at line 9: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"mc_enemy_purple_knight_blocked_down_0FE512","why":"differs from mc_enemy_purple_knight_blocked_down of us at line 4: (end)  |  us: COP [AD] ( #08 )"},
+      {"name":"mc_enemy_skeleton_soldier_down_face_0FE361","why":"differs from mc_enemy_skeleton_soldier_down_face of us at line 3: (end)  |  us: COP [9A] ( L, L, L, L )"},
+      {"name":"mc_obj_wall_spear_anim_00_flip_0FDF1F","why":"differs from mc_obj_wall_spear_anim_00_flip of us at line 5: (end)  |  us: BRA L"},
+      {"name":"se_enemy_fish_splash_0FC2C7","why":"differs from se_enemy_fish_splash of us at line 2: (end)  |  us: BRA L"},
+      {"name":"we_enemy_purple_bull_side_shot_lower_left_0FEBE7","why":"differs from we_enemy_purple_bull_side_shot_lower_left of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_enemy_purple_bull_side_shot_lower_right_0FEBFF","why":"differs from we_enemy_purple_bull_side_shot_lower_right of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_enemy_purple_bull_side_shot_upper_left_0FEBAD","why":"differs from we_enemy_purple_bull_side_shot_upper_left of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_enemy_purple_bull_side_shot_upper_right_0FEBC5","why":"differs from we_enemy_purple_bull_side_shot_upper_right of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_enemy_purple_bull_vertical_shot_down_0FEB8B","why":"differs from we_enemy_purple_bull_vertical_shot_down of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"},
+      {"name":"we_enemy_purple_bull_vertical_shot_up_0FEB73","why":"differs from we_enemy_purple_bull_vertical_shot_up of us at line 3: COP [B2] ( L, #1F, L, L, L )  |  us: COP [B2] ( L, L, L, L )"}
+    ],
     "unreferencedData": [
       {"name":"asciistring_007E8A","at":32394,"bytes":149},
       {"name":"CopFillerTable_3D_7F","at":21949,"bytes":134},
@@ -565,19 +590,16 @@
   ],
   "milestone": {
     "ladder": "port",
-    "reached": "P1",
-    "next": "P2",
-    "since": "2026-12-28",
+    "reached": "M0",
+    "next": "P1",
+    "since": "2026-12-30",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":null,"now":"us is at M9 Finished, 0 name(s) mean something else in the base, differing code twins not checked (no local plans folder), 0 bytes disputed"},
+      {"id":"P1","ok":false,"now":"us is at M9 Finished, 0 name(s) mean something else in the base, 24 differing code twin(s) without a note of this region or a mention in the plans or docs: gv_npc_fairy_heart_of_castle_01AD68, mc_npc_maid_music_listener_024F68, mc_npc_soldier_herb_maid_fan_0254C1, mc_npc_soldier_shiny_hint_025165, mc_npc_soldier_traitor_warning_024850, ... (npm run audit -- --port=us), 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 39.9 % (2,519 of 6,311 labels)"},
       {"id":"M8","ok":false,"now":"documented 48.6 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "P1"
     ],
     "evidence": {}
   }
