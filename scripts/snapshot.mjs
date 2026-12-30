@@ -8,18 +8,19 @@
 //     --jobs=<n>         how many games at a time (3)
 //     --no-merge         leaves dev as it is. So does --ref
 //
-// Everything happens in a worktree in the temp folder, with a local/ of its own and the packages of package.json, which
-// are those that main is tested with. So files that agents have not committed do not count, and their work stays as it is.
+// Everything happens in a worktree in the temp folder, with a local/ of its own (only the committed plans of each game,
+// for the P1 check) and the packages of package.json, which are those that main is tested with. So files that agents have not committed do not count, and their work stays as it is.
 // It ends with a branch snapshot/<date>-<commit>, or with none when anything failed. The branch then goes into the local
 // dev, so that both have the same numbers: dev moves forward in one step, to a commit made in the worktree, and Git
 // refuses that step if it would touch a file that somebody is changing. It never pushes.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 import { toolBuilds, toolState } from './tools.mjs';
+import { localDir } from './local.mjs';
 import { childEnv, span, timedRun } from './timings.mjs';
 
 function git(cwd, args, { input, may = false } = {}) {
@@ -50,6 +51,29 @@ export function outdated(root, commit, { all = false, core = null } = {}) {
         }
     }
     return found;
+}
+
+/**
+ * Copies the plans of each game, as committed in its own history (local/<game> is a repository), into `local`: the P1
+ * check reads them for the differing code twins (User decision 2026-12-30). Only the .md files under plans/, not
+ * audit/ or archive/ (the check skips them), and nothing that is not committed. A game without a history gets none,
+ * and its check reads "not checked". Returns the ids that got plans.
+ */
+export function copyPlans(root, local, ids, env = process.env) {
+    const copied = [];
+    for (const id of ids) {
+        const from = localDir(root, id, env);
+        if (!existsSync(join(from, '.git'))) continue;
+        const files = list(git(from, ['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', 'plans/'], { may: true }))
+            .filter(f => f.endsWith('.md') && !/^plans\/(audit|archive)\//.test(f));
+        for (const file of files) {
+            const to = join(local, id, file);
+            mkdirSync(dirname(to), { recursive: true });
+            writeFileSync(to, git(from, ['show', `HEAD:${file}`]));
+        }
+        if (files.length) copied.push(id);
+    }
+    return copied;
 }
 
 /**
@@ -134,6 +158,8 @@ export async function snapshot(root, { ref = 'dev', base = 'origin/main', all = 
         git(root, ['worktree', 'add', '--quiet', '-b', branch, dir, commit]);
         added = true;
         mkdirSync(local);
+        const planned = copyPlans(root, local, list(git(root, ['ls-tree', '-z', '--name-only', commit, '--', 'games/'])).map(f => f.slice('games/'.length)), env);
+        if (planned.length) log(`Plans as committed in local/: ${planned.join(', ')}`);
         span('install', () => install(dir));   // before the first commit: its check needs a package
         if (mergeBase(dir, base, message(`Merge ${base} into the snapshot of ${ref} at ${short}`))) log(`Merged ${base}`);
         // Before the slow part. GitHub tests main with these packages, dev with the newest build of gaia-kit
