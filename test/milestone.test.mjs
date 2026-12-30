@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import * as analysis from '@gaialabs/analysis';
 import { milestoneNews } from '../scripts/commit.mjs';
 import { readHistory, readReport, writeReport } from '../scripts/metrics.mjs';
-import { milestoneFor, milestoneLines, recordMilestone } from '../scripts/milestone.mjs';
+import { milestoneFor, milestoneLines, openAuditFindings, recordMilestone } from '../scripts/milestone.mjs';
 import { inTemplate, migratePlan, planMilestones, planState, planTemplate, PLAN_MARK, writeNewPlans } from '../scripts/plan.mjs';
 import { HEADINGS } from '../scripts/plans.mjs';
 import { chipOf, firmwareHint, headerOf, regionOf, romCandidates, serverEntry } from '../scripts/setup.mjs';
@@ -175,4 +175,27 @@ test('npm start shows the milestone, its exit check with the number now, the ste
     assert.deepEqual(lines.filter(l => l.startsWith('Also')), ['Also, for M5: 5 bytes disputed: settle them first (npm run metrics mariokart us)', 'Also, for M6: Largest data nothing refers to, mostly a missing link: table_a (900 bytes)']);
     assert.equal(planLine('local/x/plans/mapping-plan.md', { us: 'M3' }, { us: 'M3' }), 'Plan: local/x/plans/mapping-plan.md says us M3, the numbers say us M3');
     assert.match(planLine('p', { us: 'M2' }, { us: 'M3', jp: 'M0' }), /says us M2, jp -, the numbers say us M3, jp M0\. Correct the line "Milestone <region>:" of the plan where they differ \(us, jp\)/);
+});
+
+test('npm run milestone refuses M9 Finished while a message of the auditor marked wrong or misleading is open (D12)', { skip }, t => {
+    const root = temp(t), local = join(root, 'local/toy');
+    game(root);
+    write(root, 'metrics/toy/us.json', report());
+    write(root, 'metrics/toy/jp.json', report({ region: 'jp' }));
+    const messages = entries => write(root, 'local/toy/plans/messages.md', `# Messages\n\n${entries.join('\n')}\n`);
+    messages([
+        '- [ ] M1 (2026-12-30): Audit A1: scripts print numbers', '  Report: local/toy/plans/audit/2026-12-30-us/report.md.',
+        '- [ ] M2 (2026-12-30): [misleading] Audit A2: the note of Divide names the wrong register', '  Report: local/toy/plans/audit/2026-12-30-jp/report.md.',
+        '- [x] M3 (2026-12-30): [wrong] Audit A3: settled', '  Done (2026-12-30): renamed',
+    ]);
+    assert.deepEqual(openAuditFindings(local, 'us'), [], 'an unmarked message, one of jp and a closed one do not count for us');
+    assert.deepEqual(openAuditFindings(local, 'jp'), [{ id: 'M2', title: '[misleading] Audit A2: the note of Divide names the wrong register' }]);
+    assert.throws(() => recordMilestone(root, 'toy', 'jp', 'finished', 'checklist answered', '2026-12-30', local), /M9 Finished of toy jp waits for the audit: 1 message\(s\).*M2 \[misleading\] Audit A2.*D12/);
+    assert.match(milestoneLines(root, 'toy', 'jp', local).join('\n'), /!  M9 Finished waits for the audit: M2 \[misleading\]/);
+    assert.doesNotMatch(milestoneLines(root, 'toy', 'us', local).join('\n'), /waits for the audit/);
+    // a marked message that names no audit folder concerns every region; --remove is never refused
+    messages(['- [ ] M4 (2026-12-30): [wrong] Audit: the hero table has 12 entries, not 16', '  Count the entries.']);
+    assert.throws(() => recordMilestone(root, 'toy', 'us', 'finished', 'checklist answered', '2026-12-30', local), /M4 \[wrong\]/);
+    assert.doesNotThrow(() => recordMilestone(root, 'toy', 'us', 'finished', null, '2026-12-30', local));
+    assert.doesNotThrow(() => recordMilestone(root, 'toy', 'us', 'boots', 'title screen', '2026-12-30', local), 'other milestones do not wait');
 });

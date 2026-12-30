@@ -219,6 +219,11 @@
               "description": "brainlord-F18: the parts (or asm files) that hold the labels Named counts as unnamed, lists.unnamed (2026-12-29; absent before)",
               "type": "integer",
               "minimum": 0
+            },
+            "baseAddress": {
+              "description": "blazer-R10: in a region that extends another, the labels whose name is a name of the base region and this region's own address (cm_npc_master_record_00741C for cm_npc_master_record); Named counts them as generated (2026-12-30; absent before)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
@@ -496,6 +501,53 @@
             "texts"
           ],
           "additionalProperties": false
+        },
+        "comments": {
+          "description": "blazer-R11: instructions of the asm, those with a comment of their own, and in a region that extends another those without one whose instruction has a comment in the same routine of the base (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "instructions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "own": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "twin": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "instructions",
+            "own"
+          ],
+          "additionalProperties": false
+        },
+        "operands": {
+          "description": "blazer-R11: memory operands, those with a name, and those with a placeholder name; the rest are numbers (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "named": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "placeholders": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "of",
+            "named",
+            "placeholders"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -528,6 +580,18 @@
               "description": "Routines with a name of the base and other instructions that the Similar test of port takes as the same; not in conflicts (iog-F11, since 2026-12-29)",
               "type": "integer",
               "minimum": 0
+            },
+            "unexplained": {
+              "description": "Code twins that differ from the base and have neither a part note of this region nor a mention in the plans or docs (P1, blazer-R13, since 2026-12-30). Null: no local plans folder, not checked",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ]
             }
           },
           "required": [
@@ -699,6 +763,30 @@
         },
         "similarToBase": {
           "description": "The routines of agreement.similar, with where they part from the base and the share of the same bytes (iog-F11, since 2026-12-29)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unexplainedTwins": {
+          "description": "The twins of agreement.unexplained, the first 100, with where they part from the base (blazer-R13, since 2026-12-30)",
           "type": "array",
           "items": {
             "type": "object",
