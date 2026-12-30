@@ -4,5 +4,11 @@
     "area-check": { "types": [ "Word", "Word", "Word" ], "delimiter": 32768 },
     "slope-row": { "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ] },
     "sine-value": { "types": [ "Word" ] },
-    "level-value": { "types": [ "Byte" ] }
+    "level-value": { "types": [ "Byte" ] },
+    "script-step": { "types": [ "&Code", "Word", "Word", "Word", "Word" ] },
+    "script-link": { "types": [ "Word", "Word" ] },
+    "action-step": { "types": [ "&Code", "Word", "Word" ] },
+    "range-check": { "types": [ "Word", "Word", "Word" ], "delimiter": 0, "delimiterSize": 2 },
+    "script-code": { "types": [ "Byte" ] },
+    "color-palette": { "types": [ "Word" ] }
 }
