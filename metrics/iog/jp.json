@@ -30,11 +30,13 @@
     "onlyName": 43,
     "through": {"pieces":81,"leaves":4669,"records":1124,"texts":91,"parents":9,"fileTypes":765,"base":381},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":10193,"of":12190,"parts":205},
+    "named": {"labels":10193,"of":12190,"parts":205,"baseAddress":0},
     "described": {"blocks":605,"ofBlocks":619,"routines":1363,"ofRoutines":4891},
-    "reviewed": {"bytes":0,"people":0,"agents":0}
+    "reviewed": {"bytes":0,"people":0,"agents":0},
+    "comments": {"instructions":74441,"own":0,"twin":6527},
+    "operands": {"of":19602,"named":6449,"placeholders":22}
   },
-  "agreement": {"with":"us","shared":3689,"conflicts":0,"similar":1},
+  "agreement": {"with":"us","shared":3689,"conflicts":0,"similar":1,"unexplained":null},
   "groups": {
     "actors": {"bytes":9164,"mapped":9164,"verified":8967,"named":232,"of":232,"noted":131,"routines":173,"reviewed":0,"parts":34,"unnamedRefs":53,"documented":6434},
     "angel_village": {"bytes":58585,"mapped":58585,"verified":58571,"named":281,"of":283,"noted":0,"routines":132,"reviewed":0,"parts":79,"unnamedRefs":292,"documented":56020},
@@ -76,6 +78,7 @@
     "similarToBase": [
       {"name":"OpenInventoryScreen","why":"instruction 142 is COP [RunBg3Script], in the main region STX; port's Similar: 77 % of the bytes the same"}
     ],
+    "unexplainedTwins": [],
     "unreferencedData": [
       {"name":"neg_sine_halfwave_16bit","at":116605,"bytes":512},
       {"name":"radar_icons_001C00","at":206848,"bytes":512},
@@ -839,11 +842,14 @@
     "since": "2026-12-29",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":true,"now":"us is at M8 Documented, 0 name(s) mean something else in the base (1 the same through Similar), 0 bytes disputed"},
+      {"id":"P1","ok":null,"now":"us is at M8 Documented, 0 name(s) mean something else in the base (1 the same through Similar), differing code twins not checked (no local plans folder), 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 83.6 % (10,193 of 12,190 labels)"},
       {"id":"M8","ok":false,"now":"documented 86.8 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "P1"
     ],
     "evidence": {}
   }

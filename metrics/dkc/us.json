@@ -32,7 +32,9 @@
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":130,"of":2424,"parts":918},
     "described": {"blocks":0,"ofBlocks":128,"routines":0,"ofRoutines":1714},
-    "reviewed": {"bytes":0,"people":0,"agents":0}
+    "reviewed": {"bytes":0,"people":0,"agents":0},
+    "comments": {"instructions":42104,"own":0},
+    "operands": {"of":15257,"named":1394,"placeholders":0}
   },
   "agreement": null,
   "groups": {
@@ -698,12 +700,15 @@
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: rebuilt ROM (SHA-1 cd606e77ab2034438e06891cd2d067dad69b4d1a) boots in Mesen to the title logo, local/dkc/mesen/raw/screenshots/rebuilt_f2518.png; original ROM reaches the Cranky screen (original_f1405.png) and sky/map (original_f2305.png); log run reaches Kongo Jungle map and Jungle Hijinxs (log_f3510.png, log_f4806.png)"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"1 trace(s), 26,946 code bytes ran, 26,946 mapped bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":false,"now":"Mapped 2.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":false,"now":"Mapped 2.6 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":false,"now":"accuracy 84.2 %"},
       {"id":"M7","ok":false,"now":"named 5.4 % (130 of 2,424 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"rebuilt ROM (SHA-1 cd606e77ab2034438e06891cd2d067dad69b4d1a) boots in Mesen to the title logo, local/dkc/mesen/raw/screenshots/rebuilt_f2518.png; original ROM reaches the Cranky screen (original_f1405.png) and sky/map (original_f2305.png); log run reaches Kongo Jungle map and Jungle Hijinxs (log_f3510.png, log_f4806.png)"}}
   }

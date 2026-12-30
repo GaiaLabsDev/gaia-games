@@ -32,7 +32,9 @@
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
     "named": {"labels":5311,"of":5314,"parts":3},
     "described": {"blocks":378,"ofBlocks":382,"routines":1669,"ofRoutines":1987},
-    "reviewed": {"bytes":108182,"people":0,"agents":108182}
+    "reviewed": {"bytes":108182,"people":0,"agents":108182},
+    "comments": {"instructions":57074,"own":10816},
+    "operands": {"of":16653,"named":6498,"placeholders":3282}
   },
   "agreement": null,
   "groups": {

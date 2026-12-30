@@ -30,11 +30,13 @@
     "onlyName": 0,
     "through": {"pieces":0,"leaves":0,"records":0,"texts":0,"parents":0,"fileTypes":0,"base":0},
     "rule": {"noteWords":15,"commentEvery":8,"commentFrom":16},
-    "named": {"labels":750,"of":11848,"parts":159},
+    "named": {"labels":750,"of":11848,"parts":159,"baseAddress":0},
     "described": {"blocks":0,"ofBlocks":18,"routines":0,"ofRoutines":4981},
-    "reviewed": {"bytes":0,"people":0,"agents":0}
+    "reviewed": {"bytes":0,"people":0,"agents":0},
+    "comments": {"instructions":69476,"own":0,"twin":0},
+    "operands": {"of":15447,"named":998,"placeholders":0}
   },
-  "agreement": {"with":"us","shared":0,"conflicts":0,"similar":0},
+  "agreement": {"with":"us","shared":0,"conflicts":0,"similar":0,"unexplained":null},
   "groups": {
     "sfx": {"bytes":162626,"mapped":162626,"verified":139398,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":52,"unnamedRefs":0,"documented":0},
     "system": {"bytes":1401962,"mapped":1364635,"verified":820746,"named":750,"of":11848,"noted":0,"routines":4981,"reviewed":0,"parts":794,"unnamedRefs":21488,"documented":0}
@@ -46,6 +48,7 @@
     "unfit": [],
     "conflicts": [],
     "similarToBase": [],
+    "unexplainedTwins": [],
     "unreferencedData": [
       {"name":"rawbitmap_050000","at":327680,"bytes":16384},
       {"name":"rawbitmap_054000","at":344064,"bytes":16384},
@@ -552,7 +555,7 @@
     "since": "2026-12-28",
     "rungs": [
       {"id":"M0","ok":false,"now":"the byte-exact test fails"},
-      {"id":"P1","ok":false,"now":"us is at M6 Linked, 0 name(s) mean something else in the base, 314 bytes disputed"},
+      {"id":"P1","ok":false,"now":"us is at M6 Linked, 0 name(s) mean something else in the base, differing code twins not checked (no local plans folder), 314 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 6.3 % (750 of 11,848 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
