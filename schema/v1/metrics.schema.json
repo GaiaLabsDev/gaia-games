@@ -219,6 +219,11 @@
               "description": "brainlord-F18: the parts (or asm files) that hold the labels Named counts as unnamed, lists.unnamed (2026-12-29; absent before)",
               "type": "integer",
               "minimum": 0
+            },
+            "baseAddress": {
+              "description": "blazer-R10: in a region that extends another, the labels whose name is a name of the base region and this region's own address (cm_npc_master_record_00741C for cm_npc_master_record); Named counts them as generated (2026-12-30; absent before)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
@@ -494,6 +499,53 @@
             "leaves",
             "records",
             "texts"
+          ],
+          "additionalProperties": false
+        },
+        "comments": {
+          "description": "blazer-R11: instructions of the asm, those with a comment of their own, and in a region that extends another those without one whose instruction has a comment in the same routine of the base (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "instructions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "own": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "twin": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "instructions",
+            "own"
+          ],
+          "additionalProperties": false
+        },
+        "operands": {
+          "description": "blazer-R11: memory operands, those with a name, and those with a placeholder name; the rest are numbers (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "named": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "placeholders": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "of",
+            "named",
+            "placeholders"
           ],
           "additionalProperties": false
         }
