@@ -219,6 +219,11 @@
               "description": "brainlord-F18: the parts (or asm files) that hold the labels Named counts as unnamed, lists.unnamed (2026-12-29; absent before)",
               "type": "integer",
               "minimum": 0
+            },
+            "baseAddress": {
+              "description": "blazer-R10: in a region that extends another, the labels counted as named whose name is a name of the base region and this region's own address (cm_npc_master_record_00741C for cm_npc_master_record) (2026-12-30; absent before)",
+              "type": "integer",
+              "minimum": 0
             }
           },
           "required": [
