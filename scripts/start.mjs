@@ -24,7 +24,8 @@ import { PLAN, planMilestones, planState } from './plan.mjs';
 import { nameClash, packageName } from './packages.mjs';
 import { milestoneFor } from './milestone.mjs';
 import { sharedBundlesLine } from './bundles-fetch.mjs';
-import { candidateLine, firmwareHint, headerOf, mesenDirs, newGameSteps, romCandidates, romVariable, SERVER_CHECK, SERVER_DOWNLOAD, serverEntry, versions } from './setup.mjs';
+import { candidateLine, firmwareHint, headerOf, mesenDirs, mesenDll, newGameSteps, romCandidates, romVariable, SERVER_CHECK, SERVER_DOWNLOAD, serverEntry, versions } from './setup.mjs';
+import { toolkitLines } from './toolkit.mjs';
 
 const LINK = 'npm install --no-save --no-package-lock ../gaia-kit/packages/core ../gaia-kit/packages/analysis';
 const variable = (id, region) => `${id}_${region}_ROM`.replaceAll('-', '_').toUpperCase();
@@ -321,6 +322,7 @@ function state(root, id) {
     const changes = toolChanges(root), fresh = newChanges(changes, last?.changes).slice(0, 10);
     if (fresh.length) console.log(`\nNew in the tools since the last commit here (node_modules/@gaialabs/analysis/CHANGES.md)\n${fresh.map(c => `  ${c.heading}\n${c.body.split('\n').map(l => `    ${l}`).join('\n')}`).join('\n')}`);
 
+    console.log(`\nTools beyond this milestone\n${toolkitLines({ dll: mesenDll(), local, show }).map(l => `  ${l}`).join('\n')}`);
     console.log('\nRead, in this order');
     console.log('  AGENTS.md                                            how to work here, and when to stop');
     console.log('  node_modules/@gaialabs/analysis/AGENTS.md            the mapping commands and their spec formats');
