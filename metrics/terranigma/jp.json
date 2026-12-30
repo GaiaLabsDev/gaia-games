@@ -36,7 +36,7 @@
     "comments": {"instructions":0,"own":0,"twin":0},
     "operands": {"of":0,"named":0,"placeholders":0}
   },
-  "agreement": {"with":"eu","shared":0,"conflicts":0,"similar":0,"unexplained":null},
+  "agreement": {"with":"eu","shared":0,"conflicts":0,"similar":0,"unexplained":0},
   "groups": {
     "system": {"bytes":4194224,"mapped":0,"verified":0,"named":5,"of":133,"noted":0,"routines":0,"reviewed":0,"parts":133,"unnamedRefs":0,"documented":0}
   },
@@ -334,14 +334,11 @@
     "since": "2026-12-28",
     "rungs": [
       {"id":"M0","ok":true,"now":"the byte-exact test passes"},
-      {"id":"P1","ok":null,"now":"eu is at M7 Named, 0 name(s) mean something else in the base, differing code twins not checked (no local plans folder), 0 bytes disputed"},
+      {"id":"P1","ok":true,"now":"eu is at M7 Named, 0 name(s) mean something else in the base, every differing code twin explained, 0 bytes disputed"},
       {"id":"P2","ok":false,"now":"not recorded yet (npm run milestone ... differences)"},
       {"id":"M7","ok":false,"now":"named 3.8 % (5 of 133 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
-    ],
-    "unknown": [
-      "P1"
     ],
     "evidence": {}
   }

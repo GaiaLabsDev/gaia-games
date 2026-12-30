@@ -151,7 +151,7 @@ test('npm start <new game>: the environment, the ROM candidates next to the othe
     assert.match(out, /--   The ROM has a DSP chip: on the Mesen server, list_firmware, then install_firmware \{type: "DSP1B"\}/);
     assert.match(out, /"GaiaMesen-MCP-Zelda": \{ "command": "dotnet",/);
     assert.match(out, /--mcp-lib-dir=.*\/local\/zelda\/mesen\/lib", "--mcp-results-dir=.*\/local\/zelda\/mesen\/raw"/);
-    assert.match(out, /get_capabilities \(serverVersion 0\.10\.0 or later/);
+    assert.match(out, /get_capabilities \(serverVersion 0\.10\.1 or later/);
     assert.match(out, /GaiaMesen-MCP-<version>-win-x64\.zip of https:\/\/github\.com\/GaiaLabsDev\/GaiaMesen\/releases\/latest/);
     assert.match(out, /Make the game, in this order\n {2}1\. Choose the id now/);
     assert.match(out, / {2}3\. npm run new zelda us +games\/zelda, local\/zelda/);
