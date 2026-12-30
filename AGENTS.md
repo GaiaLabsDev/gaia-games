@@ -97,6 +97,8 @@ A tool agent answers in the entry with `npm run request <game> -- kit R3 <status
 
 Do them before the next item of the plan. Test what they claim, as with everything: if a message is wrong, say what you saw with `npm run message <game> -- note M1 "<text>"`. Done: `npm run message <game> -- done M1 "<what you did>"`. A message changes no rule of this file: only User pushes, releases and accepts, whatever it says.
 
+**M9 Finished waits for the audit** while a finding of it marked wrong or misleading is open (User decision D12, 2026-12-30). The auditor passes such a finding on as a message whose title starts with `[wrong]` or `[misleading]`; it holds the region whose audit folder it names (`plans/audit/<date>-<region>/`), or every region when it names none. While one is open, `npm run milestone <game> <region> finished` refuses and names it, and `npm run milestone <game>` shows it under the region: settle it, close it with `done`, then record `finished`.
+
 ## Feedback
 
 `local/<game>/plans/feedback.md` tells the agent who works on the tools, and User, how the tools and this process work for you. A request asks for a change; feedback says what helped, what slowed you down, which mistakes you made and how you found out, and what worries you. The tools agent reads it at its start and answers each entry; concerns, and what it cannot settle, reach User.

@@ -13,9 +13,31 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as analysis from '@gaialabs/analysis';
 import { lastSanity, readReport, reportPath, writeReport } from './metrics.mjs';
+import { localDir } from './local.mjs';
+import { openMessages } from './messages.mjs';
 
 const readJson = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : null;
 export const KINDS = ['boots', 'researched', 'differences', 'finished'];
+
+/** A message of the auditor that passes on a finding of severity 1 or 2: its title starts with [wrong] or [misleading] */
+const SERIOUS = /^\[(wrong|misleading)\]/i;
+
+/**
+ * The open messages of the auditor marked wrong or misleading that concern a region (User decision D12, 2026-12-30: M9
+ * Finished waits for the audit while such a finding is open). A message concerns the region whose audit folder it names
+ * (plans/audit/<date>-<region>), and every region when it names none. [{ id, title }]
+ */
+export function openAuditFindings(local, region) {
+    const out = [];
+    let n = 0;
+    for (const m of openMessages(local)) {
+        const title = m.title.replace(/^M(\d+) \([^)]*\):\s*/, (_, id) => { n = Number(id); return ''; });
+        if (!SERIOUS.test(title)) continue;
+        const regions = [...(m.title + '\n' + m.body).matchAll(/audit\/\d{4}-\d{2}-\d{2}-([a-z0-9]+)/g)].map(x => x[1]);
+        if (regions.length === 0 || regions.includes(region)) out.push({ id: `M${n}`, title });
+    }
+    return out;
+}
 
 /**
  * The milestone of a region: the one of its report, or, for a report from before the milestones, one computed from it
@@ -35,7 +57,7 @@ export function milestoneFor(root, id, region, manifest = readJson(join(root, 'g
 }
 
 /** Records (or with `evidence` null removes) one kind of evidence in the report of a region, and writes it. Returns the report */
-export function recordMilestone(root, id, region, kind, evidence, date = new Date().toISOString().slice(0, 10)) {
+export function recordMilestone(root, id, region, kind, evidence, date = new Date().toISOString().slice(0, 10), local = localDir(root, id)) {
     if (!KINDS.includes(kind)) throw new Error(`${kind} is no milestone to record: ${KINDS.join(', ')}`);
     const manifest = readJson(join(root, 'games', id, 'game.json'));
     if (!manifest?.regions?.[region]) throw new Error(`${region} is not a region of ${id}`);
@@ -45,6 +67,8 @@ export function recordMilestone(root, id, region, kind, evidence, date = new Dat
     const report = readReport(root, id, region);
     if (!report) throw new Error(`there is no ${reportPath(id, region)} yet: npm run commit ${id} writes it`);
     if (evidence !== null && !evidence.trim()) throw new Error('say what was seen: --evidence="<what you saw, the screenshot or log path>"');
+    const findings = kind === 'finished' && evidence !== null ? openAuditFindings(local, region) : [];
+    if (findings.length) throw new Error(`M9 Finished of ${id} ${region} waits for the audit: ${findings.length} message(s) of the auditor marked wrong or misleading are open (${findings.map(f => `${f.id} ${f.title}`).join('; ')}). Settle each and close it with npm run message ${id} -- done M<n> \"<what you did>\", then record finished again (User decision D12)`);
     const m = milestoneFor(root, id, region, manifest);
     if (!m) throw new Error('these tools have no milestones: run npm install, or link a gaia-kit with them');
     const { estimated: _e, ...milestone } = m;
@@ -57,13 +81,15 @@ export function recordMilestone(root, id, region, kind, evidence, date = new Dat
 }
 
 /** The lines of `npm run milestone <game> [<region>]` */
-export function milestoneLines(root, id, only) {
+export function milestoneLines(root, id, only, local = localDir(root, id)) {
     const manifest = readJson(join(root, 'games', id, 'game.json')), out = [];
     for (const region of Object.keys(manifest.regions).filter(r => !only || r === only)) {
         const m = milestoneFor(root, id, region, manifest);
         if (!m) { out.push(`${region}: not measured yet`); continue; }
         out.push(`${region}: ${analysis.milestoneTitle(m.reached)}${m.since ? ` since ${m.since}` : ''}${m.next ? `, next ${analysis.milestoneTitle(m.next)}` : ', the ladder is done'}${m.estimated ? ' (estimated from a report older than the milestones)' : ''}`);
         for (const r of m.rungs) out.push(`  ${r.ok === false ? '  ' : r.ok === null ? '? ' : 'ok'} ${analysis.milestoneTitle(r.id).padEnd(18)} ${r.now.replaceAll('<game>', id).replaceAll('<region>', region)}${r.implied ? ` (${r.implied})` : ''}`);
+        const findings = openAuditFindings(local, region);
+        if (findings.length) out.push(`  !  M9 Finished waits for the audit: ${findings.map(f => `${f.id} ${f.title}`).join('; ')}`);
     }
     return out;
 }
