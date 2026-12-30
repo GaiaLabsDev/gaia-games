@@ -501,6 +501,53 @@
             "texts"
           ],
           "additionalProperties": false
+        },
+        "comments": {
+          "description": "blazer-R11: instructions of the asm, those with a comment of their own, and in a region that extends another those without one whose instruction has a comment in the same routine of the base (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "instructions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "own": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "twin": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "instructions",
+            "own"
+          ],
+          "additionalProperties": false
+        },
+        "operands": {
+          "description": "blazer-R11: memory operands, those with a name, and those with a placeholder name; the rest are numbers (2026-12-30; absent before)",
+          "type": "object",
+          "properties": {
+            "of": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "named": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "placeholders": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "of",
+            "named",
+            "placeholders"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
