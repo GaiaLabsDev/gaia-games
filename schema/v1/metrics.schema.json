@@ -221,7 +221,7 @@
               "minimum": 0
             },
             "baseAddress": {
-              "description": "blazer-R10: in a region that extends another, the labels counted as named whose name is a name of the base region and this region's own address (cm_npc_master_record_00741C for cm_npc_master_record) (2026-12-30; absent before)",
+              "description": "blazer-R10: in a region that extends another, the labels whose name is a name of the base region and this region's own address (cm_npc_master_record_00741C for cm_npc_master_record); Named counts them as generated (2026-12-30; absent before)",
               "type": "integer",
               "minimum": 0
             }
