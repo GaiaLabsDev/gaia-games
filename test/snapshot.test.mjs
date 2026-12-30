@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { folderId } from '../scripts/results.mjs';
-import { outdated, snapshot } from '../scripts/snapshot.mjs';
+import { copyPlans, outdated, snapshot } from '../scripts/snapshot.mjs';
 
 function repository(t) {
     const root = mkdtempSync(join(tmpdir(), 'gaia-snap-test-')), logged = [];
@@ -125,4 +125,23 @@ test('when something fails, no branch and no worktree stay', async t => {
     git('switch', '-q', 'main'); write('games/one/a.json', '7'); save('only on main'); git('switch', '-q', 'dev');
     await assert.rejects(run(), /they conflict: games\/one\/a\.json/);
     assert.deepEqual(left(), [1, '']);
+});
+
+test('the snapshot takes the plans of each game as committed in its history, and nothing else', t => {
+    const dir = mkdtempSync(join(tmpdir(), 'gaia-snap-plans-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const from = join(dir, 'local/one'), to = join(dir, 'temp');
+    const git = (...args) => execFileSync('git', args, { cwd: from, stdio: 'pipe', encoding: 'utf-8' });
+    const put = (path, text) => { mkdirSync(dirname(join(from, path)), { recursive: true }); writeFileSync(join(from, path), text); };
+    mkdirSync(from, { recursive: true });
+    git('init', '-q'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid'); git('config', 'core.autocrlf', 'false');
+    put('plans/mapping-plan.md', 'code_1234 differs: a longer wait'); put('plans/jp/twins.md', 'code_5678'); put('plans/audit/x.md', 'audit');
+    put('plans/archive/old.md', 'old'); put('plans/data.json', '{}'); put('extracted/x.asm', 'rom');
+    git('add', '--all'); git('commit', '-qm', 'plans');
+    put('plans/mapping-plan.md', 'not committed'); put('plans/new.md', 'not committed either');
+    mkdirSync(to);
+    assert.deepEqual(copyPlans(dir, to, ['one', 'two'], {}), ['one']);
+    assert.equal(readFileSync(join(to, 'one/plans/mapping-plan.md'), 'utf-8'), 'code_1234 differs: a longer wait');
+    assert.equal(readFileSync(join(to, 'one/plans/jp/twins.md'), 'utf-8'), 'code_5678');
+    for (const path of ['one/plans/audit', 'one/plans/archive', 'one/plans/data.json', 'one/plans/new.md', 'one/extracted', 'two']) assert.equal(existsSync(join(to, path)), false, path);
 });
