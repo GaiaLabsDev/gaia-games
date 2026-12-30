@@ -12,6 +12,8 @@ export const REPLACED = [
     { pattern: /^audit-counts\.[cm]?[jt]s$/, command: 'npm run audit -- --counts' },
     { pattern: /^audit-sample\.[cm]?[jt]s$/, command: 'npm run audit -- --sample=<seed> [--sheet]' },
     { pattern: /^audit-port-compare\.[cm]?[jt]s$/, command: 'npm run audit -- --port=<base>' },
+    { pattern: /^(show|show-code|show-routines|show-notes|routine-at|routine-dump|body-dump)\.[cm]?[jt]s$/, command: 'npm run show <game> <region> <label | offset | address>' },
+    { pattern: /^(find-refs|find-pointer-bytes|ram-uses|dp_refs|gap_refs|b5_crossrefs|[a-z]+-users)\.[cm]?[jt]s$/, command: 'npm run refs <game> <region> <target> [-- --raw]' },
     { pattern: /^(?!.*spc).*disasm/i, command: 'disassemble or trace_code of the Mesen server' },   // 65816 code, not the sound CPU
 ];
 

@@ -33,6 +33,8 @@
     "release:versions": "node scripts/release.mjs versions",
     "release:check": "node scripts/release.mjs check",
     "audit": "node node_modules/@gaialabs/analysis/dist/cli.mjs audit",
+    "show": "node scripts/query.mjs show",
+    "refs": "node scripts/query.mjs refs",
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
     "merge": "node node_modules/@gaialabs/analysis/dist/cli.mjs merge",
     "blocks": "node node_modules/@gaialabs/analysis/dist/cli.mjs blocks",
