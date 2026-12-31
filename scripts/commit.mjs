@@ -3,6 +3,7 @@
 //   npm run commit <game> -- "<message>" ["<paragraph>" ...]    each further text is a paragraph, such as Co-Authored-By
 //   npm run commit <game> -- --file=<message.txt>
 //   npm run commit <game> -- "<message>" --change="<text>"        what people who use the map notice: for the changelog of the next release and the news
+//   npm run commit <game> -- "<message>" --corrects="<what was wrong, how you found it>"   the step repairs work that was already committed: kept as a pitfall in plans/feedback.md
 //   npm run commit <game> -- "<message>" --accept-wrong="<why>"   commit although a wrong count of audit --sanity went up
 //   npm run commit <game> -- "<message>" --renamed-from=<old id>   after a rename of the game id: also commits the deletion of games/<old id>/ and metrics/<old id>/
 //   npm run commit <game> -- "<message>" --accept-warning=<kind>:<key> "<reason>"   commit although the gate found a new warning (scripts/warnings.mjs)
@@ -41,7 +42,7 @@ import { localDir } from './local.mjs';
 import * as analysis from '@gaialabs/analysis';
 import { explained, readReport, setbacks, writeReport } from './metrics.mjs';
 import { milestoneFor } from './milestone.mjs';
-import { planProblems } from './plans.mjs';
+import { applyChange, planChange, planProblems } from './plans.mjs';
 import { toolChanges } from './requests.mjs';
 import { sanityLine, wrongGrowth } from './sanity.mjs';
 import { toolBuilds, toolState } from './tools.mjs';
@@ -237,9 +238,11 @@ function runGate(root, id, extra = []) {
     } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [], renamedFrom = null, acceptWarnings = [] } = {}) {
+export function commit(root, id, message, { gate = runGate, log = console.log, acceptWrong = null, changes = [], renamedFrom = null, acceptWarnings = [], corrects = [] } = {}) {
     if (renamedFrom) { const problems = renameProblems(root, id, renamedFrom); if (problems.length) throw new Error(`nothing committed: ${problems.join('; ')}`); }
     if (changes.length) message = withParagraph(message, changes.map(text => `Change-${id}: ${text.replace(/\s*\n\s*/g, ' ')}`).join('\n'));
+    // a correction of committed work is said in the message, and kept where the tools agent and the auditor read mistakes
+    if (corrects.length) message = withParagraph(message, corrects.map(text => `Corrects: ${text.replace(/\s*\n\s*/g, ' ')}`).join('\n'));
     const path = `games/${id}`, changed = () => git(root, ['status', '--porcelain', '--', ...pathsOf(root, id, renamedFrom)]).trim();
     const branch = git(root, ['branch', '--show-current']).trim();
     if (!branch || branch === 'main') throw new Error(`this is ${branch || 'not a branch'}: work is committed on dev`);
@@ -281,7 +284,13 @@ export function commit(root, id, message, { gate = runGate, log = console.log, a
         if (renamedFrom && existsSync(localDir(root, renamedFrom))) log(`local/${renamedFrom} is a repository of its own and stays as it is: move what you need from it to local/${id} by hand, or tell User`);
         for (const line of news) log(`${line}`);
         span('keep bases', () => keepBases(root, id, result, made, log));
-    } else log(`${path}: nothing to commit${changes.length ? '. The text of --change is not in a commit: give it again with the next one' : ''}`);
+        const subject = message.split('\n')[0];
+        for (const text of corrects) {
+            const entry = applyChange(local, 'feedback', planChange('feedback', 'new', ['pitfall', `corrected in ${made.slice(0, 7)}: ${subject}`, text.replace(/\s*\n\s*/g, ' ')], { topic: 'correction' }));
+            log(`Kept as feedback ${entry} (pitfall): what was wrong and how you found it`);
+        }
+    } else if (corrects.length) log('The text of --corrects is not kept, because nothing was committed: give it again with the commit that repairs the map');
+    if (!made) log(`${path}: nothing to commit${changes.length ? '. The text of --change is not in a commit: give it again with the next one' : ''}`);
     if (versioned && git(local, ['status', '--porcelain']).trim()) span('git commit local', () => {
         git(local, ['add', '--all'], { tries: 20 });
         git(local, ['commit', '--quiet', '--file=-'], { input: message, tries: 20 });
@@ -296,7 +305,7 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
     const root = resolve(import.meta.dirname, '..');
     if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
     try {
-        const argv = process.argv.slice(2), accepted = acceptancesOf(argv), args = withoutReasons(argv), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change=') && !a.startsWith('--renamed-from=') && !a.startsWith('--accept-warning='));
+        const argv = process.argv.slice(2), accepted = acceptancesOf(argv), args = withoutReasons(argv), file = args.find(a => a.startsWith('--file='))?.slice(7), unknown = args.find(a => a.startsWith('--') && !a.startsWith('--file=') && !a.startsWith('--accept-wrong=') && !a.startsWith('--change=') && !a.startsWith('--renamed-from=') && !a.startsWith('--accept-warning=') && !a.startsWith('--corrects='));
         const acceptWarnings = [...accepted].flatMap(([key, reason]) => [`--accept-warning=${key}`, reason]);
         const acceptWrong = args.find(a => a.startsWith('--accept-wrong='))?.slice('--accept-wrong='.length).trim();
         if (acceptWrong === '') throw new Error('--accept-wrong needs the reason: --accept-wrong="<why the contradictions stay>"');
@@ -304,10 +313,12 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) {
         if (renamedFrom === '') throw new Error('--renamed-from needs the old id: --renamed-from=<old id>');
         const changes = args.filter(a => a.startsWith('--change=')).map(a => a.slice('--change='.length).trim());
         if (changes.includes('')) throw new Error('--change needs a text: --change="<what people who use the map notice>"');
+        const corrects = args.filter(a => a.startsWith('--corrects=')).map(a => a.slice('--corrects='.length).trim());
+        if (corrects.some(c => c.split(/\s+/).length < 6)) throw new Error('--corrects needs what was wrong and how you found it, in a sentence: --corrects="<what was wrong in the committed map, how you found it>"');
         const [id, ...texts] = args.filter(a => !a.startsWith('--'));
         if (unknown) throw new Error(`unknown option ${unknown}`);
         const message = (file ? readFileSync(file, 'utf-8') : texts.join('\n\n')).trim();
         if (!id || !existsSync(join(root, 'games', id, 'game.json')) || !message) throw new Error('usage: npm run commit <game> -- "<message>" ["<paragraph>" ...], or -- --file=<message.txt>');
-        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes, renamedFrom: renamedFrom ?? null, acceptWarnings }));
+        await timedRun(root, { command: 'commit', game: id }, () => commit(root, id, message, { acceptWrong: acceptWrong ?? null, changes, renamedFrom: renamedFrom ?? null, acceptWarnings, corrects }));
     } catch (error) { console.error(`\nError: ${error.message}`); process.exitCode = 1; }
 }
