@@ -24,7 +24,9 @@ function step(entry) {
         case 'marker': return { kind: 'label', id: n[0] };
         case 'jump': return { kind: 'jump', id: n[0] };
         case 'branch': return { kind: 'branch', flag: n[0], id: n[1] };
-        case 'state': return { kind: 'display', id: n[0] };
+        // The second byte is the screen setup. The first, when not 0, is a marker: the game goes on there when this list has
+        // ended (SeekMapMeta), which is where most rooms get their tiles, colors and metatiles from
+        case 'state': return { kind: 'display', id: n[1], ...n[0] ? { after: n[0] } : {} };
     }
     if (file === undefined) return;
     switch (entry.name) {
@@ -93,15 +95,22 @@ function setup(palettes, tiles, entry, lists) {
 }
 
 /**
- * A record of the screen setups (`bg_setups`). The table starts with a word for each record, its address. Bit 7 of byte 4 is clear
- * when layer 2 has its tiles in the second page of 256.
- * TODO: return `registers` (TM, TS, CGWSEL, CGADSUB) and `forced` too, once the bytes of a record are checked against
- * a run of the game; until then a tool draws layer 1 over layer 2.
+ * A record of the screen setups (`bg_setups`, code_048A7F). The table starts with a word for each record, its address. Bytes 0 to 3 are TM, TS, CGWSEL and
+ * CGADSUB. Byte 4: bits 0 and 1 set the priority bit on every tile of layer 1, layer 2; bit 7 is clear when layer 2 has
+ * its tiles in the second page of 256. Bit 7 of byte 5: the game shows layer 2 on BG1 and layer 1 on BG2.
+ * With that bit the game exchanges bits 0 and 1 of the three layer masks before it writes them: in a record they are by
+ * layer, as the contract has them.
+ * Read in the code that applies a record; not compared with a run of the game yet.
  * @param {Uint8Array} rom @param {number} at where the table starts in the ROM @param {number} id the number of the record
  */
 function read(rom, at, id) {
-    const record = at + (((rom[at + id * 2] | rom[at + id * 2 + 1] << 8) - at) & 0x7FFF);
-    return { shifted: !(rom[record + 4] & 0x80) };
+    const record = at + (((rom[at + id * 2] | rom[at + id * 2 + 1] << 8) - at) & 0x7FFF), flags = rom[record + 4];
+    return {
+        shifted: !(flags & 0x80),
+        registers: { tm: rom[record], ts: rom[record + 1], cgwsel: rom[record + 2], cgadsub: rom[record + 3] },
+        forced: [!!(flags & 1), !!(flags & 2)],
+        ...rom[record + 5] & 0x80 && { swapped: true },
+    };
 }
 
 /** The names that the tables have in each region. The Japanese map has not named them yet */

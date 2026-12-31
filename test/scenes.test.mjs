@@ -52,7 +52,9 @@ const COMMANDS = {
         [command('marker', 5), { kind: 'label', id: 5 }],
         [command('jump', 5), { kind: 'jump', id: 5 }],
         [command('branch', 0x21, 5), { kind: 'branch', flag: 0x21, id: 5 }],
-        [command('state', 3, 9), { kind: 'display', id: 3 }],
+        // The first byte is the marker to go on at when the list has ended, the second the screen setup
+        [command('state', 3, 9), { kind: 'display', id: 9, after: 3 }],
+        [command('state', 0, 9), { kind: 'display', id: 9 }],
         [command('bitmap', 2, 6, 4, FILE), load('tiles', 32, 96, 64)],
         [command('bitmap', 0, 8, 34, FILE), load('tiles', 0, 128, 32, { aside: true })],
         [command('palette', 0, 0x70, 0x10, FILE), load('palette', 0, 0x70, 0x10)],
@@ -109,15 +111,20 @@ test('iog: a display preset gives the registers, the shift of layer 2 and the fo
     assert.deepEqual(display.read(rom, at, 1), { shifted: false, registers: { tm: 0x13, ts: 0x00, cgwsel: 0x00, cgadsub: 0x00 }, forced: [false, true] });
 });
 
-for (const [game, name] of [['blazer', 'SceneProfileList'], ['robotrek', 'bg_setups']]) test(`${game}: a display record gives the shift of layer 2 alone`, async () => {
-    const { display } = await scenesOf(game, 'us'), at = 0x8000;
-    const rom = table(at, [1, 2, 3, 4, 0x00, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 4, 0x80, 6, 7, 8, 9, 10, 11, 12]);
+// Records: TM, TS, CGWSEL, CGADSUB, flags, layout. The third has the bit that puts layer 2 on BG1
+const RECORDS = [[0x13, 0x02, 0x02, 0x41, 0x01, 6, 7, 8, 9, 10, 11, 12], [0x11, 0x00, 0x00, 0x00, 0x82, 6, 7, 8, 9, 10, 11, 12], [0x15, 0x02, 0x02, 0x62, 0x00, 0x85, 7, 8, 9, 10, 11, 12]];
+const PLAIN = [{ shifted: true, registers: { tm: 0x13, ts: 0x02, cgwsel: 0x02, cgadsub: 0x41 }, forced: [true, false] }, { shifted: false, registers: { tm: 0x11, ts: 0x00, cgwsel: 0x00, cgadsub: 0x00 }, forced: [false, true] }];
+for (const [game, region, name, swappedRecord] of [
+    // Soul Blazer writes the masks as they are and exchanges the map addresses: by layer, bits 0 and 1 change places
+    ['blazer', 'us', 'SceneProfileList', { tm: 0x16, ts: 0x01, cgwsel: 0x02, cgadsub: 0x61 }], ['blazer', 'jp', 'table_016E13', { tm: 0x16, ts: 0x01, cgwsel: 0x02, cgadsub: 0x61 }],
+    // Robotrek exchanges the bits itself before it writes them: a record is by layer already
+    ['robotrek', 'us', 'bg_setups', { tm: 0x15, ts: 0x02, cgwsel: 0x02, cgadsub: 0x62 }], ['robotrek', 'jp', 'unk13_list_018000', { tm: 0x15, ts: 0x02, cgwsel: 0x02, cgadsub: 0x62 }],
+]) test(`${game} ${region}: a display record gives the registers by layer, the shift of layer 2, the forced priority and the swap`, async () => {
+    const { display } = await scenesOf(game, region), at = 0x8000, rom = table(at, ...RECORDS);
     assert.equal(display.table, name);
-    assert.deepEqual(display.read(rom, at, 0), { shifted: true });
-    assert.deepEqual(display.read(rom, at, 1), { shifted: false });
+    assert.deepEqual([display.read(rom, at, 0), display.read(rom, at, 1)], PLAIN);
+    assert.deepEqual(display.read(rom, at, 2), { shifted: true, registers: swappedRecord, forced: [false, false], swapped: true });
 });
-
-test('blazer jp: no display table, since its map has none', async () => assert.equal((await scenesOf('blazer', 'jp')).display, undefined));
 
 test('robotrek: strips of two rows', () => {
     assert.deepEqual(strips(0, 0, 4), [[0, 4, 0], [16, 20, 16]]);
