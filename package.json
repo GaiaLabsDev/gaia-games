@@ -46,6 +46,7 @@
     "bundles:fetch": "node scripts/bundles-fetch.mjs",
     "port": "node node_modules/@gaialabs/analysis/dist/cli.mjs port",
     "render": "node node_modules/@gaialabs/analysis/dist/cli.mjs render",
+    "labels": "node node_modules/@gaialabs/analysis/dist/cli.mjs labels",
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
