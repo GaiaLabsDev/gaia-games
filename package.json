@@ -49,8 +49,8 @@
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.9.0",
-    "@gaialabs/core": "1.5.0",
+    "@gaialabs/analysis": "0.10.0",
+    "@gaialabs/core": "1.5.1",
     "ajv": "8.20.0"
   }
 }
