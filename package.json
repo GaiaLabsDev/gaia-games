@@ -33,6 +33,8 @@
     "release:versions": "node scripts/release.mjs versions",
     "release:check": "node scripts/release.mjs check",
     "audit": "node node_modules/@gaialabs/analysis/dist/cli.mjs audit",
+    "show": "node scripts/query.mjs show",
+    "refs": "node scripts/query.mjs refs",
     "names": "node node_modules/@gaialabs/analysis/dist/cli.mjs names",
     "merge": "node node_modules/@gaialabs/analysis/dist/cli.mjs merge",
     "blocks": "node node_modules/@gaialabs/analysis/dist/cli.mjs blocks",
@@ -47,8 +49,8 @@
     "audio": "node node_modules/@gaialabs/analysis/dist/cli.mjs audio"
   },
   "devDependencies": {
-    "@gaialabs/analysis": "0.8.0",
-    "@gaialabs/core": "1.5.0",
+    "@gaialabs/analysis": "0.10.0",
+    "@gaialabs/core": "1.5.1",
     "ajv": "8.20.0"
   }
 }
