@@ -1,0 +1,3 @@
+{
+    "binary_36BD3E": "No reader found: code scans, direct and computed references, 16-bit and 24-bit pointers, and immediate values do not reach it. Neighbors code_36BD1B (ends RTL at 36BD3D) and code_36BD56 (dispatcher) are separate routines. The 24 bytes are 12 words (0000, 0004, 000E, 0026, 0042, 004E, 00B3, 00A7, 0077, 0057, 002F, 001A), perhaps an unused coordinate or motion table. Left Binary with this note per guide 07."
+}
