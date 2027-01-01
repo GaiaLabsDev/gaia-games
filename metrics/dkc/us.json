@@ -2,9 +2,9 @@
   "format": 2,
   "game": "dkc",
   "region": "us",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "folder": "ab2e1ed743e0b50e038fd79f7a87c9002bf5c328",
-  "core": {"version":"1.5.1","build":"8d3dfdac"},
+  "core": {"version":"1.6.0","build":"14e04a69"},
   "rom": {"sha1":"cd606e77ab2034438e06891cd2d067dad69b4d1a","size":4194304},
   "stage": "started",
   "test": "pass",
@@ -700,12 +700,15 @@
       {"id":"M1","ok":true,"now":"recorded 2026-12-28: rebuilt ROM (SHA-1 cd606e77ab2034438e06891cd2d067dad69b4d1a) boots in Mesen to the title logo, local/dkc/mesen/raw/screenshots/rebuilt_f2518.png; original ROM reaches the Cranky screen (original_f1405.png) and sky/map (original_f2305.png); log run reaches Kongo Jungle map and Jungle Hijinxs (log_f3510.png, log_f4806.png)"},
       {"id":"M2","ok":true,"now":"not recorded","implied":"a trace of the ROM that the byte-exact test rebuilds shows it"},
       {"id":"M3","ok":true,"now":"1 trace(s), 26,946 code bytes ran, 26,946 mapped bytes verified by a trace"},
-      {"id":"M4","ok":true,"now":"0 executed bytes outside Code"},
-      {"id":"M5","ok":false,"now":"Mapped 2.6 %, 0 bytes disputed, 0 wrong in audit --sanity"},
+      {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
+      {"id":"M5","ok":false,"now":"Mapped 2.6 %, 0 bytes disputed, wrong not counted"},
       {"id":"M6","ok":false,"now":"accuracy 87.8 %"},
       {"id":"M7","ok":false,"now":"named 2.8 % (70 of 2,487 labels)"},
       {"id":"M8","ok":false,"now":"documented 0.0 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
+    ],
+    "unknown": [
+      "M4"
     ],
     "evidence": {"boots":{"date":"2026-12-28","evidence":"rebuilt ROM (SHA-1 cd606e77ab2034438e06891cd2d067dad69b4d1a) boots in Mesen to the title logo, local/dkc/mesen/raw/screenshots/rebuilt_f2518.png; original ROM reaches the Cranky screen (original_f1405.png) and sky/map (original_f2305.png); log run reaches Kongo Jungle map and Jungle Hijinxs (log_f3510.png, log_f4806.png)"}}
   }
