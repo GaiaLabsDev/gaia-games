@@ -3,8 +3,8 @@
   "game": "blazer",
   "region": "jp",
   "date": "2027-01-01",
-  "folder": "4fd2cbfbe2c815cbcc6bd3a9dd990eab2f73c08e",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "folder": "710826672adbf2dfdf0cea400e5f31684610ccf2",
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"9a6f58044b267e659df5ca51d1dea8f7ab8b4f5e","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,8 @@
     "bytes": 23623,
     "inner": {"count":9,"bytes":9587,"refs":711}
   },
-  "verified": {"bytes":1015838,"byTrace":0,"byReference":1009218,"byCheck":319,"byReview":0,"byTwin":6301,"disputed":0},
+  "lumps": {"count":2,"bytes":8448,"palettes":0,"inner":2},
+  "verified": {"bytes":1007390,"byTrace":0,"byReference":1000770,"byCheck":319,"byReview":0,"byTwin":6301,"disputed":0},
   "twin": {"with":"us","bytes":6301},
   "documented": {
     "bytes": 500308,
@@ -66,7 +67,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":8192},
     "st_elles": {"bytes":12031,"mapped":12031,"verified":11521,"named":28,"of":415,"noted":0,"routines":350,"reviewed":0,"parts":89,"unnamedRefs":564,"documented":23},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":15131},
-    "system": {"bytes":331089,"mapped":311648,"verified":304726,"named":2152,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5386,"documented":167666},
+    "system": {"bytes":331089,"mapped":311648,"verified":296278,"named":2152,"of":3785,"noted":325,"routines":1508,"reviewed":0,"parts":497,"unnamedRefs":5386,"documented":167666},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":11827},
     "underground_castle": {"bytes":18721,"mapped":18721,"verified":18721,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":6834},
     "up_above": {"bytes":83463,"mapped":83463,"verified":83463,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":46,"unnamedRefs":0,"documented":51216},
@@ -296,6 +297,10 @@
       {"name":"SineTable","at":64644,"bytes":64,"type":"Binary","kind":"binary","refs":4,"offsets":1,"fields":[16],"stride":null},
       {"name":"table_01739F","at":95135,"bytes":1120,"type":"Binary(20)","kind":"binary","refs":2,"offsets":1,"fields":[16],"stride":null},
       {"name":"LevelExpThresholds","at":64440,"bytes":204,"type":"Word","kind":"array","refs":2,"offsets":1,"fields":[2],"stride":null}
+    ],
+    "lumps": [
+      {"name":"graphics_07B000","at":503808,"bytes":8192,"type":"Bitmap","why":"inner","refs":6,"offsets":3,"stride":null},
+      {"name":"magic_effect_palettes","at":512000,"bytes":256,"type":"Palette","why":"inner","refs":7,"offsets":7,"stride":null}
     ],
     "explainedArrays": [
       "CopFillerTable_3D_7F",
@@ -578,7 +583,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv..........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",

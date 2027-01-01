@@ -243,9 +243,39 @@ export function gameWarnings(game, read, paths) {
     for (const [region, r] of Object.entries(manifest.regions ?? {})) for (const file of r.own ?? []) {
         if (!paths.has(`${game}/regions/${region}/${file}.json`)) warnings.push(`${game}/regions/${region}: owns ${file} but has no ${file}.json, so it has none (and does not take that of '${r.extends}')`);
     }
+    warnings.push(...packWarnings(game, manifest, read, paths));
     const docs = [...paths].filter(p => p === `${game}/README.md` || (p.startsWith(`${game}/docs/`) && p.endsWith('.md'))).sort();
     const local = docs.map(path => [path, localLinks(read(path))]).filter(([, links]) => links.length);
     if (local.length) warnings.push(`${game}: ${local.reduce((n, [, l]) => n + l.length, 0)} link(s) in ${local.length} file(s) of its README and docs lead into a folder that exists only on a user's computer, such as ${local[0][1][0]} in ${local[0][0]}: name the routine or file instead`);
+    return warnings;
+}
+
+/**
+ * A mapping pack (regions/<region>/mapping.json) is written by hand next to the map, and nothing else reads its labels:
+ * an entry whose `label` mnemonics.json of the region does not have, or has at another address, went stale with a rename.
+ */
+export function packWarnings(game, manifest, read, paths) {
+    const warnings = [], number = v => (typeof v === 'number' ? v : parseInt(String(v).replace(/^(0x|\$)/, ''), 16));
+    for (const region of Object.keys(manifest.regions ?? {})) {
+        const pack = `${game}/regions/${region}/mapping.json`;
+        if (!paths.has(pack)) continue;
+        // the region's own mnemonics, else those of the region it extends
+        let from = region, mnemonics = null;
+        for (const seen = new Set(); from && !seen.has(from); from = manifest.regions[from]?.extends) {
+            seen.add(from);
+            if (paths.has(`${game}/regions/${from}/mnemonics.json`)) { try { mnemonics = JSON.parse(read(`${game}/regions/${from}/mnemonics.json`)); } catch { /* reported as invalid JSON */ } break; }
+        }
+        let entries;
+        try { const p = JSON.parse(read(pack)); entries = [...(p.segments ?? []), ...(p.events ?? []), ...(p.watches ?? [])]; } catch { continue; }
+        if (!mnemonics) continue;
+        const at = new Map(Object.entries(mnemonics).map(([address, name]) => [name, Number(address)]));
+        for (const e of entries) {
+            if (!e.label) continue;
+            const ram = number(e.ram), has = at.get(e.label);
+            if (has === undefined) warnings.push(`${pack}: '${e.id}' has the label ${e.label}, which mnemonics.json of ${from} does not have: it was renamed or removed. Give the name the map has now, and raise "version"`);
+            else if (has !== ram && has !== 0x7E0000 + ram) warnings.push(`${pack}: '${e.id}' watches $${ram.toString(16).toUpperCase()}, but ${e.label} is at $${has.toString(16).toUpperCase()} in mnemonics.json of ${from}`);
+        }
+    }
     return warnings;
 }
 

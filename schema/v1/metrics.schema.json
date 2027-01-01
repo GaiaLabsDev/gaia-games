@@ -998,6 +998,62 @@
             "additionalProperties": false
           }
         },
+        "lumps": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "why": {
+                "enum": [
+                  "palette",
+                  "inner"
+                ]
+              },
+              "refs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offsets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stride": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "at",
+              "bytes",
+              "type",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
         "extractTypes": {
           "type": "array",
           "description": "Every range the extract reads with another type than blocks.json and types.json give: a routine inside a data entry of types.json, the target of a member type inside Binary. It counts as a types.json entry of that type. Mapped needs it without the extract",
@@ -1382,6 +1438,35 @@
         "min",
         "count",
         "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "lumps": {
+      "type": "object",
+      "description": "Stored files that are probably several things in one range (analysis lumps.ts): a warning, they still count as verified. Reports before 2026-12-31 lack it",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "palettes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inner": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "count",
+        "bytes",
+        "palettes",
+        "inner"
       ],
       "additionalProperties": false
     },

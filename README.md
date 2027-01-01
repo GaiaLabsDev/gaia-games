@@ -51,6 +51,23 @@ All addresses are ROM file offsets in decimal. Files that would be empty are lef
 
 **Types of its own.** A game can define value types in `types/index.mjs`, a plain ES module that ships with it and that `game.json` names as `code`. Its default export gets the region and returns the types. Exports `compression` and `codecs` hold the compression and the view codecs of the game: a view codec turns a file into pixels, colours or map cells, and back, for programs such as the ROM explorer (core guides 10 and 17). The commands here load it by themselves. It may import only other files in `types/`.
 
+### What is made from a map
+
+The game folders are the one source. Everything else is made from them by a command, and nothing made is edited by hand. A program that needs the map in another shape gets a command that writes that shape, not a reader of its own for the database files: a second reader goes out of step with the format without anyone noticing.
+
+| Output | Made by | Read by | Kept in |
+|---|---|---|---|
+| `metrics/<game>/<region>.json`, `.history.json`, `.warnings.json` | `npm run commit`, `npm run snapshot` | `npm start`, the website, `npm run release` | this repository |
+| `metrics/<game>/traces/<region>.json` | `npm run trace` | `npm run metrics` | this repository |
+| `mapping/index.json` | `npm run mapping:index` (checked by the pre-commit hook) | GaiaMesen, to find the pack of a ROM | this repository |
+| `games/<game>/regions/<region>/mapping.json` | by hand; `npm run check` warns when a label of it is not in `mnemonics.json` | GaiaMesen, during a mapping session | this repository |
+| The `scenes` export of `games/<game>/types/` | by hand, tested by `test/scenes.test.mjs` | `@gaialabs/library`, which builds the scene maps of the sites in the browser | this repository |
+| `maps/<game>/<region>/module.json` and `maps/<game>/code.js` of a site | `buildMaps` of `@gaialabs/library`, in the build of the site; `test/maps.test.mjs` runs the same build here for every game (skipped where the package is not installed) | the ROM explorer and the mapper, in the browser | the site, never here |
+| Labels of a region (names, RAM names, comments) | `npm run labels -- --game=<game> --region=<region>` | an emulator, a debugger or a viewer that does not read the database | `local/<game>/reports/labels/` |
+| The extract (`asm/`, files) and the rebuilt ROM | `npm run extract`, `npm run rebuild` | every check, `show`, `refs`, GaiaMesen `get_gaia_asm` | `local/<game>/` |
+| Pictures and sound | `npm run render`, `npm run audio` | people and agents | `local/<game>/reports/` |
+| `releases/<game>.json`, the npm package `@gaialabs/<game>` | `npm run release` | the website, the sites, mods | this repository, npm |
+
 ## Work on a game
 
 Needs Node 22.18 or later.

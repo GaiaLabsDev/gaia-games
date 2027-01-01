@@ -283,3 +283,18 @@ test('a new warning refuses the commit; the baselines go into the commit with it
     assert.match(git('log', '-1', '--format=%B', next), /^m\n\nWarnings: 1 note-bank \(-1\)\n/);
     assert.equal(keepWarnings(root, 'one', passed, {}), null, 'a gate without warnings data writes nothing');
 }));
+
+test('--corrects says in the message what was wrong, and keeps it as a pitfall of the game', () => repository(({ root, write, git }) => {
+    const log = () => {}, local = join(root, 'local/one');
+    initLocal(root, 'one', {});
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: local }); execFileSync('git', ['config', 'user.email', 'test@example.invalid'], { cwd: local });
+    write('games/one/a.json', '2');
+    const made = commit(root, 'one', 'one us: the door table ends at 0x1F40\n\nCo-Authored-By: X <x@example.invalid>', { log, gate: () => passed, corrects: ['The table ran 16 bytes into the next routine. Found when the gate printed code as words.'] });
+    assert.match(git('log', '-1', '--format=%B'), /ends at 0x1F40\n\nCorrects: The table ran 16 bytes into the next routine\. Found when the gate printed code as words\.\n\nCo-Authored-By/);
+    const feedback = readFileSync(join(local, 'plans/feedback.md'), 'utf-8');
+    assert.match(feedback, new RegExp(`F1 \\(\\d{4}-\\d\\d-\\d\\d, all, pitfall\\) \`correction\`: corrected in ${made.slice(0, 7)}: one us: the door table ends at 0x1F40\\n  The table ran 16 bytes`));
+    assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: local, encoding: 'utf-8' }), '');
+    // nothing to commit: nothing is kept
+    commit(root, 'one', 'm', { log, gate: () => passed, corrects: ['Another mistake that is told with no change of the map at all.'] });
+    assert.doesNotMatch(readFileSync(join(local, 'plans/feedback.md'), 'utf-8'), /Another mistake/);
+}));

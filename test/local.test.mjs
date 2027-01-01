@@ -38,3 +38,15 @@ test('README and docs that link into local/ or to a path on one computer are a w
     assert.equal(warnings.length, 1);
     assert.match(warnings[0], /^games\/demo: 3 link\(s\) in 2 file\(s\) .* such as \.\.\/\.\.\/\.\.\/local\/demo\/extracted\/us\/a\.asm in games\/demo\/docs\/a\.md/);
 });
+
+test('a mapping pack whose label the map no longer has, or has elsewhere, is a warning', () => {
+    const files = {
+        'games/demo/game.json': JSON.stringify({ regions: { us: {}, jp: { extends: 'us' } } }),
+        'games/demo/regions/us/mnemonics.json': JSON.stringify({ 1604: 'sceneCurrent', 8322738: 'playerHp' }),
+        'games/demo/regions/jp/mapping.json': JSON.stringify({ format: 1, version: 1, segments: [{ id: 'scene', label: 'sceneCurrent', ram: '0x0644' }], events: [{ id: 'hit', label: 'playerHp', ram: '$FEB2' }, { id: 'old', label: 'heroHp', ram: 10 }, { id: 'moved', label: 'sceneCurrent', ram: '0x0642' }, { id: 'bare', ram: 5 }] }),
+    };
+    const warnings = gameWarnings('games/demo', p => files[p], new Set(Object.keys(files)));
+    assert.equal(warnings.length, 2);
+    assert.match(warnings[0], /mapping\.json: 'old' has the label heroHp, which mnemonics\.json of us does not have/);
+    assert.match(warnings[1], /'moved' watches \$642, but sceneCurrent is at \$644/);
+});

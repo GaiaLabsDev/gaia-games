@@ -3,8 +3,8 @@
   "game": "iog",
   "region": "jp",
   "date": "2027-01-01",
-  "folder": "0ac983ee761e470f9996bb2131c993c60ea356a8",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "folder": "6555e34731ff98992d18b147f0f4e7e5d5c61c89",
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"01bd54e220d5208433ecfdf0b9fa1a08b2260a89","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,8 @@
     "bytes": 6276,
     "inner": {"count":5,"bytes":4236,"refs":55}
   },
-  "verified": {"bytes":2081243,"byTrace":49648,"byReference":1976928,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
+  "lumps": {"count":2,"bytes":7424,"palettes":0,"inner":2},
+  "verified": {"bytes":2073819,"byTrace":49648,"byReference":1969504,"byCheck":54667,"byReview":0,"byTwin":0,"disputed":0},
   "twin": {"with":"us","bytes":0},
   "documented": {
     "bytes": 1817213,
@@ -65,8 +66,8 @@
     "sfx": {"bytes":161616,"mapped":161616,"verified":161616,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":60,"unnamedRefs":0,"documented":161616},
     "shared": {"bytes":68117,"mapped":68117,"verified":68117,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":22,"unnamedRefs":0,"documented":64421},
     "sky_garden": {"bytes":70328,"mapped":70328,"verified":70036,"named":113,"of":526,"noted":3,"routines":448,"reviewed":0,"parts":85,"unnamedRefs":956,"documented":55234},
-    "south_cape": {"bytes":63903,"mapped":63903,"verified":63890,"named":311,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":319,"documented":59353},
-    "system": {"bytes":498478,"mapped":493990,"verified":489184,"named":6503,"of":6786,"noted":1139,"routines":1546,"reviewed":0,"parts":372,"unnamedRefs":6742,"documented":330569},
+    "south_cape": {"bytes":63903,"mapped":63903,"verified":63634,"named":311,"of":331,"noted":0,"routines":161,"reviewed":0,"parts":70,"unnamedRefs":319,"documented":59353},
+    "system": {"bytes":498478,"mapped":493990,"verified":482016,"named":6503,"of":6786,"noted":1139,"routines":1546,"reviewed":0,"parts":372,"unnamedRefs":6742,"documented":330569},
     "thinkers": {"bytes":584,"mapped":584,"verified":584,"named":8,"of":8,"noted":7,"routines":7,"reviewed":0,"parts":1,"unnamedRefs":0,"documented":337},
     "unused": {"bytes":6452,"mapped":6452,"verified":5542,"named":18,"of":19,"noted":3,"routines":15,"reviewed":0,"parts":9,"unnamedRefs":4,"documented":419},
     "watermia": {"bytes":51082,"mapped":51082,"verified":50946,"named":293,"of":302,"noted":0,"routines":154,"reviewed":0,"parts":52,"unnamedRefs":304,"documented":48012}
@@ -290,6 +291,10 @@
       {"name":"09D248","at":643656,"bytes":1672,"type":"Binary","kind":"binary","refs":6,"offsets":6,"fields":[],"stride":null},
       {"name":"03E638","at":255544,"bytes":89,"type":"&Binary","kind":"binary","refs":4,"offsets":4,"fields":[],"stride":null},
       {"name":"03DC11","at":252945,"bytes":150,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[2],"stride":null}
+    ],
+    "lumps": [
+      {"name":"gfx_000000","at":0,"bytes":7168,"type":"BitmapRaw","why":"inner","refs":2,"offsets":2,"stride":null},
+      {"name":"pal_southcape_sprites","at":1986910,"bytes":256,"type":"Palette","why":"inner","refs":1,"offsets":1,"stride":null}
     ],
     "extractTypes": [
       {"name":"code_06CB4C","at":445260,"end":445282,"type":"Code"},
@@ -802,7 +807,7 @@
     {"trace":"jp-scene-tour-4.json","counted":true,"bytes":3,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvv",
+    "ttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.vvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvt...vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
