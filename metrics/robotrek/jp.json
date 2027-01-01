@@ -3,7 +3,7 @@
   "game": "robotrek",
   "region": "jp",
   "date": "2027-01-01",
-  "folder": "541733fb60425a56e6192cae4bd9450f5ed2827e",
+  "folder": "f0a87e97e614a3910f93fe57ed66ad1407d0d6cb",
   "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
