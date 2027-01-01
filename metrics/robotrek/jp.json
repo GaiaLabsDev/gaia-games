@@ -4,7 +4,7 @@
   "region": "jp",
   "date": "2027-01-01",
   "folder": "541733fb60425a56e6192cae4bd9450f5ed2827e",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"af9bcfaa13d2cdbed7d946fcb68e7028210a2489","size":1572864},
   "stage": "started",
   "test": "fail",

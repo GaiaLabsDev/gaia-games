@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2027-01-01",
   "folder": "0ac983ee761e470f9996bb2131c993c60ea356a8",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"38de0c84dd2bc3bdfc0a3d7ab0220c79b70887c3","size":2097152},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,8 @@
     "bytes": 9083,
     "inner": {"count":4,"bytes":6558,"refs":246}
   },
-  "verified": {"bytes":2074014,"byTrace":50331,"byReference":1974449,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
+  "lumps": {"count":2,"bytes":7424,"palettes":0,"inner":2},
+  "verified": {"bytes":2066590,"byTrace":50331,"byReference":1967025,"byCheck":49234,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 1904713,
@@ -65,8 +66,8 @@
     "sfx": {"bytes":161616,"mapped":161616,"verified":161616,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":60,"unnamedRefs":0,"documented":161616},
     "shared": {"bytes":69818,"mapped":69818,"verified":69818,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":24,"unnamedRefs":0,"documented":69818},
     "sky_garden": {"bytes":65834,"mapped":65834,"verified":65747,"named":201,"of":360,"noted":3,"routines":294,"reviewed":0,"parts":63,"unnamedRefs":700,"documented":56633},
-    "south_cape": {"bytes":65328,"mapped":65328,"verified":65305,"named":310,"of":330,"noted":0,"routines":162,"reviewed":0,"parts":70,"unnamedRefs":322,"documented":60633},
-    "system": {"bytes":256744,"mapped":255064,"verified":251453,"named":1611,"of":1659,"noted":1124,"routines":1207,"reviewed":0,"parts":286,"unnamedRefs":554,"documented":182824},
+    "south_cape": {"bytes":65328,"mapped":65328,"verified":65049,"named":310,"of":330,"noted":0,"routines":162,"reviewed":0,"parts":70,"unnamedRefs":322,"documented":60633},
+    "system": {"bytes":256744,"mapped":255064,"verified":244285,"named":1611,"of":1659,"noted":1124,"routines":1207,"reviewed":0,"parts":286,"unnamedRefs":554,"documented":182824},
     "tables": {"bytes":175141,"mapped":173086,"verified":172986,"named":5780,"of":5780,"noted":0,"routines":0,"reviewed":0,"parts":48,"unnamedRefs":5933,"documented":170377},
     "thinkers": {"bytes":3210,"mapped":3210,"verified":3198,"named":63,"of":63,"noted":43,"routines":43,"reviewed":0,"parts":18,"unnamedRefs":9,"documented":2692},
     "unused": {"bytes":10081,"mapped":7556,"verified":1,"named":50,"of":164,"noted":3,"routines":120,"reviewed":0,"parts":35,"unnamedRefs":241,"documented":827},
@@ -262,6 +263,10 @@
       {"name":"file_002380","at":9088,"bytes":3002,"type":"Unknown","kind":"binary","refs":37,"offsets":19,"fields":[],"stride":90},
       {"name":"parallax_scroll_table","at":117760,"bytes":1998,"type":"&Binary","kind":"binary","refs":37,"offsets":36,"fields":[],"stride":null},
       {"name":"03DF0A","at":253706,"bytes":150,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[2],"stride":null}
+    ],
+    "lumps": [
+      {"name":"gfx_000000","at":0,"bytes":7168,"type":"BitmapRaw","why":"inner","refs":1,"offsets":1,"stride":null},
+      {"name":"pal_southcape_sprites","at":1971765,"bytes":256,"type":"Palette","why":"inner","refs":1,"offsets":1,"stride":null}
     ],
     "extractTypes": [
       {"name":"code_06CEB8","at":446136,"end":446158,"type":"Code"},
@@ -754,7 +759,7 @@
     {"trace":"us-scene-tour-2.json","counted":true,"bytes":4,"why":"every byte it ran is code of the map"}
   ],
   "cells": [
-    "vvvvvvvvvvvvvvv.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "ttttttttttttttv.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtv....vvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvtvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -799,7 +804,7 @@
       {"id":"M3","ok":true,"now":"3 trace(s), 43,617 code bytes ran, 50,331 mapped bytes verified by a trace"},
       {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
       {"id":"M5","ok":null,"now":"Mapped 99.6 %, 0 bytes disputed, wrong not counted"},
-      {"id":"M6","ok":true,"now":"accuracy 99.3 %"},
+      {"id":"M6","ok":true,"now":"accuracy 99.0 %"},
       {"id":"M7","ok":true,"now":"named 92.3 % (12,295 of 13,327 labels)"},
       {"id":"M8","ok":true,"now":"documented 91.2 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}

@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2027-01-01",
   "folder": "4fd2cbfbe2c815cbcc6bd3a9dd990eab2f73c08e",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"f2832eb02547c39cae3bdaab5c2a53e4f8b31810","size":1048576},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,8 @@
     "bytes": 0,
     "inner": {"count":0,"bytes":0,"refs":0}
   },
-  "verified": {"bytes":1047314,"byTrace":31683,"byReference":999215,"byCheck":11959,"byReview":4457,"byTwin":0,"disputed":0},
+  "lumps": {"count":3,"bytes":8474,"palettes":0,"inner":3},
+  "verified": {"bytes":1038840,"byTrace":31683,"byReference":990741,"byCheck":11959,"byReview":4457,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 1048382,
@@ -66,7 +67,7 @@
     "soul_of_mountain_house": {"bytes":15166,"mapped":15166,"verified":15166,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":4,"unnamedRefs":0,"documented":15166},
     "st_elles": {"bytes":15023,"mapped":15023,"verified":15023,"named":543,"of":543,"noted":452,"routines":452,"reviewed":0,"parts":78,"unnamedRefs":105,"documented":15003},
     "st_elles_coast": {"bytes":36689,"mapped":36689,"verified":36689,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":16,"unnamedRefs":0,"documented":36689},
-    "system": {"bytes":275334,"mapped":275334,"verified":274556,"named":1830,"of":1830,"noted":212,"routines":212,"reviewed":9,"parts":182,"unnamedRefs":1835,"documented":275334},
+    "system": {"bytes":275334,"mapped":275334,"verified":266082,"named":1830,"of":1830,"noted":212,"routines":212,"reviewed":9,"parts":182,"unnamedRefs":1835,"documented":275334},
     "town_models": {"bytes":19727,"mapped":19727,"verified":19727,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":8,"unnamedRefs":0,"documented":19727},
     "underground_castle": {"bytes":18711,"mapped":18711,"verified":18711,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":7,"unnamedRefs":0,"documented":18711},
     "up_above": {"bytes":80998,"mapped":80998,"verified":80998,"named":0,"of":0,"noted":0,"routines":0,"reviewed":0,"parts":47,"unnamedRefs":0,"documented":80998},
@@ -141,6 +142,11 @@
     ],
     "rawBlocks": [],
     "rawInner": [],
+    "lumps": [
+      {"name":"magic_effect_tiles","at":503808,"bytes":8192,"type":"Bitmap","why":"inner","refs":6,"offsets":3,"stride":null},
+      {"name":"magic_effect_palettes","at":512000,"bytes":256,"type":"Palette","why":"inner","refs":7,"offsets":7,"stride":null},
+      {"name":"GaugeColorLadder","at":64303,"bytes":26,"type":"Palette","why":"inner","refs":2,"offsets":1,"stride":null}
+    ],
     "explainedArrays": [
       "AnimKeepKeyMask",
       "CircleHalfWidths",
@@ -220,7 +226,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttttttttttttvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -242,7 +248,7 @@
       {"id":"M3","ok":true,"now":"3 trace(s), 26,877 code bytes ran, 31,683 mapped bytes verified by a trace"},
       {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
       {"id":"M5","ok":null,"now":"Mapped 100.0 %, 0 bytes disputed, wrong not counted"},
-      {"id":"M6","ok":true,"now":"accuracy 99.9 %"},
+      {"id":"M6","ok":true,"now":"accuracy 99.1 %"},
       {"id":"M7","ok":true,"now":"named 100.0 % (6,098 of 6,098 labels)"},
       {"id":"M8","ok":true,"now":"documented 100.0 %"},
       {"id":"M9","ok":true,"now":"recorded 2026-12-29: Final checklist answered in local/blazer/plans/mapping-plan.md (M9); audit --sanity wrong none, read none; GaiaMesen spot-checks of boot, menu, record and load, battle and sound on the rebuilt ROM (local/blazer/mesen/raw/screenshots/spot-*); the 67-scene warp run matches the original"}

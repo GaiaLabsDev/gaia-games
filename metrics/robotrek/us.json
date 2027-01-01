@@ -4,7 +4,7 @@
   "region": "us",
   "date": "2027-01-01",
   "folder": "541733fb60425a56e6192cae4bd9450f5ed2827e",
-  "core": {"version":"1.6.0","build":"14e04a69"},
+  "core": {"version":"1.7.0","build":"9997683b"},
   "rom": {"sha1":"e315830e71cc6da91234813f70835d26802c0ea1","size":1572864},
   "stage": "started",
   "test": "pass",
@@ -15,7 +15,8 @@
     "bytes": 5423,
     "inner": {"count":3,"bytes":2792,"refs":507}
   },
-  "verified": {"bytes":1516868,"byTrace":61244,"byReference":1395410,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
+  "lumps": {"count":3,"bytes":2400,"palettes":0,"inner":3},
+  "verified": {"bytes":1514468,"byTrace":61244,"byReference":1393010,"byCheck":60214,"byReview":0,"byTwin":0,"disputed":0},
   "twin": null,
   "documented": {
     "bytes": 144382,
@@ -64,7 +65,7 @@
     "shared": {"bytes":18,"mapped":18,"verified":18,"named":0,"of":1,"noted":0,"routines":0,"reviewed":0,"parts":1,"unnamedRefs":7,"documented":0},
     "snow_mountain": {"bytes":1965,"mapped":1965,"verified":1964,"named":0,"of":25,"noted":0,"routines":11,"reviewed":0,"parts":7,"unnamedRefs":29,"documented":68},
     "space": {"bytes":3818,"mapped":3818,"verified":2978,"named":0,"of":74,"noted":0,"routines":34,"reviewed":0,"parts":9,"unnamedRefs":90,"documented":391},
-    "system": {"bytes":1002096,"mapped":996364,"verified":963003,"named":5481,"of":7764,"noted":142,"routines":2436,"reviewed":0,"parts":924,"unnamedRefs":11478,"documented":121060},
+    "system": {"bytes":1002096,"mapped":996364,"verified":960603,"named":5481,"of":7764,"noted":142,"routines":2436,"reviewed":0,"parts":924,"unnamedRefs":11478,"documented":121060},
     "unorganized": {"bytes":129122,"mapped":129122,"verified":128295,"named":0,"of":380,"noted":0,"routines":245,"reviewed":0,"parts":136,"unnamedRefs":643,"documented":972},
     "volcano_base": {"bytes":45081,"mapped":45081,"verified":44099,"named":1,"of":486,"noted":0,"routines":250,"reviewed":0,"parts":108,"unnamedRefs":663,"documented":1886},
     "world": {"bytes":10288,"mapped":10288,"verified":10288,"named":1,"of":7,"noted":0,"routines":1,"reviewed":0,"parts":14,"unnamedRefs":15,"documented":435}
@@ -290,6 +291,11 @@
       {"name":"02DFE7","at":188391,"bytes":2499,"type":"Word","kind":"array","refs":505,"offsets":182,"fields":[],"stride":13},
       {"name":"word_01CBC1","at":117697,"bytes":200,"type":"Word","kind":"array","refs":1,"offsets":1,"fields":[2],"stride":null},
       {"name":"sprite_tile_list","at":64924,"bytes":93,"type":"@Binary","kind":"binary","refs":1,"offsets":1,"fields":[2],"stride":null}
+    ],
+    "lumps": [
+      {"name":"rawbitmap_178000","at":1540096,"bytes":2048,"type":"RawBitmap","why":"inner","refs":1,"offsets":1,"stride":null},
+      {"name":"palette_030FFF","at":200703,"bytes":224,"type":"Palette","why":"inner","refs":1,"offsets":1,"stride":null},
+      {"name":"palette_0330CE","at":209102,"bytes":128,"type":"Palette","why":"inner","refs":1,"offsets":1,"stride":null}
     ],
     "extractTypes": [
       {"name":"code_02FBB6","at":195510,"end":195589,"type":"Code"},
@@ -965,7 +971,7 @@
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvtttttvvvtttttttttvvvvvvvttttttvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
     "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
   ],
   "milestone": {
     "ladder": "base",
@@ -979,7 +985,7 @@
       {"id":"M3","ok":true,"now":"5 trace(s), 52,892 code bytes ran, 61,244 mapped bytes verified by a trace"},
       {"id":"M4","ok":null,"now":"0 executed bytes outside Code; called-hex not counted"},
       {"id":"M5","ok":null,"now":"Mapped 99.6 %, 0 bytes disputed, wrong not counted"},
-      {"id":"M6","ok":true,"now":"accuracy 96.5 %"},
+      {"id":"M6","ok":true,"now":"accuracy 96.3 %"},
       {"id":"M7","ok":false,"now":"named 45.3 % (5,569 of 12,299 labels)"},
       {"id":"M8","ok":false,"now":"documented 9.2 %"},
       {"id":"M9","ok":false,"now":"not recorded yet (npm run milestone ... finished)"}
