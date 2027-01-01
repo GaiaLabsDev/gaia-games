@@ -62,6 +62,7 @@ The game folders are the one source. Everything else is made from them by a comm
 | `mapping/index.json` | `npm run mapping:index` (checked by the pre-commit hook) | GaiaMesen, to find the pack of a ROM | this repository |
 | `games/<game>/regions/<region>/mapping.json` | by hand; `npm run check` warns when a label of it is not in `mnemonics.json` | GaiaMesen, during a mapping session | this repository |
 | The `scenes` export of `games/<game>/types/` | by hand, tested by `test/scenes.test.mjs` | `@gaialabs/library`, which builds the scene maps of the sites in the browser | this repository |
+| `maps/<game>/<region>/module.json` and `maps/<game>/code.js` of a site | `buildMaps` of `@gaialabs/library`, in the build of the site; `test/maps.test.mjs` runs the same build here for every game (skipped where the package is not installed) | the ROM explorer and the mapper, in the browser | the site, never here |
 | Labels of a region (names, RAM names, comments) | `npm run labels -- --game=<game> --region=<region>` | an emulator, a debugger or a viewer that does not read the database | `local/<game>/reports/labels/` |
 | The extract (`asm/`, files) and the rebuilt ROM | `npm run extract`, `npm run rebuild` | every check, `show`, `refs`, GaiaMesen `get_gaia_asm` | `local/<game>/` |
 | Pictures and sound | `npm run render`, `npm run audio` | people and agents | `local/<game>/reports/` |
