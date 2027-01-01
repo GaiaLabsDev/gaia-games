@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Metrics us: analysis 0.12.0 counts the bytes of a lump, a stored file that probably holds several things, as not verified (User decision 2027-01-01); the map did not change
+- Metrics jp: analysis 0.12.0 counts the bytes of a lump, a stored file that probably holds several things, as not verified (User decision 2027-01-01); the map did not change
+
 ## 0.6.0 (2026-12-29)
 
 Reached M6 Linked in us and P1 Ported in jp.

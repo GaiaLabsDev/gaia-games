@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Metrics eu: analysis 0.12.0 counts the bytes of a lump, a stored file that probably holds several things, as not verified (User decision 2027-01-01); the map did not change
+
 ## 0.6.0 (2026-12-29)
 
 The first version as @gaialabs/terranigma. Before, the map was published as @gaialabs/terranigma-baserom.
