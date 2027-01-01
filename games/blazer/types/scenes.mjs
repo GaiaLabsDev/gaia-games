@@ -38,23 +38,36 @@ function step(entry) {
     }
 }
 
+/** Bits 0 and 1 of a layer mask, exchanged */
+const exchanged = value => value & ~3 | (value & 1) << 1 | value >> 1 & 1;
+
 /**
- * A record of `SceneProfileList`. The table starts with a word for each record, its address. Bit 7 of byte 4 is clear
- * when layer 2 has its tiles in the second page of 256.
- * TODO: the other bytes of a record are not mapped yet. Once they are, return `registers` (TM, TS, CGWSEL, CGADSUB)
- * and `forced` too; until then a tool draws layer 1 over layer 2.
+ * A record of `SceneProfileList` (ApplySceneProfile). The table starts with a word for each record, its address. Bytes 0 to 3 are TM, TS, CGWSEL and
+ * CGADSUB. Byte 4: bits 0 and 1 set the priority bit on every tile of layer 1, layer 2; bit 7 is clear when layer 2 has
+ * its tiles in the second page of 256. Bit 7 of byte 5: the game shows layer 2 on BG1 and layer 1 on BG2.
+ * The game writes the three layer masks to the registers as they are, and exchanges the two map addresses instead: with
+ * that bit the masks are by BG, and are exchanged here to be by layer, as the contract has them.
+ * Compared with a run of the US version (2026-12-30): in 83 of 83 scenes, 13 of them with that bit, the game writes these values.
  * @param {Uint8Array} rom @param {number} at where the table starts in the ROM @param {number} id the number of the record
  */
 function read(rom, at, id) {
-    const record = at + (((rom[at + id * 2] | rom[at + id * 2 + 1] << 8) - at) & 0x7FFF);
-    return { shifted: !(rom[record + 4] & 0x80) };
+    const record = at + (((rom[at + id * 2] | rom[at + id * 2 + 1] << 8) - at) & 0x7FFF), flags = rom[record + 4];
+    const swapped = !!(rom[record + 5] & 0x80), byLayer = value => swapped ? exchanged(value) : value;
+    return {
+        shifted: !(flags & 0x80),
+        registers: { tm: byLayer(rom[record]), ts: byLayer(rom[record + 1]), cgwsel: rom[record + 2], cgadsub: byLayer(rom[record + 3]) },
+        forced: [!!(flags & 1), !!(flags & 2)],
+        ...swapped && { swapped },
+    };
 }
 
-/** The Japanese map has no block for the scene profiles yet: its scenes get the display of a scene without one */
+/** The Japanese map has not named the list of scene profiles yet */
+const TABLES = { us: 'SceneProfileList', jp: 'table_016E13' };
+
 export const scenes = region => ({
     format: 1,
     step,
-    ...region === 'jp' ? {} : { display: { table: 'SceneProfileList', read } },
+    display: { table: TABLES[region] ?? TABLES.us, read },
     /** Bit 9 of a metatile's tile number says that one cannot walk there. The engine clears it before the word gets to video memory */
     metatile: { tile: 0x1FF, marks: [{ name: 'solid', mask: 0x200 }] },
 });
